@@ -1,0 +1,46 @@
+# Architecture
+
+Factory is a deterministic acceptance kernel around an adaptive solver, not a mandatory reasoning pipeline.
+
+```mermaid
+flowchart TD
+    U[Dashboard or CLI] --> K[Kernel: pinned task and policy]
+    K --> G[Optional graph hints]
+    K --> S[Replaceable solver]
+    G --> S
+    S --> C[Candidate checkout]
+    C --> P[Scope and patch validation]
+    P --> V[Fresh checkout + frozen checks]
+    V --> E[Evidence and status]
+    K --> DB[(SQLite events)]
+    S --> DB
+    V --> DB
+    DB --> U
+```
+
+## Modules
+- src/kernel.mjs: pins input, clones baseline, creates and checks candidate diff, verifies a fresh application of patch, records result. No agent declares acceptance.
+- src/adapters.mjs: narrow subprocess interface to Pi, Claude Code and Cursor. CLI events are preserved; provider-specific accounting is normalized conservatively.
+- src/store.mjs: SQLite WAL, run metadata, ordered events, cost aggregates. Data root is private to the local OS account.
+- src/graph.mjs: deterministic tracked-file index and heuristic JavaScript/TypeScript relative import edges. This is **not** a semantic symbol graph. Optional path hints are a benchmark treatment, not a permission boundary.
+- src/server.mjs and web/: local prompt console and run inspection.
+- src/benchmark.mjs: repeated paired trials using identical project checks and a pinned base.
+- src/demo.mjs: deterministic fixture and zero-inference mock solver.
+
+## Acceptance and freedom
+
+A solver receives the task and policy, works in a candidate clone and returns a change. The kernel independently collects and scopes the diff, applies it to a clean clone, and evaluates trusted check definitions. Checks are frozen in host memory for the run. A passing test is evidence against the specified contract, not proof of full correctness. No checks means unverified. No change means no_change. Scope restrictions are admission checks, not hard containment for native agents.
+
+The kernel makes no model calls itself. Model, provider, context mode and budget belong to the execution policy. Optional context aids should never become mandatory cognitive workflow. The minimal mode adds only task policy.
+
+## Roadmap, in order
+
+1. Validate the three real CLI adapters against actual installed versions. Record fixture event streams with sensitive material removed; test CLI exit/error semantics, cancellations, token and cost completeness.
+2. Hard isolation: provider credentials in a broker, worker tools in least-privilege containers/VMs, no ambient host access. Do not conflate native CLI mode with this target.
+3. Independent external acceptance oracles, protected test artifacts, baseline fail-to-pass checks, image digests, flake handling, and verifier integrity tests.
+4. Real context operating system: SCIP/Tree-sitter/CodeGraph adapters, indexed symbols and references with commit/provenance, query APIs and optional prefetch; persistent typed evidence graph with invalidation. Keep authorized retrieval broad unless actual security policy limits it.
+5. Improve observability: provider schema versions, tool/action normalization, per-turn/cache telemetry, redaction and retention, provider invoices/quota where supported, experiment dashboard and exports.
+6. Optional bounded delegation, configurable resource policies, concurrent jobs, cancellation recovery and workspace leases. Add a hard cost limit only where the provider supports a trustworthy mechanism; never advertise estimates as a hard cap.
+7. Self-improvement harness: independent benchmark controller, candidate factory revision vs pinned reference, held-out tasks, confidence intervals, guarded promotion. No self-modifying oracle.
+
+Every cognitive scaffold has a hypothesis, comparator and retirement condition. Add infrastructure that makes good actions cheap; avoid encoding a fixed search strategy.

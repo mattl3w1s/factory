@@ -1,0 +1,83 @@
+import { spawn } from 'node:child_process';
+import { createInterface } from 'node:readline';
+
+export const providers = ['mock','pi','claude','cursor'];
+export function commandFor({adapter, model, prompt}) {
+  if (model && (!/^[a-zA-Z0-9][a-zA-Z0-9._:/+@-]{0,150}$/.test(model))) throw Error('Invalid model identifier');
+  const modelArgs = model ? ['--model',model] : [];
+  switch(adapter) {
+    case 'pi': return {cmd:process.env.FACTORY_PI_BIN || 'pi', args:['--mode','json','--no-session','--no-extensions',...modelArgs,'--',prompt]};
+    case 'claude': return {cmd:process.env.FACTORY_CLAUDE_BIN || 'claude', args:['-p','--verbose','--output-format','stream-json','--permission-mode','acceptEdits','--max-turns','25',...modelArgs,'--',prompt]};
+    case 'cursor': return {cmd:process.env.FACTORY_CURSOR_BIN || 'agent', args:['--print','--output-format','stream-json',...modelArgs,'--',prompt]};
+    default: throw Error('Unknown native adapter');
+  }
+}
+
+// A reported price is an estimate, not a subscription invoice.
+// Count final assistant messages only, not incremental stream updates.
+export function usageFrom(adapter, event) {
+  if (adapter==='pi' && event.type==='message_end' && event.message?.role==='assistant') {
+    const u=event.message.usage;
+    if(u) return {kind:'delta',input:u.input,output:u.output,cacheRead:u.cacheRead,cacheWrite:u.cacheWrite,usd:u.cost?.total};
+  }
+  if (adapter==='claude' && event.type==='result') {
+    const u=event.usage || {};
+    return {kind:'total',input:u.input_tokens,output:u.output_tokens,cacheRead:u.cache_read_input_tokens,cacheWrite:u.cache_creation_input_tokens,usd:event.total_cost_usd};
+  }
+  if (adapter==='cursor' && event.type==='result') {
+    const u=event.usage || event.usageData;
+    if(u) return {kind:'total',input:u.input_tokens ?? u.inputTokens,output:u.output_tokens ?? u.outputTokens,cacheRead:u.cache_read_input_tokens ?? u.cacheReadTokens,cacheWrite:u.cache_creation_input_tokens ?? u.cacheWriteTokens};
+  }
+  return null;
+}
+export function mergeUsage(previous, observation) {
+  const result={...previous};
+  for(const key of ['input','output','cacheRead','cacheWrite','usd']) {
+    const v=observation[key];
+    if(typeof v==='number' && Number.isFinite(v) && v>=0) result[key]=observation.kind==='total'?v:(result[key]??0)+v;
+  }
+  return result;
+}
+
+// Native CLI auth is deliberately delegated to the vendor. No copied OAuth tokens.
+export function nativeEnv(adapter) {
+  const env={...process.env};
+  if(adapter==='claude' && process.env.FACTORY_CLAUDE_AUTH!=='api') {
+    for(const key of ['ANTHROPIC_API_KEY','ANTHROPIC_AUTH_TOKEN','ANTHROPIC_BASE_URL','CLAUDE_CODE_USE_BEDROCK','CLAUDE_CODE_USE_VERTEX','CLAUDE_CODE_USE_FOUNDRY']) delete env[key];
+  }
+  if(adapter==='cursor' && process.env.FACTORY_CURSOR_AUTH!=='api') delete env.CURSOR_API_KEY;
+  return env;
+}
+export async function solveNative(spec, cwd, emit, signal) {
+  if(process.env.FACTORY_TRUST_NATIVE!=='1') throw Error('Native agents have host permissions. Set FACTORY_TRUST_NATIVE=1 only for trusted repositories and clients.');
+  const {cmd,args}=commandFor(spec);
+  return await runProcess(cmd,args,{cwd,env:nativeEnv(spec.adapter),signal,timeoutMs:spec.timeoutMs,onLine:(channel,line)=>{
+    let event;
+    if(channel==='stdout') { try { event=JSON.parse(line); } catch {} }
+    emit('provider.'+channel,event??{text:line});
+    if(event) {
+      const u=usageFrom(spec.adapter,event);
+      if(u) emit('usage',u);
+    }
+  }});
+}
+export function runProcess(cmd,args,{cwd,env,signal,timeoutMs=300000,onLine=()=>{},maxBytes=16*1024*1024}={}) {
+  return new Promise((resolve,reject)=>{
+    if(signal?.aborted) return reject(Error('Cancelled'));
+    const child=spawn(cmd,args,{cwd,env,stdio:['ignore','pipe','pipe'],detached:process.platform!=='win32'});
+    let bytes=0,reason=null,killTimer;
+    function kill(sig){try{if(process.platform!=='win32' && child.pid) process.kill(-child.pid,sig); else child.kill(sig);}catch{}}
+    function stop(why){if(reason)return; reason=why; kill('SIGTERM'); killTimer=setTimeout(()=>kill('SIGKILL'),1500); killTimer.unref();}
+    const timeout=setTimeout(()=>stop('Timeout'),timeoutMs);
+    const abort=()=>stop('Cancelled');
+    signal?.addEventListener('abort',abort,{once:true});
+    for(const channel of ['stdout','stderr']){
+      child[channel].on('data',chunk=>{bytes+=chunk.length;if(bytes>maxBytes)stop('Output limit exceeded');});
+      const lines=createInterface({input:child[channel],crlfDelay:Infinity});
+      lines.on('line',line=>{if(bytes<=maxBytes)onLine(channel,line);});
+    }
+    function cleanup(){clearTimeout(timeout);clearTimeout(killTimer);signal?.removeEventListener('abort',abort);}
+    child.once('error',err=>{cleanup();reject(err);});
+    child.once('close',(code,sig)=>{cleanup(); if(reason)reject(Error(reason));else resolve({code,signal:sig});});
+  });
+}

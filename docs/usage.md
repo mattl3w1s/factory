@@ -1,0 +1,43 @@
+# Running Factory
+
+## Local prerequisites
+
+Install mise and Git, then `mise install`. The Node runtime supplies SQLite, HTTP, test runner and subprocess APIs. For Docker checks, start Docker Desktop or Colima (e.g. `colima start`), then pre-pull the trusted check image. `mise run doctor` checks CLIs, not login status or actual Docker connectivity.
+
+```sh
+mise run start
+# dashboard http://127.0.0.1:7310
+```
+
+A server without --repo always registers the isolated demo fixture. Set --data or FACTORY_DATA to a private directory if desired (default ~/.local/share/factory). Use separate data roots for concurrent server/CLI invocations; v0.1 does not implement cross-process workspace locks. Run one server per data root.
+
+## A managed repository
+
+Commit the desired baseline. Add a trusted project config (or pass --config pointing outside the repo):
+
+```json
+{
+  "name": "example",
+  "policy": {"allow":["src"],"deny":["tests","src/security"]},
+  "checks":[
+    {"id":"test","kind":"docker","image":"node:24.11.0-bookworm-slim","argv":["node","--test"],"timeoutMs":120000}
+  ]
+}
+```
+
+Use an image containing your dependencies and runtime. Container verification runs with no network, read-only source, non-root UID, bounded CPU, memory and process count and writable /tmp. A clean dependency installation is not performed. Prebuild/pull a trusted image; pin by digest for stronger reproducibility. Tests that need writable project directories require a custom check image/workflow. Ensure check commands and assertions actually cover desired behavior. Protect baseline test files with policy; externally held acceptance suites are a follow-up.
+
+```sh
+FACTORY_TRUST_NATIVE=1 node src/cli.mjs serve --repo ~/projects/my-project
+FACTORY_TRUST_NATIVE=1 node src/cli.mjs run --repo ~/projects/my-project --adapter claude --prompt "Fix the parser regression"
+```
+
+No automatic commits, merges or pushes. The server pins HEAD at startup. Restart to choose a different revision. Use a clean source repo and avoid launching simultaneous processes against the same Factory data root.
+
+## Inspecting runs
+
+Dashboard: project/base, prompt submission, solver/model/context/timeout, run history, reported cost/tokens, cancel, raw events with filter, submitted prompt, patch and graph. Activity refreshes every 1.5 seconds. Raw logs may contain sensitive material. The list and metrics cover the latest 200 runs. Cost totals are partial when some runs lack cost data.
+
+Files: ~/.local/share/factory/factory.sqlite; runs/<uuid>/candidate.patch; runs/<uuid>/graph.json. The candidate and verification clones are removed after normal completion. A process crash may leave clones behind. Interrupt status does not guarantee that native descendants have stopped. Review local processes before restarting.
+
+The dashboard is intentionally local-only. Do not expose it through a reverse proxy or port forwarding. It has a loopback host check and per-session POST token, not multi-user authentication.

@@ -1,0 +1,139 @@
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, writeFileSync, readFileSync, lstatSync, existsSync, rmSync } from 'node:fs';
+import { join, resolve, isAbsolute } from 'node:path';
+import { createHash } from 'node:crypto';
+import { providers, solveNative, runProcess } from './adapters.mjs';
+import { indexRepo, contextHint } from './graph.mjs';
+
+const git=(cwd,...args)=>execFileSync('git',['-C',cwd,...args],{encoding:'utf8',maxBuffer:32*1024*1024,env:{...process.env,GIT_CONFIG_NOSYSTEM:'1',GIT_CONFIG_GLOBAL:'/dev/null',GIT_TERMINAL_PROMPT:'0'}});
+const digest=x=>createHash('sha256').update(x).digest('hex');
+const forbidden=['.git','.factory'];
+export function safePath(p){return typeof p==='string'&&p.length>0&&!isAbsolute(p)&&!p.includes('\\')&&!p.includes('\0')&&p.split('/').every(x=>x&&x!=='.'&&x!=='..');}
+const within=(path,prefix)=>path===prefix||path.startsWith(prefix+'/');
+export function checkScope(paths,policy){
+  for(const path of paths){
+    if(!safePath(path)||[...forbidden,...(policy.deny||[])].some(p=>within(path,p))) throw Error('Protected path: '+path);
+    if(policy.allow?.length&&!policy.allow.some(p=>within(path,p))) throw Error('Outside write scope: '+path);
+  }
+}
+export function validateSpec(input,project) {
+  if(typeof input.prompt!=='string'||!input.prompt.trim()||input.prompt.length>50000) throw Error('Prompt must contain 1–50000 characters');
+  if(!providers.includes(input.adapter))throw Error('Invalid adapter');
+  if(input.model!==undefined&&(typeof input.model!=='string'||input.model.length>151))throw Error('Invalid model');
+  const timeoutMs=input.timeoutMs??300000;
+  if(!Number.isInteger(timeoutMs)||timeoutMs<1000||timeoutMs>1800000)throw Error('Timeout must be 1–1800 seconds');
+  if(!Array.isArray(project.checks))throw Error('Project checks must be an array');
+  return {prompt:input.prompt,adapter:input.adapter,model:input.model||'',timeoutMs,context:input.context==='graph'?'graph':'minimal',base:project.base,project:project.name};
+}
+function clone(repo,base,target){
+  git(repo,'clone','--no-local','--no-checkout','--',repo,target);
+  git(target,'-c','core.hooksPath=/dev/null','checkout','--detach',base);
+  git(target,'remote','remove','origin');
+}
+function assertRegularPath(root,path){
+  let current=root;
+  for(const part of path.split('/')){
+    current=join(current,part);
+    if(existsSync(current)&&lstatSync(current).isSymbolicLink())throw Error('Symlink in changed path: '+path);
+  }
+}
+function verifyFile(root,check){
+  if(!safePath(check.path))throw Error('Invalid check path');
+  assertRegularPath(root,check.path);
+  return readFileSync(join(root,check.path),'utf8')===check.equals;
+}
+export async function verifyChecks(root,checks,emit,signal){
+  const outcomes=[];
+  for(const check of checks) {
+    if(signal?.aborted)throw Error('Cancelled');
+    let passed=false,error;
+    emit('check.start',{id:check.id,kind:check.kind});
+    try{
+      if(check.kind==='fileEquals')passed=verifyFile(root,check);
+      else if(check.kind==='docker'){
+        if(typeof check.image!=='string'||!Array.isArray(check.argv)||!check.argv.length||!check.argv.every(x=>typeof x==='string'))throw Error('Invalid docker check');
+        // No host shell, no network, no credentials, read-only source mount.
+        const name='factory-check-'+digest(root+check.id+Date.now()).slice(0,20);
+        const args=['run','--rm','--name',name,'--network','none','--read-only','--cap-drop','ALL','--security-opt','no-new-privileges','--pids-limit','256','--memory','2g','--cpus','2','--user','65534:65534','--tmpfs','/tmp:rw,nosuid,nodev,size=512m','--mount','type=bind,source='+root+',target=/repo,readonly','-w','/repo',check.image,...check.argv];
+        try{
+          const result=await runProcess('docker',args,{signal,timeoutMs:check.timeoutMs||120000,onLine:(channel,line)=>emit('check.output',{id:check.id,channel,line})});
+          passed=result.code===0;
+        }finally{try{execFileSync('docker',['rm','-f',name],{stdio:'ignore',timeout:5000});}catch{}}
+      }else throw Error('Unknown check kind');
+    }catch(e){error=e.message;}
+    outcomes.push({id:check.id,passed,error});emit('check.result',outcomes.at(-1));
+  }
+  return outcomes;
+}
+export class Kernel{
+  constructor(store,project){this.store=store;this.project=project;this.active=new Map();}
+  submit(input){
+    const spec=validateSpec(input,this.project);
+    if(this.active.size>=1)throw Error('One active run at a time in this release');
+    const id=this.store.create(spec),controller=new AbortController();
+    this.active.set(id,controller);
+    const done=this.execute(id,spec,controller.signal).finally(()=>this.active.delete(id));
+    return {id,done};
+  }
+  cancel(id){const controller=this.active.get(id);if(!controller)return false;controller.abort();return true;}
+  async execute(id,spec,signal){
+    const emit=(kind,payload)=>this.store.event(id,kind,payload);
+    const root=join(this.store.root,'runs',id),candidate=join(root,'candidate'),verified=join(root,'verified');
+    mkdirSync(root,{recursive:true,mode:0o700});
+    let result;
+    try{
+      this.store.status(id,'running');
+      const project=this.project, checks=structuredClone(project.checks), policy=structuredClone(project.policy||{});
+      emit('contract.frozen',{base:spec.base,checks:checks.map(c=>({id:c.id,kind:c.kind})),policy,contractHash:digest(JSON.stringify({spec,checks,policy}))});
+      clone(project.repo,spec.base,candidate);
+      const graph=indexRepo(candidate);
+      writeFileSync(join(root,'graph.json'),JSON.stringify(graph,null,2));
+      const hints=spec.context==='graph'?contextHint(graph,spec.prompt):[];
+      const prompt=spec.prompt+'\n\nFactory contract: Work only in this checkout. Return a candidate change; independent checks determine acceptance. Do not alter .factory or protected paths. Do not publish or push changes. '+(policy.allow?.length?'Writable paths: '+policy.allow.join(', ')+'. ':'')+(policy.deny?.length?'Protected paths: '+policy.deny.join(', ')+'. ':'')+(hints.length?'\nOptional file hints: '+hints.join(', '):'');
+      emit('prompt.submitted',{prompt,context:spec.context,hints});
+      if(signal.aborted)throw Error('Cancelled');
+      if(spec.adapter==='mock'){
+        // Intentionally limited deterministic fixture solver, never a generic agent.
+        if(!project.demo)throw Error('Mock solver is available only on the demo fixture');
+        writeFileSync(join(candidate,'answer.txt'),'42\n');emit('mock.write',{path:'answer.txt'});
+      }else{
+        const solved=await solveNative({...spec,prompt},candidate,emit,signal);
+        if(solved.code!==0)throw Error('Solver exited with code '+solved.code);
+      }
+      if(signal.aborted)throw Error('Cancelled');
+      git(candidate,'add','-A','--','.');
+      const paths=git(candidate,'diff','--cached','--no-renames','--name-only','-z',spec.base).split('\0').filter(Boolean);
+      checkScope(paths,policy);
+      for(const p of paths)assertRegularPath(candidate,p);
+      const raw=git(candidate,'diff','--cached','--raw','--no-renames',spec.base);
+      if(/(?:^| )160000(?: |$)|(?:^| )120000(?: |$)/m.test(raw))throw Error('Symlink/submodule changes require manual review');
+      const patch=git(candidate,'diff','--cached','--binary','--no-ext-diff','--no-renames',spec.base);
+      if(Buffer.byteLength(patch)>4*1024*1024)throw Error('Patch exceeds 4 MiB');
+      writeFileSync(join(root,'candidate.patch'),patch);
+      emit('candidate.patch',{paths,sha256:digest(patch),bytes:Buffer.byteLength(patch)});
+      if(!patch){result={reason:'No code changes',paths};this.store.status(id,'no_change',result);return result;}
+      this.store.status(id,'verifying');
+      clone(project.repo,spec.base,verified);
+      git(verified,'apply','--index',join(root,'candidate.patch'));
+      const actual=git(verified,'diff','--cached','--name-only','--no-renames','-z',spec.base).split('\0').filter(Boolean);
+      checkScope(actual,policy);
+      const outcomes=await verifyChecks(verified,checks,emit,signal);
+      if(signal.aborted)throw Error('Cancelled');
+      result={base:spec.base,paths,checks:outcomes,patch:join(root,'candidate.patch'),sha256:digest(patch)};
+      this.store.status(id,!outcomes.length?'unverified':outcomes.every(c=>c.passed)?'verified':'failed',result);
+      return result;
+    }catch(e){result={error:e.message};this.store.status(id,signal.aborted?'cancelled':'failed',result);return result;}
+    finally{
+      // Keep evidence and patch, but remove duplicated working trees.
+      for(const dir of [candidate,verified]){try{rmSync(dir,{recursive:true,force:true});}catch{}}
+    }
+  }
+}
+export function loadProject(repo,configPath) {
+  repo=resolve(repo);
+  const config=JSON.parse(readFileSync(configPath||join(repo,'.factory','project.json'),'utf8'));
+  if(!Array.isArray(config.checks)||config.checks.some(c=>!c.id||!['fileEquals','docker'].includes(c.kind)))throw Error('Invalid checks');
+  if(new Set(config.checks.map(c=>c.id)).size!==config.checks.length)throw Error('Duplicate check IDs');
+  for(const p of [...(config.policy?.allow||[]),...(config.policy?.deny||[])])if(!safePath(p))throw Error('Invalid policy path');
+  return {...config,repo,base:git(repo,'rev-parse','HEAD').trim(),demo:false,name:config.name||repo.split('/').at(-1)};
+}
