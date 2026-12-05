@@ -54,7 +54,7 @@ export async function verifyChecks(root,checks,emit,signal){
         if(typeof check.image!=='string'||!Array.isArray(check.argv)||!check.argv.length||!check.argv.every(x=>typeof x==='string'))throw Error('Invalid docker check');
         // No host shell, no network, no credentials, read-only source mount.
         const name='factory-check-'+digest(root+check.id+Date.now()).slice(0,20);
-        const args=['run','--rm','--name',name,'--network','none','--read-only','--cap-drop','ALL','--security-opt','no-new-privileges','--pids-limit','256','--memory','2g','--cpus','2','--user','65534:65534','--tmpfs','/tmp:rw,nosuid,nodev,size=512m','--mount','type=bind,source='+root+',target=/repo,readonly','-w','/repo',check.image,...check.argv];
+        const args=['run','--rm','--pull','never','--name',name,'--network','none','--read-only','--cap-drop','ALL','--security-opt','no-new-privileges','--pids-limit','256','--memory','2g','--cpus','2','--user','65534:65534','--tmpfs','/tmp:rw,nosuid,nodev,size=512m','--mount','type=bind,source='+root+',target=/repo,readonly','-w','/repo',check.image,...check.argv];
         try{
           const result=await runProcess('docker',args,{signal,timeoutMs:check.timeoutMs||120000,onLine:(channel,line)=>emit('check.output',{id:check.id,channel,line})});
           passed=result.code===0;
@@ -84,7 +84,9 @@ export class Kernel{
     try{
       this.store.status(id,'running');
       const project=this.project, checks=structuredClone(project.checks), policy=structuredClone(project.policy||{});
-      emit('contract.frozen',{base:spec.base,checks:checks.map(c=>({id:c.id,kind:c.kind})),policy,contractHash:digest(JSON.stringify({spec,checks,policy}))});
+      const contract=JSON.stringify({spec,checks,policy},null,2);
+      writeFileSync(join(root,'contract.json'),contract,{mode:0o600});
+      emit('contract.frozen',{base:spec.base,checks:checks.map(c=>({id:c.id,kind:c.kind})),policy,contractHash:digest(contract)});
       clone(project.repo,spec.base,candidate);
       const graph=indexRepo(candidate);
       writeFileSync(join(root,'graph.json'),JSON.stringify(graph,null,2));
@@ -106,7 +108,7 @@ export class Kernel{
       checkScope(paths,policy);
       for(const p of paths)assertRegularPath(candidate,p);
       const raw=git(candidate,'diff','--cached','--raw','--no-renames',spec.base);
-      if(/(?:^| )160000(?: |$)|(?:^| )120000(?: |$)/m.test(raw))throw Error('Symlink/submodule changes require manual review');
+      if(/(?:^:| )(?:160000|120000)(?: |$)/m.test(raw))throw Error('Symlink/submodule changes require manual review');
       const patch=git(candidate,'diff','--cached','--binary','--no-ext-diff','--no-renames',spec.base);
       if(Buffer.byteLength(patch)>4*1024*1024)throw Error('Patch exceeds 4 MiB');
       writeFileSync(join(root,'candidate.patch'),patch);

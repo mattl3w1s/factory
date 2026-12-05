@@ -16,7 +16,8 @@ export function createDashboard(kernel,{port=7310}={}){
       res.end(type.startsWith('application/json')?JSON.stringify(body):body);
     };
     try{
-      const validHosts=new Set(['127.0.0.1:'+port,'localhost:'+port]);
+      const actualPort=server.address()?.port??port;
+      const validHosts=new Set(['127.0.0.1:'+actualPort,'localhost:'+actualPort]);
       if(!validHosts.has(req.headers.host))return send(403,{error:'Invalid host'});
       if(req.headers.origin && req.headers.origin!=='http://'+req.headers.host)return send(403,{error:'Invalid origin'});
       const url=new URL(req.url,'http://127.0.0.1:'+port);

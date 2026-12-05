@@ -1,0 +1,35 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync,rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { once } from 'node:events';
+import { Store } from '../src/store.mjs';
+import { Kernel } from '../src/kernel.mjs';
+import { demoProject } from '../src/demo.mjs';
+import { createDashboard } from '../src/server.mjs';
+
+test('loopback dashboard submits and observes a verified demo run',async t=>{
+  const root=mkdtempSync(join(tmpdir(),'factory-dashboard-'));
+  const store=new Store(root);
+  const kernel=new Kernel(store,demoProject(root));
+  const server=createDashboard(kernel,{port:0});
+  server.listen(0,'127.0.0.1');await once(server,'listening');
+  t.after(async()=>{await new Promise(resolve=>server.close(resolve));store.close();rmSync(root,{recursive:true,force:true});});
+  const url='http://127.0.0.1:'+server.address().port;
+  const body=JSON.stringify({adapter:'mock',prompt:'Set answer.txt to 42'});
+  const headers={'Content-Type':'application/json'};
+  const rejected=await fetch(url+'/api/runs',{method:'POST',headers,body});
+  assert.equal(rejected.status,403);
+  const html=await (await fetch(url)).text();
+  const token=html.match(/name="factory-token" content="([a-f0-9]+)"/)[1];
+  const result=await fetch(url+'/api/runs',{method:'POST',headers:{...headers,'X-Factory-Token':token},body});
+  assert.equal(result.status,202);
+  const {id}=await result.json();
+  for(let i=0;i<50&&store.get(id).status!=='verified';i++)await new Promise(r=>setTimeout(r,20));
+  assert.equal(store.get(id).status,'verified');
+  const events=await (await fetch(url+'/api/runs/'+id+'/events')).json();
+  assert.ok(events.some(e=>e.kind==='prompt.submitted'));
+  const patch=await (await fetch(url+'/api/runs/'+id+'/patch')).text();
+  assert.match(patch,/\+42/);
+});
