@@ -14,6 +14,8 @@ if(!action||action==='help'||action==='--help'){
   read PATH [--start 1 --lines 80]   line-numbered live source
   neighbors PATH [--depth 2 --direction both]
   expand PATH|DIR|* [--depth 1]      broaden working set
+  check [ID|*]                       run configured checks on the full candidate
+  check-log LOG_ID [--start 1]       retrieve bounded diagnostic output
   evidence [query]                   proposed claims with freshness
   remember PATH STATEMENT [--kind finding|decision|invariant|constraint|observation]
   link FROM RELATION TO              relate two claims (supports, contradicts, supersedes, depends_on, related_to)
@@ -30,6 +32,8 @@ Read/search outside the focus freely; native tools remain available.`);
     if(action==='remember')args.statement=rest.join(' ');
     if(action==='link'){args.from=first;args.relation=rest[0];args.to=rest[1];}
     if(!process.env.FACTORY_CONTEXT_SESSION)throw Error('No active context session; launch Factory with context mode tools');
-    console.log(JSON.stringify(invokeContext(process.env.FACTORY_CONTEXT_SESSION,action,args),null,2));
+    const session=process.env.FACTORY_CONTEXT_SESSION;
+    const result=action==='check'?await (await import('./context-check.mjs')).invokeContextCheck(session,args.query):invokeContext(session,action,args);
+    console.log(JSON.stringify(result));
   }catch(e){console.error(e.message);process.exitCode=1;}
 }

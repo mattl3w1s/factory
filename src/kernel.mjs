@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import { providers, solveNative, runProcess } from './adapters.mjs';
 import { indexRepo, contextHint, focusPlan } from './graph.mjs';
 import { initializeContext, invokeContext } from './context.mjs';
+import { syncProjection } from './projection.mjs';
 import { fileURLToPath } from 'node:url';
 
 const git=(cwd,...args)=>execFileSync('git',['-C',cwd,...args],{encoding:'utf8',maxBuffer:32*1024*1024,env:{...process.env,GIT_CONFIG_NOSYSTEM:'1',GIT_CONFIG_GLOBAL:'/dev/null',GIT_TERMINAL_PROMPT:'0'}});
@@ -26,8 +27,10 @@ export function validateSpec(input,project) {
   if(!Number.isInteger(timeoutMs)||timeoutMs<1000||timeoutMs>1800000)throw Error('Timeout must be 1–1800 seconds');
   if(!Array.isArray(project.checks))throw Error('Project checks must be an array');
   const context=input.context??'minimal';
-  if(!['minimal','graph','focused','tools'].includes(context))throw Error('Invalid context mode');
-  return {prompt:input.prompt,adapter:input.adapter,model:input.model||'',timeoutMs,context,base:project.base,project:project.name};
+  if(!['minimal','graph','focused','tools','projected'].includes(context))throw Error('Invalid context mode');
+  const focusLimit=input.focusLimit??8;
+  if(!Number.isInteger(focusLimit)||focusLimit<1||focusLimit>100)throw Error('Focus limit must be 1–100');
+  return {prompt:input.prompt,adapter:input.adapter,model:input.model||'',timeoutMs,context,focusLimit,base:project.base,project:project.name};
 }
 function clone(repo,base,target){
   git(repo,'clone','--no-local','--no-checkout','--',repo,target);
@@ -94,8 +97,12 @@ export class Kernel{
       clone(project.repo,spec.base,candidate);
       const graph=indexRepo(candidate);
       writeFileSync(join(root,'graph.json'),JSON.stringify(graph,null,2));
-      const focus=['focused','tools'].includes(spec.context)?focusPlan(graph,spec.prompt):null;
-      const contextSession=spec.context==='tools'?initializeContext({repo:candidate,runRoot:root,dataRoot:this.store.root,id,sourceRepo:project.repo,base:spec.base,graph,focus}):null;
+      const view=spec.context==='projected'?join(root,'view'):undefined;
+      const focus=['focused','tools','projected'].includes(spec.context)?focusPlan(graph,spec.prompt,{maxFiles:spec.focusLimit}):null;
+      if(view)for(const path of ['AGENTS.md','CLAUDE.md'])if(graph.nodes.some(n=>n.path===path)&&!focus.files.some(f=>f.path===path))focus.files.push({path,reason:'repository-instructions'});
+      const contextSession=['tools','projected'].includes(spec.context)?initializeContext({repo:candidate,runRoot:root,dataRoot:this.store.root,id,sourceRepo:project.repo,base:spec.base,graph,focus,view,checks}):null;
+      const workspace=view||candidate;
+      if(view)emit('projection.initial',{visible:focus.files.length,indexed:graph.nodes.length});
       const hints=spec.context==='graph'?contextHint(graph,spec.prompt):[];
       if(focus)emit('context.focus',focus);
       let prompt=spec.prompt+'\n\nFactory contract: Work only in this checkout. Return a candidate change; independent checks determine acceptance. Do not alter .factory or protected paths. Do not publish or push changes. '+(policy.allow?.length?'Writable paths: '+policy.allow.join(', ')+'. ':'')+(policy.deny?.length?'Protected paths: '+policy.deny.join(', ')+'. ':'')+(hints.length?'\nOptional file hints: '+hints.join(', '):'')+(focus?.files.length?'\nSuggested initial working set (for efficiency, not a restriction): '+focus.files.map(f=>f.path).join(', ')+'. Start here when relevant; read or search elsewhere whenever necessary. Avoid unrelated exploration, but do not sacrifice correctness to remain in this set. No additional approval is required to expand your search.':'');
@@ -104,18 +111,21 @@ export class Kernel{
         const shellQuote=s=>"'"+s.replaceAll("'","'\\''")+"'";
         prompt+='\nOptional context toolkit: '+shellQuote(process.execPath)+' '+shellQuote(cli)+' help. Use focus, files, search, refs, symbols, read, neighbors, expand and evidence as useful. Searches default to the initial working set; --all or expand broadens immediately. Native tools remain available. Evidence records are proposed claims, not verified facts. '+(spec.adapter==='pi'?'A factory_context tool is also registered.':'');
       }
+      if(view)prompt+='\nProjected workspace: edit files in your current directory, which contains only a focused subset of the repository. Use context files/search --all to locate hidden files, read to inspect them, expand PATH to reveal files before editing, or expand * to reveal all regular files. Use context check for full-candidate feedback; missing files or dependencies in your current directory are not project defects. Do not directly edit the separate candidate. No approval is required to expand. This is for focus, not security.';
       emit('prompt.submitted',{prompt,context:spec.context,hints,focus,bytes:Buffer.byteLength(prompt)});
       if(signal.aborted)throw Error('Cancelled');
       if(spec.adapter==='mock'){
         // Intentionally limited deterministic fixture solver, never a generic agent.
         if(!project.demo)throw Error('Mock solver is available only on the demo fixture');
         if(contextSession)invokeContext(contextSession,'read',{path:'answer.txt',lines:1});
-        writeFileSync(join(candidate,'answer.txt'),'42\n');emit('mock.write',{path:'answer.txt'});
+        if(view)invokeContext(contextSession,'expand',{path:'answer.txt'});
+        writeFileSync(join(workspace,'answer.txt'),'42\n');emit('mock.write',{path:'answer.txt'});
       }else{
-        const solved=await solveNative({...spec,prompt,contextSession},candidate,emit,signal);
+        const solved=await solveNative({...spec,prompt,contextSession},workspace,emit,signal);
         if(solved.code!==0)throw Error('Solver exited with code '+solved.code);
       }
       if(signal.aborted)throw Error('Cancelled');
+      if(view)emit('projection.sync',syncProjection({repo:candidate,runRoot:root,view}));
       git(candidate,'add','-A','--','.');
       const paths=git(candidate,'diff','--cached','--no-renames','--name-only','-z',spec.base).split('\0').filter(Boolean);
       checkScope(paths,policy);
@@ -140,7 +150,7 @@ export class Kernel{
     }catch(e){result={error:e.message};this.store.status(id,signal.aborted?'cancelled':'failed',result);return result;}
     finally{
       // Keep evidence and patch, but remove duplicated working trees.
-      for(const dir of [candidate,verified]){try{rmSync(dir,{recursive:true,force:true});}catch{}}
+      for(const dir of [candidate,verified,join(root,'view')]){try{rmSync(dir,{recursive:true,force:true});}catch{}}
     }
   }
 }

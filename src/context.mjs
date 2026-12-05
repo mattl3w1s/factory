@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
 import { indexRepo } from './graph.mjs';
 import { Store } from './store.mjs';
+import { initializeProjection,syncProjection,expandProjection } from './projection.mjs';
 
 const hash = value => createHash('sha256').update(value).digest('hex');
 const order = (a,b) => a < b ? -1 : a > b ? 1 : 0;
@@ -160,11 +161,11 @@ function openDb(path){
   db.exec('PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000;');
   return db;
 }
-export function initializeContext({repo,runRoot,dataRoot,id,sourceRepo,base,graph,focus}){
+export function initializeContext({repo,runRoot,dataRoot,id,sourceRepo,base,graph,focus,view,checks=[]}){
   const knowledgeRoot=join(dataRoot,'knowledge');
   mkdirSync(knowledgeRoot,{recursive:true,mode:0o700});
   const projectKey=hash(realpathSync(sourceRepo));
-  const metadata={repo,runRoot,dataRoot,id,base,projectKey,knowledgeRoot};
+  const metadata={repo,runRoot,dataRoot,id,base,projectKey,knowledgeRoot,view,checks};
   writeFileSync(join(runRoot,'context-session.json'),JSON.stringify(metadata),{mode:0o600});
   writeFileSync(join(runRoot,'context-graph.json'),JSON.stringify(graph));
   const db=openDb(join(runRoot,'context.sqlite'));
@@ -172,6 +173,7 @@ export function initializeContext({repo,runRoot,dataRoot,id,sourceRepo,base,grap
     db.exec('CREATE TABLE IF NOT EXISTS focus(path TEXT PRIMARY KEY);');
     for(const {path} of focus?.files||[])db.prepare('INSERT OR IGNORE INTO focus VALUES(?)').run(path);
   }finally{db.close();}
+  if(view)initializeProjection(metadata,(focus?.files||[]).map(f=>f.path));
   return join(runRoot,'context-session.json');
 }
 export function contextOperation(meta,action,args={}){
@@ -179,17 +181,26 @@ export function contextOperation(meta,action,args={}){
   const db=openDb(join(meta.runRoot,'context.sqlite'));
   let knowledge;
   try{
+    const synced=syncProjection(meta);
+    if(synced&&(synced.changed.length||synced.refreshed.length)){const store=new Store(meta.dataRoot);try{store.event(meta.id,'projection.sync',synced);}finally{store.close();}}
     const graph=JSON.parse(readFileSync(join(meta.runRoot,'context-graph.json'),'utf8'));
     const all=livePaths(repo);
     const focused=db.prepare('SELECT path FROM focus ORDER BY path').all().map(x=>x.path).filter(p=>all.includes(p));
     db.exec('CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY,value TEXT NOT NULL);');
-    const unrestricted=!focused.length||db.prepare("SELECT value FROM settings WHERE key='scope'").get()?.value==='all';
+    const unrestricted=(!meta.view&&!focused.length)||db.prepare("SELECT value FROM settings WHERE key='scope'").get()?.value==='all';
     const selected=args.all||unrestricted?all:focused;
     const scope=args.all||unrestricted?'all':'focused';
     const limit=int(args.limit,30,1,100);
     const depth=int(args.depth,1,1,4);
     switch(action){
-      case 'focus':return {files:focused,total:all.length,defaultScope:unrestricted?'all':'focused',expandable:true};
+      case 'focus':return {files:focused.slice(0,limit),focusSize:focused.length,total:all.length,defaultScope:unrestricted?'all':'focused',expandable:true,projected:!!meta.view,truncated:focused.length>limit};
+      case 'check-log':{
+        const id=required(args.query,'log ID');
+        if(!/^[a-f0-9-]{36}$/.test(id))throw Error('Invalid log ID');
+        const rows=JSON.parse(readFileSync(join(meta.runRoot,'feedback-'+id+'.json'),'utf8'));
+        const start=int(args.start,1,1,1000000);
+        return {totalLines:rows.length,start,lines:rows.slice(start-1,start-1+limit).map(r=>({...r,line:r.line.slice(0,400)})),truncated:start-1+limit<rows.length};
+      }
       case 'files':{
         const q=String(args.query||'').toLowerCase();
         const matches=selected.filter(p=>p.toLowerCase().includes(q));
@@ -217,15 +228,17 @@ export function contextOperation(meta,action,args={}){
         const matches=target==='*'?all:all.filter(p=>p===prefix||p.startsWith(prefix+'/'));
         if(!matches.length)throw Error('No matching files; try files with all=true');
         if(unrestricted||target==='*'){
+          const projection=expandProjection(meta,all);
           db.prepare("INSERT OR REPLACE INTO settings VALUES('scope','all')").run();
-          return {added:unrestricted?0:all.length-focused.length,focusSize:all.length,eligible:all.length,defaultScope:'all',preview:all.slice(0,limit)};
+          return {added:unrestricted?0:all.length-focused.length,focusSize:all.length,eligible:all.length,defaultScope:'all',preview:all.slice(0,limit),projection};
         }
         const linked=graph.nodes.some(n=>n.path===target)?neighbors(graph,target,{depth,limit}).matches.map(n=>n.path):[];
         const expanded=[...new Set([...matches,...linked])].filter(p=>all.includes(p));
+        const projection=expandProjection(meta,expanded);
         db.exec('BEGIN IMMEDIATE');
         try{for(const path of expanded)db.prepare('INSERT OR IGNORE INTO focus VALUES(?)').run(path);db.exec('COMMIT');}catch(e){db.exec('ROLLBACK');throw e;}
         const n=db.prepare('SELECT count(*) AS n FROM focus').get().n;
-        return {added:expanded.filter(p=>!focused.includes(p)).length,focusSize:n,eligible:all.length,preview:expanded.slice(0,limit)};
+        return {added:expanded.filter(p=>!focused.includes(p)).length,focusSize:n,eligible:all.length,preview:expanded.slice(0,limit),projection};
       }
       case 'evidence':
       case 'remember':
@@ -275,6 +288,6 @@ export function invokeContext(sessionPath,action,args={}){
   catch(e){error=e.message;throw e;}
   finally{
     const store=new Store(meta.dataRoot);
-    try{store.event(meta.id,'context.tool',{action,args,ms:Math.round(performance.now()-start),resultBytes:result?Buffer.byteLength(JSON.stringify(result)):0,scope:result?.scope??null,returned:result?.matches?.length??result?.lines?.length??null,truncated:result?.truncated??null,error:error??null});}finally{store.close();}
+    try{store.event(meta.id,'context.tool',{action,args,ms:Math.round(performance.now()-start),resultBytes:result?Buffer.byteLength(JSON.stringify(result)):0,scope:result?.scope??null,returned:result?.matches?.length??result?.lines?.length??null,returnedPaths:[...new Set([...(result?.matches||[]).map(m=>typeof m==='string'?m:m.path),...(result?.path?[result.path]:[]),...(result?.excerpt?.path?[result.excerpt.path]:[])].filter(Boolean))],truncated:result?.truncated??null,error:error??null});}finally{store.close();}
   }
 }

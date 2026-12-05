@@ -8,7 +8,7 @@ export default function(pi: ExtensionAPI) {
   pi.registerTool({
     name:"factory_context",
     label:"Factory context",
-    description:"Optional task-aware code navigation: focus, files, search, refs (lexical), symbols (declarations), symbol (exact name excerpt), tests (candidate tests), read, neighbors (snapshot imports), expand, evidence, remember, link, links. Search defaults to working set; all=true searches the whole repository. Direct reads unrestricted within repo. Use native tools whenever more appropriate.",
+    description:"Optional task-aware code navigation; check runs configured checks on the full candidate; check-log retrieves diagnostic output: focus, files, search, refs (lexical), symbols (declarations), symbol (exact name excerpt), tests (candidate tests), read, neighbors (snapshot imports), expand, evidence, remember, link, links. Search defaults to working set; all=true searches the whole repository. Direct reads unrestricted within repo. Use native tools whenever more appropriate.",
     parameters:Type.Object({
       action:Type.String(),query:Type.Optional(Type.String()),path:Type.Optional(Type.String()),
       all:Type.Optional(Type.Boolean()),limit:Type.Optional(Type.Integer()),start:Type.Optional(Type.Integer()),
@@ -18,7 +18,7 @@ export default function(pi: ExtensionAPI) {
     async execute(_id,params,signal){
       if(signal?.aborted)throw Error("Cancelled");
       const {action,...args}=params;
-      const result=invokeContext(session,action,args);
+      const result=action==='check'?await (await import('../src/context-check.mjs')).invokeContextCheck(session,args.query,signal):invokeContext(session,action,args);
       return {content:[{type:"text",text:JSON.stringify(result)}],details:{}};
     }
   });
