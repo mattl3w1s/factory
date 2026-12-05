@@ -29,3 +29,17 @@ test('conflicting candidate and view edits are not silently overwritten',t=>{
   assert.throws(()=>syncProjection(m),/Both workspaces changed/);
   assert.equal(readFileSync(join(m.repo,'a.txt'),'utf8'),'outside');
 });
+
+import { Store } from '../src/store.mjs';
+import { Kernel } from '../src/kernel.mjs';
+import { demoProject } from '../src/demo.mjs';
+test('projected mock run verifies independently',async t=>{
+ const root=mkdtempSync(join(tmpdir(),'factory-projected-run-')),store=new Store(root);
+ t.after(()=>{store.close();rmSync(root,{recursive:true,force:true});});
+ const project=demoProject(root),kernel=new Kernel(store,project);
+ const {id,done}=kernel.submit({adapter:'mock',prompt:'Set answer.txt to 42',context:'projected',focusLimit:1});
+ await done;
+ assert.equal(store.get(id).status,'verified',JSON.stringify(store.get(id).result));
+ assert.equal(readFileSync(join(project.repo,'answer.txt'),'utf8'),'0\n');
+ assert.ok(store.events(id).some(e=>e.kind==='projection.sync'));
+});

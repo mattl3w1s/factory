@@ -7,15 +7,16 @@ export async function benchmark(kernel,{tasks,variants,repeats=1}){
     for(const task of tasks){
       for(const variant of (repeat%2?[...variants].reverse():variants)){
         const start=Date.now();
-        const {id,done}=kernel.submit({prompt:task.prompt,adapter:variant.adapter,model:variant.model,context:variant.context,timeoutMs:variant.timeoutMs});
+        const {id,done}=kernel.submit({prompt:task.prompt,adapter:variant.adapter,model:variant.model,context:variant.context,focusLimit:variant.focusLimit,timeoutMs:variant.timeoutMs});
         await done;
         const run=kernel.store.get(id);
         const events=[];let after=0;
         for(;;){const batch=kernel.store.events(id,after);if(!batch.length)break;events.push(...batch);after=batch.at(-1).seq;}
         const focus=events.find(e=>e.kind==='context.focus')?.payload??null;
         const contextEvents=events.filter(e=>e.kind==='context.tool').map(e=>e.payload);
-        const contextMetrics={calls:contextEvents.length,expansions:contextEvents.filter(e=>e.action==='expand'&&!e.error).length,queryMs:contextEvents.reduce((s,e)=>s+e.ms,0),resultBytes:contextEvents.reduce((s,e)=>s+e.resultBytes,0),promptBytes:events.find(e=>e.kind==='prompt.submitted')?.payload.bytes??null};
-        trials.push({task:task.id,variant:variant.id,repeat,id,status:run.status,usage:run.usage,ms:Date.now()-start,base:run.spec.base,context:run.spec.context,focus,contextMetrics});
+        const returnedPaths=contextEvents.flatMap(e=>e.returnedPaths||[]);
+        const contextMetrics={uniqueReturnedPaths:new Set(returnedPaths).size,repeatedReturnedPaths:returnedPaths.length-new Set(returnedPaths).size,initialProjection:events.find(e=>e.kind==='projection.initial')?.payload??null,calls:contextEvents.length,expansions:contextEvents.filter(e=>e.action==='expand'&&!e.error).length,queryMs:contextEvents.reduce((s,e)=>s+e.ms,0),resultBytes:contextEvents.reduce((s,e)=>s+e.resultBytes,0),promptBytes:events.find(e=>e.kind==='prompt.submitted')?.payload.bytes??null};
+        trials.push({task:task.id,variant:variant.id,repeat,id,status:run.status,usage:run.usage,ms:Date.now()-start,base:run.spec.base,context:run.spec.context,focusLimit:run.spec.focusLimit,focus,contextMetrics});
       }
     }
   }

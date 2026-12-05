@@ -57,8 +57,9 @@ function renderPrompt(){
 function renderContext(){
   const focus=events.find(e=>e.kind==='context.focus')?.payload;
   const calls=events.filter(e=>e.kind==='context.tool').map(e=>e.payload);
-  const metrics={calls:calls.length,expansions:calls.filter(c=>c.action==='expand'&&!c.error).length,queryMs:calls.reduce((s,c)=>s+c.ms,0),resultBytes:calls.reduce((s,c)=>s+c.resultBytes,0)};
-  text('artifact',JSON.stringify({note:'Only Factory context tool calls are counted. Native tool reads are not included.',initialFocus:focus??null,metrics,calls},null,2));
+  const returnedPaths=calls.flatMap(c=>c.returnedPaths||[]);
+  const metrics={uniqueReturnedPaths:new Set(returnedPaths).size,repeatedReturnedPaths:returnedPaths.length-new Set(returnedPaths).size,calls:calls.length,expansions:calls.filter(c=>c.action==='expand'&&!c.error).length,queryMs:calls.reduce((s,c)=>s+c.ms,0),resultBytes:calls.reduce((s,c)=>s+c.resultBytes,0)};
+  text('artifact',JSON.stringify({note:'Only Factory context tool calls are counted. Native tool reads are not included.',initialFocus:focus??null,projection:events.filter(e=>e.kind.startsWith('projection.')).map(e=>e.payload),metrics,calls},null,2));
 }
 async function showView(v){
   view=v;
@@ -84,7 +85,7 @@ async function refresh(){
 $('task').addEventListener('submit',async e=>{
   e.preventDefault();text('notice','Submitting…');
   try{
-    const result=await api('/api/runs',{prompt:$('prompt').value,adapter:$('adapter').value,model:$('model').value,context:$('context').value,timeoutMs:Number($('timeout').value)*1000});
+    const result=await api('/api/runs',{prompt:$('prompt').value,adapter:$('adapter').value,model:$('model').value,context:$('context').value,focusLimit:Number($('focus-limit').value),timeoutMs:Number($('timeout').value)*1000});
     text('notice','Run submitted');runs=await api('/api/runs');await select(result.id);
   }catch(e){text('notice',e.message);}
 });

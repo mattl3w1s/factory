@@ -85,3 +85,17 @@ test('typed evidence and directed relationships are proposed',t=>{
   assert.equal(f.call('evidence',{kind:'invariant'}).matches[0].id,b.id);
   assert.throws(()=>f.call('link',{from:a.id,to:'missing',relation:'depends_on'}));
 });
+
+test('projected context expands actual view, syncs edits and keeps initial discovery narrow',t=>{
+ const f=fixture(t),runRoot=join(f.root,'projected');mkdirSync(runRoot);
+ const view=join(runRoot,'view'),id=f.store.create({prompt:'projected'});
+ const session=initializeContext({...f.meta,runRoot,id,view});
+ const call=(action,args)=>invokeContext(session,action,args);
+ assert.equal(call('files',{}).total,1);
+ assert.equal(call('files',{all:true}).total,3);
+ assert.equal(call('read',{path:'unrelated.py',lines:1}).lines[0].text,'def pay_other():');
+ assert.equal(call('expand',{path:'unrelated.py'}).projection.added,1);
+ assert.equal(call('files',{}).total,2);
+ writeFileSync(join(view,'unrelated.py'),'def changed():\n    return 1\n');
+ assert.equal(call('read',{path:'unrelated.py',lines:1}).lines[0].text,'def changed():');
+});
