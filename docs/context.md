@@ -44,6 +44,27 @@ Knowledge records are stored in a local per-source-repository SQLite database ke
 
 Every context operation emits a context.tool event with parameters, scope, duration, bounded response bytes, result count and error/truncation information. The dashboard Context activity tab shows the initial focus and aggregate calls, expansions, query time and bytes. Benchmark reports capture these metrics plus assembled prompt bytes. This measures Factory tool activity, not all native reads or internal provider tokens. Unknown native activity is not zero. Compare end-to-end verified success, latency and cost, not simply how many graph calls were made.
 
+## Information exposure as an experimental axis
+
+Trust and attention are separate. A trusted agent may benefit from genuinely narrower discovery and retrieved context, not just a shorter opening prompt. Minimize unnecessary information access subject to reliable task completion. Do not assume that prompting an agent to ignore unrelated files is sufficient, or that unrestricted discovery is always optimal.
+
+Evaluate progressively stronger focus treatments, independently of solver choice:
+
+| Treatment | Default discovery and retrieval | Expansion |
+|---|---|---|
+| Unrestricted control | Ordinary native tools | Already broad |
+| Hints | Ordinary tools, suggested seeds | Already broad |
+| Scoped-first | Search/list/reference tools default to the working set; compact results | Explicit all-repository search or direct read |
+| Focused view | Optional solver-visible file/catalog projection; unrelated files absent from routine discovery | Materialize or reveal requested paths/subtrees on demand |
+
+The focused view is a proposed experiment, not implemented. It is an attention boundary, not a security guarantee. Keep a complete baseline and verification checkout, and do not remove dependencies from the build/test environment merely to reduce model-visible information. A logical projection through tools is preferable initially; physical sparse workspaces are worth testing only if native discovery repeatedly defeats focus. Preserve a clean unrestricted control and use the same oracle for every treatment.
+
+Prefer short, precise symbol/range results to entire files, search hits with bounded previews to raw output, and deterministic filtering of repeated or irrelevant logs. Preserve full evidence as artifacts retrievable on demand. Mandatory invariants and relevant contracts must survive narrowing. Allow one-step widening without approval, restarting the agent, or an extra supervisor model call. The model can choose broad context when the task calls for it; log the choice and expansion cost. Do not make a mandatory justification prompt a prerequisite to reading.
+
+For delegation, start children with the objective, relevant interfaces and invariants, a small working set, and expected artifact, not the parent's complete transcript. Give read and search tools the same inexpensive expansion path. Use independent integration checks to catch cross-boundary omissions.
+
+Evaluate on local and nonlocal tasks: held-out verified success rate, total cost per correct outcome, observed unique and repeated file reads, retrieved bytes/tokens (actual tokens when available), scope expansions, unnecessary context, and latency. Include misleading seeds and dependencies outside the initial scope. Report missing native telemetry as unknown. Adopt stronger narrowing only if it improves efficiency without a meaningful correctness regression; relax or retire it when a model or task class performs better unrestricted.
+
 ## Next experiments
 
 1. Compare minimal, focused and tools profiles on real tasks, including tasks with misleading locality and nonlocal invariants. Retire techniques that do not improve verified outcomes.
