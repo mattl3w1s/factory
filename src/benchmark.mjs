@@ -10,7 +10,8 @@ export async function benchmark(kernel,{tasks,variants,repeats=1}){
         const {id,done}=kernel.submit({prompt:task.prompt,adapter:variant.adapter,model:variant.model,context:variant.context,timeoutMs:variant.timeoutMs});
         await done;
         const run=kernel.store.get(id);
-        trials.push({task:task.id,variant:variant.id,repeat,id,status:run.status,usage:run.usage,ms:Date.now()-start,base:run.spec.base});
+        const focus=kernel.store.events(id).find(e=>e.kind==='context.focus')?.payload??null;
+        trials.push({task:task.id,variant:variant.id,repeat,id,status:run.status,usage:run.usage,ms:Date.now()-start,base:run.spec.base,context:run.spec.context,focus});
       }
     }
   }

@@ -1,6 +1,6 @@
 # Factory
 
-Local, evidence-driven software engineering. **Deterministic acceptance; freedom of search.** Factory owns execution contracts, evidence, authorization policy and verification. Agents remain replaceable solvers.
+Local, evidence-driven software engineering. **Deterministic acceptance; freedom of search.** Factory owns execution contracts, evidence, candidate admission and verification. Context narrowing is a productivity optimization, not an access-control system. Agents remain replaceable solvers.
 
 ## Start in two minutes
 
@@ -29,7 +29,7 @@ For a trusted repo with an approved `.factory/project.json` configuration:
 FACTORY_TRUST_NATIVE=1 node src/cli.mjs serve --repo "$PWD"
 ```
 
-Select Pi, Claude Code or Cursor in the dashboard. This is a **trusted local preview**, not a secure agent sandbox. Read [the threat model](docs/security.md) before enabling native agents. The default is no native execution. Never use a repo containing untrusted instructions or a host with secrets you cannot expose to these clients.
+Select Pi, Claude Code or Cursor in the dashboard. Native clients run as your local account; the opt-in acknowledges that this is not security containment. The focus is productive engineering rather than hard sandboxing. Choose Minimal, Graph hints or Focused working set as a context strategy. All three allow the solver to explore the repository freely. See [context and focus](docs/context.md) and [execution assumptions](docs/security.md).
 
 Factory pins the repository HEAD when it starts and uses independent local clones. Commit the baseline before starting. Dirty/untracked source files are not included. Changes are never automatically merged or pushed. Inspect the patch and apply manually from the intended base with `git apply --check /path/to/candidate.patch` then `git apply /path/to/candidate.patch`.
 
@@ -48,10 +48,11 @@ See [self-hosting and autoresearch](docs/autoresearch.md). Use a stable referenc
 - [Architecture and roadmap](docs/architecture.md)
 - [Running and configuring projects](docs/usage.md)
 - [Providers and subscription billing](docs/providers.md)
-- [Security and verification boundaries](docs/security.md)
+- [Context and productive focus](docs/context.md)
+- [Execution assumptions and verification boundaries](docs/security.md)
 - [Autoresearch and self-hosting](docs/autoresearch.md)
 - [Agent instructions](AGENTS.md)
 
 ## Current status
 
-v0.1 is a minimal local vertical slice: loopback dashboard, replaceable CLI solver adapters, durable SQLite traces, heuristic import graph, optional context hints, candidate patch admission, independent checkout verification, and paired benchmark runner. Native provider adapters require live compatibility and authentication testing on your machine. Real-time dollar enforcement, isolated provider credentials, semantic graphs, evidence-backed knowledge records, dynamic delegation, external holdout oracles, multiple concurrent workers and automatic research promotion are **not implemented**. Cost values are reported estimates where available, not invoices; private vendor prompts and reasoning are not necessarily observable.
+v0.1 is a minimal local vertical slice: loopback dashboard, replaceable CLI solver adapters, durable SQLite traces, heuristic import graph, optional context hints and focused working sets, candidate patch admission, independent checkout verification, and paired benchmark runner. Native provider adapters require live compatibility and authentication testing on your machine. Real-time dollar enforcement, hard security isolation (not a near-term goal), semantic graphs, evidence-backed knowledge records, dynamic delegation, external holdout oracles, multiple concurrent workers and automatic research promotion are **not implemented**. Cost values are reported estimates where available, not invoices; private vendor prompts and reasoning are not necessarily observable.

@@ -22,7 +22,7 @@ flowchart TD
 - src/kernel.mjs: pins input, clones baseline, creates and checks candidate diff, verifies a fresh application of patch, records result. No agent declares acceptance.
 - src/adapters.mjs: narrow subprocess interface to Pi, Claude Code and Cursor. CLI events are preserved; provider-specific accounting is normalized conservatively.
 - src/store.mjs: SQLite WAL, run metadata, ordered events, cost aggregates. Data root is private to the local OS account.
-- src/graph.mjs: deterministic tracked-file index and heuristic JavaScript/TypeScript relative import edges. This is **not** a semantic symbol graph. Optional path hints are a benchmark treatment, not a permission boundary.
+- src/graph.mjs: deterministic tracked-file index and heuristic JavaScript/TypeScript relative import edges. This is **not** a semantic symbol graph. Optional path hints and bounded one-hop focus plans are benchmark treatments, not permission boundaries.
 - src/server.mjs and web/: local prompt console and run inspection.
 - src/benchmark.mjs: repeated paired trials using identical project checks and a pinned base.
 - src/demo.mjs: deterministic fixture and zero-inference mock solver.
@@ -35,10 +35,12 @@ The kernel makes no model calls itself. Model, provider, context mode and budget
 
 ## Roadmap, in order
 
+The owner trusts local agents for ordinary engineering work. Narrow context to improve productivity, not to deny authority. Keep independent acceptance, pinned baselines and protected research oracles because they are required for meaningful evidence. Hard host containment is out of scope unless explicitly requested.
+
 1. Validate the three real CLI adapters against actual installed versions. Record fixture event streams with sensitive material removed; test CLI exit/error semantics, cancellations, token and cost completeness.
-2. Hard isolation: provider credentials in a broker, worker tools in least-privilege containers/VMs, no ambient host access. Do not conflate native CLI mode with this target.
+2. Context operating system: SCIP/Tree-sitter/CodeGraph adapters, indexed symbols and references with commit/provenance, query APIs and optional prefetch; persistent typed evidence graph with invalidation. Add productivity-scoped search/read tools and one-step expansion to full repository access; compare against unrestricted agents. See [context and focus](context.md).
 3. Independent external acceptance oracles, protected test artifacts, baseline fail-to-pass checks, image digests, flake handling, and verifier integrity tests.
-4. Real context operating system: SCIP/Tree-sitter/CodeGraph adapters, indexed symbols and references with commit/provenance, query APIs and optional prefetch; persistent typed evidence graph with invalidation. Keep authorized retrieval broad unless actual security policy limits it.
+4. Measure context efficiency: observed file reads and search breadth, initial prompt bytes/tokens, graph query time, expansion frequency, and repeated discovery. Normalize provider events when exposed; distinguish missing telemetry from zero.
 5. Improve observability: provider schema versions, tool/action normalization, per-turn/cache telemetry, redaction and retention, provider invoices/quota where supported, experiment dashboard and exports.
 6. Optional bounded delegation, configurable resource policies, concurrent jobs, cancellation recovery and workspace leases. Add a hard cost limit only where the provider supports a trustworthy mechanism; never advertise estimates as a hard cap.
 7. Self-improvement harness: independent benchmark controller, candidate factory revision vs pinned reference, held-out tasks, confidence intervals, guarded promotion. No self-modifying oracle.

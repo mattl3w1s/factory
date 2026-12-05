@@ -3,7 +3,7 @@ import { mkdirSync, writeFileSync, readFileSync, lstatSync, existsSync, rmSync }
 import { join, resolve, isAbsolute } from 'node:path';
 import { createHash } from 'node:crypto';
 import { providers, solveNative, runProcess } from './adapters.mjs';
-import { indexRepo, contextHint } from './graph.mjs';
+import { indexRepo, contextHint, focusPlan } from './graph.mjs';
 
 const git=(cwd,...args)=>execFileSync('git',['-C',cwd,...args],{encoding:'utf8',maxBuffer:32*1024*1024,env:{...process.env,GIT_CONFIG_NOSYSTEM:'1',GIT_CONFIG_GLOBAL:'/dev/null',GIT_TERMINAL_PROMPT:'0'}});
 const digest=x=>createHash('sha256').update(x).digest('hex');
@@ -23,7 +23,9 @@ export function validateSpec(input,project) {
   const timeoutMs=input.timeoutMs??300000;
   if(!Number.isInteger(timeoutMs)||timeoutMs<1000||timeoutMs>1800000)throw Error('Timeout must be 1–1800 seconds');
   if(!Array.isArray(project.checks))throw Error('Project checks must be an array');
-  return {prompt:input.prompt,adapter:input.adapter,model:input.model||'',timeoutMs,context:input.context==='graph'?'graph':'minimal',base:project.base,project:project.name};
+  const context=input.context??'minimal';
+  if(!['minimal','graph','focused'].includes(context))throw Error('Invalid context mode');
+  return {prompt:input.prompt,adapter:input.adapter,model:input.model||'',timeoutMs,context,base:project.base,project:project.name};
 }
 function clone(repo,base,target){
   git(repo,'clone','--no-local','--no-checkout','--',repo,target);
@@ -90,9 +92,11 @@ export class Kernel{
       clone(project.repo,spec.base,candidate);
       const graph=indexRepo(candidate);
       writeFileSync(join(root,'graph.json'),JSON.stringify(graph,null,2));
+      const focus=spec.context==='focused'?focusPlan(graph,spec.prompt):null;
       const hints=spec.context==='graph'?contextHint(graph,spec.prompt):[];
-      const prompt=spec.prompt+'\n\nFactory contract: Work only in this checkout. Return a candidate change; independent checks determine acceptance. Do not alter .factory or protected paths. Do not publish or push changes. '+(policy.allow?.length?'Writable paths: '+policy.allow.join(', ')+'. ':'')+(policy.deny?.length?'Protected paths: '+policy.deny.join(', ')+'. ':'')+(hints.length?'\nOptional file hints: '+hints.join(', '):'');
-      emit('prompt.submitted',{prompt,context:spec.context,hints});
+      if(focus)emit('context.focus',focus);
+      const prompt=spec.prompt+'\n\nFactory contract: Work only in this checkout. Return a candidate change; independent checks determine acceptance. Do not alter .factory or protected paths. Do not publish or push changes. '+(policy.allow?.length?'Writable paths: '+policy.allow.join(', ')+'. ':'')+(policy.deny?.length?'Protected paths: '+policy.deny.join(', ')+'. ':'')+(hints.length?'\nOptional file hints: '+hints.join(', '):'')+(focus?.files.length?'\nSuggested initial working set (for efficiency, not a restriction): '+focus.files.map(f=>f.path).join(', ')+'. Start here when relevant; read or search elsewhere whenever necessary. Avoid unrelated exploration, but do not sacrifice correctness to remain in this set. No additional approval is required to expand your search.':'');
+      emit('prompt.submitted',{prompt,context:spec.context,hints,focus});
       if(signal.aborted)throw Error('Cancelled');
       if(spec.adapter==='mock'){
         // Intentionally limited deterministic fixture solver, never a generic agent.

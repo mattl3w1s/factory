@@ -1,4 +1,6 @@
-# Trust, isolation and evidence
+# Local execution assumptions and evidence
+
+Factory is a personal local tool; hostile-agent containment is not a development priority. Separate checkouts and repeatable checks exist primarily to reduce interference, improve reproducibility and preserve independent evidence. Read narrowing, when introduced, is an efficiency mechanism and must have a cheap expansion path.
 
 ## Read before enabling native clients
 
@@ -10,7 +12,7 @@ Native clients use their own permission features; Factory does not pass blanket 
 
 Checks are loaded from trusted local configuration at startup and frozen in memory before execution. Candidate and verification checkouts are independent clones of the pinned baseline. The kernel checks changed paths against policy, rejects symlink/submodule changes (subject to current parser coverage), stores the patch and applies it in a fresh checkout. File checks compare exact content; Docker checks execute an explicit argv inside a non-root, network-disabled, read-only container with limits. Verification commands must be chosen by the human, not supplied by a dashboard task. Candidate source is untrusted executable code. Docker/Colima is not a perfect security boundary; use reviewed images, Docker isolation and a dedicated VM for adversarial work. Do not bind the Docker socket, secrets or home directory into checks.
 
-The current verifier is independent of the candidate source tree but not protected against a trusted native CLI with host write access. Ordinary self-host configuration blocks core verifier, accounting, adapter, benchmark and test changes from admission. A malicious native process could bypass these controls through external writes; strong enforcement requires the planned broker/VM boundary. Tests in the candidate can still be incomplete or manipulated via implementation behavior. Passing is not formal proof.
+The current verifier is independent of the candidate source tree but not protected against a trusted native CLI with host write access. Ordinary self-host configuration blocks core verifier, accounting, adapter, benchmark and test changes from admission. A malicious native process could bypass these controls through external writes; strong adversarial enforcement would require a broker or VM boundary, which is outside the current roadmap. Tests in the candidate can still be incomplete or manipulated via implementation behavior. Passing is not formal proof.
 
 ## Logs and dashboard
 
@@ -18,4 +20,4 @@ The server binds 127.0.0.1, validates Host and Origin, requires a random session
 
 ## Resource limits
 
-Run timeout, process-group cancellation (best effort), output cap, patch size limit, one active run per kernel and Docker resource bounds. Detached descendants may survive. There is no universal hard dollar cap or vendor quota API; use vendor limits, and do not run unattended paid jobs until you have tested billing and isolation.
+Run timeout, process-group cancellation (best effort), output cap, patch size limit, one active run per kernel and Docker resource bounds. Detached descendants may survive. There is no universal hard dollar cap or vendor quota API; use vendor limits, and do not run unattended paid jobs until you have tested billing and local execution behavior.

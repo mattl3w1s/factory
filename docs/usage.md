@@ -41,3 +41,7 @@ Dashboard: project/base, prompt submission, solver/model/context/timeout, run hi
 Files: ~/.local/share/factory/factory.sqlite; runs/<uuid>/candidate.patch; runs/<uuid>/graph.json. The candidate and verification clones are removed after normal completion. A process crash may leave clones behind. Interrupt status does not guarantee that native descendants have stopped. Review local processes before restarting.
 
 The dashboard is intentionally local-only. Do not expose it through a reverse proxy or port forwarding. It has a loopback host check and per-session POST token, not multi-user authentication.
+
+## Context profiles
+
+Minimal leaves context discovery to the native solver. Graph hints supplies matching paths. Focused working set supplies a bounded deterministic list of matching files and immediate import neighbors, with the instruction to start there and expand freely as needed. All are optional productivity strategies; none restricts actual native CLI reads. The focus selection is persisted in the activity stream as context.focus. For CLI runs use --context focused. See [context and focus](context.md).

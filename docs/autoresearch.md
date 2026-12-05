@@ -15,7 +15,7 @@ Keep the infrastructure that determines acceptance independent of the candidate 
 node src/cli.mjs benchmark --suite benchmarks/demo.json
 ```
 
-The demo pairs mock minimal and graph runs; it tests data plumbing, not whether graph context helps. A real benchmark uses a registered target repo, its frozen checks, and a trusted external JSON suite. All tasks in one v0.1 suite share that project's check contract, so create separate suites/projects for distinct oracles.
+The checked-in demo suite pairs mock minimal, graph and focused runs; it tests data plumbing, not whether graph context helps. A real benchmark uses a registered target repo, its frozen checks, and a trusted external JSON suite. All tasks in one v0.1 suite share that project's check contract, so create separate suites/projects for distinct oracles.
 
 ```json
 {
@@ -40,7 +40,7 @@ Start the factory against its own committed checkout using the provided config. 
 
 ## Suggested first experiments
 
-- Real Pi minimal versus optional path hints, with equal prompts and independent behavioral checks.
+- Real Pi minimal versus optional path hints versus bounded working sets, with equal prompts and independent behavioral checks. Add focused search tools only if useful, and measure expansion friction rather than enforcement.
 - Queryable structural code graph versus simple search; measure recall, resolution and total cost.
 - Native solver comparison with clearly separated provider pricing and subscription usage.
 - Test reliability: deliberately defective candidates, protected paths, symlinks, missing usage, timeouts and attempted oracle modification.

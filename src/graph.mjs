@@ -27,3 +27,26 @@ export function contextHint(graph,prompt,max=12) {
   const ranked=graph.nodes.map(n=>({path:n.path,score:n.path.toLowerCase().split(/[^a-z0-9_]+/).filter(w=>words.has(w)).length})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.path.localeCompare(b.path)).slice(0,max);
   return ranked.map(n=>n.path);
 }
+
+// Focus is a working-set recommendation, never an access or write policy.
+// Start with lexical seeds, then include direct graph neighbors. No model calls.
+export function focusPlan(graph,prompt,{maxFiles=8,maxSeeds=3}={}) {
+  if(!Number.isInteger(maxFiles)||maxFiles<1||!Number.isInteger(maxSeeds)||maxSeeds<1)throw Error('Invalid focus limits');
+  const paths=new Set(graph.nodes.map(n=>n.path));
+  const query=prompt.toLowerCase();
+  const explicit=[...paths].filter(p=>query.includes(p.toLowerCase())).sort((a,b)=>b.length-a.length||a.localeCompare(b));
+  const seeds=[...new Set([...explicit,...contextHint(graph,prompt,maxSeeds)])].slice(0,Math.min(maxSeeds,maxFiles));
+  const selected=new Map(seeds.map(path=>[path,{path,reason:'task-match'}]));
+  for(const seed of seeds){
+    const neighbors=new Set();
+    for(const edge of graph.edges||[]){
+      if(edge.from===seed&&paths.has(edge.to))neighbors.add(edge.to);
+      if(edge.to===seed&&paths.has(edge.from))neighbors.add(edge.from);
+    }
+    for(const path of [...neighbors].sort()){
+      if(selected.size>=maxFiles)break;
+      if(!selected.has(path))selected.set(path,{path,reason:'direct-neighbor',of:seed});
+    }
+  }
+  return {strategy:'lexical-seeds-one-hop-v1',files:[...selected.values()],indexedFiles:paths.size,maxFiles,maxSeeds,expandable:true};
+}

@@ -28,7 +28,7 @@ function renderRuns(){
 function renderSummary(){
   const r=runs.find(x=>x.id===selected);if(!r)return;
   text('run-title',r.status.toUpperCase()+' · '+r.spec.adapter);
-  text('run-meta',r.id+' · '+(r.spec.model||'native default'));
+  text('run-meta',r.id+' · '+(r.spec.model||'native default')+' · '+r.spec.context);
   text('summary','Input '+num(r.usage.input)+' · Output '+num(r.usage.output)+' · Cache read '+num(r.usage.cacheRead)+' · Cache write '+num(r.usage.cacheWrite)+' · Reported cost '+usd(r.usage.usd)+(r.result?'\n'+JSON.stringify(r.result,null,2):''));
   $('cancel').disabled=!['queued','running','verifying'].includes(r.status);
 }
