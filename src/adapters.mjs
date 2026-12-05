@@ -7,7 +7,17 @@ export function commandFor({adapter, model, prompt, contextSession}) {
   if (model && (!/^[a-zA-Z0-9][a-zA-Z0-9._:/+@-]{0,150}$/.test(model))) throw Error('Invalid model identifier');
   const modelArgs = model ? ['--model',model] : [];
   switch(adapter) {
-    case 'pi': return {cmd:process.env.FACTORY_PI_BIN || 'pi', args:['--mode','json','--no-session','--no-extensions',...(contextSession?['-e',fileURLToPath(new URL('../extensions/context.ts',import.meta.url))]:[]),...modelArgs,'--',prompt]};
+    case 'pi': {
+      // Honor the user's configured Pi providers/packages by default.
+      // Clean-room experiments can opt out of ambient extensions and load a pinned list.
+      const isolated=process.env.FACTORY_PI_NO_EXTENSIONS==='1';
+      let extensions=[];
+      if(process.env.FACTORY_PI_EXTENSIONS){
+        extensions=JSON.parse(process.env.FACTORY_PI_EXTENSIONS);
+        if(!Array.isArray(extensions)||!extensions.every(x=>typeof x==='string'&&x.trim()&&!x.startsWith('-')))throw Error('FACTORY_PI_EXTENSIONS must be a JSON array of extension paths or sources');
+      }
+      return {cmd:process.env.FACTORY_PI_BIN || 'pi',args:['--mode','json','--no-session',...(isolated?['--no-extensions']:[]),...extensions.flatMap(x=>['-e',x]),...(contextSession?['-e',fileURLToPath(new URL('../extensions/context.ts',import.meta.url))]:[]),...modelArgs,'--',prompt]};
+    }
     case 'claude': return {cmd:process.env.FACTORY_CLAUDE_BIN || 'claude', args:['-p','--verbose','--output-format','stream-json','--permission-mode','acceptEdits','--max-turns','25',...modelArgs,'--',prompt]};
     case 'cursor': return {cmd:process.env.FACTORY_CURSOR_BIN || 'agent', args:['--print','--output-format','stream-json',...modelArgs,'--',prompt]};
     default: throw Error('Unknown native adapter');
@@ -19,7 +29,8 @@ export function commandFor({adapter, model, prompt, contextSession}) {
 export function usageFrom(adapter, event) {
   if (adapter==='pi' && event.type==='message_end' && event.message?.role==='assistant') {
     const u=event.message.usage;
-    if(u) return {kind:'delta',input:u.input,output:u.output,cacheRead:u.cacheRead,cacheWrite:u.cacheWrite,usd:u.cost?.total};
+    // Some provider bridges report zero-filled placeholder usage. Do not count an entirely empty observation as measured zero.
+    if(u && [u.input,u.output,u.cacheRead,u.cacheWrite,u.cost?.total].some(n=>typeof n==='number'&&n>0)) return {kind:'delta',input:u.input,output:u.output,cacheRead:u.cacheRead,cacheWrite:u.cacheWrite,usd:u.cost?.total};
   }
   if (adapter==='claude' && event.type==='result') {
     const u=event.usage || {};

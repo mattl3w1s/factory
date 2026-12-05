@@ -77,3 +77,23 @@ test('tools profile executes the context primitive in the mock run',async t=>{
   assert.ok(events.some(e=>e.kind==='context.tool'&&e.payload.action==='read'));
   assert.ok(events.some(e=>e.kind==='prompt.submitted'&&e.payload.bytes>0));
 });
+
+test('Pi discovers configured providers by default and supports explicit isolated extensions',()=>{
+  const keys=['FACTORY_PI_NO_EXTENSIONS','FACTORY_PI_EXTENSIONS'];
+  const old=Object.fromEntries(keys.map(k=>[k,process.env[k]]));
+  try{
+    for(const k of keys)delete process.env[k];
+    const plain=commandFor({adapter:'pi',model:'cursor/auto',prompt:'x'}).args;
+    assert.ok(!plain.includes('--no-extensions'));
+    assert.ok(plain.includes('cursor/auto'));
+    process.env.FACTORY_PI_NO_EXTENSIONS='1';
+    process.env.FACTORY_PI_EXTENSIONS=JSON.stringify(['/tmp/provider.ts']);
+    const args=commandFor({adapter:'pi',prompt:'x',contextSession:'/tmp/context.json'}).args;
+    assert.ok(args.includes('--no-extensions'));
+    assert.ok(args.includes('/tmp/provider.ts'));
+    assert.ok(args.some(x=>x.endsWith('/extensions/context.ts')));
+  }finally{for(const k of keys){if(old[k]===undefined)delete process.env[k];else process.env[k]=old[k];}}
+});
+test('Pi placeholder zero usage is not a measured zero',()=>{
+  assert.equal(usageFrom('pi',{type:'message_end',message:{role:'assistant',usage:{input:0,output:0,cacheRead:0,cacheWrite:0,cost:{total:0}}}}),null);
+});

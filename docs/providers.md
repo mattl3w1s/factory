@@ -1,35 +1,48 @@
-# Provider adapters and subscriptions
+# Pi-first inference and subscriptions
 
-Factory deliberately separates **solver harness** from **model provider**. Pi is the general, provider-agnostic adapter. Claude Code and Cursor are additional solver adapters, not attempts to turn their subscriptions into arbitrary inference APIs.
+Pi is Factory's standard harness for real tasks. The native Claude Code and Cursor Agent adapters remain optional experimental controls; mock is for offline tests. Provider selection happens in Pi, not in the verification kernel.
 
-| Adapter | Credential path | Usage |
-|---|---|---|
-| mock | none | deterministic fixture only |
-| pi | Pi's own supported provider auth | API keys, officially supported subscriptions, local models as configured in Pi |
-| claude | Claude Code native sign-in | plan usage subject to Anthropic's headless/SDK policies; API mode optional |
-| cursor | Cursor native sign-in | CLI usage subject to plan, organization settings and usage pricing; API mode optional |
-
-Install from official sources:
-- Pi: https://docs.pi.dev/latest/quickstart (current npm package: @earendil-works/pi-coding-agent). Configure supported credentials in Pi and run an interactive test. `pi --list-models` shows availability.
-- Claude Code: https://code.claude.com/docs/en/setup. Sign in through `claude`. Verify the account with the vendor CLI. Headless docs: https://code.claude.com/docs/en/headless
-- Cursor Agent: https://cursor.com/docs/cli/overview. Install and run `agent login` (or the installed CLI's help). Headless docs: https://cursor.com/docs/cli/headless
+## Install and authenticate
 
 ```sh
-mise run doctor
-FACTORY_TRUST_NATIVE=1 node src/cli.mjs serve --repo "$PWD"
+mise install
+mise exec -- pi --version
+mise exec -- pi
 ```
 
-Select the appropriate adapter and leave model blank to use the native default. Optional environment variables FACTORY_PI_BIN, FACTORY_CLAUDE_BIN and FACTORY_CURSOR_BIN specify installed binary paths.
+Mise pins Node and the official @earendil-works/pi-coding-agent at 1.8.0. No global npm install is required. Inside Pi use /login for the provider's supported authentication flow and /model to choose a model. See https://docs.pi.dev/latest/quickstart and https://docs.pi.dev/latest/cli. Supported subscription authentication varies by provider and plan. Do not assume a subscription covers third-party clients.
 
-By default Factory removes common Claude API-key/alternate provider overrides and CURSOR_API_KEY from the respective child process environment to favor native login. Set FACTORY_CLAUDE_AUTH=api or FACTORY_CURSOR_AUTH=api to retain the API environment. This is not a guarantee of subscription billing: inspect native client configuration and account usage. Pi manages its own auth. Other host credentials remain accessible in trusted native mode.
+```sh
+mise run models
+mise exec -- pi --print "Reply with ready."
+FACTORY_TRUST_NATIVE=1 mise run start
+```
 
-No OAuth copying, header spoofing, proxying or quota circumvention. Do not use third-party subscription credential workarounds. Anthropic currently documents plan usage for native Claude Code headless runs, subject to changes: https://support.claude.com/en/articles/15036540-use-the-claude-agent-sdk-with-your-claude-plan. Cursor documents CLI access within its subscription: https://cursor.com/docs/models-and-pricing. Do not assume unlimited inference. Disable overage in the vendor's account settings if you need a hard financial boundary.
+In the dashboard select Pi and optionally enter an exact provider/model ID from mise run models. Blank uses Pi's configured default. The self-hosting command is mise run self (requires the documented Docker check image).
 
-## Observability
+## Cursor through Pi
 
-Pi JSONL: assistant message_end usage deltas.
-Claude stream-json: result usage and total_cost_usd (a reported API-equivalent estimate; not necessarily charged).
-Cursor stream-json: normalize token fields only when present; no fabricated price.
-Raw stdout events and stderr lines are persisted; unknown fields stay available for later parsers. Missing telemetry remains unknown. Internal system prompts, hidden reasoning, subagent events or provider-side costs may not be exposed by a native CLI. Factory records the complete prompt it sends, not a claim to see every internal provider prompt.
+Cursor is not a built-in Pi provider. For an existing Cursor CLI subscription, an optional community bridge uses the official signed-in Cursor Agent CLI:
 
-No automatic fallback from subscription to API. No --force / --dangerously-skip-permissions. Cursor writes or Claude shell commands may be denied by the client's permission configuration; consult the official docs and choose safe permissions for your local workflow. Some Cursor versions require additional permissions for headless edits. Native adapter compatibility is unverified until you run real smoke tests locally; inspect `--help` and update argument construction if your installed versions differ.
+```sh
+agent login
+mise exec -- pi install npm:@jiah-liu/pi-cursor-provider
+mise exec -- pi --list-models cursor
+mise exec -- pi --model cursor/auto --print "Reply with ready."
+```
+
+Package documentation: https://pi.dev/packages/@jiah-liu/pi-cursor-provider . Install the Cursor CLI from https://cursor.com/docs/cli/overview first. The bridge delegates underlying agent execution to Cursor, so Pi does not necessarily own all tools or inference calls. Its placeholder zero token counts are not real measurements. This community package is not installed automatically; check version compatibility with pinned Pi before use.
+
+An alternative community extension uses the official Cursor SDK and can bridge Pi tools: https://pi.dev/packages/pi-cursor-sdk . It requires a Cursor SDK API key, and SDK billing/authentication differs from native CLI login. Confirm account eligibility and pricing before using. Neither bridge is verified end-to-end by Factory. Avoid private endpoint or credential-extraction approaches.
+
+## Extension discovery and reproducibility
+
+Pi's normal configured extensions are loaded by default, including installed provider packages. Factory explicitly loads its own context extension for the tools/projected profiles. Native shell tools remain available. To compare clean harness variants, set FACTORY_PI_NO_EXTENSIONS=1 and optionally FACTORY_PI_EXTENSIONS to a JSON array of explicit extension paths/sources. Include any required provider extension in that list; otherwise it will not load. Record Pi version, provider, model and extension versions for experiments. The minimal context profile disables Factory's context tools, not the user's configured Pi packages.
+
+## Optional comparison adapters
+
+Install and authenticate official Claude Code (https://code.claude.com/docs/en/setup) or Cursor Agent (https://cursor.com/docs/cli/overview) only if needed for direct comparison. Override executable paths with FACTORY_PI_BIN, FACTORY_CLAUDE_BIN, FACTORY_CURSOR_BIN. Direct adapters remove common API-key overrides by default to favor native login. FACTORY_CLAUDE_AUTH=api or FACTORY_CURSOR_AUTH=api retains the API environment. Pi manages its own auth separately.
+
+## Observability and billing
+
+Pi JSONL records assistant message_end usage deltas where available. All-zero placeholder usage is treated as unknown, not measured zero. Mixed or partial telemetry may still be incomplete; compare with vendor billing. Claude stream-json result includes reported API-equivalent cost, not necessarily actual charges; Cursor usage is recorded only when available. Raw output is persisted. No automatic fallback from subscription to API. No blanket bypass flags. Live provider compatibility and billing require local smoke tests.

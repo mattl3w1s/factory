@@ -4,7 +4,7 @@ Local, evidence-driven software engineering. **Deterministic acceptance; freedom
 
 ## Start in two minutes
 
-Requires Git and Node 24 (managed with mise). Docker/Colima is optional for the demo and required for container verification. No npm dependencies, credentials, paid inference or cloud service are needed for the demo.
+Requires Git. Mise installs pinned Node 24 and Pi 1.8.0 automatically. Docker/Colima is optional for the demo and required for container verification. No npm dependencies, credentials, paid inference or cloud service are needed for the demo.
 
 ```sh
 git clone https://github.com/mattl3w1s/factory.git
@@ -21,7 +21,7 @@ Without mise: use Node 24 and run `npm test`, `npm run demo`, `npm start`. No np
 
 ## Use real agents
 
-Install and authenticate the official CLI(s) individually (see [provider guide](docs/providers.md)). Run `mise run doctor` to check executable availability. Factory never extracts or stores subscription credentials.
+Pi is the default harness for all real tasks. Run `mise install`, then `mise exec -- pi` to configure authentication with `/login` and choose a model with `/model`. Use `mise run models` to list models. See [provider guide](docs/providers.md) for Cursor subscription bridges and optional direct CLI comparison adapters. Factory never extracts or stores subscription credentials.
 
 For a trusted repo with an approved `.factory/project.json` configuration:
 
@@ -29,7 +29,7 @@ For a trusted repo with an approved `.factory/project.json` configuration:
 FACTORY_TRUST_NATIVE=1 node src/cli.mjs serve --repo "$PWD"
 ```
 
-Select Pi, Claude Code or Cursor in the dashboard. Native clients run as your local account; the opt-in acknowledges that this is not security containment. The focus is productive engineering rather than hard sandboxing. Choose Minimal, Graph hints, Focused working set, or Context tools + focus. All allow the solver to explore the repository freely. Context tools are available through a shared CLI and optional Pi extension; no inference is used for retrieval. See [context and focus](docs/context.md) and [execution assumptions](docs/security.md).
+Select Pi (the default) in the dashboard and enter a provider/model ID or leave the model blank to use Pi's configured default. Direct Claude Code and Cursor adapters remain optional comparison controls. Native clients run as your local account; the opt-in acknowledges that this is not security containment. The focus is productive engineering rather than hard sandboxing. Choose Minimal, Graph hints, Focused working set, or Context tools + focus. All allow the solver to explore the repository freely. Context tools are available through a shared CLI and optional Pi extension; no inference is used for retrieval. See [context and focus](docs/context.md) and [execution assumptions](docs/security.md).
 
 Factory pins the repository HEAD when it starts and uses independent local clones. Commit the baseline before starting. Dirty/untracked source files are not included. Changes are never automatically merged or pushed. Inspect the patch and apply manually from the intended base with `git apply --check /path/to/candidate.patch` then `git apply /path/to/candidate.patch`.
 

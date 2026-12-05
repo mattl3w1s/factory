@@ -9,11 +9,11 @@ import { demoProject } from './demo.mjs';
 import { createDashboard } from './server.mjs';
 import { benchmark } from './benchmark.mjs';
 const command=process.argv[2]||'help';
-const {values}=parseArgs({args:process.argv.slice(3),options:{repo:{type:'string'},config:{type:'string'},data:{type:'string'},port:{type:'string',default:'7310'},suite:{type:'string'},out:{type:'string'},adapter:{type:'string',default:'mock'},model:{type:'string'},prompt:{type:'string'},context:{type:'string',default:'minimal'},'focus-limit':{type:'string',default:'8'},timeout:{type:'string',default:'300'}},allowPositionals:false});
+const {values}=parseArgs({args:process.argv.slice(3),options:{repo:{type:'string'},config:{type:'string'},data:{type:'string'},port:{type:'string',default:'7310'},suite:{type:'string'},out:{type:'string'},adapter:{type:'string',default:'pi'},model:{type:'string'},prompt:{type:'string'},context:{type:'string',default:'minimal'},'focus-limit':{type:'string',default:'8'},timeout:{type:'string',default:'300'}},allowPositionals:false});
 function help(){console.log(`Factory (local only)
   node src/cli.mjs serve [--repo PATH --config PATH] [--port 7310]
   node src/cli.mjs demo [--data PATH]
-  node src/cli.mjs run --repo PATH --adapter pi|claude|cursor --prompt TEXT [--context projected --focus-limit 8] [--context minimal|graph|focused|tools]
+  node src/cli.mjs run --repo PATH [--adapter pi|claude|cursor] --prompt TEXT [--context projected --focus-limit 8] [--context minimal|graph|focused|tools]
   node src/cli.mjs benchmark [--repo PATH --config PATH --suite PATH --out PATH]
   node src/cli.mjs doctor
   --data defaults to ~/.local/share/factory. No credentials stored by Factory.

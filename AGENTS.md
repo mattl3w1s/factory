@@ -14,3 +14,5 @@ Read docs/architecture.md and docs/context.md before changing execution behavior
 10. Context restrictions are optional productivity treatments, never security policy. Keep a full-repository baseline, measure quality and total cost, and make expansion cheap. Do not build security sandbox infrastructure unless explicitly requested.
 11. Prefer reusable context operations over fixed agent workflows. All evidence claims are proposed unless independently validated. Never confuse Ctags declarations or lexical references with compiler-resolved symbols.
 12. Direct owner-requested changes may be committed to main without PRs. This does not grant autonomous Factory workers permission to promote their own candidates. Preserve independent verification and test status.
+
+Use Pi as the standard inference harness; add provider integrations through Pi rather than new mandatory solver-specific paths. Keep direct native adapters only for optional comparison and diagnostics. Pin versions for experiments and do not silently disable configured provider extensions.

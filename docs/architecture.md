@@ -49,3 +49,7 @@ The owner trusts local agents for ordinary engineering work. Narrow context to i
 Every cognitive scaffold has a hypothesis, comparator and retirement condition. Add infrastructure that makes good actions cheap; avoid encoding a fixed search strategy.
 
 The projected profile separates the cognitive workspace from the full candidate execution workspace. Synchronization and explicit materialization are deterministic; final acceptance remains independent. This is an experimental productivity feature, not a security boundary.
+
+## Pi-first default
+
+Pi is the standard solver and is installed via mise at a pinned version. Provider selection and subscription authentication are Pi concerns. Native direct adapters remain optional benchmark comparators. Configured Pi extensions load normally; isolated extension sets are available for controlled experiments. See docs/providers.md.

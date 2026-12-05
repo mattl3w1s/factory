@@ -1,5 +1,6 @@
 [tools]
 node = "24.11.0"
+"npm:@earendil-works/pi-coding-agent" = "1.8.0"
 
 [tasks.start]
 run = "node src/cli.mjs serve"
@@ -11,3 +12,11 @@ run = "node --test"
 run = "node src/cli.mjs doctor"
 [tasks.benchmark]
 run = "node src/cli.mjs benchmark"
+
+[tasks.models]
+description = "List models available through Pi"
+run = "pi --list-models"
+
+[tasks.self]
+description = "Run Factory against its own committed repository"
+run = "FACTORY_TRUST_NATIVE=1 node src/cli.mjs serve --repo ."
