@@ -8,12 +8,12 @@ export default function(pi: ExtensionAPI) {
   pi.registerTool({
     name:"factory_context",
     label:"Factory context",
-    description:"Optional task-aware code navigation: focus, files, search, refs (lexical), symbols (declarations), read, neighbors (snapshot imports), expand, evidence, remember. Search defaults to working set; all=true searches the whole repository. Direct reads unrestricted within repo. Use native tools whenever more appropriate.",
+    description:"Optional task-aware code navigation: focus, files, search, refs (lexical), symbols (declarations), symbol (exact name excerpt), tests (candidate tests), read, neighbors (snapshot imports), expand, evidence, remember, link, links. Search defaults to working set; all=true searches the whole repository. Direct reads unrestricted within repo. Use native tools whenever more appropriate.",
     parameters:Type.Object({
       action:Type.String(),query:Type.Optional(Type.String()),path:Type.Optional(Type.String()),
       all:Type.Optional(Type.Boolean()),limit:Type.Optional(Type.Integer()),start:Type.Optional(Type.Integer()),
       lines:Type.Optional(Type.Integer()),depth:Type.Optional(Type.Integer()),direction:Type.Optional(Type.String()),
-      statement:Type.Optional(Type.String()),backend:Type.Optional(Type.String())
+      statement:Type.Optional(Type.String()),backend:Type.Optional(Type.String()),kind:Type.Optional(Type.String()),from:Type.Optional(Type.String()),to:Type.Optional(Type.String()),relation:Type.Optional(Type.String())
     }),
     async execute(_id,params,signal){
       if(signal?.aborted)throw Error("Cancelled");

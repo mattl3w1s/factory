@@ -124,6 +124,37 @@ export function neighbors(graph,path,{depth=1,direction='both',limit=30}={}){
   return {matches,known:true,truncated:false};
 }
 
+export function readRange(repo,path,start=1,count=80){
+  const source=textFile(repo,path);
+  if(!source)throw Error('File missing, binary, outside repository, or over 512 KiB; native tools remain available');
+  const all=source.text.split(/\r?\n/),lines=[];
+  let bytes=0,clipped=false;
+  for(let i=start-1;i<all.length&&lines.length<count;i++){
+    const text=all[i].slice(0,1000),size=Buffer.byteLength(text);
+    if(bytes+size>16000){clipped=true;break;}
+    bytes+=size;
+    lines.push({line:i+1,text,clipped:text.length<all[i].length});
+    if(text.length<all[i].length)clipped=true;
+  }
+  return {path,sha256:source.digest,start,totalLines:all.length,lines,truncated:clipped||start-1+lines.length<all.length};
+}
+const isTest=p=>/(?:^|\/)(?:tests?|specs?|__tests__)(?:\/|$)|(?:[._-](?:test|spec)\.[^/]+$)|(?:^|\/)test_[^/]+$/.test(p);
+const stem=p=>p.split('/').at(-1).replace(/\.[^.]+$/,'').replace(/(?:[._-](?:test|spec))$|^test_/g,'');
+export function relatedTests(graph,paths,path,{limit=30,depth=2}={}){
+  const ranks=new Map();
+  for(const edge of neighbors(graph,path,{depth,limit:100}).matches){
+    if(isTest(edge.path)&&paths.includes(edge.path))ranks.set(edge.path,{path:edge.path,reason:'import-neighborhood',distance:edge.distance,score:100-edge.distance,provenance:'snapshot-import-heuristic'});
+  }
+  for(const p of paths){
+    if(p===path||!isTest(p)||ranks.has(p))continue;
+    if(stem(p)===stem(path))ranks.set(p,{path:p,reason:'matching-basename',score:50,provenance:'filename-heuristic'});
+  }
+  const matches=[...ranks.values()].sort((a,b)=>b.score-a.score||order(a.path,b.path));
+  return {matches:matches.slice(0,limit),truncated:matches.length>limit,note:'Candidates only; not a coverage map or replacement for required checks.'};
+}
+const evidenceKinds=['finding','decision','invariant','constraint','observation'];
+const relations=['supports','contradicts','supersedes','depends_on','related_to'];
+
 function openDb(path){
   const db=new DatabaseSync(path);
   db.exec('PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000;');
@@ -151,12 +182,14 @@ export function contextOperation(meta,action,args={}){
     const graph=JSON.parse(readFileSync(join(meta.runRoot,'context-graph.json'),'utf8'));
     const all=livePaths(repo);
     const focused=db.prepare('SELECT path FROM focus ORDER BY path').all().map(x=>x.path).filter(p=>all.includes(p));
-    const selected=args.all||!focused.length?all:focused;
-    const scope=args.all||!focused.length?'all':'focused';
+    db.exec('CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY,value TEXT NOT NULL);');
+    const unrestricted=!focused.length||db.prepare("SELECT value FROM settings WHERE key='scope'").get()?.value==='all';
+    const selected=args.all||unrestricted?all:focused;
+    const scope=args.all||unrestricted?'all':'focused';
     const limit=int(args.limit,30,1,100);
     const depth=int(args.depth,1,1,4);
     switch(action){
-      case 'focus':return {files:focused,total:all.length,defaultScope:scope,expandable:true};
+      case 'focus':return {files:focused,total:all.length,defaultScope:unrestricted?'all':'focused',expandable:true};
       case 'files':{
         const q=String(args.query||'').toLowerCase();
         const matches=selected.filter(p=>p.toLowerCase().includes(q));
@@ -165,20 +198,28 @@ export function contextOperation(meta,action,args={}){
       case 'search':
       case 'refs':return {scope,...searchFiles(repo,selected,required(args.query,'query'),{limit,word:action==='refs'})};
       case 'symbols':return {scope,...symbols(repo,selected,String(args.query||''),{limit,backend:args.backend||'auto'})};
-      case 'read':{
-        const path=required(args.path,'path');
-        const source=textFile(repo,path);
-        if(!source)throw Error('File missing, binary, outside repository, or over 512 KiB; native tools remain available');
-        const lines=source.text.split(/\r?\n/);
-        const start=int(args.start,1,1,1000000),count=int(args.lines,80,1,200);
-        return {path,sha256:source.digest,start,totalLines:lines.length,lines:lines.slice(start-1,start-1+count).map((text,i)=>({line:start+i,text:text.slice(0,1000)})),truncated:start-1+count<lines.length};
+      case 'read':return readRange(repo,required(args.path,'path'),int(args.start,1,1,1000000),int(args.lines,80,1,200));
+      case 'symbol':{
+        const query=required(args.query,'query');
+        const candidates=args.path?all.filter(p=>p===args.path):selected;
+        const result=symbols(repo,candidates,query,{limit:100,backend:args.backend||'auto'});
+        const exact=result.matches.filter(s=>s.name===query);
+        if(exact.length!==1||result.truncated)return {scope,matches:(exact.length?exact:result.matches).slice(0,limit),ambiguous:exact.length>1||result.truncated,note:'Specify path or broaden search if needed; declarations are not resolved symbol IDs.'};
+        const hit=exact[0];
+        const count=int(args.lines,hit.end>=hit.line?Math.min(120,hit.end-hit.line+1):40,1,200);
+        return {scope,matches:[hit],excerpt:readRange(repo,hit.path,hit.line,count),note:hit.end>=hit.line?'Declaration extent from Ctags, bounded excerpt.':'Excerpt begins at heuristic declaration; full symbol extent unknown.'};
       }
+      case 'tests':return {graphRevision:meta.base,...relatedTests(graph,all,required(args.path,'path'),{depth,limit})};
       case 'neighbors':return {graphRevision:meta.base,graphKind:'snapshot-import-heuristic',...neighbors(graph,required(args.path,'path'),{depth,direction:args.direction||'both',limit})};
       case 'expand':{
         const target=required(args.path,'path');
         const prefix=target.replace(/\/$/,'');
         const matches=target==='*'?all:all.filter(p=>p===prefix||p.startsWith(prefix+'/'));
         if(!matches.length)throw Error('No matching files; try files with all=true');
+        if(unrestricted||target==='*'){
+          db.prepare("INSERT OR REPLACE INTO settings VALUES('scope','all')").run();
+          return {added:unrestricted?0:all.length-focused.length,focusSize:all.length,eligible:all.length,defaultScope:'all',preview:all.slice(0,limit)};
+        }
         const linked=graph.nodes.some(n=>n.path===target)?neighbors(graph,target,{depth,limit}).matches.map(n=>n.path):[];
         const expanded=[...new Set([...matches,...linked])].filter(p=>all.includes(p));
         db.exec('BEGIN IMMEDIATE');
@@ -187,19 +228,39 @@ export function contextOperation(meta,action,args={}){
         return {added:expanded.filter(p=>!focused.includes(p)).length,focusSize:n,eligible:all.length,preview:expanded.slice(0,limit)};
       }
       case 'evidence':
-      case 'remember':{
+      case 'remember':
+      case 'link':
+      case 'links':{
         knowledge=openDb(join(meta.knowledgeRoot,meta.projectKey+'.sqlite'));
         knowledge.exec('CREATE TABLE IF NOT EXISTS evidence(id TEXT PRIMARY KEY, statement TEXT NOT NULL, path TEXT NOT NULL, sha256 TEXT NOT NULL, base TEXT NOT NULL, run TEXT NOT NULL, created TEXT NOT NULL);');
+        knowledge.exec('CREATE TABLE IF NOT EXISTS evidence_meta(id TEXT PRIMARY KEY, kind TEXT NOT NULL); CREATE TABLE IF NOT EXISTS evidence_links(from_id TEXT NOT NULL,to_id TEXT NOT NULL,relation TEXT NOT NULL,run TEXT NOT NULL,created TEXT NOT NULL,PRIMARY KEY(from_id,to_id,relation));');
+        if(action==='link'){
+          const from=required(args.from,'from'),to=required(args.to,'to'),relation=required(args.relation,'relation');
+          if(from===to||!relations.includes(relation))throw Error('Invalid evidence relationship');
+          const exists=knowledge.prepare('SELECT id FROM evidence WHERE id=?');
+          if(!exists.get(from)||!exists.get(to))throw Error('Both claim IDs must exist in this project');
+          knowledge.prepare('INSERT OR IGNORE INTO evidence_links VALUES(?,?,?,?,?)').run(from,to,relation,meta.id,new Date().toISOString());
+          return {from,to,relation,status:'proposed'};
+        }
+        if(action==='links'){
+          const id=required(args.query,'claim ID');
+          const rows=knowledge.prepare('SELECT * FROM evidence_links WHERE from_id=? OR to_id=? ORDER BY from_id,to_id,relation LIMIT ?').all(id,id,limit+1);
+          return {matches:rows.slice(0,limit).map(r=>({...r,status:'proposed'})),truncated:rows.length>limit};
+        }
         if(action==='remember'){
           const statement=required(args.statement,'statement');
           const path=required(args.path,'path'), source=textFile(repo,path);
           if(!source)throw Error('Evidence must cite a readable repository file');
-          const id=hash(JSON.stringify([statement,path,source.digest]));
+          const kind=args.kind||'finding';
+          if(!evidenceKinds.includes(kind))throw Error('Invalid evidence kind');
+          const id=hash(JSON.stringify(kind==='finding'?[statement,path,source.digest]:[statement,path,source.digest,kind]));
           knowledge.prepare('INSERT OR IGNORE INTO evidence VALUES(?,?,?,?,?,?,?)').run(id,statement,path,source.digest,meta.base,meta.id,new Date().toISOString());
-          return {id,path,sha256:source.digest,status:'proposed',note:'Recorded claim, not independently verified'};
+          knowledge.prepare('INSERT OR IGNORE INTO evidence_meta VALUES(?,?)').run(id,kind);
+          return {id,path,kind,sha256:source.digest,status:'proposed',note:'Recorded claim, not independently verified'};
         }
         const q=String(args.query||'').toLowerCase();
-        const rows=knowledge.prepare('SELECT * FROM evidence ORDER BY created DESC,id').all().filter(r=>!q||r.statement.toLowerCase().includes(q)||r.path.toLowerCase().includes(q));
+        if(args.kind&&!evidenceKinds.includes(args.kind))throw Error('Invalid evidence kind');
+        const rows=knowledge.prepare("SELECT e.*,COALESCE(m.kind,'finding') AS kind FROM evidence e LEFT JOIN evidence_meta m ON e.id=m.id ORDER BY e.created DESC,e.id").all().filter(r=>(!args.kind||r.kind===args.kind)&&(!q||r.statement.toLowerCase().includes(q)||r.path.toLowerCase().includes(q)));
         return {matches:rows.slice(0,limit).map(r=>({...r,status:'proposed',sourceState:textFile(repo,r.path)?.digest===r.sha256?'unchanged':'stale-or-missing'})),truncated:rows.length>limit};
       }
       default:throw Error('Unknown context action: '+action);

@@ -60,3 +60,28 @@ test('knowledge persists across runs and marks changed source stale',t=>{
   const matches=invokeContext(other,'evidence',{query:'pay'}).matches;
   assert.equal(matches[0].id,claim.id);assert.equal(matches[0].sourceState,'stale-or-missing');
 });
+
+test('all-scope expansion stays broad when new files appear',t=>{
+  const f=fixture(t);
+  assert.equal(f.call('expand',{path:'*'}).defaultScope,'all');
+  writeFileSync(join(f.repo,'later.txt'),'new token');
+  assert.equal(f.call('search',{query:'new token'}).matches[0].path,'later.txt');
+});
+test('exact symbol inspection and related test candidates',t=>{
+  const f=fixture(t);
+  assert.equal(f.call('symbol',{query:'pay',all:true,backend:'regex'}).excerpt.lines[0].line,2);
+  mkdirSync(join(f.repo,'tests'));
+  writeFileSync(join(f.repo,'tests/a.test.mjs'),'// test');
+  const tests=f.call('tests',{path:'src/a.mjs'}).matches;
+  assert.equal(tests[0].path,'tests/a.test.mjs');
+  assert.equal(tests[0].provenance,'filename-heuristic');
+});
+test('typed evidence and directed relationships are proposed',t=>{
+  const f=fixture(t);
+  const a=f.call('remember',{path:'src/a.mjs',statement:'pay uses db',kind:'finding'});
+  const b=f.call('remember',{path:'src/db.mjs',statement:'db is a constant',kind:'invariant'});
+  assert.equal(f.call('link',{from:a.id,to:b.id,relation:'depends_on'}).status,'proposed');
+  assert.equal(f.call('links',{query:b.id}).matches[0].from_id,a.id);
+  assert.equal(f.call('evidence',{kind:'invariant'}).matches[0].id,b.id);
+  assert.throws(()=>f.call('link',{from:a.id,to:'missing',relation:'depends_on'}));
+});

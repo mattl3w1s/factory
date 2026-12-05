@@ -23,22 +23,26 @@ CTX files payment
 CTX search idempotency
 CTX search idempotency --all
 CTX symbols PaymentService --all
+CTX symbol PaymentService --path src/payment.ts --all
+CTX tests src/payment.ts
 CTX refs PaymentService --all
 CTX read src/payment.ts --start 10 --lines 60
 CTX neighbors src/payment.ts --depth 2
 CTX expand src/payment.ts --depth 2
 CTX expand src/billing
 CTX evidence payment
-CTX remember src/payment.ts "Payment retry uses an idempotency key"
+CTX remember src/payment.ts "Payment retry uses an idempotency key" --kind invariant
+CTX link CLAIM_ID_1 supports CLAIM_ID_2
+CTX links CLAIM_ID_2
 ```
 
 For Pi, the same operations use factory_context with action and named arguments (all:true, path, query, depth, limit, start, lines, direction, statement, backend). No mandatory sequence. Direct reads work outside focus. Expand adds files or directories plus optional graph neighbors, or * for the entire repository. With no matched focus, searches use the whole repository. Results are bounded and labeled when truncated. Live search includes tracked and unignored untracked files; ignored dependencies, binary files and files larger than 512 KiB are skipped. Native tools are available for larger reads or other formats.
 
 ## Index backends and evidence
 
-The graph is a pinned initial checkout snapshot of relative JavaScript/TypeScript imports; it is not a semantic call graph and will not reflect edits during a run. Search and read inspect live files. Symbol declarations use Universal Ctags JSON if installed, with a labeled regex fallback (or backend=regex to force it). Install on macOS with brew install universal-ctags; mise run doctor checks availability. Ctags JSON is optional; no npm package is required. References are lexical identifier matches, not resolved usages. Results label their provenance.
+The graph is a pinned initial checkout snapshot of relative JavaScript/TypeScript imports; it is not a semantic call graph and will not reflect edits during a run. Search and read inspect live files. Symbol declarations use Universal Ctags JSON if installed, with a labeled regex fallback (or backend=regex to force it). Install on macOS with brew install universal-ctags; mise run doctor checks availability. Ctags JSON is optional; no npm package is required. References are lexical identifier matches, not resolved usages. Exact-name symbol inspection returns a bounded source excerpt or ambiguous candidates; Ctags extent is used when available. Related-test discovery combines graph proximity and matching test basenames, not actual coverage. Results label their provenance.
 
-Knowledge records are stored in a local per-source-repository SQLite database keyed by the canonical checkout path. Each claim cites a file, its content SHA-256, base revision, originating run and date. Repeated identical claims deduplicate. Evidence lookup marks the source unchanged or stale/missing by comparing live content, including candidate edits. An unchanged source does not establish that a claim is true: all records remain proposed, not automatically verified. Claims from rejected candidates may persist but retain their source digest and run attribution. Do not use them as an acceptance oracle.
+Knowledge records are stored in a local per-source-repository SQLite database keyed by the canonical checkout path. Each claim cites a file, its content SHA-256, base revision, originating run and date. Claims have a kind (finding, decision, invariant, constraint, observation); repeated identical claims deduplicate. Directed links (supports, contradicts, supersedes, depends_on, related_to) form an explicit lightweight knowledge graph. Relationships remain proposed. Links do not promote or validate claims. Evidence lookup marks the source unchanged or stale/missing by comparing live content, including candidate edits. An unchanged source does not establish that a claim is true: all records remain proposed, not automatically verified. Claims from rejected candidates may persist but retain their source digest and run attribution. Do not use them as an acceptance oracle.
 
 ## Measurements
 
@@ -69,6 +73,6 @@ Evaluate on local and nonlocal tasks: held-out verified success rate, total cost
 
 1. Compare minimal, focused and tools profiles on real tasks, including tasks with misleading locality and nonlocal invariants. Retire techniques that do not improve verified outcomes.
 2. Integrate commit-keyed persistent SCIP or CodeGraph indexes, exact symbol IDs and references, test relationships, and incremental refresh. Current Ctags runs on demand, not a persistent semantic index.
-3. Add optional task/decision/evidence links and independently verified knowledge promotion; maintain source-digest invalidation.
+3. Add task-to-evidence links and independently verified knowledge promotion; maintain source-digest invalidation.
 4. Provide a bounded delegation primitive with fresh sessions, optional child working sets, disjoint candidate patches and artifact handoffs. Keep expansion instant and optional.
 5. Normalize native tool events and measure context actually consumed where observable. Do not introduce mandatory workflow or read denial.
