@@ -185,6 +185,7 @@ export function contextOperation(meta,action,args={}){
     if(synced&&(synced.changed.length||synced.refreshed.length)){const store=new Store(meta.dataRoot);try{store.event(meta.id,'projection.sync',synced);}finally{store.close();}}
     const graph=JSON.parse(readFileSync(join(meta.runRoot,'context-graph.json'),'utf8'));
     const all=livePaths(repo);
+    if(synced)for(const path of synced.changed)if(all.includes(path))db.prepare('INSERT OR IGNORE INTO focus VALUES(?)').run(path);
     const focused=db.prepare('SELECT path FROM focus ORDER BY path').all().map(x=>x.path).filter(p=>all.includes(p));
     db.exec('CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY,value TEXT NOT NULL);');
     const unrestricted=(!meta.view&&!focused.length)||db.prepare("SELECT value FROM settings WHERE key='scope'").get()?.value==='all';

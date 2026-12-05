@@ -8,14 +8,15 @@ Factory narrows attention, not authority. Keep minimal mode as the permanent con
 |---|---|
 | minimal | Native agent discovery, no task-specific hints or Factory context tools. |
 | graph | Lexical path hints. |
-| focused | Up to three matched seeds and direct import neighbors, capped at eight. |
-| tools | Focused profile plus optional deterministic context operations and a per-run expandable working set. |
+| focused | Up to three matched seeds and direct import neighbors, capped at the configured focus limit (default eight). |
+| tools | Scoped-first deterministic context operations and a per-run expandable working set. |
+| projected | Separate materialized cognitive workspace; irrelevant files absent from routine native discovery. Full candidate stays intact. |
 
 The tools profile works through a shared command-line interface with every native adapter; Pi also receives a registered factory_context tool. Claude and Cursor can use the CLI through their ordinary shell tools. Native tool access is unchanged. Provider integration requires local smoke testing.
 
 ## Commands
 
-Inside a tools-mode run, the assembled prompt contains the absolute executable path for context-cli.mjs. The FACTORY_CONTEXT_SESSION environment identifies the current session. For concision, examples below use CTX as shorthand for that full node command; it is not a preinstalled shell alias.
+Inside a tools or projected run, the assembled prompt contains the absolute executable path for context-cli.mjs. The FACTORY_CONTEXT_SESSION environment identifies the current session. For concision, examples below use CTX as shorthand for that full node command; it is not a preinstalled shell alias.
 
 ```sh
 CTX focus
@@ -30,13 +31,16 @@ CTX read src/payment.ts --start 10 --lines 60
 CTX neighbors src/payment.ts --depth 2
 CTX expand src/payment.ts --depth 2
 CTX expand src/billing
+CTX expand '*'
+CTX check
+CTX check-log LOG_ID --start 1
 CTX evidence payment
 CTX remember src/payment.ts "Payment retry uses an idempotency key" --kind invariant
 CTX link CLAIM_ID_1 supports CLAIM_ID_2
 CTX links CLAIM_ID_2
 ```
 
-For Pi, the same operations use factory_context with action and named arguments (all:true, path, query, depth, limit, start, lines, direction, statement, backend). No mandatory sequence. Direct reads work outside focus. Expand adds files or directories plus optional graph neighbors, or * for the entire repository. With no matched focus, searches use the whole repository. Results are bounded and labeled when truncated. Live search includes tracked and unignored untracked files; ignored dependencies, binary files and files larger than 512 KiB are skipped. Native tools are available for larger reads or other formats.
+For Pi, the same operations use factory_context with action and named arguments (all:true, path, query, depth, limit, start, lines, direction, statement, backend). No mandatory sequence. Direct reads work outside focus. Expand adds files or directories plus optional graph neighbors, or * for the entire repository. With no matched focus, tools mode searches the whole repository; projected mode stays narrow until an explicit expansion or all-scope query. Results are bounded and labeled when truncated. Live search includes tracked and unignored untracked files; ignored dependencies, binary files and files larger than 512 KiB are skipped. Native tools are available for larger reads or other formats.
 
 ## Index backends and evidence
 
@@ -61,7 +65,7 @@ Evaluate progressively stronger focus treatments, independently of solver choice
 | Scoped-first | Search/list/reference tools default to the working set; compact results | Explicit all-repository search or direct read |
 | Focused view | Optional solver-visible file/catalog projection; unrelated files absent from routine discovery | Materialize or reveal requested paths/subtrees on demand |
 
-The focused view is a proposed experiment, not implemented. It is an attention boundary, not a security guarantee. Keep a complete baseline and verification checkout, and do not remove dependencies from the build/test environment merely to reduce model-visible information. A logical projection through tools is preferable initially; physical sparse workspaces are worth testing only if native discovery repeatedly defeats focus. Preserve a clean unrestricted control and use the same oracle for every treatment.
+The focused view is implemented as the experimental projected profile. It is an attention boundary, not a security guarantee. Keep a complete baseline and verification checkout, and do not remove dependencies from the build/test environment merely to reduce model-visible information. The tools profile offers a logical projection; projected uses a separate regular-file directory. The native agent starts inside that directory. It has no Git metadata or dependency install; use the context check operation for full-candidate feedback. Direct reads and all-scope searches do not materialize files; expand explicitly before editing. Root AGENTS.md and CLAUDE.md are included if present in addition to the focus cap. New and deleted materialized files synchronize to the candidate, ignored new files are skipped, and conflicting changes fail rather than overwrite. Symlinks and submodules are not supported in the projected view. This is not a sandbox. Preserve a clean unrestricted control and use the same oracle for every treatment.
 
 Prefer short, precise symbol/range results to entire files, search hits with bounded previews to raw output, and deterministic filtering of repeated or irrelevant logs. Preserve full evidence as artifacts retrievable on demand. Mandatory invariants and relevant contracts must survive narrowing. Allow one-step widening without approval, restarting the agent, or an extra supervisor model call. The model can choose broad context when the task calls for it; log the choice and expansion cost. Do not make a mandatory justification prompt a prerequisite to reading.
 
@@ -69,9 +73,15 @@ For delegation, start children with the objective, relevant interfaces and invar
 
 Evaluate on local and nonlocal tasks: held-out verified success rate, total cost per correct outcome, observed unique and repeated file reads, retrieved bytes/tokens (actual tokens when available), scope expansions, unnecessary context, and latency. Include misleading seeds and dependencies outside the initial scope. Report missing native telemetry as unknown. Adopt stronger narrowing only if it improves efficiency without a meaningful correctness regression; relax or retire it when a model or task class performs better unrestricted.
 
+## Running the experiment
+
+Choose **Projected workspace** in the dashboard or pass `--context projected --focus-limit 3` to the run CLI. Benchmark variants accept `focusLimit` (1–100; default 8). Use the context toolkit to expand, run configured checks, and retrieve bounded diagnostic output. Full emitted check output is stored locally and can be retrieved by log ID. Final acceptance independently reapplies and verifies the candidate patch in a fresh full checkout. `expand '*'` reveals all supported regular files, not Git metadata or ignored dependencies. Concurrent projection operations may require a retry; interrupted workspaces are not automatically resumed.
+
+Projection does not yet provide arbitrary full-workspace shell execution, automatic context eviction, or fresh child-agent delegation. Native clients that require Git metadata may not work in projected mode; use the tools profile instead. Provider integration remains to be tested locally. The demo is a plumbing test, not evidence of model performance.
+
 ## Next experiments
 
-1. Compare minimal, focused and tools profiles on real tasks, including tasks with misleading locality and nonlocal invariants. Retire techniques that do not improve verified outcomes.
+1. Compare minimal, focused, tools and projected profiles on real tasks, including tasks with misleading locality and nonlocal invariants. Retire techniques that do not improve verified outcomes.
 2. Integrate commit-keyed persistent SCIP or CodeGraph indexes, exact symbol IDs and references, test relationships, and incremental refresh. Current Ctags runs on demand, not a persistent semantic index.
 3. Add task-to-evidence links and independently verified knowledge promotion; maintain source-digest invalidation.
 4. Provide a bounded delegation primitive with fresh sessions, optional child working sets, disjoint candidate patches and artifact handoffs. Keep expansion instant and optional.

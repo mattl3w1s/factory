@@ -47,3 +47,5 @@ The owner trusts local agents for ordinary engineering work. Narrow context to i
 7. Self-improvement harness: independent benchmark controller, candidate factory revision vs pinned reference, held-out tasks, confidence intervals, guarded promotion. No self-modifying oracle.
 
 Every cognitive scaffold has a hypothesis, comparator and retirement condition. Add infrastructure that makes good actions cheap; avoid encoding a fixed search strategy.
+
+The projected profile separates the cognitive workspace from the full candidate execution workspace. Synchronization and explicit materialization are deterministic; final acceptance remains independent. This is an experimental productivity feature, not a security boundary.

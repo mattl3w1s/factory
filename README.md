@@ -56,3 +56,7 @@ See [self-hosting and autoresearch](docs/autoresearch.md). Use a stable referenc
 ## Current status
 
 v0.1 is a minimal local vertical slice: loopback dashboard, replaceable CLI solver adapters, durable SQLite traces, heuristic import graph, optional context hints, focused working sets, shared context tools, optional Ctags declarations, persistent evidence claims, candidate patch admission, independent checkout verification, and paired benchmark runner. Native provider adapters require live compatibility and authentication testing on your machine. Real-time dollar enforcement, hard security isolation (not a near-term goal), resolved semantic symbol graphs, independently verified knowledge records, dynamic delegation, external holdout oracles, multiple concurrent workers and automatic research promotion are **not implemented**. Cost values are reported estimates where available, not invoices; private vendor prompts and reasoning are not necessarily observable.
+
+### Experimental projected workspace
+
+Choose **Projected workspace** in the dashboard to start a solver with a physically narrower file view while retaining the complete candidate for checks and verification. Set the initial focus file cap and expand as needed without approval. Compare against minimal and scoped-first tools via the benchmark suite. See [context profiles](docs/context.md).

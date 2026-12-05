@@ -31,7 +31,7 @@ Read/search outside the focus freely; native tools remain available.`);
     if(['read','neighbors','expand','remember','tests'].includes(action))args.path=first;else args.query=positionals.join(' ');
     if(action==='remember')args.statement=rest.join(' ');
     if(action==='link'){args.from=first;args.relation=rest[0];args.to=rest[1];}
-    if(!process.env.FACTORY_CONTEXT_SESSION)throw Error('No active context session; launch Factory with context mode tools');
+    if(!process.env.FACTORY_CONTEXT_SESSION)throw Error('No active context session; launch Factory with context mode tools or projected');
     const session=process.env.FACTORY_CONTEXT_SESSION;
     const result=action==='check'?await (await import('./context-check.mjs')).invokeContextCheck(session,args.query):invokeContext(session,action,args);
     console.log(JSON.stringify(result));

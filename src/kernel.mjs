@@ -109,7 +109,7 @@ export class Kernel{
       if(contextSession){
         const cli=fileURLToPath(new URL('./context-cli.mjs',import.meta.url));
         const shellQuote=s=>"'"+s.replaceAll("'","'\\''")+"'";
-        prompt+='\nOptional context toolkit: '+shellQuote(process.execPath)+' '+shellQuote(cli)+' help. Use focus, files, search, refs, symbols, read, neighbors, expand and evidence as useful. Searches default to the initial working set; --all or expand broadens immediately. Native tools remain available. Evidence records are proposed claims, not verified facts. '+(spec.adapter==='pi'?'A factory_context tool is also registered.':'');
+        prompt+='\nOptional context toolkit: '+shellQuote(process.execPath)+' '+shellQuote(cli)+' help. Use focus, files, search, refs, symbols, read, neighbors, expand, check, check-log and evidence as useful. Searches default to the initial working set; --all or expand broadens immediately. Native tools remain available. Evidence records are proposed claims, not verified facts. '+(spec.adapter==='pi'?'A factory_context tool is also registered.':'');
       }
       if(view)prompt+='\nProjected workspace: edit files in your current directory, which contains only a focused subset of the repository. Use context files/search --all to locate hidden files, read to inspect them, expand PATH to reveal files before editing, or expand * to reveal all regular files. Use context check for full-candidate feedback; missing files or dependencies in your current directory are not project defects. Do not directly edit the separate candidate. No approval is required to expand. This is for focus, not security.';
       emit('prompt.submitted',{prompt,context:spec.context,hints,focus,bytes:Buffer.byteLength(prompt)});
