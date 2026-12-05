@@ -4,6 +4,8 @@ import { join, resolve, isAbsolute } from 'node:path';
 import { createHash } from 'node:crypto';
 import { providers, solveNative, runProcess } from './adapters.mjs';
 import { indexRepo, contextHint, focusPlan } from './graph.mjs';
+import { initializeContext, invokeContext } from './context.mjs';
+import { fileURLToPath } from 'node:url';
 
 const git=(cwd,...args)=>execFileSync('git',['-C',cwd,...args],{encoding:'utf8',maxBuffer:32*1024*1024,env:{...process.env,GIT_CONFIG_NOSYSTEM:'1',GIT_CONFIG_GLOBAL:'/dev/null',GIT_TERMINAL_PROMPT:'0'}});
 const digest=x=>createHash('sha256').update(x).digest('hex');
@@ -24,7 +26,7 @@ export function validateSpec(input,project) {
   if(!Number.isInteger(timeoutMs)||timeoutMs<1000||timeoutMs>1800000)throw Error('Timeout must be 1–1800 seconds');
   if(!Array.isArray(project.checks))throw Error('Project checks must be an array');
   const context=input.context??'minimal';
-  if(!['minimal','graph','focused'].includes(context))throw Error('Invalid context mode');
+  if(!['minimal','graph','focused','tools'].includes(context))throw Error('Invalid context mode');
   return {prompt:input.prompt,adapter:input.adapter,model:input.model||'',timeoutMs,context,base:project.base,project:project.name};
 }
 function clone(repo,base,target){
@@ -92,18 +94,25 @@ export class Kernel{
       clone(project.repo,spec.base,candidate);
       const graph=indexRepo(candidate);
       writeFileSync(join(root,'graph.json'),JSON.stringify(graph,null,2));
-      const focus=spec.context==='focused'?focusPlan(graph,spec.prompt):null;
+      const focus=['focused','tools'].includes(spec.context)?focusPlan(graph,spec.prompt):null;
+      const contextSession=spec.context==='tools'?initializeContext({repo:candidate,runRoot:root,dataRoot:this.store.root,id,sourceRepo:project.repo,base:spec.base,graph,focus}):null;
       const hints=spec.context==='graph'?contextHint(graph,spec.prompt):[];
       if(focus)emit('context.focus',focus);
-      const prompt=spec.prompt+'\n\nFactory contract: Work only in this checkout. Return a candidate change; independent checks determine acceptance. Do not alter .factory or protected paths. Do not publish or push changes. '+(policy.allow?.length?'Writable paths: '+policy.allow.join(', ')+'. ':'')+(policy.deny?.length?'Protected paths: '+policy.deny.join(', ')+'. ':'')+(hints.length?'\nOptional file hints: '+hints.join(', '):'')+(focus?.files.length?'\nSuggested initial working set (for efficiency, not a restriction): '+focus.files.map(f=>f.path).join(', ')+'. Start here when relevant; read or search elsewhere whenever necessary. Avoid unrelated exploration, but do not sacrifice correctness to remain in this set. No additional approval is required to expand your search.':'');
-      emit('prompt.submitted',{prompt,context:spec.context,hints,focus});
+      let prompt=spec.prompt+'\n\nFactory contract: Work only in this checkout. Return a candidate change; independent checks determine acceptance. Do not alter .factory or protected paths. Do not publish or push changes. '+(policy.allow?.length?'Writable paths: '+policy.allow.join(', ')+'. ':'')+(policy.deny?.length?'Protected paths: '+policy.deny.join(', ')+'. ':'')+(hints.length?'\nOptional file hints: '+hints.join(', '):'')+(focus?.files.length?'\nSuggested initial working set (for efficiency, not a restriction): '+focus.files.map(f=>f.path).join(', ')+'. Start here when relevant; read or search elsewhere whenever necessary. Avoid unrelated exploration, but do not sacrifice correctness to remain in this set. No additional approval is required to expand your search.':'');
+      if(contextSession){
+        const cli=fileURLToPath(new URL('./context-cli.mjs',import.meta.url));
+        const shellQuote=s=>"'"+s.replaceAll("'","'\\''")+"'";
+        prompt+='\nOptional context toolkit: '+shellQuote(process.execPath)+' '+shellQuote(cli)+' help. Use focus, files, search, refs, symbols, read, neighbors, expand and evidence as useful. Searches default to the initial working set; --all or expand broadens immediately. Native tools remain available. Evidence records are proposed claims, not verified facts. '+(spec.adapter==='pi'?'A factory_context tool is also registered.':'');
+      }
+      emit('prompt.submitted',{prompt,context:spec.context,hints,focus,bytes:Buffer.byteLength(prompt)});
       if(signal.aborted)throw Error('Cancelled');
       if(spec.adapter==='mock'){
         // Intentionally limited deterministic fixture solver, never a generic agent.
         if(!project.demo)throw Error('Mock solver is available only on the demo fixture');
+        if(contextSession)invokeContext(contextSession,'read',{path:'answer.txt',lines:1});
         writeFileSync(join(candidate,'answer.txt'),'42\n');emit('mock.write',{path:'answer.txt'});
       }else{
-        const solved=await solveNative({...spec,prompt},candidate,emit,signal);
+        const solved=await solveNative({...spec,prompt,contextSession},candidate,emit,signal);
         if(solved.code!==0)throw Error('Solver exited with code '+solved.code);
       }
       if(signal.aborted)throw Error('Cancelled');

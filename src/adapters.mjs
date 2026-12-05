@@ -1,12 +1,13 @@
 import { spawn } from 'node:child_process';
 import { createInterface } from 'node:readline';
+import { fileURLToPath } from 'node:url';
 
 export const providers = ['mock','pi','claude','cursor'];
-export function commandFor({adapter, model, prompt}) {
+export function commandFor({adapter, model, prompt, contextSession}) {
   if (model && (!/^[a-zA-Z0-9][a-zA-Z0-9._:/+@-]{0,150}$/.test(model))) throw Error('Invalid model identifier');
   const modelArgs = model ? ['--model',model] : [];
   switch(adapter) {
-    case 'pi': return {cmd:process.env.FACTORY_PI_BIN || 'pi', args:['--mode','json','--no-session','--no-extensions',...modelArgs,'--',prompt]};
+    case 'pi': return {cmd:process.env.FACTORY_PI_BIN || 'pi', args:['--mode','json','--no-session','--no-extensions',...(contextSession?['-e',fileURLToPath(new URL('../extensions/context.ts',import.meta.url))]:[]),...modelArgs,'--',prompt]};
     case 'claude': return {cmd:process.env.FACTORY_CLAUDE_BIN || 'claude', args:['-p','--verbose','--output-format','stream-json','--permission-mode','acceptEdits','--max-turns','25',...modelArgs,'--',prompt]};
     case 'cursor': return {cmd:process.env.FACTORY_CURSOR_BIN || 'agent', args:['--print','--output-format','stream-json',...modelArgs,'--',prompt]};
     default: throw Error('Unknown native adapter');
@@ -51,7 +52,10 @@ export function nativeEnv(adapter) {
 export async function solveNative(spec, cwd, emit, signal) {
   if(process.env.FACTORY_TRUST_NATIVE!=='1') throw Error('Native agents have host permissions. Set FACTORY_TRUST_NATIVE=1 only for trusted repositories and clients.');
   const {cmd,args}=commandFor(spec);
-  return await runProcess(cmd,args,{cwd,env:nativeEnv(spec.adapter),signal,timeoutMs:spec.timeoutMs,onLine:(channel,line)=>{
+  const env=nativeEnv(spec.adapter);
+  delete env.FACTORY_CONTEXT_SESSION;
+  if(spec.contextSession)env.FACTORY_CONTEXT_SESSION=spec.contextSession;
+  return await runProcess(cmd,args,{cwd,env,signal,timeoutMs:spec.timeoutMs,onLine:(channel,line)=>{
     let event;
     if(channel==='stdout') { try { event=JSON.parse(line); } catch {} }
     emit('provider.'+channel,event??{text:line});

@@ -47,11 +47,18 @@ async function refreshEvents(){
   if(id!==selected)return;
   for(const e of batch){if(e.seq<=cursor)continue;cursor=e.seq;events.push(e);if(view==='events')appendEvent(e);}
   if(view==='prompt')renderPrompt();
+  if(view==='context')renderContext();
 }
 function renderPrompt(){
   const r=runs.find(x=>x.id===selected);
   const assembled=events.find(e=>e.kind==='prompt.submitted');
   text('artifact',assembled?.payload.prompt||r?.spec.prompt||'No prompt recorded');
+}
+function renderContext(){
+  const focus=events.find(e=>e.kind==='context.focus')?.payload;
+  const calls=events.filter(e=>e.kind==='context.tool').map(e=>e.payload);
+  const metrics={calls:calls.length,expansions:calls.filter(c=>c.action==='expand'&&!c.error).length,queryMs:calls.reduce((s,c)=>s+c.ms,0),resultBytes:calls.reduce((s,c)=>s+c.resultBytes,0)};
+  text('artifact',JSON.stringify({note:'Only Factory context tool calls are counted. Native tool reads are not included.',initialFocus:focus??null,metrics,calls},null,2));
 }
 async function showView(v){
   view=v;
@@ -59,6 +66,7 @@ async function showView(v){
   $('events').hidden=v!=='events';$('event-controls').hidden=v!=='events';$('artifact').hidden=v==='events';
   if(v==='events'){$('events').replaceChildren();events.forEach(appendEvent);return;}
   if(v==='prompt'){renderPrompt();return;}
+  if(v==='context'){renderContext();return;}
   const id=selected;if(!id)return text('artifact','Select a run');
   text('artifact','Loading…');
   const r=await fetch('/api/runs/'+id+'/'+v);

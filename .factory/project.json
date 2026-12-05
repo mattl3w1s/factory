@@ -1,10 +1,38 @@
 {
   "name": "Factory self-host",
   "policy": {
-    "allow": ["src", "web", "docs", "README.md", "AGENTS.md"],
-    "deny": ["src/kernel.mjs", "src/store.mjs", "src/benchmark.mjs", "src/adapters.mjs", "src/server.mjs", "src/cli.mjs", "tests", ".factory", ".github", "package.json", "mise.toml"]
+    "allow": [
+      "src",
+      "web",
+      "docs",
+      "README.md",
+      "AGENTS.md",
+      "extensions"
+    ],
+    "deny": [
+      "src/kernel.mjs",
+      "src/store.mjs",
+      "src/benchmark.mjs",
+      "src/adapters.mjs",
+      "src/server.mjs",
+      "src/cli.mjs",
+      "tests",
+      ".factory",
+      ".github",
+      "package.json",
+      "mise.toml"
+    ]
   },
   "checks": [
-    {"id":"baseline-tests","kind":"docker","image":"node:24.11.0-bookworm","argv":["node","--test"],"timeoutMs":120000}
+    {
+      "id": "baseline-tests",
+      "kind": "docker",
+      "image": "node:24.11.0-bookworm",
+      "argv": [
+        "node",
+        "--test"
+      ],
+      "timeoutMs": 120000
+    }
   ]
 }

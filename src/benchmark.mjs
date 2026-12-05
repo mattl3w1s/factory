@@ -10,8 +10,12 @@ export async function benchmark(kernel,{tasks,variants,repeats=1}){
         const {id,done}=kernel.submit({prompt:task.prompt,adapter:variant.adapter,model:variant.model,context:variant.context,timeoutMs:variant.timeoutMs});
         await done;
         const run=kernel.store.get(id);
-        const focus=kernel.store.events(id).find(e=>e.kind==='context.focus')?.payload??null;
-        trials.push({task:task.id,variant:variant.id,repeat,id,status:run.status,usage:run.usage,ms:Date.now()-start,base:run.spec.base,context:run.spec.context,focus});
+        const events=[];let after=0;
+        for(;;){const batch=kernel.store.events(id,after);if(!batch.length)break;events.push(...batch);after=batch.at(-1).seq;}
+        const focus=events.find(e=>e.kind==='context.focus')?.payload??null;
+        const contextEvents=events.filter(e=>e.kind==='context.tool').map(e=>e.payload);
+        const contextMetrics={calls:contextEvents.length,expansions:contextEvents.filter(e=>e.action==='expand'&&!e.error).length,queryMs:contextEvents.reduce((s,e)=>s+e.ms,0),resultBytes:contextEvents.reduce((s,e)=>s+e.resultBytes,0),promptBytes:events.find(e=>e.kind==='prompt.submitted')?.payload.bytes??null};
+        trials.push({task:task.id,variant:variant.id,repeat,id,status:run.status,usage:run.usage,ms:Date.now()-start,base:run.spec.base,context:run.spec.context,focus,contextMetrics});
       }
     }
   }
@@ -20,7 +24,7 @@ export async function benchmark(kernel,{tasks,variants,repeats=1}){
     const verified=group.filter(t=>t.status==='verified').length;
     const allCost=group.every(t=>typeof t.usage.usd==='number');
     const cost=allCost?group.reduce((s,t)=>s+t.usage.usd,0):null;
-    return {variant:v.id,trials:group.length,verified,verifiedRate:verified/group.length,reportedUsd:cost,reportedUsdPerVerified:verified&&cost!==null?cost/verified:null,meanMs:group.reduce((s,t)=>s+t.ms,0)/group.length};
+    return {variant:v.id,trials:group.length,verified,verifiedRate:verified/group.length,reportedUsd:cost,reportedUsdPerVerified:verified&&cost!==null?cost/verified:null,meanMs:group.reduce((s,t)=>s+t.ms,0)/group.length,contextToolCalls:group.reduce((s,t)=>s+t.contextMetrics.calls,0),contextToolResultBytes:group.reduce((s,t)=>s+t.contextMetrics.resultBytes,0)};
   });
   return {schema:1,base:kernel.project.base,created:new Date().toISOString(),trials,summary};
 }

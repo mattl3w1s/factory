@@ -15,7 +15,7 @@ Keep the infrastructure that determines acceptance independent of the candidate 
 node src/cli.mjs benchmark --suite benchmarks/demo.json
 ```
 
-The checked-in demo suite pairs mock minimal, graph and focused runs; it tests data plumbing, not whether graph context helps. A real benchmark uses a registered target repo, its frozen checks, and a trusted external JSON suite. All tasks in one v0.1 suite share that project's check contract, so create separate suites/projects for distinct oracles.
+The checked-in demo suite pairs mock minimal, graph, focused and tools runs; it tests data plumbing, not whether graph context helps. A real benchmark uses a registered target repo, its frozen checks, and a trusted external JSON suite. All tasks in one v0.1 suite share that project's check contract, so create separate suites/projects for distinct oracles.
 
 ```json
 {
@@ -32,7 +32,7 @@ The checked-in demo suite pairs mock minimal, graph and focused runs; it tests d
 FACTORY_TRUST_NATIVE=1 node src/cli.mjs benchmark --repo /path/to/target --suite /path/to/suite.json --out /private/path/report.json
 ```
 
-Reports include each run ID, paired task/variant/repeat, pinned base, status, elapsed time and reported usage. Unknown cost stays null, including cost per verified task. The runner does not yet perform statistics, randomization beyond order reversal, cross-revision comparisons or automated decisions. Never interpret the demo timing as model performance.
+Reports include each run ID, paired task/variant/repeat, pinned base, status, elapsed time, reported usage and context-tool measurements (calls, successful expansions, query time, response bytes and prompt bytes). These are not a measure of all native file reads. Unknown cost stays null, including cost per verified task. The runner does not yet perform statistics, randomization beyond order reversal, cross-revision comparisons or automated decisions. Never interpret the demo timing as model performance.
 
 ## First self-hosting task
 

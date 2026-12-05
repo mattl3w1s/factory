@@ -45,3 +45,5 @@ The dashboard is intentionally local-only. Do not expose it through a reverse pr
 ## Context profiles
 
 Minimal leaves context discovery to the native solver. Graph hints supplies matching paths. Focused working set supplies a bounded deterministic list of matching files and immediate import neighbors, with the instruction to start there and expand freely as needed. All are optional productivity strategies; none restricts actual native CLI reads. The focus selection is persisted in the activity stream as context.focus. For CLI runs use --context focused. See [context and focus](context.md).
+
+The tools profile adds the shared context CLI and optional Pi extension. Select Context tools + focus in the UI or --context tools on a CLI run. The Context activity tab shows only Factory context operations, not all agent reads. See docs/context.md for operations and optional Universal Ctags setup.

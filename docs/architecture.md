@@ -23,6 +23,7 @@ flowchart TD
 - src/adapters.mjs: narrow subprocess interface to Pi, Claude Code and Cursor. CLI events are preserved; provider-specific accounting is normalized conservatively.
 - src/store.mjs: SQLite WAL, run metadata, ordered events, cost aggregates. Data root is private to the local OS account.
 - src/graph.mjs: deterministic tracked-file index and heuristic JavaScript/TypeScript relative import edges. This is **not** a semantic symbol graph. Optional path hints and bounded one-hop focus plans are benchmark treatments, not permission boundaries.
+- src/context.mjs and context-cli.mjs: working-set operations, live search/read, optional Ctags declaration lookup, pinned graph traversal, SQLite evidence claims and per-call telemetry. Pi extension adds a native optional tool.
 - src/server.mjs and web/: local prompt console and run inspection.
 - src/benchmark.mjs: repeated paired trials using identical project checks and a pinned base.
 - src/demo.mjs: deterministic fixture and zero-inference mock solver.
@@ -38,7 +39,7 @@ The kernel makes no model calls itself. Model, provider, context mode and budget
 The owner trusts local agents for ordinary engineering work. Narrow context to improve productivity, not to deny authority. Keep independent acceptance, pinned baselines and protected research oracles because they are required for meaningful evidence. Hard host containment is out of scope unless explicitly requested.
 
 1. Validate the three real CLI adapters against actual installed versions. Record fixture event streams with sensitive material removed; test CLI exit/error semantics, cancellations, token and cost completeness.
-2. Context operating system: SCIP/Tree-sitter/CodeGraph adapters, indexed symbols and references with commit/provenance, query APIs and optional prefetch; persistent typed evidence graph with invalidation. Add productivity-scoped search/read tools and one-step expansion to full repository access; compare against unrestricted agents. See [context and focus](context.md).
+2. Context operating system: SCIP/Tree-sitter/CodeGraph adapters, indexed symbols and references with commit/provenance, query APIs and optional prefetch; persistent typed evidence graph with invalidation. The first tools profile now supplies shared CLI operations, optional Pi extension, declaration lookup and source-digest evidence records. Add productivity-scoped search/read tools and one-step expansion to full repository access; compare against unrestricted agents. See [context and focus](context.md).
 3. Independent external acceptance oracles, protected test artifacts, baseline fail-to-pass checks, image digests, flake handling, and verifier integrity tests.
 4. Measure context efficiency: observed file reads and search breadth, initial prompt bytes/tokens, graph query time, expansion frequency, and repeated discovery. Normalize provider events when exposed; distinguish missing telemetry from zero.
 5. Improve observability: provider schema versions, tool/action normalization, per-turn/cache telemetry, redaction and retention, provider invoices/quota where supported, experiment dashboard and exports.

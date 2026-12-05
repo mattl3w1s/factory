@@ -68,3 +68,12 @@ test('benchmark preserves base and pairs variants',async t=>{
   assert.equal(r.trials.length,4);assert.ok(r.trials.every(x=>x.base===project.base));
   assert.ok(r.summary.every(s=>s.verified===2&&s.reportedUsd===null));
 });
+
+test('tools profile executes the context primitive in the mock run',async t=>{
+  const {store,kernel}=fixture(t);
+  const {id,done}=kernel.submit({adapter:'mock',prompt:'Set answer.txt to 42',context:'tools'});await done;
+  assert.equal(store.get(id).status,'verified');
+  const events=store.events(id);
+  assert.ok(events.some(e=>e.kind==='context.tool'&&e.payload.action==='read'));
+  assert.ok(events.some(e=>e.kind==='prompt.submitted'&&e.payload.bytes>0));
+});

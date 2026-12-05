@@ -12,3 +12,4 @@ Read docs/architecture.md and docs/context.md before changing execution behavior
 8. Run node --test before proposing a patch. Report which tests ran, which did not and why. Do not claim vendor integration tests ran if they did not.
 9. Candidate changes to kernel, policy, benchmark or tests require a separately authorized human-reviewed workflow with an external oracle. Ordinary self-host tasks cannot modify them.
 10. Context restrictions are optional productivity treatments, never security policy. Keep a full-repository baseline, measure quality and total cost, and make expansion cheap. Do not build security sandbox infrastructure unless explicitly requested.
+11. Prefer reusable context operations over fixed agent workflows. All evidence claims are proposed unless independently validated. Never confuse Ctags declarations or lexical references with compiler-resolved symbols.
