@@ -4418,7 +4418,7 @@
       "priority": 16,
       "title": "Read-only inventory of usage completeness fields across Factory records",
       "kind": "report",
-      "status": "claimed",
+      "status": "submitted",
       "depends_on": [],
       "allowed_paths": [
         "docs/agent-evidence/F-017.md"
@@ -4429,7 +4429,75 @@
         "Propose the smallest later unprotected or separately authorized change. Run node --test only as baseline observation. Unknown usage stays null.",
         "Record sanitized findings, missing evidence and provenance in the allowed report path only."
       ],
-      "attempts": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-24T23:08:48Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-24T23:08:19Z",
+            "heartbeat_at": "2026-12-24T23:08:48Z",
+            "base_sha": "970f3ba0d312bc58d96022889d017f32b8eace7e"
+          },
+          "candidate": {
+            "branch": "cursor/f-017-usage-completeness-8ed0",
+            "base_sha": "970f3ba0d312bc58d96022889d017f32b8eace7e",
+            "head_sha": "5625ec247e7ed0a8470201596ce62d12fdfbc6d5",
+            "changed_paths": [
+              "docs/agent-evidence/F-017.md"
+            ]
+          },
+          "summary": "Read-only inventory: queue submissions mostly use null for unknown usage. Claude adapter still stores all-zero results as zeros. Completeness flags are absent. F-002 remains the dashboard task. No protected or web files changed.",
+          "commands": [
+            {
+              "command": "inventory queue usage fields and adapter usageFrom",
+              "expected": "record zero/unknown gaps",
+              "observed": "17 records with nulls; Claude all-zero result stored as zeros; Pi all-zero null"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Live dashboard store contents not inspected.",
+            "No quota signals."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Cursor worker counters were not exposed. F-017 was a read-only inventory. Unknown is null, not zero."
+          },
+          "elapsed_ms": 29247,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-017 usage completeness inventory",
+            "evidence_source": "pinned queue, adapters, store, dashboard source, and docs",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "No implementation change.",
+            "Dashboard rendering of stored zeros remains F-002."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -4451,14 +4519,7 @@
             "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C cloud host lacks Node 24 and age, so laptop integration checks were not re-executed here"
           }
         }
-      ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-24T23:08:19Z",
-        "heartbeat_at": "2026-12-24T23:08:19Z",
-        "base_sha": "970f3ba0d312bc58d96022889d017f32b8eace7e"
-      }
+      ]
     }
   ],
   "decisions": [
