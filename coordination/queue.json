@@ -8666,7 +8666,7 @@
       "priority": 28,
       "title": "Read-only remaining real-secret gates after promoted F-028 transport",
       "kind": "report",
-      "status": "claimed",
+      "status": "submitted",
       "depends_on": [
         "F-028",
         "F-030"
@@ -8680,7 +8680,81 @@
         "Propose the smallest later synthetic or documentation follow-up that does not require real secrets. Run node --test only as baseline observation.",
         "Record sanitized findings, missing evidence and provenance in the allowed report path only."
       ],
-      "attempts": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-24T23:46:46Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-24T23:46:19Z",
+            "heartbeat_at": "2026-12-24T23:46:46Z",
+            "base_sha": "76a29f615ccf486b0bc432cb514fd4a9f952f942"
+          },
+          "candidate": {
+            "branch": "cursor/f-032-promoted-gates-8ed0",
+            "base_sha": "76a29f615ccf486b0bc432cb514fd4a9f952f942",
+            "head_sha": "dba2ffa871d6a0680482ad1d9e3deb1e9d39b2fd",
+            "changed_paths": [
+              "docs/agent-evidence/F-032.md"
+            ]
+          },
+          "summary": "Read-only remaining real-secret gates after promoted F-028. Pin blobs match reviewed candidate ecc38e08. Recipient remains verified metadata only. Promoted transport includes detached-signature sender authentication, but no real sender is enrolled. Authorized service scope remains open. No envelopes published. No registry or transport change.",
+          "commands": [
+            {
+              "command": "compare pin 76a29f6 F-028 transport blobs with reviewed candidate ecc38e08",
+              "expected": "promoted blobs match reviewed candidate",
+              "observed": "six F-028 paths match; candidate commit is not an ancestor of the pin"
+            },
+            {
+              "command": "inspect registry, envelopes, and service-scope records on the pin",
+              "expected": "record remaining real-secret gates without approving trust",
+              "observed": "recipient verified; envelopes absent; no authorized service scope; no real sender enrollment"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "No authorized service-scope record.",
+            "No real sender enrollment or published envelope.",
+            "F-028 synthetic checks were not re-run."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No model inference ran. Cursor worker counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 27830,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-032 read-only remaining real-secret gates after promoted F-028",
+            "evidence_source": "pinned origin/main registry and transport blobs versus reviewed F-028 candidate",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Did not re-verify recipient possession or approve recipient trust.",
+            "Did not re-run F-028 synthetic checks."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -8702,14 +8776,7 @@
             "uncertainty": "exact coordinator queue blob c6ac399 was unavailable; reconstruction follows the coordinator intended status changes, refill titles, dependencies, and acceptance"
           }
         }
-      ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-24T23:46:19Z",
-        "heartbeat_at": "2026-12-24T23:46:19Z",
-        "base_sha": "76a29f615ccf486b0bc432cb514fd4a9f952f942"
-      }
+      ]
     },
     {
       "id": "F-033",
