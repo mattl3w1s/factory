@@ -4781,7 +4781,7 @@
       "priority": 11,
       "title": "Read-only inventory of adapter CLI fixture and error-semantics gaps",
       "kind": "report",
-      "status": "claimed",
+      "status": "submitted",
       "depends_on": [],
       "allowed_paths": [
         "docs/agent-evidence/F-018.md"
@@ -4792,7 +4792,76 @@
         "Propose the smallest later separately authorized fixture or adapter change. Run node --test only as baseline observation.",
         "Record sanitized findings, missing evidence and provenance in the allowed report path only."
       ],
-      "attempts": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-24T23:11:46Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-24T23:11:21Z",
+            "heartbeat_at": "2026-12-24T23:11:46Z",
+            "base_sha": "0cfdcd808c2410092eec0322d0db9c54413adb1f"
+          },
+          "candidate": {
+            "branch": "cursor/f-018-adapter-fixtures-8ed0",
+            "base_sha": "0cfdcd808c2410092eec0322d0db9c54413adb1f",
+            "head_sha": "ee84358bd12288afddd91d8a54c31874bb3c9065",
+            "changed_paths": [
+              "docs/agent-evidence/F-018.md"
+            ]
+          },
+          "summary": "Read-only adapter inventory. Argv, Pi extensions, partial usage, timeout, and solver-exit checks exist. No CLI fixtures; cancellation, Claude/Cursor zero-usage, nativeEnv, and missing-binary cases are uncovered. No inference.",
+          "commands": [
+            {
+              "command": "mise exec -- pi --version; claude --version; command -v agent",
+              "expected": "record installed versions without inference",
+              "observed": "Pi 1.8.0; Claude 2.1.358; Cursor agent unavailable"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "No sanitized vendor event fixtures in repo.",
+            "Cursor CLI unavailable.",
+            "No live adapter run."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No inference invoked. Cursor worker counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 25782,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-018 adapter fixture inventory",
+            "evidence_source": "pinned adapters, tests, docs, and local CLI versions",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Inventory only.",
+            "Protected adapter/test changes not implemented."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -4814,14 +4883,7 @@
             "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C did not rerun laptop checks"
           }
         }
-      ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-24T23:11:21Z",
-        "heartbeat_at": "2026-12-24T23:11:21Z",
-        "base_sha": "0cfdcd808c2410092eec0322d0db9c54413adb1f"
-      }
+      ]
     },
     {
       "id": "F-019",
