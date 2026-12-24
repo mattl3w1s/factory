@@ -662,7 +662,7 @@
       "title": "Owner laptop native Claude subscription readiness and bounded smoke",
       "kind": "report",
       "requires_host": "owner_laptop",
-      "status": "claimed",
+      "status": "submitted",
       "depends_on": [],
       "allowed_paths": [
         "docs/agent-evidence/F-008.md"
@@ -673,16 +673,110 @@
         "If readiness confirmed, owner-authorized at most one bounded native subscription smoke in a trusted disposable fixture or official headless request. Record exact version, adapter, model if known, reported usage and distinction between API-equivalent cost and actual billing; verify in account UI if available. No paid fallback, quota bypass or unbounded usage.",
         "Run offline wrapper/poll self-tests and baseline node --test; distinguish actual vendor integration from offline checks. Report blocker if login requires owner action; do not claim laptop readiness from cloud."
       ],
-      "attempts": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-24T22:01:15Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-24T21:59:46Z",
+            "heartbeat_at": "2026-12-24T22:01:15Z",
+            "base_sha": "fc14b89418a2d3e26693f54c1ecb96a5318f6bd8"
+          },
+          "candidate": {
+            "branch": "cursor/f-008-claude-readiness-8ed0",
+            "base_sha": "fc14b89418a2d3e26693f54c1ecb96a5318f6bd8",
+            "head_sha": "d288f6ec6b9d0b5827c947858eadc4f975a3b4b6",
+            "changed_paths": [
+              "docs/agent-evidence/F-008.md"
+            ]
+          },
+          "summary": "Owner-laptop Claude Code 2.1.358 is logged in via first-party claude.ai Pro. Plan-only preflight passed. One bounded smoke requested claude-fable-5-2 and failed closed with 429 credits_required. No paid fallback. Usage null.",
+          "commands": [
+            {
+              "command": "claude auth status --text",
+              "expected": "logged in via claude.ai Pro/Max/Ultra",
+              "observed": "exit 0; sanitized JSON loggedIn true, authMethod claude.ai, apiProvider firstParty, subscriptionType pro"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs --self-test",
+              "expected": "7 checks pass",
+              "observed": "7 checks passed"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs --check",
+              "expected": "sanitized ready Pro/Max/Ultra",
+              "observed": "ready true; claude.ai; firstParty; pro; extraUsage operator-confirmed-disabled-not-independently-verified"
+            },
+            {
+              "command": "node coordination/poll.mjs --self-test",
+              "expected": "selector checks pass",
+              "observed": "7 checks passed"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "25 pass, 0 fail"
+            },
+            {
+              "command": "mise exec -- node src/cli.mjs doctor",
+              "expected": "record CLI availability",
+              "observed": "claude 2.1.358; pi 1.8.0; docker 24.0.6; cursor/ctags unavailable; native trust disabled"
+            },
+            {
+              "command": "mise exec -- node src/cli.mjs demo --data <private-0700>",
+              "expected": "verified mock demo",
+              "observed": "status verified; usage {}"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p --output-format json --max-turns 1 --permission-mode default -- <ready prompt>",
+              "expected": "bounded subscription smoke replies ready",
+              "observed": "exit 1; model claude-fable-5-2; 429 credits_required; no ready completion"
+            }
+          ],
+          "missing_evidence": [
+            "Successful smoke completion and actual token counts.",
+            "Independent account-UI confirmation that paid extra usage is disabled.",
+            "Remaining included allowance or vendor quota.",
+            "Whether another default model would complete under included Pro usage; not retried."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Cursor worker counters were not exposed. Failed smoke reported zero tokens and zero API-equivalent cost; those zeros are incomplete telemetry, not measured usage. Unknown is null."
+          },
+          "elapsed_ms": 89409,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop; smoke via official Claude Code 2.1.358 plan-only wrapper",
+            "effort": null,
+            "contribution": "F-008 laptop Claude readiness report and one bounded smoke",
+            "evidence_source": "owner laptop commands, sanitized auth fields, and local Claude session error codes",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed; extra-usage disablement not independently verified; smoke did not complete"
+          },
+          "limitations": [
+            "Default model claude-fable-5-2 required usage credits; unattended inference is not ready.",
+            "No paid fallback, credit purchase, or second smoke was attempted.",
+            "Preflight cannot verify remaining quota or account billing settings."
+          ]
+        }
+      ],
       "reviews": [],
-      "history": [],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-24T21:59:46Z",
-        "heartbeat_at": "2026-12-24T21:59:46Z",
-        "base_sha": "fc14b89418a2d3e26693f54c1ecb96a5318f6bd8"
-      }
+      "history": []
     },
     {
       "id": "F-009",
