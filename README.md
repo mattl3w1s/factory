@@ -60,3 +60,7 @@ v0.1 is a minimal local vertical slice: loopback dashboard, replaceable CLI solv
 ### Experimental projected workspace
 
 Choose **Projected workspace** in the dashboard to start a solver with a physically narrower file view while retaining the complete candidate for checks and verification. Set the initial focus file cap and expand as needed without approval. Compare against minimal and scoped-first tools via the benchmark suite. See [context profiles](docs/context.md).
+
+## Asynchronous development of Factory
+
+See [coordination contract](coordination/README.md), [current dispatch queue](coordination/queue.json), [laptop worker launch instructions](coordination/WORKER.md), and [secret delivery](coordination/secrets/README.md). The owner-authorized external workflow uses independent review and verification before routine candidate promotion; this is distinct from Factory v0.1's runtime candidate admission and does not automatically promote protected verifier/policy changes. The poll launcher checks Git without inference when idle. Use separate clean laptop checkouts for I and R.
