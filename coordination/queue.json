@@ -321,7 +321,7 @@
       "priority": 30,
       "title": "Context efficiency measurement plan and offline baseline",
       "kind": "report",
-      "status": "reviewing",
+      "status": "reviewed",
       "depends_on": [],
       "allowed_paths": [
         "docs/agent-evidence/F-003.md"
@@ -404,7 +404,105 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-24T22:05:15Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-24T22:04:45Z",
+            "heartbeat_at": "2026-12-24T22:05:15Z",
+            "base_sha": "359fc3e36f262381f7cab715961caccef6950bcd"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-003-context-baseline-8ed0",
+            "base_sha": "7e2f40a2cd5929b08c5a6ce7fbafaf4e7e75b825",
+            "head_sha": "caa2b4febffcf1fe48752815bb2f266ac56948b4",
+            "changed_paths": [
+              "docs/agent-evidence/F-003.md"
+            ]
+          },
+          "summary": "Independent review approves the F-003 offline measurement plan. Mock benchmark remains plumbing evidence only. The proposed paired live experiment is bounded and correctly deferred until a plan-covered smoke succeeds. No live inference was run.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent mock benchmark reproduced 12/12 verified, empty usage, null reportedUsd, tools summary contextToolCalls 2 / result bytes 374, and projected summary contextToolCalls 4 / result bytes 598. Minimal/graph/focused prompt bytes matched 266/298/559."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Tools/projected prompt bytes were 1010/1528 on this review checkout versus reported 1003/1521. The assembled tools/projected prompt includes an absolute context-cli path, so those byte counts are checkout-path dependent. This does not change the plumbing interpretation."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "No live paired experiment, real-task verified success, tokens, cache, interventions, or authoritative quota. The report states these gaps and does not treat mock timings as model-cost findings."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Candidate changed only docs/agent-evidence/F-003.md. Recommendation avoids a new mandatory context scaffold and keeps minimal as the control."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status 7e2f40a..caa2b4f",
+              "expected": "only docs/agent-evidence/F-003.md",
+              "observed": "A docs/agent-evidence/F-003.md"
+            },
+            {
+              "command": "mise exec -- node --test (pinned base and candidate)",
+              "expected": "baseline pass",
+              "observed": "25 pass, 0 fail on both"
+            },
+            {
+              "command": "mise exec -- node src/cli.mjs benchmark --suite benchmarks/demo.json --data <private-0700> --out <private-report>",
+              "expected": "offline mock plumbing; null unknown cost",
+              "observed": "12/12 verified; usage {}; reportedUsd null; promptBytes plain 266 / graph 298 / focused 559 / tools 1010 / projected 1528; summary tools calls 2 resultBytes 374; projected calls 4 resultBytes 598"
+            }
+          ],
+          "missing_evidence": [
+            "No live experimental inference.",
+            "No real-task verified success, tokens, cache, or interventions.",
+            "No authoritative remaining subscription quota.",
+            "Native retrieval traces not measured."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Cursor session usage counters were not exposed. Mock benchmark usage was empty. Unknown is null, not zero."
+          },
+          "elapsed_ms": 30000,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "independent F-003 report review and reproduced mock baseline",
+            "evidence_source": "pinned candidate/base git objects plus independent laptop mock benchmark",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Approval covers the submitted offline plan and mock baseline only.",
+            "Live paired runs remain deferred until a plan-covered smoke succeeds.",
+            "This review does not authorize live experimental inference."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-24T22:03:40.102Z",
@@ -420,14 +518,7 @@
             "uncertainty": "exact model variant and effort unavailable; C did not rerun local tests"
           }
         }
-      ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-24T22:04:45Z",
-        "heartbeat_at": "2026-12-24T22:04:45Z",
-        "base_sha": "359fc3e36f262381f7cab715961caccef6950bcd"
-      }
+      ]
     },
     {
       "id": "F-004",
