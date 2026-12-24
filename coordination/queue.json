@@ -3204,7 +3204,7 @@
       "title": "Recheck owner-laptop Pi subscription routing without credential inspection",
       "kind": "report",
       "requires_host": "owner_laptop",
-      "status": "reviewing",
+      "status": "reviewed",
       "depends_on": [],
       "allowed_paths": [
         "docs/agent-evidence/F-013.md"
@@ -3301,7 +3301,107 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-24T22:59:22Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-24T22:59:03Z",
+            "heartbeat_at": "2026-12-24T22:59:22Z",
+            "base_sha": "3aae10dd2b36ad6b61884fd6e45d6c6825bb71fc"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-013-pi-routing-8ed0",
+            "base_sha": "3a389723284031466f6107c3e45b34a4ea607648",
+            "head_sha": "6a7db42c4f6733be56409c3bfcf93ce47c23f20a",
+            "changed_paths": [
+              "docs/agent-evidence/F-013.md"
+            ]
+          },
+          "summary": "Independent review approves the F-013 laptop Pi routing report. Pi 1.8.0 has no models and provider checks are not_ready. No smoke or credential inspection. Pi included-plan routing remains blocked.",
+          "findings": [
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Pi subscription routing is not ready. list-models requires login; checked providers are credentials_not_configured or provider_not_found."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent doctor matched pi 1.8.0, Node 24.11.0, Claude 2.1.358. Auth file exists mode 0600 size 2; contents were not read. Candidate changed only docs/agent-evidence/F-013.md. node --test fail 0."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status 3a38972..6a7db42",
+              "expected": "only docs/agent-evidence/F-013.md",
+              "observed": "A docs/agent-evidence/F-013.md"
+            },
+            {
+              "command": "mise exec -- pi --version; doctor",
+              "expected": "record versions",
+              "observed": "pi 1.8.0; Node v24.11.0; claude 2.1.358"
+            },
+            {
+              "command": "mise exec -- pi --list-models",
+              "expected": "inventory without credential dump",
+              "observed": "No models available; login required"
+            },
+            {
+              "command": "pi auth check --json --no-refresh",
+              "expected": "readiness without secrets",
+              "observed": "openai/anthropic/google/xai/openrouter/openai-codex/github-copilot credentials_not_configured; grok/cursor/github/copilot provider_not_found"
+            },
+            {
+              "command": "Pi smoke",
+              "expected": "do not start paid or unbounded smoke",
+              "observed": "not run"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "fail 0"
+            }
+          ],
+          "missing_evidence": [
+            "No Pi subscription login or models.",
+            "Quota signals not exposed."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No Pi inference was invoked. Cursor session counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 19000,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "independent F-013 report review and sanitized Pi readiness checks",
+            "evidence_source": "pinned candidate plus laptop Pi auth checks without credential inspection",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Approval covers the blocker report only.",
+            "Does not authorize Pi paid fallback."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-24T22:56:21Z",
@@ -3342,14 +3442,7 @@
             "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C did not rerun laptop Pi or oracle checks"
           }
         }
-      ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-24T22:59:03Z",
-        "heartbeat_at": "2026-12-24T22:59:03Z",
-        "base_sha": "3aae10dd2b36ad6b61884fd6e45d6c6825bb71fc"
-      }
+      ]
     },
     {
       "id": "F-014",
