@@ -32,6 +32,8 @@ node coordination/secrets/transport/encrypt.mjs \
 
 Loads verified recipient metadata from `coordination/secrets/recipients/<id>.json` at the checkout `HEAD` and rejects external or mismatched recipient files. Writes `coordination/secrets/envelopes/opaque01.age` and `.manifest.json`. Does not commit or push.
 
+Authorized sender authentication is a detached OpenSSH signature over the exact manifest bytes. Pass `--signing-key` pointing at a private key outside the checkout. Encrypt then also writes `opaque01.manifest.json.sig`. The signed manifest binds envelope id, version, ciphertext SHA-256, recipient fingerprint, and source pin.
+
 ## Same-repo inject
 
 Reads the envelope and manifest from `--pin-commit`, verifies recipient metadata at that commit, then starts an explicit trusted child.
@@ -50,6 +52,10 @@ node coordination/secrets/transport/inject.mjs \
 
 Pinned commit, envelope hash, and verified recipient fingerprint prove integrity and registry binding of the published blobs. They do not prove sender identity. A self-asserted sender string is not authentication, and Git authorship is not checked. Anyone with the public recipient can encrypt; a pinned commit only shows which tree published the ciphertext.
 
+Authorized inject requires `--require-signature`, `--allowed-signers` outside the checkout, and `--signer-id`. Signature verification happens before decryption and fails closed for a missing or untrusted signature, modified manifest, or mismatched pin, version, recipient, or scope. Trust is the external allowed-signers file, not a repo-supplied key alone.
+
+The unsigned same-repo inject path without `--require-signature` remains only for synthetic F-015 fixtures. It is not an authorized real delivery path.
+
 ## Historical private-repo contract
 
 F-007 `--private-repo` encrypt/inject remains for the frozen F-007 self-test. It is not the current owner policy.
@@ -59,15 +65,17 @@ F-007 `--private-repo` encrypt/inject remains for the frozen F-007 self-test. It
 ```sh
 node coordination/secrets/transport/self-test.mjs
 node coordination/secrets/transport/self-test-f015.mjs
+node coordination/secrets/transport/self-test-f028.mjs
 node --test
 ```
 
-See `ACCEPTANCE.md` and `F-015-ACCEPTANCE.md`.
+See `ACCEPTANCE.md`, `F-015-ACCEPTANCE.md`, and `F-028-ACCEPTANCE.md`.
 
 ## Limitations
 
 - Age confidentiality is not sender authentication.
 - Pinned commit, envelope hash, and recipient fingerprint are integrity and registry-binding checks, not sender authentication.
+- Authorized sender authentication requires a detached signature and an allowed-signers file outside the checkout. Unsigned synthetic inject is not authorized delivery.
 - Public ciphertext and metadata remain observable forever.
 - File identities are readable by the laptop OS account.
 - No memory-wiping guarantee.

@@ -3,7 +3,8 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import {
   SCHEMA, fail, sha256, parseArgs, requireOpt, safeId, assertSafeFile, readJson, runAge,
-  realDir, pinCommit, gitShow, assertOutside, envelopeRel, fingerprintRecipient
+  realDir, pinCommit, gitShow, assertOutside, envelopeRel, fingerprintRecipient,
+  verifyManifestSignature
 } from './lib.mjs';
 
 function deliver(plain, opts, childArgv) {
@@ -61,6 +62,20 @@ function injectSameRepo(opts) {
   const ciphertext = Buffer.from(gitShow(checkout, pin, rel + '.age'));
   if (sha256(ciphertext) !== manifest.ciphertext_sha256) fail('Envelope hash mismatch.');
   if (opts['expect-hash'] && opts['expect-hash'] !== manifest.ciphertext_sha256) fail('Envelope hash mismatch.');
+  if (opts['require-signature']) {
+    const allowed = requireOpt(opts, 'allowed-signers');
+    const signerId = requireOpt(opts, 'signer-id');
+    assertOutside(checkout, allowed, 'Allowed signers');
+    let signature;
+    try { signature = Buffer.from(gitShow(checkout, pin, rel + '.manifest.json.sig')); }
+    catch { fail('Manifest signature missing.'); }
+    verifyManifestSignature({
+      allowedSigners: allowed,
+      signerId,
+      manifestBytes: Buffer.from(manifestBuf),
+      signatureBytes: signature
+    });
+  }
   let replay = { schema: SCHEMA, ids: [] };
   if (existsSync(replayPath)) {
     replay = readJson(replayPath);
@@ -115,7 +130,10 @@ function main() {
     'factory-checkout': 'str',
     'pin-commit': 'str',
     'envelope-id': 'str',
-    'recipient-id': 'str'
+    'recipient-id': 'str',
+    'allowed-signers': 'str',
+    'signer-id': 'str',
+    'require-signature': 'bool'
   });
   if (opts['factory-checkout']) return injectSameRepo(opts);
   return injectHistorical(opts);

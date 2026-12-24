@@ -1,9 +1,11 @@
 import { createHash } from 'node:crypto';
-import { lstatSync, readFileSync, realpathSync } from 'node:fs';
+import { lstatSync, readFileSync, realpathSync, mkdtempSync, writeFileSync, rmSync, chmodSync } from 'node:fs';
 import { resolve, relative, sep, join } from 'node:path';
+import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
 
 export const SCHEMA = 1;
+export const SIGN_NAMESPACE = 'factory-envelope';
 
 export function fail(message) {
   const err = new Error(message);
@@ -120,6 +122,31 @@ export function gitShow(checkout, commit, relPath) {
 
 export function envelopeRel(id) {
   return 'coordination/secrets/envelopes/' + safeId(id, 'envelope id');
+}
+
+export function signManifestFile(signingKey, manifestPath) {
+  assertSafeFile(signingKey, 0o600);
+  const r = spawnSync('ssh-keygen', ['-Y', 'sign', '-f', signingKey, '-n', SIGN_NAMESPACE, manifestPath], {
+    encoding: 'utf8', timeout: 15000, maxBuffer: 1024 * 1024
+  });
+  if (r.status !== 0) fail('Manifest signing failed.');
+}
+
+export function verifyManifestSignature({ allowedSigners, signerId, manifestBytes, signatureBytes }) {
+  if (typeof signerId !== 'string' || !/^[A-Za-z0-9._-]{1,64}$/.test(signerId)) fail('Invalid signer id.');
+  assertSafeFile(allowedSigners, 0o600);
+  const dir = mkdtempSync(join(tmpdir(), 'factory-sig-'));
+  chmodSync(dir, 0o700);
+  const sigPath = join(dir, 'manifest.sig');
+  try {
+    writeFileSync(sigPath, signatureBytes, { mode: 0o600 });
+    const r = spawnSync('ssh-keygen', [
+      '-Y', 'verify', '-f', allowedSigners, '-I', signerId, '-n', SIGN_NAMESPACE, '-s', sigPath
+    ], { input: manifestBytes, encoding: 'utf8', timeout: 15000, maxBuffer: 1024 * 1024 });
+    if (r.status !== 0) fail('Manifest signature rejected.');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 }
 
 export function assertNoSymlinkEscape(checkout, relPath) {
