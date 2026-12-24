@@ -4523,7 +4523,7 @@
       "priority": 16,
       "title": "Read-only inventory of usage completeness fields across Factory records",
       "kind": "report",
-      "status": "reviewing",
+      "status": "reviewed",
       "depends_on": [],
       "allowed_paths": [
         "docs/agent-evidence/F-017.md"
@@ -4603,7 +4603,97 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-24T23:10:24Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-24T23:10:03Z",
+            "heartbeat_at": "2026-12-24T23:10:24Z",
+            "base_sha": "dd896a6e87e3a9d9b1852dfd522f3b912c642f2a"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-017-usage-completeness-8ed0",
+            "base_sha": "970f3ba0d312bc58d96022889d017f32b8eace7e",
+            "head_sha": "5625ec247e7ed0a8470201596ce62d12fdfbc6d5",
+            "changed_paths": [
+              "docs/agent-evidence/F-017.md"
+            ]
+          },
+          "summary": "Independent review approves the F-017 usage completeness inventory. Queue attempts keep unknown usage as null. Claude/Cursor all-zero results still store zeros. Completeness flags are absent. No protected or web files changed.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent usageFrom reproduction: Pi all-zero returns null; Claude/Cursor all-zero results store zeros. Queue pin has 17 attempts and 16 reviews with usage objects; all include at least one null; F-010 cache_read_tokens 0 is the only numeric zero. Report wording 17 attempts/reviews matches attempt count."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Inventory only. Dashboard still displays stored zeros as real numbers. Adapter/store/web unchanged. node --test fail 0."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status 970f3ba..5625ec2",
+              "expected": "only docs/agent-evidence/F-017.md",
+              "observed": "A docs/agent-evidence/F-017.md"
+            },
+            {
+              "command": "count queue usage records on candidate",
+              "expected": "unknown as null; no completeness field",
+              "observed": "17 attempts and 16 reviews; none omit usage keys; only F-010 cache_read_tokens 0"
+            },
+            {
+              "command": "usageFrom fixtures",
+              "expected": "reproduce Claude/Cursor zero storage",
+              "observed": "piZero null; claudeZero and cursorZero store zeros"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "fail 0"
+            }
+          ],
+          "missing_evidence": [
+            "Live dashboard store contents.",
+            "Authoritative quota signals."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Cursor session counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 21000,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "independent F-017 inventory review",
+            "evidence_source": "pinned candidate queue, adapters, store, and web",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Report-only.",
+            "Does not authorize protected adapter or web changes."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-24T23:07:15Z",
@@ -4644,14 +4734,7 @@
             "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C did not rerun laptop checks"
           }
         }
-      ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-24T23:10:03Z",
-        "heartbeat_at": "2026-12-24T23:10:03Z",
-        "base_sha": "dd896a6e87e3a9d9b1852dfd522f3b912c642f2a"
-      }
+      ]
     }
   ],
   "decisions": [
