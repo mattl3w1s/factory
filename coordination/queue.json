@@ -750,7 +750,7 @@
       "priority": 50,
       "title": "Prioritize a bounded provider telemetry improvement",
       "kind": "report",
-      "status": "reviewing",
+      "status": "reviewed",
       "depends_on": [
         "F-001"
       ],
@@ -830,7 +830,96 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-24T22:49:50Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-24T22:49:35Z",
+            "heartbeat_at": "2026-12-24T22:49:50Z",
+            "base_sha": "f0cbdc6a383239d159a7b1acd20bd0d0f9cd2a8a"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-005-telemetry-gap-8ed0",
+            "base_sha": "ba1433c27fed36e79405d9add6d154c4cbf3f22c",
+            "head_sha": "9895c8b228ce8e1942c6e671afe9885f57b2b3de",
+            "changed_paths": [
+              "docs/agent-evidence/F-005.md"
+            ]
+          },
+          "summary": "Independent review approves the F-005 telemetry proposal. Claude and Cursor all-zero results currently normalize to measured zeros, while Pi all-zero remains unknown. Protected adapters and tests were not changed.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent usageFrom/mergeUsage reproduction matched the report: Pi all-zero returns null; Claude all-zero result stores zeros including usd 0; Cursor all-zero usage is recorded."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Candidate added only docs/agent-evidence/F-005.md. Proposed adapter/test changes remain unauthorized protected work."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Proposal only. Successful-run cache read 0 remains ambiguous without a completeness flag."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status ba1433c..9895c8b",
+              "expected": "only docs/agent-evidence/F-005.md",
+              "observed": "A docs/agent-evidence/F-005.md"
+            },
+            {
+              "command": "usageFrom/mergeUsage fixtures on pinned candidate adapters",
+              "expected": "reproduce reported zero-handling gap",
+              "observed": "piZero null; claudeZero stores zeros; mergeUsage writes zeros; cursorZero recorded"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "fail 0"
+            }
+          ],
+          "missing_evidence": [
+            "Protected adapter implementation not authorized or applied."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Cursor session counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 15000,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "independent F-005 report review and usageFrom reproduction",
+            "evidence_source": "pinned candidate adapters and report",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Report-only.",
+            "Does not authorize protected adapter or test changes."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-24T22:03:40.102Z",
@@ -865,14 +954,7 @@
             "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C did not rerun laptop tests or provider billing checks"
           }
         }
-      ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-24T22:49:35Z",
-        "heartbeat_at": "2026-12-24T22:49:35Z",
-        "base_sha": "f0cbdc6a383239d159a7b1acd20bd0d0f9cd2a8a"
-      }
+      ]
     },
     {
       "id": "F-006",
