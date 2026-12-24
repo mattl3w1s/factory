@@ -2625,7 +2625,7 @@
       "title": "Confirm or create authorized empty private envelope repository",
       "kind": "report",
       "requires_host": "owner_laptop",
-      "status": "claimed",
+      "status": "submitted",
       "depends_on": [],
       "allowed_paths": [
         "docs/agent-evidence/F-011.md"
@@ -2636,7 +2636,87 @@
         "If none exists, create one empty private repository using existing approved authentication. Confirm owner and private visibility. Never create a public repository, never incur new charges, and never store plaintext or identities in Git.",
         "Do not trust laptop7c3e91b0, do not encrypt real secrets, and do not change Factory runtime, tests, policy or recipient registry. Record commands, observed results, limitations and provenance."
       ],
-      "attempts": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-24T22:52:55Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-24T22:52:32Z",
+            "heartbeat_at": "2026-12-24T22:52:55Z",
+            "base_sha": "72c9a86839591bff03fd370b61055291ab4e5529"
+          },
+          "candidate": {
+            "branch": "cursor/f-011-private-envelope-repo-8ed0",
+            "base_sha": "72c9a86839591bff03fd370b61055291ab4e5529",
+            "head_sha": "9d25dfb94bf6d3d6afb574800b99acce9b04b5a4",
+            "changed_paths": [
+              "docs/agent-evidence/F-011.md"
+            ]
+          },
+          "summary": "No accessible private envelope repository found. Creation not performed because gh/API login is unavailable; SSH git auth works only for existing repos. Recipient remains untrusted. No secrets handled.",
+          "commands": [
+            {
+              "command": "ssh -T git@github.com",
+              "expected": "existing approved GitHub auth without printing credentials",
+              "observed": "authenticated; no shell access"
+            },
+            {
+              "command": "gh auth status",
+              "expected": "API login if available",
+              "observed": "not logged into any GitHub host"
+            },
+            {
+              "command": "owner repository listing + git ls-remote candidate names",
+              "expected": "sanitized existence/visibility",
+              "observed": "62 owner repos listed; no envelope repo; candidate ls-remote missing or inaccessible"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Empty private envelope repository was not created.",
+            "GitHub API authentication for repository creation was unavailable.",
+            "Recipient remains untrusted; no encryption performed."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Cursor worker counters were not exposed. F-011 used deterministic local checks. Unknown is null, not zero."
+          },
+          "elapsed_ms": 23892,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-011 private envelope repository readiness report",
+            "evidence_source": "owner laptop GitHub auth probes and sanitized repository listing",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Repository creation blocked on missing GitHub API login.",
+            "No private contents published.",
+            "Real secret delivery remains unauthorized."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -2658,14 +2738,7 @@
             "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C did not rerun laptop tests, live smoke or provider billing checks"
           }
         }
-      ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-24T22:52:32Z",
-        "heartbeat_at": "2026-12-24T22:52:32Z",
-        "base_sha": "72c9a86839591bff03fd370b61055291ab4e5529"
-      }
+      ]
     },
     {
       "id": "F-012",
