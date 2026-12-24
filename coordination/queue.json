@@ -1547,7 +1547,7 @@
       "title": "Sonnet native Claude subscription smoke and model selection verification",
       "kind": "report",
       "requires_host": "owner_laptop",
-      "status": "claimed",
+      "status": "submitted",
       "depends_on": [],
       "allowed_paths": [
         "docs/agent-evidence/F-010.md"
@@ -1558,16 +1558,95 @@
         "If successful and billing settings confirmed, record readiness for ordinary Sonnet plan-covered work; do not claim observed token counts or billing if not exposed. If failed, record actionable blocker; do not request unnecessary owner approval or halt unrelated tasks.",
         "Document wrapper copy refresh if installed externally and confirm named Sonnet selection does not permit Fable or explicit fallback. Run local deterministic checks; no paid API fallback."
       ],
-      "attempts": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-24T22:42:12Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-24T22:41:31Z",
+            "heartbeat_at": "2026-12-24T22:42:12Z",
+            "base_sha": "deef713149664d68415b34c829779988eab4e443"
+          },
+          "candidate": {
+            "branch": "cursor/f-010-sonnet-smoke-8ed0",
+            "base_sha": "deef713149664d68415b34c829779988eab4e443",
+            "head_sha": "020e4e8b6a58ea49f9be70ab3a162afcb0f1c9fb",
+            "changed_paths": [
+              "docs/agent-evidence/F-010.md"
+            ]
+          },
+          "summary": "Owner-laptop Sonnet wrapper self-test passed. One bounded --model sonnet smoke resolved to claude-sonnet-5-6 and returned ready. Fable and fallback were rejected. No paid fallback. Extra-usage disablement remains operator-confirmed.",
+          "commands": [
+            {
+              "command": "node coordination/claude-subscription.mjs --self-test",
+              "expected": "Sonnet selection checks pass",
+              "observed": "12 checks passed"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs --check",
+              "expected": "first-party Pro ready, requestedModel sonnet",
+              "observed": "ready true; claude.ai; firstParty; pro; requestedModel sonnet"
+            },
+            {
+              "command": "wrapper -p --model fable / --fallback-model haiku",
+              "expected": "reject non-Sonnet and fallback",
+              "observed": "both exit 1 with explicit rejection"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p --output-format json --model sonnet --max-turns 1 --tools \"\" -- <ready prompt>",
+              "expected": "one bounded Sonnet smoke",
+              "observed": "exit 0; resolved claude-sonnet-5-6; result ready; input 2 output 4 cache_read 0 cache_creation 50592; total_cost_usd 0.202412 API-equivalent"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "25 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Account usage UI not opened; extra-usage disablement not independently verified.",
+            "Remaining included allowance not exposed.",
+            "API-equivalent cost is not a subscription invoice.",
+            "No external wrapper copy was installed, so none was refreshed."
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 4,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 50592,
+            "reported_cost": 0.202412,
+            "subscription_coverage": null,
+            "explanation": "Smoke CLI exposed these token and API-equivalent cost fields. Cost is not actual subscription billing. Cursor worker counters were not exposed. Remaining quota unknown."
+          },
+          "elapsed_ms": 41830,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop; smoke via official Claude Code 2.1.358 plan-only Sonnet wrapper",
+            "effort": null,
+            "contribution": "F-010 Sonnet smoke and model-selection verification",
+            "evidence_source": "owner laptop commands and pinned claim base",
+            "uncertainty": "exact Cursor model variant and Cursor token usage not exposed; extra-usage disablement not independently verified"
+          },
+          "limitations": [
+            "One successful smoke is not a quota audit.",
+            "Do not treat reported API-equivalent cost as subscription charges.",
+            "Named Sonnet selection is enforced by the wrapper; vendor default routing was not separately probed."
+          ]
+        }
+      ],
       "reviews": [],
-      "history": [],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-24T22:41:31Z",
-        "heartbeat_at": "2026-12-24T22:41:31Z",
-        "base_sha": "deef713149664d68415b34c829779988eab4e443"
-      }
+      "history": []
     }
   ],
   "decisions": [
