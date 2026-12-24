@@ -3172,7 +3172,7 @@
       "title": "Recheck owner-laptop Pi subscription routing without credential inspection",
       "kind": "report",
       "requires_host": "owner_laptop",
-      "status": "claimed",
+      "status": "submitted",
       "depends_on": [],
       "allowed_paths": [
         "docs/agent-evidence/F-013.md"
@@ -3183,7 +3183,92 @@
         "Do not start a paid or unbounded smoke. If Pi subscription auth is absent, record that blocker and stop inference. No paid fallback.",
         "Do not modify adapters, store, tests, policy, recipient registry or dashboard. Record sanitized commands, results, limitations and provenance."
       ],
-      "attempts": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-24T22:57:18Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-24T22:56:48Z",
+            "heartbeat_at": "2026-12-24T22:57:18Z",
+            "base_sha": "3a389723284031466f6107c3e45b34a4ea607648"
+          },
+          "candidate": {
+            "branch": "cursor/f-013-pi-routing-8ed0",
+            "base_sha": "3a389723284031466f6107c3e45b34a4ea607648",
+            "head_sha": "6a7db42c4f6733be56409c3bfcf93ce47c23f20a",
+            "changed_paths": [
+              "docs/agent-evidence/F-013.md"
+            ]
+          },
+          "summary": "Laptop Pi 1.8.0 installed with Node 24.11.0. No models available. Provider auth checks not_ready. No smoke, no credential inspection, no paid fallback. Pi included-plan routing remains blocked.",
+          "commands": [
+            {
+              "command": "mise exec -- pi --version",
+              "expected": "record Pi version",
+              "observed": "1.8.0"
+            },
+            {
+              "command": "mise exec -- node src/cli.mjs doctor",
+              "expected": "record CLI availability",
+              "observed": "pi 1.8.0; claude 2.1.358; docker 24.0.6; cursor unavailable"
+            },
+            {
+              "command": "mise exec -- pi --list-models",
+              "expected": "inventory without credential dump",
+              "observed": "No models available; login required"
+            },
+            {
+              "command": "pi auth check --json --no-refresh for common providers",
+              "expected": "readiness without secrets",
+              "observed": "openai/anthropic/google/xai/openrouter/openai-codex credentials_not_configured; grok/cursor/github/copilot provider_not_found"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "No Pi subscription login or models.",
+            "Pi auth file existed but was not inspected.",
+            "Quota signals not exposed.",
+            "No Pi smoke run."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No Pi inference was invoked. Cursor worker counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 30290,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-013 laptop Pi routing recheck",
+            "evidence_source": "owner laptop Pi/mise commands without credential inspection",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Pi included-plan routing is not ready on this laptop.",
+            "Claude login is separate and was not treated as Pi subscription coverage."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -3205,14 +3290,7 @@
             "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C did not rerun laptop GitHub or poll checks"
           }
         }
-      ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-24T22:56:48Z",
-        "heartbeat_at": "2026-12-24T22:56:48Z",
-        "base_sha": "3a389723284031466f6107c3e45b34a4ea607648"
-      }
+      ]
     },
     {
       "id": "F-014",
