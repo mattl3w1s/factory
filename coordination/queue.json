@@ -3719,7 +3719,7 @@
       "priority": 6,
       "title": "Adapt encrypted secret transport to self-contained Factory repository",
       "kind": "code",
-      "status": "reviewing",
+      "status": "reviewed",
       "depends_on": [
         "F-006",
         "F-007"
@@ -3814,7 +3814,116 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-24T23:02:07Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-24T23:01:27Z",
+            "heartbeat_at": "2026-12-24T23:02:07Z",
+            "base_sha": "a1fffee65759ddcbda62918f0c1bbec72d8f04ac"
+          },
+          "verdict": "changes_required",
+          "candidate": {
+            "branch": "cursor/f-015-same-repo-transport-8ed0",
+            "base_sha": "284a1061601f8bd453a0fee78b847df72accbf1e",
+            "head_sha": "2218743f764c354dc89ba04501d817f2b463b4ab",
+            "changed_paths": [
+              "coordination/secrets/transport/F-015-ACCEPTANCE.md",
+              "coordination/secrets/transport/README.md",
+              "coordination/secrets/transport/encrypt.mjs",
+              "coordination/secrets/transport/inject.mjs",
+              "coordination/secrets/transport/lib.mjs",
+              "coordination/secrets/transport/self-test-f015.mjs"
+            ]
+          },
+          "summary": "Independent review requires changes. Same-repo inject and synthetic self-tests largely hold, but same-repo encrypt accepted a verified recipient JSON outside the Factory checkout and wrote an envelope. Acceptance requires pinned verified recipient metadata. Recipient trust was not changed by this review.",
+          "findings": [
+            {
+              "severity": "defect",
+              "material": true,
+              "detail": "Same-repo encrypt.mjs loads --recipient-file from any path and does not require that file to be the checkout registry entry under coordination/secrets/recipients/. An independent probe encrypted successfully with a verified recipient JSON outside the checkout and wrote coordination/secrets/envelopes/probe01.age. Inject later pins recipient metadata, but encrypt can still publish ciphertext for an unpinned recipient record."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "F-007 self-test 19/19 and F-015 self-test 14/14 passed. Frozen ACCEPTANCE.md and self-test.mjs were unmodified. Candidate node --test 26/26; self-test-f015.mjs is not auto-discovered by node --test. No envelopes are in the candidate tree."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Inject reads recipient and envelope from --pin-commit and fail-closes on forged pin, hash mismatch, wrong key, missing recipient, identity inside checkout, and replay. source_commit in the manifest is recorded but not required to equal the pin."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status 284a106..2218743",
+              "expected": "only coordination/secrets/transport/",
+              "observed": "F-015-ACCEPTANCE.md added; README/encrypt/inject/lib modified; self-test-f015.mjs added; F-007 ACCEPTANCE.md and self-test.mjs unchanged"
+            },
+            {
+              "command": "node coordination/secrets/transport/self-test.mjs",
+              "expected": "F-007 frozen checks pass",
+              "observed": "19 passed"
+            },
+            {
+              "command": "node coordination/secrets/transport/self-test-f015.mjs",
+              "expected": "same-repo synthetic checks pass",
+              "observed": "14 passed"
+            },
+            {
+              "command": "mise exec -- node --test (pinned base and candidate)",
+              "expected": "baseline pass; tests unmodified",
+              "observed": "26 pass, 0 fail on both"
+            },
+            {
+              "command": "encrypt.mjs --factory-checkout <fixture> --recipient-file <external verified JSON>",
+              "expected": "reject unpinned recipient metadata",
+              "observed": "exit 0; envelope written"
+            }
+          ],
+          "missing_evidence": [
+            "Revoked-recipient same-repo encrypt was not separately probed beyond F-007 historical checks."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Cursor session counters were not exposed. Review used deterministic local commands. Unknown is null, not zero."
+          },
+          "elapsed_ms": 40000,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "independent F-015 code review and synthetic probes",
+            "evidence_source": "pinned candidate/base plus local self-tests and encrypt probe",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Recipient trust was not approved or changed.",
+            "No real secrets handled.",
+            "Not promoted."
+          ],
+          "required_changes": [
+            "Make same-repo encrypt require pinned verified recipient metadata from the explicit Factory checkout registry, and reject an external or mismatched recipient file.",
+            "Add a frozen negative check for that case."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-24T22:58:11.597Z",
@@ -3851,14 +3960,7 @@
             "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C did not rerun laptop checks"
           }
         }
-      ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-24T23:01:27Z",
-        "heartbeat_at": "2026-12-24T23:01:27Z",
-        "base_sha": "a1fffee65759ddcbda62918f0c1bbec72d8f04ac"
-      }
+      ]
     }
   ],
   "decisions": [
