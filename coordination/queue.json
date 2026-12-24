@@ -7794,7 +7794,7 @@
         "Follow F-025 rules: absent/null unknown, reported numeric zero known, partial/complete derived from valid fields, malformed/nonfinite/negative values flagged. API-equivalent cost not subscription charges; quota unknown unless authoritative. Separate denominators for I/R/promotion; preserve history and do not touch web/ claimed by F-002.",
         "Freeze synthetic acceptance before implementation and independently test unknown, partial, known zero, complete, missing/malformed records, empty queue and sanitized output; provide in-utility or documented deterministic self-test. Run existing node --test; no changes to tests/, runtime CLI, adapters/store, policy or benchmark. No new dependencies."
       ],
-      "status": "promoting",
+      "status": "promoted",
       "attempts": [
         {
           "attempt": 1,
@@ -8026,14 +8026,83 @@
             "evidence_source": "origin/main queue, pinned candidate SHAs, and independent laptop R reviews",
             "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C did not rerun laptop checks"
           }
+        },
+        {
+          "date": "2026-12-24T23:39:10Z",
+          "reason": "R-laptop-d1a93f6a promoted reviewed F-029 candidate c4d284ea09cbedfe2287d2804df2db976808d236 as d01c5e8b993e68e31ebe825915f835179d517f70. Integration from fresh main 74d9cdd. Reviewed diff identical; self-test 8/8; node --test 26/26. Recipient trust not approved.",
+          "integrated_sha": "d01c5e8b993e68e31ebe825915f835179d517f70"
         }
       ],
-      "claim": {
-        "role": "R",
+      "claim": null,
+      "promotion": {
+        "promoted_at": "2026-12-24T23:39:10Z",
         "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-24T23:38:46Z",
-        "heartbeat_at": "2026-12-24T23:38:46Z",
-        "base_sha": "14398ae5f1691d1131b8a2ed9ca041f5c7ed233e"
+        "role": "R",
+        "reviewed_head": "c4d284ea09cbedfe2287d2804df2db976808d236",
+        "reviewed_base": "9e8e5ae1096f4262eb3a6f0f2fc94b43bbc139ad",
+        "integration_base": "74d9cdd34e1b487c669a1fefe85e8ec3a2f7e187",
+        "integrated_sha": "d01c5e8b993e68e31ebe825915f835179d517f70",
+        "paths": [
+          "docs/queue-summary.md",
+          "docs/tools/queue-summary.mjs"
+        ],
+        "commands": [
+          {
+            "command": "cherry-pick reviewed F-029 freeze and implementation onto 74d9cdd",
+            "expected": "clean apply; reviewed paths and blobs match",
+            "observed": "d01c5e8; two docs files; blobs match candidate; diffs identical"
+          },
+          {
+            "command": "node docs/tools/queue-summary.mjs --self-test",
+            "expected": "8 checks",
+            "observed": "8 checks passed"
+          },
+          {
+            "command": "node docs/tools/queue-summary.mjs --queue coordination/queue.json",
+            "expected": "sanitized summary",
+            "observed": "31 tasks; attempts unknown 30 partial 1; reviews unknown 30; promotions unknown 4; no prompts/commands/explanations"
+          },
+          {
+            "command": "mise exec -- node --test on integration",
+            "expected": "preserved oracle",
+            "observed": "26 pass, 0 fail"
+          },
+          {
+            "command": "git push origin HEAD:main (non-force)",
+            "expected": "fast-forward",
+            "observed": "74d9cdd..d01c5e8"
+          }
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "subscription_coverage": null,
+          "explanation": "Cursor session counters were not exposed. Promotion used deterministic local checks. Unknown is null, not zero."
+        },
+        "elapsed_ms": 24151,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+          "harness": "Cursor Agent",
+          "harness_version": null,
+          "model": "Composer",
+          "provider": "Cursor",
+          "model_version": null,
+          "routing": "cursor-native-laptop",
+          "effort": null,
+          "contribution": "independent F-029 integration verification and non-force promotion",
+          "evidence_source": "fresh main integration worktree and pinned reviewed candidate",
+          "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+        },
+        "limitations": [
+          "Does not rewrite historical queue records or treat missing usage as zero.",
+          "No web/ or runtime changes.",
+          "C must confirm integrated SHA before complete."
+        ]
       }
     },
     {
