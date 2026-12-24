@@ -611,7 +611,7 @@
       "priority": 5,
       "title": "Register laptop age recipient and design/test encrypted secret transport",
       "kind": "report",
-      "status": "reviewing",
+      "status": "reviewed",
       "depends_on": [],
       "allowed_paths": [
         "docs/agent-evidence/F-006.md",
@@ -929,6 +929,131 @@
             "This review does not authorize encryption, recipient trust, or real secret delivery.",
             "Throwaway review identities were kept outside Git and are not laptop recipients."
           ]
+        },
+        {
+          "reviewed_at": "2026-12-24T22:42:19Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-24T22:41:45Z",
+            "heartbeat_at": "2026-12-24T22:42:19Z",
+            "base_sha": "df912886a532e8fb91aa26a149ec8d720398a0cb"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-006-laptop-recipient-8ed0",
+            "base_sha": "44dd99d99c3a799c996b9bfcc76c27dd5bc3ba7f",
+            "head_sha": "9dc725047ee7a1b0e055b2561469a4c4bcf3c4f2",
+            "changed_paths": [
+              "docs/agent-evidence/F-006.md",
+              "coordination/secrets/recipients/laptop7c3e91b0.json"
+            ]
+          },
+          "summary": "Independent laptop review approves the F-006 registration evidence. Local identity-derived public recipient and canonical fingerprint match the pinned candidate. Synthetic proof of possession succeeded. Recipient identity is not approved or marked verified by this review; status remains pending_verification and encryption is not authorized.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "age-keygen -y on the local identity derived a public recipient that exactly matches the full candidate recipient. Canonical SHA-256 fingerprint 122cc424460a469c014083e2306bbc2b334f2db8c18abc7b717e61410e2eafaf matched. Identity was not read or printed."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Identity directory mode 0700, identity file mode 0600, one hard link, owner match, no symlinks. Bootstrap reuse preserved the same recipient. Synthetic encrypt/decrypt matched; wrong key and tamper failed closed."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "This review does not approve recipient identity or publish verified registry metadata. Candidate status remains pending_verification. C may later publish verified public metadata after checking this evidence. No real secrets."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Candidate paths are within allowed_paths. Candidate tree contains no AGE-SECRET-KEY. node --test 25/25 on pinned base and candidate."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status 44dd99d..9dc7250",
+              "expected": "only allowed report and recipient paths",
+              "observed": "A docs/agent-evidence/F-006.md; A coordination/secrets/recipients/laptop7c3e91b0.json"
+            },
+            {
+              "command": "stat identity dir/file without reading identity",
+              "expected": "0700/0600, owner match, no symlink, nlink 1",
+              "observed": "matched"
+            },
+            {
+              "command": "age-keygen -y <local-identity> compared to candidate recipient",
+              "expected": "full recipient and fingerprint match",
+              "observed": "full match; fingerprint 122cc424460a469c014083e2306bbc2b334f2db8c18abc7b717e61410e2eafaf"
+            },
+            {
+              "command": "node coordination/secrets/bootstrap.mjs laptop7c3e91b0",
+              "expected": "reuse; pending_verification",
+              "observed": "reuse preserved recipient and fingerprint; status pending_verification"
+            },
+            {
+              "command": "synthetic encrypt to derived recipient, decrypt with local identity, wrong key, tamper",
+              "expected": "roundtrip match; failures fail closed",
+              "observed": "SHA-256 match; wrong key exit 1 no output; tamper exit 1 no output"
+            },
+            {
+              "command": "mise exec -- node --test (pinned base and candidate)",
+              "expected": "baseline pass",
+              "observed": "25 pass, 0 fail on both"
+            },
+            {
+              "command": "age --version && age-keygen --version",
+              "expected": "v1.4.0",
+              "observed": "v1.4.0"
+            }
+          ],
+          "missing_evidence": [
+            "Recipient registry was not marked verified; that publication is coordinator work after this evidence.",
+            "F-007 transport CLIs and private envelope repository remain unimplemented.",
+            "Official age tarball was not re-downloaded in this review; installed binaries reported v1.4.0."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Cursor session usage counters were not exposed. Registration review used deterministic local commands. Unknown is null, not zero."
+          },
+          "elapsed_ms": 34000,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop; Claude plan-only preflight ready; no live inference",
+            "effort": null,
+            "contribution": "independent F-006 laptop recipient review, fingerprint comparison and synthetic proof of possession",
+            "evidence_source": "pinned candidate plus local identity-derived public key and synthetic checks",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Recipient identity is not approved by this verdict.",
+            "Do not encrypt real secrets to this recipient until C publishes verified metadata and authorized scope exists.",
+            "Cloud probe identity remains unpublished and untrusted."
+          ],
+          "fingerprint_evidence": {
+            "device_id": "laptop7c3e91b0",
+            "sha256": "122cc424460a469c014083e2306bbc2b334f2db8c18abc7b717e61410e2eafaf",
+            "local_derive_match": true,
+            "possession_synthetic": true,
+            "registry_status_unchanged": "pending_verification",
+            "identity_approved": false
+          }
         }
       ],
       "history": [
@@ -981,14 +1106,7 @@
           }
         }
       ],
-      "requires_host": "owner_laptop",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-24T22:41:45Z",
-        "heartbeat_at": "2026-12-24T22:41:45Z",
-        "base_sha": "df912886a532e8fb91aa26a149ec8d720398a0cb"
-      }
+      "requires_host": "owner_laptop"
     },
     {
       "id": "F-007",
