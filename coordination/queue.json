@@ -8666,7 +8666,7 @@
       "priority": 28,
       "title": "Read-only remaining real-secret gates after promoted F-028 transport",
       "kind": "report",
-      "status": "reviewing",
+      "status": "reviewed",
       "depends_on": [
         "F-028",
         "F-030"
@@ -8755,7 +8755,104 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-24T23:49:13Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-24T23:48:52Z",
+            "heartbeat_at": "2026-12-24T23:49:13Z",
+            "base_sha": "9f6c631482ce4ffbf16ba936a410f10bf7376877"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-032-promoted-gates-8ed0",
+            "base_sha": "76a29f615ccf486b0bc432cb514fd4a9f952f942",
+            "head_sha": "dba2ffa871d6a0680482ad1d9e3deb1e9d39b2fd",
+            "changed_paths": [
+              "docs/agent-evidence/F-032.md"
+            ]
+          },
+          "summary": "Independent review approves the F-032 remaining real-secret gates report after promoted F-028. Candidate adds only the allowed report. Pin 76a29f6 transport blobs match reviewed candidate ecc38e08; the candidate commit is not an ancestor of the pin; integrated SHA ce9b22d is. Recipient metadata remains verified with matching fingerprint and unchanged registry blob. Envelopes absent. No real sender enrollment or authorized service-scope record. No registry, transport, or envelope changes. Recipient trust not approved.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Pinned parent is 76a29f615ccf486b0bc432cb514fd4a9f952f942. Diff is only docs/agent-evidence/F-032.md. Independent node --test: 26 pass, 0 fail."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent blob compare: all six F-028 paths on the pin match ecc38e08. Candidate commit is not an ancestor of the pin; integrated ce9b22d is. Registry blob eb10a2d384f4b35af1423e8b639404344005a6d2; status verified; fingerprint matches 122cc424460a469c014083e2306bbc2b334f2db8c18abc7b717e61410e2eafaf. Envelopes absent. Pin inject contains --require-signature. F-028 queue status complete."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "This review does not re-derive recipient possession and does not approve recipient trust. F-028 synthetic checks were not re-run for this report review. Service scope and real sender enrollment remain absent. Real-secret delivery stays blocked."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status 76a29f6..dba2ffa",
+              "expected": "only docs/agent-evidence/F-032.md",
+              "observed": "A docs/agent-evidence/F-032.md"
+            },
+            {
+              "command": "compare pin 76a29f6 F-028 transport blobs with ecc38e08",
+              "expected": "promoted blobs match reviewed candidate",
+              "observed": "six F-028 paths match; candidate commit not ancestor; integrated ce9b22d is ancestor"
+            },
+            {
+              "command": "inspect registry, envelopes, and service-scope records on the pin",
+              "expected": "record remaining gates without approving trust",
+              "observed": "recipient verified; registry blob unchanged; envelopes absent; no service-scope record"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "No authorized service-scope record.",
+            "No real sender enrollment or published envelope.",
+            "Recipient possession not re-derived in this review."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Cursor session counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 21157,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "independent F-032 promoted-gates review",
+            "evidence_source": "pinned candidate report, pin transport blobs, registry metadata, and queue status",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Report-only.",
+            "Does not approve recipient trust or authorize real secrets.",
+            "Does not treat promoted F-028 as closing service-scope."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-24T23:45:43Z",
@@ -8794,15 +8891,13 @@
             "evidence_source": "origin/main at 52043989a4d04fcc4444e183e94bc3edaf6ece33 and submitted F-032/F-033 candidate SHAs",
             "uncertainty": "cloud coordinator verification is reported by the assignment; this worker rechecked candidate SHAs and report-only diffs"
           }
+        },
+        {
+          "date": "2026-12-24T23:49:13Z",
+          "reason": "R-laptop-d1a93f6a independently reviewed F-032 candidate dba2ffa871d6a0680482ad1d9e3deb1e9d39b2fd. Verdict approve. Report-only remaining gates after promoted F-028; no promotion. Recipient trust not approved."
         }
       ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-24T23:48:52Z",
-        "heartbeat_at": "2026-12-24T23:48:52Z",
-        "base_sha": "9f6c631482ce4ffbf16ba936a410f10bf7376877"
-      }
+      "claim": null
     },
     {
       "id": "F-033",
