@@ -9300,7 +9300,7 @@
       "priority": 31,
       "title": "Read-only design of opaque service-scope labels without credentials",
       "kind": "report",
-      "status": "claimed",
+      "status": "submitted",
       "depends_on": [
         "F-032"
       ],
@@ -9313,7 +9313,80 @@
         "Propose whether a later documentation-only label file is warranted. Run node --test only as baseline observation.",
         "Do not overlap claimed F-002 dashboard work."
       ],
-      "attempts": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-24T23:52:37Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-24T23:52:13Z",
+            "heartbeat_at": "2026-12-24T23:52:37Z",
+            "base_sha": "1bc78a64831d1a4131fb2afd09add6ebf629ce04"
+          },
+          "candidate": {
+            "branch": "cursor/f-035-scope-labels-8ed0",
+            "base_sha": "1bc78a64831d1a4131fb2afd09add6ebf629ce04",
+            "head_sha": "db116b776f43715eef389196d2f577bde4e9ed18",
+            "changed_paths": [
+              "docs/agent-evidence/F-035.md"
+            ]
+          },
+          "summary": "Read-only design of opaque service-scope labels. Current recipient scope owner-laptop-os-account is a host class, not a service-scope grant. Proposed labels use opaque scope_id, recipient_id, purpose, status, and created_at, with no account names or credentials. A later documentation-only scopes file is warranted. No registry, transport, envelope, or F-002 change.",
+          "commands": [
+            {
+              "command": "inspect pin 1bc78a6 recipient registry, envelopes, and scopes directory",
+              "expected": "record current service-scope state without changing it",
+              "observed": "registry blob unchanged; recipient scope owner-laptop-os-account; envelopes absent; scopes directory absent"
+            },
+            {
+              "command": "design opaque service-scope labels without credentials",
+              "expected": "labels contain no account names or secrets",
+              "observed": "proposed scope_id, recipient_id, purpose, status, created_at only"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "No authorized service-scope record.",
+            "No owner decision naming an opaque authorized scope."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No model inference ran. Cursor worker counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 24784,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-035 read-only opaque service-scope label design",
+            "evidence_source": "pinned recipient registry metadata and secrets documentation",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Design only; no label file was added.",
+            "Does not approve recipient trust or authorize real secrets."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -9335,14 +9408,7 @@
             "uncertainty": "exact coordinator queue blob 3b03ace was unavailable; reconstruction follows the coordinator intended status changes, refill titles, dependencies, and acceptance"
           }
         }
-      ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-24T23:52:13Z",
-        "heartbeat_at": "2026-12-24T23:52:13Z",
-        "base_sha": "1bc78a64831d1a4131fb2afd09add6ebf629ce04"
-      }
+      ]
     }
   ],
   "decisions": [
