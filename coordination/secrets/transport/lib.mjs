@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { lstatSync, readFileSync, realpathSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { resolve, relative, sep, join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 
 export const SCHEMA = 1;
@@ -85,4 +85,55 @@ export function realDir(path) {
   try { st = lstatSync(full); } catch { fail('Private path missing.'); }
   if (st.isSymbolicLink() || !st.isDirectory()) fail('Private path must be a directory.');
   return realpathSync(full);
+}
+
+export function git(checkout, args, encoding = 'utf8') {
+  const r = spawnSync('git', ['-C', checkout, ...args], { encoding, timeout: 30000, maxBuffer: 16 * 1024 * 1024 });
+  if (r.status !== 0) fail('Git provenance check failed.');
+  return r.stdout;
+}
+
+export function pinCommit(checkout, commit) {
+  if (typeof commit !== 'string' || !/^[0-9a-f]{40}$/.test(commit)) fail('Pinned commit required.');
+  const resolved = String(git(checkout, ['rev-parse', '--verify', commit + '^{commit}'])).trim();
+  if (resolved !== commit) fail('Pinned commit mismatch.');
+  return resolved;
+}
+
+function canon(path) {
+  const full = resolve(path);
+  try { return realpathSync(full); } catch {}
+  try { return join(realpathSync(resolve(full, '..')), full.split(sep).at(-1)); } catch {}
+  return full;
+}
+
+export function assertOutside(checkout, path, label) {
+  const root = realDir(checkout);
+  const target = canon(path);
+  const rel = relative(root, target);
+  if (rel === '' || (rel !== '..' && !rel.startsWith('..' + sep))) fail(label + ' must stay outside the checkout.');
+}
+
+export function gitShow(checkout, commit, relPath) {
+  return git(checkout, ['show', commit + ':' + relPath], null);
+}
+
+export function envelopeRel(id) {
+  return 'coordination/secrets/envelopes/' + safeId(id, 'envelope id');
+}
+
+export function assertNoSymlinkEscape(checkout, relPath) {
+  const root = realDir(checkout);
+  let current = root;
+  for (const part of relPath.split('/')) {
+    current = resolve(current, part);
+    const rel = relative(root, current);
+    if (rel.startsWith('..')) fail('Path escape rejected.');
+    try {
+      const st = lstatSync(current);
+      if (st.isSymbolicLink()) fail('Symlink rejected.');
+    } catch (e) {
+      if (e.code !== 'ENOENT') fail('Path check failed.');
+    }
+  }
 }
