@@ -854,7 +854,7 @@
       "priority": 35,
       "title": "Independent verification of native Claude routing wrapper and polling",
       "kind": "report",
-      "status": "claimed",
+      "status": "submitted",
       "depends_on": [],
       "allowed_paths": [
         "docs/agent-evidence/F-009.md"
@@ -865,16 +865,94 @@
         "Identify limitations of preflight vs provider actual billing; confirm runtime adapter can be explicitly pointed at executable wrapper and no protected paths modified. No paid inference or credential inspection.",
         "Record exact commit, test results, limitations and actual provenance; propose bounded fixes if material issues. Independent reviewer must separately inspect evidence."
       ],
-      "attempts": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-24T22:03:19Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-24T22:02:28Z",
+            "heartbeat_at": "2026-12-24T22:03:19Z",
+            "base_sha": "ff5c1f1cca36637a91538bd590f6ac6e8129f79a"
+          },
+          "candidate": {
+            "branch": "cursor/f-009-claude-wrapper-8ed0",
+            "base_sha": "ff5c1f1cca36637a91538bd590f6ac6e8129f79a",
+            "head_sha": "b370c4bed57229ffd643d4965fd42ed1767ac1b8",
+            "changed_paths": [
+              "docs/agent-evidence/F-009.md"
+            ]
+          },
+          "summary": "Inspected Claude wrapper and poll routing at pinned base. Self-tests passed. Synthetic CLI checks covered plan auth, API/unknown/missing rejection, PII suppression, override stripping, no fallback, idle poll, host routing, and adapter wrapper pointing. No paid inference. Runtime adapter default remains raw claude; OAuth override stripping differs from the wrapper.",
+          "commands": [
+            {
+              "command": "node coordination/claude-subscription.mjs --self-test",
+              "expected": "7 checks pass",
+              "observed": "7 checks passed"
+            },
+            {
+              "command": "node coordination/poll.mjs --self-test",
+              "expected": "7 checks pass including owner_laptop routing",
+              "observed": "7 checks passed"
+            },
+            {
+              "command": "synthetic FACTORY_CLAUDE_REAL_BIN cases for plan/API/unknown/missing/PII/overrides/headless/failure",
+              "expected": "fail closed; no PII; no fallback",
+              "observed": "18 synthetic assertions passed"
+            },
+            {
+              "command": "FACTORY_WORKER_ID=I-idle-probe FACTORY_WORKER_BACKEND=claude FACTORY_CLAUDE_PLAN_ONLY=1 FACTORY_EXECUTION_HOST=owner_laptop node coordination/poll.mjs I",
+              "expected": "idle without inference",
+              "observed": "No eligible work; no inference invoked."
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "25 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "No vendor billing ledger or account usage UI.",
+            "No live Claude poll dispatch during this report.",
+            "Independent R review not yet performed."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Cursor worker counters were not exposed. No paid or live Claude inference was invoked for F-009. Unknown is null, not zero."
+          },
+          "elapsed_ms": 51795,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-009 Claude wrapper and polling verification report",
+            "evidence_source": "pinned repository inspection, self-tests, and synthetic local CLI checks",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Preflight does not verify remaining quota or extra-usage disablement.",
+            "Adapter nativeEnv strips fewer OAuth override names than the wrapper.",
+            "Synthetic fakes do not prove vendor billing behavior."
+          ]
+        }
+      ],
       "reviews": [],
-      "history": [],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-24T22:02:28Z",
-        "heartbeat_at": "2026-12-24T22:02:28Z",
-        "base_sha": "ff5c1f1cca36637a91538bd590f6ac6e8129f79a"
-      }
+      "history": []
     }
   ],
   "decisions": [
