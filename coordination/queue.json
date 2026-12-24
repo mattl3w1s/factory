@@ -7468,7 +7468,7 @@
         "Follow F-025 rules: absent/null unknown, reported numeric zero known, partial/complete derived from valid fields, malformed/nonfinite/negative values flagged. API-equivalent cost not subscription charges; quota unknown unless authoritative. Separate denominators for I/R/promotion; preserve history and do not touch web/ claimed by F-002.",
         "Freeze synthetic acceptance before implementation and independently test unknown, partial, known zero, complete, missing/malformed records, empty queue and sanitized output; provide in-utility or documented deterministic self-test. Run existing node --test; no changes to tests/, runtime CLI, adapters/store, policy or benchmark. No new dependencies."
       ],
-      "status": "reviewing",
+      "status": "reviewed",
       "attempts": [
         {
           "attempt": 1,
@@ -7544,7 +7544,103 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-24T23:35:25Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-24T23:35:06Z",
+            "heartbeat_at": "2026-12-24T23:35:25Z",
+            "base_sha": "68efca87d3707994f8d2fe1eb3e8ffda381b8c98"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-029-queue-summary-8ed0",
+            "base_sha": "9e8e5ae1096f4262eb3a6f0f2fc94b43bbc139ad",
+            "head_sha": "c4d284ea09cbedfe2287d2804df2db976808d236",
+            "changed_paths": [
+              "docs/queue-summary.md",
+              "docs/tools/queue-summary.mjs"
+            ]
+          },
+          "summary": "Independent review approves the F-029 queue-summary utility. Freeze commit da06e68 added docs/queue-summary.md before implementation. Candidate adds only allowed docs paths. Self-test 8/8. Independent live summary on the candidate queue: 29 tasks; attempts 28 with 27 unknown and 1 partial; reviews 26 unknown; promotions 3 unknown. Output omitted prompts, commands, and usage explanations. Null is not converted to zero; reported zero stays known. node --test 26/26. No web/ or runtime changes. Not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Claimed base 9e8e5ae is the parent of freeze commit da06e68. Frozen docs/queue-summary.md was unchanged by the implementation commit. Changed paths are docs/queue-summary.md and docs/tools/queue-summary.mjs only."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent classifyUsage: F-010 attempt partial; all-zero numeric fields with null coverage partial; six numbers complete; negative input flagged invalid_input_tokens and labeled unknown. Live summary matched I counts and omitted raw prompts, commands, private paths, and explanations."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "No current record exercises complete. Quota remains unknown. Utility is documentation/support only and does not change claimed F-002 web work."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git log/diff 9e8e5ae..c4d284e",
+              "expected": "freeze then allowed docs paths",
+              "observed": "da06e68 docs/queue-summary.md; c4d284e docs/tools/queue-summary.mjs"
+            },
+            {
+              "command": "node docs/tools/queue-summary.mjs --self-test",
+              "expected": "8 frozen synthetic checks",
+              "observed": "8 checks passed"
+            },
+            {
+              "command": "node docs/tools/queue-summary.mjs --queue coordination/queue.json",
+              "expected": "bounded sanitized summary",
+              "observed": "29 tasks; attempts unknown 27 partial 1; reviews unknown 26; promotions unknown 3; no prompts/commands/explanations"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "No current record exercises the complete label.",
+            "Authoritative quota remains unknown."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Cursor session counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 19755,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "independent F-029 queue-summary review",
+            "evidence_source": "pinned candidate utility, frozen docs, self-test, and candidate queue summary",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Does not authorize web, queue, runtime, adapter, test, or policy changes.",
+            "Not promoted; task is not promotion_ready."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-24T23:29:55Z",
@@ -7580,15 +7676,13 @@
             "evidence_source": "origin/main queue and pinned GitHub candidate compares",
             "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C did not rerun laptop checks"
           }
+        },
+        {
+          "date": "2026-12-24T23:35:25Z",
+          "reason": "R-laptop-d1a93f6a independently reviewed F-029 candidate c4d284ea09cbedfe2287d2804df2db976808d236. Verdict approve. Queue-summary utility; no promotion."
         }
       ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-24T23:35:06Z",
-        "heartbeat_at": "2026-12-24T23:35:06Z",
-        "base_sha": "68efca87d3707994f8d2fe1eb3e8ffda381b8c98"
-      }
+      "claim": null
     }
   ],
   "decisions": [
