@@ -3449,7 +3449,7 @@
       "priority": 18,
       "title": "Read-only review of check-image digest pinning and external oracle gaps",
       "kind": "report",
-      "status": "reviewing",
+      "status": "reviewed",
       "depends_on": [],
       "allowed_paths": [
         "docs/agent-evidence/F-014.md"
@@ -3535,7 +3535,103 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-24T22:59:47Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-24T22:59:29Z",
+            "heartbeat_at": "2026-12-24T22:59:47Z",
+            "base_sha": "1b4264b8aa6b391b1f5ba4050afd85c28ca55f3b"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-014-oracle-gaps-8ed0",
+            "base_sha": "257bf5438ae154ddbd9d365d36e3e8b003ac377a",
+            "head_sha": "58e9580168a11c357afa90761cf0a59ae9f4aad8",
+            "changed_paths": [
+              "docs/agent-evidence/F-014.md"
+            ]
+          },
+          "summary": "Independent review approves the F-014 read-only oracle report. The self-host check image is tag-pinned, not digest-pinned. Kernel uses --pull never. No protected files were changed.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": ".factory/project.json image is node:24.11.0-bookworm with no @sha256 suffix. docs/usage.md recommends digest pinning. docs/architecture.md still lists image digests as outstanding."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "src/kernel.mjs Docker argv includes --pull never. Independent docker info/inspect failed because the daemon was not reachable; local digest remains null."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Read-only. Digest pin, fail-to-pass, flake policy, held-out suites and verifier-integrity tests remain unimplemented. Candidate changed only docs/agent-evidence/F-014.md. node --test fail 0."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status 257bf54..58e9580",
+              "expected": "only docs/agent-evidence/F-014.md",
+              "observed": "A docs/agent-evidence/F-014.md"
+            },
+            {
+              "command": "inspect .factory/project.json checks",
+              "expected": "record tag vs digest pin",
+              "observed": "image node:24.11.0-bookworm; no digest"
+            },
+            {
+              "command": "docker info; docker image inspect node:24.11.0-bookworm",
+              "expected": "digest if daemon available",
+              "observed": "daemon unreachable; digest null"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "fail 0"
+            }
+          ],
+          "missing_evidence": [
+            "Local image digest unavailable.",
+            "Docker oracle not executed."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Cursor session counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 18000,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "independent F-014 read-only oracle review",
+            "evidence_source": "pinned candidate, project.json, kernel, and docs",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Report-only.",
+            "Does not authorize protected configuration changes.",
+            "Recipient trust not approved."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-24T22:56:21Z",
@@ -3576,14 +3672,7 @@
             "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C did not rerun laptop Pi or oracle checks"
           }
         }
-      ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-24T22:59:29Z",
-        "heartbeat_at": "2026-12-24T22:59:29Z",
-        "base_sha": "1b4264b8aa6b391b1f5ba4050afd85c28ca55f3b"
-      }
+      ]
     },
     {
       "id": "F-015",
