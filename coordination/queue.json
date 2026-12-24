@@ -8783,7 +8783,7 @@
       "priority": 29,
       "title": "Offline measurement of files --all truncation versus graph-omitted queue.json",
       "kind": "report",
-      "status": "claimed",
+      "status": "submitted",
       "depends_on": [
         "F-031"
       ],
@@ -8796,7 +8796,85 @@
         "Keep unrestricted file listing as the control. Run node --test only as baseline observation.",
         "Record sanitized commands, results, missing evidence and provenance in the allowed report path only."
       ],
-      "attempts": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-24T23:47:25Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-24T23:46:57Z",
+            "heartbeat_at": "2026-12-24T23:47:25Z",
+            "base_sha": "c730d003551dacfebbeb5f41f7a9431434dce56f"
+          },
+          "candidate": {
+            "branch": "cursor/f-033-truncation-measure-8ed0",
+            "base_sha": "c730d003551dacfebbeb5f41f7a9431434dce56f",
+            "head_sha": "aa5581f77ab362c47a0a33a0783ca4f634d2adc0",
+            "changed_paths": [
+              "docs/agent-evidence/F-033.md"
+            ]
+          },
+          "summary": "Offline truncation measurement on pin c730d00. Control git ls-files: 57 files including coordination/queue.json. indexRepo: 56 files, omits queue.json at 492026 bytes. Sorted position of queue.json is 12 of 57, so default files --all truncated at 30 still includes it. files --all --limit 100 returns all 57. No inference. No quality or quota claim.",
+          "commands": [
+            {
+              "command": "git ls-files on pin clone",
+              "expected": "unrestricted listing control",
+              "observed": "57 files; includes coordination/queue.json; median 0.006 s; sorted position 12"
+            },
+            {
+              "command": "indexRepo on the same pin clone",
+              "expected": "graph coverage comparator",
+              "observed": "56 indexed files; omits coordination/queue.json; median 0.006 s"
+            },
+            {
+              "command": "context-cli files --all and files --all --limit 100",
+              "expected": "record whether truncated listing includes graph-omitted queue.json",
+              "observed": "default files --all total 57 returned 30 truncated and includes queue.json at page index 12; limit 100 returns 57 untruncated with the same index"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "No live model usage or quality comparator.",
+            "No pin where coordination/queue.json sorts after position 30."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No model inference ran. Cursor worker counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 28980,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-033 offline files --all truncation measurement versus graph-omitted queue.json",
+            "evidence_source": "pinned clone, git ls-files, indexRepo, livePaths sort position, and context-cli files operations",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "One pin; not a quality or quota finding.",
+            "Truncated inclusion depends on current sort position 12."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -8818,14 +8896,7 @@
             "uncertainty": "exact coordinator queue blob c6ac399 was unavailable; reconstruction follows the coordinator intended status changes, refill titles, dependencies, and acceptance"
           }
         }
-      ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-24T23:46:57Z",
-        "heartbeat_at": "2026-12-24T23:46:57Z",
-        "base_sha": "c730d003551dacfebbeb5f41f7a9431434dce56f"
-      }
+      ]
     }
   ],
   "decisions": [
