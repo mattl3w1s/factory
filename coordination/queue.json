@@ -537,7 +537,7 @@
       "priority": 40,
       "title": "Protected promotion and observability architecture review",
       "kind": "report",
-      "status": "reviewing",
+      "status": "reviewed",
       "depends_on": [
         "F-001"
       ],
@@ -614,7 +614,97 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-24T22:49:27Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-24T22:49:14Z",
+            "heartbeat_at": "2026-12-24T22:49:27Z",
+            "base_sha": "57e0009e78eeb3c7fcfc211a6e2a601bcc8432d0"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-004-promotion-observability-8ed0",
+            "base_sha": "4e13f206f2e1b8a4f898d74b64dbceabd9c55289",
+            "head_sha": "a21a2de63d6597a5712a2d888d29c8a2f4b76b04",
+            "changed_paths": [
+              "docs/agent-evidence/F-004.md"
+            ]
+          },
+          "summary": "Independent review approves the F-004 read-only design report. Protected-path map matches .factory/project.json. Promotion controller and usage contract are unimplemented proposals. No runtime or oracle files changed.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Candidate added only docs/agent-evidence/F-004.md. Deny-list paths exist and match the report. node --test fail 0."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Proposed controller stages match the documented R promotion protocol: exact SHA, preserved base oracle, ancestor check, non-force push, no candidate-supplied checks."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Design only. Docker image remains tag-pinned. Usage completeness schema is unimplemented. Protected store/adapter changes stay gated."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status 4e13f20..a21a2de",
+              "expected": "only docs/agent-evidence/F-004.md",
+              "observed": "A docs/agent-evidence/F-004.md"
+            },
+            {
+              "command": "inspect .factory/project.json deny list",
+              "expected": "matches reported protected paths",
+              "observed": "kernel/store/benchmark/adapters/server/cli/tests/.factory/.github/package.json/mise.toml"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "fail 0"
+            }
+          ],
+          "missing_evidence": [
+            "Controller unimplemented.",
+            "No live quota measurement."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Cursor session counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 13000,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "independent F-004 design review",
+            "evidence_source": "pinned candidate and repository policy files",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Report-only.",
+            "Does not authorize protected implementation."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-24",
@@ -653,14 +743,7 @@
             "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C did not rerun laptop tests or provider billing checks"
           }
         }
-      ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-24T22:49:14Z",
-        "heartbeat_at": "2026-12-24T22:49:14Z",
-        "base_sha": "57e0009e78eeb3c7fcfc211a6e2a601bcc8432d0"
-      }
+      ]
     },
     {
       "id": "F-005",
