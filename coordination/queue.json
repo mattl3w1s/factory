@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "program": "Factory development",
-  "owner_direction": "Maximize verified output per subscription usage and make delivery/usage evidence inspectable. Self-verification and independently gated autonomous promotion of ordinary scoped changes; protect the oracle. Enable unattended, secure age-based secret delivery without plaintext in Git or model transcripts.",
+  "owner_direction": "Maximize verified output per subscription usage and make delivery/usage evidence inspectable. Self-verification and independently gated autonomous promotion of ordinary scoped changes; protect the oracle. Enable unattended, secure age-based secret delivery without plaintext in Git or model transcripts. Use official native Claude Code for Claude plan work with fail-closed subscription preflight and verified billing settings; Pi remains preferred for approved subscription providers.",
   "ready_target": {
     "min": 2,
     "max": 4
@@ -387,6 +387,47 @@
       "attempts": [],
       "reviews": [],
       "history": []
+    },
+    {
+      "id": "F-008",
+      "priority": 6,
+      "title": "Owner laptop native Claude subscription readiness and bounded smoke",
+      "kind": "report",
+      "requires_host": "owner_laptop",
+      "status": "ready",
+      "depends_on": [],
+      "allowed_paths": [
+        "docs/agent-evidence/F-008.md"
+      ],
+      "acceptance": [
+        "Run only on actual owner laptop, not Cursor cloud VM. Verify official Claude Code installed and owner authenticated through native claude auth login. Do not request, inspect or transfer OAuth tokens. Owner confirms paid extra usage disabled; if unconfirmed stop before inference.",
+        "Run FACTORY_CLAUDE_PLAN_ONLY=1 mise exec -- node coordination/claude-subscription.mjs --check; report sanitized plan readiness only, never raw auth response or personal info.",
+        "If readiness confirmed, owner-authorized at most one bounded native subscription smoke in a trusted disposable fixture or official headless request. Record exact version, adapter, model if known, reported usage and distinction between API-equivalent cost and actual billing; verify in account UI if available. No paid fallback, quota bypass or unbounded usage.",
+        "Run offline wrapper/poll self-tests and baseline node --test; distinguish actual vendor integration from offline checks. Report blocker if login requires owner action; do not claim laptop readiness from cloud."
+      ],
+      "attempts": [],
+      "reviews": [],
+      "history": []
+    },
+    {
+      "id": "F-009",
+      "priority": 35,
+      "title": "Independent verification of native Claude routing wrapper and polling",
+      "kind": "report",
+      "status": "ready",
+      "depends_on": [],
+      "allowed_paths": [
+        "docs/agent-evidence/F-009.md"
+      ],
+      "acceptance": [
+        "Inspect owner-requested coordination/claude-subscription.mjs and coordination/poll.mjs changes at latest pinned base; no runtime kernel edits.",
+        "Reproduce wrapper and polling self-tests and synthetic CLI tests for native plan authentication, API/unknown rejection, missing login, suppressed auth PII, no fallback, environment override stripping, zero idle inference, host routing and bounded failure.",
+        "Identify limitations of preflight vs provider actual billing; confirm runtime adapter can be explicitly pointed at executable wrapper and no protected paths modified. No paid inference or credential inspection.",
+        "Record exact commit, test results, limitations and actual provenance; propose bounded fixes if material issues. Independent reviewer must separately inspect evidence."
+      ],
+      "attempts": [],
+      "reviews": [],
+      "history": []
     }
   ],
   "decisions": [
@@ -430,6 +471,20 @@
         "evidence": "session context",
         "uncertainty": "exact variant and effort not exposed",
         "contribution": "bootstrap design and implementation"
+      }
+    },
+    {
+      "date": "2026-12-24T21:56:58.015Z",
+      "decision": "Owner approved native Claude Code for Claude subscription work. Committed external wrapper and optional Claude polling backend, with synthetic tests passed. Actual laptop login and billing remain unverified; F-008 laptop-only, F-009 cloud-compatible verification. Existing claims and Pi experiment scope unchanged.",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "routing": "unknown",
+        "effort": "unknown",
+        "evidence": "GitHub commits and local synthetic tests",
+        "uncertainty": "exact variant and effort unknown",
+        "contribution": "provider backend setup and queue dispatch"
       }
     }
   ]
