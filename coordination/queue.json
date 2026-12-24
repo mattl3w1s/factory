@@ -9179,7 +9179,7 @@
       "priority": 30,
       "title": "Offline synthetic signed roundtrip against promoted F-028 transport",
       "kind": "report",
-      "status": "reviewed",
+      "status": "complete",
       "depends_on": [
         "F-032"
       ],
@@ -9412,6 +9412,26 @@
         {
           "date": "2026-12-24T23:54:27Z",
           "reason": "R-laptop-d1a93f6a independently reviewed F-034 candidate 493d985936c2364b4954fc5b54cf331525476410. Verdict approve. Report-only synthetic signed roundtrip; no promotion. Recipient trust not approved. No real sender enrolled."
+        },
+        {
+          "date": "2026-12-24T23:56:05Z",
+          "reason": "Accept independently reviewed F-034 report at 493d985936c2364b4954fc5b54cf331525476410. R-laptop-d1a93f6a approved the report-only synthetic signed roundtrip against promoted F-028 transport. Completing the report does not enroll a real sender, approve recipient trust, or authorize real secrets. No promotion.",
+          "reviewed_head": "493d985936c2364b4954fc5b54cf331525476410",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "laptop queue-only push of coordinator-verified F-034/F-035 completion and F-036/F-037 ready refill after cloud GitHub write failed",
+            "evidence_source": "origin/main queue, pinned reviewed F-034/F-035 SHAs, independent laptop R reviews, and coordinator intended queue change; coordinator commit 86b8d2b was not fetchable",
+            "uncertainty": "exact coordinator queue blob c629935 was unavailable; reconstruction follows the coordinator intended status changes, refill titles, dependencies, and acceptance"
+          }
         }
       ],
       "claim": null
@@ -9421,7 +9441,7 @@
       "priority": 31,
       "title": "Read-only design of opaque service-scope labels without credentials",
       "kind": "report",
-      "status": "reviewed",
+      "status": "complete",
       "depends_on": [
         "F-032"
       ],
@@ -9647,6 +9667,112 @@
         {
           "date": "2026-12-24T23:54:51Z",
           "reason": "R-laptop-d1a93f6a independently reviewed F-035 candidate db116b776f43715eef389196d2f577bde4e9ed18. Verdict approve. Report-only opaque service-scope label design; no promotion. Recipient trust not approved."
+        },
+        {
+          "date": "2026-12-24T23:56:05Z",
+          "reason": "Accept independently reviewed F-035 report at db116b776f43715eef389196d2f577bde4e9ed18. R-laptop-d1a93f6a approved the report-only opaque service-scope label design. Completing the report does not add a scopes file, approve recipient trust, or authorize real secrets. No promotion.",
+          "reviewed_head": "db116b776f43715eef389196d2f577bde4e9ed18",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "laptop queue-only push of coordinator-verified F-034/F-035 completion and F-036/F-037 ready refill after cloud GitHub write failed",
+            "evidence_source": "origin/main queue, pinned reviewed F-034/F-035 SHAs, independent laptop R reviews, and coordinator intended queue change; coordinator commit 86b8d2b was not fetchable",
+            "uncertainty": "exact coordinator queue blob c629935 was unavailable; reconstruction follows the coordinator intended status changes, refill titles, dependencies, and acceptance"
+          }
+        }
+      ],
+      "claim": null
+    },
+    {
+      "id": "F-036",
+      "priority": 32,
+      "title": "Add pending synthetic-only opaque service-scope label",
+      "kind": "code",
+      "status": "ready",
+      "depends_on": [
+        "F-035"
+      ],
+      "allowed_paths": [
+        "coordination/secrets/scopes/"
+      ],
+      "acceptance": [
+        "Add only a pending opaque service-scope label using the reviewed F-035 fields: scope_id, recipient_id, purpose, status, and created_at. Purpose must be synthetic-only. Status must remain pending.",
+        "Do not include credentials, account names, emails, or private paths. Do not authorize the scope, modify the recipient registry, change transport, publish envelopes, enroll a sender, or approve recipient trust.",
+        "Run node --test only as baseline observation. No protected runtime changes.",
+        "Document the pending synthetic-only label and sanitized checks in the candidate. Independent review and gated promotion remain required."
+      ],
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-24T23:56:05Z",
+          "reason": "Refill ready I work from F-035 review: a later documentation-only pending synthetic-only scopes label is warranted. No credentials, authorization, registry, transport, or envelope change.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "laptop queue-only push of coordinator-verified F-034/F-035 completion and F-036/F-037 ready refill after cloud GitHub write failed",
+            "evidence_source": "origin/main queue, pinned reviewed F-034/F-035 SHAs, independent laptop R reviews, and coordinator intended queue change; coordinator commit 86b8d2b was not fetchable",
+            "uncertainty": "exact coordinator queue blob c629935 was unavailable; reconstruction follows the coordinator intended status changes, refill titles, dependencies, and acceptance"
+          }
+        }
+      ],
+      "claim": null
+    },
+    {
+      "id": "F-037",
+      "priority": 33,
+      "title": "Read-only queue-summary of current dispatch usage completeness",
+      "kind": "report",
+      "status": "ready",
+      "depends_on": [
+        "F-029"
+      ],
+      "allowed_paths": [
+        "docs/agent-evidence/F-037.md"
+      ],
+      "acceptance": [
+        "Pin current origin/main. Run the promoted docs/tools/queue-summary.mjs against the current queue and record status counts, evidence presence, and derived usage completeness for attempts, reviews, and promotions. Unknown usage is null. Do not treat missing usage as zero.",
+        "Do not modify the queue, dashboard, adapters, tests or policy. Do not overlap claimed F-002 dashboard work. Do not start paid inference.",
+        "Run node --test only as baseline observation.",
+        "Record sanitized findings, missing evidence and provenance in the allowed report path only."
+      ],
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-24T23:56:05Z",
+          "reason": "Refill ready I work from promoted F-029: measure current dispatch usage completeness with the queue-summary utility. Report only; no queue or F-002 overlap.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "laptop queue-only push of coordinator-verified F-034/F-035 completion and F-036/F-037 ready refill after cloud GitHub write failed",
+            "evidence_source": "origin/main queue, pinned reviewed F-034/F-035 SHAs, independent laptop R reviews, and coordinator intended queue change; coordinator commit 86b8d2b was not fetchable",
+            "uncertainty": "exact coordinator queue blob c629935 was unavailable; reconstruction follows the coordinator intended status changes, refill titles, dependencies, and acceptance"
+          }
         }
       ],
       "claim": null
@@ -10327,6 +10453,25 @@
         "contribution": "laptop queue-only push of coordinator-verified F-034/F-035 review_ready release",
         "evidence_source": "origin/main at e7717843d0218033bffc116599e3c670a84d0780 and submitted F-034/F-035 candidate SHAs",
         "uncertainty": "cloud coordinator verification is reported by the assignment; this worker rechecked candidate SHAs and report-only diffs"
+      }
+    },
+    {
+      "date": "2026-12-24T23:56:05Z",
+      "decision": "Accept reviewed reports F-034 and F-035 as complete evidence-only deliverables pinned to independently approved SHAs. Do not modify recipient registry. Preserve F-002 claim. Refill ready I tasks F-036 pending synthetic-only scope label and F-037 queue-summary measurement. No secrets.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push of coordinator-verified F-034/F-035 completion and F-036/F-037 ready refill after cloud GitHub write failed",
+        "evidence_source": "origin/main queue, pinned reviewed F-034/F-035 SHAs, independent laptop R reviews, and coordinator intended queue change; coordinator commit 86b8d2b was not fetchable",
+        "uncertainty": "exact coordinator queue blob c629935 was unavailable; reconstruction follows the coordinator intended status changes, refill titles, dependencies, and acceptance"
       }
     }
   ]
