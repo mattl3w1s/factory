@@ -106,6 +106,48 @@
       "attempts": [],
       "reviews": [],
       "history": []
+    },
+    {
+      "id": "F-006",
+      "priority": 5,
+      "title": "Register laptop age recipient and design/test encrypted secret transport",
+      "kind": "report",
+      "status": "ready",
+      "depends_on": [],
+      "allowed_paths": [
+        "docs/agent-evidence/F-006.md",
+        "coordination/secrets/recipients/"
+      ],
+      "acceptance": [
+        "Read coordination/secrets/README.md. On owner laptop use official age/age-keygen, create dedicated private identity only outside repo if absent, validate restrictive ownership/modes; never print or commit identity. Report installed version; if unavailable, install from owner-approved package source or report blocker.",
+        "Publish only public recipient metadata with opaque device ID and SHA256 fingerprint in a candidate branch; mark pending owner one-time fingerprint verification. No real secrets and no key substitution.",
+        "Exercise synthetic age encrypt/decrypt, wrong key and tampered ciphertext failures, owner recipient trust design and scoped injection checks; no credentials or plaintext in logs or Git. Record actual observed evidence and limitations.",
+        "Propose minimal deterministic tooling for non-echo encryption and controlled scoped local consumption with explicit private envelope repository. Preserve public repo confidentiality, no paid provisioning."
+      ],
+      "attempts": [],
+      "reviews": [],
+      "history": []
+    },
+    {
+      "id": "F-007",
+      "priority": 8,
+      "title": "Implement deterministic secret delivery and scoped injection tooling",
+      "kind": "report",
+      "status": "blocked",
+      "depends_on": [
+        "F-006"
+      ],
+      "allowed_paths": [
+        "docs/agent-evidence/F-007.md"
+      ],
+      "acceptance": [
+        "Use F-006 evidence to produce implementation-ready interface, exact paths and synthetic integration tests for sender encryption, verified pinned recipient check, manifest provenance, delivery replay guard and scoped local injection.",
+        "Design for no plaintext in prompts, argv, logs, repo or dashboard; distinguish provider-approved secret creation from locally generated values. Document necessary human gates once per recipient/service.",
+        "Identify private envelope repo requirement and protected runtime changes separately; do not use real secrets or change policy before authorized. C dispatch concrete implementation once scoped review and authority are established."
+      ],
+      "attempts": [],
+      "reviews": [],
+      "history": []
     }
   ],
   "decisions": [
@@ -121,6 +163,20 @@
         "evidence": "session context",
         "uncertainty": "exact model variant and effort not exposed",
         "contribution": "initial dispatch"
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "decision": "Prioritize unattended secure credential delivery alongside efficiency and observability. Public Factory may contain public recipients and sanitized metadata only. Private envelope repo and one-time independent recipient verification required; no real secret handling yet.",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "routing": "unknown",
+        "effort": "unknown",
+        "evidence": "session context",
+        "uncertainty": "exact variant and effort not exposed",
+        "contribution": "secret workstream planning"
       }
     }
   ]
