@@ -7016,6 +7016,85 @@
           }
         }
       ]
+    },
+    {
+      "id": "F-028",
+      "title": "Authenticate same-repo envelope sender using detached signatures and local trust",
+      "kind": "code",
+      "priority": 6,
+      "depends_on": [
+        "F-015",
+        "F-019",
+        "F-020"
+      ],
+      "allowed_paths": [
+        "coordination/secrets/transport/"
+      ],
+      "acceptance": [
+        "Close F-019 sender-authentication gap with an established detached-signature mechanism (e.g. OpenSSH ssh-keygen -Y) over exact manifest bytes binding ciphertext SHA-256, envelope ID/version, recipient and source pin. Require explicitly authorized signer trust anchored outside the checkout; never trust self-asserted strings, repo-supplied keys alone or Git author fields. Verify before decryption; fail closed for absent/untrusted signatures, mismatched pin, scope or manifest.",
+        "Keep encrypted envelope, signed manifest and signature in Factory; use opaque IDs, no extra repo or paid services. Private keys, plaintext and local replay state stay outside Git/logs/argv. Synthetic signer and recipient only; no real sender enrollment or actual credential delivery.",
+        "Freeze new task-specific checks before implementation; retain F-007/F-015 frozen acceptance and comparable synthetic checks. Exercise valid signature, missing/wrong/untrusted signer, modified manifest/ciphertext, missing external trust, version/pin mismatch, replay, wrong recipient and no child on failure; preserve baseline node --test and transport checks. Legacy unsigned fixture path must be explicitly synthetic-only and never an authorized real delivery path.",
+        "Document trust setup, scope, limitations and checks. Separate independently reviewed R promotion required; no protected runtime changes."
+      ],
+      "status": "ready",
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-24T23:29:55Z",
+          "reason": "Use already reviewed findings to deliver concrete non-protected code; keep scope independent of F-002, no extra paid inference or services.",
+          "agent_provenance": {
+            "role": "C",
+            "harness": "ChatGPT",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "connected GitHub coordinator",
+            "effort": null,
+            "contribution": "hourly reconciliation and bounded implementation dispatch",
+            "evidence_source": "fresh main queue blob b6e247ccd5853a2069c04afc76ef5cf0af794c1e, GitHub pinned candidate comparisons, integration ancestry and blob checks, independent laptop R records",
+            "uncertainty": "exact model variant and effort unavailable; C did not rerun laptop tests or billing checks"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-029",
+      "title": "Deterministic read-only queue usage and delivery summary utility",
+      "kind": "code",
+      "priority": 12,
+      "depends_on": [
+        "F-023",
+        "F-025"
+      ],
+      "allowed_paths": [
+        "docs/tools/queue-summary.mjs",
+        "docs/queue-summary.md"
+      ],
+      "acceptance": [
+        "Implement standalone documentation/support utility (not Factory runtime CLI) taking local queue JSON and emitting bounded sanitized status counts, task IDs, evidence presence and derived usage completeness for attempts/reviews/promotions. No model calls, network, DB or file mutations. Never print raw prompts, commands, private paths or raw usage explanations.",
+        "Follow F-025 rules: absent/null unknown, reported numeric zero known, partial/complete derived from valid fields, malformed/nonfinite/negative values flagged. API-equivalent cost not subscription charges; quota unknown unless authoritative. Separate denominators for I/R/promotion; preserve history and do not touch web/ claimed by F-002.",
+        "Freeze synthetic acceptance before implementation and independently test unknown, partial, known zero, complete, missing/malformed records, empty queue and sanitized output; provide in-utility or documented deterministic self-test. Run existing node --test; no changes to tests/, runtime CLI, adapters/store, policy or benchmark. No new dependencies."
+      ],
+      "status": "ready",
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-24T23:29:55Z",
+          "reason": "Use already reviewed findings to deliver concrete non-protected code; keep scope independent of F-002, no extra paid inference or services.",
+          "agent_provenance": {
+            "role": "C",
+            "harness": "ChatGPT",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "connected GitHub coordinator",
+            "effort": null,
+            "contribution": "hourly reconciliation and bounded implementation dispatch",
+            "evidence_source": "fresh main queue blob b6e247ccd5853a2069c04afc76ef5cf0af794c1e, GitHub pinned candidate comparisons, integration ancestry and blob checks, independent laptop R records",
+            "uncertainty": "exact model variant and effort unavailable; C did not rerun laptop tests or billing checks"
+          }
+        }
+      ]
     }
   ],
   "decisions": [
@@ -7545,6 +7624,21 @@
         "contribution": "queue-only acceptance of reviewed F-024/F-025 reports and ready-task refill",
         "evidence_source": "origin/main queue, pinned candidate SHAs, and independent laptop R reviews",
         "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C did not rerun laptop checks"
+      }
+    },
+    {
+      "date": "2026-12-24T23:29:55Z",
+      "decision": "Hourly C reconciliation: concurrent coordinator already accepted F-024/F-025 reports; independently confirmed exact candidate diffs (only allowed report path), R independent approval and reproduced 26/26 baseline evidence. Independently confirmed F-007/F-015/F-020 integrated SHAs are ancestors of main and reviewed/integration paths and all resulting file blobs match; prior independent R integration checks recorded 26/26 and synthetic checks. Preserve F-002 stale cloud claim (21:43:58Z, branch lookup empty, termination not established). Concurrent ready reports retained; prioritize concrete sender-authentication and read-only usage summary implementations F-028, F-029 to avoid spending quota on repeated descriptive reports. No real secrets, paid inference or protected changes; service scope not authorized and sender authentication remains a genuine gap. Pi no models; Sonnet smoke success previously, actual remaining quota unknown.",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub coordinator",
+        "effort": null,
+        "contribution": "hourly reconciliation and bounded implementation dispatch",
+        "evidence_source": "fresh main queue blob b6e247ccd5853a2069c04afc76ef5cf0af794c1e, GitHub pinned candidate comparisons, integration ancestry and blob checks, independent laptop R records",
+        "uncertainty": "exact model variant and effort unavailable; C did not rerun laptop tests or billing checks"
       }
     }
   ]
