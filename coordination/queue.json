@@ -3719,7 +3719,7 @@
       "priority": 6,
       "title": "Adapt encrypted secret transport to self-contained Factory repository",
       "kind": "code",
-      "status": "promoting",
+      "status": "promoted",
       "depends_on": [
         "F-006",
         "F-007"
@@ -4207,12 +4207,78 @@
           }
         }
       ],
-      "claim": {
-        "role": "R",
+      "promotion": {
+        "promoted_at": "2026-12-24T23:06:35Z",
         "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-24T23:06:02Z",
-        "heartbeat_at": "2026-12-24T23:06:02Z",
-        "base_sha": "49550bc29d2db2a425749366b65e78b92c15a794"
+        "role": "R",
+        "reviewed_head": "649907dbf72446e631d3308873c45c1a883e4469",
+        "reviewed_base": "0902854192c19be60a2ffbd6393ab1560321b1ef",
+        "integration_base": "b4c39c6a881494d39c20c7699f854cd5ea8936b2",
+        "integrated_sha": "1524334e09e0711e161cf544a0feadc462c8e4cf",
+        "paths": [
+          "coordination/secrets/transport/F-015-ACCEPTANCE.md",
+          "coordination/secrets/transport/README.md",
+          "coordination/secrets/transport/encrypt.mjs",
+          "coordination/secrets/transport/inject.mjs",
+          "coordination/secrets/transport/lib.mjs",
+          "coordination/secrets/transport/self-test-f015.mjs"
+        ],
+        "commands": [
+          {
+            "command": "cherry-pick reviewed F-015 commits onto b4c39c6",
+            "expected": "clean apply; reviewed paths and blobs match",
+            "observed": "1524334; six transport files; blobs match candidate"
+          },
+          {
+            "command": "mise exec -- node --test on integration",
+            "expected": "preserved oracle",
+            "observed": "26 pass, 0 fail"
+          },
+          {
+            "command": "self-test.mjs and self-test-f015.mjs",
+            "expected": "19 and 15",
+            "observed": "19 passed; 15 passed"
+          },
+          {
+            "command": "encrypt.mjs with external verified recipient file",
+            "expected": "reject; no envelope",
+            "observed": "exit 1; no envelope written"
+          },
+          {
+            "command": "git push origin HEAD:main (non-force)",
+            "expected": "fast-forward",
+            "observed": "b4c39c6..1524334"
+          }
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "subscription_coverage": null,
+          "explanation": "Cursor session counters were not exposed. Promotion used deterministic local checks. Unknown is null, not zero."
+        },
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+          "harness": "Cursor Agent",
+          "harness_version": null,
+          "model": "Composer",
+          "provider": "Cursor",
+          "model_version": null,
+          "routing": "cursor-native-laptop",
+          "effort": null,
+          "contribution": "independent F-015 integration verification and non-force promotion",
+          "evidence_source": "fresh main integration worktree and pinned reviewed candidate",
+          "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+        },
+        "limitations": [
+          "Recipient registry unchanged; this promotion does not trust or alter recipient metadata.",
+          "No real secrets.",
+          "C must confirm integrated SHA before complete."
+        ]
       }
     }
   ],
