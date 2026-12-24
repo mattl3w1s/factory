@@ -48,7 +48,7 @@ node coordination/secrets/transport/inject.mjs \
   -- node /private/hash-stdin.mjs
 ```
 
-Sender trust is the pinned Git commit plus envelope hash and verified recipient fingerprint. A self-asserted sender string is not authentication. Anyone with the public recipient can encrypt; Git provenance only shows which pinned tree published the ciphertext.
+Pinned commit, envelope hash, and verified recipient fingerprint prove integrity and registry binding of the published blobs. They do not prove sender identity. A self-asserted sender string is not authentication, and Git authorship is not checked. Anyone with the public recipient can encrypt; a pinned commit only shows which tree published the ciphertext.
 
 ## Historical private-repo contract
 
@@ -67,6 +67,7 @@ See `ACCEPTANCE.md` and `F-015-ACCEPTANCE.md`.
 ## Limitations
 
 - Age confidentiality is not sender authentication.
+- Pinned commit, envelope hash, and recipient fingerprint are integrity and registry-binding checks, not sender authentication.
 - Public ciphertext and metadata remain observable forever.
 - File identities are readable by the laptop OS account.
 - No memory-wiping guarantee.
