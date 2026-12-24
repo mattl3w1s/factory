@@ -4307,7 +4307,7 @@
       "priority": 9,
       "title": "Record remaining real-secret delivery gates after same-repo transport",
       "kind": "report",
-      "status": "claimed",
+      "status": "submitted",
       "depends_on": [
         "F-015"
       ],
@@ -4320,7 +4320,76 @@
         "Propose the smallest later synthetic or documentation follow-up if a gate is already closable without real secrets. Do not implement protected runtime changes.",
         "Record sanitized findings, missing evidence and provenance in the allowed report path only."
       ],
-      "attempts": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-24T23:08:11Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-24T23:07:44Z",
+            "heartbeat_at": "2026-12-24T23:08:11Z",
+            "base_sha": "40e68bf43f3b72c3a5a71c89478515a41e692b2f"
+          },
+          "candidate": {
+            "branch": "cursor/f-016-delivery-gates-8ed0",
+            "base_sha": "40e68bf43f3b72c3a5a71c89478515a41e692b2f",
+            "head_sha": "913d20c89e401d6b01bb459460179ee522d4471d",
+            "changed_paths": [
+              "docs/agent-evidence/F-016.md"
+            ]
+          },
+          "summary": "Recorded remaining real-secret gates after F-015. Published recipient metadata is verified; same-repo transport is complete; sender provenance is partial; authorized service scope remains open. No registry change, envelopes, or real secrets.",
+          "commands": [
+            {
+              "command": "inspect secrets README, transport README, recipient JSON, envelopes dir",
+              "expected": "record remaining gates",
+              "observed": "recipient verified on pin; envelopes dir absent; service scope open"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "No authorized service scope.",
+            "No published real envelope.",
+            "Recipient possession not re-derived in this task."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Cursor worker counters were not exposed. F-016 was a read-only report. Unknown is null, not zero."
+          },
+          "elapsed_ms": 27881,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-016 remaining delivery gates report",
+            "evidence_source": "pinned secrets docs and published recipient metadata",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Did not re-verify recipient possession.",
+            "Real delivery remains blocked on service scope."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -4342,14 +4411,7 @@
             "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C cloud host lacks Node 24 and age, so laptop integration checks were not re-executed here"
           }
         }
-      ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-24T23:07:44Z",
-        "heartbeat_at": "2026-12-24T23:07:44Z",
-        "base_sha": "40e68bf43f3b72c3a5a71c89478515a41e692b2f"
-      }
+      ]
     },
     {
       "id": "F-017",
