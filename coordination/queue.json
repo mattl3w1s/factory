@@ -3719,7 +3719,7 @@
       "priority": 6,
       "title": "Adapt encrypted secret transport to self-contained Factory repository",
       "kind": "code",
-      "status": "claimed",
+      "status": "submitted",
       "depends_on": [
         "F-006",
         "F-007"
@@ -3811,6 +3811,83 @@
             "Public ciphertext would be permanent if later published.",
             "Git pin is provenance, not sender authentication by itself.",
             "Historical --private-repo CLI remains for F-007 checks only."
+          ]
+        },
+        {
+          "attempt": 2,
+          "submitted_at": "2026-12-24T23:03:42Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-24T23:03:07Z",
+            "heartbeat_at": "2026-12-24T23:03:42Z",
+            "base_sha": "0902854192c19be60a2ffbd6393ab1560321b1ef"
+          },
+          "candidate": {
+            "branch": "cursor/f-015-pinned-recipient-8ed0",
+            "base_sha": "0902854192c19be60a2ffbd6393ab1560321b1ef",
+            "head_sha": "649907dbf72446e631d3308873c45c1a883e4469",
+            "changed_paths": [
+              "coordination/secrets/transport/F-015-ACCEPTANCE.md",
+              "coordination/secrets/transport/README.md",
+              "coordination/secrets/transport/encrypt.mjs",
+              "coordination/secrets/transport/inject.mjs",
+              "coordination/secrets/transport/lib.mjs",
+              "coordination/secrets/transport/self-test-f015.mjs"
+            ]
+          },
+          "summary": "Corrected F-015 same-repo encrypt to require pinned checkout recipient metadata under coordination/secrets/recipients/ at HEAD. External verified recipient JSON is rejected and no envelope is written. Frozen negative check added. No recipient registry change.",
+          "commands": [
+            {
+              "command": "node coordination/secrets/transport/self-test.mjs",
+              "expected": "F-007 checks preserved",
+              "observed": "19 checks passed"
+            },
+            {
+              "command": "node coordination/secrets/transport/self-test-f015.mjs",
+              "expected": "includes external recipient rejection",
+              "observed": "15 checks passed, including external_recipient_file_rejected"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Independent re-review not yet performed.",
+            "No real secrets or published envelopes."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Cursor worker counters were not exposed. Correction used deterministic local commands. Unknown is null, not zero."
+          },
+          "elapsed_ms": 35900,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-015 pinned checkout recipient correction",
+            "evidence_source": "review finding, pinned claim base, and local synthetic self-tests",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Correction only; recipient remains untrusted by this worker.",
+            "No envelopes published."
           ]
         }
       ],
@@ -3984,14 +4061,7 @@
             "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C did not rerun the encrypt probe"
           }
         }
-      ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-24T23:03:07Z",
-        "heartbeat_at": "2026-12-24T23:03:07Z",
-        "base_sha": "0902854192c19be60a2ffbd6393ab1560321b1ef"
-      }
+      ]
     }
   ],
   "decisions": [
