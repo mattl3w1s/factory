@@ -239,7 +239,7 @@
       "priority": 5,
       "title": "Register laptop age recipient and design/test encrypted secret transport",
       "kind": "report",
-      "status": "reviewing",
+      "status": "reviewed",
       "depends_on": [],
       "allowed_paths": [
         "docs/agent-evidence/F-006.md",
@@ -343,7 +343,136 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-24T21:58:30Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-24T21:57:07Z",
+            "heartbeat_at": "2026-12-24T21:57:26Z",
+            "base_sha": "c93dc39155a3f47e3435ea9f64368920a9f17ce8"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-006-age-recipient-80b7",
+            "base_sha": "33f627ca6f70c061d27e119108fba2d09e3382d3",
+            "head_sha": "8b1698dcf598b22bcb73f6988b487efbf1e2c91f",
+            "changed_paths": [
+              "docs/agent-evidence/F-006.md"
+            ]
+          },
+          "summary": "Independent review approves the F-006 report as honest partial evidence. Diff is limited to the allowed report path. Laptop recipient registration remains outstanding and is not authorized by this verdict. Cloud probe identity must not be trusted.",
+          "findings": [
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Acceptance items requiring owner-laptop bootstrap and public recipient publication were not completed. The report states this limitation and does not publish a recipient. Remaining laptop registration is follow-up work, not a defect in the submitted partial evidence."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent laptop checks reproduced official age v1.4.0 provenance for darwin-arm64, bootstrap public-only output/reuse/permission rejection using a throwaway home, and synthetic encrypt/decrypt, wrong-key and tamper fail-closed behavior. Owner laptop still has no age on PATH and no Factory age identity directory."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Candidate did not modify tests, coordination files, runtime, or recipient registry. Report contains no identity material. GitHub latest age release remains v1.4.0 published 2026-12-01T14:22:08Z; claimed linux-amd64 digest matches the official asset digest."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status 33f627c..8b1698d",
+              "expected": "only docs/agent-evidence/F-006.md",
+              "observed": "A docs/agent-evidence/F-006.md"
+            },
+            {
+              "command": "mise exec -- node --test (pinned base)",
+              "expected": "baseline pass",
+              "observed": "25 pass, 0 fail; Node v24.11.0"
+            },
+            {
+              "command": "mise exec -- node --test (candidate 8b1698d)",
+              "expected": "baseline pass; tests unmodified",
+              "observed": "25 pass, 0 fail; Node v24.11.0"
+            },
+            {
+              "command": "mise exec -- node src/cli.mjs demo --data <private-temp>",
+              "expected": "verified mock demo",
+              "observed": "status verified; usage {}"
+            },
+            {
+              "command": "mise exec -- node src/cli.mjs doctor",
+              "expected": "record CLI availability",
+              "observed": "pi 1.8.0; docker present; ctags unavailable; cursor unavailable; native trust disabled"
+            },
+            {
+              "command": "GitHub API FiloSottile/age latest release",
+              "expected": "official v1.4.0 asset digests",
+              "observed": "v1.4.0; linux-amd64 sha256:63d2f666efd5456eff86c956449ecb322f2b6eb6c5a5af4714ebb318650867cd; darwin-arm64 sha256:4df1e454ac5385da12332df159e74c1c834cd59aac80dc084d0dcac3a9ce4876"
+            },
+            {
+              "command": "download official age-v1.4.0-darwin-arm64.tar.gz to private temp; shasum -a 256; age --version",
+              "expected": "digest match; v1.4.0",
+              "observed": "digest match; age and age-keygen v1.4.0"
+            },
+            {
+              "command": "HOME=<throwaway> node coordination/secrets/bootstrap.mjs reviewprobe01",
+              "expected": "pending public JSON; identity 0600; dir 0700; reuse; bad id exit 2; 0644 rejected",
+              "observed": "exit 0; status pending_verification; fingerprint matched; reuse preserved recipient; bad id exit 2; insecure mode exit 1; no identity printed"
+            },
+            {
+              "command": "synthetic age encrypt/decrypt, wrong key, tamper, stdin child hash",
+              "expected": "roundtrip match; failures fail closed",
+              "observed": "SHA-256 match; wrong key exit 1 no output file; tamper exit 1 no output file; child hash match; wrong-key stderr 130 bytes"
+            },
+            {
+              "command": "stat owner ~/.config/factory/age without reading identity",
+              "expected": "record laptop registration state",
+              "observed": "directory and identity absent; age not on PATH"
+            }
+          ],
+          "missing_evidence": [
+            "Original cloud VM command logs were not available; cloud-host observations were checked for consistency and independently re-run on the owner laptop where applicable.",
+            "Linux-amd64 tarball was not re-downloaded on this Darwin host; the claimed digest was matched to the official GitHub asset digest.",
+            "Vendor integration tests and live subscription inference were not run.",
+            "Owner fingerprint verification was not performed and is not authorized by this review."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Cursor session usage counters were not exposed to this worker. Unknown is null, not zero."
+          },
+          "elapsed_ms": 83000,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "independent F-006 report review and reproduced checks",
+            "evidence_source": "pinned candidate/base git objects plus independent laptop commands",
+            "uncertainty": "exact model variant, effort and token usage not exposed; Pi subscription auth unavailable; Claude extra-usage disablement not operator-confirmed so Claude backend was not invoked"
+          },
+          "limitations": [
+            "Approval covers the submitted partial report only.",
+            "Owner laptop recipient remains unregistered and unverified.",
+            "This review does not authorize encryption, recipient trust, or real secret delivery.",
+            "Throwaway review identities were kept outside Git and are not laptop recipients."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-24",
@@ -368,14 +497,7 @@
           "date": "2026-12-24T21:57:26Z",
           "reason": "Repaired incomplete R claim schema: first review claim omitted claimed_at, heartbeat_at and base_sha because claim variables were not exported. Worker R-laptop-d1a93f6a continues the same claim; review claim base remains c93dc39155a3f47e3435ea9f64368920a9f17ce8."
         }
-      ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-24T21:57:07Z",
-        "heartbeat_at": "2026-12-24T21:57:26Z",
-        "base_sha": "c93dc39155a3f47e3435ea9f64368920a9f17ce8"
-      }
+      ]
     },
     {
       "id": "F-007",
