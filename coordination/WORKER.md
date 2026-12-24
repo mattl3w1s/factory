@@ -14,3 +14,11 @@ Implementation: "You are I, a Factory development worker. Read coordination/READ
 Review: "You are R, a fresh independent Factory review/promotion worker. Read coordination/README.md and WORKER.md on current origin/main, then process exactly one eligible review or authorized promotion from coordination/queue.json. Claim before working. Verify independently and report evidence; stop after the task."
 
 Use the same prompt in separate Pi sessions. A host scheduler or a shell loop can invoke them only when work is actionable; these instructions do not start a daemon or configure your provider.
+
+## Deterministic poll launcher
+Use separate clean dedicated clones/worktrees for I and R. After pulling main and mise install/authentication, run each in its own terminal or host supervisor with stable distinct worker ID:
+```sh
+FACTORY_WORKER_ID=I-laptop-01 mise exec -- node coordination/poll.mjs I --watch
+FACTORY_WORKER_ID=R-laptop-01 mise exec -- node coordination/poll.mjs R --watch
+```
+The launcher checks remote queue once per minute, only invokes Pi for eligible work, and stops on Pi failure or incomplete handoff to avoid burning subscription capacity. Omit --watch for one dispatch check. No model invoked on idle. Check launcher selector offline: node coordination/poll.mjs --self-test. Actual Pi/Git auth must be tested on laptop. Stable claim schema: task.claim = {role, worker_id, claimed_at, heartbeat_at, base_sha}; clear claim only at handoff, preserving it under attempts or reviews. Recovery follows README rules.
