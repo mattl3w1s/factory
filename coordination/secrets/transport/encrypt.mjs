@@ -3,7 +3,8 @@ import { mkdirSync, writeFileSync, existsSync, readFileSync, readdirSync, lstatS
 import { join } from 'node:path';
 import {
   SCHEMA, fail, sha256, loadVerifiedRecipient, parseArgs, requireOpt, safeId, runAge, realDir,
-  git, gitShow, assertNoSymlinkEscape, envelopeRel, assertOutside, fingerprintRecipient
+  git, gitShow, assertNoSymlinkEscape, envelopeRel, assertOutside, fingerprintRecipient,
+  signManifestFile
 } from './lib.mjs';
 import { resolve, relative, sep } from 'node:path';
 import { realpathSync } from 'node:fs';
@@ -51,6 +52,9 @@ async function encryptSameRepo(opts, secret) {
   const version = safeId(requireOpt(opts, 'version'), 'version');
   const replayPath = requireOpt(opts, 'replay-log');
   assertOutside(checkout, replayPath, 'Replay log');
+  if (opts['signing-key']) {
+    assertOutside(checkout, opts['signing-key'], 'Signing key');
+  }
   const rel = envelopeRel(envelopeId);
   assertNoSymlinkEscape(checkout, 'coordination/secrets/envelopes');
   assertNoSymlinkEscape(checkout, rel + '.age');
@@ -85,6 +89,7 @@ async function encryptSameRepo(opts, secret) {
     created_at: new Date().toISOString()
   };
   writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n', { mode: 0o644 });
+  if (opts['signing-key']) signManifestFile(opts['signing-key'], manifestPath);
   replay.ids.push(envelopeId);
   writeFileSync(replayPath, JSON.stringify(replay, null, 2) + '\n', { mode: 0o600 });
   console.log(JSON.stringify({
@@ -145,7 +150,8 @@ async function main() {
     'factory-checkout': 'str',
     'replay-log': 'str',
     sender: 'str',
-    version: 'str'
+    version: 'str',
+    'signing-key': 'str'
   });
   const secret = await readStdin();
   if (!secret.length) fail('Empty stdin.');
