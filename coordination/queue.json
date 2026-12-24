@@ -803,7 +803,7 @@
       "title": "Owner laptop native Claude subscription readiness and bounded smoke",
       "kind": "report",
       "requires_host": "owner_laptop",
-      "status": "reviewing",
+      "status": "reviewed",
       "depends_on": [],
       "allowed_paths": [
         "docs/agent-evidence/F-008.md"
@@ -916,7 +916,125 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-24T22:04:38Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-24T22:04:13Z",
+            "heartbeat_at": "2026-12-24T22:04:38Z",
+            "base_sha": "3bebd313d553a55ce16e76c95c9f1594ac53b92b"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-008-claude-readiness-8ed0",
+            "base_sha": "fc14b89418a2d3e26693f54c1ecb96a5318f6bd8",
+            "head_sha": "d288f6ec6b9d0b5827c947858eadc4f975a3b4b6",
+            "changed_paths": [
+              "docs/agent-evidence/F-008.md"
+            ]
+          },
+          "summary": "Independent review approves the F-008 laptop report. First-party claude.ai Pro preflight reproduced. The report correctly does not claim unattended inference readiness after a failed bounded smoke. No second smoke was run.",
+          "findings": [
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Unattended Claude inference is not ready. The submitted smoke failed closed with credits_required for the requested default model. This review did not retry smoke, purchase credits, or switch models."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent laptop checks reproduced Claude Code 2.1.358, sanitized claude.ai Pro login, wrapper/poll self-tests, plan-only check, node --test 25/25 on pinned base and candidate, doctor versions, and verified mock demo with usage {}."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Candidate changed only docs/agent-evidence/F-008.md. Report contains no emails, org IDs, tokens or raw auth dumps. Extra-usage disablement remains operator-confirmed, not independently verified in the account UI."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status fc14b89..d288f6e",
+              "expected": "only docs/agent-evidence/F-008.md",
+              "observed": "A docs/agent-evidence/F-008.md"
+            },
+            {
+              "command": "claude --version; claude auth status --text (sanitized)",
+              "expected": "official CLI; claude.ai Pro/Max/Ultra",
+              "observed": "2.1.358; login ready claude.ai Pro; no raw auth text recorded"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs --self-test && --check",
+              "expected": "7 checks; sanitized ready",
+              "observed": "7 checks passed; ready true; claude.ai; firstParty; pro"
+            },
+            {
+              "command": "node coordination/poll.mjs --self-test",
+              "expected": "7 checks pass",
+              "observed": "7 checks passed"
+            },
+            {
+              "command": "mise exec -- node --test (pinned base and candidate)",
+              "expected": "baseline pass",
+              "observed": "25 pass, 0 fail on both; Node v24.11.0"
+            },
+            {
+              "command": "mise exec -- node src/cli.mjs doctor",
+              "expected": "record CLI availability",
+              "observed": "claude 2.1.358; pi 1.8.0; docker 24.0.6; cursor/ctags unavailable; native trust disabled"
+            },
+            {
+              "command": "mise exec -- node src/cli.mjs demo --data <private-0700>",
+              "expected": "verified mock demo",
+              "observed": "status verified; usage {}"
+            },
+            {
+              "command": "bounded live smoke",
+              "expected": "do not retry after failed first smoke",
+              "observed": "not re-run; C instructed no second smoke"
+            }
+          ],
+          "missing_evidence": [
+            "Failed smoke logs were not re-opened; the 429 credits_required observation was not independently reissued.",
+            "Account usage UI was not opened.",
+            "Successful completion usage and remaining quota remain unknown.",
+            "Whether another default model would complete under included Pro usage was not tested."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Cursor session usage counters were not exposed. No live Claude inference was invoked during this review. Unknown is null, not zero."
+          },
+          "elapsed_ms": 25000,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop; Claude plan-only preflight passed; no live smoke",
+            "effort": null,
+            "contribution": "independent F-008 report review and reproduced offline/readiness checks",
+            "evidence_source": "pinned candidate/base git objects plus independent laptop commands",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed; smoke failure not reissued"
+          },
+          "limitations": [
+            "Approval covers the submitted report only.",
+            "Unattended inference remains blocked pending owner action on included-plan model access.",
+            "This review does not authorize paid credits, extra usage, or a second smoke."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-24T22:03:40.102Z",
@@ -932,14 +1050,7 @@
             "uncertainty": "exact model variant and effort unavailable; C did not rerun local tests"
           }
         }
-      ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-24T22:04:13Z",
-        "heartbeat_at": "2026-12-24T22:04:13Z",
-        "base_sha": "3bebd313d553a55ce16e76c95c9f1594ac53b92b"
-      }
+      ]
     },
     {
       "id": "F-009",
