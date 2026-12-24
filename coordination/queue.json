@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "program": "Factory development",
-  "owner_direction": "Maximize verified output per subscription usage and make delivery/usage evidence inspectable. Self-verification and independently gated autonomous promotion of ordinary scoped changes; protect the oracle.",
+  "owner_direction": "Maximize verified output per subscription usage and make delivery/usage evidence inspectable. Self-verification and independently gated autonomous promotion of ordinary scoped changes; protect the oracle. Enable unattended, secure age-based secret delivery without plaintext in Git or model transcripts.",
   "ready_target": {
     "min": 2,
     "max": 4
@@ -72,8 +72,10 @@
       "priority": 40,
       "title": "Protected promotion and observability architecture review",
       "kind": "report",
-      "status": "ready",
-      "depends_on": [],
+      "status": "blocked",
+      "depends_on": [
+        "F-001"
+      ],
       "allowed_paths": [
         "docs/agent-evidence/F-004.md"
       ],
@@ -85,7 +87,12 @@
       ],
       "attempts": [],
       "reviews": [],
-      "history": []
+      "history": [
+        {
+          "date": "2026-12-24",
+          "reason": "Wait for local baseline to make design concrete; keep four ready tasks."
+        }
+      ]
     },
     {
       "id": "F-005",
@@ -119,7 +126,7 @@
         "coordination/secrets/recipients/"
       ],
       "acceptance": [
-        "Read coordination/secrets/README.md. On owner laptop use official age/age-keygen, create dedicated private identity only outside repo if absent, validate restrictive ownership/modes; never print or commit identity. Report installed version; if unavailable, install from owner-approved package source or report blocker.",
+        "Use coordination/secrets/bootstrap.mjs on owner laptop after verifying official age installation; generate or reuse dedicated private identity outside repo and validate permissions. Never print or commit identity. Report age version and blocker if unavailable.",
         "Publish only public recipient metadata with opaque device ID and SHA256 fingerprint in a candidate branch; mark pending owner one-time fingerprint verification. No real secrets and no key substitution.",
         "Exercise synthetic age encrypt/decrypt, wrong key and tampered ciphertext failures, owner recipient trust design and scoped injection checks; no credentials or plaintext in logs or Git. Record actual observed evidence and limitations.",
         "Propose minimal deterministic tooling for non-echo encryption and controlled scoped local consumption with explicit private envelope repository. Preserve public repo confidentiality, no paid provisioning."
@@ -132,18 +139,19 @@
       "id": "F-007",
       "priority": 8,
       "title": "Implement deterministic secret delivery and scoped injection tooling",
-      "kind": "report",
+      "kind": "code",
       "status": "blocked",
       "depends_on": [
         "F-006"
       ],
       "allowed_paths": [
-        "docs/agent-evidence/F-007.md"
+        "coordination/secrets/transport/"
       ],
       "acceptance": [
-        "Use F-006 evidence to produce implementation-ready interface, exact paths and synthetic integration tests for sender encryption, verified pinned recipient check, manifest provenance, delivery replay guard and scoped local injection.",
-        "Design for no plaintext in prompts, argv, logs, repo or dashboard; distinguish provider-approved secret creation from locally generated values. Document necessary human gates once per recipient/service.",
-        "Identify private envelope repo requirement and protected runtime changes separately; do not use real secrets or change policy before authorized. C dispatch concrete implementation once scoped review and authority are established."
+        "Implement small deterministic CLI for encryption from trusted stdin to age ciphertext using pinned verified age recipient, validation of authorized sender/version/envelope hash and fail-closed replay protection; private repo path explicit and no automatic publishing.",
+        "Implement local scoped injection to explicit trusted child using stdin or allowlisted structured environment only; never eval/source payload, expose plaintext to CLI arguments, Git, assistant prompts, global shell, traces, or raw error logs. No external API fallback.",
+        "Use established age binaries and synthetic fixtures only; independently verify valid roundtrip, wrong key, tamper, unverified/revoked recipient, stale/replayed manifest, permissions, safe errors, no plaintext in git/logs, subprocess cleanup, and node --test on pinned base. Freeze task-specific acceptance before implementation and preserve negative cases.",
+        "Provide clear usage, prerequisites and privacy limitations in transport directory; no actual credentials or live provider changes. No protected Factory runtime changes."
       ],
       "attempts": [],
       "reviews": [],
@@ -177,6 +185,20 @@
         "evidence": "session context",
         "uncertainty": "exact variant and effort not exposed",
         "contribution": "secret workstream planning"
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "decision": "Bootstrap script committed and mock tested (not live age). F-007 scoped as actual implementation for external transport; independent verification required. No real secrets or private repo created.",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "routing": "unknown",
+        "effort": "unknown",
+        "evidence": "session context",
+        "uncertainty": "exact variant and effort not exposed",
+        "contribution": "bootstrap design and implementation"
       }
     }
   ]
