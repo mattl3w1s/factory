@@ -3,8 +3,10 @@ import { mkdirSync, writeFileSync, existsSync, readFileSync, readdirSync, lstatS
 import { join } from 'node:path';
 import {
   SCHEMA, fail, sha256, loadVerifiedRecipient, parseArgs, requireOpt, safeId, runAge, realDir,
-  git, assertNoSymlinkEscape, envelopeRel, assertOutside
+  git, gitShow, assertNoSymlinkEscape, envelopeRel, assertOutside, fingerprintRecipient
 } from './lib.mjs';
+import { resolve, relative, sep } from 'node:path';
+import { realpathSync } from 'node:fs';
 
 function readStdin() {
   return new Promise((resolve, reject) => {
@@ -15,9 +17,36 @@ function readStdin() {
   });
 }
 
+function loadPinnedCheckoutRecipient(checkout, opts) {
+  const recipientId = safeId(requireOpt(opts, 'recipient-id'), 'recipient id');
+  const rel = 'coordination/secrets/recipients/' + recipientId + '.json';
+  assertNoSymlinkEscape(checkout, rel);
+  if (opts['recipient-file']) {
+    const given = resolve(opts['recipient-file']);
+    let target = given;
+    try { target = realpathSync(given); } catch {}
+    const expected = resolve(checkout, rel);
+    let expectedReal = expected;
+    try { expectedReal = realpathSync(expected); } catch {}
+    const relToCheckout = relative(checkout, target);
+    if (relToCheckout.startsWith('..') || target !== expectedReal) fail('Recipient file must be the pinned checkout registry entry.');
+  }
+  const head = String(git(checkout, ['rev-parse', 'HEAD'])).trim();
+  let pinned;
+  try { pinned = JSON.parse(Buffer.from(gitShow(checkout, head, rel)).toString('utf8')); }
+  catch { fail('Pinned recipient metadata missing.'); }
+  const working = loadVerifiedRecipient(join(checkout, rel));
+  if (!pinned || pinned.status !== 'verified') fail('Recipient is not verified.');
+  if (typeof pinned.recipient !== 'string' || fingerprintRecipient(pinned.recipient) !== pinned.sha256) fail('Recipient fingerprint mismatch.');
+  if (working.sha256 !== pinned.sha256 || working.recipient !== pinned.recipient || working.status !== pinned.status) {
+    fail('Recipient metadata does not match pinned checkout.');
+  }
+  return working;
+}
+
 async function encryptSameRepo(opts, secret) {
   const checkout = realDir(requireOpt(opts, 'factory-checkout'));
-  const recipient = loadVerifiedRecipient(requireOpt(opts, 'recipient-file'));
+  const recipient = loadPinnedCheckoutRecipient(checkout, opts);
   const envelopeId = safeId(requireOpt(opts, 'envelope-id'), 'envelope id');
   const version = safeId(requireOpt(opts, 'version'), 'version');
   const replayPath = requireOpt(opts, 'replay-log');
@@ -110,6 +139,7 @@ async function encryptHistorical(opts, secret) {
 async function main() {
   const opts = parseArgs(process.argv.slice(2), {
     'recipient-file': 'str',
+    'recipient-id': 'str',
     'envelope-id': 'str',
     'private-repo': 'str',
     'factory-checkout': 'str',

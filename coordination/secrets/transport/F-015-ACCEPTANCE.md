@@ -16,6 +16,7 @@ Synthetic recipients and fixtures only. No real credentials. No encryption to a 
 
 1. Path escape or symlink under the envelopes directory is rejected.
 2. Pending, revoked, missing, or fingerprint-mismatched recipient is rejected.
+2a. Same-repo encrypt rejects a verified recipient JSON that is not the pinned checkout registry entry under `coordination/secrets/recipients/`.
 3. Forged or mismatched pinned commit, envelope hash, or manifest is rejected.
 4. Replay of an envelope id is rejected using local state outside the checkout.
 5. Wrong key and tampered ciphertext fail; no child delivery.

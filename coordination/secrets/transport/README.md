@@ -23,14 +23,14 @@ Reads the secret from stdin. Do not pass plaintext on argv.
 ```sh
 node coordination/secrets/transport/encrypt.mjs \
   --factory-checkout /path/to/factory \
-  --recipient-file /path/to/factory/coordination/secrets/recipients/device.json \
+  --recipient-id device \
   --envelope-id opaque01 \
   --replay-log /private/replay.json \
   --version 1 \
   < /private/secret.bin
 ```
 
-Writes `coordination/secrets/envelopes/opaque01.age` and `.manifest.json`. Does not commit or push.
+Loads verified recipient metadata from `coordination/secrets/recipients/<id>.json` at the checkout `HEAD` and rejects external or mismatched recipient files. Writes `coordination/secrets/envelopes/opaque01.age` and `.manifest.json`. Does not commit or push.
 
 ## Same-repo inject
 
