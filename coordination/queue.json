@@ -599,7 +599,7 @@
       "priority": 5,
       "title": "Register laptop age recipient and design/test encrypted secret transport",
       "kind": "report",
-      "status": "claimed",
+      "status": "submitted",
       "depends_on": [],
       "allowed_paths": [
         "docs/agent-evidence/F-006.md",
@@ -700,6 +700,92 @@
             "Do not verify or encrypt to the unpublished cloud probe identity.",
             "Laptop recipient registration remains outstanding.",
             "No real secrets handled."
+          ]
+        },
+        {
+          "attempt": 2,
+          "submitted_at": "2026-12-24T22:07:34Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-24T22:06:46Z",
+            "heartbeat_at": "2026-12-24T22:07:34Z",
+            "base_sha": "44dd99d99c3a799c996b9bfcc76c27dd5bc3ba7f"
+          },
+          "candidate": {
+            "branch": "cursor/f-006-laptop-recipient-8ed0",
+            "base_sha": "44dd99d99c3a799c996b9bfcc76c27dd5bc3ba7f",
+            "head_sha": "9dc725047ee7a1b0e055b2561469a4c4bcf3c4f2",
+            "changed_paths": [
+              "docs/agent-evidence/F-006.md",
+              "coordination/secrets/recipients/laptop7c3e91b0.json"
+            ]
+          },
+          "summary": "Installed official age v1.4.0 on the owner laptop after digest verification, bootstrapped opaque recipient laptop7c3e91b0, and published pending public metadata. Fingerprint 122cc424460a469c014083e2306bbc2b334f2db8c18abc7b717e61410e2eafaf. Identity was not printed or committed. Status remains pending owner verification.",
+          "commands": [
+            {
+              "command": "GitHub API FiloSottile/age latest release + shasum -a 256 age-v1.4.0-darwin-arm64.tar.gz",
+              "expected": "official v1.4.0 darwin-arm64 digest match",
+              "observed": "v1.4.0; sha256:4df1e454ac5385da12332df159e74c1c834cd59aac80dc084d0dcac3a9ce4876 match"
+            },
+            {
+              "command": "age --version && age-keygen --version",
+              "expected": "v1.4.0",
+              "observed": "v1.4.0"
+            },
+            {
+              "command": "node coordination/secrets/bootstrap.mjs laptop7c3e91b0",
+              "expected": "pending public JSON; identity 0600; dir 0700; reuse",
+              "observed": "exit 0; pending_verification; fingerprint matched; reuse preserved recipient; identity not printed"
+            },
+            {
+              "command": "synthetic encrypt/decrypt to published laptop recipient, wrong key, tamper",
+              "expected": "roundtrip match; failures fail closed",
+              "observed": "SHA-256 match; wrong key exit 1; tamper exit 1"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "25 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Owner one-time fingerprint verification not performed.",
+            "Recipient remains pending_verification and is not trusted for encryption.",
+            "F-007 transport CLIs and private envelope repository not implemented.",
+            "No real secrets handled."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Cursor worker counters were not exposed. Registration used deterministic local commands. Unknown is null, not zero."
+          },
+          "elapsed_ms": 48841,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-006 laptop age registration and public pending recipient publication",
+            "evidence_source": "owner laptop commands and pinned claim base",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Do not encrypt to laptop7c3e91b0 until owner verifies the fingerprint independently.",
+            "Cloud probe identity remains unpublished and untrusted.",
+            "No private identity material is in Git."
           ]
         }
       ],
@@ -871,14 +957,7 @@
           }
         }
       ],
-      "requires_host": "owner_laptop",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-24T22:06:46Z",
-        "heartbeat_at": "2026-12-24T22:06:46Z",
-        "base_sha": "44dd99d99c3a799c996b9bfcc76c27dd5bc3ba7f"
-      }
+      "requires_host": "owner_laptop"
     },
     {
       "id": "F-007",
