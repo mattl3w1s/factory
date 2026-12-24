@@ -7215,7 +7215,7 @@
         "Freeze new task-specific checks before implementation; retain F-007/F-015 frozen acceptance and comparable synthetic checks. Exercise valid signature, missing/wrong/untrusted signer, modified manifest/ciphertext, missing external trust, version/pin mismatch, replay, wrong recipient and no child on failure; preserve baseline node --test and transport checks. Legacy unsigned fixture path must be explicitly synthetic-only and never an authorized real delivery path.",
         "Document trust setup, scope, limitations and checks. Separate independently reviewed R promotion required; no protected runtime changes."
       ],
-      "status": "reviewing",
+      "status": "reviewed",
       "attempts": [
         {
           "attempt": 1,
@@ -7300,7 +7300,113 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-24T23:34:59Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-24T23:34:05Z",
+            "heartbeat_at": "2026-12-24T23:34:59Z",
+            "base_sha": "ba3ad42a2bd4c5e4ad168367363d2d8385af86f7"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-028-sender-auth-8ed0",
+            "base_sha": "973292089ed5239975c4513e946e4c9faa19e50f",
+            "head_sha": "ecc38e08ac41ed20f480a056f112ae1eb463144b",
+            "changed_paths": [
+              "coordination/secrets/transport/F-028-ACCEPTANCE.md",
+              "coordination/secrets/transport/README.md",
+              "coordination/secrets/transport/encrypt.mjs",
+              "coordination/secrets/transport/inject.mjs",
+              "coordination/secrets/transport/lib.mjs",
+              "coordination/secrets/transport/self-test-f028.mjs"
+            ]
+          },
+          "summary": "Independent review approves the F-028 detached-signature transport candidate. Freeze commit f1f5595 added acceptance and self-test before implementation. Authorized inject verifies an OpenSSH signature over exact manifest bytes against an allowed-signers file outside the checkout before decryption. Independent synthetic checks: F-028 19/19, F-007 19/19, F-015 15/15, node --test 26/26. Untrusted 0600 signer rejected with no child. Unsigned default inject remains available and is documented as synthetic-only. No real secrets. Recipient trust not approved. Not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Claimed base 9732920 is the parent of freeze commit f1f5595. Frozen acceptance and self-test-f028.mjs were unchanged by the implementation commit. Changed paths stay under coordination/secrets/transport/."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent synthetic probe: signed roundtrip restored payload hash; untrusted 0600 allowed-signers rejected with Manifest signature rejected and no child; omitting --require-signature still injects the signed envelope. README states that unsigned inject is synthetic-only and not authorized delivery."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Frozen untrusted_signer_rejected writes allowed-signers without chmod 0600, so that named check can fail closed on permissions. Implementation still rejects a 0600 untrusted signer. Signature remains opt-in so frozen F-015 unsigned checks continue to pass. No real sender enrollment or credential delivery."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git log/diff 9732920..ecc38e0",
+              "expected": "freeze then transport-only implementation",
+              "observed": "f1f5595 freeze; ecc38e0 README/encrypt/inject/lib; six allowed paths"
+            },
+            {
+              "command": "node coordination/secrets/transport/self-test-f028.mjs",
+              "expected": "19 frozen checks",
+              "observed": "19 pass"
+            },
+            {
+              "command": "self-test.mjs and self-test-f015.mjs",
+              "expected": "19 and 15",
+              "observed": "19 passed; 15 passed"
+            },
+            {
+              "command": "independent signed/untrusted/unsigned synthetic inject",
+              "expected": "authorized path verifies; untrusted fails closed; unsigned default remains",
+              "observed": "signed roundtrip matched; untrusted 0600 rejected no child; unsigned default injected"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "No real sender enrollment or credential delivery.",
+            "No published production envelope."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Cursor session counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 54521,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "independent F-028 sender-signature transport review",
+            "evidence_source": "pinned candidate transport code, frozen self-tests, and independent synthetic inject probes",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Does not authorize real secret delivery.",
+            "Does not approve recipient trust.",
+            "Not promoted; task is not promotion_ready."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-24T23:29:55Z",
@@ -7336,15 +7442,13 @@
             "evidence_source": "origin/main queue and pinned GitHub candidate compares",
             "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C did not rerun laptop checks"
           }
+        },
+        {
+          "date": "2026-12-24T23:34:59Z",
+          "reason": "R-laptop-d1a93f6a independently reviewed F-028 candidate ecc38e08ac41ed20f480a056f112ae1eb463144b. Verdict approve. Detached-signature transport; no promotion. Recipient trust not approved."
         }
       ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-24T23:34:05Z",
-        "heartbeat_at": "2026-12-24T23:34:05Z",
-        "base_sha": "ba3ad42a2bd4c5e4ad168367363d2d8385af86f7"
-      }
+      "claim": null
     },
     {
       "id": "F-029",
