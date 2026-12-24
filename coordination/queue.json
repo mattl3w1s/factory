@@ -7167,7 +7167,7 @@
       "priority": 25,
       "title": "Read-only derived completeness labels including promotion usage",
       "kind": "report",
-      "status": "reviewing",
+      "status": "reviewed",
       "depends_on": [
         "F-025"
       ],
@@ -7249,7 +7249,98 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-24T23:36:17Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-24T23:35:58Z",
+            "heartbeat_at": "2026-12-24T23:36:17Z",
+            "base_sha": "0bbb44213257e7db94f44f59cc278c7d9f7ed3e5"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-027-promotion-labels-8ed0",
+            "base_sha": "68f7a0180f6a6ad8462e9e3d32f00a56c4b0b152",
+            "head_sha": "f0fd1ccf1e9423a868e71b9d2b36e490742e0b55",
+            "changed_paths": [
+              "docs/agent-evidence/F-027.md"
+            ]
+          },
+          "summary": "Independent review approves the F-027 derived completeness labels. Candidate adds only the allowed report. Independent pin classification matched: 58 records, 29 attempts, 26 reviews, 3 promotions; 57 unknown, 1 partial F-010 attempt, 0 complete. Promotions on F-007, F-015, and F-020 are unknown. No usage object omitted. Null is not converted to zero. Queue, dashboard, adapters, tests, and policy unchanged. A later derived read remains warranted. No F-002 overlap.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Pinned parent is 68f7a0180f6a6ad8462e9e3d32f00a56c4b0b152. Diff is only docs/agent-evidence/F-027.md. Independent node --test: 26 pass, 0 fail."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent pin labels: attempts 29 with 28 unknown and 1 partial; reviews 26 unknown; promotions 3 unknown. F-010 attempt remains partial with cache-read 0 and subscription_coverage null. Submitted F-026, F-028, and F-029 attempts are unknown. F-002 is claimed with no submission. All 58 records include a usage object."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "No current record exercises complete. Quota remains unknown. Labels are derived; the queue schema still has no completeness field. Report-only; no dashboard change."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status 68f7a01..f0fd1cc",
+              "expected": "only docs/agent-evidence/F-027.md",
+              "observed": "A docs/agent-evidence/F-027.md"
+            },
+            {
+              "command": "apply F-025 rules to attempts, reviews, and promotions on pin 68f7a01",
+              "expected": "classify without converting null to zero",
+              "observed": "58 records; 57 unknown; 1 partial; 0 complete; promotions F-007/F-015/F-020 unknown; 0 missing usage objects"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Cursor worker token and cost counters were not exposed.",
+            "No current queue record exercises the complete label."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No model inference ran. Cursor session counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 19225,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "independent F-027 promotion-label review",
+            "evidence_source": "pinned candidate report and queue.json at 68f7a01",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Report-only.",
+            "Does not authorize queue, dashboard, adapter, test, or policy changes.",
+            "Does not approve recipient trust."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-24T23:29:11Z",
@@ -7289,15 +7380,13 @@
             "evidence_source": "origin/main queue and pinned GitHub candidate compares",
             "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C did not rerun laptop checks"
           }
+        },
+        {
+          "date": "2026-12-24T23:36:17Z",
+          "reason": "R-laptop-d1a93f6a independently reviewed F-027 candidate f0fd1ccf1e9423a868e71b9d2b36e490742e0b55. Verdict approve. Report-only promotion labels; no promotion."
         }
       ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-24T23:35:58Z",
-        "heartbeat_at": "2026-12-24T23:35:58Z",
-        "base_sha": "0bbb44213257e7db94f44f59cc278c7d9f7ed3e5"
-      }
+      "claim": null
     },
     {
       "id": "F-028",
