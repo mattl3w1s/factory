@@ -64,13 +64,18 @@ process.stdout.write(createHash('sha256').update(buf).digest('hex'));
 `);
 
 try {
-  let r = run('encrypt.mjs', ['--factory-checkout', checkout, '--recipient-file', pendingPath, '--envelope-id', 'e1', '--replay-log', replay, '--version', '1'], payload);
+  let r = run('encrypt.mjs', ['--factory-checkout', checkout, '--recipient-id', 'pending', '--envelope-id', 'e1', '--replay-log', replay, '--version', '1'], payload);
   ok('pending_rejected', r.status !== 0 && !(`${r.stdout}${r.stderr}`).includes(marker));
 
-  r = run('encrypt.mjs', ['--factory-checkout', checkout, '--recipient-file', recPath, '--envelope-id', 'e1', '--replay-log', join(checkout, 'replay.json'), '--version', '1'], payload);
+  const external = join(root, 'external-verified.json');
+  writeFileSync(external, readFileSync(recPath));
+  r = run('encrypt.mjs', ['--factory-checkout', checkout, '--recipient-id', 'synth', '--recipient-file', external, '--envelope-id', 'probe01', '--replay-log', replay, '--version', '1'], payload);
+  ok('external_recipient_file_rejected', r.status !== 0 && !existsSync(join(checkout, 'coordination/secrets/envelopes/probe01.age')));
+
+  r = run('encrypt.mjs', ['--factory-checkout', checkout, '--recipient-id', 'synth', '--envelope-id', 'e1', '--replay-log', join(checkout, 'replay.json'), '--version', '1'], payload);
   ok('replay_inside_checkout_rejected', r.status !== 0);
 
-  r = run('encrypt.mjs', ['--factory-checkout', checkout, '--recipient-file', recPath, '--envelope-id', 'e1', '--replay-log', replay, '--version', '1'], payload);
+  r = run('encrypt.mjs', ['--factory-checkout', checkout, '--recipient-id', 'synth', '--envelope-id', 'e1', '--replay-log', replay, '--version', '1'], payload);
   ok('same_repo_encrypt', r.status === 0 && existsSync(join(checkout, 'coordination/secrets/envelopes/e1.age')));
   git(checkout, ['add', 'coordination/secrets/envelopes']);
   git(checkout, ['commit', '-qm', 'envelope']);
@@ -105,7 +110,7 @@ try {
 
   const envDir = join(checkout, 'coordination/secrets/envelopes');
   symlinkSync('/tmp', join(envDir, 'escape'));
-  r = run('encrypt.mjs', ['--factory-checkout', checkout, '--recipient-file', recPath, '--envelope-id', 'e2', '--replay-log', join(root, 'replay2.json'), '--version', '1'], payload);
+  r = run('encrypt.mjs', ['--factory-checkout', checkout, '--recipient-id', 'synth', '--envelope-id', 'e2', '--replay-log', join(root, 'replay2.json'), '--version', '1'], payload);
   ok('symlink_escape_rejected', r.status !== 0);
 
   const cipher = readFileSync(join(checkout, 'coordination/secrets/envelopes/e1.age'));
