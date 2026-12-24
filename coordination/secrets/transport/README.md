@@ -1,62 +1,75 @@
 # Secret transport CLIs
 
-Deterministic age encrypt/inject helpers for Factory development. Synthetic fixtures only unless a recipient is independently verified, a private envelope repository exists, and service scope is authorized.
+Deterministic age encrypt/inject helpers for Factory development. Synthetic fixtures only unless a recipient is independently verified and service scope is authorized.
 
 These tools do not change Factory runtime, tests, or the verification oracle. They never publish Git commits.
+
+The owner policy is now self-contained Factory storage. Ciphertext and sanitized metadata belong under `coordination/secrets/envelopes/` in an explicit Factory checkout. Public ciphertext is permanent. Private keys, plaintext, decrypted artifacts, and replay logs stay outside every checkout.
+
+The previous `--private-repo` CLI contract is historical. It remains available so the frozen F-007 checks can still run.
 
 ## Prerequisites
 
 - Official `age` on `PATH`
 - Node 24
-- Recipient JSON with `status=verified` and matching SHA-256 fingerprint
-- Explicit private repository directory; this tool does not create remotes or push
+- Verified recipient JSON at a pinned commit under `coordination/secrets/recipients/`
+- Explicit Factory checkout path
+- Replay log and identity outside that checkout
 
-## Encrypt
+## Same-repo encrypt
 
 Reads the secret from stdin. Do not pass plaintext on argv.
 
 ```sh
 node coordination/secrets/transport/encrypt.mjs \
-  --recipient-file /private/recipient.json \
+  --factory-checkout /path/to/factory \
+  --recipient-file /path/to/factory/coordination/secrets/recipients/device.json \
   --envelope-id opaque01 \
-  --private-repo /private/envelopes \
-  --sender local-dev \
+  --replay-log /private/replay.json \
   --version 1 \
   < /private/secret.bin
 ```
 
-Writes `envelopes/<id>.age`, `envelopes/<id>.manifest.json`, and updates `replay.json`. Pending, revoked, or fingerprint-mismatched recipients fail closed.
+Writes `coordination/secrets/envelopes/opaque01.age` and `.manifest.json`. Does not commit or push.
 
-## Inject
+## Same-repo inject
 
-Decrypts locally and starts an explicit trusted child. Default delivery is child stdin. `--allow-env NAME` is allowed only for `^[A-Z][A-Z0-9_]{0,63}$`.
+Reads the envelope and manifest from `--pin-commit`, verifies recipient metadata at that commit, then starts an explicit trusted child.
 
 ```sh
 node coordination/secrets/transport/inject.mjs \
+  --factory-checkout /path/to/factory \
+  --pin-commit 0123456789abcdef0123456789abcdef01234567 \
+  --envelope-id opaque01 \
+  --recipient-id device \
   --identity /private/identity.txt \
-  --envelope /private/envelopes/envelopes/opaque01.age \
-  --manifest /private/envelopes/envelopes/opaque01.manifest.json \
   --replay-log /private/inject-replay.json \
-  --expect-sender local-dev \
   --expect-version 1 \
   -- node /private/hash-stdin.mjs
 ```
 
-Never eval or source the payload. Errors omit payload and identity contents.
+Sender trust is the pinned Git commit plus envelope hash and verified recipient fingerprint. A self-asserted sender string is not authentication. Anyone with the public recipient can encrypt; Git provenance only shows which pinned tree published the ciphertext.
+
+## Historical private-repo contract
+
+F-007 `--private-repo` encrypt/inject remains for the frozen F-007 self-test. It is not the current owner policy.
 
 ## Checks
 
 ```sh
 node coordination/secrets/transport/self-test.mjs
+node coordination/secrets/transport/self-test-f015.mjs
 node --test
 ```
 
-See `ACCEPTANCE.md` for the frozen positive and negative cases.
+See `ACCEPTANCE.md` and `F-015-ACCEPTANCE.md`.
 
 ## Limitations
 
-- Age confidentiality is not sender authentication. Manifest sender/version checks are local policy only.
+- Age confidentiality is not sender authentication.
+- Public ciphertext and metadata remain observable forever.
 - File identities are readable by the laptop OS account.
 - No memory-wiping guarantee.
-- Replay logs are local files, not a distributed lock.
-- Real credentials stay out of Git, prompts, and this public repository.
+- Replay logs are local files outside the checkout.
+- Real credentials stay out of Git, prompts, and public reports.
+- This candidate does not publish envelopes or deliver real secrets.
