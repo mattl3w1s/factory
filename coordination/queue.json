@@ -6541,7 +6541,7 @@
       "priority": 23,
       "title": "Read-only design of queue usage-completeness labels",
       "kind": "report",
-      "status": "claimed",
+      "status": "submitted",
       "depends_on": [
         "F-023"
       ],
@@ -6554,7 +6554,76 @@
         "Propose whether a later queue-only label change is warranted. Run node --test only as baseline observation.",
         "Record sanitized findings, missing evidence and provenance in the allowed report path only."
       ],
-      "attempts": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-24T23:26:57Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-24T23:26:25Z",
+            "heartbeat_at": "2026-12-24T23:26:57Z",
+            "base_sha": "10594640c1acd065a2aa447dd26f3feb68a44a7f"
+          },
+          "candidate": {
+            "branch": "cursor/f-025-completeness-design-8ed0",
+            "base_sha": "10594640c1acd065a2aa447dd26f3feb68a44a7f",
+            "head_sha": "6b1f3c171adb007fb7dc3c11c9a2e3cb8eead7fa",
+            "changed_paths": [
+              "docs/agent-evidence/F-025.md"
+            ]
+          },
+          "summary": "Read-only design of queue usage-completeness labels. Derive unknown, partial, or complete from the existing six usage fields without converting null to zero. On this pin, 49 submission/review records: 48 unknown, 1 partial F-010 attempt, 0 complete. Later queue-only derived label is warranted; do not persist by rewriting history and do not overlap F-002.",
+          "commands": [
+            {
+              "command": "read reviewed F-023 audit and current queue usage objects on pin 1059464",
+              "expected": "design unknown/partial/complete from existing six fields",
+              "observed": "49 submission/review records; 48 unknown; 1 partial; 0 complete; null not treated as zero"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Cursor worker token and cost counters were not exposed.",
+            "Vendor quota was not inspected.",
+            "No current queue record exercises the complete label."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No model inference ran. Cursor worker counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 32125,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-025 read-only queue usage-completeness label design",
+            "evidence_source": "reviewed F-023 audit and origin/main coordination/queue.json usage objects",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Design only; no queue field was added.",
+            "Does not overlap claimed F-002 dashboard work."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -6576,14 +6645,7 @@
             "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C did not rerun laptop checks"
           }
         }
-      ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-24T23:26:25Z",
-        "heartbeat_at": "2026-12-24T23:26:25Z",
-        "base_sha": "10594640c1acd065a2aa447dd26f3feb68a44a7f"
-      }
+      ]
     }
   ],
   "decisions": [
