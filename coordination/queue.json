@@ -7107,8 +7107,91 @@
         "Freeze new task-specific checks before implementation; retain F-007/F-015 frozen acceptance and comparable synthetic checks. Exercise valid signature, missing/wrong/untrusted signer, modified manifest/ciphertext, missing external trust, version/pin mismatch, replay, wrong recipient and no child on failure; preserve baseline node --test and transport checks. Legacy unsigned fixture path must be explicitly synthetic-only and never an authorized real delivery path.",
         "Document trust setup, scope, limitations and checks. Separate independently reviewed R promotion required; no protected runtime changes."
       ],
-      "status": "claimed",
-      "attempts": [],
+      "status": "submitted",
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-24T23:31:35Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-24T23:30:21Z",
+            "heartbeat_at": "2026-12-24T23:31:35Z",
+            "base_sha": "973292089ed5239975c4513e946e4c9faa19e50f"
+          },
+          "candidate": {
+            "branch": "cursor/f-028-sender-auth-8ed0",
+            "base_sha": "973292089ed5239975c4513e946e4c9faa19e50f",
+            "head_sha": "ecc38e08ac41ed20f480a056f112ae1eb463144b",
+            "changed_paths": [
+              "coordination/secrets/transport/F-028-ACCEPTANCE.md",
+              "coordination/secrets/transport/README.md",
+              "coordination/secrets/transport/encrypt.mjs",
+              "coordination/secrets/transport/inject.mjs",
+              "coordination/secrets/transport/lib.mjs",
+              "coordination/secrets/transport/self-test-f028.mjs"
+            ]
+          },
+          "summary": "Same-repo transport now supports detached OpenSSH signatures over exact manifest bytes. Authorized inject requires --require-signature and an allowed-signers file outside the checkout, and verifies before decryption. Unsigned F-015 inject remains synthetic-only. Frozen F-028 self-test 19, F-007 19, F-015 15, node --test 26/26. Synthetic keys only; no real secrets.",
+          "commands": [
+            {
+              "command": "node coordination/secrets/transport/self-test-f028.mjs",
+              "expected": "frozen F-028 signed and negative checks",
+              "observed": "19 pass"
+            },
+            {
+              "command": "node coordination/secrets/transport/self-test.mjs",
+              "expected": "frozen F-007 checks preserved",
+              "observed": "19 pass"
+            },
+            {
+              "command": "node coordination/secrets/transport/self-test-f015.mjs",
+              "expected": "frozen F-015 checks preserved",
+              "observed": "15 pass"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "No real sender enrollment or credential delivery.",
+            "No published production envelope."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No model inference ran. Cursor worker counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 74095,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-028 detached-signature sender authentication for same-repo transport",
+            "evidence_source": "frozen F-028 self-test, preserved F-007/F-015 self-tests, and node --test",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Synthetic signer and recipient only.",
+            "Unsigned same-repo inject remains a synthetic fixture path, not authorized delivery."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -7126,14 +7209,7 @@
             "uncertainty": "exact model variant and effort unavailable; C did not rerun laptop tests or billing checks"
           }
         }
-      ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-24T23:30:21Z",
-        "heartbeat_at": "2026-12-24T23:30:21Z",
-        "base_sha": "973292089ed5239975c4513e946e4c9faa19e50f"
-      }
+      ]
     },
     {
       "id": "F-029",
