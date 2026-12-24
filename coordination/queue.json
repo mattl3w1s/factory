@@ -4890,7 +4890,7 @@
       "priority": 14,
       "title": "Read-only review of sender and manifest provenance limits",
       "kind": "report",
-      "status": "claimed",
+      "status": "submitted",
       "depends_on": [
         "F-015",
         "F-016"
@@ -4904,7 +4904,76 @@
         "Propose the smallest later synthetic check or documentation follow-up that does not require real secrets. No protected runtime changes.",
         "Record sanitized findings, missing evidence and provenance in the allowed report path only."
       ],
-      "attempts": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-24T23:12:17Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-24T23:11:55Z",
+            "heartbeat_at": "2026-12-24T23:12:17Z",
+            "base_sha": "6d084813c169bc148beb3c9220d6b0ecf5cff6b2"
+          },
+          "candidate": {
+            "branch": "cursor/f-019-sender-provenance-8ed0",
+            "base_sha": "6d084813c169bc148beb3c9220d6b0ecf5cff6b2",
+            "head_sha": "6ccc2c0f8ef70c4eb5ea15211117c51e5e581afe",
+            "changed_paths": [
+              "docs/agent-evidence/F-019.md"
+            ]
+          },
+          "summary": "Read-only review: pinned commit, envelope hash, and recipient fingerprint bind published blobs to a Git tree. They do not authenticate sender identity. source_commit is recorded but not required to equal the inject pin. No transport or registry changes.",
+          "commands": [
+            {
+              "command": "inspect promoted transport docs and code",
+              "expected": "record provenance proofs and limits",
+              "observed": "pin/hash/fingerprint bind blobs; no commit signature or sender identity check"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "No published envelope on this pin.",
+            "No signed-commit policy.",
+            "Synthetic untrusted-committer inject not executed."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Cursor worker counters were not exposed. F-019 was a read-only review. Unknown is null, not zero."
+          },
+          "elapsed_ms": 22992,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-019 sender provenance limits review",
+            "evidence_source": "pinned transport code and docs",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "No implementation change.",
+            "No real secrets or envelopes."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -4926,14 +4995,7 @@
             "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C did not rerun laptop checks"
           }
         }
-      ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-24T23:11:55Z",
-        "heartbeat_at": "2026-12-24T23:11:55Z",
-        "base_sha": "6d084813c169bc148beb3c9220d6b0ecf5cff6b2"
-      }
+      ]
     }
   ],
   "decisions": [
