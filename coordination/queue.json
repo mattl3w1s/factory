@@ -8226,7 +8226,7 @@
       "priority": 27,
       "title": "Offline measurement of context-cli listing of graph-omitted queue.json",
       "kind": "report",
-      "status": "claimed",
+      "status": "submitted",
       "depends_on": [
         "F-026"
       ],
@@ -8239,7 +8239,85 @@
         "Keep unrestricted file listing as the control. Run node --test only as baseline observation.",
         "Record sanitized commands, results, missing evidence and provenance in the allowed report path only."
       ],
-      "attempts": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-24T23:39:38Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-24T23:38:21Z",
+            "heartbeat_at": "2026-12-24T23:39:38Z",
+            "base_sha": "ccc0ec2fff21c41ea05bfd7599aee07adc1105d3"
+          },
+          "candidate": {
+            "branch": "cursor/f-031-queue-listing-8ed0",
+            "base_sha": "ccc0ec2fff21c41ea05bfd7599aee07adc1105d3",
+            "head_sha": "2e0656de83b764826984dfebc4875927a779078e",
+            "changed_paths": [
+              "docs/agent-evidence/F-031.md"
+            ]
+          },
+          "summary": "Offline listing measurement on pin ccc0ec2. Control git ls-files: 55 files including coordination/queue.json. indexRepo: 54 files, omits queue.json at 451237 bytes. files --all total 55 truncated to 30 and still includes queue.json. Default focused files does not. No inference. No quality or quota claim.",
+          "commands": [
+            {
+              "command": "git ls-files on pin clone",
+              "expected": "unrestricted listing control",
+              "observed": "55 files; includes coordination/queue.json; median 0.005 s"
+            },
+            {
+              "command": "indexRepo on the same pin clone",
+              "expected": "reviewed F-026 graph coverage comparator",
+              "observed": "54 indexed files; omits coordination/queue.json; median 0.006 s"
+            },
+            {
+              "command": "context-cli files and files --all",
+              "expected": "whether listing still observes graph-omitted queue.json",
+              "observed": "default focused files total 8 without queue.json; files --all total 55 returned 30 truncated and includes queue.json; files queue.json --all returns the path"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "No live model usage or quality comparator.",
+            "files --all truncates at 30; queue.json happened to fall inside that first page."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No model inference ran. Cursor worker counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 77220,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-031 offline context-cli listing of graph-omitted queue.json",
+            "evidence_source": "pinned clone, git ls-files, indexRepo, and context-cli files operations",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "One pin; not a quality or quota finding.",
+            "Session initialization was required to invoke context-cli."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -8261,14 +8339,7 @@
             "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C did not rerun laptop checks"
           }
         }
-      ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-24T23:38:21Z",
-        "heartbeat_at": "2026-12-24T23:38:21Z",
-        "base_sha": "ccc0ec2fff21c41ea05bfd7599aee07adc1105d3"
-      }
+      ]
     }
   ],
   "decisions": [
