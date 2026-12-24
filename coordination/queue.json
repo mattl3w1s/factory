@@ -9421,7 +9421,7 @@
       "priority": 31,
       "title": "Read-only design of opaque service-scope labels without credentials",
       "kind": "report",
-      "status": "reviewing",
+      "status": "reviewed",
       "depends_on": [
         "F-032"
       ],
@@ -9508,7 +9508,103 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-24T23:54:51Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-24T23:54:34Z",
+            "heartbeat_at": "2026-12-24T23:54:51Z",
+            "base_sha": "56dbbf3f2bcf5e37aa39b58de63483c404f73e15"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-035-scope-labels-8ed0",
+            "base_sha": "1bc78a64831d1a4131fb2afd09add6ebf629ce04",
+            "head_sha": "db116b776f43715eef389196d2f577bde4e9ed18",
+            "changed_paths": [
+              "docs/agent-evidence/F-035.md"
+            ]
+          },
+          "summary": "Independent review approves the F-035 opaque service-scope label design. Candidate adds only the allowed report. Pin 1bc78a6 registry blob remains eb10a2d; recipient scope is owner-laptop-os-account; envelopes and scopes directories are absent. Proposed labels use opaque scope_id, recipient_id, purpose, status, and created_at with no account names or credentials. A later documentation-only scopes file is warranted. No registry, transport, envelope, or F-002 change. Recipient trust not approved.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Pinned parent is 1bc78a64831d1a4131fb2afd09add6ebf629ce04. Diff is only docs/agent-evidence/F-035.md. Independent node --test: 26 pass, 0 fail."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Pin checks: registry blob eb10a2d384f4b35af1423e8b639404344005a6d2; status verified; scope owner-laptop-os-account; device_id laptop7c3e91b0; envelopes absent; coordination/secrets/scopes absent. Proposed example uses status pending and purpose synthetic-only. Report forbids tokens, passwords, account names, emails, private paths, and provider payloads."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Design only. No label file was added and no owner decision names an authorized scope. A later scopes file would still not authorize delivery by itself. Recipient trust not approved."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status 1bc78a6..db116b7",
+              "expected": "only docs/agent-evidence/F-035.md",
+              "observed": "A docs/agent-evidence/F-035.md"
+            },
+            {
+              "command": "inspect pin 1bc78a6 registry, envelopes, and scopes directory",
+              "expected": "record current service-scope state",
+              "observed": "registry blob unchanged; scope owner-laptop-os-account; envelopes absent; scopes directory absent"
+            },
+            {
+              "command": "read proposed opaque label fields",
+              "expected": "no account names or credentials",
+              "observed": "scope_id, recipient_id, purpose, status, created_at only; example status pending"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "No authorized service-scope record.",
+            "No owner decision naming an opaque authorized scope."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No model inference ran. Cursor session counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 17221,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "independent F-035 scope-label design review",
+            "evidence_source": "pinned candidate report and pin secrets metadata",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Report-only.",
+            "Does not approve recipient trust or authorize real secrets.",
+            "Does not enroll a sender or publish envelopes."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-24T23:50:51Z",
@@ -9547,15 +9643,13 @@
             "evidence_source": "origin/main at e7717843d0218033bffc116599e3c670a84d0780 and submitted F-034/F-035 candidate SHAs",
             "uncertainty": "cloud coordinator verification is reported by the assignment; this worker rechecked candidate SHAs and report-only diffs"
           }
+        },
+        {
+          "date": "2026-12-24T23:54:51Z",
+          "reason": "R-laptop-d1a93f6a independently reviewed F-035 candidate db116b776f43715eef389196d2f577bde4e9ed18. Verdict approve. Report-only opaque service-scope label design; no promotion. Recipient trust not approved."
         }
       ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-24T23:54:34Z",
-        "heartbeat_at": "2026-12-24T23:54:34Z",
-        "base_sha": "56dbbf3f2bcf5e37aa39b58de63483c404f73e15"
-      }
+      "claim": null
     }
   ],
   "decisions": [
