@@ -5296,7 +5296,7 @@
       "priority": 13,
       "title": "Document same-repo provenance as integrity binding, not sender authentication",
       "kind": "code",
-      "status": "reviewing",
+      "status": "reviewed",
       "depends_on": [
         "F-019"
       ],
@@ -5383,7 +5383,103 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-24T23:17:53Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-24T23:17:33Z",
+            "heartbeat_at": "2026-12-24T23:17:53Z",
+            "base_sha": "aee1b9975c8066c211e196c6cd3bc49dc879e4eb"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-020-provenance-docs-8ed0",
+            "base_sha": "d43c3cbf086217d4446eb1b1088d264b8d0a6cb5",
+            "head_sha": "4e297b5d08ff00d0f0ef99b418b6dcda9e4bcf4d",
+            "changed_paths": [
+              "coordination/secrets/transport/README.md"
+            ]
+          },
+          "summary": "Independent review approves the F-020 transport README correction. Candidate changes only the allowed README. Pinned commit, envelope hash, and recipient fingerprint are documented as integrity and registry binding, not sender identity. Transport code, registry, and envelopes are unchanged. No real secrets. Not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Pinned parent is d43c3cbf086217d4446eb1b1088d264b8d0a6cb5. Diff is README only: old Sender trust sentence replaced, and one limitations bullet added. No transport, registry, envelope, runtime, test, or policy files changed."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Candidate text matches current inject behavior: pin/hash/fingerprint bind blobs; Git authorship is not checked; anyone with the public recipient can encrypt. Pre-existing limitations remain, including local replay logs and no real-secret delivery."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Documentation only. Independent self-tests 19/19 and 15/15; node --test 26 pass, 0 fail. Recipient trust not approved. Promotion waits for C promotion_ready."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status d43c3cb..4e297b5",
+              "expected": "only coordination/secrets/transport/README.md",
+              "observed": "M coordination/secrets/transport/README.md"
+            },
+            {
+              "command": "inspect inject.mjs vs README",
+              "expected": "README matches current checks",
+              "observed": "pin/hash/fingerprint bind blobs; source_commit not enforced; no author/signature check"
+            },
+            {
+              "command": "node coordination/secrets/transport/self-test.mjs; node coordination/secrets/transport/self-test-f015.mjs",
+              "expected": "synthetic checks pass",
+              "observed": "19 passed; 15 passed"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "No published envelope on this pin.",
+            "No signed-commit policy."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Cursor session counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 20556,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "independent F-020 provenance README review",
+            "evidence_source": "pinned candidate README diff, transport code, and synthetic self-tests",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Does not authorize transport, registry, envelope, or protected runtime changes.",
+            "Does not approve recipient trust or deliver real secrets.",
+            "Not promoted; task is not promotion_ready."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-24T23:15:12Z",
@@ -5423,15 +5519,13 @@
             "evidence_source": "origin/main queue and pinned GitHub candidate compares",
             "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C did not rerun laptop checks"
           }
+        },
+        {
+          "date": "2026-12-24T23:17:53Z",
+          "reason": "R-laptop-d1a93f6a independently reviewed F-020 candidate 4e297b5d08ff00d0f0ef99b418b6dcda9e4bcf4d. Verdict approve. README-only provenance wording; no promotion. Recipient trust not approved."
         }
       ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-24T23:17:33Z",
-        "heartbeat_at": "2026-12-24T23:17:33Z",
-        "base_sha": "aee1b9975c8066c211e196c6cd3bc49dc879e4eb"
-      }
+      "claim": null
     },
     {
       "id": "F-021",
