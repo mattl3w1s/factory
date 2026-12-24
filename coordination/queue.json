@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "program": "Factory development",
+  "owner_direction": "Maximize verified output per subscription usage and make delivery/usage evidence inspectable. Self-verification and independently gated autonomous promotion of ordinary scoped changes; protect the oracle.",
+  "ready_target": {
+    "min": 2,
+    "max": 4
+  },
+  "tasks": [
+    {
+      "id": "F-001",
+      "priority": 10,
+      "title": "Local baseline and Pi subscription readiness",
+      "kind": "report",
+      "status": "ready",
+      "depends_on": [],
+      "allowed_paths": [
+        "docs/agent-evidence/F-001.md"
+      ],
+      "acceptance": [
+        "Pin current Factory and Pi/node versions; run node --test, mise run doctor and demo using a private data root; record statuses and actual counts.",
+        "Inventory configured Pi provider/model routing and available official subscription auth/usage signals without credential inspection; distinguish subscription versus API billing and unknown telemetry.",
+        "If the owner has already configured a subscription and explicitly enabled real smoke inference locally, run at most one bounded smoke; otherwise report not run. No paid fallback.",
+        "Record sanitized reproducibility commands, observed failures, usage coverage, readiness blockers and provenance."
+      ],
+      "attempts": [],
+      "reviews": [],
+      "history": []
+    },
+    {
+      "id": "F-002",
+      "priority": 20,
+      "title": "Dashboard: visible usage coverage and verified delivery summary",
+      "kind": "code",
+      "status": "ready",
+      "depends_on": [],
+      "allowed_paths": [
+        "web/"
+      ],
+      "acceptance": [
+        "Inspect web/app.js and dashboard markup; show known/unknown/partial coverage separately for input/output/cache and reported cost; no missing telemetry as zero or estimated cost as subscription charges.",
+        "Show concise current run status, model/routing when exposed, verification and candidate/result availability; use existing API only, no kernel/server changes.",
+        "Keep UI local-only, escaped text, clear empty and loading states; check demo and fixture cases (all unknown, partial, known zero, verified and failed), node --test, and report independent task-check commands and before/after evidence.",
+        "Scope a small coherent patch; no invented usage/quota fields."
+      ],
+      "attempts": [],
+      "reviews": [],
+      "history": []
+    },
+    {
+      "id": "F-003",
+      "priority": 30,
+      "title": "Context efficiency measurement plan and offline baseline",
+      "kind": "report",
+      "status": "ready",
+      "depends_on": [],
+      "allowed_paths": [
+        "docs/agent-evidence/F-003.md"
+      ],
+      "acceptance": [
+        "Audit existing context profiles, graph and benchmark metrics; run offline mock benchmark only, distinguish plumbing from model quality.",
+        "Design a bounded paired minimal vs tools/projected experiment with representative local/nonlocal tasks, verified success, actual observed usage, coverage, latency, repeated retrieval, intervention and total overhead; specify sample sizes and stop criteria.",
+        "Identify how to measure against real subscription quota signals only where exposed; provide cost-conscious run sizing, no live experimental inference.",
+        "Recommend first small context improvement based on evidence, not extra mandatory scaffolding."
+      ],
+      "attempts": [],
+      "reviews": [],
+      "history": []
+    },
+    {
+      "id": "F-004",
+      "priority": 40,
+      "title": "Protected promotion and observability architecture review",
+      "kind": "report",
+      "status": "ready",
+      "depends_on": [],
+      "allowed_paths": [
+        "docs/agent-evidence/F-004.md"
+      ],
+      "acceptance": [
+        "Map independently pinned verifier and trusted checks, current candidate admission and promotion gaps, and propose minimal external promotion controller with exact reviewed SHA, integration recheck, non-force update and rollback/recovery.",
+        "Design a compact run/agent/task event and usage completeness contract for observability, including provider quotas only when authoritative and explicit nulls.",
+        "Identify protected paths requiring separately authorized work; do not alter implementation, tests, oracle or policy.",
+        "Specify positive/negative acceptance checks and a staged implementation plan that preserves solver freedom and minimal control."
+      ],
+      "attempts": [],
+      "reviews": [],
+      "history": []
+    },
+    {
+      "id": "F-005",
+      "priority": 50,
+      "title": "Prioritize a bounded provider telemetry improvement",
+      "kind": "report",
+      "status": "blocked",
+      "depends_on": [
+        "F-001"
+      ],
+      "allowed_paths": [
+        "docs/agent-evidence/F-005.md"
+      ],
+      "acceptance": [
+        "Use F-001 actual local readiness findings; identify highest ROI telemetry normalization/usage attribution gap and precise fixture cases; include cache, partial/unknown and routing changes.",
+        "Propose the smallest reproducible implementation diff and independent tests; do not touch protected adapters or store before separate authorization."
+      ],
+      "attempts": [],
+      "reviews": [],
+      "history": []
+    }
+  ],
+  "decisions": [
+    {
+      "date": "2026-12-24",
+      "decision": "Bootstrap queue; seed four independent initial tasks; one follow-up blocked until baseline accepted. Routine web changes auto-promote after independent review; protected oracle work remains gated. No live paid tests by default.",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "routing": "unknown",
+        "effort": "unknown",
+        "evidence": "session context",
+        "uncertainty": "exact model variant and effort not exposed",
+        "contribution": "initial dispatch"
+      }
+    }
+  ]
+}
