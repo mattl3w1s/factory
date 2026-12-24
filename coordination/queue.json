@@ -4307,7 +4307,7 @@
       "priority": 9,
       "title": "Record remaining real-secret delivery gates after same-repo transport",
       "kind": "report",
-      "status": "reviewed",
+      "status": "complete",
       "depends_on": [
         "F-015"
       ],
@@ -4515,6 +4515,26 @@
             "evidence_source": "origin/main queue and pinned GitHub candidate compares",
             "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C did not rerun laptop checks"
           }
+        },
+        {
+          "date": "2026-12-24T23:10:56Z",
+          "reason": "Accept independently reviewed F-016 report at 913d20c89e401d6b01bb459460179ee522d4471d. R approved the remaining-gate inventory. Completing this report does not alter recipient metadata or authorize real secret delivery; service scope remains open.",
+          "reviewed_head": "913d20c89e401d6b01bb459460179ee522d4471d",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-cursor-bc1e9a7534",
+            "session_id": "bc-1e9a7534-1c09-5696-96f7-3056d502c8cc",
+            "harness": "Cursor Cloud Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-cloud",
+            "effort": null,
+            "contribution": "queue-only acceptance of reviewed F-016/F-017 reports and ready-task refill",
+            "evidence_source": "origin/main queue, pinned candidate SHAs, and independent laptop R reviews",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C did not rerun laptop checks"
+          }
         }
       ]
     },
@@ -4523,7 +4543,7 @@
       "priority": 16,
       "title": "Read-only inventory of usage completeness fields across Factory records",
       "kind": "report",
-      "status": "reviewed",
+      "status": "complete",
       "depends_on": [],
       "allowed_paths": [
         "docs/agent-evidence/F-017.md"
@@ -4731,6 +4751,109 @@
             "effort": null,
             "contribution": "queue-only release of well-formed F-016 and F-017 submissions",
             "evidence_source": "origin/main queue and pinned GitHub candidate compares",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C did not rerun laptop checks"
+          }
+        },
+        {
+          "date": "2026-12-24T23:10:56Z",
+          "reason": "Accept independently reviewed F-017 report at 5625ec247e7ed0a8470201596ce62d12fdfbc6d5. R reproduced the usage-completeness inventory. Completing this report does not authorize protected adapter/store or web/ changes; F-002 remains the dashboard task.",
+          "reviewed_head": "5625ec247e7ed0a8470201596ce62d12fdfbc6d5",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-cursor-bc1e9a7534",
+            "session_id": "bc-1e9a7534-1c09-5696-96f7-3056d502c8cc",
+            "harness": "Cursor Cloud Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-cloud",
+            "effort": null,
+            "contribution": "queue-only acceptance of reviewed F-016/F-017 reports and ready-task refill",
+            "evidence_source": "origin/main queue, pinned candidate SHAs, and independent laptop R reviews",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C did not rerun laptop checks"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-018",
+      "priority": 11,
+      "title": "Read-only inventory of adapter CLI fixture and error-semantics gaps",
+      "kind": "report",
+      "status": "ready",
+      "depends_on": [],
+      "allowed_paths": [
+        "docs/agent-evidence/F-018.md"
+      ],
+      "acceptance": [
+        "Pin current origin/main. Inspect existing adapter tests, fixtures and docs for Pi, Claude and Cursor. Record installed-version, exit/error, cancellation and usage-completeness coverage that is present or missing.",
+        "Do not modify adapters, store, tests, policy or CLI. Do not start paid inference. Unknown usage stays null.",
+        "Propose the smallest later separately authorized fixture or adapter change. Run node --test only as baseline observation.",
+        "Record sanitized findings, missing evidence and provenance in the allowed report path only."
+      ],
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-24T23:10:56Z",
+          "reason": "Refill ready I work from roadmap priority 1: adapter fixture and error-semantics coverage remains incomplete. Report only; protected adapter/test changes stay gated.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-cursor-bc1e9a7534",
+            "session_id": "bc-1e9a7534-1c09-5696-96f7-3056d502c8cc",
+            "harness": "Cursor Cloud Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-cloud",
+            "effort": null,
+            "contribution": "queue-only acceptance of reviewed F-016/F-017 reports and ready-task refill",
+            "evidence_source": "origin/main queue, pinned candidate SHAs, and independent laptop R reviews",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C did not rerun laptop checks"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-019",
+      "priority": 14,
+      "title": "Read-only review of sender and manifest provenance limits",
+      "kind": "report",
+      "status": "ready",
+      "depends_on": [
+        "F-015",
+        "F-016"
+      ],
+      "allowed_paths": [
+        "docs/agent-evidence/F-019.md"
+      ],
+      "acceptance": [
+        "Pin current origin/main. Read promoted same-repo transport docs and code. Record what pinned commit, envelope hash and recipient fingerprint prove, and what they do not prove about sender identity.",
+        "Do not encrypt real credentials, publish envelopes, modify the recipient registry, or change transport code.",
+        "Propose the smallest later synthetic check or documentation follow-up that does not require real secrets. No protected runtime changes.",
+        "Record sanitized findings, missing evidence and provenance in the allowed report path only."
+      ],
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-24T23:10:56Z",
+          "reason": "Refill ready I work from F-016 finding that authenticated sender/manifest provenance remains partial. Report only; no real secrets or registry change.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-cursor-bc1e9a7534",
+            "session_id": "bc-1e9a7534-1c09-5696-96f7-3056d502c8cc",
+            "harness": "Cursor Cloud Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-cloud",
+            "effort": null,
+            "contribution": "queue-only acceptance of reviewed F-016/F-017 reports and ready-task refill",
+            "evidence_source": "origin/main queue, pinned candidate SHAs, and independent laptop R reviews",
             "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C did not rerun laptop checks"
           }
         }
@@ -5073,6 +5196,25 @@
         "effort": null,
         "contribution": "queue-only release of well-formed F-016 and F-017 submissions",
         "evidence_source": "origin/main queue and pinned GitHub candidate compares",
+        "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C did not rerun laptop checks"
+      }
+    },
+    {
+      "date": "2026-12-24T23:10:56Z",
+      "decision": "Accept reviewed reports F-016 and F-017 as complete evidence-only deliverables pinned to independently approved SHAs. Do not modify recipient registry. Preserve F-002 claim. Refill ready I tasks F-018 adapter fixture gap inventory and F-019 sender/manifest provenance review. No secrets.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-cursor-bc1e9a7534",
+        "session_id": "bc-1e9a7534-1c09-5696-96f7-3056d502c8cc",
+        "harness": "Cursor Cloud Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-cloud",
+        "effort": null,
+        "contribution": "queue-only acceptance of reviewed F-016/F-017 reports and ready-task refill",
+        "evidence_source": "origin/main queue, pinned candidate SHAs, and independent laptop R reviews",
         "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C did not rerun laptop checks"
       }
     }
