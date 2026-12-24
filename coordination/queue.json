@@ -4781,7 +4781,7 @@
       "priority": 11,
       "title": "Read-only inventory of adapter CLI fixture and error-semantics gaps",
       "kind": "report",
-      "status": "reviewing",
+      "status": "reviewed",
       "depends_on": [],
       "allowed_paths": [
         "docs/agent-evidence/F-018.md"
@@ -4862,7 +4862,109 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-24T23:13:52Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-24T23:13:07Z",
+            "heartbeat_at": "2026-12-24T23:13:52Z",
+            "base_sha": "e99dde3969173b772d808a92367411af1d0833db"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-018-adapter-fixtures-8ed0",
+            "base_sha": "0cfdcd808c2410092eec0322d0db9c54413adb1f",
+            "head_sha": "ee84358bd12288afddd91d8a54c31874bb3c9065",
+            "changed_paths": [
+              "docs/agent-evidence/F-018.md"
+            ]
+          },
+          "summary": "Independent review approves the F-018 adapter fixture inventory. Candidate adds only the allowed report. Argv, Pi extensions, partial usage, timeout, and native-trust refusal exist in source or tests. No vendor event fixtures; cancellation, Claude/Cursor zero-usage, nativeEnv, and missing-binary cases remain uncovered. No inference started.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Pinned parent is 0cfdcd808c2410092eec0322d0db9c54413adb1f and the only changed path is docs/agent-evidence/F-018.md. Independent node --test: 26 pass, 0 fail."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Laptop versions reproduced: Pi 1.8.0, Claude Code 2.1.358, Cursor agent unavailable. No live adapter run and no checked-in JSONL fixtures."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "usageFrom: Pi all-zero is null; Claude all-zero/error result stores zeros; Cursor missing usage is null while all-zero input_tokens stores zeros. nativeEnv strips ANTHROPIC_API_KEY and keeps CLAUDE_CODE_OAUTH_TOKEN and ANTHROPIC_OAUTH_TOKEN. commandFor default Claude bin is claude unless FACTORY_CLAUDE_BIN is set."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Inventory only. Kernel non-zero solver exit and native trust gate are source behavior without adapter fixtures. Proposed later fixture/adapter work is not authorized by this review. Recipient trust was not approved."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status 0cfdcd8..ee84358",
+              "expected": "only docs/agent-evidence/F-018.md",
+              "observed": "A docs/agent-evidence/F-018.md"
+            },
+            {
+              "command": "mise exec -- pi --version; claude --version; command -v agent",
+              "expected": "record installed versions without inference",
+              "observed": "Pi 1.8.0; Claude 2.1.358; Cursor agent unavailable"
+            },
+            {
+              "command": "usageFrom and nativeEnv fixtures",
+              "expected": "reproduce reported gaps",
+              "observed": "claude/cursor zeros stored; pi zero null; OAuth tokens not stripped"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "No sanitized vendor event fixtures.",
+            "Cursor CLI unavailable.",
+            "No live adapter run."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Cursor session counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 180000,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "independent F-018 adapter inventory review",
+            "evidence_source": "pinned candidate report, adapters, tests, and local CLI versions",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Report-only.",
+            "Does not authorize protected adapter, store, test, policy, or CLI changes.",
+            "Does not approve recipient trust."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-24T23:10:56Z",
@@ -4902,15 +5004,13 @@
             "evidence_source": "origin/main queue and pinned GitHub candidate compares",
             "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C did not rerun laptop checks"
           }
+        },
+        {
+          "date": "2026-12-24T23:13:52Z",
+          "reason": "R-laptop-d1a93f6a independently reviewed F-018 candidate ee84358bd12288afddd91d8a54c31874bb3c9065. Verdict approve. Report-only inventory; no promotion. Recipient trust not approved."
         }
       ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-24T23:13:07Z",
-        "heartbeat_at": "2026-12-24T23:13:07Z",
-        "base_sha": "e99dde3969173b772d808a92367411af1d0833db"
-      }
+      "claim": null
     },
     {
       "id": "F-019",
