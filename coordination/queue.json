@@ -3297,7 +3297,7 @@
       "priority": 18,
       "title": "Read-only review of check-image digest pinning and external oracle gaps",
       "kind": "report",
-      "status": "claimed",
+      "status": "submitted",
       "depends_on": [],
       "allowed_paths": [
         "docs/agent-evidence/F-014.md"
@@ -3308,7 +3308,81 @@
         "Do not modify kernel, tests, policy, configuration, benchmark or adapter files. Do not weaken checks. Run node --test only as baseline observation.",
         "Record sanitized findings, missing evidence and provenance in the allowed report path only."
       ],
-      "attempts": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-24T22:57:51Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-24T22:57:25Z",
+            "heartbeat_at": "2026-12-24T22:57:51Z",
+            "base_sha": "257bf5438ae154ddbd9d365d36e3e8b003ac377a"
+          },
+          "candidate": {
+            "branch": "cursor/f-014-oracle-gaps-8ed0",
+            "base_sha": "257bf5438ae154ddbd9d365d36e3e8b003ac377a",
+            "head_sha": "58e9580168a11c357afa90761cf0a59ae9f4aad8",
+            "changed_paths": [
+              "docs/agent-evidence/F-014.md"
+            ]
+          },
+          "summary": "Self-host check image node:24.11.0-bookworm is tag-pinned, not digest-pinned. Remaining oracle gaps recorded. Smallest later authorized change is a digest pin only. No protected files modified.",
+          "commands": [
+            {
+              "command": "inspect .factory/project.json checks",
+              "expected": "record tag vs digest pin",
+              "observed": "image node:24.11.0-bookworm; digest_pinned false"
+            },
+            {
+              "command": "docker image inspect node:24.11.0-bookworm",
+              "expected": "optional local digest observation",
+              "observed": "Docker daemon unreachable; digest null"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Local image digest unavailable.",
+            "Docker oracle not executed in this review.",
+            "Digest pin not implemented; protected config unchanged."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Cursor worker counters were not exposed. F-014 was a read-only review. Unknown is null, not zero."
+          },
+          "elapsed_ms": 26788,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-014 read-only oracle gap review",
+            "evidence_source": "pinned project config, docs, kernel check runner, and baseline tests",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "No digest pin applied.",
+            "Host node --test is not the Docker check."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -3330,14 +3404,7 @@
             "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C did not rerun laptop GitHub or poll checks"
           }
         }
-      ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-24T22:57:25Z",
-        "heartbeat_at": "2026-12-24T22:57:25Z",
-        "base_sha": "257bf5438ae154ddbd9d365d36e3e8b003ac377a"
-      }
+      ]
     }
   ],
   "decisions": [
