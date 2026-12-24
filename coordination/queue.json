@@ -5017,7 +5017,7 @@
       "priority": 14,
       "title": "Read-only review of sender and manifest provenance limits",
       "kind": "report",
-      "status": "reviewing",
+      "status": "reviewed",
       "depends_on": [
         "F-015",
         "F-016"
@@ -5101,7 +5101,109 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-24T23:14:35Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-24T23:14:00Z",
+            "heartbeat_at": "2026-12-24T23:14:35Z",
+            "base_sha": "220fca2994107a2132b8b91940b2f16da9266205"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-019-sender-provenance-8ed0",
+            "base_sha": "6d084813c169bc148beb3c9220d6b0ecf5cff6b2",
+            "head_sha": "6ccc2c0f8ef70c4eb5ea15211117c51e5e581afe",
+            "changed_paths": [
+              "docs/agent-evidence/F-019.md"
+            ]
+          },
+          "summary": "Independent review approves the F-019 sender and manifest provenance limits report. Candidate adds only the allowed report. Pinned commit, envelope hash, and recipient fingerprint bind published blobs. Same-repo inject does not check commit signatures, committers, or GitHub review. source_commit is recorded and not required to equal the pin. No transport, registry, or envelope changes. Recipient trust not approved.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Pinned parent is 6d084813c169bc148beb3c9220d6b0ecf5cff6b2 and the only changed path is docs/agent-evidence/F-019.md. coordination/secrets/envelopes/ is absent. Independent node --test: 26 pass, 0 fail. Synthetic F-007 self-test 19/19 and F-015 self-test 15/15."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Same-repo inject reads envelope, manifest, and recipient from --pin-commit, checks schema 2, version, recipient verified status, recipient fingerprint, and ciphertext SHA-256. It does not inspect commit signatures or authors. The source_commit comparison is an empty branch, so a differing or present source_commit is not rejected."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Same-repo encrypt/inject use the public recipient and do not write a sender field. Historical private-repo inject still compares a self-asserted --expect-sender string; that check is not sender authentication. Published registry fingerprint hashes to the recorded sha256; this review does not approve recipient trust."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Read-only. Untrusted-committer inject was not executed. No published envelope on this pin. Proposed documentation and later synthetic check are not authorized by this review. No real secrets encrypted or published."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status 6d08481..6ccc2c0",
+              "expected": "only docs/agent-evidence/F-019.md",
+              "observed": "A docs/agent-evidence/F-019.md"
+            },
+            {
+              "command": "inspect inject.mjs encrypt.mjs and transport README",
+              "expected": "record what pin/hash/fingerprint prove",
+              "observed": "pin/hash/fingerprint bind blobs; source_commit not enforced; no signature or committer check"
+            },
+            {
+              "command": "node coordination/secrets/transport/self-test.mjs and self-test-f015.mjs",
+              "expected": "synthetic transport still fail-closed",
+              "observed": "19/19 and 15/15; no envelope left in checkout"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "No published envelope on this pin.",
+            "No signed-commit or allowed-committer policy.",
+            "Untrusted-committer inject not executed."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Cursor session counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 35887,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "independent F-019 sender provenance review",
+            "evidence_source": "pinned candidate report, same-repo transport code, docs, and synthetic self-tests",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Report-only.",
+            "Does not authorize transport, registry, envelope, or protected runtime changes.",
+            "Does not approve recipient trust or deliver real secrets."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-24T23:10:56Z",
@@ -5141,15 +5243,13 @@
             "evidence_source": "origin/main queue and pinned GitHub candidate compares",
             "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C did not rerun laptop checks"
           }
+        },
+        {
+          "date": "2026-12-24T23:14:35Z",
+          "reason": "R-laptop-d1a93f6a independently reviewed F-019 candidate 6ccc2c0f8ef70c4eb5ea15211117c51e5e581afe. Verdict approve. Report-only provenance limits; no promotion. Recipient trust not approved."
         }
       ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-24T23:14:00Z",
-        "heartbeat_at": "2026-12-24T23:14:00Z",
-        "base_sha": "220fca2994107a2132b8b91940b2f16da9266205"
-      }
+      "claim": null
     }
   ],
   "decisions": [
