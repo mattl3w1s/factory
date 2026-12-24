@@ -12,6 +12,23 @@ function validAuth(status) {
   return status?.loggedIn===true && status.authMethod==='claude.ai' &&
     status.apiProvider==='firstParty' && ['pro','max','ultra'].includes(String(status.subscriptionType).toLowerCase());
 }
+function selectSonnet(args) {
+  const separator=args.indexOf('--');
+  const options=separator<0?args:args.slice(0,separator);
+  const remainder=separator<0?[]:args.slice(separator);
+  let explicit;
+  for(let i=0;i<options.length;i++){
+    const a=options[i];
+    if(a==='--model'||a.startsWith('--model=')){
+      if(explicit!==undefined)throw Error('Multiple model selectors are not allowed.');
+      explicit=a==='--model'?options[++i]:a.slice(8);
+      if(!explicit)throw Error('Missing Claude model.');
+    }
+    if(a==='--fallback-model'||a.startsWith('--fallback-model='))throw Error('Automatic model fallback is not allowed for this plan-only wrapper.');
+  }
+  if(explicit!==undefined && !/^(sonnet|claude-sonnet-[a-zA-Z0-9.-]+)$/.test(explicit))throw Error('Owner-selected plan-only backend is Sonnet; other models require a separate explicit configuration decision.');
+  return explicit===undefined?['--model','sonnet',...options,...remainder]:args;
+}
 function selfTest() {
   const good={loggedIn:true,authMethod:'claude.ai',apiProvider:'firstParty',subscriptionType:'max'};
   assert.equal(validAuth(good),true);
@@ -21,7 +38,12 @@ function selfTest() {
   assert.equal(validAuth({...good,apiProvider:'bedrock'}),false);
   assert.equal(validAuth({...good,loggedIn:false}),false);
   assert.deepEqual(cleanEnv({HOME:'/example',ANTHROPIC_API_KEY:'fake',CLAUDE_CODE_OAUTH_TOKEN:'fake',ANTHROPIC_BASE_URL:'fake'}),{HOME:'/example'});
-  console.log('Claude subscription preflight: 7 checks passed');
+  assert.deepEqual(selectSonnet(['-p','--','hello']),['--model','sonnet','-p','--','hello']);
+  assert.deepEqual(selectSonnet(['-p','--model','sonnet','--','hello']),['-p','--model','sonnet','--','hello']);
+  assert.throws(()=>selectSonnet(['-p','--model','fable','--','hello']));
+  assert.throws(()=>selectSonnet(['-p','--fallback-model','haiku','--','hello']));
+  assert.throws(()=>selectSonnet(['-p','--model=sonnet','--model','sonnet']));
+  console.log('Claude subscription preflight and Sonnet selection: 12 checks passed');
 }
 function main(){
   const args=process.argv.slice(2);
@@ -37,11 +59,11 @@ function main(){
   try{status=JSON.parse(r.stdout??'');}catch{}
   if(r.status!==0||!validAuth(status)) throw Error('Claude subscription preflight failed: sign in through the official Claude Code CLI; first-party Pro/Max/Ultra subscription must be reported. No inference invoked.');
   if(args.length===1 && args[0]==='--check') {
-    console.log(JSON.stringify({ready:true,authMethod:'claude.ai',apiProvider:'firstParty',subscriptionType:String(status.subscriptionType).toLowerCase(),extraUsage:'operator-confirmed-disabled-not-independently-verified'}));return;
+    console.log(JSON.stringify({ready:true,authMethod:'claude.ai',apiProvider:'firstParty',subscriptionType:String(status.subscriptionType).toLowerCase(),requestedModel:'sonnet',extraUsage:'operator-confirmed-disabled-not-independently-verified'}));return;
   }
   if(!args.includes('-p')&&!args.includes('--print')) throw Error('Wrapper only supports headless Claude Code invocation.');
   // Never output the authentication response: it can contain personal/account metadata.
-  const out=spawnSync(bin,args,{env,stdio:'inherit'});
+  const out=spawnSync(bin,selectSonnet(args),{env,stdio:'inherit'});
   process.exitCode=out.status??1;
 }
 try{main()}catch(e){console.error(e.message);process.exitCode=1;}
