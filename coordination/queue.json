@@ -5881,7 +5881,7 @@
       "priority": 19,
       "title": "Offline projected-profile measurement against minimal discovery",
       "kind": "report",
-      "status": "claimed",
+      "status": "submitted",
       "depends_on": [
         "F-021"
       ],
@@ -5894,7 +5894,95 @@
         "Keep the minimal discovery path as the control. Run node --test only as baseline observation.",
         "Record sanitized commands, results, missing evidence and provenance in the allowed report path only."
       ],
-      "attempts": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-24T23:21:31Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-24T23:20:37Z",
+            "heartbeat_at": "2026-12-24T23:21:31Z",
+            "base_sha": "5b688ecc8f92dde170979c436a07e65abff2673f"
+          },
+          "candidate": {
+            "branch": "cursor/f-022-projected-measure-8ed0",
+            "base_sha": "5b688ecc8f92dde170979c436a07e65abff2673f",
+            "head_sha": "dcda85d7ed725605aa0936dede795473b6246ed7",
+            "changed_paths": [
+              "docs/agent-evidence/F-022.md"
+            ]
+          },
+          "summary": "Offline projected-profile measurement on the F-021 pin. Control git ls-files: 53 files, median 0.005 s. Projected view started at 8 files. Same F-021 tools sequence in projected mode: 0.181 s; expand src raised the view to 13. files --all total 53 truncated to 30. No inference. No quality or quota claim.",
+          "commands": [
+            {
+              "command": "git ls-files on F-021 pin clone",
+              "expected": "minimal discovery control",
+              "observed": "53 files; median 0.005 s over 3 samples"
+            },
+            {
+              "command": "projected view listing after initializeContext",
+              "expected": "narrow native discovery",
+              "observed": "8 visible files; 0.000 s"
+            },
+            {
+              "command": "projected context-cli focus; search kernel; read src/kernel.mjs; expand src",
+              "expected": "deterministic projected sequence matching F-021 tools ops",
+              "observed": "focus 8 projected true; search 20 focused; read 20 lines; expand added 5 focus 13 view 13; 0.181 s"
+            },
+            {
+              "command": "tools replay of the same sequence on the F-021 pin",
+              "expected": "same-pin comparator for reviewed F-021 tools sequence",
+              "observed": "same counts as F-021; sequence 0.170 s; reviewed F-021 sequence was 0.251 s"
+            },
+            {
+              "command": "context-cli files --all in projected session",
+              "expected": "bounded unrestricted listing",
+              "observed": "total 53; returned 30; truncated; 0.044 s"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "No live model usage or quality comparator.",
+            "Single sample only."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No model inference ran. Cursor worker counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 54045,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-022 offline projected-profile measurement",
+            "evidence_source": "F-021 pin clone, git ls-files, projected view listing, and context-cli operations",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "One sample; not a quality or quota finding.",
+            "Session initialization was required to invoke context-cli."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -5916,14 +6004,7 @@
             "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C did not rerun laptop checks"
           }
         }
-      ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-24T23:20:37Z",
-        "heartbeat_at": "2026-12-24T23:20:37Z",
-        "base_sha": "5b688ecc8f92dde170979c436a07e65abff2673f"
-      }
+      ]
     },
     {
       "id": "F-023",
