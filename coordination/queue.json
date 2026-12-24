@@ -6420,7 +6420,7 @@
       "priority": 22,
       "title": "Offline measurement of kernel projected AGENTS.md materialization",
       "kind": "report",
-      "status": "reviewing",
+      "status": "reviewed",
       "depends_on": [
         "F-022"
       ],
@@ -6513,7 +6513,104 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-24T23:28:13Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-24T23:27:50Z",
+            "heartbeat_at": "2026-12-24T23:28:13Z",
+            "base_sha": "c5d072a83f54c9a5fbe7254a70949037ccc74466"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-024-agents-measure-8ed0",
+            "base_sha": "f0a4ba0ba8bc3a17ab48f3e9bf1c3c83f0961217",
+            "head_sha": "8916216676d1c4ee3a0ea540661ebd53427d4d8c",
+            "changed_paths": [
+              "docs/agent-evidence/F-024.md"
+            ]
+          },
+          "summary": "Independent review approves the F-024 kernel projected AGENTS.md measurement. Candidate adds only the allowed report. Pin f0a4ba0 has 53 tracked files; AGENTS.md present; CLAUDE.md absent. Independent counts: control 53; F-022-style view 8; kernel projected view 9 including AGENTS.md; focus size 9; total 53; projected true. Graph indexes 52 files because coordination/queue.json exceeds the 256000-byte index limit. No inference, no quality or quota claim. Context/kernel/tests/policy unchanged.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Pinned parent is f0a4ba0ba8bc3a17ab48f3e9bf1c3c83f0961217. Diff is only docs/agent-evidence/F-024.md. Independent node --test: 26 pass, 0 fail."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent pin measurement: git ls-files 53, median 0.006 s over 3 samples. F-022-style initializeContext view listed the same 8 files as the report. Kernel projected initialization added AGENTS.md and listed 9 files. context-cli focus reported focusSize 9, total 53, projected true."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Single-sample wall times differ. Independent init timings included a Node process spawn and were slower than the report init samples. Report correctly treats the extra AGENTS.md file as instruction materialization, not a quality or quota result. No full kernel projected solver run; mock solver remains demo-only."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status f0a4ba0..8916216",
+              "expected": "only docs/agent-evidence/F-024.md",
+              "observed": "A docs/agent-evidence/F-024.md"
+            },
+            {
+              "command": "F-022-style and kernel projected initializeContext on pin f0a4ba0",
+              "expected": "compare visible files with unrestricted listing",
+              "observed": "control 53; F-022-style view 8; kernel view 9 including AGENTS.md; CLAUDE.md absent"
+            },
+            {
+              "command": "context-cli focus after kernel projected init",
+              "expected": "record focus size",
+              "observed": "focusSize 9; total 53; projected true"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "No live model usage or quality comparator.",
+            "No full kernel projected run on this repository.",
+            "Single sample only."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No model inference ran. Cursor session counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 23562,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "independent F-024 AGENTS.md projected measurement review",
+            "evidence_source": "pinned candidate report, kernel projected initialization steps, and independent pin measurement",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed; wall times are single samples"
+          },
+          "limitations": [
+            "Report-only.",
+            "Does not authorize context, kernel, test, or policy changes.",
+            "Does not approve recipient trust."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-24T23:25:07Z",
@@ -6553,15 +6650,13 @@
             "evidence_source": "origin/main queue and pinned GitHub candidate compares",
             "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C did not rerun laptop checks"
           }
+        },
+        {
+          "date": "2026-12-24T23:28:13Z",
+          "reason": "R-laptop-d1a93f6a independently reviewed F-024 candidate 8916216676d1c4ee3a0ea540661ebd53427d4d8c. Verdict approve. Report-only AGENTS.md projected measurement; no promotion. Recipient trust not approved."
         }
       ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-24T23:27:50Z",
-        "heartbeat_at": "2026-12-24T23:27:50Z",
-        "base_sha": "c5d072a83f54c9a5fbe7254a70949037ccc74466"
-      }
+      "claim": null
     },
     {
       "id": "F-025",
