@@ -9696,7 +9696,7 @@
       "priority": 32,
       "title": "Add pending synthetic-only opaque service-scope label",
       "kind": "code",
-      "status": "reviewing",
+      "status": "reviewed",
       "depends_on": [
         "F-035"
       ],
@@ -9784,7 +9784,104 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-24T23:59:14Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-24T23:58:57Z",
+            "heartbeat_at": "2026-12-24T23:59:14Z",
+            "base_sha": "d6cd43de834183c0c009279ce41bcc24847797f3"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-036-pending-scope-8ed0",
+            "base_sha": "01c6c9dc1f5c6d0fba40933a8b5e43c71d680846",
+            "head_sha": "88fd7069e79d8650a95786d2638d25955aa87874",
+            "changed_paths": [
+              "coordination/secrets/scopes/README.md",
+              "coordination/secrets/scopes/scope01.json"
+            ]
+          },
+          "summary": "Independent review approves the F-036 pending opaque service-scope label. Candidate adds only allowed scopes paths. scope01.json contains only F-035 fields: scope_id scope01, recipient_id laptop7c3e91b0, purpose synthetic-only, status pending, created_at UTC. README states the pending label is not a credential and does not authorize delivery. Registry blob eb10a2d unchanged. Envelopes absent. node --test 26/26. Pending status is not treated as a service grant. Recipient trust not approved. Not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Pinned parent is 01c6c9dc1f5c6d0fba40933a8b5e43c71d680846. Diff adds coordination/secrets/scopes/README.md and coordination/secrets/scopes/scope01.json only. Base had no scopes directory."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent field check: only the five F-035 keys; purpose synthetic-only; status pending; created_at 2026-12-24T23:56:39Z; recipient_id matches existing public device id. No tokens, emails, hostnames, or private paths in the label. Registry blob eb10a2d384f4b35af1423e8b639404344005a6d2 unchanged. Envelopes absent. node --test 26 pass, 0 fail."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Status remains pending. This review does not authorize the scope, approve recipient trust, enroll a sender, or authorize real secret delivery. Promotion waits for C promotion_ready."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status 01c6c9d..88fd706",
+              "expected": "only coordination/secrets/scopes/",
+              "observed": "A coordination/secrets/scopes/README.md; A coordination/secrets/scopes/scope01.json"
+            },
+            {
+              "command": "validate scope01.json fields",
+              "expected": "only F-035 fields; purpose synthetic-only; status pending",
+              "observed": "scope_id scope01; recipient_id laptop7c3e91b0; purpose synthetic-only; status pending; created_at present"
+            },
+            {
+              "command": "confirm registry blob and envelopes unchanged",
+              "expected": "no registry or envelope change",
+              "observed": "registry blob eb10a2d384f4b35af1423e8b639404344005a6d2; envelopes absent"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Scope remains pending and is not authorized.",
+            "No real secret delivery or sender enrollment."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Cursor session counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 17934,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "independent F-036 pending scope label review",
+            "evidence_source": "pinned candidate scope label, README, registry blob, and baseline tests",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Does not authorize the pending scope.",
+            "Does not approve recipient trust or authorize real secrets.",
+            "Not promoted; task is not promotion_ready."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-24T23:56:05Z",
@@ -9823,15 +9920,13 @@
             "evidence_source": "origin/main at 27b037f06ddd7217133e96a86ecf94c2766b0d5e and submitted F-036/F-037 candidate SHAs",
             "uncertainty": "cloud coordinator verification is reported by the assignment; this worker rechecked candidate SHAs and candidate diffs"
           }
+        },
+        {
+          "date": "2026-12-24T23:59:14Z",
+          "reason": "R-laptop-d1a93f6a independently reviewed F-036 candidate 88fd7069e79d8650a95786d2638d25955aa87874. Verdict approve. Pending synthetic-only scope label; not a service grant; no promotion. Recipient trust not approved."
         }
       ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-24T23:58:57Z",
-        "heartbeat_at": "2026-12-24T23:58:57Z",
-        "base_sha": "d6cd43de834183c0c009279ce41bcc24847797f3"
-      }
+      "claim": null
     },
     {
       "id": "F-037",
