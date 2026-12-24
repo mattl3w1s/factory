@@ -3679,7 +3679,7 @@
       "priority": 6,
       "title": "Adapt encrypted secret transport to self-contained Factory repository",
       "kind": "code",
-      "status": "claimed",
+      "status": "submitted",
       "depends_on": [
         "F-006",
         "F-007"
@@ -3693,7 +3693,87 @@
         "Preserve existing F-007 frozen ACCEPTANCE.md and all applicable positive/negative checks; record new task-specific contract before implementation and independently exercise same-checkout success, path violations, forged/mismatched sender or manifest, replay, wrong key, tampering, missing/invalid recipient, no plaintext or private state in Git/logs, scoped subprocess delivery and cleanup. Run node --test with preserved baseline tests. No protected runtime changes.",
         "Update transport usage docs to match owner self-contained policy and mark previous private-repo CLI contract historical. No real delivery until independent review and gated R promotion plus authorized service scope."
       ],
-      "attempts": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-24T23:00:22Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-24T22:59:07Z",
+            "heartbeat_at": "2026-12-24T23:00:22Z",
+            "base_sha": "284a1061601f8bd453a0fee78b847df72accbf1e"
+          },
+          "candidate": {
+            "branch": "cursor/f-015-same-repo-transport-8ed0",
+            "base_sha": "284a1061601f8bd453a0fee78b847df72accbf1e",
+            "head_sha": "2218743f764c354dc89ba04501d817f2b463b4ab",
+            "changed_paths": [
+              "coordination/secrets/transport/F-015-ACCEPTANCE.md",
+              "coordination/secrets/transport/README.md",
+              "coordination/secrets/transport/encrypt.mjs",
+              "coordination/secrets/transport/inject.mjs",
+              "coordination/secrets/transport/lib.mjs",
+              "coordination/secrets/transport/self-test-f015.mjs"
+            ]
+          },
+          "summary": "Added same-repo encrypt/inject using coordination/secrets/envelopes/ in an explicit Factory checkout. Sender trust is pinned commit plus envelope hash and verified recipient fingerprint. F-007 self-test preserved. Synthetic fixtures only; no envelopes published.",
+          "commands": [
+            {
+              "command": "node coordination/secrets/transport/self-test.mjs",
+              "expected": "frozen F-007 checks pass",
+              "observed": "19 checks passed"
+            },
+            {
+              "command": "node coordination/secrets/transport/self-test-f015.mjs",
+              "expected": "same-repo positive and negative checks pass",
+              "observed": "14 checks passed"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass; tests unmodified",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Independent R review not yet performed.",
+            "No envelopes committed or published.",
+            "No real secret delivery."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Cursor worker counters were not exposed. F-015 used deterministic local commands. Unknown is null, not zero."
+          },
+          "elapsed_ms": 75202,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-015 same-repo secret transport",
+            "evidence_source": "pinned claim base and local synthetic self-tests",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Public ciphertext would be permanent if later published.",
+            "Git pin is provenance, not sender authentication by itself.",
+            "Historical --private-repo CLI remains for F-007 checks only."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -3711,14 +3791,7 @@
             "uncertainty": "exact model variant and effort unavailable; C did not rerun laptop tests or inspect private key"
           }
         }
-      ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-24T22:59:07Z",
-        "heartbeat_at": "2026-12-24T22:59:07Z",
-        "base_sha": "284a1061601f8bd453a0fee78b847df72accbf1e"
-      }
+      ]
     }
   ],
   "decisions": [
