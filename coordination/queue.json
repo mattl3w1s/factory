@@ -1523,7 +1523,7 @@
       "priority": 8,
       "title": "Implement deterministic secret delivery and scoped injection tooling",
       "kind": "code",
-      "status": "promoting",
+      "status": "promoted",
       "depends_on": [],
       "allowed_paths": [
         "coordination/secrets/transport/"
@@ -1776,12 +1776,78 @@
           }
         }
       ],
-      "claim": {
-        "role": "R",
+      "promotion": {
+        "promoted_at": "2026-12-24T22:52:11Z",
         "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-24T22:51:41Z",
-        "heartbeat_at": "2026-12-24T22:51:41Z",
-        "base_sha": "3d53ff226edd676e1d28b24e41f3e4a17f729dae"
+        "role": "R",
+        "reviewed_head": "3a4110bc66331f8bf41583a8135400d3e99bb91b",
+        "reviewed_base": "33e9d19faddf910f38813e4df3fbe0d1a8dadce7",
+        "integration_base": "d0a5ae939e2efd141baa982c0f132b145b39ee06",
+        "integrated_sha": "052c2555fd0abb2cd50eaeeb864146a44817bb57",
+        "paths": [
+          "coordination/secrets/transport/ACCEPTANCE.md",
+          "coordination/secrets/transport/README.md",
+          "coordination/secrets/transport/encrypt.mjs",
+          "coordination/secrets/transport/inject.mjs",
+          "coordination/secrets/transport/lib.mjs",
+          "coordination/secrets/transport/self-test.mjs"
+        ],
+        "commands": [
+          {
+            "command": "git cherry-pick 3a4110b onto d0a5ae9",
+            "expected": "clean apply; reviewed paths only",
+            "observed": "052c255; six transport files; blobs match candidate"
+          },
+          {
+            "command": "mise exec -- node --test on integration",
+            "expected": "preserved oracle; tests unmodified",
+            "observed": "26 pass, 0 fail"
+          },
+          {
+            "command": "node coordination/secrets/transport/self-test.mjs",
+            "expected": "19 synthetic checks",
+            "observed": "19 passed"
+          },
+          {
+            "command": "encrypt.mjs against pending laptop recipient",
+            "expected": "fail closed; recipient untrusted",
+            "observed": "exit 1; Recipient is not verified"
+          },
+          {
+            "command": "git push origin HEAD:main (non-force)",
+            "expected": "fast-forward",
+            "observed": "d0a5ae9..052c255"
+          }
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "subscription_coverage": null,
+          "explanation": "Cursor session counters were not exposed. Promotion used deterministic local checks. Unknown is null, not zero."
+        },
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+          "harness": "Cursor Agent",
+          "harness_version": null,
+          "model": "Composer",
+          "provider": "Cursor",
+          "model_version": null,
+          "routing": "cursor-native-laptop",
+          "effort": null,
+          "contribution": "independent F-007 integration verification and non-force promotion",
+          "evidence_source": "fresh main integration worktree and pinned reviewed candidate",
+          "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+        },
+        "limitations": [
+          "Laptop recipient remains pending_verification and untrusted.",
+          "No real secrets or private envelope repo.",
+          "C must confirm integrated SHA before complete."
+        ]
       }
     },
     {
