@@ -6931,7 +6931,7 @@
       "priority": 24,
       "title": "Offline measurement of graph index coverage against tracked files",
       "kind": "report",
-      "status": "claimed",
+      "status": "submitted",
       "depends_on": [
         "F-024"
       ],
@@ -6944,7 +6944,85 @@
         "Keep unrestricted file listing as the control. Run node --test only as baseline observation.",
         "Record sanitized commands, results, missing evidence and provenance in the allowed report path only."
       ],
-      "attempts": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-24T23:30:05Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-24T23:29:40Z",
+            "heartbeat_at": "2026-12-24T23:30:05Z",
+            "base_sha": "2ca8391f3aa4b0206ef4396d086379afdc705dd1"
+          },
+          "candidate": {
+            "branch": "cursor/f-026-graph-coverage-8ed0",
+            "base_sha": "2ca8391f3aa4b0206ef4396d086379afdc705dd1",
+            "head_sha": "25618b10277c4deb5b3821b52fffd20ab98d1f9d",
+            "changed_paths": [
+              "docs/agent-evidence/F-026.md"
+            ]
+          },
+          "summary": "Offline graph coverage on pin 2ca8391. Control git ls-files: 53 files, median 0.006 s. indexRepo: 52 files and 41 edges, median 0.006 s. Omitted coordination/queue.json at 388176 bytes because it exceeds the 256000-byte index limit. No inference. No quality or quota claim.",
+          "commands": [
+            {
+              "command": "git ls-files on pin clone",
+              "expected": "unrestricted listing control",
+              "observed": "53 files; median 0.006 s over 3 samples"
+            },
+            {
+              "command": "indexRepo on the same pin clone",
+              "expected": "existing graph index coverage",
+              "observed": "52 nodes; 41 edges; median 0.006 s over 3 samples"
+            },
+            {
+              "command": "compare tracked paths with indexed nodes and lstat omitted files",
+              "expected": "record omitted paths, sizes, and 256000-byte limit",
+              "observed": "omitted coordination/queue.json; 388176 bytes; exceeds 256000-byte limit; largest indexed file 18772 bytes"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "No live model usage or quality comparator.",
+            "No pin with another oversized or non-regular tracked file."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No model inference ran. Cursor worker counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 25830,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-026 offline graph index coverage measurement",
+            "evidence_source": "pinned clone, git ls-files, indexRepo, and lstat of omitted paths",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "One pin; not a quality or quota finding.",
+            "Three local samples only."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -6966,14 +7044,7 @@
             "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C did not rerun laptop checks"
           }
         }
-      ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-24T23:29:40Z",
-        "heartbeat_at": "2026-12-24T23:29:40Z",
-        "base_sha": "2ca8391f3aa4b0206ef4396d086379afdc705dd1"
-      }
+      ]
     },
     {
       "id": "F-027",
