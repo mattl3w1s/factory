@@ -12,7 +12,7 @@
       "priority": 10,
       "title": "Local baseline and Pi subscription readiness",
       "kind": "report",
-      "status": "claimed",
+      "status": "submitted",
       "depends_on": [],
       "allowed_paths": [
         "docs/agent-evidence/F-001.md"
@@ -23,16 +23,106 @@
         "If the owner has already configured a subscription and explicitly enabled real smoke inference locally, run at most one bounded smoke; otherwise report not run. No paid fallback.",
         "Record sanitized reproducibility commands, observed failures, usage coverage, readiness blockers and provenance."
       ],
-      "attempts": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-24T21:43:53Z",
+          "worker_id": "I-cursor-bc4abf3507",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-cursor-bc4abf3507",
+            "claimed_at": "2026-12-24T21:42:50Z",
+            "heartbeat_at": "2026-12-24T21:42:50Z",
+            "base_sha": "c273db86f36f5b123611722138227ec51bc3a3c8"
+          },
+          "candidate": {
+            "branch": "cursor/f-001-local-baseline-80b7",
+            "base_sha": "c273db86f36f5b123611722138227ec51bc3a3c8",
+            "head_sha": "8012a328a3b16803519acfef61b76ab977085c38",
+            "changed_paths": [
+              "docs/agent-evidence/F-001.md"
+            ]
+          },
+          "summary": "Pinned Node 24.11.0 and Pi 1.8.0, ran node --test 25/25, doctor, private-root demo verified, and mock benchmark 12/12. Pi has no models or configured subscription auth. Smoke not run. Usage null.",
+          "commands": [
+            {
+              "command": "mise install && mise exec -- pi --version",
+              "expected": "Pi 1.8.0",
+              "observed": "1.8.0"
+            },
+            {
+              "command": "mise run doctor",
+              "expected": "record CLI availability",
+              "observed": "pi 1.8.0; docker/claude/cursor unavailable; GNU Emacs ctags; native trust disabled"
+            },
+            {
+              "command": "node --test",
+              "expected": "baseline pass",
+              "observed": "25 pass, 0 fail"
+            },
+            {
+              "command": "node src/cli.mjs demo --data <private-0700>",
+              "expected": "verified mock demo",
+              "observed": "verified; usage {}"
+            },
+            {
+              "command": "node src/cli.mjs benchmark --suite benchmarks/demo.json",
+              "expected": "offline mock plumbing",
+              "observed": "12/12 verified; reportedUsd null"
+            },
+            {
+              "command": "mise exec -- pi --list-models",
+              "expected": "inventory without credential dump",
+              "observed": "No models available; login required"
+            },
+            {
+              "command": "pi auth check --provider openai --json --no-refresh",
+              "expected": "readiness without printing secrets",
+              "observed": "not_ready credentials_not_configured"
+            }
+          ],
+          "missing_evidence": [
+            "No Pi provider login or subscription auth on this host.",
+            "Smoke inference not run.",
+            "Docker unavailable; container checks not run.",
+            "Universal Ctags unavailable.",
+            "Subscription quota signals not exposed.",
+            "This host is a Cursor cloud VM, not the owner laptop."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Cursor cloud agent usage counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 63000,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-cursor-bc4abf3507",
+            "session_id": "bc-4abf3507-9c8d-5662-91e4-cec3ad8580b7",
+            "harness": "Cursor Cloud Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-cloud",
+            "effort": null,
+            "contribution": "F-001 readiness report",
+            "evidence_source": "local commands and pinned repository base",
+            "uncertainty": "exact model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Readiness evidence is from a cloud VM after installing mise/Pi, not from the owner laptop.",
+            "No live provider usage or quota measurement."
+          ]
+        }
+      ],
       "reviews": [],
-      "history": [],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-cursor-bc4abf3507",
-        "claimed_at": "2026-12-24T21:42:50Z",
-        "heartbeat_at": "2026-12-24T21:42:50Z",
-        "base_sha": "c273db86f36f5b123611722138227ec51bc3a3c8"
-      }
+      "history": []
     },
     {
       "id": "F-002",
