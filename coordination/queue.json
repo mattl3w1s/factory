@@ -8152,7 +8152,7 @@
       "priority": 26,
       "title": "Read-only remaining real-secret gates after reviewed F-028 sender authentication",
       "kind": "report",
-      "status": "reviewing",
+      "status": "reviewed",
       "depends_on": [
         "F-020"
       ],
@@ -8240,7 +8240,104 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-24T23:43:35Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-24T23:43:08Z",
+            "heartbeat_at": "2026-12-24T23:43:35Z",
+            "base_sha": "4946abb4b9aac0447d7f9b8df1d55ff2170fd9c3"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-030-secret-gates-8ed0",
+            "base_sha": "2a3f4dbc28fa2a9115df6a243f0023389ce6537d",
+            "head_sha": "9c34f1f7a60a6c81e79e1864933e1b0368394143",
+            "changed_paths": [
+              "docs/agent-evidence/F-030.md"
+            ]
+          },
+          "summary": "Independent review approves the F-030 remaining real-secret gates report. Candidate adds only the allowed report. On pin 2a3f4db, recipient metadata is verified, envelopes are absent, F-015 is complete, and F-028 candidate ecc38e08 is not on that pin; F-028 status was promoting and pin transport lacked --require-signature. Reviewed F-028 candidate requires signature for authorized inject. Service scope remains open. No registry, transport, or envelope changes. Recipient trust not approved. Later origin/main now contains promoted F-028 blobs, which does not by itself close service-scope or real-sender gates.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Pinned parent is 2a3f4dbc28fa2a9115df6a243f0023389ce6537d. Diff is only docs/agent-evidence/F-030.md. Independent node --test: 26 pass, 0 fail."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Pin checks: registry status verified; fingerprint hashes to 122cc424460a469c014083e2306bbc2b334f2db8c18abc7b717e61410e2eafaf; notes say verification is not real credential scope; envelopes absent; F-028 promoting; ecc38e08 not ancestor of pin; pin inject lacks require-signature. Reviewed candidate README and inject require --require-signature and external allowed-signers."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "This review does not re-derive recipient possession and does not approve recipient trust. After the pin, F-028 was promoted onto origin/main as integrated blobs matching ecc38e08; the candidate commit itself is not an ancestor of main. Service scope, real sender enrollment, and published envelopes remain absent. Real-secret delivery stays blocked."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status 2a3f4db..9c34f1f",
+              "expected": "only docs/agent-evidence/F-030.md",
+              "observed": "A docs/agent-evidence/F-030.md"
+            },
+            {
+              "command": "inspect pin 2a3f4db registry, envelopes, F-028 status, and require-signature",
+              "expected": "record remaining gates without treating unpromoted F-028 as delivered",
+              "observed": "recipient verified; envelopes absent; F-028 promoting; candidate not on pin; pin transport lacks require-signature"
+            },
+            {
+              "command": "inspect reviewed F-028 candidate ecc38e08",
+              "expected": "authorized inject requires signature",
+              "observed": "README and inject.mjs require --require-signature and external allowed-signers; unsigned path documented synthetic-only"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "No authorized service-scope record.",
+            "No published envelope or real credential inject.",
+            "Recipient possession not re-derived in this review."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Cursor session counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 27876,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "independent F-030 real-secret gates review",
+            "evidence_source": "pinned candidate report, pin registry/transport, reviewed F-028 candidate, and current main blobs",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Report-only.",
+            "Does not approve recipient trust or authorize real secrets.",
+            "Does not treat later F-028 promotion as closing service-scope."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-24T23:37:07Z",
@@ -8280,15 +8377,13 @@
             "evidence_source": "origin/main at 3ee219e66ad2cbd121cdf89bacf6cdf03d4f1121, integrated promotion blobs, and submitted F-030/F-031 candidate SHAs",
             "uncertainty": "cloud coordinator verification is reported by the assignment; this worker rechecked ancestry and blob identity, not laptop R test reruns"
           }
+        },
+        {
+          "date": "2026-12-24T23:43:35Z",
+          "reason": "R-laptop-d1a93f6a independently reviewed F-030 candidate 9c34f1f7a60a6c81e79e1864933e1b0368394143. Verdict approve. Report-only remaining real-secret gates; no promotion. Recipient trust not approved."
         }
       ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-24T23:43:08Z",
-        "heartbeat_at": "2026-12-24T23:43:08Z",
-        "base_sha": "4946abb4b9aac0447d7f9b8df1d55ff2170fd9c3"
-      }
+      "claim": null
     },
     {
       "id": "F-031",
