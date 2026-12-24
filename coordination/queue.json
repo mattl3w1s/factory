@@ -12,7 +12,7 @@
       "priority": 10,
       "title": "Local baseline and Pi subscription readiness",
       "kind": "report",
-      "status": "reviewed",
+      "status": "complete",
       "depends_on": [],
       "allowed_paths": [
         "docs/agent-evidence/F-001.md"
@@ -272,6 +272,20 @@
             "evidence": "GitHub compare and fetched report",
             "uncertainty": "exact variant and effort unknown"
           }
+        },
+        {
+          "date": "2026-12-24T22:03:40.102Z",
+          "reason": "Accept baseline report plus independent laptop reproduction: node --test 25/25, mock 12/12, Pi unauthenticated, conditional Pi smoke not eligible. Reports cover readiness inventory, not real inference readiness or quota. No promotion needed.",
+          "reviewed_head": "8012a328a3b16803519acfef61b76ab977085c38",
+          "agent_provenance": {
+            "role": "C",
+            "harness": "ChatGPT",
+            "model": "GPT-6.2",
+            "routing": "unknown",
+            "effort": "unknown",
+            "evidence": "GitHub pinned commits and independent worker review record",
+            "uncertainty": "exact model variant and effort unavailable; C did not rerun local tests"
+          }
         }
       ]
     },
@@ -307,7 +321,7 @@
       "priority": 30,
       "title": "Context efficiency measurement plan and offline baseline",
       "kind": "report",
-      "status": "submitted",
+      "status": "review_ready",
       "depends_on": [],
       "allowed_paths": [
         "docs/agent-evidence/F-003.md"
@@ -391,14 +405,29 @@
         }
       ],
       "reviews": [],
-      "history": []
+      "history": [
+        {
+          "date": "2026-12-24T22:03:40.102Z",
+          "reason": "C inspected scoped offline result and experimental plan. Review paired design, measurement and stop criteria; no live benchmarks until authorized plan-covered smoke.",
+          "reviewed_head": "caa2b4febffcf1fe48752815bb2f266ac56948b4",
+          "agent_provenance": {
+            "role": "C",
+            "harness": "ChatGPT",
+            "model": "GPT-6.2",
+            "routing": "unknown",
+            "effort": "unknown",
+            "evidence": "GitHub pinned commits and independent worker review record",
+            "uncertainty": "exact model variant and effort unavailable; C did not rerun local tests"
+          }
+        }
+      ]
     },
     {
       "id": "F-004",
       "priority": 40,
       "title": "Protected promotion and observability architecture review",
       "kind": "report",
-      "status": "blocked",
+      "status": "ready",
       "depends_on": [
         "F-001"
       ],
@@ -417,6 +446,19 @@
         {
           "date": "2026-12-24",
           "reason": "Wait for local baseline to make design concrete; keep four ready tasks."
+        },
+        {
+          "date": "2026-12-24T22:03:40.102Z",
+          "reason": "F-001 baseline accepted; do not assume live Pi or Claude inference readiness. Proceed with read-only design and offline evidence.",
+          "agent_provenance": {
+            "role": "C",
+            "harness": "ChatGPT",
+            "model": "GPT-6.2",
+            "routing": "unknown",
+            "effort": "unknown",
+            "evidence": "GitHub pinned commits and independent worker review record",
+            "uncertainty": "exact model variant and effort unavailable; C did not rerun local tests"
+          }
         }
       ]
     },
@@ -425,7 +467,7 @@
       "priority": 50,
       "title": "Prioritize a bounded provider telemetry improvement",
       "kind": "report",
-      "status": "blocked",
+      "status": "ready",
       "depends_on": [
         "F-001"
       ],
@@ -438,14 +480,28 @@
       ],
       "attempts": [],
       "reviews": [],
-      "history": []
+      "history": [
+        {
+          "date": "2026-12-24T22:03:40.102Z",
+          "reason": "F-001 baseline accepted; do not assume live Pi or Claude inference readiness. Proceed with read-only design and offline evidence.",
+          "agent_provenance": {
+            "role": "C",
+            "harness": "ChatGPT",
+            "model": "GPT-6.2",
+            "routing": "unknown",
+            "effort": "unknown",
+            "evidence": "GitHub pinned commits and independent worker review record",
+            "uncertainty": "exact model variant and effort unavailable; C did not rerun local tests"
+          }
+        }
+      ]
     },
     {
       "id": "F-006",
       "priority": 5,
       "title": "Register laptop age recipient and design/test encrypted secret transport",
       "kind": "report",
-      "status": "reviewed",
+      "status": "ready",
       "depends_on": [],
       "allowed_paths": [
         "docs/agent-evidence/F-006.md",
@@ -702,8 +758,22 @@
         {
           "date": "2026-12-24T21:57:26Z",
           "reason": "Repaired incomplete R claim schema: first review claim omitted claimed_at, heartbeat_at and base_sha because claim variables were not exported. Worker R-laptop-d1a93f6a continues the same claim; review claim base remains c93dc39155a3f47e3435ea9f64368920a9f17ce8."
+        },
+        {
+          "date": "2026-12-24T22:03:40.102Z",
+          "reason": "Independent R approved partial synthetic report and reproduced it on laptop throwaway identity. Return only remaining acceptance items for laptop-local registration: install verified official age on PATH, run bootstrap on intended laptop OS account, publish public-only pending recipient metadata via candidate branch, supplement prior report; no secret values, no private key, no trusting until independent owner fingerprint verification. Do not repeat expensive synthetic checks unless needed. Preserve prior review and criteria.",
+          "agent_provenance": {
+            "role": "C",
+            "harness": "ChatGPT",
+            "model": "GPT-6.2",
+            "routing": "unknown",
+            "effort": "unknown",
+            "evidence": "GitHub pinned commits and independent worker review record",
+            "uncertainty": "exact model variant and effort unavailable; C did not rerun local tests"
+          }
         }
-      ]
+      ],
+      "requires_host": "owner_laptop"
     },
     {
       "id": "F-007",
@@ -733,7 +803,7 @@
       "title": "Owner laptop native Claude subscription readiness and bounded smoke",
       "kind": "report",
       "requires_host": "owner_laptop",
-      "status": "submitted",
+      "status": "review_ready",
       "depends_on": [],
       "allowed_paths": [
         "docs/agent-evidence/F-008.md"
@@ -847,7 +917,22 @@
         }
       ],
       "reviews": [],
-      "history": []
+      "history": [
+        {
+          "date": "2026-12-24T22:03:40.102Z",
+          "reason": "C inspected exact report scope; independent review of first-party Pro preflight and failed Fable smoke. No second smoke, paid credits or live readiness claim; report-only evidence.",
+          "reviewed_head": "d288f6ec6b9d0b5827c947858eadc4f975a3b4b6",
+          "agent_provenance": {
+            "role": "C",
+            "harness": "ChatGPT",
+            "model": "GPT-6.2",
+            "routing": "unknown",
+            "effort": "unknown",
+            "evidence": "GitHub pinned commits and independent worker review record",
+            "uncertainty": "exact model variant and effort unavailable; C did not rerun local tests"
+          }
+        }
+      ]
     },
     {
       "id": "F-009",
@@ -1010,6 +1095,19 @@
         "evidence": "GitHub commits and local synthetic tests",
         "uncertainty": "exact variant and effort unknown",
         "contribution": "provider backend setup and queue dispatch"
+      }
+    },
+    {
+      "date": "2026-12-24T22:03:40.102Z",
+      "decision": "F-001 complete; F-004 ready; F-005 ready; F-006 ready for laptop-only completion; F-003 review_ready; F-008 review_ready; actual Mac first-party Pro authentication verified by workers; default Fable model returned credits_required despite exhausted_included_allowance=false. No paid fallback or new smoke authorized. Recommend one explicit plan-covered model retry only with owner's confirmation.",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "routing": "unknown",
+        "effort": "unknown",
+        "evidence": "GitHub pinned commits and independent worker review record",
+        "uncertainty": "exact model variant and effort unavailable; C did not rerun local tests"
       }
     }
   ]
