@@ -2766,7 +2766,7 @@
       "priority": 15,
       "title": "Measure deterministic idle polling against always-infer control",
       "kind": "report",
-      "status": "claimed",
+      "status": "submitted",
       "depends_on": [],
       "allowed_paths": [
         "docs/agent-evidence/F-012.md"
@@ -2777,7 +2777,86 @@
         "Do not modify coordination/poll.mjs, runtime, tests or policy. Do not start watch loops that spend inference. No paid fallback.",
         "Record sanitized commands, results, missing evidence and provenance in the allowed report path only."
       ],
-      "attempts": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-24T22:53:38Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-24T22:53:05Z",
+            "heartbeat_at": "2026-12-24T22:53:38Z",
+            "base_sha": "94492ac0a03869e1d6a84d522ddf547b4c62d0e0"
+          },
+          "candidate": {
+            "branch": "cursor/f-012-idle-poll-8ed0",
+            "base_sha": "94492ac0a03869e1d6a84d522ddf547b4c62d0e0",
+            "head_sha": "26b4172f8204b29485a177a3021878562810b306",
+            "changed_paths": [
+              "docs/agent-evidence/F-012.md"
+            ]
+          },
+          "summary": "Idle I and R poll checks reported no eligible work and invoked no inference. Self-test passed. Always-infer control was not run. poll.mjs unmodified. Usage null.",
+          "commands": [
+            {
+              "command": "node coordination/poll.mjs --self-test",
+              "expected": "selector checks pass; no inference",
+              "observed": "7 checks passed; 0.077 s"
+            },
+            {
+              "command": "FACTORY_WORKER_ID=I-idle-f012 ... node coordination/poll.mjs I",
+              "expected": "idle I check; no inference",
+              "observed": "No eligible work; no inference invoked.; 0.857 s"
+            },
+            {
+              "command": "FACTORY_WORKER_ID=R-idle-f012 ... node coordination/poll.mjs R",
+              "expected": "idle R check; no inference",
+              "observed": "No eligible work; no inference invoked.; 0.807 s"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Always-infer live control not run.",
+            "Owning-worker idle poll skipped because F-012 claim would dispatch inference.",
+            "Quota not measured."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Idle checks invoked no model. Always-infer control was not run. Cursor worker counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 33021,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop; poll backend claude selected but idle path invoked no model",
+            "effort": null,
+            "contribution": "F-012 idle polling measurement report",
+            "evidence_source": "pinned poll.mjs and live idle dispatch checks",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Always-infer control omitted to avoid spending quota.",
+            "Idle I check used a non-owner worker id so the F-012 claim would not dispatch."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -2799,14 +2878,7 @@
             "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C did not rerun laptop tests, live smoke or provider billing checks"
           }
         }
-      ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-24T22:53:05Z",
-        "heartbeat_at": "2026-12-24T22:53:05Z",
-        "base_sha": "94492ac0a03869e1d6a84d522ddf547b4c62d0e0"
-      }
+      ]
     }
   ],
   "decisions": [
