@@ -5532,7 +5532,7 @@
       "priority": 17,
       "title": "Offline measurement of context-cli operations against minimal discovery",
       "kind": "report",
-      "status": "reviewing",
+      "status": "reviewed",
       "depends_on": [],
       "allowed_paths": [
         "docs/agent-evidence/F-021.md"
@@ -5622,7 +5622,104 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-24T23:18:34Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-24T23:18:01Z",
+            "heartbeat_at": "2026-12-24T23:18:34Z",
+            "base_sha": "57f27dfe9243e7439bdd6727480956aa950da709"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-021-context-measure-8ed0",
+            "base_sha": "7b4c4f9e3197e3e788c520c6f1c972194dbbc6cf",
+            "head_sha": "f016f9bc50a4c6d41f0d23e6aa33c4fd8949f890",
+            "changed_paths": [
+              "docs/agent-evidence/F-021.md"
+            ]
+          },
+          "summary": "Independent review approves the F-021 offline context measurement. Candidate adds only the allowed report. Reproduced pin 7b4c4f9 counts: control 53 files; focus 8; search kernel 20 focused; read 20 lines; expand src added 5 to focus 13; files --all total 53 returned 30 truncated. Wall times differ as single samples. No inference, no quality or quota claim. Context/kernel/tests/policy unchanged.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Pinned parent is 7b4c4f9e3197e3e788c520c6f1c972194dbbc6cf. Diff is only docs/agent-evidence/F-021.md. Independent node --test: 26 pass, 0 fail."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent pin measurement: git ls-files 53 files in 0.006 s. Tools sequence with focusPlan prompt kernel: focusSize 8, search 20 focused not truncated, read 20 lines, expand added 5 focusSize 13 eligible 53, sequence 0.297 s. files --all total 53 returned 30 truncated in 0.074 s. Usage null."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Single-sample wall times are not identical to the report (control 0.022 s, sequence 0.251 s, files --all 0.072 s). Report correctly treats listing and the tools sequence as different operation mixes and claims no quality or quota gain. Session init prompt was not named; counts reproduce with a kernel focus plan."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status 7b4c4f9..f016f9b",
+              "expected": "only docs/agent-evidence/F-021.md",
+              "observed": "A docs/agent-evidence/F-021.md"
+            },
+            {
+              "command": "git ls-files on pin 7b4c4f9",
+              "expected": "minimal discovery control",
+              "observed": "53 files; independent sample 0.006 s"
+            },
+            {
+              "command": "context-cli focus/search/read/expand/files --all on pin",
+              "expected": "reproduce result counts",
+              "observed": "focus 8; search 20 focused; read 20; expand added 5 focus 13; files --all 53/30 truncated"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "No live model usage or quality comparator.",
+            "Single sample only.",
+            "Projected-profile measurement not run."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No model inference ran. Cursor session counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 33437,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "independent F-021 context measurement review",
+            "evidence_source": "pinned candidate report, context-cli, and independent pin measurement",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed; wall times are single samples"
+          },
+          "limitations": [
+            "Report-only.",
+            "Does not authorize context, kernel, test, or policy changes.",
+            "Does not approve recipient trust."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-24T23:15:12Z",
@@ -5662,15 +5759,13 @@
             "evidence_source": "origin/main queue and pinned GitHub candidate compares",
             "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C did not rerun laptop checks"
           }
+        },
+        {
+          "date": "2026-12-24T23:18:34Z",
+          "reason": "R-laptop-d1a93f6a independently reviewed F-021 candidate f016f9bc50a4c6d41f0d23e6aa33c4fd8949f890. Verdict approve. Report-only measurement; no promotion. Recipient trust not approved."
         }
       ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-24T23:18:01Z",
-        "heartbeat_at": "2026-12-24T23:18:01Z",
-        "base_sha": "57f27dfe9243e7439bdd6727480956aa950da709"
-      }
+      "claim": null
     }
   ],
   "decisions": [
