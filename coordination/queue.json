@@ -8904,7 +8904,7 @@
       "priority": 29,
       "title": "Offline measurement of files --all truncation versus graph-omitted queue.json",
       "kind": "report",
-      "status": "reviewing",
+      "status": "reviewed",
       "depends_on": [
         "F-031"
       ],
@@ -8996,7 +8996,98 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-24T23:49:39Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-24T23:49:20Z",
+            "heartbeat_at": "2026-12-24T23:49:39Z",
+            "base_sha": "bafe00a17bed6aff0d10e2492ac0c727f3a720e2"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-033-truncation-measure-8ed0",
+            "base_sha": "c730d003551dacfebbeb5f41f7a9431434dce56f",
+            "head_sha": "aa5581f77ab362c47a0a33a0783ca4f634d2adc0",
+            "changed_paths": [
+              "docs/agent-evidence/F-033.md"
+            ]
+          },
+          "summary": "Independent review approves the F-033 truncation measurement. Candidate adds only the allowed report. Pin c730d00 has 57 tracked files including coordination/queue.json at 492026 bytes. Independent indexRepo: 56 files, omits queue.json. Sorted live-path position is 12 of 57, neighbors coordination/poll.mjs and coordination/secrets/README.md. Default files --all returns 30 truncated and includes queue.json at page index 12. Limit 100 returns all 57 untruncated at the same index. No inference, no quality or quota claim. Graph/context/kernel/tests/policy unchanged.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Pinned parent is c730d003551dacfebbeb5f41f7a9431434dce56f. Diff is only docs/agent-evidence/F-033.md. Independent node --test: 26 pass, 0 fail."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent pin measurement: git ls-files 57 including coordination/queue.json; indexRepo 56 omitting that path; queue.json 492026 bytes. livePaths position 12 with neighbors poll.mjs and secrets/README.md. files --all total 57 returned 30 truncated queue index 12; files --all --limit 100 returned 57 untruncated queue index 12; files queue.json --all returns the path. F-031 pin had 55 tracked files; this pin adds the two promoted F-029 docs files."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Inclusion on the truncated page follows current sort order. No pin was measured where queue.json sorts after position 30. Independent wall times included process startup and differed from the report samples. No quality or quota gain is claimed."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status c730d00..aa5581f",
+              "expected": "only docs/agent-evidence/F-033.md",
+              "observed": "A docs/agent-evidence/F-033.md"
+            },
+            {
+              "command": "git ls-files, indexRepo, livePaths, and context-cli files --all on pin c730d00",
+              "expected": "record sort position and truncated inclusion",
+              "observed": "57 tracked; 56 indexed omitting queue.json; position 12; default files --all includes queue.json; limit 100 returns 57"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "No live model usage or quality comparator.",
+            "No pin where coordination/queue.json sorts after position 30."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No model inference ran. Cursor session counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 19753,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "independent F-033 truncation measurement review",
+            "evidence_source": "pinned candidate report, indexRepo, livePaths, context-cli, and independent pin measurement",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed; wall times are local samples"
+          },
+          "limitations": [
+            "Report-only.",
+            "Does not authorize graph, context, kernel, test, or policy changes.",
+            "Does not approve recipient trust."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-24T23:45:43Z",
@@ -9035,15 +9126,13 @@
             "evidence_source": "origin/main at 52043989a4d04fcc4444e183e94bc3edaf6ece33 and submitted F-032/F-033 candidate SHAs",
             "uncertainty": "cloud coordinator verification is reported by the assignment; this worker rechecked candidate SHAs and report-only diffs"
           }
+        },
+        {
+          "date": "2026-12-24T23:49:39Z",
+          "reason": "R-laptop-d1a93f6a independently reviewed F-033 candidate aa5581f77ab362c47a0a33a0783ca4f634d2adc0. Verdict approve. Report-only truncation measurement; no promotion."
         }
       ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-24T23:49:20Z",
-        "heartbeat_at": "2026-12-24T23:49:20Z",
-        "base_sha": "bafe00a17bed6aff0d10e2492ac0c727f3a720e2"
-      }
+      "claim": null
     }
   ],
   "decisions": [
