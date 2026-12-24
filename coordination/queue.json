@@ -6663,7 +6663,7 @@
       "priority": 23,
       "title": "Read-only design of queue usage-completeness labels",
       "kind": "report",
-      "status": "reviewing",
+      "status": "reviewed",
       "depends_on": [
         "F-023"
       ],
@@ -6746,7 +6746,99 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-24T23:28:39Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-24T23:28:20Z",
+            "heartbeat_at": "2026-12-24T23:28:39Z",
+            "base_sha": "6c8d3c588b497dd5e75a07ba015d6acd5a6c3d9e"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-025-completeness-design-8ed0",
+            "base_sha": "10594640c1acd065a2aa447dd26f3feb68a44a7f",
+            "head_sha": "6b1f3c171adb007fb7dc3c11c9a2e3cb8eead7fa",
+            "changed_paths": [
+              "docs/agent-evidence/F-025.md"
+            ]
+          },
+          "summary": "Independent review approves the F-025 usage-completeness label design. Candidate adds only the allowed report. Independent pin classification matched: 49 submission/review records, 48 unknown, 1 partial F-010 attempt, 0 complete. Null is not converted to zero. Proposed later change is a derived queue-only read and does not overlap claimed F-002 web work. Queue, dashboard, adapters, tests, and policy unchanged.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Pinned parent is 10594640c1acd065a2aa447dd26f3feb68a44a7f. Diff is only docs/agent-evidence/F-025.md. Independent node --test: 26 pass, 0 fail."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent pin labels using the report rules: 22 completed tasks with 48 submission/review records, 47 unknown and 1 partial; including submitted F-024, 49 records, 48 unknown and 1 partial. F-010 attempt remains partial because five fields are numbers and subscription_coverage is null. Cache-read 0 stays a reported number. Promotion usage on F-007, F-015, and F-020 is all-null and adjacent."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "docs/agent-evidence/F-023.md is absent on pin 1059464 because report evidence was not merged; the reviewed F-023 candidate remains the audit source. No current record exercises complete. Design only; no queue field added."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status 1059464..6b1f3c1",
+              "expected": "only docs/agent-evidence/F-025.md",
+              "observed": "A docs/agent-evidence/F-025.md"
+            },
+            {
+              "command": "derive unknown/partial/complete from six usage fields on pin 1059464",
+              "expected": "null not treated as zero",
+              "observed": "49 submission/review records; 48 unknown; 1 partial F-010 attempt; 0 complete"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Cursor worker token and cost counters were not exposed.",
+            "Vendor quota not inspected.",
+            "No current queue record exercises complete."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No model inference ran. Cursor session counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 19238,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "independent F-025 completeness-label design review",
+            "evidence_source": "pinned candidate report and queue.json at 1059464",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Report-only.",
+            "Does not authorize queue, dashboard, adapter, test, or policy changes.",
+            "Does not approve recipient trust."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-24T23:25:07Z",
@@ -6786,15 +6878,13 @@
             "evidence_source": "origin/main queue and pinned GitHub candidate compares",
             "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C did not rerun laptop checks"
           }
+        },
+        {
+          "date": "2026-12-24T23:28:39Z",
+          "reason": "R-laptop-d1a93f6a independently reviewed F-025 candidate 6b1f3c171adb007fb7dc3c11c9a2e3cb8eead7fa. Verdict approve. Report-only completeness design; no promotion. Recipient trust not approved."
         }
       ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-24T23:28:20Z",
-        "heartbeat_at": "2026-12-24T23:28:20Z",
-        "base_sha": "6c8d3c588b497dd5e75a07ba015d6acd5a6c3d9e"
-      }
+      "claim": null
     }
   ],
   "decisions": [
