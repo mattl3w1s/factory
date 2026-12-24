@@ -8390,7 +8390,7 @@
       "priority": 27,
       "title": "Offline measurement of context-cli listing of graph-omitted queue.json",
       "kind": "report",
-      "status": "reviewing",
+      "status": "reviewed",
       "depends_on": [
         "F-026"
       ],
@@ -8482,7 +8482,98 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-24T23:44:03Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-24T23:43:43Z",
+            "heartbeat_at": "2026-12-24T23:44:03Z",
+            "base_sha": "0c25a7e1484b796890820e57f154fdb0922a99ba"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-031-queue-listing-8ed0",
+            "base_sha": "ccc0ec2fff21c41ea05bfd7599aee07adc1105d3",
+            "head_sha": "2e0656de83b764826984dfebc4875927a779078e",
+            "changed_paths": [
+              "docs/agent-evidence/F-031.md"
+            ]
+          },
+          "summary": "Independent review approves the F-031 queue listing measurement. Candidate adds only the allowed report. Pin ccc0ec2 has 55 tracked files including coordination/queue.json at 451237 bytes. Independent indexRepo: 54 files, omits queue.json. Default focused files total 8 without queue.json. files --all total 55 returned 30 truncated and includes queue.json. files queue.json --all returns the path. No inference, no quality or quota claim. Graph/context/kernel/tests/policy unchanged.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Pinned parent is ccc0ec2fff21c41ea05bfd7599aee07adc1105d3. Diff is only docs/agent-evidence/F-031.md. Independent node --test: 26 pass, 0 fail."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent pin measurement with kernel focus cap 8: git ls-files 55 including coordination/queue.json; indexRepo 54 omitting that path; queue.json 451237 bytes. files focused total 8 without queue.json; files --all total 55 returned 30 truncated and includes queue.json; files queue.json focused total 0; files queue.json --all returns coordination/queue.json. F-026 pin had 53 tracked files; this pin adds the two F-028 transport files."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "files --all truncates at 30; queue.json happened to fall inside that first page. Independent wall times included process startup and differed from the report samples. No quality or quota gain is claimed."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status ccc0ec2..2e0656d",
+              "expected": "only docs/agent-evidence/F-031.md",
+              "observed": "A docs/agent-evidence/F-031.md"
+            },
+            {
+              "command": "git ls-files, indexRepo, and context-cli files on pin ccc0ec2",
+              "expected": "whether listing still observes graph-omitted queue.json",
+              "observed": "55 tracked including queue.json; 54 indexed omitting it; files --all includes queue.json; focused files do not"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "No live model usage or quality comparator.",
+            "files --all truncates at 30; queue.json happened to fall inside that first page."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No model inference ran. Cursor session counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 20485,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "independent F-031 queue listing review",
+            "evidence_source": "pinned candidate report, indexRepo, context-cli, and independent pin measurement",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed; wall times are local samples"
+          },
+          "limitations": [
+            "Report-only.",
+            "Does not authorize graph, context, kernel, test, or policy changes.",
+            "Does not approve recipient trust."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-24T23:37:07Z",
@@ -8522,15 +8613,13 @@
             "evidence_source": "origin/main at 3ee219e66ad2cbd121cdf89bacf6cdf03d4f1121, integrated promotion blobs, and submitted F-030/F-031 candidate SHAs",
             "uncertainty": "cloud coordinator verification is reported by the assignment; this worker rechecked ancestry and blob identity, not laptop R test reruns"
           }
+        },
+        {
+          "date": "2026-12-24T23:44:03Z",
+          "reason": "R-laptop-d1a93f6a independently reviewed F-031 candidate 2e0656de83b764826984dfebc4875927a779078e. Verdict approve. Report-only queue listing measurement; no promotion."
         }
       ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-24T23:43:43Z",
-        "heartbeat_at": "2026-12-24T23:43:43Z",
-        "base_sha": "0c25a7e1484b796890820e57f154fdb0922a99ba"
-      }
+      "claim": null
     }
   ],
   "decisions": [
