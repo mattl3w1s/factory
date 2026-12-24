@@ -9179,7 +9179,7 @@
       "priority": 30,
       "title": "Offline synthetic signed roundtrip against promoted F-028 transport",
       "kind": "report",
-      "status": "reviewing",
+      "status": "reviewed",
       "depends_on": [
         "F-032"
       ],
@@ -9272,7 +9272,104 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-24T23:54:27Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-24T23:53:55Z",
+            "heartbeat_at": "2026-12-24T23:54:27Z",
+            "base_sha": "4254eed71639470fad7e5a2e51a34bdc62457c47"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-034-signed-roundtrip-8ed0",
+            "base_sha": "32f5885b6732a3e2edc79796d7c10c599b586fdc",
+            "head_sha": "493d985936c2364b4954fc5b54cf331525476410",
+            "changed_paths": [
+              "docs/agent-evidence/F-034.md"
+            ]
+          },
+          "summary": "Independent review approves the F-034 synthetic signed roundtrip report. Candidate adds only the allowed report. Pin 32f5885 transport blobs match reviewed F-028 candidate ecc38e08. Independent synthetic roundtrip restored the payload hash with --require-signature. Unsigned fixture inject restored the hash. Require-signature without allowed-signers exited 1 and produced no child hash. Self-tests 19/15/19 and node --test 26/26. No Factory envelopes published. No real sender enrolled. Recipient trust not approved.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Pinned parent is 32f5885b6732a3e2edc79796d7c10c599b586fdc. Diff is only docs/agent-evidence/F-034.md. Pin F-028 blobs match ecc38e08. Registry blob remains eb10a2d384f4b35af1423e8b639404344005a6d2. Candidate envelopes absent."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent private fixture: signed encrypt wrote age, manifest, and signature; signed inject restored payload SHA-256 and did not print the synthetic marker; unsigned inject restored the hash; --require-signature without allowed-signers exited 1 with no child hash. Self-tests 19, 15, 19; node --test 26 pass, 0 fail."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Synthetic signer and recipient only. Fixture envelopes lived only in a deleted temporary checkout. This does not enroll a real sender, publish a Factory envelope, authorize service scope, or approve recipient trust."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status 32f5885..493d985",
+              "expected": "only docs/agent-evidence/F-034.md",
+              "observed": "A docs/agent-evidence/F-034.md"
+            },
+            {
+              "command": "independent synthetic signed encrypt/inject against promoted transport",
+              "expected": "payload hash restored",
+              "observed": "signed inject hash match; marker not printed"
+            },
+            {
+              "command": "unsigned fixture inject and require-signature without allowed-signers",
+              "expected": "unsigned fixture works; missing trust fails closed",
+              "observed": "unsigned hash match; require-signature exit 1; no child hash"
+            },
+            {
+              "command": "F-007, F-015, F-028 self-tests and mise exec -- node --test",
+              "expected": "promoted baseline",
+              "observed": "19, 15, 19 pass; 26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "No real sender enrollment.",
+            "No published Factory envelope.",
+            "No authorized service scope."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No model inference ran. Cursor session counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 32433,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "independent F-034 synthetic signed roundtrip review",
+            "evidence_source": "pinned candidate report, promoted transport CLIs, and independent synthetic fixture",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Report-only.",
+            "Does not enroll a real sender or approve recipient trust.",
+            "Does not authorize real secret delivery."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-24T23:50:51Z",
@@ -9311,15 +9408,13 @@
             "evidence_source": "origin/main at e7717843d0218033bffc116599e3c670a84d0780 and submitted F-034/F-035 candidate SHAs",
             "uncertainty": "cloud coordinator verification is reported by the assignment; this worker rechecked candidate SHAs and report-only diffs"
           }
+        },
+        {
+          "date": "2026-12-24T23:54:27Z",
+          "reason": "R-laptop-d1a93f6a independently reviewed F-034 candidate 493d985936c2364b4954fc5b54cf331525476410. Verdict approve. Report-only synthetic signed roundtrip; no promotion. Recipient trust not approved. No real sender enrolled."
         }
       ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-24T23:53:55Z",
-        "heartbeat_at": "2026-12-24T23:53:55Z",
-        "base_sha": "4254eed71639470fad7e5a2e51a34bdc62457c47"
-      }
+      "claim": null
     },
     {
       "id": "F-035",
