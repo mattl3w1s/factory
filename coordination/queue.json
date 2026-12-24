@@ -307,7 +307,7 @@
       "priority": 30,
       "title": "Context efficiency measurement plan and offline baseline",
       "kind": "report",
-      "status": "claimed",
+      "status": "submitted",
       "depends_on": [],
       "allowed_paths": [
         "docs/agent-evidence/F-003.md"
@@ -318,16 +318,80 @@
         "Identify how to measure against real subscription quota signals only where exposed; provide cost-conscious run sizing, no live experimental inference.",
         "Recommend first small context improvement based on evidence, not extra mandatory scaffolding."
       ],
-      "attempts": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-24T22:02:13Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-24T22:01:27Z",
+            "heartbeat_at": "2026-12-24T22:02:13Z",
+            "base_sha": "7e2f40a2cd5929b08c5a6ce7fbafaf4e7e75b825"
+          },
+          "candidate": {
+            "branch": "cursor/f-003-context-baseline-8ed0",
+            "base_sha": "7e2f40a2cd5929b08c5a6ce7fbafaf4e7e75b825",
+            "head_sha": "caa2b4febffcf1fe48752815bb2f266ac56948b4",
+            "changed_paths": [
+              "docs/agent-evidence/F-003.md"
+            ]
+          },
+          "summary": "Audited context profiles and benchmark metrics. Offline mock suite verified 12/12 with empty usage and null reported cost. Proposed a bounded minimal-vs-tools live experiment and recommended no new mandatory context scaffold. No live experimental inference.",
+          "commands": [
+            {
+              "command": "mise exec -- node src/cli.mjs benchmark --suite benchmarks/demo.json --data <private-0700> --out <private-report>",
+              "expected": "offline mock plumbing; distinguish from model quality",
+              "observed": "12/12 verified; usage {}; reportedUsd null; promptBytes minimal 266 / tools 1003 / projected 1521"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "25 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "No live experimental inference.",
+            "No real-task verified success, tokens, cache, or interventions.",
+            "No authoritative remaining subscription quota.",
+            "Native retrieval traces not measured."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Cursor worker counters were not exposed. Mock benchmark usage was empty. Unknown is null, not zero."
+          },
+          "elapsed_ms": 46438,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-003 context measurement plan and offline mock baseline",
+            "evidence_source": "pinned Factory base, local mock benchmark, and repository docs/code audit",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Mock timings and prompt-byte differences are plumbing, not model-cost findings.",
+            "Live paired experiment deferred until a plan-covered smoke succeeds.",
+            "Claude default model previously failed with credits_required; no paid fallback."
+          ]
+        }
+      ],
       "reviews": [],
-      "history": [],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-24T22:01:27Z",
-        "heartbeat_at": "2026-12-24T22:01:27Z",
-        "base_sha": "7e2f40a2cd5929b08c5a6ce7fbafaf4e7e75b825"
-      }
+      "history": []
     },
     {
       "id": "F-004",
