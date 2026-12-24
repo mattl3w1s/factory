@@ -537,7 +537,7 @@
       "priority": 40,
       "title": "Protected promotion and observability architecture review",
       "kind": "report",
-      "status": "claimed",
+      "status": "submitted",
       "depends_on": [
         "F-001"
       ],
@@ -550,7 +550,70 @@
         "Identify protected paths requiring separately authorized work; do not alter implementation, tests, oracle or policy.",
         "Specify positive/negative acceptance checks and a staged implementation plan that preserves solver freedom and minimal control."
       ],
-      "attempts": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-24T22:44:16Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-24T22:43:44Z",
+            "heartbeat_at": "2026-12-24T22:44:16Z",
+            "base_sha": "4e13f206f2e1b8a4f898d74b64dbceabd9c55289"
+          },
+          "candidate": {
+            "branch": "cursor/f-004-promotion-observability-8ed0",
+            "base_sha": "4e13f206f2e1b8a4f898d74b64dbceabd9c55289",
+            "head_sha": "a21a2de63d6597a5712a2d888d29c8a2f4b76b04",
+            "changed_paths": [
+              "docs/agent-evidence/F-004.md"
+            ]
+          },
+          "summary": "Read-only map of kernel verification, current promotion gaps, a minimal external promotion controller, and a usage-completeness contract with explicit nulls. Protected paths identified. No implementation changes.",
+          "commands": [
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "25 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Controller and usage schema are unimplemented.",
+            "Authoritative remaining quota still unavailable."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Cursor worker counters were not exposed. F-004 was a read-only design report. Unknown is null, not zero."
+          },
+          "elapsed_ms": 32841,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-004 architecture review report",
+            "evidence_source": "pinned repository inspection and baseline tests",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Design only.",
+            "Protected adapter/store changes remain gated."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -570,14 +633,7 @@
             "uncertainty": "exact model variant and effort unavailable; C did not rerun local tests"
           }
         }
-      ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-24T22:43:44Z",
-        "heartbeat_at": "2026-12-24T22:43:44Z",
-        "base_sha": "4e13f206f2e1b8a4f898d74b64dbceabd9c55289"
-      }
+      ]
     },
     {
       "id": "F-005",
