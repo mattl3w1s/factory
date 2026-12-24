@@ -7967,7 +7967,7 @@
       "priority": 26,
       "title": "Read-only remaining real-secret gates after reviewed F-028 sender authentication",
       "kind": "report",
-      "status": "claimed",
+      "status": "submitted",
       "depends_on": [
         "F-020"
       ],
@@ -7980,7 +7980,81 @@
         "Propose the smallest later synthetic or documentation follow-up that does not require real secrets. Run node --test only as baseline observation.",
         "Record sanitized findings, missing evidence and provenance in the allowed report path only."
       ],
-      "attempts": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-24T23:38:12Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-24T23:37:44Z",
+            "heartbeat_at": "2026-12-24T23:38:12Z",
+            "base_sha": "2a3f4dbc28fa2a9115df6a243f0023389ce6537d"
+          },
+          "candidate": {
+            "branch": "cursor/f-030-secret-gates-8ed0",
+            "base_sha": "2a3f4dbc28fa2a9115df6a243f0023389ce6537d",
+            "head_sha": "9c34f1f7a60a6c81e79e1864933e1b0368394143",
+            "changed_paths": [
+              "docs/agent-evidence/F-030.md"
+            ]
+          },
+          "summary": "Read-only remaining real-secret gates. Recipient registry remains verified but is not a service-scope grant. F-015 transport is complete. Reviewed F-028 candidate ecc38e08 is not on origin/main; F-028 was promoting. Sender provenance remains open on main. Authorized service scope remains open. No envelopes published. No registry or transport change.",
+          "commands": [
+            {
+              "command": "inspect pin 2a3f4db registry, envelopes, and whether ecc38e08 is on origin/main",
+              "expected": "record remaining real-secret gates without treating unpromoted F-028 as delivered",
+              "observed": "recipient verified; envelopes absent; F-028 candidate not on main; main transport lacks --require-signature"
+            },
+            {
+              "command": "inspect reviewed F-028 candidate README and inject flags",
+              "expected": "record reviewed sender-authentication behavior without promoting it",
+              "observed": "authorized inject requires --require-signature and external allowed-signers; unsigned path documented synthetic-only"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "F-028 is not yet on origin/main.",
+            "No authorized service-scope record.",
+            "No published envelope or real credential inject."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No model inference ran. Cursor worker counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 28278,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-030 read-only remaining real-secret gates after reviewed F-028",
+            "evidence_source": "pinned origin/main registry and transport, reviewed F-028 candidate SHA, and queue status",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Did not re-verify recipient possession or approve recipient trust.",
+            "Did not re-run F-028 synthetic checks."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -8002,14 +8076,7 @@
             "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C did not rerun laptop checks"
           }
         }
-      ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-24T23:37:44Z",
-        "heartbeat_at": "2026-12-24T23:37:44Z",
-        "base_sha": "2a3f4dbc28fa2a9115df6a243f0023389ce6537d"
-      }
+      ]
     },
     {
       "id": "F-031",
