@@ -9933,7 +9933,7 @@
       "priority": 33,
       "title": "Read-only queue-summary of current dispatch usage completeness",
       "kind": "report",
-      "status": "reviewing",
+      "status": "reviewed",
       "depends_on": [
         "F-029"
       ],
@@ -10020,7 +10020,103 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-24T23:59:37Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-24T23:59:21Z",
+            "heartbeat_at": "2026-12-24T23:59:37Z",
+            "base_sha": "ac227f389b1404937ddb48e6d91a51eecc7cdbbf"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-037-queue-summary-8ed0",
+            "base_sha": "70c6849196d708063692d9cb805311080207ff7f",
+            "head_sha": "bb307a6200a466b29ada3a946b2effa57defa4c2",
+            "changed_paths": [
+              "docs/agent-evidence/F-037.md"
+            ]
+          },
+          "summary": "Independent review approves the F-037 queue-summary measurement. Candidate adds only the allowed report. Promoted utility blob matches the pin. Independent pin summary: 37 tasks; complete 34, claimed 1, submitted 1, ready 1; attempts 37 with 36 unknown and 1 partial; reviews 36 unknown; promotions 5 unknown; no complete records. Output omitted prompts, commands, paths, and explanations. Self-test 8/8. node --test 26/26. Missing usage not treated as zero. No F-002 overlap.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Pinned parent is 70c6849196d708063692d9cb805311080207ff7f. Diff is only docs/agent-evidence/F-037.md. Utility blob 0848e77 unchanged. Independent node --test: 26 pass, 0 fail."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent pin summary matched the report exactly: 37 tasks; status complete 34 claimed 1 submitted 1 ready 1; attempts 37 unknown 36 partial 1 complete 0 evidence 37; reviews 36 unknown evidence 36; promotions 5 unknown evidence 5. F-010 remains the only partial record. Output sanitized."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "No record exercises complete because subscription_coverage is never numeric on this pin. Quota remains unknown. Runtime store usage was not re-audited."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status 70c6849..bb307a6",
+              "expected": "only docs/agent-evidence/F-037.md",
+              "observed": "A docs/agent-evidence/F-037.md"
+            },
+            {
+              "command": "node docs/tools/queue-summary.mjs --self-test",
+              "expected": "8 checks",
+              "observed": "8 checks passed"
+            },
+            {
+              "command": "node docs/tools/queue-summary.mjs --queue pinned queue.json",
+              "expected": "sanitized completeness summary",
+              "observed": "37 tasks; attempts unknown 36 partial 1; reviews unknown 36; promotions unknown 5; sanitized"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Authoritative quota and subscription_coverage remain unknown.",
+            "No current record exercises the complete label."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No model inference ran. Cursor session counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 16407,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "independent F-037 queue-summary review",
+            "evidence_source": "pinned candidate report, promoted queue-summary utility, and pin queue.json",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Report-only.",
+            "Does not authorize queue, dashboard, adapter, test, or policy changes.",
+            "Does not approve recipient trust."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-24T23:56:05Z",
@@ -10059,15 +10155,13 @@
             "evidence_source": "origin/main at 27b037f06ddd7217133e96a86ecf94c2766b0d5e and submitted F-036/F-037 candidate SHAs",
             "uncertainty": "cloud coordinator verification is reported by the assignment; this worker rechecked candidate SHAs and candidate diffs"
           }
+        },
+        {
+          "date": "2026-12-24T23:59:37Z",
+          "reason": "R-laptop-d1a93f6a independently reviewed F-037 candidate bb307a6200a466b29ada3a946b2effa57defa4c2. Verdict approve. Report-only queue-summary measurement; no promotion."
         }
       ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-24T23:59:21Z",
-        "heartbeat_at": "2026-12-24T23:59:21Z",
-        "base_sha": "ac227f389b1404937ddb48e6d91a51eecc7cdbbf"
-      }
+      "claim": null
     }
   ],
   "decisions": [
