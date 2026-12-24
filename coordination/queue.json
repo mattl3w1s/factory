@@ -1951,7 +1951,7 @@
       "title": "Sonnet native Claude subscription smoke and model selection verification",
       "kind": "report",
       "requires_host": "owner_laptop",
-      "status": "reviewing",
+      "status": "reviewed",
       "depends_on": [],
       "allowed_paths": [
         "docs/agent-evidence/F-010.md"
@@ -2049,7 +2049,109 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-24T22:48:18Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-24T22:47:58Z",
+            "heartbeat_at": "2026-12-24T22:48:18Z",
+            "base_sha": "8c1db45c0f9c82eacf934e10c75e9029a5844368"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-010-sonnet-smoke-8ed0",
+            "base_sha": "deef713149664d68415b34c829779988eab4e443",
+            "head_sha": "020e4e8b6a58ea49f9be70ab3a162afcb0f1c9fb",
+            "changed_paths": [
+              "docs/agent-evidence/F-010.md"
+            ]
+          },
+          "summary": "Independent review approves the F-010 Sonnet smoke report. Offline wrapper checks reproduced. The authorized smoke was not repeated. Reported success is not a quota or billing measurement.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Candidate changed only docs/agent-evidence/F-010.md. Wrapper self-test 12 checks, plan-only check ready Pro/sonnet, Fable and fallback rejection, and node --test fail 0 reproduced on the laptop."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "The one authorized Sonnet smoke was not reissued. Smoke token counts, resolved model claude-sonnet-5-6, and API-equivalent cost remain I-reported. Extra-usage disablement is operator-confirmed only."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status deef713..020e4e8",
+              "expected": "only docs/agent-evidence/F-010.md",
+              "observed": "A docs/agent-evidence/F-010.md"
+            },
+            {
+              "command": "node coordination/claude-subscription.mjs --self-test",
+              "expected": "12 checks",
+              "observed": "12 checks passed"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs --check",
+              "expected": "ready sonnet",
+              "observed": "ready true; claude.ai; firstParty; pro; requestedModel sonnet"
+            },
+            {
+              "command": "wrapper -p --model fable / --fallback-model haiku",
+              "expected": "reject",
+              "observed": "both exit 1; no stdout"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "fail 0 on pinned base and candidate"
+            },
+            {
+              "command": "second Sonnet smoke",
+              "expected": "do not repeat authorized single smoke",
+              "observed": "not re-run"
+            }
+          ],
+          "missing_evidence": [
+            "Smoke CLI JSON was not re-opened.",
+            "Account usage UI not opened.",
+            "Remaining quota unknown."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Cursor session counters were not exposed. Review did not invoke live Claude inference. Unknown is null, not zero."
+          },
+          "elapsed_ms": 20000,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop; Claude plan-only preflight ready; no live smoke",
+            "effort": null,
+            "contribution": "independent F-010 report review and offline wrapper checks",
+            "evidence_source": "pinned candidate plus laptop offline commands",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed; smoke success not reissued"
+          },
+          "limitations": [
+            "Approval covers the submitted report only.",
+            "API-equivalent cost is not a subscription invoice.",
+            "No promotion requested."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-24T22:47:19Z",
@@ -2071,14 +2173,7 @@
             "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C did not rerun laptop tests or provider billing checks"
           }
         }
-      ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-24T22:47:58Z",
-        "heartbeat_at": "2026-12-24T22:47:58Z",
-        "base_sha": "8c1db45c0f9c82eacf934e10c75e9029a5844368"
-      }
+      ]
     }
   ],
   "decisions": [
