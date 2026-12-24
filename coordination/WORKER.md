@@ -22,3 +22,14 @@ FACTORY_WORKER_ID=I-laptop-01 mise exec -- node coordination/poll.mjs I --watch
 FACTORY_WORKER_ID=R-laptop-01 mise exec -- node coordination/poll.mjs R --watch
 ```
 The launcher checks remote queue once per minute, only invokes Pi for eligible work, and stops on Pi failure or incomplete handoff to avoid burning subscription capacity. Omit --watch for one dispatch check. No model invoked on idle. Check launcher selector offline: node coordination/poll.mjs --self-test. Actual Pi/Git auth must be tested on laptop. Stable claim schema: task.claim = {role, worker_id, claimed_at, heartbeat_at, base_sha}; clear claim only at handoff, preserving it under attempts or reviews. Recovery follows README rules.
+
+## Claude subscription or Pi worker backend
+
+On the owner's laptop, install the official Claude Code CLI and authenticate directly with `claude auth login`. Disable paid extra usage in the account settings before any unattended job. Confirm setup via `FACTORY_CLAUDE_PLAN_ONLY=1 mise exec -- node coordination/claude-subscription.mjs --check`. Do not copy OAuth credentials to the cloud or Git.
+
+```sh
+FACTORY_WORKER_ID=I-laptop-01 FACTORY_EXECUTION_HOST=owner_laptop FACTORY_WORKER_BACKEND=claude FACTORY_CLAUDE_PLAN_ONLY=1 mise exec -- node coordination/poll.mjs I --watch
+FACTORY_WORKER_ID=R-laptop-01 FACTORY_EXECUTION_HOST=owner_laptop FACTORY_WORKER_BACKEND=claude FACTORY_CLAUDE_PLAN_ONLY=1 mise exec -- node coordination/poll.mjs R --watch
+```
+
+Run in separate clean dispatch checkouts. Select either backend explicitly; absence defaults to Pi. Each Claude task uses official headless Claude Code, preflights subscription status, caps the invocation at 25 turns, and stops if it cannot hand off; no paid fallback or permission bypass. No model invocation at idle. Set FACTORY_EXECUTION_HOST=owner_laptop **only on the actual owner laptop**; remote Cursor agents must never claim a task marked requires_host=owner_laptop. Existing cloud agents can keep working on all other eligible tasks using their current native harness. Report actual backend/routing and quota coverage, not assumed billing.
