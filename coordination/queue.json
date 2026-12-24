@@ -9696,7 +9696,7 @@
       "priority": 32,
       "title": "Add pending synthetic-only opaque service-scope label",
       "kind": "code",
-      "status": "claimed",
+      "status": "submitted",
       "depends_on": [
         "F-035"
       ],
@@ -9709,7 +9709,81 @@
         "Run node --test only as baseline observation. No protected runtime changes.",
         "Document the pending synthetic-only label and sanitized checks in the candidate. Independent review and gated promotion remain required."
       ],
-      "attempts": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-24T23:57:03Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-24T23:56:39Z",
+            "heartbeat_at": "2026-12-24T23:57:03Z",
+            "base_sha": "01c6c9dc1f5c6d0fba40933a8b5e43c71d680846"
+          },
+          "candidate": {
+            "branch": "cursor/f-036-pending-scope-8ed0",
+            "base_sha": "01c6c9dc1f5c6d0fba40933a8b5e43c71d680846",
+            "head_sha": "88fd7069e79d8650a95786d2638d25955aa87874",
+            "changed_paths": [
+              "coordination/secrets/scopes/README.md",
+              "coordination/secrets/scopes/scope01.json"
+            ]
+          },
+          "summary": "Added pending synthetic-only opaque service-scope label scope01 with reviewed F-035 fields. Status remains pending. No credentials, registry, transport, envelope, sender enrollment, or recipient-trust change. node --test 26/26.",
+          "commands": [
+            {
+              "command": "validate coordination/secrets/scopes/scope01.json fields",
+              "expected": "only F-035 fields; purpose synthetic-only; status pending",
+              "observed": "scope_id scope01; recipient_id laptop7c3e91b0; purpose synthetic-only; status pending; created_at present"
+            },
+            {
+              "command": "confirm registry blob and envelopes unchanged",
+              "expected": "no registry or envelope change",
+              "observed": "registry blob eb10a2d384f4b35af1423e8b639404344005a6d2; envelopes absent"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Scope remains pending and is not authorized.",
+            "No real secret delivery or sender enrollment."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No model inference ran. Cursor worker counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 24295,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-036 pending synthetic-only opaque service-scope label",
+            "evidence_source": "candidate scopes label, field validation, and node --test",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Pending synthetic-only label; not an authorization.",
+            "Independent review and gated promotion remain required."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -9731,14 +9805,7 @@
             "uncertainty": "exact coordinator queue blob c629935 was unavailable; reconstruction follows the coordinator intended status changes, refill titles, dependencies, and acceptance"
           }
         }
-      ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-24T23:56:39Z",
-        "heartbeat_at": "2026-12-24T23:56:39Z",
-        "base_sha": "01c6c9dc1f5c6d0fba40933a8b5e43c71d680846"
-      }
+      ]
     },
     {
       "id": "F-037",
