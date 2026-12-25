@@ -29512,7 +29512,7 @@
         "Do not change queue-audit.mjs, queue-summary.mjs, task-packet.mjs, README.md, docs/usage.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work.",
         "Freeze synthetic checks for invalid owned-claim timestamps, valid owned claims, idle selection, and large-queue read. Run node coordination/poll.mjs --self-test and node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "claimed",
+      "status": "submitted",
       "attempts": [
         {
           "attempt": 1,
@@ -29579,6 +29579,82 @@
             "effort": null,
             "contribution": "F-091 poll owned-claim timestamp fail-closed selector",
             "evidence_source": "claim base 1d48f32, candidate 8f0662a, poll self-test, and node --test",
+            "uncertainty": "Claude dispatch token usage not exposed"
+          },
+          "limitations": [
+            "Dispatch selector only; not promoted."
+          ]
+        },
+        {
+          "attempt": 2,
+          "submitted_at": "2026-12-25T03:13:58Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T03:13:30Z",
+            "heartbeat_at": "2026-12-25T03:13:58Z",
+            "base_sha": "33ce2e5f603a92f7d4e606095adb82484cddbe09"
+          },
+          "candidate": {
+            "branch": "cursor/f-091-poll-owned-claim-timestamps-a2-8ed0",
+            "base_sha": "33ce2e5f603a92f7d4e606095adb82484cddbe09",
+            "head_sha": "29814181aa84f7cec981a9969d8d1922492fd79d",
+            "changed_paths": [
+              "coordination/poll.mjs"
+            ]
+          },
+          "summary": "Attempt 2 rejects impossible owned-claim timestamps such as 2026-02-30T00:00:00Z and 2026-12-25T24:00:00Z. Date.parse rollover no longer resumes those claims. Earlier fail-closed checks for missing timestamps, malformed timestamps, and invalid base pins remain. Self-test 22/22. Claude poll dispatch could not fetch origin and made no claim.",
+          "commands": [
+            {
+              "command": "FACTORY_WORKER_BACKEND=claude FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/poll.mjs I",
+              "expected": "dispatch F-091",
+              "observed": "Claude reported git fetch approval refusal; no claim; poll stopped"
+            },
+            {
+              "command": "node coordination/poll.mjs --self-test",
+              "expected": "impossible timestamp fail-closed self-test succeeds",
+              "observed": "22 checks passed"
+            },
+            {
+              "command": "validUtc probes for 2026-02-30T00:00:00Z and 2026-12-25T24:00:00Z",
+              "expected": "Date.parse may roll over, but validUtc is false",
+              "observed": "both values parse finitely and validUtc is false; 2026-12-25T00:00:00Z remains valid"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Claude dispatch did not complete the claim or implementation.",
+            "Quota not measured."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude dispatch ran but counters were not exposed. Cursor worker counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 150000,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+            "effort": null,
+            "contribution": "F-091 attempt 2 impossible owned-claim timestamp rejection",
+            "evidence_source": "claim base 33ce2e5, candidate 2981418, poll self-test, timestamp probes, and node --test",
             "uncertainty": "Claude dispatch token usage not exposed"
           },
           "limitations": [
@@ -29857,15 +29933,29 @@
             "evidence_source": "fresh origin/main 33ce2e5f603a92f7d4e606095adb82484cddbe09",
             "uncertainty": null
           }
+        },
+        {
+          "date": "2026-12-25T03:13:58Z",
+          "reason": "Submit F-091 attempt 2 at 29814181aa84f7cec981a9969d8d1922492fd79d. Diff limited to coordination/poll.mjs. Independent review required. No promotion.",
+          "reviewed_head": "29814181aa84f7cec981a9969d8d1922492fd79d",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+            "effort": null,
+            "contribution": "F-091 attempt 2 submission after laptop correction",
+            "evidence_source": "fresh origin/main eb5e2e0f16274a674a90a87a4da07cbb4869928b",
+            "uncertainty": null
+          }
         }
       ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T03:13:30Z",
-        "heartbeat_at": "2026-12-25T03:13:30Z",
-        "base_sha": "33ce2e5f603a92f7d4e606095adb82484cddbe09"
-      }
+      "claim": null
     },
     {
       "id": "F-092",
