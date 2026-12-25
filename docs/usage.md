@@ -71,3 +71,13 @@ node docs/tools/queue-audit.mjs --queue coordination/queue.json
 ```
 
 See [docs/queue-audit.md](queue-audit.md).
+
+## Poll launcher
+
+Promoted `coordination/poll.mjs` can read `coordination/queue.json` when that file is larger than 1 MiB. Do not shrink the queue to make poll work. A deterministic queue check that finds no eligible task still returns without invoking a model.
+
+```sh
+node coordination/poll.mjs --self-test
+```
+
+See [coordination/WORKER.md](../coordination/WORKER.md).
