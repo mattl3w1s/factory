@@ -33412,8 +33412,92 @@
         "Do not change poll.mjs, task-packet.mjs, queue-summary.mjs, docs/usage.md, docs/context.md, docs/operator-quickstart.md, README.md, coordination/WORKER.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work, promotion_ready F-096 usage.md work, or promotion_ready F-097 context.md work.",
         "Freeze synthetic checks for calendar-impossible timestamps, valid timestamps, missing timestamps, and stale heartbeat. Run node docs/tools/queue-audit.mjs --self-test and node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "claimed",
-      "attempts": [],
+      "status": "submitted",
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T03:30:02Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T03:29:27Z",
+            "heartbeat_at": "2026-12-25T03:30:02Z",
+            "base_sha": "d15c1cef15c3b03ec295ebfb8d6181ee5b21d557"
+          },
+          "candidate": {
+            "branch": "cursor/f-098-queue-audit-calendar-timestamps-8ed0",
+            "base_sha": "d15c1cef15c3b03ec295ebfb8d6181ee5b21d557",
+            "head_sha": "244852799ec134f7ef52ae347a3890d98b86c8fe",
+            "changed_paths": [
+              "docs/tools/queue-audit.mjs",
+              "docs/queue-audit.md"
+            ]
+          },
+          "summary": "Queue-audit now reports invalid_claim_timestamp for UTC-shaped claim timestamps that Date.parse rolls over, including 2026-02-30T00:00:00Z, 2026-12-25T24:00:00Z, and 2025-02-29T00:00:00Z. Valid timestamps, leap-day 2024-02-29T00:00:00Z, missing timestamps, and the stale-heartbeat warning remain. Self-test 23/23. Claude poll dispatch could not fetch origin and made no claim.",
+          "commands": [
+            {
+              "command": "FACTORY_WORKER_BACKEND=claude FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/poll.mjs I",
+              "expected": "dispatch F-098",
+              "observed": "Claude reported git fetch approval refusal; no claim; poll stopped"
+            },
+            {
+              "command": "node docs/tools/queue-audit.mjs --self-test",
+              "expected": "calendar fail-closed self-test succeeds",
+              "observed": "23 checks passed"
+            },
+            {
+              "command": "parseUtc probes for 2026-02-30T00:00:00Z, 2026-12-25T24:00:00Z, and 2025-02-29T00:00:00Z",
+              "expected": "Date.parse may roll over, but parseUtc is null",
+              "observed": "all three parse finitely and parseUtc is null; leap-day and ordinary UTC remain valid"
+            },
+            {
+              "command": "node docs/tools/queue-audit.mjs --queue <current origin/main queue>",
+              "expected": "read-only live audit",
+              "observed": "1877846 bytes; 0 errors; claim_action and promotion_decision null"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Claude dispatch did not complete the claim or implementation.",
+            "Quota not measured."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude dispatch ran but counters were not exposed. Cursor worker counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 150000,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+            "effort": null,
+            "contribution": "F-098 queue-audit calendar-impossible timestamp fail-closed",
+            "evidence_source": "claim base d15c1ce, candidate 2448527, self-test, calendar probes, live audit, and node --test",
+            "uncertainty": "Claude dispatch token usage not exposed"
+          },
+          "limitations": [
+            "Audit support tool only.",
+            "Not promoted."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -33454,15 +33538,29 @@
             "evidence_source": "fresh origin/main d15c1cef15c3b03ec295ebfb8d6181ee5b21d557",
             "uncertainty": null
           }
+        },
+        {
+          "date": "2026-12-25T03:30:02Z",
+          "reason": "Submit F-098 at 244852799ec134f7ef52ae347a3890d98b86c8fe. Diff limited to docs/tools/queue-audit.mjs and docs/queue-audit.md. Independent review required. No promotion.",
+          "reviewed_head": "244852799ec134f7ef52ae347a3890d98b86c8fe",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+            "effort": null,
+            "contribution": "F-098 submission after laptop implementation",
+            "evidence_source": "fresh origin/main 161886cbb1d7f181ad1498958966809907e0b6c1",
+            "uncertainty": null
+          }
         }
       ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T03:29:27Z",
-        "heartbeat_at": "2026-12-25T03:29:27Z",
-        "base_sha": "d15c1cef15c3b03ec295ebfb8d6181ee5b21d557"
-      }
+      "claim": null
     },
     {
       "id": "F-099",
