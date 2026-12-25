@@ -35920,7 +35920,7 @@
       ],
       "priority": 6,
       "kind": "code",
-      "status": "reviewing",
+      "status": "reviewed",
       "attempts": [
         {
           "attempt": 1,
@@ -36197,6 +36197,111 @@
             "Does not review or release F-062.",
             "Does not overlap claimed F-002 web work."
           ]
+        },
+        {
+          "reviewed_at": "2026-12-25T04:00:24Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T03:59:16Z",
+            "heartbeat_at": "2026-12-25T04:00:24Z",
+            "base_sha": "03e489c68549019b5d9b1a8c9d7a088c63ec3208"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-103-match-centered-snippets-a2-8ed0",
+            "base_sha": "ea47db563b445c2adb89a2ab2c701eba6fff4138",
+            "head_sha": "ba3c106d8ef7b65a3c056996e03f78959a168314",
+            "changed_paths": [
+              "src/context.mjs"
+            ]
+          },
+          "summary": "Independent review approves F-103 attempt 2. Candidate ba3c106 changes only src/context.mjs. Previous case-fold finding is fixed: a long line of 400 U+0130 characters plus needle now reports matchStart 400 and the snippet contains needle; the short-line case reports matchStart 10. Word mode on the same prefix reports matchStart 401 and includes needle. ASCII fixture still shows baseline late literal, word, case, and punctuation snippets omitting the query, while candidate snippets include it within 300 UTF-16 units. Short lines, early hits, no-hit, and limit/truncation remain. F-088 fixture 14/14. Claude plan-only inspection recommended approve after reading the candidate; independent R checks ran the fixtures. node --test 26/26. Not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Previous finding rechecked. Independent Unicode fixture: baseline long-line literal and word snippets omitted needle. Candidate literal matchStart 400, snippetStart 253, matchOffset 147, snippet contains needle. Short line matchStart 10. Word matchStart 401 and snippet contains needle. Offsets are original-line UTF-16 units."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "ASCII independent fixture: baseline late literal, late word, case, and punctuation snippets omitted the query; candidate snippets included it, stayed within 300 units, and recorded utf16-code-units. Short line text unchanged. Early long-line hit still starts at 0 with the same 300-unit prefix. No-hit empty. limit 1 truncated. Late candidate JSON 547 bytes versus baseline 435. Diff limited to src/context.mjs. tests/ unchanged."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Metadata field names are camelCase. Returned JSON is larger because every match carries snippet metadata. A clipped snippet can be 299 units when an edge would split a surrogate pair. Query i still matches a line containing both ASCII i and U+0130, same as baseline lowercasing. Claude could not run node commands. F-062 remains blocked. F-002 claim was not stolen."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status ea47db5..ba3c106",
+              "expected": "only src/context.mjs",
+              "observed": "M src/context.mjs"
+            },
+            {
+              "command": "independent ASCII fixture comparing origin/main and candidate searchFiles",
+              "expected": "baseline late hits omit query; candidate late hits include query within 300 units; short/early/no-hit/limit preserved",
+              "observed": "ASCII checks passed; candidate late snippets included the query and stayed bounded"
+            },
+            {
+              "command": "independent Unicode fixture rechecking previous U+0130 finding",
+              "expected": "candidate snippet contains needle and matchStart uses original-line coordinates",
+              "observed": "long literal matchStart 400 with needle in snippet; short matchStart 10; word matchStart 401 with needle in snippet"
+            },
+            {
+              "command": "node docs/tools/context-relevance-fixture.mjs --self-test",
+              "expected": "F-088 fixture preserved",
+              "observed": "14 checks passed"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-103 attempt 2 inspection",
+              "expected": "Claude reviews local candidate without git network",
+              "observed": "Claude recommended approve after reading the candidate; node commands required approval and were not counted as a candidate defect"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Claude could not run the fixtures or node --test because node commands required approval.",
+            "Quota not measured."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude plan-only preflight reported first-party claude.ai Pro and Sonnet. Token usage and quota coverage were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 180000,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+            "harness_version": null,
+            "model": "sonnet",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, plan-only",
+            "effort": null,
+            "contribution": "independent F-103 attempt 2 match-centered snippet review",
+            "evidence_source": "pinned candidate ba3c106, independent ASCII and Unicode fixtures, F-088 fixture, Claude local inspection, and node --test",
+            "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+          },
+          "limitations": [
+            "Code candidate; not promoted.",
+            "Does not review or release F-062.",
+            "Does not overlap claimed F-002 web work."
+          ]
         }
       ],
       "history": [
@@ -36394,15 +36499,29 @@
             "evidence_source": "fresh origin/main 03e489c68549019b5d9b1a8c9d7a088c63ec3208",
             "uncertainty": null
           }
+        },
+        {
+          "date": "2026-12-25T04:00:24Z",
+          "reason": "Record F-103 attempt 2 independent review approval of candidate ba3c106d8ef7b65a3c056996e03f78959a168314. Leave F-062 blocked. Do not steal F-002.",
+          "reviewed_head": "ba3c106d8ef7b65a3c056996e03f78959a168314",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-103 attempt 2 review record",
+            "evidence_source": "fresh origin/main d311ca5c2ae4cd13702540fced9446afa2dabec0",
+            "uncertainty": null
+          }
         }
       ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T03:59:16Z",
-        "heartbeat_at": "2026-12-25T03:59:16Z",
-        "base_sha": "03e489c68549019b5d9b1a8c9d7a088c63ec3208"
-      }
+      "claim": null
     },
     {
       "id": "F-104",
