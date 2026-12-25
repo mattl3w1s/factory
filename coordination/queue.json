@@ -14613,7 +14613,7 @@
         "On promoted F-046 base, extend signed envelope manifest schema so opaque scope ID/recipient and expected intended purpose are authenticated exact bytes; authorized inject must reject a caller-supplied scope different from manifest binding, absent/mismatched/unauthorized label, and fail closed before decrypt/child. Source/publication pins must be clearly distinguished. Require independently anchored sender trust; do not accept repo-only self-asserted scope as actual owner grant.",
         "Use synthetic fixtures only, no real scope authorization or recipient metadata changes. Explicitly separate legacy synthetic-only unsigned paths from authorized delivery, preserve historical acceptance checks and add independent synthetic tests for scope substitution, missing scope binding, signature/replay/version failures and correct signed roundtrip. Do not weaken existing checks or Factory baseline tests. Document migration/compatibility; no real credentials, envelopes, paid services or protected runtime changes."
       ],
-      "status": "promoting",
+      "status": "promoted",
       "attempts": [
         {
           "attempt": 1,
@@ -14909,14 +14909,92 @@
         {
           "date": "2026-12-25T00:58:45Z",
           "reason": "R-laptop-d1a93f6a claimed F-052 for promotion of reviewed candidate 455b99de0db6a88ac6e53d3b147ab8addbfde269. Pending scope not a service grant."
+        },
+        {
+          "date": "2026-12-25T01:02:19Z",
+          "reason": "R-laptop-d1a93f6a promoted reviewed F-052 candidate 455b99de0db6a88ac6e53d3b147ab8addbfde269 as 1d4dcc2828de0433a3cef4358231f9198c90dd9f. Reviewed diff identical; pending scope01 unchanged; post-push checks passed. Pending scope not treated as a service grant.",
+          "integrated_sha": "1d4dcc2828de0433a3cef4358231f9198c90dd9f"
         }
       ],
-      "claim": {
-        "role": "R",
+      "claim": null,
+      "promotion": {
+        "promoted_at": "2026-12-25T01:02:19Z",
         "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T00:58:45Z",
-        "heartbeat_at": "2026-12-25T00:58:45Z",
-        "base_sha": "07dbcb99371a694328eaba6775a8cfd7b264f774"
+        "role": "R",
+        "claim": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "claimed_at": "2026-12-25T00:58:45Z",
+          "heartbeat_at": "2026-12-25T01:02:19Z",
+          "base_sha": "07dbcb99371a694328eaba6775a8cfd7b264f774"
+        },
+        "reviewed_head": "455b99de0db6a88ac6e53d3b147ab8addbfde269",
+        "reviewed_base": "c83f25776f83aadc11a62acc7c0269810e64b356",
+        "integration_base": "af08cbee22553a356fe73116711dbdceee64e792",
+        "integrated_sha": "1d4dcc2828de0433a3cef4358231f9198c90dd9f",
+        "paths": [
+          "coordination/secrets/transport/F-052-ACCEPTANCE.md",
+          "coordination/secrets/transport/README.md",
+          "coordination/secrets/transport/encrypt.mjs",
+          "coordination/secrets/transport/inject.mjs",
+          "coordination/secrets/transport/lib.mjs",
+          "coordination/secrets/transport/self-test-f028.mjs",
+          "coordination/secrets/transport/self-test-f046.mjs",
+          "coordination/secrets/transport/self-test-f052.mjs"
+        ],
+        "commands": [
+          {
+            "command": "cherry-pick reviewed F-052 commit onto fresh main af08cbe",
+            "expected": "clean apply; reviewed diff identical; blobs match",
+            "observed": "1d4dcc2; eight transport files; reviewed diff identical; inject 275c820"
+          },
+          {
+            "command": "validate pending scope01 and registry",
+            "expected": "pending synthetic-only; registry unchanged",
+            "observed": "scope01 pending synthetic-only; registry eb10a2d"
+          },
+          {
+            "command": "self-tests and node --test on exact pushed integration",
+            "expected": "preserved acceptance and baseline",
+            "observed": "F-052 23/23; F-046 19/19; F-028 19/19; F-015 15/15; node --test 26/26"
+          },
+          {
+            "command": "git push origin HEAD:main (non-force)",
+            "expected": "fast-forward",
+            "observed": "af08cbe..1d4dcc2"
+          }
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "subscription_coverage": null,
+          "explanation": "No model inference ran. Promotion used deterministic local checks. Unknown is null, not zero."
+        },
+        "elapsed_ms": 214260,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+          "harness": "Cursor Agent",
+          "harness_version": null,
+          "model": "Composer",
+          "provider": "Cursor",
+          "model_version": null,
+          "routing": "cursor-native-laptop",
+          "effort": null,
+          "contribution": "independent F-052 integration verification and non-force promotion",
+          "evidence_source": "fresh main integration worktree, pinned reviewed candidate, post-push origin/main checks",
+          "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+        },
+        "limitations": [
+          "Pending scope01 is not a service grant.",
+          "Recipient trust not approved.",
+          "No real secrets.",
+          "C must confirm integrated SHA before complete."
+        ]
       }
     },
     {
