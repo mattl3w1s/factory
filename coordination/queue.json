@@ -57621,7 +57621,7 @@
         "Do not change src/graph.mjs, src/context.mjs, src/context-cli.mjs, README.md, docs/usage.md, docs/operator-quickstart.md, docs/context-relevance-deck.md, docs/context-relevance-fixture.md, runtime, web, tests or protected paths. Do not overlap claimed F-002 dashboard work. Do not reopen F-123 or F-124.",
         "Verify the documented eligible-node edge rule against current origin/main with a temporary Git fixture covering a regular eligible target and an omitted preferred target with a lower-priority eligible extension. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "reviewing",
+      "status": "reviewed",
       "attempts": [
         {
           "attempt": 1,
@@ -57710,14 +57710,106 @@
           ]
         }
       ],
-      "reviews": [],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T15:26:23Z",
-        "heartbeat_at": "2026-12-25T15:26:23Z",
-        "base_sha": "4cc4b47d917ab45bea7799266fc91b2ea2a98e84"
-      },
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T15:27:13Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T15:26:23Z",
+            "heartbeat_at": "2026-12-25T15:27:13Z",
+            "base_sha": "4cc4b47d917ab45bea7799266fc91b2ea2a98e84"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "claude/f-150-eligible-node-docs-8ed0",
+            "base_sha": "dd8cfab7a657a9488ba97ae25fadb5ba9e0b3029",
+            "head_sha": "461f9061369612320facefcaa730cfde95b20662",
+            "changed_paths": [
+              "docs/context.md"
+            ]
+          },
+          "summary": "Independent review approves F-150. Candidate 461f906 is based on claim base dd8cfab and changes only docs/context.md. The docs keep first Git-tracked path precedence and the existing extension and directory-index order, state eligible-node omission for missing, non-regular/symlink and files larger than 256000 bytes, state that a relative-import edge is emitted only when both endpoints are eligible graph nodes, and state that an omitted preferred tracked target is not replaced by a lower-priority extension or index. Independent fixture 23/23 against promoted graph blob 624d52b: regular eligible edge src/importer.mjs -> src/ok.mjs kept; omitted oversized preferred src/pref produced no edge and was not replaced by eligible src/pref.js. node --test 26/26. Claude plan-only inspection recommended approve. F-150 usage remains the partial snapshot; cost and quota remain null. Not promoted. F-149 submission preserved.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Diff versus claim base dd8cfab7a657a9488ba97ae25fadb5ba9e0b3029 changes only docs/context.md. Candidate blob 600dc252673d1a23419030ab22cf2708b2e1dd9f. Current main docs blob remains pre-candidate 5abf302708484cef9242145789fd58709a090508. Promoted graph blob remains 624d52b07d0103521c525f00b99a6606c5103ce8. Context runtime, README, usage, operator, deck, fixture, and kernel blobs match current main."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Candidate paragraph keeps the existing resolution order and adds eligible-node omission, both-endpoints-eligible edge emission, and no lower-priority fallback. Opening graph paragraph now says snapshot heuristic, not a security boundary, and that native reads remain available."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent temporary Git fixture against the promoted graph: regular eligible edge kept; omitted missing, oversized, symlink and preferred src/pref targets omitted from nodes and produced no edges; eligible src/pref.js was not substituted; first-tracked order still prefers src/c.js over src/c.mjs; every emitted edge had both endpoints in eligible nodes."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Claude plan-only inspection read docs/context.md only and did not run node commands. Review usage, cost, and quota were not exposed and remain null. This review does not promote F-150 and does not review F-149."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff dd8cfab7a657a9488ba97ae25fadb5ba9e0b3029..461f9061369612320facefcaa730cfde95b20662",
+              "expected": "only docs/context.md",
+              "observed": "M docs/context.md; blob 600dc25"
+            },
+            {
+              "command": "independent docs and graph fixture against candidate docs/context.md and promoted src/graph.mjs",
+              "expected": "docs state eligible-node omission and no lower-priority fallback; regular eligible edge kept",
+              "observed": "23/23"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline",
+              "observed": "26 pass, 0 fail on candidate and current main"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... F-150 inspection",
+              "expected": "Claude inspects docs/context.md without git network",
+              "observed": "Claude recommended approve after reading the candidate document; node commands were not run by Claude"
+            }
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude plan-only inspection used first-party claude.ai. Token usage, cost, and quota coverage were not exposed. F-150 attempt usage remains the recorded partial snapshot; cost and quota remain null. Unknown is null, not zero."
+          },
+          "elapsed_ms": null,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+            "harness_version": null,
+            "model": "sonnet",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, plan-only",
+            "effort": null,
+            "contribution": "independent F-150 eligible-node documentation review",
+            "evidence_source": "pinned candidate 461f906, independent docs and graph fixture, Claude local inspection, and node --test",
+            "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+          },
+          "limitations": [
+            "Review only; F-150 is not promoted.",
+            "Does not review F-149.",
+            "Does not merge the F-148 or F-137 reports.",
+            "Does not overlap claimed F-002 web work."
+          ]
+        }
+      ],
+      "claim": null,
       "history": [
         {
           "date": "2026-12-25T15:21:30Z",
@@ -57813,6 +57905,26 @@
             "effort": null,
             "contribution": "F-150 independent review claim",
             "evidence_source": "fresh origin/main 4cc4b47d917ab45bea7799266fc91b2ea2a98e84",
+            "uncertainty": null
+          }
+        },
+        {
+          "date": "2026-12-25T15:27:13Z",
+          "reason": "Independent review approves F-150 candidate 461f9061369612320facefcaa730cfde95b20662. Not promoted. Preserve the F-149 submission. Do not review F-149. Do not steal F-002. Do not merge the F-148 or F-137 reports.",
+          "reviewed_head": "461f9061369612320facefcaa730cfde95b20662",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-150 independent review handoff",
+            "evidence_source": "fresh origin/main c399e051eecaf89928c502265d89d18c522354b3",
             "uncertainty": null
           }
         }
