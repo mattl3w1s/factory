@@ -21993,8 +21993,87 @@
         "Run node --test only as baseline observation. Poll selector self-test may be used as a deterministic check.",
         "Record sanitized findings, missing evidence and provenance in the allowed report path only."
       ],
-      "status": "claimed",
-      "attempts": [],
+      "status": "submitted",
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T02:15:50Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T02:15:28Z",
+            "heartbeat_at": "2026-12-25T02:15:50Z",
+            "base_sha": "9a8f07c8b960354e24b45912413cec595791aa68"
+          },
+          "candidate": {
+            "branch": "cursor/f-076-poll-large-queue-recheck-8ed0",
+            "base_sha": "9a8f07c8b960354e24b45912413cec595791aa68",
+            "head_sha": "d23e7305728636ef1c7fbc0e112bb187de5c92ab",
+            "changed_paths": [
+              "docs/agent-evidence/F-076.md"
+            ]
+          },
+          "summary": "Promoted poll still reads the current queue larger than 1 MiB. Selector self-test passed. Idle return remains before inference. Live poll was not run because F-076 was claimed and a live model smoke is forbidden. poll.mjs unchanged.",
+          "commands": [
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            },
+            {
+              "command": "node coordination/poll.mjs --self-test",
+              "expected": "selector checks pass; no inference",
+              "observed": "7 checks passed"
+            },
+            {
+              "command": "default spawnSync git show origin/main:coordination/queue.json",
+              "expected": "ENOBUFS against current large queue",
+              "observed": "ENOBUFS"
+            },
+            {
+              "command": "evaluate promoted poll git() against origin/main queue.json",
+              "expected": "JSON parse succeeds",
+              "observed": "1244846 trimmed bytes; 76 tasks"
+            }
+          ],
+          "missing_evidence": [
+            "Live idle poll not run on this pin because F-076 was claimed and a live model smoke is forbidden.",
+            "Always-infer control not run.",
+            "Quota not measured."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No model inference ran for this report. Cursor worker counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 22000,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-076 promoted poll large-queue recheck",
+            "evidence_source": "pin 9a8f07c, poll.mjs, selector self-test, and node --test",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "No live idle wall-time measurement.",
+            "Proposed evidence until independent review."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -22015,15 +22094,29 @@
             "evidence_source": "origin/main at e758495f01937bb1a4867a8a8a70c00dd2fb3c67, coordinator note c-promote-f069-f070-release-f073-f074.md; coordinator commit c78c59bf2e5de2bf3b916e6566fb0e238bf6275f was not fetchable",
             "uncertainty": "exact coordinator queue blob ceaa83d78729407bd6502403682f0f82a9c851f4 was unavailable; reconstruction follows the coordinator intended refill titles and dependencies"
           }
+        },
+        {
+          "date": "2026-12-25T02:15:50Z",
+          "reason": "Submit F-076 poll large-queue recheck. poll.mjs unchanged. No live model smoke. F-002 left claimed. F-062 left blocked.",
+          "reviewed_head": "d23e7305728636ef1c7fbc0e112bb187de5c92ab",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-076 submission",
+            "evidence_source": "candidate d23e7305728636ef1c7fbc0e112bb187de5c92ab",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          }
         }
       ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T02:15:28Z",
-        "heartbeat_at": "2026-12-25T02:15:28Z",
-        "base_sha": "9a8f07c8b960354e24b45912413cec595791aa68"
-      }
+      "claim": null
     }
   ],
   "decisions": [
