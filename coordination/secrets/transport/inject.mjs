@@ -2,9 +2,10 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import {
-  SCHEMA, fail, sha256, parseArgs, requireOpt, safeId, assertSafeFile, readJson, runAge,
-  realDir, pinCommit, gitShow, assertOutside, envelopeRel, fingerprintRecipient,
-  verifyManifestSignature
+  SCHEMA, SAME_REPO_SCHEMA, SIGNED_SCOPE_SCHEMA, fail, sha256, parseArgs, requireOpt, safeId,
+  assertSafeFile, readJson, runAge, realDir, pinCommit, gitShow, assertOutside, envelopeRel,
+  fingerprintRecipient, verifyManifestSignature, loadPinnedScopeRecord, assertAuthorizedScope,
+  assertManifestScopeBinding
 } from './lib.mjs';
 
 function deliver(plain, opts, childArgv) {
@@ -30,18 +31,16 @@ function finish(replayPath, envelopeId, child) {
   console.error(JSON.stringify({ envelope_id: envelopeId, status: 'injected' }));
 }
 
-function loadPinnedScope(checkout, pin, scopeId, recipientId) {
-  const rel = 'coordination/secrets/scopes/' + safeId(scopeId, 'scope id') + '.json';
-  let scope;
-  try { scope = JSON.parse(Buffer.from(gitShow(checkout, pin, rel)).toString('utf8')); }
-  catch { fail('Service scope missing.'); }
-  if (!scope || typeof scope !== 'object') fail('Invalid service scope.');
-  if (scope.scope_id !== scopeId) fail('Service scope mismatch.');
-  if (scope.status !== 'authorized') fail('Service scope is not authorized.');
-  if (scope.recipient_id !== recipientId) fail('Service scope recipient mismatch.');
-  if (typeof scope.purpose !== 'string' || !scope.purpose || scope.purpose === 'synthetic-only') {
-    fail('Service scope purpose is not authorized.');
-  }
+function loadAuthorizedBoundScope(checkout, pin, manifest, callerScopeId, recipientId) {
+  assertManifestScopeBinding(manifest);
+  const boundScopeId = safeId(manifest.scope_id, 'scope id');
+  if (callerScopeId !== boundScopeId) fail('Caller scope does not match signed manifest binding.');
+  if (manifest.scope_recipient_id !== recipientId) fail('Signed scope recipient does not match inject recipient.');
+  const scope = loadPinnedScopeRecord(checkout, pin, boundScopeId);
+  if (scope.scope_id !== manifest.scope_id) fail('Service scope mismatch.');
+  if (scope.recipient_id !== manifest.scope_recipient_id) fail('Service scope recipient mismatch.');
+  if (scope.purpose !== manifest.scope_purpose) fail('Service scope purpose does not match signed manifest binding.');
+  assertAuthorizedScope(scope, recipientId);
   return scope;
 }
 
@@ -64,11 +63,16 @@ function injectSameRepo(opts) {
   const manifestBuf = gitShow(checkout, pin, rel + '.manifest.json');
   let manifest;
   try { manifest = JSON.parse(Buffer.from(manifestBuf).toString('utf8')); } catch { fail('Invalid manifest.'); }
-  if (!manifest || manifest.schema !== 2) fail('Invalid manifest.');
+  if (!manifest || typeof manifest !== 'object') fail('Invalid manifest.');
+  if (opts['require-signature']) {
+    if (manifest.schema !== SIGNED_SCOPE_SCHEMA) fail('Signed manifest is missing scope binding.');
+  } else if (manifest.schema !== SAME_REPO_SCHEMA) {
+    fail('Invalid manifest.');
+  }
   if (manifest.envelope_id !== envelopeId) fail('Envelope id mismatch.');
   if (manifest.version !== expectVersion) fail('Version mismatch.');
-  if (manifest.source_commit !== pin && manifest.source_commit) {
-    // Pin is the published commit that contains the envelope; source_commit records encrypt-time HEAD.
+  if (typeof manifest.source_commit === 'string' && manifest.source_commit === pin) {
+    // source_commit records encrypt-time HEAD. --pin-commit is the later publication pin.
   }
   const recipientRel = 'coordination/secrets/recipients/' + recipientId + '.json';
   const recipientBuf = gitShow(checkout, pin, recipientRel);
@@ -93,7 +97,12 @@ function injectSameRepo(opts) {
       manifestBytes: Buffer.from(manifestBuf),
       signatureBytes: signature
     });
-    loadPinnedScope(checkout, pin, safeId(requireOpt(opts, 'scope-id'), 'scope id'), recipientId);
+    if (typeof manifest.source_commit !== 'string' || !/^[0-9a-f]{40}$/.test(manifest.source_commit)) {
+      fail('Signed manifest is missing source pin.');
+    }
+    loadAuthorizedBoundScope(
+      checkout, pin, manifest, safeId(requireOpt(opts, 'scope-id'), 'scope id'), recipientId
+    );
   }
   let replay = { schema: SCHEMA, ids: [] };
   if (existsSync(replayPath)) {

@@ -2,9 +2,9 @@
 import { mkdirSync, writeFileSync, existsSync, readFileSync, readdirSync, lstatSync } from 'node:fs';
 import { join } from 'node:path';
 import {
-  SCHEMA, fail, sha256, loadVerifiedRecipient, parseArgs, requireOpt, safeId, runAge, realDir,
-  git, gitShow, assertNoSymlinkEscape, envelopeRel, assertOutside, fingerprintRecipient,
-  signManifestFile
+  SCHEMA, SAME_REPO_SCHEMA, SIGNED_SCOPE_SCHEMA, fail, sha256, loadVerifiedRecipient, parseArgs,
+  requireOpt, safeId, runAge, realDir, git, gitShow, assertNoSymlinkEscape, envelopeRel,
+  assertOutside, fingerprintRecipient, signManifestFile, loadPinnedScopeRecord
 } from './lib.mjs';
 import { resolve, relative, sep } from 'node:path';
 import { realpathSync } from 'node:fs';
@@ -45,15 +45,35 @@ function loadPinnedCheckoutRecipient(checkout, opts) {
   return working;
 }
 
+function loadPinnedCheckoutScope(checkout, pin, opts, recipientId) {
+  const scopeId = safeId(requireOpt(opts, 'scope-id'), 'scope id');
+  const scope = loadPinnedScopeRecord(checkout, pin, scopeId);
+  const rel = 'coordination/secrets/scopes/' + scopeId + '.json';
+  assertNoSymlinkEscape(checkout, rel);
+  let working;
+  try { working = JSON.parse(readFileSync(join(checkout, rel), 'utf8')); }
+  catch { fail('Service scope missing.'); }
+  if (!working || working.scope_id !== scope.scope_id || working.recipient_id !== scope.recipient_id
+      || working.purpose !== scope.purpose || working.status !== scope.status) {
+    fail('Service scope does not match pinned checkout.');
+  }
+  if (scope.recipient_id !== recipientId) fail('Service scope recipient mismatch.');
+  return scope;
+}
+
 async function encryptSameRepo(opts, secret) {
   const checkout = realDir(requireOpt(opts, 'factory-checkout'));
   const recipient = loadPinnedCheckoutRecipient(checkout, opts);
+  const recipientId = safeId(requireOpt(opts, 'recipient-id'), 'recipient id');
   const envelopeId = safeId(requireOpt(opts, 'envelope-id'), 'envelope id');
   const version = safeId(requireOpt(opts, 'version'), 'version');
   const replayPath = requireOpt(opts, 'replay-log');
   assertOutside(checkout, replayPath, 'Replay log');
   if (opts['signing-key']) {
     assertOutside(checkout, opts['signing-key'], 'Signing key');
+    if (!opts['scope-id']) fail('Signed encrypt requires --scope-id.');
+  } else if (opts['scope-id']) {
+    fail('--scope-id requires --signing-key.');
   }
   const rel = envelopeRel(envelopeId);
   assertNoSymlinkEscape(checkout, 'coordination/secrets/envelopes');
@@ -66,6 +86,7 @@ async function encryptSameRepo(opts, secret) {
   }
   const sourceCommit = String(git(checkout, ['rev-parse', 'HEAD'])).trim();
   if (!/^[0-9a-f]{40}$/.test(sourceCommit)) fail('Factory checkout HEAD is not a commit.');
+  const boundScope = opts['signing-key'] ? loadPinnedCheckoutScope(checkout, sourceCommit, opts, recipientId) : null;
   const envDir = join(checkout, 'coordination/secrets/envelopes');
   mkdirSync(envDir, { recursive: true, mode: 0o755 });
   const cipherPath = join(envDir, envelopeId + '.age');
@@ -79,8 +100,19 @@ async function encryptSameRepo(opts, secret) {
   }
   const ciphertext = runAge(['-r', recipient.recipient], secret);
   writeFileSync(cipherPath, ciphertext, { mode: 0o644 });
-  const manifest = {
-    schema: 2,
+  const manifest = boundScope ? {
+    schema: SIGNED_SCOPE_SCHEMA,
+    envelope_id: envelopeId,
+    ciphertext_sha256: sha256(ciphertext),
+    recipient_sha256: recipient.sha256,
+    source_commit: sourceCommit,
+    version,
+    scope_id: boundScope.scope_id,
+    scope_recipient_id: boundScope.recipient_id,
+    scope_purpose: boundScope.purpose,
+    created_at: new Date().toISOString()
+  } : {
+    schema: SAME_REPO_SCHEMA,
     envelope_id: envelopeId,
     ciphertext_sha256: sha256(ciphertext),
     recipient_sha256: recipient.sha256,
@@ -151,7 +183,8 @@ async function main() {
     'replay-log': 'str',
     sender: 'str',
     version: 'str',
-    'signing-key': 'str'
+    'signing-key': 'str',
+    'scope-id': 'str'
   });
   const secret = await readStdin();
   if (!secret.length) fail('Empty stdin.');

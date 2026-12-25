@@ -96,13 +96,25 @@ function authorizedInject(pin, extra = {}, replayName = 'inj.json') {
   args.push('--', process.execPath, extra.child || hashChild);
   return run('inject.mjs', args);
 }
+function signedEncrypt(envelopeId, scopeId, replayName) {
+  return run('encrypt.mjs', [
+    '--factory-checkout', checkout, '--recipient-id', 'synth', '--envelope-id', envelopeId,
+    '--replay-log', join(root, replayName), '--version', '1', '--signing-key', signer,
+    '--scope-id', scopeId
+  ], payload);
+}
 
 try {
-  let r = run('encrypt.mjs', [
-    '--factory-checkout', checkout, '--recipient-id', 'synth', '--envelope-id', 's1',
-    '--replay-log', join(root, 'replay.json'), '--version', '1', '--signing-key', signer
-  ], payload);
+  let r = signedEncrypt('s1', 'okscope', 'replay.json');
   ok('signed_encrypt', r.status === 0 && existsSync(join(checkout, 'coordination/secrets/envelopes/s1.manifest.json.sig')));
+  r = signedEncrypt('sp', 'pendingscope', 'replay-p.json');
+  ok('signed_encrypt_pending_label_fixture', r.status === 0);
+  r = signedEncrypt('ss', 'synthscope', 'replay-s.json');
+  ok('signed_encrypt_synth_label_fixture', r.status === 0);
+  r = signedEncrypt('so', 'otherscope', 'replay-o.json');
+  ok('signed_encrypt_other_recipient_rejected', r.status !== 0);
+  r = signedEncrypt('sm', 'mismatchscope', 'replay-m.json');
+  ok('signed_encrypt_scope_id_mismatch_rejected', r.status !== 0);
   git(checkout, ['add', 'coordination/secrets/envelopes']);
   git(checkout, ['commit', '-qm', 'signed-envelope']);
   const pin = git(checkout, ['rev-parse', 'HEAD']);
@@ -116,10 +128,10 @@ try {
   r = authorizedInject(pin, { scope: 'missing', child: markerChild }, 'inj-missing.json');
   ok('missing_label_rejected', r.status !== 0 && !existsSync(childMark));
 
-  r = authorizedInject(pin, { scope: 'pendingscope', child: markerChild }, 'inj-pending.json');
+  r = authorizedInject(pin, { envelope: 'sp', scope: 'pendingscope', child: markerChild }, 'inj-pending.json');
   ok('pending_scope_rejected', r.status !== 0 && !existsSync(childMark));
 
-  r = authorizedInject(pin, { scope: 'synthscope', child: markerChild }, 'inj-synth.json');
+  r = authorizedInject(pin, { envelope: 'ss', scope: 'synthscope', child: markerChild }, 'inj-synth.json');
   ok('synthetic_only_purpose_rejected', r.status !== 0 && !existsSync(childMark));
 
   r = authorizedInject(pin, { scope: 'otherscope', child: markerChild }, 'inj-recip.json');
