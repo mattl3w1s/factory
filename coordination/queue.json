@@ -47010,14 +47010,8 @@
         "Do not change src/graph.mjs, src/context.mjs, src/context-cli.mjs, src/cli.mjs, extensions/context.ts, README.md, docs/context.md, docs/operator-quickstart.md, docs/context-relevance-deck.md, docs/tools/context-relevance-deck.mjs, coordination/WORKER.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work, promotion_ready F-126 deck work, or review_ready F-127 docs/context.md work. Do not revive blocked F-123 or F-124 documentation tasks.",
         "Verify the documented related-test truncation behavior against current origin/main with a temporary fixture or equivalent deterministic check. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T07:02:35Z",
-        "heartbeat_at": "2026-12-25T07:02:35Z",
-        "base_sha": "c27f025718085a8a5032ac248a9ff2518b869ad2"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -47107,7 +47101,107 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T07:03:29Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T07:02:35Z",
+            "heartbeat_at": "2026-12-25T07:03:29Z",
+            "base_sha": "c27f025718085a8a5032ac248a9ff2518b869ad2"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "claude/f-128-related-tests-truncation-usage-8ed0",
+            "base_sha": "4c421894a0367f675b447be23ac61be7ac477f95",
+            "head_sha": "3a48bac857f1351983a96a767c908192607574e9",
+            "changed_paths": [
+              "docs/usage.md"
+            ]
+          },
+          "summary": "Independent review approves F-128. Candidate 3a48bac parent is claim base 4c42189 and changes only docs/usage.md. Current main usage.md blob still matches the candidate parent 3e65653. The added paragraph matches current relatedTests behavior: truncated when neighborhoodTruncated or limitTruncated; neighborhood cap 100 within the requested depth; result --limit clip; raising --limit does not lift the neighborhood cap. The paragraph claims no default tests depth. Required existing notes remain, including the tools-profile note, context CLI --column note, queue-audit notes, queue-summary notes, context-relevance fixture commands, and the pointer to docs/context.md. Independent related-test fixture 31/31 against current main src/context.mjs blob 274e441. node --test 26/26. F-128 usage remains the partial snapshot; cost and quota remain null. Claude plan-only inspection recommended approve. Not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Diff versus claim base 4c421894a0367f675b447be23ac61be7ac477f95 changes only docs/usage.md. Candidate docs/context.md is the pre-F-127 blob because the candidate branched earlier; the candidate did not modify that path. Current main usage.md blob 3e65653 matches the candidate parent. src/context.mjs remains 274e441. F-128 attempt usage remains the recorded partial snapshot; reported_cost and subscription_coverage remain null."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent fixture: complete result untruncated; 100 neighbors complete; 101st neighbor sets neighborhoodTruncated and omits the late import-ranked test; default limit 30 sets limitTruncated; raising limit to 100 clears only clipping; both flags can be true; a deeper test can be omitted while truncated stays false. The usage paragraph says within the requested depth and does not claim a default tests depth."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "CLI help text still shows tests PATH [--depth 2] while contextOperation defaults omitted depth to 1; the candidate correctly claims no default tests depth. Claude could not run node commands. F-127 remains promoted pending C completion. F-062, F-123, and F-124 remain blocked. F-002 claim was not stolen. F-125 and F-126 remain complete. F-129 was submitted during review and left alone. Not promoted."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status 4c42189..3a48bac",
+              "expected": "only docs/usage.md",
+              "observed": "M docs/usage.md"
+            },
+            {
+              "command": "independent related-test fixture against current main src/context.mjs and candidate docs/usage.md",
+              "expected": "paragraph matches neighborhoodTruncated and limitTruncated; no default tests depth; required notes remain",
+              "observed": "31/31 checks passed"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-128 inspection",
+              "expected": "Claude reviews local candidate without git network",
+              "observed": "Claude recommended approve after reading the candidate usage.md; node commands were not run by Claude"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail on candidate and current main"
+            }
+          ],
+          "missing_evidence": [
+            "Claude could not run the independent fixture or node --test.",
+            "Quota not measured.",
+            "F-128 attempt usage is a partial snapshot and is not a complete session total."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude plan-only inspection used first-party claude.ai. Token usage, cost, and quota coverage were not exposed. F-128 attempt usage remains the recorded partial snapshot; cost and quota remain null. Unknown is null, not zero."
+          },
+          "elapsed_ms": null,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+            "harness_version": null,
+            "model": "sonnet",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, plan-only",
+            "effort": null,
+            "contribution": "independent F-128 related-test truncation usage documentation review",
+            "evidence_source": "pinned candidate 3a48bac, current main src/context.mjs, independent related-test fixture, Claude local inspection, and node --test",
+            "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+          },
+          "limitations": [
+            "Documentation candidate; not promoted.",
+            "Does not review or release F-062, F-123, or F-124.",
+            "Does not overlap claimed F-002 web work.",
+            "Does not claim or review F-129.",
+            "F-125 and F-126 remain complete.",
+            "F-127 remains promoted pending C completion."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-25T06:53:33Z",
@@ -47165,6 +47259,26 @@
             "effort": null,
             "contribution": "F-128 review claim",
             "evidence_source": "fresh origin/main c27f025718085a8a5032ac248a9ff2518b869ad2",
+            "uncertainty": null
+          }
+        },
+        {
+          "date": "2026-12-25T07:03:29Z",
+          "reason": "Independent review approves F-128 candidate 3a48bac857f1351983a96a767c908192607574e9. Not promoted. Leave F-062, F-123, and F-124 blocked. Do not steal F-002. Leave F-125 and F-126 complete. Leave F-129 alone.",
+          "reviewed_head": "3a48bac857f1351983a96a767c908192607574e9",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-128 independent review handoff",
+            "evidence_source": "fresh origin/main 68e711b3074a8be0e98ba26c967c8723012b68f4",
             "uncertainty": null
           }
         }
