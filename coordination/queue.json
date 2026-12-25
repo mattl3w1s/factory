@@ -46280,15 +46280,97 @@
         "Do not change src/graph.mjs, src/context.mjs, src/context-cli.mjs, src/cli.mjs, extensions/context.ts, README.md, docs/usage.md, docs/operator-quickstart.md, docs/context-relevance-deck.md, docs/tools/context-relevance-deck.mjs, coordination/WORKER.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work or review_ready F-126 deck work. Do not revive blocked F-123 or F-124 documentation tasks.",
         "Verify the documented related-test truncation behavior against current origin/main with a temporary fixture or equivalent deterministic check. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T06:50:09Z",
-        "heartbeat_at": "2026-12-25T06:50:09Z",
-        "base_sha": "1e66f75b72573d2281e927970b5c91905dd992ca"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T06:50:55Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T06:50:09Z",
+            "heartbeat_at": "2026-12-25T06:50:55Z",
+            "base_sha": "1e66f75b72573d2281e927970b5c91905dd992ca"
+          },
+          "candidate": {
+            "branch": "claude/f-127-related-tests-truncation-docs-8ed0",
+            "base_sha": "1e66f75b72573d2281e927970b5c91905dd992ca",
+            "head_sha": "a53c559297c7ac14933b7dc0e55eedd71858d2b2",
+            "changed_paths": [
+              "docs/context.md"
+            ]
+          },
+          "summary": "Added one paragraph to docs/context.md (2 added lines, none removed): related-test results report truncated when the import neighborhood is incomplete (neighborhoodTruncated, cap 100 within requested depth) or the ranked list is clipped (limitTruncated, default 30, max 100). Existing coverage-map sentence and all other content unchanged.",
+          "commands": [
+            {
+              "command": "temporary-fixture script (kept locally, not committed) against candidate src/graph.mjs and src/context.mjs, identical to base",
+              "expected": "flags match the documented behavior, including negative cases",
+              "observed": "10 checks passed: all-false complete case; limit-only; exactly 100 neighbors not truncated; 101 neighbors sets neighborhoodTruncated, omits the capped test and still lists a matching basename; both flags; limit 100 clears only limitTruncated; default limit 30; limit 101 rejected by the tests operation; note unchanged; deeper test beyond requested depth not flagged"
+            },
+            {
+              "command": "mise exec -- node --test (node v24.11.0), candidate working tree before commit",
+              "expected": "all pass",
+              "observed": "26 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "node docs/tools/context-relevance-fixture.mjs --self-test",
+              "expected": "pass",
+              "observed": "14 checks passed"
+            },
+            {
+              "command": "git diff --check; git diff --name-only base head",
+              "expected": "clean; docs/context.md only",
+              "observed": "clean; docs/context.md only"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 mise exec -- node coordination/claude-subscription.mjs --check (before claim)",
+              "expected": "ready, first-party",
+              "observed": "ready true; claude.ai; firstParty; pro; extra usage operator-confirmed disabled, not independently verified"
+            }
+          ],
+          "missing_evidence": [
+            "Independent R review and fresh integration not yet done.",
+            "Checks did not run in the Docker image from .factory/project.json.",
+            "No vendor integration tests or live provider runs beyond this worker session."
+          ],
+          "usage": {
+            "input_tokens": 20,
+            "output_tokens": 9206,
+            "cache_read_tokens": 577503,
+            "cache_write_tokens": 67006,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Partial: summed from the local Claude Code session transcript (10 assistant messages, deduplicated by message id) before queue submission; excludes the submission and final report turns. Cost and quota coverage not exposed; unknown is null."
+          },
+          "elapsed_ms": 64752,
+          "elapsed_note": "First transcript timestamp to queue submission.",
+          "retries": 0,
+          "interventions": 0,
+          "interventions_note": "No owner or operator input after the launch prompt.",
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "c73163c6-f3fd-49f2-9c9d-46a446299317",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "claude-sonnet-5-6",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, owner laptop",
+            "effort": "harness reports 1.5; CLAUDE_EFFORT=medium",
+            "contribution": "F-127 claim, documentation paragraph, deterministic verification, submission",
+            "evidence_source": "pinned claim base, pushed candidate head, locally run commands, local session transcript for usage",
+            "uncertainty": "worker ID reused from earlier sessions as directed; extra usage disabled is operator-confirmed, not independently verified"
+          },
+          "limitations": [
+            "Documentation only; no behavior change.",
+            "Out of scope, observed: context-cli help shows tests --depth 2, but the tests operation defaults depth to 1 when omitted. The doc states no default depth."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
