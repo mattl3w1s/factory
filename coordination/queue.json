@@ -26578,8 +26578,87 @@
         "Preserve useful bounded read-only preview for historical or ineligible tasks, but explicitly mark truncated/partial acceptance as requiring fresh full authoritative task read before action; distinguish preview from complete executable packet. Bound actual emitted bytes including pretty output; validate status and timestamps; do not print raw nested commands, credential fields or private traces. Fresh origin/main and atomic claim remain mandatory; no wiring into poll or protected paths.",
         "Freeze new synthetic acceptance before implementation; test wrong/missing worker, role/host mismatch, incomplete/missing/duplicate dep, path/acceptance truncation, invalid pin/timestamps, valid owned role, read-only preview, oversized output and no mutation. Preserve F-065 self-test intent and run baseline node --test. Independent review required."
       ],
-      "status": "claimed",
-      "attempts": [],
+      "status": "submitted",
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T02:42:48Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T02:41:40Z",
+            "heartbeat_at": "2026-12-25T02:42:48Z",
+            "base_sha": "856e49ac40f61f39a8a3bb7b7f0a5368c8bcaa0a"
+          },
+          "candidate": {
+            "branch": "cursor/f-087-task-packet-fail-closed-8ed0",
+            "base_sha": "856e49ac40f61f39a8a3bb7b7f0a5368c8bcaa0a",
+            "head_sha": "bd7fe64b9ac531bdbab4aa416d13a5c380103cf8",
+            "changed_paths": [
+              "docs/tools/task-packet.mjs",
+              "docs/task-packet.md"
+            ]
+          },
+          "summary": "Task-packet eligibility now fails closed on unverified claim owner, unmet or missing or duplicate dependencies, host mismatch, truncated scope or acceptance, invalid timestamps, and missing candidate pins. Optional --worker-id and --host are advisory only. Pretty-printed output is bounded to 8192 bytes. Claude poll dispatch could not claim because git fetch required approval; implementation completed on the laptop I worker after that failed handoff.",
+          "commands": [
+            {
+              "command": "FACTORY_WORKER_BACKEND=claude FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/poll.mjs I",
+              "expected": "dispatch F-087",
+              "observed": "Claude reported git fetch approval refusal; no claim; poll stopped"
+            },
+            {
+              "command": "node docs/tools/task-packet.mjs --self-test",
+              "expected": "fail-closed self-test succeeds",
+              "observed": "25 checks passed"
+            },
+            {
+              "command": "node docs/tools/task-packet.mjs --queue coordination/queue.json --id F-065 --role I",
+              "expected": "bounded read-only packet",
+              "observed": "2697 emitted bytes; preview; truncated_acceptance; dispatch and promotion_decision null; queue hash unchanged"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Claude dispatch did not complete the claim or implementation.",
+            "Quota not measured."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude dispatch ran but counters were not exposed. Cursor worker counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 300000,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+            "effort": null,
+            "contribution": "F-087 task-packet fail-closed eligibility",
+            "evidence_source": "claim base 856e49a, candidate bd7fe64, self-test, and node --test",
+            "uncertainty": "Claude dispatch token usage not exposed"
+          },
+          "limitations": [
+            "Advisory support tool only.",
+            "Not promoted."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -26615,15 +26694,29 @@
             "evidence_source": "fresh origin/main 856e49ac40f61f39a8a3bb7b7f0a5368c8bcaa0a",
             "uncertainty": null
           }
+        },
+        {
+          "date": "2026-12-25T02:42:48Z",
+          "reason": "Submit F-087 at bd7fe64b9ac531bdbab4aa416d13a5c380103cf8. Diff limited to docs/tools/task-packet.mjs and docs/task-packet.md. Independent review required. No promotion.",
+          "reviewed_head": "bd7fe64b9ac531bdbab4aa416d13a5c380103cf8",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+            "effort": null,
+            "contribution": "F-087 submission after laptop implementation",
+            "evidence_source": "fresh origin/main f4202a763a33b8d929be1a106fe933873a5bb8d9",
+            "uncertainty": null
+          }
         }
       ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T02:41:40Z",
-        "heartbeat_at": "2026-12-25T02:41:40Z",
-        "base_sha": "856e49ac40f61f39a8a3bb7b7f0a5368c8bcaa0a"
-      }
+      "claim": null
     },
     {
       "id": "F-088",
