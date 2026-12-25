@@ -23327,7 +23327,7 @@
         "Do not change docs/operator-quickstart.md, queue-audit.mjs, queue schema, runtime, web, or protected paths. Allowed path is README.md only.",
         "Confirm the linked quickstart path exists on current origin/main. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "promoting",
+      "status": "promoted",
       "attempts": [
         {
           "attempt": 1,
@@ -23604,12 +23604,76 @@
           }
         }
       ],
-      "claim": {
-        "role": "R",
+      "promotion": {
+        "promoted_at": "2026-12-25T02:33:17Z",
         "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T02:32:45Z",
-        "heartbeat_at": "2026-12-25T02:32:45Z",
-        "base_sha": "e9f6e703baf49f36ab632e82a938555c5606b42e"
+        "role": "R",
+        "claim": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "claimed_at": "2026-12-25T02:32:45Z",
+          "heartbeat_at": "2026-12-25T02:33:17Z",
+          "base_sha": "e9f6e703baf49f36ab632e82a938555c5606b42e"
+        },
+        "reviewed_head": "767154f0970552fe609d75891582de1cddaec6a8",
+        "reviewed_base": "e8d4633aaac70069339051f7849bea4db5c4714f",
+        "integration_base": "855d2b676e95a9720265c87faab690ad8b94ab15",
+        "integrated_sha": "30f70101f20f21e17d1041d63878af0eeb4d0ea7",
+        "paths": [
+          "README.md"
+        ],
+        "commands": [
+          {
+            "command": "cherry-pick reviewed F-077 commit onto fresh main 855d2b6",
+            "expected": "clean apply; reviewed diff identical",
+            "observed": "30f7010; README.md only; reviewed diff identical; blob be5145e"
+          },
+          {
+            "command": "git cat-file -e origin/main:docs/operator-quickstart.md",
+            "expected": "linked quickstart path exists",
+            "observed": "path present"
+          },
+          {
+            "command": "mise exec -- node --test",
+            "expected": "baseline",
+            "observed": "26 pass, 0 fail"
+          },
+          {
+            "command": "git push origin HEAD:main (non-force)",
+            "expected": "fast-forward",
+            "observed": "855d2b6..30f7010"
+          }
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "subscription_coverage": null,
+          "explanation": "No model inference ran for this promotion. Unknown is null, not zero."
+        },
+        "elapsed_ms": 32000,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+          "harness": "Cursor Agent",
+          "harness_version": null,
+          "model": "Composer",
+          "provider": "Cursor",
+          "model_version": null,
+          "routing": "cursor-native-laptop",
+          "effort": null,
+          "contribution": "independent F-077 integration verification and non-force promotion",
+          "evidence_source": "fresh main integration worktree, pinned reviewed candidate, post-push origin/main checks",
+          "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+        },
+        "limitations": [
+          "C must confirm integrated SHA before complete.",
+          "Code push succeeded; queue record reconstructed after F-083 claim moved origin/main. Promotion was not duplicated.",
+          "F-062 remains blocked. F-002 claim was not stolen."
+        ]
       }
     },
     {
