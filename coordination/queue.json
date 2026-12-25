@@ -37294,14 +37294,8 @@
         "Do not change src/graph.mjs, src/context.mjs, docs/usage.md, README.md, docs/operator-quickstart.md, coordination/WORKER.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work, review_ready F-103 context.mjs work, review_ready F-104 evidence work, or ready F-105 usage.md work.",
         "Verify the documented graph behavior against current origin/main with a temporary fixture or equivalent deterministic check. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T04:04:44Z",
-        "heartbeat_at": "2026-12-25T04:04:44Z",
-        "base_sha": "9031abd45c3e17d7d3dea289183a5ce2b7fe7b54"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -37393,7 +37387,103 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T04:05:42Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T04:04:44Z",
+            "heartbeat_at": "2026-12-25T04:05:42Z",
+            "base_sha": "9031abd45c3e17d7d3dea289183a5ce2b7fe7b54"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "claude/f-106-context-graph-resolution-8ed0",
+            "base_sha": "bbb711ee4dd340dc9efd32fd1433d137ccfd53b8",
+            "head_sha": "fffea78774862cf13767267b61598991c1f24cb8",
+            "changed_paths": [
+              "docs/context.md"
+            ]
+          },
+          "summary": "Independent review approves F-106. Candidate fffea78 changes only docs/context.md and documents the promoted graph resolution order: exact path, then .js/.mjs/.ts/.jsx/.tsx/.cjs/.cts/.mts, then directory indexes, while stating that resolution is a regex heuristic and not compiler-accurate. Context-profile notes, context-relevance fixture commands, and the local and nonlocal evaluation instruction remain. Independent fixture against current origin/main graph.mjs resolved the documented extensionless and directory-index cases and preserved exact, .js, and file-before-index precedence. Edges were labeled regex-heuristic. Claude plan-only inspection recommended approve after reading the candidate; independent R checks ran the fixture. node --test 26/26. Not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Diff is limited to docs/context.md from base bbb711e. Current origin/main still has context.md blob 8237178, matching the candidate base. Current graph blob 5b2c1de matches the candidate copy. The documented candidate order matches src/graph.mjs exactly."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent Git fixture against current origin/main graph: extensionless .js/.jsx/.tsx/.cjs/.cts/.mts and directory indexes resolved as documented. Exact path, .js over .jsx, .js over .mjs, and .js over directory index kept precedence. A .jsx file won over a same-name directory index.js, matching file-before-index order. All edges were regex-heuristic. Profile table, fixture commands, and local/nonlocal evaluation instruction remain. node --test 26/26."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Trailing-slash directory specifiers and repository-root specifiers are not described; that is existing graph path handling, not introduced by this documentation. Candidate src/context.mjs remains the pre-F-103 blob because this docs commit does not include the later main promotion. Claude could not run node commands. F-062 remains blocked. F-002 claim was not stolen."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status bbb711e..fffea78",
+              "expected": "only docs/context.md",
+              "observed": "M docs/context.md"
+            },
+            {
+              "command": "independent Git fixture against current origin/main src/graph.mjs",
+              "expected": "documented extensionless and directory-index resolution; exact and .js/.mjs/.ts precedence preserved; edges regex-heuristic",
+              "observed": "fixture checks passed; documented cases resolved; precedence preserved; provenances regex-heuristic"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-106 inspection",
+              "expected": "Claude reviews local candidate without git network",
+              "observed": "Claude recommended approve after reading the candidate; node commands required approval and were not counted as a candidate defect"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Claude could not run the fixture or node --test because node commands required approval.",
+            "Quota not measured."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude plan-only preflight reported first-party claude.ai Pro and Sonnet. Token usage and quota coverage were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 140000,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+            "harness_version": null,
+            "model": "sonnet",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, plan-only",
+            "effort": null,
+            "contribution": "independent F-106 context.md graph resolution documentation review",
+            "evidence_source": "pinned candidate fffea78, current origin/main graph fixture, Claude local inspection, and node --test",
+            "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+          },
+          "limitations": [
+            "Documentation candidate; not promoted.",
+            "Does not review or release F-062.",
+            "Does not overlap claimed F-002 web work."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-25T03:57:17Z",
@@ -37451,6 +37541,26 @@
             "effort": null,
             "contribution": "atomic F-106 review claim",
             "evidence_source": "fresh origin/main 9031abd45c3e17d7d3dea289183a5ce2b7fe7b54",
+            "uncertainty": null
+          }
+        },
+        {
+          "date": "2026-12-25T04:05:42Z",
+          "reason": "Record F-106 independent review approval of candidate fffea78774862cf13767267b61598991c1f24cb8. Leave F-062 blocked. Do not steal F-002.",
+          "reviewed_head": "fffea78774862cf13767267b61598991c1f24cb8",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-106 review record reconstructed after main moved",
+            "evidence_source": "fresh origin/main b1a056d013505937623c70de1e7f781b738c1d11",
             "uncertainty": null
           }
         }
