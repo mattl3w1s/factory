@@ -10532,7 +10532,7 @@
       "priority": 35,
       "title": "Offline measurement of context-cli search versus files for graph-omitted queue.json",
       "kind": "report",
-      "status": "reviewing",
+      "status": "reviewed",
       "depends_on": [
         "F-037"
       ],
@@ -10629,7 +10629,98 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T00:05:54Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T00:05:36Z",
+            "heartbeat_at": "2026-12-25T00:05:54Z",
+            "base_sha": "a45544779d59550954acbbeebae4439e9bfa3d61"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-039-search-measure-8ed0",
+            "base_sha": "9e90896681b40bd8601fcc602ba598341ff477f3",
+            "head_sha": "a44483e65015bb4b9dde0f7b5f43dc5840b3fd2f",
+            "changed_paths": [
+              "docs/agent-evidence/F-039.md"
+            ]
+          },
+          "summary": "Independent review approves the F-039 search versus files measurement. Candidate adds only the allowed report. Pin 9e90896 has 59 tracked files including coordination/queue.json at 582896 bytes, which contains F-039. Independent indexRepo: 58 files, omits queue.json. files --all still lists the path. search F-039 --all returns 0 matches, scanned 58, skipped 1, eligible 59. search coordination/queue.json --all returns 7 matches in other files and does not match queue.json. No inference, no quality or quota claim. Context/graph/tests/policy/dashboard/queue unchanged.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Pinned parent is 9e90896681b40bd8601fcc602ba598341ff477f3. Diff is only docs/agent-evidence/F-039.md. Independent node --test: 26 pass, 0 fail."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent pin measurement: git ls-files 59 including coordination/queue.json; queue.json 582896 bytes and contains F-039; over 512 KiB. indexRepo 58 omitting that path. files --all total 59 returned 30 truncated and includes queue.json; files queue.json --all returns the path. search F-039 focused 0 matches scanned 8; search F-039 --all 0 matches scanned 58 skipped 1 eligible 59; search coordination/queue.json --all 7 matches, skipped 1, does not match queue.json."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "No pin was measured where queue.json is above 256000 bytes but at or below 512 KiB. Independent wall times included process startup and differed from the report samples. No quality or quota gain is claimed."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status 9e90896..a44483e",
+              "expected": "only docs/agent-evidence/F-039.md",
+              "observed": "A docs/agent-evidence/F-039.md"
+            },
+            {
+              "command": "git ls-files, indexRepo, files --all, and search on pin 9e90896",
+              "expected": "whether search can locate graph-omitted queue.json",
+              "observed": "59 tracked; 58 indexed omitting queue.json; files --all includes it; search F-039 --all 0 matches skipped 1"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "No live model usage or quality comparator.",
+            "No pin where queue.json is above 256000 bytes but at or below 512 KiB."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No model inference ran. Cursor session counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 18776,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "independent F-039 search measurement review",
+            "evidence_source": "pinned candidate report, indexRepo, context-cli, and independent pin measurement",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed; wall times are local samples"
+          },
+          "limitations": [
+            "Report-only.",
+            "Does not authorize context, graph, test, policy, dashboard, or queue changes.",
+            "Does not treat pending scope as a service grant."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-25T00:01:44Z",
@@ -10668,15 +10759,13 @@
             "evidence_source": "origin/main at 30766100d43472eece80a9bc1f5685e80788d35d, F-036 integrated blobs, and submitted F-038/F-039 candidate SHAs",
             "uncertainty": "cloud coordinator verification is reported by the assignment; this worker rechecked integration ancestry, blob identity, and report-only diffs"
           }
+        },
+        {
+          "date": "2026-12-25T00:05:54Z",
+          "reason": "R-laptop-d1a93f6a independently reviewed F-039 candidate a44483e65015bb4b9dde0f7b5f43dc5840b3fd2f. Verdict approve. Report-only search measurement; no promotion."
         }
       ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T00:05:36Z",
-        "heartbeat_at": "2026-12-25T00:05:36Z",
-        "base_sha": "a45544779d59550954acbbeebae4439e9bfa3d61"
-      }
+      "claim": null
     }
   ],
   "decisions": [
