@@ -120,6 +120,63 @@ function addTokens(totals, role, task, rec) {
   }
 }
 
+// Noncanonical cache keys are reported beside the token totals, never added to them.
+const CACHE_ALIASES = [
+  ['cache_read_tokens', 'cache_read_input_tokens'],
+  ['cache_write_tokens', 'cache_creation_input_tokens']
+];
+
+const isTokenCount = value => Number.isSafeInteger(value) && value >= 0;
+
+function emptyAliasCell() {
+  return {
+    records_with_alias: 0,
+    ...Object.fromEntries(CACHE_ALIASES.map(([, alias]) => [alias, {
+      known: 0, null: 0, invalid: 0, sum: null,
+      alias_only: 0, both_equal: 0, both_conflicting: 0, canonical_invalid: 0
+    }]))
+  };
+}
+
+function emptyAliasDiagnostic() {
+  return {
+    ...Object.fromEntries(ROLES.map(role => [role, {}])),
+    notes: [
+      'noncanonical cache keys as recorded; separate from token_totals, do not add the two',
+      'alias_only, both_equal, both_conflicting and canonical_invalid split the known alias values by canonical field',
+      'sum is null when nothing was measured; not a provider quota or cost estimate'
+    ]
+  };
+}
+
+function addCacheAliases(diagnostic, role, task, rec) {
+  const usage = rec?.usage;
+  if (!usage || typeof usage !== 'object' || Array.isArray(usage)) return;
+  const present = CACHE_ALIASES.filter(([, alias]) => Object.hasOwn(usage, alias));
+  if (!present.length) return;
+  const cell = diagnostic[role][deliveryCategory(task, role, rec)] ??= emptyAliasCell();
+  cell.records_with_alias++;
+  for (const [canonicalKey, aliasKey] of present) {
+    const value = usage[aliasKey];
+    const field = cell[aliasKey];
+    if (value == null) {
+      field.null++;
+      continue;
+    }
+    if (!isTokenCount(value)) {
+      field.invalid++;
+      continue;
+    }
+    field.known++;
+    field.sum = (field.sum ?? 0) + value;
+    const canonical = usage[canonicalKey];
+    if (canonical == null) field.alias_only++;
+    else if (!isTokenCount(canonical)) field.canonical_invalid++;
+    else if (canonical === value) field.both_equal++;
+    else field.both_conflicting++;
+  }
+}
+
 const VALID_STATUS = new Set([
   'blocked', 'ready', 'claimed', 'submitted', 'review_ready', 'reviewing',
   'reviewed', 'promotion_ready', 'promoting', 'promoted', 'complete', 'awaiting_approval'
@@ -289,6 +346,11 @@ export function summarizeQueue(queue, options = {}) {
   const reviews = emptyBucket();
   const promotions = emptyBucket();
   const tokens = options.tokenTotals ? emptyTokenTotals() : null;
+  const aliases = tokens ? emptyAliasDiagnostic() : null;
+  const addUsage = (role, task, rec) => {
+    addTokens(tokens, role, task, rec);
+    addCacheAliases(aliases, role, task, rec);
+  };
   for (const task of tasks) {
     if (!task || typeof task !== 'object') continue;
     const id = typeof task.id === 'string' ? task.id : null;
@@ -297,15 +359,15 @@ export function summarizeQueue(queue, options = {}) {
     if (id) task_ids.push(id);
     for (const rec of task.attempts || []) {
       addRecord(attempts, 'attempt', rec);
-      if (tokens) addTokens(tokens, 'attempts', task, rec);
+      if (tokens) addUsage('attempts', task, rec);
     }
     for (const rec of task.reviews || []) {
       addRecord(reviews, 'review', rec);
-      if (tokens) addTokens(tokens, 'reviews', task, rec);
+      if (tokens) addUsage('reviews', task, rec);
     }
     if (task.promotion) {
       addRecord(promotions, 'promotion', task.promotion);
-      if (tokens) addTokens(tokens, 'promotions', task, task.promotion);
+      if (tokens) addUsage('promotions', task, task.promotion);
     }
   }
   const summary = {
@@ -324,6 +386,7 @@ export function summarizeQueue(queue, options = {}) {
   };
   if (options.asOf) summary.delivery = summarizeDelivery(queue, options);
   if (tokens) summary.token_totals = tokens;
+  if (aliases && ROLES.some(role => Object.keys(aliases[role]).length)) summary.cache_alias_diagnostic = aliases;
   return boundSummary(summary);
 }
 
@@ -438,6 +501,8 @@ function selfTest() {
   console.log('queue-summary delivery self-test: 11 checks passed');
   tokenSelfTest();
   console.log('queue-summary token self-test: 10 checks passed');
+  cacheAliasSelfTest();
+  console.log('queue-summary cache alias self-test passed');
 }
 
 function tokenSelfTest() {
@@ -515,6 +580,59 @@ function tokenSelfTest() {
   const bounded = summarizeQueue(large, { asOf: '2026-12-25T00:00:00Z', tokenTotals: true });
   assert.equal(bounded.token_totals.attempts.docs_only.input_tokens.sum, 55000);
   assert.ok(Buffer.byteLength(emitSummary(bounded) + '\n') <= MAX_OUTPUT_BYTES);
+}
+
+function cacheAliasSelfTest() {
+  const read = 'cache_read_input_tokens';
+  const write = 'cache_creation_input_tokens';
+  const rec = (path, usage) => ({ candidate: { head_sha: 'abcdef1', changed_paths: [path] }, usage });
+  const code = usage => rec('docs/tools/x.mjs', usage);
+  const run = attempts => summarizeQueue(
+    { tasks: [{ id: 'T-a', kind: 'code', status: 'reviewed', attempts }] }, { tokenTotals: true });
+  const cell = attempts => run(attempts).cache_alias_diagnostic.attempts.code_tool;
+  const field = counts => ({ ...emptyAliasCell()[read], ...counts });
+
+  const only = run([code({ [read]: 5, [write]: 0, explanation: 'private /Users/secret' })]);
+  assert.deepEqual(only.cache_alias_diagnostic.attempts.code_tool[read], field({ known: 1, sum: 5, alias_only: 1 }));
+  assert.deepEqual(only.cache_alias_diagnostic.attempts.code_tool[write], field({ known: 1, sum: 0, alias_only: 1 }));
+  assert.deepEqual(only.token_totals.attempts.code_tool.cache_read_tokens, { known: 0, unknown: 1, sum: null });
+  assert.equal(only.attempts.unknown, 1);
+  assert.doesNotMatch(JSON.stringify(only.cache_alias_diagnostic), /private \/Users|x\.mjs|abcdef|T-a/);
+
+  assert.equal('cache_alias_diagnostic' in run([code({ cache_read_tokens: 1 }), code(null), code([]), {}, null]), false);
+  assert.equal('cache_alias_diagnostic' in summarizeQueue({ tasks: [] }), false);
+  assert.equal('cache_alias_diagnostic' in summarizeQueue(
+    { tasks: [{ id: 'T-a', attempts: [code({ [read]: 1 })] }] }), false);
+
+  const overlap = cell([
+    code({ cache_read_tokens: 3, [read]: 3 }),
+    code({ cache_read_tokens: 4, [read]: 9 }),
+    code({ cache_read_tokens: -1, [read]: 2 }),
+    code({ cache_read_tokens: null, [read]: 1 })
+  ]);
+  assert.deepEqual(overlap[read], field({ known: 4, sum: 15, alias_only: 1, both_equal: 1, both_conflicting: 1, canonical_invalid: 1 }));
+  assert.deepEqual(overlap[write], field({}));
+
+  const bad = cell([-1, 1.5, Infinity, NaN, '7', null].map(value => code({ [read]: value, cache_read_tokens: 2 })));
+  assert.equal(bad.records_with_alias, 6);
+  assert.deepEqual(bad[read], field({ invalid: 5, null: 1 }));
+
+  const mixed = summarizeQueue({
+    tasks: [
+      {
+        id: 'T-c', kind: 'code', status: 'complete',
+        attempts: [code({ [read]: 1 }), rec('docs/a.md', { [read]: 2 })],
+        reviews: [code({ [write]: 4 })],
+        promotion: { integrated_sha: 'abcdef2', paths: ['docs/a.md'], usage: { [read]: 8 } }
+      },
+      { id: 'T-r', kind: 'report', status: 'reviewed', attempts: [rec('docs/r.md', { [read]: 16 })] }
+    ]
+  }, { tokenTotals: true }).cache_alias_diagnostic;
+  assert.equal(mixed.attempts.code_tool[read].sum, 1);
+  assert.equal(mixed.attempts.docs_only[read].sum, 2);
+  assert.equal(mixed.attempts.report[read].sum, 16);
+  assert.equal(mixed.reviews.code_tool[write].sum, 4);
+  assert.equal(mixed.promotions.docs_only[read].sum, 8);
 }
 
 function deliverySelfTest() {
