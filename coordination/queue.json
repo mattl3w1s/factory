@@ -40267,15 +40267,111 @@
         "Do not change src/context.mjs, src/cli.mjs, extensions/context.ts, docs/context.md, coordination/WORKER.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work, review_ready F-110 WORKER.md work, or ready F-111 docs/context.md work.",
         "Verify with a temporary fixture that default CLI read output matches current origin/main, and that --column retrieves a bounded window containing a late-line marker that the default prefix omits. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T04:51:12Z",
-        "heartbeat_at": "2026-12-25T04:51:12Z",
-        "base_sha": "6fbfa2943342435a6685a41c4a16c4daef73f88d"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T04:52:02Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T04:51:12Z",
+            "heartbeat_at": "2026-12-25T04:52:02Z",
+            "base_sha": "6fbfa2943342435a6685a41c4a16c4daef73f88d"
+          },
+          "candidate": {
+            "branch": "claude/f-112-context-cli-column-8ed0",
+            "base_sha": "6fbfa2943342435a6685a41c4a16c4daef73f88d",
+            "head_sha": "abbaf58321c7c317f41690fe7027c8be6ecc8363",
+            "changed_paths": [
+              "src/context-cli.mjs"
+            ]
+          },
+          "summary": "context-cli.mjs now accepts --column and passes it to the promoted readRange column window through the existing args object; added one help line. Range validation is the existing check in context.mjs (integer 1..1000000). Behavior without --column is unchanged.",
+          "commands": [
+            {
+              "command": "mise exec -- node --test (node v24.11.0, base 6fbfa29, before the edit)",
+              "expected": "all pass",
+              "observed": "26 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "mise exec -- node --test (committed head abbaf58)",
+              "expected": "all pass",
+              "observed": "26 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "temporary uncommitted script outside the repo: temp Git repo and context session; base CLI (origin/main source) vs candidate CLI: default read output for four argument sets (no flags; --start 2 --lines 1; --start 3; --lines 200)",
+              "expected": "byte-identical stdout",
+              "observed": "identical"
+            },
+            {
+              "command": "temporary uncommitted script outside the repo: temp Git repo and context session; base CLI (origin/main source) vs candidate CLI: late-line marker at column 3001, with --column 3001 and --column=3001",
+              "expected": "default 1000-unit prefix omits marker; column window of at most 1000 units contains it at the reported columnOffset; base CLI rejects the flag",
+              "observed": "as expected"
+            },
+            {
+              "command": "temporary uncommitted script outside the repo: temp Git repo and context session; base CLI (origin/main source) vs candidate CLI: --column values 0, -1, 1.5, abc, 1000001, empty, and missing value; --help",
+              "expected": "exit 1 with no stdout for invalid values; help lists --column",
+              "observed": "as expected; 16 checks passed in total"
+            },
+            {
+              "command": "git diff --check",
+              "expected": "clean",
+              "observed": "clean"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 mise exec -- node coordination/claude-subscription.mjs --check",
+              "expected": "ready, first-party",
+              "observed": "ready true; claude.ai firstParty; pro; extra usage operator-confirmed disabled, not independently verified"
+            }
+          ],
+          "missing_evidence": [
+            "Independent R review not yet done.",
+            "Checks did not run in the Docker image from .factory/project.json.",
+            "No vendor integration tests run.",
+            "The fixture script is not committed; R should reproduce independently.",
+            "Subscription quota not measured."
+          ],
+          "usage": {
+            "input_tokens": 18,
+            "output_tokens": 6576,
+            "cache_read_tokens": 472589,
+            "cache_write_tokens": 62598,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Summed from this worker session transcript over 9 model responses up to just before the queue submission step; later responses are not included. Cost and quota consumption are not exposed."
+          },
+          "elapsed_ms": 50000,
+          "retries": 0,
+          "retry_note": "elapsed_ms is claim to submission.",
+          "intervention_count": 0,
+          "intervention_note": "No human input after the launch prompt.",
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "aea9657a-709a-4d66-aa24-b002c83d341e",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "claude-sonnet-5-6",
+            "provider": "Anthropic",
+            "model_version": null,
+            "routing": "native Claude Code; plan-only wrapper --check reported first-party claude.ai, pro subscription, ready; this session's launch path was not observed",
+            "effort": "medium",
+            "contribution": "F-112 claim, src/context-cli.mjs change, verification and submission",
+            "evidence_source": "candidate abbaf58321c7c317f41690fe7027c8be6ecc8363 on base 6fbfa2943342435a6685a41c4a16c4daef73f88d; command output in this session",
+            "uncertainty": "Harness version is from the installed CLI. Effort is from the session environment variable. Worker ID was assigned at launch and was also used by earlier sessions."
+          },
+          "limitations": [
+            "--column is ignored by other actions, as --start and --lines already are.",
+            "The column window applies to every line returned, not only the first.",
+            "Branch uses a claude/ prefix.",
+            "Do not promote from I."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
