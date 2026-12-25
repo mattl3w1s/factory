@@ -50241,7 +50241,7 @@
         "Demonstrate deterministic target content and digest reproduction, pinned baseline fails and a separately constructed correct patch passes the unchanged behavior checks, intentionally defective negative patch fails, protected path cannot be admitted, config and task/variant shapes match loadProject/benchmark contract. If preexisting local check image is absent report Docker verification as missing and do not fetch it; run equivalent local assertions only as explicitly non-Docker evidence, and record any limitation for R. Verify no native benchmark executed (mock adapter is demo-only, do not misrepresent it as real pilot). Keep real trial dispatch deferred until the native plan-only route and bounded budget are independently evidenced. Original node --test and relevant preserved fixture checks; independent R review."
       ],
       "kind": "code",
-      "status": "promoting",
+      "status": "promoted",
       "attempts": [
         {
           "attempt": 1,
@@ -50457,13 +50457,7 @@
           ]
         }
       ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T13:26:01Z",
-        "heartbeat_at": "2026-12-25T13:26:01Z",
-        "base_sha": "84dcf7d1e260c6437c588012a6a821707bafa8a1"
-      },
+      "claim": null,
       "history": [
         {
           "date": "2026-12-25T08:38:46Z",
@@ -50579,8 +50573,112 @@
             "evidence_source": "fresh origin/main 84dcf7d1e260c6437c588012a6a821707bafa8a1",
             "uncertainty": null
           }
+        },
+        {
+          "date": "2026-12-25T13:27:15Z",
+          "reason": "Promote F-135 reviewed candidate b2f85cea38c2e6c366b9cf89378eb975eff7ee62 as af2d4c9d69a234bad98f51892fc5edf9569a2176. C must confirm before complete. Leave F-133 submitted. Leave F-136 complete. Do not steal F-002.",
+          "reviewed_head": "b2f85cea38c2e6c366b9cf89378eb975eff7ee62",
+          "integrated_sha": "af2d4c9d69a234bad98f51892fc5edf9569a2176",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-135 promotion record",
+            "evidence_source": "fresh origin/main af2d4c9d69a234bad98f51892fc5edf9569a2176",
+            "uncertainty": null
+          }
         }
-      ]
+      ],
+      "promotion": {
+        "promoted_at": "2026-12-25T13:27:15Z",
+        "worker_id": "R-laptop-d1a93f6a",
+        "role": "R",
+        "claim": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "claimed_at": "2026-12-25T13:26:01Z",
+          "heartbeat_at": "2026-12-25T13:27:15Z",
+          "base_sha": "84dcf7d1e260c6437c588012a6a821707bafa8a1"
+        },
+        "reviewed_head": "b2f85cea38c2e6c366b9cf89378eb975eff7ee62",
+        "reviewed_base": "1dfef4ebce65bceae68e8034e1f0d2e6661f6e1a",
+        "integration_base": "aac41587d17ce9a1bf635728a61a45487fbfdabd",
+        "integrated_sha": "af2d4c9d69a234bad98f51892fc5edf9569a2176",
+        "paths": [
+          "docs/tools/paired-context-pilot.mjs"
+        ],
+        "commands": [
+          {
+            "command": "apply reviewed F-135 docs/tools/paired-context-pilot.mjs from b2f85ce onto fresh main aac4158",
+            "expected": "only docs/tools/paired-context-pilot.mjs; reviewed blob identical",
+            "observed": "af2d4c9; pilot only; blob 676c14c; file was absent on integration parent"
+          },
+          {
+            "command": "independent F-135 promotion fixture against integrated generator",
+            "expected": "digests reproduced; host oracle baseline fails and correct patch passes; protected paths rejected; missing Docker reported rather than treated as run; no image pull",
+            "observed": "29/29 before push and after push; docker inspect status 1; self-test dockerVerification missing and local non-Docker labels"
+          },
+          {
+            "command": "node docs/tools/paired-context-pilot.mjs --self-test",
+            "expected": "preserved candidate self-test passes and reports missing Docker",
+            "observed": "8 checks passed; dockerVerification status missing"
+          },
+          {
+            "command": "mise exec -- node --test",
+            "expected": "baseline",
+            "observed": "26 pass, 0 fail before and after push"
+          },
+          {
+            "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... F-135 integration inspection",
+            "expected": "Claude inspects integration without git network",
+            "observed": "Claude recommended ready after reading staged docs/tools/paired-context-pilot.mjs; node commands were not run by Claude"
+          },
+          {
+            "command": "git push origin HEAD:main (non-force)",
+            "expected": "fast-forward",
+            "observed": "aac4158..af2d4c9 after F-133 submit moved main from 990ee61 with a queue-only commit. First integration 69c42f9 was not pushed."
+          }
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "subscription_coverage": null,
+          "explanation": "Claude plan-only inspection used first-party claude.ai. Token usage, cost, and quota coverage were not exposed. F-135 attempt usage remains null; cost and quota remain null. Unknown is null, not zero."
+        },
+        "elapsed_ms": null,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+          "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+          "harness_version": null,
+          "model": "sonnet",
+          "provider": "claude.ai",
+          "model_version": null,
+          "routing": "official Claude Code first-party subscription, plan-only",
+          "effort": null,
+          "contribution": "independent F-135 paired-context-pilot promotion",
+          "evidence_source": "pinned candidate b2f85ce, integration af2d4c9, independent digest and host-oracle fixture, Claude local inspection, and node --test",
+          "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+        },
+        "limitations": [
+          "Pilot generator candidate; C must confirm before complete.",
+          "Docker verification missing; local assertions are non-Docker evidence.",
+          "Does not dispatch a native trial.",
+          "Does not review F-133.",
+          "Does not overlap claimed F-002 web work."
+        ]
+      }
     },
     {
       "id": "F-136",
