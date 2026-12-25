@@ -155,17 +155,33 @@ export function neighbors(graph,path,{depth=1,direction='both',limit=30}={}){
   return {matches,known:true,truncated:false};
 }
 
-export function readRange(repo,path,start=1,count=80){
+const READ_UNITS=1000;
+// column is 1-based; offsets are 0-based. Both are UTF-16 code units of the original line.
+// A column past the end of a line yields that line's last window and a null columnOffset.
+function readWindow(line,column){
+  const target=column-1;
+  let start=0,end=Math.min(line.length,READ_UNITS);
+  if(line.length>READ_UNITS){
+    start=Math.max(0,Math.min(target-READ_UNITS/2,line.length-READ_UNITS));
+    end=start+READ_UNITS;
+    // Do not cut a surrogate pair at either edge.
+    if(start>0&&line.codePointAt(start-1)>0xffff)start++;
+    if(line.codePointAt(end-1)>0xffff)end--;
+  }
+  return {text:line.slice(start,end),clipped:start>0||end<line.length,textStart:start,textEnd:end,lineLength:line.length,columnOffset:target<line.length?target-start:null,units:'utf16-code-units'};
+}
+export function readRange(repo,path,start=1,count=80,column){
   const source=textFile(repo,path);
   if(!source)throw Error('File missing, binary, outside repository, or over 512 KiB; native tools remain available');
   const all=source.text.split(/\r?\n/),lines=[];
   let bytes=0,clipped=false;
   for(let i=start-1;i<all.length&&lines.length<count;i++){
-    const text=all[i].slice(0,1000),size=Buffer.byteLength(text);
+    const view=column===undefined?{text:all[i].slice(0,READ_UNITS),clipped:all[i].length>READ_UNITS}:readWindow(all[i],column);
+    const size=Buffer.byteLength(view.text);
     if(bytes+size>16000){clipped=true;break;}
     bytes+=size;
-    lines.push({line:i+1,text,clipped:text.length<all[i].length});
-    if(text.length<all[i].length)clipped=true;
+    lines.push({line:i+1,...view});
+    if(view.clipped)clipped=true;
   }
   return {path,sha256:source.digest,start,totalLines:all.length,lines,truncated:clipped||start-1+lines.length<all.length};
 }
@@ -240,7 +256,7 @@ export function contextOperation(meta,action,args={}){
       case 'search':
       case 'refs':return {scope,...searchFiles(repo,selected,required(args.query,'query'),{limit,word:action==='refs'})};
       case 'symbols':return {scope,...symbols(repo,selected,String(args.query||''),{limit,backend:args.backend||'auto'})};
-      case 'read':return readRange(repo,required(args.path,'path'),int(args.start,1,1,1000000),int(args.lines,80,1,200));
+      case 'read':return readRange(repo,required(args.path,'path'),int(args.start,1,1,1000000),int(args.lines,80,1,200),int(args.column,undefined,1,1000000));
       case 'symbol':{
         const query=required(args.query,'query');
         const candidates=args.path?all.filter(p=>p===args.path):selected;
