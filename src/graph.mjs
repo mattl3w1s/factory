@@ -16,7 +16,14 @@ export function indexRepo(repo) {
     for(const m of source.matchAll(/(?:from\s*|import\s*\(\s*|import\s*|require\s*\(\s*)['"]([^'"]+)['"]/g)){
       if(!m[1].startsWith('.'))continue;
       const base=posix.normalize(posix.join(posix.dirname(path),m[1]));
-      const target=[base,base+'.js',base+'.mjs',base+'.ts',base+'/index.js',base+'/index.ts'].find(p=>set.has(p));
+      const target=[
+        base,
+        base+'.js',base+'.mjs',base+'.ts',
+        base+'.jsx',base+'.tsx',base+'.cjs',base+'.cts',base+'.mts',
+        base+'/index.js',base+'/index.ts',
+        base+'/index.mjs',base+'/index.jsx',base+'/index.tsx',
+        base+'/index.cjs',base+'/index.cts',base+'/index.mts'
+      ].find(p=>set.has(p));
       if(target)edges.push({from:path,to:target,kind:'relative-import',provenance:'regex-heuristic'});
     }
   }
