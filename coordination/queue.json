@@ -34253,8 +34253,81 @@
         "Do not change poll.mjs, queue-audit.mjs, queue-summary.mjs, task-packet.mjs, README.md, docs/usage.md, docs/context.md, docs/queue-audit.md, coordination/WORKER.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work, review_ready F-098 queue-audit work, review_ready F-099 WORKER.md work, or ready F-100 README.md work.",
         "Verify the documented poll self-test against current origin/main. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "claimed",
-      "attempts": [],
+      "status": "submitted",
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T03:38:47Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T03:38:26Z",
+            "heartbeat_at": "2026-12-25T03:38:47Z",
+            "base_sha": "27c4871749f13fd3a7251c449801103377907130"
+          },
+          "candidate": {
+            "branch": "cursor/f-101-quickstart-poll-timestamps-8ed0",
+            "base_sha": "27c4871749f13fd3a7251c449801103377907130",
+            "head_sha": "b24464324870aa37bfe4590fa4f823f7ed420c23",
+            "changed_paths": [
+              "docs/operator-quickstart.md"
+            ]
+          },
+          "summary": "docs/operator-quickstart.md now documents that promoted coordination/poll.mjs fails closed when an owned claim has a missing or invalid claimed_at, heartbeat_at, or base_sha, including calendar-impossible ISO timestamps such as 2026-02-30T00:00:00Z and 2026-12-25T24:00:00Z. Queue-summary completeness notes, queue-audit commands, and poll large-queue notes remain. Poll self-test 22/22. node --test 26/26. Claude poll dispatch selected F-101 and could not fetch origin, so it made no claim.",
+          "commands": [
+            {
+              "command": "FACTORY_WORKER_BACKEND=claude FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/poll.mjs I",
+              "expected": "dispatch F-101",
+              "observed": "Claude reported git fetch approval refusal; no claim; poll stopped"
+            },
+            {
+              "command": "node coordination/poll.mjs --self-test",
+              "expected": "documented poll self-test succeeds on current origin/main",
+              "observed": "22 checks passed"
+            },
+            {
+              "command": "node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Claude dispatch did not complete the claim or implementation.",
+            "Quota not measured."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude dispatch ran but counters were not exposed. Cursor worker counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 90000,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+            "effort": null,
+            "contribution": "F-101 documentation and submission",
+            "evidence_source": "candidate b24464324870aa37bfe4590fa4f823f7ed420c23 on docs/operator-quickstart.md; poll self-test; node --test",
+            "uncertainty": null
+          },
+          "limitations": [
+            "Documentation only. Poll behavior was not changed.",
+            "Do not promote from I."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -34295,13 +34368,33 @@
             "harness_version": null,
             "model_version": null
           }
+        },
+        {
+          "date": "2026-12-25T03:38:47Z",
+          "reason": "Submit F-101 candidate cursor/f-101-quickstart-poll-timestamps-8ed0 at b24464324870aa37bfe4590fa4f823f7ed420c23. Changed docs/operator-quickstart.md only. Independent review required. Do not promote from I.",
+          "reviewed_head": "b24464324870aa37bfe4590fa4f823f7ed420c23",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+            "effort": null,
+            "contribution": "F-101 documentation and submission",
+            "evidence_source": "candidate b24464324870aa37bfe4590fa4f823f7ed420c23 on docs/operator-quickstart.md; poll self-test; node --test",
+            "uncertainty": null
+          }
         }
       ],
       "claim": {
         "role": "I",
         "worker_id": "I-laptop-bc7e138b3e",
         "claimed_at": "2026-12-25T03:38:26Z",
-        "heartbeat_at": "2026-12-25T03:38:26Z",
+        "heartbeat_at": "2026-12-25T03:38:47Z",
         "base_sha": "27c4871749f13fd3a7251c449801103377907130"
       }
     },
