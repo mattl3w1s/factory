@@ -40725,14 +40725,8 @@
         "Do not change src/context.mjs, src/context-cli.mjs, src/cli.mjs, docs/context.md, coordination/WORKER.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work, review_ready F-111 docs/context.md work, or ready F-112 context-cli.mjs work.",
         "Verify with a temporary fixture that default read output matches current origin/main, and that column retrieves a bounded window containing a late-line marker that the default prefix omits. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T05:02:47Z",
-        "heartbeat_at": "2026-12-25T05:02:47Z",
-        "base_sha": "9a2a43724affc155fa8528e6cecb7c0d824901a3"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -40831,7 +40825,120 @@
           }
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T05:04:16Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T05:02:47Z",
+            "heartbeat_at": "2026-12-25T05:04:16Z",
+            "base_sha": "9a2a43724affc155fa8528e6cecb7c0d824901a3"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "claude/f-113-context-tool-column-8ed0",
+            "base_sha": "8cc8da2af52cf4e863f215fe6978b01d22d2cc7a",
+            "head_sha": "9d7d4a6a0d31ad6818c7bd8fbaaacfcddfd89662",
+            "changed_paths": [
+              "extensions/context.ts"
+            ]
+          },
+          "summary": "Independent review approves F-113. Candidate 9d7d4a6 parent is attempt base 8cc8da2, not the claim commit, and changes only extensions/context.ts. factory_context declares optional integer column and documents it for read. Pi 1.8.0 is available on the laptop and loaded both the base and candidate extensions. Default factory_context read matched the base extension and omitted TAILMARK. Candidate column 1501 returned a 1000-unit window containing TAILMARK, textStart 708, columnOffset 792, units utf16-code-units. Candidate schema includes column; base schema does not. column 0 was rejected. Claude plan-only inspection recommended approve after reading the candidate; independent R checks loaded Pi and ran node --test. node --test 26/26. Not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Candidate parent is 8cc8da2af52cf4e863f215fe6978b01d22d2cc7a. Diff versus that base is limited to extensions/context.ts. Current origin/main still has extensions/context.ts blob 4e4e4b8, matching the candidate base. src/context.mjs remains a9eed2d and src/context-cli.mjs remains 475945e. Protected cli.mjs, docs/context.md, and WORKER.md are unchanged."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Pi 1.8.0 loaded on the laptop. RPC --mode rpc -e candidate extension started successfully. Pi SDK createAgentSession with additionalExtensionPaths registered factory_context as an active tool for both base and candidate. Default read JSON was identical. Candidate schema properties include column as integer; base schema does not. Candidate description documents column."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Pi reported no models available, so no live model prompt was run. Tool registration and execute were verified without inference. Direct execute on the base tool still forwarded an undeclared column because execute spreads remaining args; the candidate change is the schema and description exposure Pi needs. Claude could not run node commands. F-062 remains blocked. F-002 claim was not stolen. F-115 and F-116 were not claimed or reviewed. Not promoted because the queue is not promotion_ready."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git rev-parse 9d7d4a6^",
+              "expected": "8cc8da2af52cf4e863f215fe6978b01d22d2cc7a",
+              "observed": "8cc8da2af52cf4e863f215fe6978b01d22d2cc7a"
+            },
+            {
+              "command": "git diff --name-status 8cc8da2..9d7d4a6",
+              "expected": "only extensions/context.ts",
+              "observed": "M extensions/context.ts"
+            },
+            {
+              "command": "mise exec -- pi --version",
+              "expected": "Pi available on laptop",
+              "observed": "1.8.0"
+            },
+            {
+              "command": "pi --mode rpc --no-session --offline --no-extensions -e candidate extensions/context.ts; get_state",
+              "expected": "Pi loads the extension",
+              "observed": "RPC get_state success true"
+            },
+            {
+              "command": "Pi SDK createAgentSession additionalExtensionPaths base vs candidate extensions/context.ts",
+              "expected": "factory_context registered; default read matches base; column retrieves bounded late-line window",
+              "observed": "both registered factory_context; default JSON identical and omitted TAILMARK; candidate schema has column; column 1501 returned textStart 708, columnOffset 792, 1000-unit window containing TAILMARK"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-113 inspection",
+              "expected": "Claude reviews local candidate without git network",
+              "observed": "Claude recommended approve after reading the candidate; node commands required approval and were not counted as a candidate defect"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "No live Pi model prompt was run because Pi reported no models available.",
+            "Claude could not run the fixture or node --test because node commands required approval.",
+            "Quota not measured."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude plan-only inspection used first-party claude.ai. Token usage and quota coverage were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": null,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+            "harness_version": null,
+            "model": "sonnet",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, plan-only",
+            "effort": null,
+            "contribution": "independent F-113 Pi factory_context column review",
+            "evidence_source": "pinned candidate 9d7d4a6, laptop Pi 1.8.0 SDK load of base and candidate extensions, Claude local inspection, and node --test",
+            "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+          },
+          "limitations": [
+            "Code candidate; not promoted.",
+            "Does not review or release F-062.",
+            "Does not overlap claimed F-002 web work.",
+            "Does not claim or review F-115 or F-116."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-25T04:35:48Z",
@@ -40889,6 +40996,26 @@
             "effort": null,
             "contribution": "atomic F-113 review claim",
             "evidence_source": "fresh origin/main 9a2a43724affc155fa8528e6cecb7c0d824901a3",
+            "uncertainty": null
+          }
+        },
+        {
+          "date": "2026-12-25T05:04:16Z",
+          "reason": "Record F-113 independent review approval of candidate 9d7d4a6a0d31ad6818c7bd8fbaaacfcddfd89662. Leave F-062 blocked. Do not steal F-002. Do not claim or review F-115 or F-116. Do not promote.",
+          "reviewed_head": "9d7d4a6a0d31ad6818c7bd8fbaaacfcddfd89662",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-113 review record",
+            "evidence_source": "fresh origin/main 271dc8b2c235c450748f6cae791fb36c0920a5b1",
             "uncertainty": null
           }
         }
