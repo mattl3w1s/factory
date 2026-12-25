@@ -49649,7 +49649,7 @@
         "Use synthetic cases for valid alias-only, canonical-only, both equal, both conflicting, absent, negative/fractional/nonfinite/string values and mixed categories; independent comparator confirms existing summary fields unchanged and records with aliases are visible without raw paths, IDs or explanations. Reproduce F-133 omission on pinned baseline and bounded diagnostic after; original self-test, node --test and independent R verification, no native model smoke/provider calls."
       ],
       "kind": "code",
-      "status": "reviewing",
+      "status": "reviewed",
       "attempts": [
         {
           "attempt": 1,
@@ -49758,14 +49758,111 @@
           }
         }
       ],
-      "reviews": [],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T13:02:17Z",
-        "heartbeat_at": "2026-12-25T13:02:17Z",
-        "base_sha": "116d6e52a68c9f4fb8300efb2baf789c29ac5ea7"
-      },
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T13:03:04Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T13:02:17Z",
+            "heartbeat_at": "2026-12-25T13:03:04Z",
+            "base_sha": "116d6e52a68c9f4fb8300efb2baf789c29ac5ea7"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "claude/f-134-cache-alias-diagnostic-8ed0",
+            "base_sha": "701152a42f8a598b53a0912a882bff21c9bb6c73",
+            "head_sha": "c8037be107026c244974d920429d1c63598bef3d",
+            "changed_paths": [
+              "docs/tools/queue-summary.mjs"
+            ]
+          },
+          "summary": "Independent review approves F-134. Candidate c8037be parent is claim base 701152a and changes only docs/tools/queue-summary.mjs. With --token-totals the candidate adds a separate cache_alias_diagnostic for cache_read_input_tokens and cache_creation_input_tokens. Independent F-133 recount: alias reads 804179 and 610523 sum to 1414702; creation 86598 and 77131 sum to 163729. Canonical cache keys remain absent. Existing summary keys and token_totals match the baseline. Alias values are not added to canonical sums. Missing usage stays unknown, not zero. Independent queue-summary fixture 39/39. Candidate self-test passed, including the new cache-alias self-test. node --test 26/26. F-134 usage remains the partial snapshot; cost and quota remain null. Claude plan-only inspection recommended approve. Not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Diff versus claim base 701152a42f8a598b53a0912a882bff21c9bb6c73 changes only docs/tools/queue-summary.mjs. Current main summary blob still matches the baseline ab4944f. docs/queue-summary.md and the F-088 fixture are unchanged. F-134 attempt usage remains the recorded partial snapshot; reported_cost and subscription_coverage remain null."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent live-queue check: baseline --token-totals omits the diagnostic; candidate reports two alias-only attempts.code_tool records with the recounted sums. Existing keys, token_totals, and completeness buckets match baseline. Diagnostic JSON contains no task IDs, paths, or explanations. Synthetic cases covered alias-only, measured zero, canonical unknown rather than zero, canonical-only, both equal, conflict, missing usage, invalid aliases, and absent aliases."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "docs/queue-summary.md was not updated; the task allowed only docs/tools/queue-summary.mjs. Claude could not run node commands. F-136 was left claimed or submitted. F-133 remains blocked. F-002 claim was not stolen. Not promoted."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status 701152a..c8037be",
+              "expected": "only docs/tools/queue-summary.mjs",
+              "observed": "M docs/tools/queue-summary.mjs"
+            },
+            {
+              "command": "independent queue-summary fixture against baseline and candidate tools on the live queue and synthetic cases",
+              "expected": "cache-alias diagnostic visible; existing summary keys unchanged; missing usage not treated as zero",
+              "observed": "39/39 checks passed; F-133 alias sums 1414702 and 163729"
+            },
+            {
+              "command": "node docs/tools/queue-summary.mjs --self-test",
+              "expected": "preserved self-tests pass",
+              "observed": "baseline and candidate self-tests passed; candidate added cache alias self-test"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-134 inspection",
+              "expected": "Claude reviews local candidate without git network",
+              "observed": "Claude recommended approve after reading the candidate; node commands were not run by Claude"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail on candidate and current main"
+            }
+          ],
+          "missing_evidence": [
+            "Claude could not run the independent fixture or node --test.",
+            "Quota not measured.",
+            "F-134 attempt usage is a partial snapshot and is not a complete session total."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude plan-only inspection used first-party claude.ai. Token usage, cost, and quota coverage were not exposed. F-134 attempt usage remains the recorded partial snapshot; cost and quota remain null. Unknown is null, not zero."
+          },
+          "elapsed_ms": null,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+            "harness_version": null,
+            "model": "sonnet",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, plan-only",
+            "effort": null,
+            "contribution": "independent F-134 queue-summary cache-alias diagnostic review",
+            "evidence_source": "pinned candidate c8037be, claim base 701152a, independent queue-summary fixture, Claude local inspection, and node --test",
+            "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+          },
+          "limitations": [
+            "Queue-summary candidate; not promoted.",
+            "Does not review or release F-133.",
+            "Does not overlap claimed F-002 web work.",
+            "Does not claim or review F-136."
+          ]
+        }
+      ],
+      "claim": null,
       "history": [
         {
           "date": "2026-12-25T08:38:46Z",
@@ -49819,6 +49916,26 @@
             "effort": null,
             "contribution": "F-134 review claim",
             "evidence_source": "fresh origin/main 116d6e52a68c9f4fb8300efb2baf789c29ac5ea7",
+            "uncertainty": null
+          }
+        },
+        {
+          "date": "2026-12-25T13:03:04Z",
+          "reason": "Independent review approves F-134 candidate c8037be107026c244974d920429d1c63598bef3d. Not promoted. Leave F-136 claimed or submitted. Leave F-133 blocked. Do not steal F-002.",
+          "reviewed_head": "c8037be107026c244974d920429d1c63598bef3d",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-134 independent review handoff",
+            "evidence_source": "fresh origin/main dbc3674c3c95018b2d375d09f7c23fd7cd9a42bc",
             "uncertainty": null
           }
         }
