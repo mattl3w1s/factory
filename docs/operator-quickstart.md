@@ -82,7 +82,7 @@ Idle poll, no inference:
 node coordination/poll.mjs --self-test
 ```
 
-Promoted `coordination/poll.mjs` on current `origin/main` can read `coordination/queue.json` when that file is larger than 1 MiB. Do not shrink the queue file to make poll work. A deterministic queue check that finds no eligible task still returns without invoking a model.
+Promoted `coordination/poll.mjs` on current `origin/main` can read `coordination/queue.json` when that file is larger than 1 MiB. Do not shrink the queue file to make poll work. A deterministic queue check that finds no eligible task still returns without invoking a model. Promoted `coordination/poll.mjs` fails closed when an owned claim has a missing or invalid `claimed_at`, `heartbeat_at`, or `base_sha`, including calendar-impossible ISO timestamps such as `2026-02-30T00:00:00Z` and `2026-12-25T24:00:00Z`.
 
 Laptop Claude plan-only launch, owner laptop only:
 
