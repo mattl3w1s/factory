@@ -6,13 +6,18 @@ import { join, posix } from 'node:path';
 export function indexRepo(repo) {
   const paths=execFileSync('git',['-C',repo,'ls-files','-z'],{encoding:'utf8',maxBuffer:16*1024*1024}).split('\0').filter(Boolean);
   const set=new Set(paths),edges=[],nodes=[];
+  // Eligible nodes use the same omission rules as before. Import resolution still
+  // walks every tracked path so a missing preferred target is not replaced.
   for(const path of paths) {
     const full=join(repo,path);
     let stat;try{stat=lstatSync(full);}catch{continue;}
     if(!stat.isFile() || stat.size>256000)continue;
     nodes.push({path,bytes:stat.size});
+  }
+  const eligible=new Set(nodes.map(n=>n.path));
+  for(const {path} of nodes) {
     if(!/\.[cm]?[jt]sx?$/.test(path))continue;
-    const source=readFileSync(full,'utf8');
+    const source=readFileSync(join(repo,path),'utf8');
     for(const m of source.matchAll(/(?:from\s*|import\s*\(\s*|import\s*|require\s*\(\s*)['"]([^'"]+)['"]/g)){
       if(!m[1].startsWith('.'))continue;
       const base=posix.normalize(posix.join(posix.dirname(path),m[1]));
@@ -24,7 +29,7 @@ export function indexRepo(repo) {
         base+'/index.mjs',base+'/index.jsx',base+'/index.tsx',
         base+'/index.cjs',base+'/index.cts',base+'/index.mts'
       ].find(p=>set.has(p));
-      if(target)edges.push({from:path,to:target,kind:'relative-import',provenance:'regex-heuristic'});
+      if(target&&eligible.has(target))edges.push({from:path,to:target,kind:'relative-import',provenance:'regex-heuristic'});
     }
   }
   return {nodes,edges};
