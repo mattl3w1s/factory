@@ -45585,8 +45585,115 @@
         "Freeze synthetic baseline comparator with >100 reachable nodes, test after cap, zero/one matched tests with cap hit, exactly-boundary no truncation, result-limit clipping, missing node, and basename fallback. Prove false-negative truncation on pinned baseline and corrected candidate, identical matches and bounded graph reads, baseline node --test plus context-relevance fixture; independent R review and integration. No changes to protected tests or graph.mjs."
       ],
       "kind": "code",
-      "status": "claimed",
-      "attempts": [],
+      "status": "submitted",
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T06:38:08Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T06:36:46Z",
+            "heartbeat_at": "2026-12-25T06:38:08Z",
+            "base_sha": "52ce98d7e8f9fb33691649cfe5e5f09b5303a683"
+          },
+          "candidate": {
+            "branch": "claude/f-125-related-tests-truncation-8ed0",
+            "base_sha": "52ce98d7e8f9fb33691649cfe5e5f09b5303a683",
+            "head_sha": "8944109b9bfc9c6b8285e83500661e067011be51",
+            "changed_paths": [
+              "src/context.mjs"
+            ]
+          },
+          "summary": "relatedTests now keeps the neighbors() result and reports truncated as neighborhood cap OR result-limit clipping, adding neighborhoodTruncated and limitTruncated. Traversal (limit 100, one call), matching, ranking, order, basename fallback, missing-path behaviour and note wording are unchanged. graph.mjs and tests untouched.",
+          "commands": [
+            {
+              "command": "mise exec -- node --test (node v24.11.0, claim base, before edit)",
+              "expected": "all pass",
+              "observed": "26 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "mise exec -- node --test (committed head)",
+              "expected": "all pass",
+              "observed": "26 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "node docs/tools/context-relevance-fixture.mjs --self-test (before edit and committed head)",
+              "expected": "pass",
+              "observed": "14 checks passed both times"
+            },
+            {
+              "command": "comparator cmp.mjs base-src base-src, written before the edit (sha256 212ad5c0040f354c1210e4f4831c946a4f2ec68433a98b68db7b9a77744c3ec6)",
+              "expected": "fails on pinned baseline",
+              "observed": "16 of 16 cases failed on the missing flags; 6 cap-hit cases reported truncated:false on baseline"
+            },
+            {
+              "command": "same unchanged comparator, base-src vs committed head",
+              "expected": "identical matches and graph property-read counts; corrected flags",
+              "observed": "16 of 16 cases pass; 400 random graphs (167 cap hits) 0 divergences"
+            },
+            {
+              "command": "temporary git repo, indexRepo then contextOperation 'tests', 100 importers sorted before one test (e2e.mjs sha256 e5ce5e724c88a2c726ce5785d03e9b86d8fef27c643862e2efd8d22a4a4a7005)",
+              "expected": "baseline truncated:false, candidate truncated:true, same matches",
+              "observed": "confirmed; both matches [] ; candidate neighborhoodTruncated true, limitTruncated false"
+            },
+            {
+              "command": "git diff --check 52ce98d HEAD; git diff --stat",
+              "expected": "clean, src/context.mjs only",
+              "observed": "clean; 1 file, 5 insertions, 2 deletions"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 mise exec -- node coordination/claude-subscription.mjs --check (before claim)",
+              "expected": "ready, first-party",
+              "observed": "ready true; claude.ai; firstParty; pro; extra usage operator-confirmed disabled, not independently verified"
+            }
+          ],
+          "missing_evidence": [
+            "Independent R review and fresh integration not yet done.",
+            "Checks did not run in the Docker image from .factory/project.json.",
+            "No vendor integration tests run.",
+            "Comparator and end-to-end script are local, not committed (only src/context.mjs is permitted); R should reproduce independently.",
+            "No solver-quality, token or quota claim."
+          ],
+          "usage": {
+            "input_tokens": 24,
+            "output_tokens": 11477,
+            "cache_read_tokens": 562915,
+            "cache_write_tokens": 60324,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Partial: summed from the local Claude Code session transcript (12 assistant messages, deduplicated by message id) before queue submission; excludes the submission and final report turns. Cost and quota coverage not exposed; unknown is null."
+          },
+          "elapsed_ms": 100568,
+          "elapsed_note": "First transcript timestamp to queue submission.",
+          "retries": 1,
+          "retries_note": "First claim commit staged nothing (missing -a); nothing was pushed until the corrected commit.",
+          "interventions": null,
+          "interventions_note": "One harness status-update prompt; no scope or content guidance.",
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "80cde9cf-163c-471b-81fd-27b35c39d602",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "claude-sonnet-5-6",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, headless sdk-cli, owner_laptop",
+            "effort": "harness reports 1.5; CLAUDE_EFFORT=medium",
+            "contribution": "F-125 claim, src/context.mjs change, deterministic verification, submission",
+            "evidence_source": "pinned claim base, pushed candidate head, locally run commands, local session transcript for usage",
+            "uncertainty": "worker ID reused from earlier sessions as directed; extra usage disabled is operator-confirmed, not independently verified"
+          },
+          "limitations": [
+            "neighborhoodTruncated means the 100-node traversal cap was hit; a test may or may not have been omitted.",
+            "Nodes beyond the requested depth are not counted as truncation.",
+            "truncated:false does not establish test coverage or completeness; the graph is a regex import heuristic."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -45605,13 +45712,7 @@
           }
         }
       ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T06:36:46Z",
-        "heartbeat_at": "2026-12-25T06:36:46Z",
-        "base_sha": "52ce98d7e8f9fb33691649cfe5e5f09b5303a683"
-      }
+      "claim": null
     },
     {
       "id": "F-126",
