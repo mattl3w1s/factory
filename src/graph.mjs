@@ -35,7 +35,7 @@ function compoundTokens(text) {
 }
 
 // Whole-word path matches always rank first. Compound-part matches only fill remaining slots.
-export function contextHint(graph,prompt,max=12,{compound=true}={}) {
+function lexicalHint(graph,prompt,max,{compound=true}={}) {
   const words=new Set(prompt.toLowerCase().match(/[a-z0-9_]{3,}/g)||[]);
   const parts=compound?compoundTokens(prompt):new Set();
   const ranked=graph.nodes.map(n=>{
@@ -46,6 +46,39 @@ export function contextHint(graph,prompt,max=12,{compound=true}={}) {
   return ranked.map(n=>n.path);
 }
 
+// Full tracked paths named as whole tokens, in prompt order, and the prompt without those spans.
+// A leading ./ is accepted. A slash or dot is required so that a bare word is not read as a path.
+// Exact-case spans are claimed first, so paths that differ only in case are not swapped.
+function namedPaths(graph,prompt) {
+  const query=prompt.toLowerCase(),found=new Map();
+  let rest=prompt;
+  const candidates=graph.nodes.map(n=>n.path).filter(p=>/[./]/.test(p)&&query.includes(p.toLowerCase())).sort((a,b)=>b.length-a.length||a.localeCompare(b));
+  for(const flags of ['gu','giu'])for(const path of candidates){
+    const literal=path.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&');
+    const span=new RegExp(`(?<![\\p{L}\\p{N}_\\-./])(?:\\./)?${literal}(?![\\p{L}\\p{N}_\\-/]|\\.[\\p{L}\\p{N}_])`,flags);
+    // Search what is left, so a shorter path is not found again inside a longer named one.
+    const at=rest.search(span);
+    if(at<0)continue;
+    found.set(path,Math.min(at,found.get(path)??at));
+    rest=rest.replace(span,match=>' '.repeat(match.length));
+  }
+  return {paths:[...found].sort((a,b)=>a[1]-b[1]||a[0].localeCompare(b[0])).map(f=>f[0]),rest};
+}
+
+// Named paths come first. Their directory and extension tokens do not score other files.
+// Their one-hop import neighbors are kept as candidates: up to half of the open slots go to
+// files they import before the remaining words are ranked; importers only fill what is left.
+export function contextHint(graph,prompt,max=12,options={}) {
+  const {paths,rest}=namedPaths(graph,prompt);
+  if(!paths.length)return lexicalHint(graph,prompt,max,options);
+  const named=new Set(paths),tracked=new Set(graph.nodes.map(n=>n.path));
+  const neighbors=(near,far)=>[...new Set(paths.flatMap(path=>(graph.edges||[]).filter(e=>e[near]===path).map(e=>e[far]).sort()))]
+    .filter(path=>tracked.has(path)&&!named.has(path));
+  const imports=neighbors('from','to'),share=Math.ceil(Math.max(0,max-paths.length)/2);
+  const others=lexicalHint({nodes:graph.nodes.filter(n=>!named.has(n.path))},rest,max,options);
+  return [...new Set([...paths,...imports.slice(0,share),...others,...imports.slice(share),...neighbors('to','from')])].slice(0,max);
+}
+
 // Focus is a working-set recommendation, never an access or write policy.
 // Start with lexical seeds, then include direct graph neighbors. No model calls.
 export function focusPlan(graph,prompt,{maxFiles=8,maxSeeds=3}={}) {
@@ -54,7 +87,7 @@ export function focusPlan(graph,prompt,{maxFiles=8,maxSeeds=3}={}) {
   const query=prompt.toLowerCase();
   const explicit=[...paths].filter(p=>query.includes(p.toLowerCase())).sort((a,b)=>b.length-a.length||a.localeCompare(b));
   // An explicitly named path keeps its original seed set.
-  const seeds=[...new Set([...explicit,...contextHint(graph,prompt,maxSeeds,{compound:!explicit.length})])].slice(0,Math.min(maxSeeds,maxFiles));
+  const seeds=[...new Set([...explicit,...lexicalHint(graph,prompt,maxSeeds,{compound:!explicit.length})])].slice(0,Math.min(maxSeeds,maxFiles));
   const selected=new Map(seeds.map(path=>[path,{path,reason:'task-match'}]));
   for(const seed of seeds){
     const neighbors=new Set();
