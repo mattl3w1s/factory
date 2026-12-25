@@ -43021,14 +43021,8 @@
         "Do not change src/context.mjs, src/context-cli.mjs, src/cli.mjs, extensions/context.ts, docs/context.md, docs/usage.md, README.md, coordination/WORKER.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work, review_ready F-116 docs/usage.md work, or ready F-117 README.md work.",
         "Verify the documented CLI --column behavior against current origin/main with a temporary fixture or equivalent deterministic check. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "promoting",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T06:11:15Z",
-        "heartbeat_at": "2026-12-25T06:11:15Z",
-        "base_sha": "2278c868d33df17080332fa5c905ac56fbb74f70"
-      },
+      "status": "promoted",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -43340,8 +43334,106 @@
             "evidence_source": "fresh origin/main 2278c868d33df17080332fa5c905ac56fbb74f70",
             "uncertainty": null
           }
+        },
+        {
+          "date": "2026-12-25T06:12:08Z",
+          "reason": "Record F-118 promotion of reviewed candidate 201328a7c0cd1c270fa00266db2e6c0abda0fcf5 as 1a94f6b83fd481c12aea406b5afe093714b4e829. Only docs/operator-quickstart.md was applied. F-118 usage remains a partial snapshot; cost and quota remain null. Leave F-062 blocked. F-002 claim was not stolen. F-121 and F-122 were not claimed or reviewed.",
+          "reviewed_head": "201328a7c0cd1c270fa00266db2e6c0abda0fcf5",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-118 promotion queue record",
+            "evidence_source": "fresh origin/main 1a94f6b83fd481c12aea406b5afe093714b4e829 with integrated docs/operator-quickstart.md blob af60f0f",
+            "uncertainty": null
+          }
         }
-      ]
+      ],
+      "promotion": {
+        "promoted_at": "2026-12-25T06:12:08Z",
+        "worker_id": "R-laptop-d1a93f6a",
+        "role": "R",
+        "claim": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "claimed_at": "2026-12-25T06:11:15Z",
+          "heartbeat_at": "2026-12-25T06:12:08Z",
+          "base_sha": "2278c868d33df17080332fa5c905ac56fbb74f70"
+        },
+        "reviewed_head": "201328a7c0cd1c270fa00266db2e6c0abda0fcf5",
+        "reviewed_base": "2e966454a03b5daa203275024160edf31692445c",
+        "integration_base": "b8d8a350cc76dc102e870411433cfe6045d78b77",
+        "integrated_sha": "1a94f6b83fd481c12aea406b5afe093714b4e829",
+        "paths": [
+          "docs/operator-quickstart.md"
+        ],
+        "commands": [
+          {
+            "command": "apply reviewed F-118 docs/operator-quickstart.md patch 2e96645..201328a onto fresh main b8d8a35",
+            "expected": "clean apply; reviewed diff identical; only docs/operator-quickstart.md",
+            "observed": "1a94f6b; docs/operator-quickstart.md only; reviewed diff identical; blob af60f0f"
+          },
+          {
+            "command": "independent context CLI --column fixture against integrated and post-push origin/main src/context-cli.mjs",
+            "expected": "default first 1000 units; --column window contains late-line marker with documented metadata",
+            "observed": "16/16 checks passed; default omitted TAILMARK; --column 1501 returned textStart 708, textEnd 1708, lineLength 1708, columnOffset 792, units utf16-code-units"
+          },
+          {
+            "command": "mise exec -- node --test",
+            "expected": "baseline",
+            "observed": "26 pass, 0 fail"
+          },
+          {
+            "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... F-118 integration inspection",
+            "expected": "Claude inspects integration without git network",
+            "observed": "Claude recommended ready after reading staged docs/operator-quickstart.md; node commands required approval and were not counted as a defect"
+          },
+          {
+            "command": "git push origin HEAD:main (non-force)",
+            "expected": "fast-forward",
+            "observed": "b8d8a35..1a94f6b"
+          }
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "subscription_coverage": null,
+          "explanation": "Claude plan-only inspection used first-party claude.ai. Token usage and quota coverage were not exposed. F-118 attempt usage remains the recorded partial snapshot; reported_cost remains null. Unknown cost and quota were not treated as zero."
+        },
+        "elapsed_ms": null,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+          "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+          "harness_version": null,
+          "model": "sonnet",
+          "provider": "claude.ai",
+          "model_version": null,
+          "routing": "official Claude Code first-party subscription, plan-only",
+          "effort": null,
+          "contribution": "independent F-118 integration verification and non-force promotion of docs/operator-quickstart.md only",
+          "evidence_source": "fresh main integration worktree, pinned reviewed candidate, post-push origin/main checks",
+          "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+        },
+        "limitations": [
+          "Documentation promotion; C must confirm the integrated SHA before complete.",
+          "F-118 attempt usage remains a partial snapshot; cost and quota remain null.",
+          "F-062 remains blocked.",
+          "F-002 claim was not stolen.",
+          "F-121 and F-122 were not claimed or reviewed."
+        ]
+      }
     },
     {
       "id": "F-119",
