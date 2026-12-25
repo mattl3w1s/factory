@@ -72,6 +72,18 @@ node docs/tools/queue-audit.mjs --queue coordination/queue.json
 
 See [docs/queue-audit.md](queue-audit.md).
 
+## Queue summary
+
+Promoted `docs/tools/queue-summary.mjs` is a read-only support tool. It prints a bounded sanitized completeness summary from a local queue JSON file. Missing usage stays unknown. A reported numeric zero stays known. The completeness invocation does not require `--as-of`. Delivery metrics require an explicit UTC `--as-of`.
+
+```sh
+node docs/tools/queue-summary.mjs --self-test
+node docs/tools/queue-summary.mjs --queue coordination/queue.json
+node docs/tools/queue-summary.mjs --queue coordination/queue.json --as-of 2026-12-25T00:00:00Z
+```
+
+The live queue may be larger than 1 MiB. Do not shrink it to make the summary work. See [docs/queue-summary.md](queue-summary.md).
+
 ## Poll launcher
 
 Promoted `coordination/poll.mjs` can read `coordination/queue.json` when that file is larger than 1 MiB. Do not shrink the queue to make poll work. A deterministic queue check that finds no eligible task still returns without invoking a model.
