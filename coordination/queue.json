@@ -40352,7 +40352,7 @@
         "Current queue-summary reports coverage labels but does not total observed input/output/cache tokens. Add opt-in bounded aggregate output with per-field known count, unknown count, numeric sum (null if no measurements), broken down by attempt/review/promotion and delivery category: docs-only (actual pinned changed paths under docs/ or README.md, excluding executable tools), code/tool, report, unknown/mixed. Do not infer category or spend from missing paths. Preserve existing default output, flags and window semantics; do not emit raw explanations, prompts, identities or paths. Totals represent recorded snapshots, including failed/retried attempts, not complete usage, cost or remaining subscription quota; preserve null vs measured zero and cache read/write separately.",
         "Freeze synthetic checks for zero, missing, invalid, partial, retries, docs/report/tool/mixed/unknown, per-role counts, bounded output on large queues, no mutation/secret output. Compare default before/after identical and opt-in report against independently computed fixture totals. Run existing queue-summary self-test and preserved node --test. No inference, dependencies, network, or protected changes. Independent R review required."
       ],
-      "status": "promoting",
+      "status": "promoted",
       "attempts": [
         {
           "attempt": 1,
@@ -40684,14 +40684,111 @@
             "evidence_source": "fresh origin/main f44a28a3563da88129e2e8f395ba618359abb029",
             "uncertainty": null
           }
+        },
+        {
+          "date": "2026-12-25T04:49:29Z",
+          "reason": "Record F-114 promotion of reviewed candidate b0d8ab98a885e2a5b21a4a83785104f88ca2002e as 81b6d15a54f537e976d7bf506726e3414198522e. Only docs/tools/queue-summary.mjs and docs/queue-summary.md were applied. Leave F-062 blocked. F-002 claim was not stolen.",
+          "reviewed_head": "b0d8ab98a885e2a5b21a4a83785104f88ca2002e",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-114 promotion queue record",
+            "evidence_source": "fresh origin/main 81b6d15a54f537e976d7bf506726e3414198522e with integrated queue-summary blobs ab4944f and 38d467f",
+            "uncertainty": null
+          }
         }
       ],
-      "claim": {
-        "role": "R",
+      "claim": null,
+      "promotion": {
+        "promoted_at": "2026-12-25T04:49:29Z",
         "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T04:48:54Z",
-        "heartbeat_at": "2026-12-25T04:48:54Z",
-        "base_sha": "f44a28a3563da88129e2e8f395ba618359abb029"
+        "role": "R",
+        "claim": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "claimed_at": "2026-12-25T04:48:54Z",
+          "heartbeat_at": "2026-12-25T04:49:29Z",
+          "base_sha": "f44a28a3563da88129e2e8f395ba618359abb029"
+        },
+        "reviewed_head": "b0d8ab98a885e2a5b21a4a83785104f88ca2002e",
+        "reviewed_base": "9093165b652a79142bc61c845fa4e677311d8d46",
+        "integration_base": "ec210e3ccf6e39acc1cc5873b5885a75f5194fac",
+        "integrated_sha": "81b6d15a54f537e976d7bf506726e3414198522e",
+        "paths": [
+          "docs/tools/queue-summary.mjs",
+          "docs/queue-summary.md"
+        ],
+        "commands": [
+          {
+            "command": "apply reviewed F-114 patch 9093165..b0d8ab9 for docs/tools/queue-summary.mjs and docs/queue-summary.md onto fresh main ec210e3",
+            "expected": "clean apply; reviewed diff identical; only those two paths",
+            "observed": "81b6d15; two paths only; reviewed diff identical; blobs ab4944f and 38d467f"
+          },
+          {
+            "command": "node docs/tools/queue-summary.mjs --self-test",
+            "expected": "8 completeness, 11 delivery, 10 token checks",
+            "observed": "8 checks passed; 11 delivery checks passed; 10 token checks passed"
+          },
+          {
+            "command": "independent default and --token-totals fixture versus claim-main queue-summary.mjs",
+            "expected": "default identical; missing unknown; measured zero known; independent totals match; live queue unmutated",
+            "observed": "default CLI identical; independent cell totals matched; live --token-totals matched independent recomputation; unmeasured live review cells kept sum null; queue hash unchanged"
+          },
+          {
+            "command": "independent missing-versus-zero fixture",
+            "expected": "missing stays unknown; measured zero stays known zero",
+            "observed": "known 1, unknown 2, sum 0"
+          },
+          {
+            "command": "mise exec -- node --test",
+            "expected": "baseline",
+            "observed": "26 pass, 0 fail"
+          },
+          {
+            "command": "git push origin HEAD:main (non-force)",
+            "expected": "fast-forward",
+            "observed": "ec210e3..81b6d15"
+          }
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "subscription_coverage": null,
+          "explanation": "No model inference ran for this promotion. Unknown is null, not zero."
+        },
+        "elapsed_ms": null,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+          "harness": "Cursor Agent",
+          "harness_version": null,
+          "model": "Composer",
+          "provider": "Cursor",
+          "model_version": null,
+          "routing": "cursor-native-laptop",
+          "effort": null,
+          "contribution": "independent F-114 integration verification and non-force promotion of the reviewed queue-summary paths only",
+          "evidence_source": "fresh main integration worktree, pinned reviewed candidate, post-push origin/main checks",
+          "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+        },
+        "limitations": [
+          "C must confirm the integrated SHA before complete.",
+          "F-062 remains blocked.",
+          "F-002 claim was not stolen.",
+          "F-112 and F-113 were not claimed or reviewed."
+        ]
       }
     }
   ],
