@@ -10214,7 +10214,7 @@
       "priority": 34,
       "title": "Read-only remaining real-secret gates after reviewed F-036 pending scope label",
       "kind": "report",
-      "status": "claimed",
+      "status": "submitted",
       "depends_on": [
         "F-037"
       ],
@@ -10227,7 +10227,76 @@
         "Propose the smallest later synthetic or documentation follow-up that does not require real secrets. Run node --test only as baseline observation.",
         "Record sanitized findings, missing evidence and provenance in the allowed report path only."
       ],
-      "attempts": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T00:02:50Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T00:02:26Z",
+            "heartbeat_at": "2026-12-25T00:02:50Z",
+            "base_sha": "02a439fb7cef9cf88a587154a0731c12f6a8e08f"
+          },
+          "candidate": {
+            "branch": "cursor/f-038-pending-scope-gates-8ed0",
+            "base_sha": "02a439fb7cef9cf88a587154a0731c12f6a8e08f",
+            "head_sha": "5d1b813f91c5616ae6a1ff346bcbc521aad610de",
+            "changed_paths": [
+              "docs/agent-evidence/F-038.md"
+            ]
+          },
+          "summary": "Read-only remaining real-secret gates after reviewed F-036. On pin 02a439f, F-036 is promoting and the scopes directory is absent. Reviewed candidate scope01 remains pending and synthetic-only, not a service grant. Recipient remains verified metadata only. Authorized service scope and real sender enrollment remain open. No envelopes published.",
+          "commands": [
+            {
+              "command": "inspect pin 02a439f and reviewed F-036 candidate 88fd706",
+              "expected": "record remaining gates without treating pending scope as a grant or unpromoted F-036 as delivered",
+              "observed": "F-036 promoting; scopes absent on pin; candidate label pending synthetic-only; registry verified; envelopes absent"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "F-036 is not yet on origin/main.",
+            "No authorized service-scope record.",
+            "No real sender enrollment or published envelope."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No model inference ran. Cursor worker counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 24679,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-038 read-only remaining real-secret gates after reviewed F-036 pending scope label",
+            "evidence_source": "pinned origin/main registry and queue, reviewed F-036 candidate label",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Did not re-verify recipient possession or approve recipient trust.",
+            "Pending scope01 is not treated as a service grant."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -10249,14 +10318,7 @@
             "uncertainty": "exact coordinator queue blob 58f2b05 was unavailable; reconstruction follows the coordinator intended status changes, refill titles, dependencies, and acceptance"
           }
         }
-      ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T00:02:26Z",
-        "heartbeat_at": "2026-12-25T00:02:26Z",
-        "base_sha": "02a439fb7cef9cf88a587154a0731c12f6a8e08f"
-      }
+      ]
     },
     {
       "id": "F-039",
