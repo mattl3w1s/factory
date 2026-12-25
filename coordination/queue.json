@@ -49374,7 +49374,7 @@
         "Freeze independent comparator with named-file plus other meaningful words, multiple paths, similarly named false-prefix files, paths embedded in code/quoted text, pure natural-language and compound queries, negative cases and full caps. Confirm named file prioritized, structural path token noise reduced without losing relevant exact-path candidates or changing non-explicit and focus results. Re-run unchanged Frozen F-126 deck as development regression (not blind), report per-case recall/precision/irrelevant-file count and any recall trade-off; no token/quota claims. Keep current graph baseline pinned; original node --test and F-088 fixture; independent R review. No changes to decks, core verifier, protected paths or tests."
       ],
       "kind": "code",
-      "status": "reviewing",
+      "status": "reviewed",
       "attempts": [
         {
           "attempt": 1,
@@ -49676,7 +49676,114 @@
           }
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T13:31:41Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T13:30:16Z",
+            "heartbeat_at": "2026-12-25T13:31:41Z",
+            "base_sha": "7b94163f5032f12b1c371bb63d8b8fadb493833c"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "claude/f-133-named-path-hints-a3-8ed0",
+            "base_sha": "25d921ef1b195368cd5f6f95377085e03d9e0a49",
+            "head_sha": "dfce93f431e881108d04b2cb6df74ef84c1130b7",
+            "changed_paths": [
+              "src/graph.mjs"
+            ]
+          },
+          "summary": "Independent review approves F-133 attempt 3. Candidate dfce93f parent is claim base 25d921e and changes only src/graph.mjs. Graph blob 4eaa234 matches earlier attempt 2, and this review used this candidate on its own evidence. Independent comparator 62/62: named paths rank first; src/local/util.mjs and src/ingest/schemaRules.mjs stay selected; no-path and focusPlan results match baseline; F-126 exact-path recall stays 1 and irrelevant files drop. Current F-088 self-test 14/14. F-126 deck self-test 39/39. node --test 26/26. Attempt usage remains the partial snapshot; cost and quota remain null. Claude plan-only inspection recommended approve. Not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Diff versus claim base 25d921ef1b195368cd5f6f95377085e03d9e0a49 changes only src/graph.mjs. Current main graph blob still matches baseline eb62723. F-088 fixture, F-126 deck, tests, and protected paths are unchanged versus the claim base. Attempt 3 usage remains the recorded partial snapshot; cost and quota remain null. The graph blob matches attempt 2, and this review did not treat that identity as sufficient evidence."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent checks: named tracked paths rank first, including quoted and code-embedded paths. False-prefix files are not treated as the named path. Relevant exact-path candidates src/local/util.mjs and src/ingest/schemaRules.mjs remain selected. Prompts with no recognized path keep baseline contextHint results. Sampled focusPlan results match baseline, including the exact-path focused deck case. F-126 exact-path recall stays 1. Current F-088 self-test passes after the F-136 assertion change."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Claude could not run node commands. The F-126 deck run is a development regression, not a blind evaluation. Importers of a named path fill only leftover slots. F-135 and F-136 remain complete. F-002 claim was not stolen. Not promoted."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status 25d921e..dfce93f",
+              "expected": "only src/graph.mjs",
+              "observed": "M src/graph.mjs"
+            },
+            {
+              "command": "independent named-path comparator against claim-base and candidate graph, F-088 reports, and F-126 deck",
+              "expected": "named-path priority; no loss of src/local/util.mjs or src/ingest/schemaRules.mjs; unchanged no-path and focusPlan results; F-126 exact-path recall 1",
+              "observed": "62/62 checks passed"
+            },
+            {
+              "command": "node docs/tools/context-relevance-fixture.mjs --self-test",
+              "expected": "current F-088 self-test passes",
+              "observed": "14 checks passed on candidate and claim base"
+            },
+            {
+              "command": "node docs/tools/context-relevance-deck.mjs --self-test",
+              "expected": "frozen deck self-test passes",
+              "observed": "39 checks passed"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-133 inspection",
+              "expected": "Claude reviews local candidate without git network",
+              "observed": "Claude recommended approve after reading the candidate; node commands were not run by Claude"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail on candidate and current main"
+            }
+          ],
+          "missing_evidence": [
+            "Claude could not run the independent comparator or node --test.",
+            "Quota not measured.",
+            "F-133 attempt usage is a partial snapshot and is not a complete session total."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude plan-only inspection used first-party claude.ai. Token usage, cost, and quota coverage were not exposed. F-133 attempt usage remains the recorded partial snapshot; cost and quota remain null. Unknown is null, not zero."
+          },
+          "elapsed_ms": null,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+            "harness_version": null,
+            "model": "sonnet",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, plan-only",
+            "effort": null,
+            "contribution": "independent F-133 named-path graph hint review",
+            "evidence_source": "pinned candidate dfce93f, claim base 25d921e, independent comparator, F-088 and F-126 fixtures, Claude local inspection, and node --test",
+            "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+          },
+          "limitations": [
+            "Graph candidate; not promoted.",
+            "F-126 deck measurement is a development regression, not blind.",
+            "Does not overlap claimed F-002 web work."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-25T07:32:58.638Z",
@@ -49788,15 +49895,29 @@
             "evidence_source": "fresh origin/main 7b94163f5032f12b1c371bb63d8b8fadb493833c",
             "uncertainty": null
           }
+        },
+        {
+          "date": "2026-12-25T13:31:41Z",
+          "reason": "Independent review approves F-133 candidate dfce93f431e881108d04b2cb6df74ef84c1130b7. Not promoted. Leave F-135 and F-136 complete. Do not steal F-002. Leave F-062, F-123, and F-124 blocked.",
+          "reviewed_head": "dfce93f431e881108d04b2cb6df74ef84c1130b7",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-133 independent review handoff",
+            "evidence_source": "fresh origin/main 28dd8a3b88373346e854f13b4894639190024498",
+            "uncertainty": null
+          }
         }
       ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T13:30:16Z",
-        "heartbeat_at": "2026-12-25T13:30:16Z",
-        "base_sha": "7b94163f5032f12b1c371bb63d8b8fadb493833c"
-      }
+      "claim": null
     },
     {
       "id": "F-134",
