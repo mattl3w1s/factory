@@ -39326,14 +39326,8 @@
         "Do not change queue-audit.mjs, poll.mjs, docs/usage.md, docs/context.md, README.md, docs/operator-quickstart.md, src/context.mjs, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work, promotion_ready F-105 usage.md work, promotion_ready F-106 context.md work, review_ready F-107 README.md work, review_ready F-108 operator-quickstart work, or ready F-109 context.mjs work.",
         "Verify the documented audit commands against current origin/main. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "promoting",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T04:30:41Z",
-        "heartbeat_at": "2026-12-25T04:30:41Z",
-        "base_sha": "8834ccac91a43b4c7b38ec4fe2ecc5605e2fcdc1"
-      },
+      "status": "promoted",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -39673,8 +39667,115 @@
             "evidence_source": "fresh origin/main 8834ccac91a43b4c7b38ec4fe2ecc5605e2fcdc1",
             "uncertainty": null
           }
+        },
+        {
+          "date": "2026-12-25T04:31:10Z",
+          "reason": "Record F-110 promotion of reviewed candidate d137d649968fcc975476ddde9a236bf2f966af08 as db2f2be8da1a51acbec150201e886cd205fab1a1. Only coordination/WORKER.md was applied. Leave F-062 blocked. F-002 claim was not stolen.",
+          "reviewed_head": "d137d649968fcc975476ddde9a236bf2f966af08",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-110 promotion queue record",
+            "evidence_source": "fresh origin/main db2f2be8da1a51acbec150201e886cd205fab1a1 with integrated WORKER.md blob 0620653",
+            "uncertainty": null
+          }
         }
-      ]
+      ],
+      "promotion": {
+        "promoted_at": "2026-12-25T04:31:10Z",
+        "worker_id": "R-laptop-d1a93f6a",
+        "role": "R",
+        "claim": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "claimed_at": "2026-12-25T04:30:41Z",
+          "heartbeat_at": "2026-12-25T04:31:10Z",
+          "base_sha": "8834ccac91a43b4c7b38ec4fe2ecc5605e2fcdc1"
+        },
+        "reviewed_head": "d137d649968fcc975476ddde9a236bf2f966af08",
+        "reviewed_base": "5fce33cf7d1fffce101cebc42dcc1aabf2022ae8",
+        "integration_base": "4e3beade2a436a3ab9d277c6da5d4179c95bb98b",
+        "integrated_sha": "db2f2be8da1a51acbec150201e886cd205fab1a1",
+        "paths": [
+          "coordination/WORKER.md"
+        ],
+        "commands": [
+          {
+            "command": "cherry-pick reviewed F-110 commit onto fresh main 4e3bead",
+            "expected": "clean apply; reviewed diff identical; only coordination/WORKER.md",
+            "observed": "db2f2be; WORKER.md only; reviewed diff identical; blob 0620653"
+          },
+          {
+            "command": "node docs/tools/queue-audit.mjs --self-test",
+            "expected": "23 checks passed",
+            "observed": "23 checks passed"
+          },
+          {
+            "command": "node coordination/poll.mjs --self-test",
+            "expected": "24 checks passed",
+            "observed": "24 checks passed"
+          },
+          {
+            "command": "node docs/tools/queue-audit.mjs --queue <integrated queue>",
+            "expected": "read-only live audit",
+            "observed": "2233651 bytes; 0 errors; exit 0; queue hash unchanged"
+          },
+          {
+            "command": "independent calendar-impossible timestamp fixtures",
+            "expected": "invalid_claim_timestamp; leap day remains valid; exit 0",
+            "observed": "feb30, hour 24, and nonleap reported invalid_claim_timestamp with exit 0; leap day valid"
+          },
+          {
+            "command": "mise exec -- node --test",
+            "expected": "baseline",
+            "observed": "26 pass, 0 fail"
+          },
+          {
+            "command": "git push origin HEAD:main (non-force)",
+            "expected": "fast-forward",
+            "observed": "4e3bead..db2f2be"
+          }
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "subscription_coverage": null,
+          "explanation": "No model inference ran for this promotion. Unknown is null, not zero."
+        },
+        "elapsed_ms": null,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+          "harness": "Cursor Agent",
+          "harness_version": null,
+          "model": "Composer",
+          "provider": "Cursor",
+          "model_version": null,
+          "routing": "cursor-native-laptop",
+          "effort": null,
+          "contribution": "independent F-110 integration verification and non-force promotion of coordination/WORKER.md only",
+          "evidence_source": "fresh main integration worktree, pinned reviewed candidate, post-push origin/main checks",
+          "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+        },
+        "limitations": [
+          "Documentation promotion; C must confirm the integrated SHA before complete.",
+          "F-062 remains blocked.",
+          "F-002 claim was not stolen.",
+          "F-111 and F-112 were not claimed or reviewed."
+        ]
+      }
     },
     {
       "id": "F-111",
