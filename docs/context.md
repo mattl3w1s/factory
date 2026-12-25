@@ -14,6 +14,8 @@ Factory narrows attention, not authority. Keep minimal mode as the permanent con
 
 The tools profile works through a shared command-line interface with every native adapter; Pi also receives a registered factory_context tool. Claude and Cursor can use the CLI through their ordinary shell tools. Native tool access is unchanged. Provider integration requires local smoke testing.
 
+Graph hints and focus seeds are matched against tracked file paths without model calls. Whole-word matches rank first, as before: a lowercased prompt word of at least three letters, digits or underscores equals a whole piece of the path. Paths with no whole-word match can then match on compound identifier parts, split in both the prompt and the path at camelCase, PascalCase and acronym boundaries, underscores and other punctuation. For example, the prompt `retry the payment` can reach `PaymentRetry.ts`, and `http server` can reach `HTTPServer.ts`. Parts shorter than three characters are ignored, and there is no stemming or splitting of all-lowercase run-together words. The graph profile lists at most 12 hinted paths. The focused, tools and projected profiles choose their seeds from a focus plan: full paths named in the prompt come first, followed by matched paths, up to three seeds. When the prompt names a full path, compound matching is off for that plan.
+
 ## Commands
 
 Inside a tools or projected run, the assembled prompt contains the absolute executable path for context-cli.mjs. The FACTORY_CONTEXT_SESSION environment identifies the current session. For concision, examples below use CTX as shorthand for that full node command; it is not a preinstalled shell alias.
