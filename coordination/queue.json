@@ -17752,7 +17752,7 @@
       "priority": 56,
       "title": "Read-only design of a proposed pending real-delivery scope label without publishing it",
       "kind": "report",
-      "status": "claimed",
+      "status": "blocked",
       "depends_on": [
         "F-057",
         "F-060"
@@ -17766,7 +17766,75 @@
         "Run node --test only as baseline observation.",
         "Record sanitized findings, missing evidence and provenance in the allowed report path only."
       ],
-      "attempts": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T01:32:14Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T01:31:54Z",
+            "heartbeat_at": "2026-12-25T01:32:14Z",
+            "base_sha": "b9e49d5419a542023e2c9ac96cce6aedb62b14eb"
+          },
+          "candidate": {
+            "branch": "cursor/f-062-pending-label-design-8ed0",
+            "base_sha": "b9e49d5419a542023e2c9ac96cce6aedb62b14eb",
+            "head_sha": "00258c648e1fae6f418572cbd4aca803c5d750d6",
+            "changed_paths": [
+              "docs/agent-evidence/F-062.md"
+            ]
+          },
+          "summary": "F-062 is blocked. Acceptance requires an owner or delegated review to name the real-delivery purpose. No such purpose is present on the pin. This worker did not guess a purpose, publish a label, or change scope01.",
+          "commands": [
+            {
+              "command": "inspect pin scopes, README, and queue for an owner-named real-delivery purpose",
+              "expected": "purpose named by owner or delegated review",
+              "observed": "only pending synthetic-only scope01; no owner-named real-delivery purpose"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Owner or delegated review has not named the real-delivery purpose."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No model inference ran. Cursor worker counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 20000,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-062 blocker record: real-delivery purpose unnamed",
+            "evidence_source": "pin b9e49d5, scopes README, published scope01, and node --test",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Proposed pending label design is incomplete until the purpose is named.",
+            "No label was published and scope01 was not changed."
+          ],
+          "blocker": "Owner or delegated review must name the real-delivery purpose. This worker will not guess it."
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -17787,15 +17855,29 @@
             "evidence_source": "origin/main at 70d88b1746d5828c7930f0029e9244f202dc6ac0, independent R approvals of pinned F-060/F-061 SHAs, coordinator note c-accept-f060-f061-refill.md; coordinator commit d6d738ba5397c55c0e01d2b2eec1051537726023 was not fetchable",
             "uncertainty": "exact coordinator queue blob 7cdf3227bc3d0c0204669701a765b5fee6245bc9 was unavailable; reconstruction follows the coordinator intended status changes, refill titles, dependencies, and acceptance"
           }
+        },
+        {
+          "date": "2026-12-25T01:32:14Z",
+          "reason": "Mark F-062 blocked. Acceptance requires an owner or delegated review to name the real-delivery purpose. No such purpose is present. This worker did not guess a purpose, publish a label, or change scope01. Only C releases a blocker.",
+          "reviewed_head": "00258c648e1fae6f418572cbd4aca803c5d750d6",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-062 blocked pending owner-named real-delivery purpose",
+            "evidence_source": "candidate 00258c648e1fae6f418572cbd4aca803c5d750d6 and pin b9e49d5",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          }
         }
       ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T01:31:54Z",
-        "heartbeat_at": "2026-12-25T01:31:54Z",
-        "base_sha": "b9e49d5419a542023e2c9ac96cce6aedb62b14eb"
-      }
+      "claim": null
     },
     {
       "id": "F-063",
