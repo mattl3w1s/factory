@@ -2,7 +2,7 @@
 
 Use Pi as standard harness. On every invocation fetch origin/main and read AGENTS.md, coordination/README.md, queue.json and this file plus relevant roadmap sections. Never infer on idle polling if a deterministic queue check can establish there is no eligible task. Promoted `coordination/poll.mjs` can read `coordination/queue.json` when that file is larger than 1 MiB. Each worker instance has a unique ID (role + hostname + session suffix, sanitized). Run one worker per role initially; use dedicated worktrees, not your owner's dirty checkout.
 
-Promoted `docs/tools/queue-audit.mjs` is a read-only support tool. It audits a local queue JSON file and does not act on claims or produce a promotion decision. The live queue larger than 1 MiB may be used as a read-only audit input. Do not shrink the queue to make the audit work.
+Promoted `docs/tools/queue-audit.mjs` is a read-only support tool. It audits a local queue JSON file and does not act on claims or produce a promotion decision. The live queue larger than 1 MiB may be used as a read-only audit input. Do not shrink the queue to make the audit work. An active claim with a missing or invalid `claimed_at` or `heartbeat_at` is reported as `invalid_claim_timestamp`. A stale heartbeat remains a signal to investigate and is not permission to steal a claim.
 
 ```sh
 node docs/tools/queue-audit.mjs --self-test
