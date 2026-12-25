@@ -30,6 +30,21 @@ function finish(replayPath, envelopeId, child) {
   console.error(JSON.stringify({ envelope_id: envelopeId, status: 'injected' }));
 }
 
+function loadPinnedScope(checkout, pin, scopeId, recipientId) {
+  const rel = 'coordination/secrets/scopes/' + safeId(scopeId, 'scope id') + '.json';
+  let scope;
+  try { scope = JSON.parse(Buffer.from(gitShow(checkout, pin, rel)).toString('utf8')); }
+  catch { fail('Service scope missing.'); }
+  if (!scope || typeof scope !== 'object') fail('Invalid service scope.');
+  if (scope.scope_id !== scopeId) fail('Service scope mismatch.');
+  if (scope.status !== 'authorized') fail('Service scope is not authorized.');
+  if (scope.recipient_id !== recipientId) fail('Service scope recipient mismatch.');
+  if (typeof scope.purpose !== 'string' || !scope.purpose || scope.purpose === 'synthetic-only') {
+    fail('Service scope purpose is not authorized.');
+  }
+  return scope;
+}
+
 function injectSameRepo(opts) {
   const checkout = realDir(requireOpt(opts, 'factory-checkout'));
   const pin = pinCommit(checkout, requireOpt(opts, 'pin-commit'));
@@ -40,8 +55,11 @@ function injectSameRepo(opts) {
   assertOutside(checkout, replayPath, 'Replay log');
   const envelopeId = safeId(requireOpt(opts, 'envelope-id'), 'envelope id');
   const expectVersion = safeId(requireOpt(opts, 'expect-version'), 'version');
+  const recipientId = safeId(requireOpt(opts, 'recipient-id'), 'recipient id');
   const childArgv = opts._;
   if (!childArgv.length) fail('Missing trusted child command.');
+  if (opts['scope-id'] && !opts['require-signature']) fail('Authorized scope requires --require-signature.');
+  if (opts['require-signature'] && !opts['scope-id']) fail('Authorized inject requires --scope-id.');
   const rel = envelopeRel(envelopeId);
   const manifestBuf = gitShow(checkout, pin, rel + '.manifest.json');
   let manifest;
@@ -52,7 +70,7 @@ function injectSameRepo(opts) {
   if (manifest.source_commit !== pin && manifest.source_commit) {
     // Pin is the published commit that contains the envelope; source_commit records encrypt-time HEAD.
   }
-  const recipientRel = 'coordination/secrets/recipients/' + safeId(requireOpt(opts, 'recipient-id'), 'recipient id') + '.json';
+  const recipientRel = 'coordination/secrets/recipients/' + recipientId + '.json';
   const recipientBuf = gitShow(checkout, pin, recipientRel);
   let recipient;
   try { recipient = JSON.parse(Buffer.from(recipientBuf).toString('utf8')); } catch { fail('Invalid recipient record.'); }
@@ -75,6 +93,7 @@ function injectSameRepo(opts) {
       manifestBytes: Buffer.from(manifestBuf),
       signatureBytes: signature
     });
+    loadPinnedScope(checkout, pin, safeId(requireOpt(opts, 'scope-id'), 'scope id'), recipientId);
   }
   let replay = { schema: SCHEMA, ids: [] };
   if (existsSync(replayPath)) {
@@ -133,7 +152,8 @@ function main() {
     'recipient-id': 'str',
     'allowed-signers': 'str',
     'signer-id': 'str',
-    'require-signature': 'bool'
+    'require-signature': 'bool',
+    'scope-id': 'str'
   });
   if (opts['factory-checkout']) return injectSameRepo(opts);
   return injectHistorical(opts);
