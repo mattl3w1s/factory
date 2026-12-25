@@ -27296,7 +27296,7 @@
         "Create/dispose synthetic data only; do not modify Factory runtime graph/context/kernel, benchmark, tests, policy, existing oracle, queue, web, or coordination files. No dependencies or network. This fixture is research evidence, not a promotion oracle. Freeze task expectations before measurement, preserve minimal control and document limits (file relevance is not verified solver correctness).",
         "Self-test known local/nonlocal relevance and incomplete coverage, malformed input and cleanup; verify reproducible counts, record commands and sanitized evidence, run baseline node --test. Independent review required."
       ],
-      "status": "claimed",
+      "status": "submitted",
       "attempts": [
         {
           "attempt": 1,
@@ -27375,6 +27375,89 @@
           "limitations": [
             "Research fixture only; not a promotion oracle.",
             "File relevance is not solver correctness.",
+            "Not promoted."
+          ]
+        },
+        {
+          "attempt": 2,
+          "submitted_at": "2026-12-25T02:56:58Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T02:56:20Z",
+            "heartbeat_at": "2026-12-25T02:56:58Z",
+            "base_sha": "7749894e93cb8c23ba4050f03cdcfd8f67a022db"
+          },
+          "candidate": {
+            "branch": "cursor/f-088-context-relevance-fixture-a2-8ed0",
+            "base_sha": "7749894e93cb8c23ba4050f03cdcfd8f67a022db",
+            "head_sha": "10de274269688df080e83ba7601832c5d740034c",
+            "changed_paths": [
+              "docs/tools/context-relevance-fixture.mjs",
+              "docs/context-relevance-fixture.md"
+            ]
+          },
+          "summary": "Attempt 2 makes tools search use frozen content queries twice and tax, with no graph fallback. Nonlocal tools recall is 1; nonlocal graph recall stays 0.5 with expansion 1. Self-test locks incomplete coverage and fixture checkout plus projected view/run disposal. Self-test 14/14. Claude poll dispatch could not fetch origin and made no claim.",
+          "commands": [
+            {
+              "command": "FACTORY_WORKER_BACKEND=claude FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/poll.mjs I",
+              "expected": "dispatch F-088",
+              "observed": "Claude reported git fetch approval refusal; no claim; poll stopped"
+            },
+            {
+              "command": "node docs/tools/context-relevance-fixture.mjs --self-test",
+              "expected": "corrected self-test succeeds",
+              "observed": "14 checks passed"
+            },
+            {
+              "command": "node docs/tools/context-relevance-fixture.mjs --task nonlocal --strategy tools",
+              "expected": "content search hits pay.mjs and tax.mjs without graph fallback",
+              "observed": "selected lib/tax.mjs and src/checkout/pay.mjs; recall 1"
+            },
+            {
+              "command": "node docs/tools/context-relevance-fixture.mjs --task nonlocal --strategy graph",
+              "expected": "incomplete graph coverage remains measurable",
+              "observed": "selected src/checkout/pay.mjs; recall 0.5; expansion_needed 1"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Claude dispatch did not complete the claim or implementation.",
+            "Quota not measured."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude dispatch ran but counters were not exposed. Cursor worker counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 180000,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+            "effort": null,
+            "contribution": "F-088 attempt 2 context-relevance fixture corrections",
+            "evidence_source": "claim base 7749894, candidate 10de274, self-test, fixture runs, and node --test",
+            "uncertainty": "Claude dispatch token usage not exposed"
+          },
+          "limitations": [
+            "Research fixture only; file relevance is not solver correctness.",
             "Not promoted."
           ]
         }
@@ -27657,15 +27740,29 @@
             "evidence_source": "fresh origin/main 7749894e93cb8c23ba4050f03cdcfd8f67a022db",
             "uncertainty": null
           }
+        },
+        {
+          "date": "2026-12-25T02:56:58Z",
+          "reason": "Submit F-088 attempt 2 at 10de274269688df080e83ba7601832c5d740034c. Diff limited to docs/tools/context-relevance-fixture.mjs and docs/context-relevance-fixture.md. Independent review required. No promotion.",
+          "reviewed_head": "10de274269688df080e83ba7601832c5d740034c",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+            "effort": null,
+            "contribution": "F-088 attempt 2 submission after laptop correction",
+            "evidence_source": "fresh origin/main 5635a2a3b02a943a258d495f12427bca89ed6928",
+            "uncertainty": null
+          }
         }
       ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T02:56:20Z",
-        "heartbeat_at": "2026-12-25T02:56:20Z",
-        "base_sha": "7749894e93cb8c23ba4050f03cdcfd8f67a022db"
-      }
+      "claim": null
     },
     {
       "id": "F-089",
