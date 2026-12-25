@@ -50166,7 +50166,7 @@
         "Keep the other F-088 self-test checks: local minimal recall 1, local focused recall greater than 0, nonlocal minimal recall 1, nonlocal graph recall 0.5 and expansion_needed 1, nonlocal minimal expansion_needed 0, nonempty local and nonlocal tools selections, nonlocal tools recall 1, and at least one incomplete initial coverage. Demonstrate that current main still fails the unchanged local notDeepEqual check when graph and tools select the same relevant local files, and that the revised assertion passes that case without accepting a graph selection that drops a relevant local file. Run the original F-088 self-test and node --test. Independent review required. Do not promote from I.",
         "Leave F-133 blocked until this fixture change is independently reviewed and integrated. Do not overlap claimed F-002 dashboard work, claimed F-134 queue-summary work, or ready F-135 paired-context-pilot work. Do not revive blocked F-123 or F-124."
       ],
-      "status": "reviewing",
+      "status": "reviewed",
       "attempts": [
         {
           "attempt": 1,
@@ -50367,14 +50367,111 @@
           ]
         }
       ],
-      "reviews": [],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T13:13:44Z",
-        "heartbeat_at": "2026-12-25T13:13:44Z",
-        "base_sha": "f278ef7996e0b47661ca644c8006ab24a9b61baa"
-      },
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T13:14:51Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T13:13:44Z",
+            "heartbeat_at": "2026-12-25T13:14:51Z",
+            "base_sha": "f278ef7996e0b47661ca644c8006ab24a9b61baa"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "claude/f-136-local-selection-assert2-8ed0",
+            "base_sha": "640e0fed8805039755ec7b3b81033112ca9a5b7e",
+            "head_sha": "4f6c6c8d14f22af8d43ec3c3e34dd395aaf780ec",
+            "changed_paths": [
+              "docs/tools/context-relevance-fixture.mjs"
+            ]
+          },
+          "summary": "Independent review approves F-136 attempt 2. Candidate 4f6c6c8 parent is claim base 640e0fe and changes only docs/tools/context-relevance-fixture.mjs. The local notDeepEqual remains and runs unless both local recalls are 1. Independent matching-list fixture: baseline current-main graph still has differing local lists and self-test passes; with F-133 graph e19aa2b, local graph and tools both select src/local/add.mjs and src/local/util.mjs with recall 1, baseline self-test fails at the original local notDeepEqual, and the candidate self-test passes. Matching lists that drop a relevant file still fail the revised assertion. Nonlocal notDeepEqual and the other F-088 checks remain. F-133 acceptance hash is unchanged. node --test 26/26. F-088 self-test 14/14. Attempt usage remains null; cost and quota remain null. Claude plan-only inspection recommended approve. Not promoted. F-133 left blocked.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Diff versus claim base 640e0fed8805039755ec7b3b81033112ca9a5b7e changes only docs/tools/context-relevance-fixture.mjs. Current main fixture blob still matches baseline f5f43d6. docs/context-relevance-fixture.md, src/graph.mjs, the F-088 deck, tests, and protected paths are unchanged versus the claim base. F-133 acceptance is unchanged. Attempt 2 usage remains null; reported_cost and subscription_coverage remain null."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent checks: local notDeepEqual remains and is skipped only when both local recalls are 1. Matching relevant local lists with full recall pass. Matching lists that drop a relevant file fail. Nonlocal assertion remains. Current main self-test still passes because live local lists differ. Against F-133 graph, current main fails the unchanged local notDeepEqual and the candidate passes. Drop-file mutation of matching incomplete local lists fails at the revised assertion."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Claude could not run node commands. The live current-main graph does not itself produce matching local lists; the matching-list demonstration used F-133 graph e19aa2b as the blocked candidate that selects the same relevant local files. F-133 remains blocked. F-135 was left alone. F-002 claim was not stolen. Not promoted."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status 640e0fe..4f6c6c8",
+              "expected": "only docs/tools/context-relevance-fixture.mjs",
+              "observed": "M docs/tools/context-relevance-fixture.mjs; one line changed"
+            },
+            {
+              "command": "independent F-136 fixture against baseline and candidate tools, including synthetic matching and drop-file cases",
+              "expected": "local notDeepEqual remains unless both recalls are 1; matching full-recall lists pass; drop-file matching lists fail; other F-088 checks remain",
+              "observed": "28/28 checks passed"
+            },
+            {
+              "command": "baseline and candidate F-088 self-test on current graph, then against F-133 graph e19aa2b",
+              "expected": "current main fails unchanged local notDeepEqual when local lists match with full recall; revised assertion passes that case",
+              "observed": "current main and candidate self-tests 14/14 on live graph. With F-133 graph, local lists match with recall 1; baseline fails at original notDeepEqual; candidate 14/14. Drop-file mutation fails at revised assertion."
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-136 inspection",
+              "expected": "Claude reviews local candidate without git network",
+              "observed": "Claude recommended approve after reading the candidate; node commands were not run by Claude"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail on candidate and current main"
+            }
+          ],
+          "missing_evidence": [
+            "Claude could not run the independent fixture, F-088 self-test, or node --test.",
+            "Quota not measured.",
+            "F-136 attempt usage counters were not exposed; unknown is null, not zero."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude plan-only inspection used first-party claude.ai. Token usage, cost, and quota coverage were not exposed. F-136 attempt usage remains null; cost and quota remain null. Unknown is null, not zero."
+          },
+          "elapsed_ms": null,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+            "harness_version": null,
+            "model": "sonnet",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, plan-only",
+            "effort": null,
+            "contribution": "independent F-136 F-088 local-selection assertion review",
+            "evidence_source": "pinned candidate 4f6c6c8, claim base 640e0fe, independent fixture, F-133 graph matching-list demonstration, Claude local inspection, and node --test",
+            "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+          },
+          "limitations": [
+            "Fixture candidate; not promoted.",
+            "Does not review or release F-133.",
+            "Does not overlap claimed F-002 web work.",
+            "Does not claim F-135."
+          ]
+        }
+      ],
+      "claim": null,
       "history": [
         {
           "date": "2026-12-25T12:58:54Z",
@@ -50452,6 +50549,26 @@
             "effort": null,
             "contribution": "F-136 review claim",
             "evidence_source": "fresh origin/main f278ef7996e0b47661ca644c8006ab24a9b61baa",
+            "uncertainty": null
+          }
+        },
+        {
+          "date": "2026-12-25T13:14:51Z",
+          "reason": "Independent review approves F-136 candidate 4f6c6c8d14f22af8d43ec3c3e34dd395aaf780ec. Not promoted. Leave F-133 blocked. Leave F-135 alone. Do not steal F-002.",
+          "reviewed_head": "4f6c6c8d14f22af8d43ec3c3e34dd395aaf780ec",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-136 independent review handoff",
+            "evidence_source": "fresh origin/main f9f44b897ce578eee3ab012423b0a2f6cb7f87b0",
             "uncertainty": null
           }
         }
