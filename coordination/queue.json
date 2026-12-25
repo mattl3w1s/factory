@@ -52494,7 +52494,7 @@
         "Add an explicitly opt-in windowed usage report (e.g. --window-token-totals requiring --as-of and --since) to show recent recorded attempt/review/promotion token snapshots by existing role/category, using the record's valid submitted_at/reviewed_at/promoted_at respectively, inclusive window boundaries. Keep current default, existing all-time --token-totals, coverage categories and alias diagnostics unchanged; display canonical per-field known/unknown/sum null semantics; show alias sums separately or label their absence from new window explicitly; disclose count of missing/invalid timestamps excluded without dumping record IDs or paths. Do not interpret snapshots as whole sessions, billed cost, quota or exact consumption during a wall-clock window.",
         "Freeze deterministic comparator covering each timestamp field and boundaries, invalid or missing timestamps, reversed interval, token zero/missing/invalid, aliases, mixed categories, retries, bounded large queue output, no mutation; independently recount live-window samples without publishing trace or raw paths. Existing self-tests and node --test, independent R review. No provider calls or protected changes."
       ],
-      "status": "promoted",
+      "status": "complete",
       "attempts": [
         {
           "attempt": 1,
@@ -52850,6 +52850,27 @@
             "evidence_source": "fresh origin/main 9a7311856d2be24cfea49bf26090694858eff8c3",
             "uncertainty": null
           }
+        },
+        {
+          "date": "2026-12-25T13:56:47Z",
+          "reason": "Complete F-139 after verified integration 9a7311856d2be24cfea49bf26090694858eff8c3 matching reviewed candidate f71fd8b01797b1b7f87977a96addb34b0b2e530b. Current main docs/tools/queue-summary.mjs blob a3488d6e01b71d81b237a52746409537768a8564. Attempt usage remains the partial snapshot; review and promotion usage, cost, and quota remain null. Add ready F-140, F-141, and F-142. Leave F-137 and F-138 complete. Do not merge the F-137 report. No further promotion.",
+          "reviewed_head": "f71fd8b01797b1b7f87977a96addb34b0b2e530b",
+          "integrated_sha": "9a7311856d2be24cfea49bf26090694858eff8c3",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+            "evidence_source": "fresh origin/main at 997fa81f4966779d684bdbd8f8be7f1874f330e6, coordinator note c-complete-f139-refill-docs.md; did not reuse cloud commit 76faf35c15c5e61ee4e8a4b7943d4dfba2c6a27e",
+            "uncertainty": "exact coordinator queue blob 1a76071bf73e5078bed958a8e19e1d21fcf48381 was unavailable; reconstruction follows the coordinator records"
+          }
         }
       ],
       "promotion": {
@@ -52933,6 +52954,132 @@
           "Does not overlap claimed F-002 web work."
         ]
       }
+    },
+    {
+      "id": "F-140",
+      "title": "Document the promoted opt-in windowed token snapshots in docs/queue-summary.md",
+      "kind": "code",
+      "priority": 3,
+      "depends_on": [
+        "F-139"
+      ],
+      "allowed_paths": [
+        "docs/queue-summary.md"
+      ],
+      "acceptance": [
+        "Update docs/queue-summary.md to document the promoted opt-in --window-token-totals report. The flag requires both --as-of and --since and reports recent recorded attempt, review, and promotion token snapshots by the existing role and category groups, using submitted_at, reviewed_at, and promoted_at respectively, with inclusive window boundaries. Current docs still say --as-of and --since filter only delivery metrics and do not mention --window-token-totals. Keep the current default, existing all-time --token-totals, completeness rules, delivery metrics, alias diagnostics, and existing frozen checks. State that missing usage stays unknown rather than zero, that the snapshots are not whole-session usage, billed cost, remaining quota, or exact consumption during a wall-clock window, and that missing or reversed bounds fail closed. Disclose that records with missing or invalid timestamps are excluded from the window without requiring record IDs or paths in the docs.",
+        "Do not change src/graph.mjs, src/context.mjs, src/context-cli.mjs, src/cli.mjs, extensions/context.ts, README.md, docs/tools/queue-summary.mjs, docs/tools/context-relevance-deck.mjs, docs/usage.md, docs/operator-quickstart.md, coordination/WORKER.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work. Do not revive blocked F-123 or F-124 documentation tasks. Do not merge the F-137 report. Do not change docs/context.md or docs/context-relevance-deck.md. Do not overlap ready F-141 docs/context.md work or ready F-142 docs/context-relevance-deck.md work.",
+        "Verify the documented windowed report against current origin/main with the integrated queue-summary tool. Confirm default and all-time --token-totals output stay unchanged without the new flag, and that --window-token-totals requires both bounds. Run node --test and the queue-summary self-test as baseline observation. Independent review required. Do not promote from I."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-25T13:56:47Z",
+          "reason": "Refill ready I work: document the promoted opt-in --window-token-totals report in docs/queue-summary.md. Depends on complete F-139. Leave F-062, F-123, and F-124 blocked. Do not claim in this step.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+            "evidence_source": "fresh origin/main at 997fa81f4966779d684bdbd8f8be7f1874f330e6, coordinator note c-complete-f139-refill-docs.md; did not reuse cloud commit 76faf35c15c5e61ee4e8a4b7943d4dfba2c6a27e",
+            "uncertainty": "exact coordinator queue blob 1a76071bf73e5078bed958a8e19e1d21fcf48381 was unavailable; reconstruction follows the coordinator records"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-141",
+      "title": "Document named-path-first graph hints in docs/context.md",
+      "kind": "code",
+      "priority": 4,
+      "depends_on": [
+        "F-133"
+      ],
+      "allowed_paths": [
+        "docs/context.md"
+      ],
+      "acceptance": [
+        "Update docs/context.md to document that current graph hints rank named tracked paths first. Current docs describe full-path-first ordering only for focus plans, while current src/graph.mjs ranks named tracked paths first in graph hints and does not let those paths' directory and extension tokens score other files. Keep the existing whole-word and compound matching notes, the 12-path graph cap, the focus-plan named-path rule, the tools-profile notes, and the context-relevance fixture instruction. Do not claim that unnamed-prompt graph ranking changed.",
+        "Do not change src/graph.mjs, src/context.mjs, src/context-cli.mjs, src/cli.mjs, extensions/context.ts, README.md, docs/tools/queue-summary.mjs, docs/tools/context-relevance-deck.mjs, docs/usage.md, docs/operator-quickstart.md, coordination/WORKER.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work. Do not revive blocked F-123 or F-124 documentation tasks. Do not merge the F-137 report. Do not change docs/queue-summary.md or docs/context-relevance-deck.md. Do not overlap ready F-140 docs/queue-summary.md work or ready F-142 docs/context-relevance-deck.md work.",
+        "Verify named-path graph hint behavior against current origin/main with a temporary fixture or equivalent deterministic check: a prompt that names a tracked path must list that path first among graph hints. Run node --test as baseline observation. Independent review required. Do not promote from I."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-25T13:56:47Z",
+          "reason": "Refill ready I work: document named-path-first graph hints in docs/context.md. Depends on complete F-133. Leave F-062, F-123, and F-124 blocked. Do not claim in this step.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+            "evidence_source": "fresh origin/main at 997fa81f4966779d684bdbd8f8be7f1874f330e6, coordinator note c-complete-f139-refill-docs.md; did not reuse cloud commit 76faf35c15c5e61ee4e8a4b7943d4dfba2c6a27e",
+            "uncertainty": "exact coordinator queue blob 1a76071bf73e5078bed958a8e19e1d21fcf48381 was unavailable; reconstruction follows the coordinator records"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-142",
+      "title": "Update stale F-126 deck observations in docs/context-relevance-deck.md",
+      "kind": "code",
+      "priority": 5,
+      "depends_on": [
+        "F-133"
+      ],
+      "allowed_paths": [
+        "docs/context-relevance-deck.md"
+      ],
+      "acceptance": [
+        "Update docs/context-relevance-deck.md so the observed-results section matches current main after F-133. Current notes still report graph blob eb62723, graph@current precision 0.693, 17 irrelevant files, and exact-path graph filling 12 slots with 10 irrelevant files. Record the current development-set-only measurements: graph blob 4eaa2348d9a9724ccaee19549124c5cb0005d2f5; graph@current macro recall 0.667 over 10 cases; macro precision 0.785 over 9 defined cases; 7 irrelevant files; 21 files selected; exact-path graph@current recall 1 and precision 1 for src/ingest/parseManifest.mjs and src/ingest/schemaRules.mjs. Keep the frozen cases, deck digest b7fedc9d278e90a2c5110ab8f0de4d0b1e6254f32080c228a5afba9c286c9285, pinned observations, research-only limits, and the statement that these are deck observations rather than a promotion oracle. Do not change the deck cases or the deck utility.",
+        "Do not change src/graph.mjs, src/context.mjs, src/context-cli.mjs, src/cli.mjs, extensions/context.ts, README.md, docs/tools/queue-summary.mjs, docs/tools/context-relevance-deck.mjs, docs/usage.md, docs/operator-quickstart.md, coordination/WORKER.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work. Do not revive blocked F-123 or F-124 documentation tasks. Do not merge the F-137 report. Do not change docs/queue-summary.md or docs/context.md. Do not overlap ready F-140 docs/queue-summary.md work or ready F-141 docs/context.md work.",
+        "Verify the updated observations against current origin/main by rerunning the deck summary and the exact-path case. Run node --test and the deck self-test as baseline observation. Independent review required. Do not promote from I."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-25T13:56:47Z",
+          "reason": "Refill ready I work: update stale F-126 deck observations in docs/context-relevance-deck.md. Depends on complete F-133. Leave F-062, F-123, and F-124 blocked. Do not claim in this step.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+            "evidence_source": "fresh origin/main at 997fa81f4966779d684bdbd8f8be7f1874f330e6, coordinator note c-complete-f139-refill-docs.md; did not reuse cloud commit 76faf35c15c5e61ee4e8a4b7943d4dfba2c6a27e",
+            "uncertainty": "exact coordinator queue blob 1a76071bf73e5078bed958a8e19e1d21fcf48381 was unavailable; reconstruction follows the coordinator records"
+          }
+        }
+      ]
     }
   ],
   "decisions": [
