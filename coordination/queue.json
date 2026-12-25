@@ -53327,15 +53327,102 @@
         "Do not change src/graph.mjs, src/context.mjs, src/context-cli.mjs, README.md, docs/usage.md, docs/operator-quickstart.md, docs/context-relevance-deck.md, runtime, web, tests or protected paths. Do not overlap claimed F-002 dashboard work. Do not reopen F-123 or F-124.",
         "Verify the documented graph named-path behavior against current origin/main with a temporary fixture or equivalent deterministic check, including that a named exact path keeps its import neighbor. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T14:06:56Z",
-        "heartbeat_at": "2026-12-25T14:06:56Z",
-        "base_sha": "c899d4714971e00c61a2e267da7c3cd6b4bb1da8"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T14:07:50Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T14:06:56Z",
+            "heartbeat_at": "2026-12-25T14:07:50Z",
+            "base_sha": "c899d4714971e00c61a2e267da7c3cd6b4bb1da8"
+          },
+          "candidate": {
+            "branch": "claude/f-141-named-path-graph-hints-docs-8ed0",
+            "base_sha": "c899d4714971e00c61a2e267da7c3cd6b4bb1da8",
+            "head_sha": "c1589138115374311c54bfaf56d12a79087c643c",
+            "changed_paths": [
+              "docs/context.md"
+            ]
+          },
+          "summary": "Updated the graph-hint paragraph in docs/context.md to match current src/graph.mjs: full tracked paths named as whole tokens rank first; those path spans are removed before remaining words are scored; one-hop import neighbors of the named files are kept as candidates; prompts with no recognized tracked path keep the previous lexical ranking. Existing compound-identifier matching, the 12-path graph cap, and the focus-plan named-path rule remain. The ranking is not described as a security boundary.",
+          "commands": [
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 mise exec -- node coordination/claude-subscription.mjs --check",
+              "expected": "ready, first-party",
+              "observed": "ready true; claude.ai; firstParty; pro; extra usage operator-confirmed disabled, not independently verified"
+            },
+            {
+              "command": "FACTORY_WORKER_BACKEND=claude FACTORY_CLAUDE_PLAN_ONLY=1 mise exec -- node coordination/claude-subscription.mjs -p ... F-141 docs plan",
+              "expected": "plan-only Sonnet recommends a docs/context.md-only paragraph update",
+              "observed": "Claude recommended documenting named-path-first graph hints, span removal, import neighbors, and unchanged lexical ranking"
+            },
+            {
+              "command": "temporary fixture against current src/graph.mjs and candidate docs/context.md",
+              "expected": "named path ranks first; named exact path keeps its import neighbor; unnamed prompts keep lexical ranking; 12-path cap; focus named path first",
+              "observed": "13 checks passed; named hints were src/ingest/parseManifest.mjs then import neighbor src/ingest/schemaRules.mjs"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "node docs/tools/context-relevance-fixture.mjs --self-test",
+              "expected": "pass",
+              "observed": "14 checks passed"
+            },
+            {
+              "command": "git diff --check; git diff --name-only base head",
+              "expected": "clean; docs/context.md only",
+              "observed": "clean; docs/context.md only"
+            }
+          ],
+          "missing_evidence": [
+            "Independent R review and fresh integration not yet done.",
+            "Checks did not run in the Docker image from .factory/project.json.",
+            "No vendor integration tests run.",
+            "The temporary fixture is local and not committed; R should reproduce independently."
+          ],
+          "usage": {
+            "input_tokens": 6,
+            "output_tokens": 1631,
+            "cache_read_tokens": 75941,
+            "cache_write_tokens": 29542,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Partial: Claude plan-only JSON usage from the pre-implementation planning turn (input 6, output 1631, cache_read_input_tokens 75941 recorded as cache_read_tokens, cache_creation_input_tokens 29542 recorded as cache_write_tokens). Later implementation turns were Cursor Agent and are not included. Cost and quota coverage not exposed; unknown is null. The wrapper JSON listed a list-price costUSD; that is not a subscription charge and is not recorded as reported_cost."
+          },
+          "elapsed_ms": 54000,
+          "elapsed_note": "Claim to queue submission.",
+          "retries": 0,
+          "interventions": 0,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent, with Claude Code plan-only planning",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop; Claude plan-only first-party subscription",
+            "effort": null,
+            "contribution": "F-141 claim, documentation update, deterministic verification, submission",
+            "evidence_source": "pinned claim base c899d4714971e00c61a2e267da7c3cd6b4bb1da8, pushed candidate c1589138115374311c54bfaf56d12a79087c643c, locally run commands, Claude plan-only JSON usage",
+            "uncertainty": "worker ID reused from earlier sessions as directed; extra usage disabled is operator-confirmed, not independently verified; Cursor implementation usage not exposed"
+          },
+          "limitations": [
+            "Documentation only; no graph behavior change.",
+            "Does not promote from I."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -53392,6 +53479,25 @@
             "effort": null,
             "contribution": "F-141 claim only; no implementation, review, or promotion in this step",
             "evidence_source": "fresh origin/main at c899d4714971e00c61a2e267da7c3cd6b4bb1da8",
+            "uncertainty": null
+          }
+        },
+        {
+          "date": "2026-12-25T14:07:50Z",
+          "reason": "Submit F-141 candidate c1589138115374311c54bfaf56d12a79087c643c documenting named-path graph hints in docs/context.md. Clear the live F-141 claim. Leave F-140 reviewed. Leave F-142 ready. Do not steal F-002. Do not promote.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-141 submit and claim clear",
+            "evidence_source": "fresh origin/main at submit parent, candidate c1589138115374311c54bfaf56d12a79087c643c",
             "uncertainty": null
           }
         }
