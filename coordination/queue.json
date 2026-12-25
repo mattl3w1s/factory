@@ -54010,14 +54010,8 @@
         "Do not change docs/tools/context-relevance-deck.mjs, the frozen deck cases, src/graph.mjs, docs/context.md, tests or protected paths. Do not overlap claimed F-002 dashboard work. Do not reopen F-123 or F-124.",
         "Reproduce the documented current numbers with node docs/tools/context-relevance-deck.mjs --summary and --case exact-path on current origin/main. Run the deck self-test and node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "promoting",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T14:24:00Z",
-        "heartbeat_at": "2026-12-25T14:24:00Z",
-        "base_sha": "2a9c1b1b4e38c7e020fabd24f5f772b96197c499"
-      },
+      "status": "promoted",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -54405,8 +54399,120 @@
             "evidence_source": "fresh origin/main 2a9c1b1b4e38c7e020fabd24f5f772b96197c499",
             "uncertainty": null
           }
+        },
+        {
+          "date": "2026-12-25T14:24:59Z",
+          "reason": "Promote F-142 reviewed candidate ce5432e8d98b8dc6dec049f440f042f8a181606a as a1f5ffa862f8f6f6d8a27ca3d5ad66c421082c8e. C must confirm before complete. Leave F-140 and F-141 complete. Do not merge F-137. Do not steal F-002.",
+          "reviewed_head": "ce5432e8d98b8dc6dec049f440f042f8a181606a",
+          "integrated_sha": "a1f5ffa862f8f6f6d8a27ca3d5ad66c421082c8e",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-142 promotion record",
+            "evidence_source": "fresh origin/main a1f5ffa862f8f6f6d8a27ca3d5ad66c421082c8e",
+            "uncertainty": null
+          }
         }
-      ]
+      ],
+      "promotion": {
+        "promoted_at": "2026-12-25T14:24:59Z",
+        "worker_id": "R-laptop-d1a93f6a",
+        "role": "R",
+        "claim": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "claimed_at": "2026-12-25T14:24:00Z",
+          "heartbeat_at": "2026-12-25T14:24:59Z",
+          "base_sha": "2a9c1b1b4e38c7e020fabd24f5f772b96197c499"
+        },
+        "reviewed_head": "ce5432e8d98b8dc6dec049f440f042f8a181606a",
+        "reviewed_base": "0fec0863c8418d8805e8aaf22d7fdbfd04cff754",
+        "integration_base": "5776609b90dfd2a5b167bcb99ed39fff8fc7d13f",
+        "integrated_sha": "a1f5ffa862f8f6f6d8a27ca3d5ad66c421082c8e",
+        "paths": [
+          "docs/context-relevance-deck.md"
+        ],
+        "commands": [
+          {
+            "command": "apply reviewed F-142 docs/context-relevance-deck.md from ce5432e onto fresh main 5776609",
+            "expected": "only docs/context-relevance-deck.md; reviewed blob identical",
+            "observed": "a1f5ffa; deck.md only; blob bd548a0; current main parent blob matched candidate parent e6675e8"
+          },
+          {
+            "command": "node docs/tools/context-relevance-deck.mjs --summary",
+            "expected": "current graph blob 4eaa2348; graph@current 0.667 / 0.785 over 9 / 7 irrelevant / 21 selected",
+            "observed": "matched before and after push"
+          },
+          {
+            "command": "node docs/tools/context-relevance-deck.mjs --case exact-path",
+            "expected": "graph@current selects parseManifest.mjs and schemaRules.mjs with recall 1 and precision 1",
+            "observed": "matched before and after push"
+          },
+          {
+            "command": "independent F-142 promotion fixture against pre-integration docs and integrated docs",
+            "expected": "stale F-126 observations corrected; deny-list paths unchanged; claim-limit wording kept",
+            "observed": "27/27 before push and after push; graph cap 12 and focused 8 files from 3 seeds remain"
+          },
+          {
+            "command": "node docs/tools/context-relevance-deck.mjs --self-test",
+            "expected": "preserved self-test pass",
+            "observed": "39 checks passed"
+          },
+          {
+            "command": "mise exec -- node --test",
+            "expected": "baseline",
+            "observed": "26 pass, 0 fail before and after push"
+          },
+          {
+            "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... F-142 integration inspection",
+            "expected": "Claude inspects integration without git network",
+            "observed": "Claude matched the current numbers and claim-limit wording; it asked for deny-list wording that the published acceptance does not require in the deck document. Independent path checks showed deny-list files unchanged. Node commands were not run by Claude."
+          },
+          {
+            "command": "git push origin HEAD:main (non-force)",
+            "expected": "fast-forward",
+            "observed": "5776609..a1f5ffa"
+          }
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "subscription_coverage": null,
+          "explanation": "Claude plan-only inspection used first-party claude.ai. Token usage, cost, and quota coverage were not exposed. F-142 attempt usage remains the recorded partial snapshot; cost and quota remain null. Unknown is null, not zero."
+        },
+        "elapsed_ms": null,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+          "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+          "harness_version": null,
+          "model": "sonnet",
+          "provider": "claude.ai",
+          "model_version": null,
+          "routing": "official Claude Code first-party subscription, plan-only",
+          "effort": null,
+          "contribution": "independent F-142 deck observation correction promotion",
+          "evidence_source": "pinned candidate ce5432e, integration a1f5ffa, independent deck reproduction, Claude local inspection, and node --test",
+          "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+        },
+        "limitations": [
+          "Documentation candidate; C must confirm before complete.",
+          "Does not merge the F-137 report.",
+          "Does not overlap claimed F-002 web work."
+        ]
+      }
     }
   ],
   "decisions": [
