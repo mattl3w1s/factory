@@ -1,6 +1,6 @@
 # Laptop workers (I and R)
 
-Use Pi as standard harness. On every invocation fetch origin/main and read AGENTS.md, coordination/README.md, queue.json and this file plus relevant roadmap sections. Never infer on idle polling if a deterministic queue check can establish there is no eligible task. Each worker instance has a unique ID (role + hostname + session suffix, sanitized). Run one worker per role initially; use dedicated worktrees, not your owner's dirty checkout.
+Use Pi as standard harness. On every invocation fetch origin/main and read AGENTS.md, coordination/README.md, queue.json and this file plus relevant roadmap sections. Never infer on idle polling if a deterministic queue check can establish there is no eligible task. Promoted `coordination/poll.mjs` can read `coordination/queue.json` when that file is larger than 1 MiB. Each worker instance has a unique ID (role + hostname + session suffix, sanitized). Run one worker per role initially; use dedicated worktrees, not your owner's dirty checkout.
 
 I: choose one ready task whose dependencies are complete, claim atomically on main per README, then work in isolated candidate branch based on exact claim base. Read relevant contracts. Implement only requested scope; use minimal context initially, cheap search, expand as necessary, avoid redundant model calls and speculative scaffolds. When done run node --test and task checks. Publish only sanitized bounded candidate/evidence branch and queue submission containing candidate ref, base/head SHA, summary, changed paths, commands/results, missing evidence, measured usage, elapsed time, provenance and remaining limitations. No automatic promotion by I. If blocked, record reason and work remaining; no unlimited retries. One task per invocation.
 
@@ -21,7 +21,7 @@ Use separate clean dedicated clones/worktrees for I and R. After pulling main an
 FACTORY_WORKER_ID=I-laptop-01 mise exec -- node coordination/poll.mjs I --watch
 FACTORY_WORKER_ID=R-laptop-01 mise exec -- node coordination/poll.mjs R --watch
 ```
-The launcher checks remote queue once per minute, only invokes Pi for eligible work, and stops on Pi failure or incomplete handoff to avoid burning subscription capacity. Omit --watch for one dispatch check. No model invoked on idle. Check launcher selector offline: node coordination/poll.mjs --self-test. Actual Pi/Git auth must be tested on laptop. Stable claim schema: task.claim = {role, worker_id, claimed_at, heartbeat_at, base_sha}; clear claim only at handoff, preserving it under attempts or reviews. Recovery follows README rules.
+The launcher checks remote queue once per minute, only invokes Pi for eligible work, and stops on Pi failure or incomplete handoff to avoid burning subscription capacity. Omit --watch for one dispatch check. No model invoked on idle. Promoted poll can read a queue file larger than 1 MiB; do not shrink the queue to make poll work. Check launcher selector offline: node coordination/poll.mjs --self-test. Actual Pi/Git auth must be tested on laptop. Stable claim schema: task.claim = {role, worker_id, claimed_at, heartbeat_at, base_sha}; clear claim only at handoff, preserving it under attempts or reviews. Recovery follows README rules.
 
 ## Claude subscription or Pi worker backend
 
