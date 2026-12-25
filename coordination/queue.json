@@ -24687,7 +24687,7 @@
         "Do not change task-packet.mjs, docs/task-packet.md, README, queue schema, runtime, web, or protected paths. Allowed path is docs/operator-quickstart.md only.",
         "Confirm documented self-test and packet commands succeed and remain read-only. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "reviewing",
+      "status": "reviewed",
       "attempts": [
         {
           "attempt": 1,
@@ -24767,7 +24767,112 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T02:34:50Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T02:34:10Z",
+            "heartbeat_at": "2026-12-25T02:34:50Z",
+            "base_sha": "9583a25930ea65309031ed18df8f355f6691e08f"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-081-quickstart-task-packet-8ed0",
+            "base_sha": "d4dabaedd74a6d90bfff82b9bf6b6b5d688558bb",
+            "head_sha": "6e256ed9b1b42c235485b147c0f837be547716b6",
+            "changed_paths": [
+              "docs/operator-quickstart.md"
+            ]
+          },
+          "summary": "Independent review approves F-081. Candidate changes only docs/operator-quickstart.md. The quickstart now documents optional read-only task-packet usage and preserves existing promoted operator-quickstart content, including queue-audit, completeness, and poll large-queue notes. Documented self-test and packet commands succeeded against current origin/main and remained read-only. Claude plan-only backend inspected the local candidate and also recommended approve, but could not run node checks. node --test 26/26. Not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Diff is only the allowed docs/operator-quickstart.md. task-packet.mjs and docs/task-packet.md blobs match current origin/main. Existing promoted quickstart content remains present. Candidate-local README is pre-F-077; the candidate did not change README."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent checks: task-packet --self-test 12 checks; documented F-065 I packet 2278 bytes vs current queue 1421959 bytes; read_only true; dispatch and promotion_decision null; queue hash unchanged. Claude local inspection confirmed docs-only scope. Using the documented F-065 example ID is non-blocking because the same command is already documented in docs/task-packet.md and docs/usage.md."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Docs-only; not promoted. F-062 remains blocked. F-002 claim was not stolen."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status d4dabae..6e256ed",
+              "expected": "only docs/operator-quickstart.md",
+              "observed": "M docs/operator-quickstart.md"
+            },
+            {
+              "command": "inspect candidate docs/operator-quickstart.md",
+              "expected": "optional task-packet docs; preserve existing promoted quickstart content",
+              "observed": "packet section present; queue-audit, completeness, and poll notes preserved"
+            },
+            {
+              "command": "node docs/tools/task-packet.mjs --self-test",
+              "expected": "documented self-test succeeds",
+              "observed": "12 checks passed"
+            },
+            {
+              "command": "node docs/tools/task-packet.mjs --queue <current-queue> --id F-065 --role I",
+              "expected": "bounded read-only packet",
+              "observed": "2278 packet bytes vs 1421959 queue bytes; dispatch and promotion_decision null; queue hash unchanged"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-081 inspection",
+              "expected": "Claude reviews local candidate without git network",
+              "observed": "Claude recommended approve from static inspection; node checks not run by Claude"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Claude could not run the packet commands or node --test because those commands required approval.",
+            "Quota not measured."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude plan-only preflight reported first-party claude.ai Pro and Sonnet. Token usage and quota coverage were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 40000,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+            "harness_version": null,
+            "model": "sonnet",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, plan-only",
+            "effort": null,
+            "contribution": "independent F-081 operator-quickstart task-packet documentation review",
+            "evidence_source": "pinned candidate operator-quickstart.md, current origin/main packet tool and queue.json, Claude local inspection, and node --test",
+            "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+          },
+          "limitations": [
+            "Docs-only; not promoted.",
+            "Does not change task-packet.mjs, docs/task-packet.md, README, queue schema, runtime, web, or protected paths."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-25T02:27:21Z",
@@ -24847,14 +24952,7 @@
             "uncertainty": "exact coordinator queue blob e2a5d6d405e9ee78356ad7fac5561c50bf7cd8bc was unavailable; reconstruction follows the intended status changes and preserves later claims and review handoffs"
           }
         }
-      ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T02:34:10Z",
-        "heartbeat_at": "2026-12-25T02:34:10Z",
-        "base_sha": "9583a25930ea65309031ed18df8f355f6691e08f"
-      }
+      ]
     },
     {
       "id": "F-082",
