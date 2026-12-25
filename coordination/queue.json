@@ -13058,7 +13058,7 @@
       "priority": 45,
       "title": "Read-only remaining sender-enrollment gates",
       "kind": "report",
-      "status": "claimed",
+      "status": "submitted",
       "depends_on": [
         "F-047"
       ],
@@ -13071,7 +13071,81 @@
         "Run node --test only as baseline observation.",
         "Record sanitized findings, missing evidence and provenance in the allowed report path only."
       ],
-      "attempts": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T00:35:22Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T00:34:58Z",
+            "heartbeat_at": "2026-12-25T00:35:22Z",
+            "base_sha": "2281f96d3d202e4493ba2a78c9198e88cb60944f"
+          },
+          "candidate": {
+            "branch": "cursor/f-049-sender-enrollment-gates-8ed0",
+            "base_sha": "2281f96d3d202e4493ba2a78c9198e88cb60944f",
+            "head_sha": "71b3ad9b90fa0410fa63a9938383924a16e4c88d",
+            "changed_paths": [
+              "docs/agent-evidence/F-049.md"
+            ]
+          },
+          "summary": "Read-only remaining sender-enrollment gates on pin 2281f96. F-028 signature mechanism is present. No real sender is enrolled. No in-repo allowed-signers file. Reviewed F-046 is not on main. Pending scope01 is not a service grant. No sender was enrolled.",
+          "commands": [
+            {
+              "command": "inspect pin transport, tracked sender/allowed-signers files, envelopes, and reviewed F-046 candidate",
+              "expected": "record remaining sender-enrollment gates without enrolling a sender",
+              "observed": "F-028 complete; no sender or allowed-signers files; envelopes absent; F-046 not on pin"
+            },
+            {
+              "command": "node coordination/secrets/transport/self-test-f028.mjs",
+              "expected": "synthetic signature fixtures only",
+              "observed": "19 pass"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "No real sender enrollment.",
+            "No published envelope.",
+            "F-046 is not on origin/main."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No model inference ran. Cursor worker counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 24945,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-049 remaining sender-enrollment gates",
+            "evidence_source": "pinned origin/main 2281f96, promoted F-028 transport, reviewed F-046 SHA, and synthetic F-028 self-test",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Synthetic fixtures are not real sender enrollment.",
+            "Pending scope is not a service grant."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -13094,13 +13168,7 @@
           }
         }
       ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T00:34:58Z",
-        "heartbeat_at": "2026-12-25T00:34:58Z",
-        "base_sha": "2281f96d3d202e4493ba2a78c9198e88cb60944f"
-      }
+      "claim": null
     },
     {
       "id": "F-050",
