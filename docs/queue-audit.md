@@ -1,0 +1,65 @@
+# Queue contract audit
+
+Frozen synthetic acceptance for F-064 on claim base `60d5f60ead95a9cfba94cbb88e50c52ecf1bcaf6`.
+This is a documentation/support utility, not the Factory runtime CLI. It does not act on claims, reassign work, or produce a promotion decision.
+
+## Usage
+
+```sh
+node docs/tools/queue-audit.mjs --queue coordination/queue.json
+node docs/tools/queue-audit.mjs --self-test
+node docs/tools/queue-audit.mjs --queue coordination/queue.json --as-of 2026-12-25T00:00:00Z
+```
+
+The utility reads a local queue JSON file and prints a bounded sanitized summary. It makes no model calls, network calls, GitHub calls, or file mutations. Optional `--as-of` must be an explicit UTC timestamp. Without `--as-of`, claim heartbeat age is unknown.
+
+The existing `docs/tools/queue-summary.mjs` tool is unchanged.
+
+## Audit rules
+
+Validate only locally inspectable metadata:
+
+- unique task IDs
+- dependency existence and acyclicity
+- known states
+- claim role and worker uniqueness, and claim/status consistency
+- unresolved dependencies on incomplete prerequisites
+- candidate scope against allowed paths, and pinned SHA presence
+- independent review pairing
+- promotion evidence presence for completed or promoted code
+- active code-scope collisions, including path-prefix cases
+
+Distinguish errors, warnings, unknown evidence, stale heartbeat, and absence of worker-termination proof. A stale heartbeat is a signal to investigate. It is not permission to steal a claim. The audit never proves that a worker has stopped.
+
+Known states are `blocked`, `ready`, `claimed`, `submitted`, `review_ready`, `reviewing`, `reviewed`, `promotion_ready`, `promoting`, `promoted`, `complete`, and `awaiting_approval`.
+
+Active code statuses for scope collisions are `claimed`, `submitted`, `review_ready`, `reviewing`, `reviewed`, `promotion_ready`, and `promoting`.
+
+When `--as-of` is present, a claim heartbeat older than 15 minutes is reported as `stale_heartbeat`. Worker termination remains unproven.
+
+## Output
+
+Print only safe task identifiers matching `F-` plus digits, counts, and fixed diagnostic codes. Do not print raw traces, commands, prompts, secret fields, private paths, or arbitrary untrusted strings. Invalid identifiers are counted and omitted.
+
+The live queue larger than 1 MB may be used as a read-only test input. Report the summary and limitations, not the full queue content.
+
+## Frozen synthetic checks
+
+1. Duplicate task IDs are errors.
+2. Dependency cycles are errors.
+3. A missing dependency is an error.
+4. Inconsistent or duplicate claims are errors.
+5. Malformed fields are errors.
+6. Active code-scope collisions, including path-prefix overlap, are errors.
+7. A nonindependent review is an error.
+8. Missing promotion evidence on completed or promoted code is an error.
+9. A valid claim is accepted without authorizing reassignment.
+10. A stale claim heartbeat is a warning and leaves worker termination unproven.
+11. An empty queue emits zero counts and no diagnostics.
+12. Output omits raw prompts, commands, private paths, and arbitrary untrusted strings.
+13. The input queue file is not mutated.
+14. Existing `node --test` still passes; Factory tests are unmodified.
+
+## Out of scope
+
+Dashboard/`web/` changes, queue rewrites, runtime CLI, `poll.mjs`, adapters, store, policy, and new dependencies.
