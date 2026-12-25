@@ -84,6 +84,17 @@ node docs/tools/queue-summary.mjs --queue coordination/queue.json --as-of 2026-1
 
 The live queue may be larger than 1 MiB. Do not shrink it to make the summary work. See [docs/queue-summary.md](queue-summary.md).
 
+## Context-relevance fixture
+
+Promoted `docs/tools/context-relevance-fixture.mjs` is a research-only support utility. It makes no model calls and is not a promotion oracle.
+
+```sh
+node docs/tools/context-relevance-fixture.mjs --self-test
+node docs/tools/context-relevance-fixture.mjs
+```
+
+See [docs/context-relevance-fixture.md](context-relevance-fixture.md).
+
 ## Poll launcher
 
 Promoted `coordination/poll.mjs` can read `coordination/queue.json` when that file is larger than 1 MiB. Do not shrink the queue to make poll work. A deterministic queue check that finds no eligible task still returns without invoking a model.
