@@ -23428,7 +23428,7 @@
         "Run node --test only as baseline observation.",
         "Record sanitized findings, missing evidence and provenance in the allowed report path only."
       ],
-      "status": "reviewing",
+      "status": "reviewed",
       "attempts": [
         {
           "attempt": 1,
@@ -23509,7 +23509,118 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T02:27:12Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T02:26:05Z",
+            "heartbeat_at": "2026-12-25T02:27:12Z",
+            "base_sha": "12fd896b7b5eba2f55d71daa3dd96a694c3baf3c"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-078-queue-audit-agree-8ed0",
+            "base_sha": "6ca9975205ce5c1990c3a981cec51c245e5280f9",
+            "head_sha": "e725371c8e3e1fc0d9262b3bc18740eff97672f7",
+            "changed_paths": [
+              "docs/agent-evidence/F-078.md"
+            ]
+          },
+          "summary": "Independent review approves F-078. Candidate adds only docs/agent-evidence/F-078.md. Pin blobs match the report. Independent recheck on current origin/main confirms documented queue-audit self-test and live audit commands succeed, the audit remains read-only, and README plus queue-audit, queue-summary, operator-quickstart, and usage docs still document the same commands. Claude plan-only backend inspected local files and recommended block only because it could not run node commands; independent verification ran those checks. node --test 26/26. Report only; not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Diff is only the allowed docs/agent-evidence/F-078.md. Pin 6ca9975 blobs match the report: README d93c666, queue-audit.md 441d03b, queue-summary.md 0780370, queue-audit.mjs 48b2fda, queue 2d4ffed and 1290264 bytes. F-064 and F-069 were complete on that pin. F-002 web/ work was not overlapped."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent current-main recheck: self-test 16 checks passed after assertions; live audit of current queue 1345589 bytes returned 0 errors, read_only true, claim_action and promotion_decision null; --as-of audit returned 0 errors and F-002 stale_heartbeat warning; queue hash and size unchanged. Current README, queue-audit.md, queue-summary.md, operator-quickstart.md and usage.md still document the audit commands."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Report only. Claude recommended block because node commands required approval in that session. Independent R checks ran those commands. F-062 remains blocked. F-002 claim was not stolen. F-075 and F-076 were not promoted."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status 6ca9975..e725371",
+              "expected": "only docs/agent-evidence/F-078.md",
+              "observed": "A docs/agent-evidence/F-078.md"
+            },
+            {
+              "command": "verify reported pin blobs and F-069/F-064 complete",
+              "expected": "report pin matches 6ca9975",
+              "observed": "blobs and statuses match"
+            },
+            {
+              "command": "node docs/tools/queue-audit.mjs --self-test",
+              "expected": "documented self-test succeeds",
+              "observed": "16 checks passed"
+            },
+            {
+              "command": "node docs/tools/queue-audit.mjs --queue <current-queue>",
+              "expected": "read-only live audit",
+              "observed": "1345589 bytes; 0 errors; claim_action and promotion_decision null; queue hash unchanged"
+            },
+            {
+              "command": "node docs/tools/queue-audit.mjs --queue <current-queue> --as-of 2026-12-25T00:00:00Z",
+              "expected": "documented --as-of audit remains read-only",
+              "observed": "0 errors; F-002 stale_heartbeat warning; queue hash unchanged"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-078 inspection",
+              "expected": "Claude reviews local report without git network",
+              "observed": "Claude recommended block only because node commands required approval; local pin and docs/CLI agreement observed"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Claude could not run the audit commands or node --test because those commands required approval.",
+            "Quota not measured."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude plan-only preflight reported first-party claude.ai Pro and Sonnet. Token usage and quota coverage were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 67000,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+            "harness_version": null,
+            "model": "sonnet",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, plan-only",
+            "effort": null,
+            "contribution": "independent F-078 queue-audit docs and CLI agreement report review",
+            "evidence_source": "pinned candidate F-078.md, current origin/main audit docs and CLI, independent command reruns, Claude local inspection, and node --test",
+            "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+          },
+          "limitations": [
+            "Report only; reports need not be merged.",
+            "Does not change queue-audit code, README, operator docs, runtime, web, or protected paths.",
+            "Does not promote F-075 or F-076."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-25T02:18:05Z",
@@ -23589,14 +23700,7 @@
             "uncertainty": "exact coordinator queue blob 05d15766f483254489313a9230c30595264cf7b4 was unavailable; reconstruction follows the intended status changes and preserves later F-075/F-076 review handoffs"
           }
         }
-      ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T02:26:05Z",
-        "heartbeat_at": "2026-12-25T02:26:05Z",
-        "base_sha": "12fd896b7b5eba2f55d71daa3dd96a694c3baf3c"
-      }
+      ]
     },
     {
       "id": "F-079",
