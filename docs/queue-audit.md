@@ -37,7 +37,7 @@ Known states are `blocked`, `ready`, `claimed`, `submitted`, `review_ready`, `re
 
 Active code statuses for scope collisions are `claimed`, `submitted`, `review_ready`, `reviewing`, `reviewed`, `promotion_ready`, and `promoting`.
 
-An active claim with a missing or invalid `claimed_at` or `heartbeat_at` is an error `invalid_claim_timestamp`. Invalid timestamps are not treated as unknown heartbeat age or as a fresh heartbeat.
+An active claim with a missing or invalid `claimed_at` or `heartbeat_at` is an error `invalid_claim_timestamp`. Invalid timestamps include UTC-shaped values that `Date.parse` rolls over, such as `2026-02-30T00:00:00Z`, `2026-12-25T24:00:00Z`, and `2025-02-29T00:00:00Z`. Leap-day `2024-02-29T00:00:00Z` remains valid. Invalid timestamps are not treated as unknown heartbeat age or as a fresh heartbeat.
 
 When `--as-of` is present, a claim heartbeat older than 15 minutes is reported as `stale_heartbeat`. Worker termination remains unproven. A stale heartbeat is a warning. It does not authorize reassignment.
 
@@ -74,6 +74,13 @@ The live queue larger than 1 MB may be used as a read-only test input. Report th
 17. An active claim with an invalid `claimed_at` is `invalid_claim_timestamp`.
 18. An active claim with an invalid `heartbeat_at` is `invalid_claim_timestamp` and is not reported as a stale heartbeat.
 19. Valid timestamps still accept a current claim. The input queue file is not mutated.
+
+## F-098 calendar checks
+
+20. `2026-02-30T00:00:00Z` is `invalid_claim_timestamp`.
+21. `2026-12-25T24:00:00Z` is `invalid_claim_timestamp`.
+22. `2025-02-29T00:00:00Z` is `invalid_claim_timestamp`.
+23. Leap-day `2024-02-29T00:00:00Z` remains a valid claim timestamp. Missing timestamps and the stale-heartbeat warning stay unchanged.
 
 ## Out of scope
 
