@@ -55,7 +55,7 @@ See [self-hosting and autoresearch](docs/autoresearch.md). Use a stable referenc
 - [Agent instructions](AGENTS.md)
 - [Queue contract audit](docs/queue-audit.md)
 
-Promoted `docs/tools/queue-audit.mjs` is a read-only support tool. It audits a local queue JSON file and does not act on claims or produce a promotion decision. An active claim with a missing or invalid `claimed_at` or `heartbeat_at` is reported as `invalid_claim_timestamp`.
+Promoted `docs/tools/queue-audit.mjs` is a read-only support tool. It audits a local queue JSON file and does not act on claims or produce a promotion decision. An active claim with a missing or invalid `claimed_at` or `heartbeat_at` is reported as `invalid_claim_timestamp`, including calendar-impossible ISO timestamps such as `2026-02-30T00:00:00Z`, `2026-12-25T24:00:00Z`, and `2025-02-29T00:00:00Z`.
 
 ```sh
 node docs/tools/queue-audit.mjs --self-test
