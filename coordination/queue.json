@@ -49357,7 +49357,7 @@
         "Freeze independent comparator with named-file plus other meaningful words, multiple paths, similarly named false-prefix files, paths embedded in code/quoted text, pure natural-language and compound queries, negative cases and full caps. Confirm named file prioritized, structural path token noise reduced without losing relevant exact-path candidates or changing non-explicit and focus results. Re-run unchanged Frozen F-126 deck as development regression (not blind), report per-case recall/precision/irrelevant-file count and any recall trade-off; no token/quota claims. Keep current graph baseline pinned; original node --test and F-088 fixture; independent R review. No changes to decks, core verifier, protected paths or tests."
       ],
       "kind": "code",
-      "status": "claimed",
+      "status": "blocked",
       "attempts": [
         {
           "attempt": 1,
@@ -49457,6 +49457,107 @@
             "evidence_source": "observed local command output",
             "uncertainty": "effort setting not recorded; preflight ran before claim in this session"
           }
+        },
+        {
+          "attempt": 2,
+          "blocked_at": "2026-12-25T08:16:07Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T08:14:35Z",
+            "heartbeat_at": "2026-12-25T08:16:07Z",
+            "base_sha": "2d8cb0c52eb8104d4b38c99983e093886f581f3c"
+          },
+          "candidate": {
+            "branch": "claude/f-133-named-path-hints-a2-8ed0",
+            "base_sha": "2d8cb0c52eb8104d4b38c99983e093886f581f3c",
+            "head_sha": "e19aa2ba768f9925e1f8c2fc14af3c6a0cd0c0c6",
+            "changed_paths": [
+              "src/graph.mjs"
+            ]
+          },
+          "summary": "BLOCKED, not submitted for review. Attempt 1's named-path ranking plus the named files' one-hop import neighbors (up to half of open slots for imports before word matches; importers fill what is left). Exact-case spans are claimed first. focusPlan uses the unchanged lexical ranker. Both regressions from attempt 1 are recovered, but the unchanged F-088 self-test fails.",
+          "blocker": "docs/tools/context-relevance-fixture.mjs:220 asserts notDeepEqual(localTools.selected, localGraph.selected). For the local task the relevant set is add.mjs and util.mjs; tools already returns exactly [add, util]. A hint that names add.mjs first, keeps util.mjs and adds no noise returns the identical list, so the assertion fails. Attempt 1 passed it only by dropping util.mjs; base passes it because graph includes 3 irrelevant files. The fixture is outside F-133 allowed paths and was not changed; output was not reordered or padded to pass.",
+          "work_remaining": [
+            "C decides: (a) separately scoped, independently reviewed change to that F-088 assertion, then rebase and submit this candidate; or (b) revise F-133 acceptance to accept a design that keeps bounded same-directory noise (not implemented or measured).",
+            "Frozen independent comparator covering the acceptance cases, then R review."
+          ],
+          "commands": [
+            {
+              "command": "node --test (Node v24.11.0): base 2d8cb0c and candidate",
+              "expected": "pass",
+              "observed": "26 pass, 0 fail both"
+            },
+            {
+              "command": "node docs/tools/context-relevance-fixture.mjs --self-test (F-088)",
+              "expected": "pass",
+              "observed": "base: 14 checks passed; candidate: FAILED AssertionError at line 220"
+            },
+            {
+              "command": "same self-test in a temporary clone with only that assertion line deleted (diagnostic, not a passing check, not committed)",
+              "expected": "show whether other assertions fail",
+              "observed": "14 checks message printed; no other failure"
+            },
+            {
+              "command": "node docs/tools/context-relevance-deck.mjs --self-test, candidate",
+              "expected": "pass",
+              "observed": "39 checks passed"
+            },
+            {
+              "command": "F-126 deck report base vs candidate (development regression, not blind; design informed by it)",
+              "expected": "report per-case changes",
+              "observed": "graph@current recall 0.667->0.667, precision 0.693->0.785 (9 cases), irrelevant 17->7, selected 31->21. Only exact-path changed: recall 1->1, precision 0.167->1, irrelevant 10->0. unrestricted, focused@current and pinned variants unchanged"
+            },
+            {
+              "command": "F-088 report base vs candidate",
+              "expected": "report changes",
+              "observed": "only graph/local changed: recall 1->1, irrelevant 3->0, expansion 0->0"
+            },
+            {
+              "command": "git diff --check; git diff --name-only base head",
+              "expected": "clean; allowed path only",
+              "observed": "clean; src/graph.mjs"
+            }
+          ],
+          "trade_offs": "Same-directory files with no import edge to the named file are no longer preloaded through path words. A named barrel file can take up to half of open slots with its imports; importers can be dropped at the cap.",
+          "limitations": [
+            "Absolute, ../ and a/ b/ prefixed paths, untracked paths and bare file names keep previous behavior."
+          ],
+          "missing_evidence": [
+            "No comparator written or frozen for this attempt; caps, false-prefix, quoted and multi-path cases not re-checked against the new code.",
+            "No independent review.",
+            "Docker image checks not run.",
+            "No vendor integration tests; no token, quota, cost or solver-accuracy claim."
+          ],
+          "usage": {
+            "input_tokens": 22,
+            "output_tokens": 14646,
+            "cache_creation_input_tokens": 77131,
+            "cache_read_input_tokens": 610523,
+            "cost": null,
+            "quota": null,
+            "coverage": "partial: this session's local transcript up to this record; excludes the queue push and final report"
+          },
+          "wall_time_seconds": 113,
+          "retries": 0,
+          "intervention_count": 0,
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "0f650e22-0f46-4c9a-b205-a46bb38f7004",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "claude-sonnet-5-6",
+            "provider": "Anthropic",
+            "model_version": null,
+            "routing": "native Claude Code on owner laptop; subscription preflight firstParty pro; extra usage operator-confirmed disabled, not independently verified",
+            "effort": null,
+            "contribution": "claim, implementation, checks, candidate branch publication, blocker record",
+            "evidence_source": "observed local command output",
+            "uncertainty": "effort setting not recorded"
+          }
         }
       ],
       "reviews": [],
@@ -49497,13 +49598,7 @@
           }
         }
       ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T08:14:35Z",
-        "heartbeat_at": "2026-12-25T08:14:35Z",
-        "base_sha": "2d8cb0c52eb8104d4b38c99983e093886f581f3c"
-      }
+      "claim": null
     }
   ],
   "decisions": [
