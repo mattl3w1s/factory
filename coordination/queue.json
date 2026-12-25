@@ -28038,7 +28038,7 @@
         "Update docs/queue-summary.md to document the output bound. Do not change queue-audit.mjs, task-packet.mjs, poll.mjs, README.md, docs/usage.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work.",
         "Freeze synthetic checks for bounded output, oversized fail-closed or truncated-with-flag behavior, unchanged completeness labels, and no queue mutation. Run the documented summary commands against current origin/main and node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "reviewing",
+      "status": "reviewed",
       "attempts": [
         {
           "attempt": 1,
@@ -28119,7 +28119,120 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T02:56:36Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T02:55:22Z",
+            "heartbeat_at": "2026-12-25T02:56:36Z",
+            "base_sha": "0020b913d8ce121169ae6dc762bda058a16780df"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-090-queue-summary-bound-8ed0",
+            "base_sha": "6f733fcb19404bf8a7a81af18733956266652958",
+            "head_sha": "a86c95d3b72679c7b5aeaeb1cea6a224267247f0",
+            "changed_paths": [
+              "docs/tools/queue-summary.mjs",
+              "docs/queue-summary.md"
+            ]
+          },
+          "summary": "Independent review approves F-090. Candidate changes only the allowed queue-summary utility and docs. Pretty-printed output stays bounded: current origin/main queue larger than 1 MiB summarized to 2079 bytes without --as-of and 2977 bytes with --as-of. Completeness buckets and delivery metrics match the current main tool. A 250-task fixture truncates task_ids with output_truncated. A 60-claim fixture truncates claims with claims_truncated. Oversized pretty output fails closed as summary_too_large. Numeric zero stays known and missing usage stays unknown. Claude plan-only inspection recommended changes_required for missing self-test coverage and a CLI error-message regression; independent R checks confirmed the bound, completeness, delivery, mutation, and fail-closed behavior required by the corrected acceptance. node --test 26/26. Not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Diff is limited to docs/tools/queue-summary.mjs and docs/queue-summary.md from base 6f733fc. Current main still has the pre-candidate summary blobs. Self-test printed the preserved 8 completeness and 11 delivery checks and ran the new bound assertions. Independent live summary of current queue 1585745 bytes: task_count 90, output_truncated false, completeness without --as-of, delivery with --as-of, claim-age note preserved, queue hash unchanged. Completeness buckets, status_counts, task_ids, and delivery metrics matched the current main tool."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent fixtures: 250 tasks keep task_count 250 and emit 200 task_ids with task_ids_truncated and output_truncated; 60 claims with --as-of emit 50 claims with claims_truncated and output_truncated; numeric zero usage remains complete and missing usage remains unknown. A 3000-task unique-status fixture failed closed with summary_too_large and printed no summary; the current main tool printed 349494 bytes for the same fixture."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Self-test does not itself read a queue file; the CLI mtime/size check and independent hash comparison cover no mutation. Claim truncation works but is not in the self-test. Invalid --as-of or --since now prints summary_failed instead of the previous Invalid --as-of or Invalid --since message; both still exit 1. Delivery flags remain sliced to 50 without a truncation flag, which predates this candidate. Claude recommended changes_required for those coverage and message gaps. Corrected acceptance requires bounded pretty output, preserved completeness and delivery rules, frozen bound checks, and no queue mutation; those held on independent rerun. F-062 remains blocked. F-002 claim was not stolen. F-087 and F-088 were not reviewed."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status 6f733fc..a86c95d",
+              "expected": "only docs/tools/queue-summary.mjs and docs/queue-summary.md",
+              "observed": "M docs/queue-summary.md; M docs/tools/queue-summary.mjs"
+            },
+            {
+              "command": "node docs/tools/queue-summary.mjs --self-test",
+              "expected": "F-029 and F-051 self-tests still pass, plus output-bound checks",
+              "observed": "8 completeness checks and 11 delivery checks passed; bound assertions ran"
+            },
+            {
+              "command": "node docs/tools/queue-summary.mjs --queue <current-queue>",
+              "expected": "bounded completeness summary without --as-of",
+              "observed": "2079 bytes; task_count 90; output_truncated false; queue hash unchanged; completeness matched main tool"
+            },
+            {
+              "command": "node docs/tools/queue-summary.mjs --queue <current-queue> --as-of 2026-12-25T00:00:00Z",
+              "expected": "bounded delivery summary",
+              "observed": "2977 bytes; delivery metrics matched main tool; claim age does not authorize reassignment; queue hash unchanged"
+            },
+            {
+              "command": "independent 250-task, 60-claim, known-zero, and oversized fixtures",
+              "expected": "truncated-with-flag or summary_too_large; completeness labels unchanged",
+              "observed": "task_ids truncated at 200; claims truncated at 50; zero complete; missing unknown; oversized summary_too_large"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-090 inspection",
+              "expected": "Claude reviews local candidate without git network",
+              "observed": "Claude recommended changes_required for missing self-test mutation/claim checks and CLI error-message regression; node commands required approval"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Claude could not run the self-test, live summary, or node --test because those commands required approval.",
+            "Quota not measured."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude plan-only preflight reported first-party claude.ai Pro and Sonnet. Token usage and quota coverage were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 160000,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+            "harness_version": null,
+            "model": "sonnet",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, plan-only",
+            "effort": null,
+            "contribution": "independent F-090 queue-summary output-bound review",
+            "evidence_source": "pinned candidate a86c95d, current-queue summary compared with main tool, independent bound fixtures, Claude local inspection, and node --test",
+            "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+          },
+          "limitations": [
+            "Code candidate; not promoted.",
+            "Summary support tool only.",
+            "Does not review or release F-062.",
+            "Does not overlap claimed F-002 web work."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-25T02:46:32Z",
@@ -28237,15 +28350,29 @@
             "evidence_source": "fresh origin/main 0020b913d8ce121169ae6dc762bda058a16780df",
             "uncertainty": null
           }
+        },
+        {
+          "date": "2026-12-25T02:56:36Z",
+          "reason": "Record F-090 independent review approval at a86c95d3b72679c7b5aeaeb1cea6a224267247f0. Pretty summary output is bounded and completeness and delivery rules are preserved. Leave F-062 blocked. No promotion.",
+          "reviewed_head": "a86c95d3b72679c7b5aeaeb1cea6a224267247f0",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+            "harness_version": null,
+            "model": "sonnet",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, plan-only",
+            "effort": null,
+            "contribution": "independent F-090 review handoff",
+            "evidence_source": "fresh origin/main 7749894, pinned candidate a86c95d, independent bound fixtures",
+            "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+          }
         }
       ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T02:55:22Z",
-        "heartbeat_at": "2026-12-25T02:55:22Z",
-        "base_sha": "0020b913d8ce121169ae6dc762bda058a16780df"
-      }
+      "claim": null
     }
   ],
   "decisions": [
