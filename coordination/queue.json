@@ -16708,7 +16708,7 @@
       "priority": 53,
       "title": "Read-only check that published scope labels still match the reviewed F-057 design",
       "kind": "report",
-      "status": "claimed",
+      "status": "submitted",
       "depends_on": [
         "F-057"
       ],
@@ -16721,7 +16721,76 @@
         "Run node --test only as baseline observation.",
         "Record sanitized findings, missing evidence and provenance in the allowed report path only."
       ],
-      "attempts": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T01:17:30Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T01:17:03Z",
+            "heartbeat_at": "2026-12-25T01:17:30Z",
+            "base_sha": "d2d6329a18f31d14f3b5e3e1a7a38ae3282bc268"
+          },
+          "candidate": {
+            "branch": "cursor/f-059-published-label-check-8ed0",
+            "base_sha": "d2d6329a18f31d14f3b5e3e1a7a38ae3282bc268",
+            "head_sha": "3eacb7c28d4431058c7c8c25f48874822789bd20",
+            "changed_paths": [
+              "docs/agent-evidence/F-059.md"
+            ]
+          },
+          "summary": "Pinned origin/main and checked published scope labels against reviewed F-057 candidate 5fe380d377b0c107808c4beb0e98f973f59293b2. Only pending synthetic-only scope01 is published. No unauthorized new label is treated as a grant. Binding is not an owner grant. No labels were changed.",
+          "commands": [
+            {
+              "command": "inspect pin coordination/secrets/scopes and reviewed F-057 candidate",
+              "expected": "scope01 pending synthetic-only; no new label treated as grant",
+              "observed": "only README.md and scope01.json; scope01 pending synthetic-only"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "No authorized service-scope label.",
+            "F-058 README documentation is not on the pin.",
+            "F-057 report file is not on origin/main."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No model inference ran. Cursor worker counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 27000,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-059 read-only check that published scope labels still match the reviewed F-057 design",
+            "evidence_source": "pin d2d6329, reviewed F-057 candidate 5fe380d, published scope01, and node --test",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Pending scope01 was not authorized or modified.",
+            "Report-only candidate is not promoted runtime code."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -16744,13 +16813,7 @@
           }
         }
       ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T01:17:03Z",
-        "heartbeat_at": "2026-12-25T01:17:03Z",
-        "base_sha": "d2d6329a18f31d14f3b5e3e1a7a38ae3282bc268"
-      }
+      "claim": null
     }
   ],
   "decisions": [
