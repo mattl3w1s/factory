@@ -57097,7 +57097,7 @@
         "Matt reports the Docker daemon has started. On owner laptop only, use fresh pinned clean main and disposable generated F-135 fixture; record exact Factory revision, target base, manifest/config/suite pins, actual `docker info` and local `docker image inspect node:24.11.0-bookworm` result, immutable image ID and architecture. No pulls, image provisioning, billing, or model inference. If daemon or local image is unavailable, record exact sanitized blocker; do not claim Docker verification from host-only results.",
         "Run preserved paired-context-pilot self-test against existing image with pull never; record actual Docker behavioral baseline failure for the expected reason, correct pass and negative failures, separating host-only from container evidence. Do not modify fixture, tests, oracle, policy, runtime or launcher. Independently verify real F-146 launcher dry-run using pinned generated fixture and official plan-only wrapper; record sanitized readiness/route and Docker receipt, fail closed on missing pins/auth and unknowns. No native solver/real paired trials, extra Claude smoke, paid fallback or actual benchmark launch; actual dispatch remains separately gated. Use deterministic checks, record commands/results and unknown usage as null; independent R review required."
       ],
-      "status": "reviewed",
+      "status": "complete",
       "attempts": [
         {
           "attempt": 1,
@@ -57403,6 +57403,111 @@
             "contribution": "F-148 independent review handoff",
             "evidence_source": "fresh origin/main e3e0af83db23f6efcfe46e830d3b6c120cd48df0",
             "uncertainty": null
+          }
+        },
+        {
+          "date": "2026-12-25T15:21:30Z",
+          "reason": "Complete F-148 as a report after independent review approval of 142f6e7efabefcc8548f4ea021ab48d84e00c35f. Report not merged. Missing local image recorded; Docker oracle not achieved. Usage, cost, and quota remain null. No promotion.",
+          "reviewed_head": "142f6e7efabefcc8548f4ea021ab48d84e00c35f",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+            "evidence_source": "fresh origin/main at 91d3052672eaf3729e1788804b01235e1b7707e9, coordinator note c-complete-f148-refill-docs.md; did not reuse cloud commit 74267683ed0d89f37806a5f3965154f1d688c3f1",
+            "uncertainty": "exact coordinator unpublished queue blob 349c45be309003e120455c91cd979fcb4cd48a6e was unavailable; reconstruction follows the coordinator records and copies titles and acceptance exactly"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-149",
+      "title": "Correct stale F-126 deck observations after the F-147 graph promotion",
+      "kind": "code",
+      "priority": 5,
+      "depends_on": [
+        "F-147",
+        "F-142"
+      ],
+      "allowed_paths": [
+        "docs/context-relevance-deck.md"
+      ],
+      "acceptance": [
+        "Update docs/context-relevance-deck.md so the observed-results note matches current origin/main. Current graph blob is 624d52b07d0103521c525f00b99a6606c5103ce8. Current graph@current summary remains: macro recall 0.667 over 10 cases, macro precision 0.785 over 9 defined cases, 7 irrelevant files, 21 files selected. Current exact-path graph@current still selects src/ingest/parseManifest.mjs and src/ingest/schemaRules.mjs with recall 1 and precision 1. Keep the document research-only and not a promotion oracle. Do not claim token, quota, cost or solver-accuracy results. Leave pinned-revision numbers labeled as pinned. Report that F-147 did not change these deck metrics.",
+        "Do not change docs/tools/context-relevance-deck.mjs, the frozen deck cases, src/graph.mjs, docs/context.md, tests or protected paths. Do not overlap claimed F-002 dashboard work. Do not reopen F-123 or F-124.",
+        "Reproduce the documented current numbers with node docs/tools/context-relevance-deck.mjs --summary and --case exact-path on current origin/main. Run the deck self-test and node --test as baseline observation. Independent review required. Do not promote from I."
+      ],
+      "status": "ready",
+      "attempts": [],
+      "reviews": [],
+      "claim": null,
+      "history": [
+        {
+          "date": "2026-12-25T15:21:30Z",
+          "reason": "Queue F-149. F-147 is complete. docs/context-relevance-deck.md still names current graph blob 4eaa2348 after the F-147 promotion to 624d52b. Current deck metrics are unchanged. This is a genuine documentation gap after graph promotion. F-123 and F-124 stay blocked.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+            "evidence_source": "fresh origin/main at 91d3052672eaf3729e1788804b01235e1b7707e9, coordinator note c-complete-f148-refill-docs.md; did not reuse cloud commit 74267683ed0d89f37806a5f3965154f1d688c3f1",
+            "uncertainty": "exact coordinator unpublished queue blob 349c45be309003e120455c91cd979fcb4cd48a6e was unavailable; reconstruction follows the coordinator records and copies titles and acceptance exactly"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-150",
+      "title": "Document eligible-node relative-import edges after the F-147 graph snapshot fix",
+      "kind": "code",
+      "priority": 4,
+      "depends_on": [
+        "F-147"
+      ],
+      "allowed_paths": [
+        "docs/context.md"
+      ],
+      "acceptance": [
+        "Update docs/context.md so the relative-import resolution paragraph matches current origin/main. Keep first Git-tracked path precedence and the existing extension and directory-index order. State that graph nodes omit missing, non-regular, symlink and files larger than 256000 bytes, that a relative-import edge is emitted only when both endpoints are eligible graph nodes, and that an omitted preferred tracked target is not replaced by a lower-priority extension or index. Keep the statement that this graph is a pinned snapshot heuristic, not a semantic call graph or security boundary. Native reads remain available.",
+        "Do not change src/graph.mjs, src/context.mjs, src/context-cli.mjs, README.md, docs/usage.md, docs/operator-quickstart.md, docs/context-relevance-deck.md, docs/context-relevance-fixture.md, runtime, web, tests or protected paths. Do not overlap claimed F-002 dashboard work. Do not reopen F-123 or F-124.",
+        "Verify the documented eligible-node edge rule against current origin/main with a temporary Git fixture covering a regular eligible target and an omitted preferred target with a lower-priority eligible extension. Run node --test as baseline observation. Independent review required. Do not promote from I."
+      ],
+      "status": "ready",
+      "attempts": [],
+      "reviews": [],
+      "claim": null,
+      "history": [
+        {
+          "date": "2026-12-25T15:21:30Z",
+          "reason": "Queue F-150. F-147 is complete. docs/context.md still describes first tracked-path resolution without the eligible-node edge rule promoted in F-147. This is a genuine graph-documentation gap. F-123 and F-124 stay blocked.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+            "evidence_source": "fresh origin/main at 91d3052672eaf3729e1788804b01235e1b7707e9, coordinator note c-complete-f148-refill-docs.md; did not reuse cloud commit 74267683ed0d89f37806a5f3965154f1d688c3f1",
+            "uncertainty": "exact coordinator unpublished queue blob 349c45be309003e120455c91cd979fcb4cd48a6e was unavailable; reconstruction follows the coordinator records and copies titles and acceptance exactly"
           }
         }
       ]
