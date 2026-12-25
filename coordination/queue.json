@@ -11344,7 +11344,7 @@
       "priority": 38,
       "title": "Read-only check whether promoted inject consults pending scope01 or still requires a detached signature",
       "kind": "report",
-      "status": "claimed",
+      "status": "submitted",
       "depends_on": [
         "F-040"
       ],
@@ -11357,7 +11357,87 @@
         "Run node --test only as baseline observation.",
         "Record sanitized findings, missing evidence and provenance in the allowed report path only."
       ],
-      "attempts": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T00:13:40Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T00:13:12Z",
+            "heartbeat_at": "2026-12-25T00:13:40Z",
+            "base_sha": "bdae87e0a2d5ee7bb283095ebb1ca45a9c4e0b48"
+          },
+          "candidate": {
+            "branch": "cursor/f-042-inject-scope-check-8ed0",
+            "base_sha": "bdae87e0a2d5ee7bb283095ebb1ca45a9c4e0b48",
+            "head_sha": "04cbf63bd1e49bc3b58249c88f8fb27b89ca8be4",
+            "changed_paths": [
+              "docs/agent-evidence/F-042.md"
+            ]
+          },
+          "summary": "Read-only inject/pending-scope check on pin bdae87e. Promoted inject does not consult published pending scope01. Authorized inject still requires a detached signature when --require-signature is used. Unsigned synthetic inject remains available if that flag is omitted and is not authorized real delivery. Pending scope is not a service grant. Synthetic fixtures only.",
+          "commands": [
+            {
+              "command": "inspect pin inject.mjs, encrypt.mjs, and lib.mjs for scope01 consultation",
+              "expected": "whether authorized inject reads published pending scope01",
+              "observed": "no scope01, secrets/scopes, or scope_id reference; inject reads verified recipient metadata only"
+            },
+            {
+              "command": "node coordination/secrets/transport/self-test-f028.mjs",
+              "expected": "synthetic signature gate still fails closed",
+              "observed": "19 pass; missing signature rejected when required; unsigned synthetic path still succeeds without the flag"
+            },
+            {
+              "command": "node coordination/secrets/transport/self-test-f015.mjs",
+              "expected": "synthetic same-repo fixtures still pass",
+              "observed": "15 pass"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "No authorized service-scope record.",
+            "No real sender enrollment.",
+            "No published envelope on the pin.",
+            "No live inject against the published laptop recipient."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No model inference ran. Cursor worker counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 28633,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-042 read-only check whether promoted inject consults pending scope01 or still requires a detached signature",
+            "evidence_source": "pinned origin/main bdae87e0, promoted transport sources, synthetic F-015/F-028 self-tests, and node --test",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Pending scope is not a service grant.",
+            "Unsigned synthetic inject remains available when --require-signature is omitted."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -11380,13 +11460,7 @@
           }
         }
       ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T00:13:12Z",
-        "heartbeat_at": "2026-12-25T00:13:12Z",
-        "base_sha": "bdae87e0a2d5ee7bb283095ebb1ca45a9c4e0b48"
-      }
+      "claim": null
     },
     {
       "id": "F-043",
