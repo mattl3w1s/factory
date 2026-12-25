@@ -7,7 +7,7 @@ Factory narrows attention, not authority. Keep minimal mode as the permanent con
 | Profile | Behavior |
 |---|---|
 | minimal | Native agent discovery, no task-specific hints or Factory context tools. |
-| graph | Lexical path hints. |
+| graph | Hints of up to 12 tracked paths, with no model calls: full tracked paths named in the prompt rank first, keeping their one-hop import neighbors as candidates; prompts with no recognized tracked path keep lexical path ranking. |
 | focused | Up to three matched seeds and direct import neighbors, capped at the configured focus limit (default eight). |
 | tools | Scoped-first deterministic context operations and a per-run expandable working set. |
 | projected | Separate materialized cognitive workspace; irrelevant files absent from routine native discovery. Full candidate stays intact. |
