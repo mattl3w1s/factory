@@ -20314,8 +20314,81 @@
         "Do not overlap F-067 docs/operator-quickstart.md or F-068 docs/usage.md. Do not change poll.mjs, queue.json, runtime, web, or protected paths. Allowed path is coordination/WORKER.md only.",
         "Verify the documented poll selector command against current origin/main. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "claimed",
-      "attempts": [],
+      "status": "submitted",
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T02:03:20Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T02:02:58Z",
+            "heartbeat_at": "2026-12-25T02:03:20Z",
+            "base_sha": "4bac17ad49af7d8b2fa8b4ef5cee8811b0487211"
+          },
+          "candidate": {
+            "branch": "cursor/f-070-worker-poll-large-queue-8ed0",
+            "base_sha": "4bac17ad49af7d8b2fa8b4ef5cee8811b0487211",
+            "head_sha": "10c683222b65d1de4a6b54a90cee685789361987",
+            "changed_paths": [
+              "coordination/WORKER.md"
+            ]
+          },
+          "summary": "coordination/WORKER.md now documents that promoted poll.mjs can read queue.json larger than 1 MiB, and keeps the idle no-inference rule. Documented poll selector self-test passed.",
+          "commands": [
+            {
+              "command": "node coordination/poll.mjs --self-test",
+              "expected": "documented selector command succeeds",
+              "observed": "7 checks passed"
+            },
+            {
+              "command": "evaluate promoted poll git() against origin/main queue.json",
+              "expected": "queue larger than 1 MiB is readable",
+              "observed": "1162291 trimmed bytes"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Live poll was not run while F-070 was claimed.",
+            "Quota not measured."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No model inference ran for this task. Cursor worker counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 22000,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-070 WORKER.md poll large-queue note",
+            "evidence_source": "claim base 4bac17a, promoted poll.mjs, and documented poll selector command",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Docs only.",
+            "Not promoted."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -20336,15 +20409,29 @@
             "evidence_source": "origin/main at cd6815874bcacb5b2c4bf557ab5dfe9ba0291c8a, coordinator note c-promote-f067-f068-refill-f069-f070.md; coordinator commit 5acea64a856d218f185289498257269934980656 was not fetchable",
             "uncertainty": "exact coordinator queue blob ec6cbf0a03b40269804943831cba5be305ec782b was unavailable; reconstruction follows the coordinator intended refill titles, dependencies, and allowed paths"
           }
+        },
+        {
+          "date": "2026-12-25T02:03:20Z",
+          "reason": "Submit F-070 WORKER.md poll large-queue note. F-002 left claimed. F-062 left blocked. No promotion.",
+          "reviewed_head": "10c683222b65d1de4a6b54a90cee685789361987",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-070 submission",
+            "evidence_source": "candidate 10c683222b65d1de4a6b54a90cee685789361987",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          }
         }
       ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T02:02:58Z",
-        "heartbeat_at": "2026-12-25T02:02:58Z",
-        "base_sha": "4bac17ad49af7d8b2fa8b4ef5cee8811b0487211"
-      }
+      "claim": null
     }
   ],
   "decisions": [
