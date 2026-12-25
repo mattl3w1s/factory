@@ -36568,15 +36568,104 @@
         "Do not change queue-audit.mjs, docs/queue-audit.md, poll.mjs, queue-summary.mjs, task-packet.mjs, README.md, docs/operator-quickstart.md, docs/context.md, coordination/WORKER.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work, review_ready F-103 context.mjs work, or review_ready F-104 evidence work.",
         "Verify the documented audit commands against current origin/main. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T03:58:12Z",
-        "heartbeat_at": "2026-12-25T03:58:12Z",
-        "base_sha": "7be9bda5204339e3b0598036dd1185bcfca95c06"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T03:58:58Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T03:58:12Z",
+            "heartbeat_at": "2026-12-25T03:58:58Z",
+            "base_sha": "7be9bda5204339e3b0598036dd1185bcfca95c06"
+          },
+          "candidate": {
+            "branch": "claude/f-105-usage-queue-audit-timestamps-8ed0",
+            "base_sha": "7be9bda5204339e3b0598036dd1185bcfca95c06",
+            "head_sha": "59489f1eff9f2d6988fa8af1dd5eecf53e0167a1",
+            "changed_paths": [
+              "docs/usage.md"
+            ]
+          },
+          "summary": "docs/usage.md Queue audit section now states that an active claim with a missing or invalid claimed_at or heartbeat_at is reported as invalid_claim_timestamp, lists the three calendar-impossible examples, and notes that findings do not change the exit status. Two lines added; existing fixture, command and poll notes unchanged.",
+          "commands": [
+            {
+              "command": "node docs/tools/queue-audit.mjs --self-test (at origin/main c546cb6)",
+              "expected": "pass",
+              "observed": "23 checks passed, exit 0"
+            },
+            {
+              "command": "node docs/tools/queue-audit.mjs --queue coordination/queue.json (at origin/main c546cb6)",
+              "expected": "documented command runs on the live queue",
+              "observed": "exit 0; 106 tasks; 0 errors, 0 warnings, 3 unknown (heartbeat_age_unknown)"
+            },
+            {
+              "command": "temporary synthetic queue fixtures through the CLI: claimed, reviewing, promoting x claimed_at, heartbeat_at x missing, non-ISO, 2026-02-30, 24:00, 2025-02-29, leap-day 2024-02-29 (not committed)",
+              "expected": "one invalid_claim_timestamp except for the leap day; exit 0",
+              "observed": "36 cases, no mismatches, no nonzero exit"
+            },
+            {
+              "command": "fixed-string checks for 8 required or preserved strings in docs/usage.md, base vs candidate",
+              "expected": "baseline lacks the 4 new strings; candidate has all 8",
+              "observed": "base 4/8, candidate 8/8"
+            },
+            {
+              "command": "git diff --check",
+              "expected": "clean",
+              "observed": "clean"
+            },
+            {
+              "command": "mise exec -- node --test (node v24.11.0, candidate worktree)",
+              "expected": "all pass",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Independent R review not yet done.",
+            "node --test was run on the candidate only, not separately on the base; the diff is documentation only.",
+            "Checks did not run in the Docker image from .factory/project.json.",
+            "No vendor integration tests run.",
+            "Subscription quota not measured."
+          ],
+          "usage": {
+            "input_tokens": 24,
+            "output_tokens": 9795,
+            "cache_read_tokens": 666652,
+            "cache_write_tokens": 66082,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Summed from this worker session transcript over 12 model responses, snapshot taken before the submission push; later responses are not included. Cost and quota consumption are not exposed."
+          },
+          "elapsed_ms": 46864,
+          "retries": 1,
+          "retry_note": "First claim command made no commit because origin/main had advanced (F-104 review claim); claim was rebuilt on the fresh head. elapsed_ms is claim to submission.",
+          "intervention_count": 0,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "468483f9-a629-407b-8875-799d985ba417",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "claude-sonnet-5-6",
+            "provider": "Anthropic",
+            "model_version": null,
+            "routing": "native Claude Code; plan-only wrapper --check reported first-party claude.ai, pro subscription, ready; this session's launch path was not observed",
+            "effort": "1.5",
+            "contribution": "F-105 claim, docs change, verification and submission",
+            "evidence_source": "candidate 59489f1eff9f2d6988fa8af1dd5eecf53e0167a1 on base 7be9bda5204339e3b0598036dd1185bcfca95c06; command output in this session",
+            "uncertainty": "Worker ID was assigned at launch and was also used by earlier sessions, including a different harness. Extra-usage disabled is operator-confirmed, not independently verified."
+          },
+          "limitations": [
+            "Documentation only.",
+            "Branch uses a claude/ prefix, unlike earlier cursor/ branches.",
+            "Do not promote from I."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
