@@ -58,6 +58,8 @@ node /path/to/context-cli.mjs read src/payment.ts --start 10 --lines 1 --column 
 
 See [docs/context.md](context.md) for the full operation list and the returned fields.
 
+Related-test discovery (`tests PATH` in the context CLI) returns candidates, not coverage, and reports `truncated` when its answer is known to be incomplete for either of two reasons, shown separately. `neighborhoodTruncated` means the bounded import neighborhood is incomplete: it stopped at 100 neighboring files within the requested depth, so tests past that point were not ranked from imports. `limitTruncated` means the ranked list was clipped to the result `--limit`. Raising `--limit` can clear `limitTruncated` but does not lift the neighborhood cap. A `false` value does not mean every relevant test was found. See [docs/context.md](context.md) for the full operation list.
+
 For stronger context narrowing, select **Projected workspace** or run with `--context projected --focus-limit 3`. The native agent starts in a separate materialized file view. Use context expand to reveal more and context check to execute configured checks against the synchronized full candidate. See [context](context.md) for limitations. The default remains the unrestricted minimal profile.
 
 ## Optional task packet
