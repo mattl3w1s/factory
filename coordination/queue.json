@@ -9696,7 +9696,7 @@
       "priority": 32,
       "title": "Add pending synthetic-only opaque service-scope label",
       "kind": "code",
-      "status": "reviewed",
+      "status": "promotion_ready",
       "depends_on": [
         "F-035"
       ],
@@ -9924,6 +9924,26 @@
         {
           "date": "2026-12-24T23:59:14Z",
           "reason": "R-laptop-d1a93f6a independently reviewed F-036 candidate 88fd7069e79d8650a95786d2638d25955aa87874. Verdict approve. Pending synthetic-only scope label; not a service grant; no promotion. Recipient trust not approved."
+        },
+        {
+          "date": "2026-12-25T00:01:44Z",
+          "reason": "Authorize promotion of independently reviewed F-036 candidate 88fd7069e79d8650a95786d2638d25955aa87874. Task kind is code; allowed paths stay under coordination/secrets/scopes/. R-laptop-d1a93f6a approved the pending synthetic-only label and README, confirmed registry blob unchanged, envelopes absent, and node --test 26/26. Current origin/main still lacks the scopes directory. Ordinary scoped public metadata; no protected paths. Promotion publishes pending metadata only. It does not authorize the scope, approve recipient trust, enroll a sender, or authorize real secrets. R must still integrate from fresh main with preserved checks and non-force push.",
+          "reviewed_head": "88fd7069e79d8650a95786d2638d25955aa87874",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "laptop queue-only push of coordinator-verified F-037 completion, F-036 promotion_ready, and F-038/F-039 ready refill after cloud GitHub write failed",
+            "evidence_source": "origin/main queue, pinned reviewed F-036/F-037 SHAs, independent laptop R reviews, and coordinator intended queue change; coordinator commit f6be20f was not fetchable",
+            "uncertainty": "exact coordinator queue blob 58f2b05 was unavailable; reconstruction follows the coordinator intended status changes, refill titles, dependencies, and acceptance"
+          }
         }
       ],
       "claim": null
@@ -9933,7 +9953,7 @@
       "priority": 33,
       "title": "Read-only queue-summary of current dispatch usage completeness",
       "kind": "report",
-      "status": "reviewed",
+      "status": "complete",
       "depends_on": [
         "F-029"
       ],
@@ -10159,6 +10179,112 @@
         {
           "date": "2026-12-24T23:59:37Z",
           "reason": "R-laptop-d1a93f6a independently reviewed F-037 candidate bb307a6200a466b29ada3a946b2effa57defa4c2. Verdict approve. Report-only queue-summary measurement; no promotion."
+        },
+        {
+          "date": "2026-12-25T00:01:44Z",
+          "reason": "Accept independently reviewed F-037 report at bb307a6200a466b29ada3a946b2effa57defa4c2. R-laptop-d1a93f6a approved the report-only queue-summary measurement and reproduced 37 tasks, 36 unknown attempts, 1 partial attempt, and no complete usage records without treating missing usage as zero. Completing the report does not authorize dashboard, queue, adapter, test, or policy changes. No promotion.",
+          "reviewed_head": "bb307a6200a466b29ada3a946b2effa57defa4c2",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "laptop queue-only push of coordinator-verified F-037 completion, F-036 promotion_ready, and F-038/F-039 ready refill after cloud GitHub write failed",
+            "evidence_source": "origin/main queue, pinned reviewed F-036/F-037 SHAs, independent laptop R reviews, and coordinator intended queue change; coordinator commit f6be20f was not fetchable",
+            "uncertainty": "exact coordinator queue blob 58f2b05 was unavailable; reconstruction follows the coordinator intended status changes, refill titles, dependencies, and acceptance"
+          }
+        }
+      ],
+      "claim": null
+    },
+    {
+      "id": "F-038",
+      "priority": 34,
+      "title": "Read-only remaining real-secret gates after reviewed F-036 pending scope label",
+      "kind": "report",
+      "status": "ready",
+      "depends_on": [
+        "F-037"
+      ],
+      "allowed_paths": [
+        "docs/agent-evidence/F-038.md"
+      ],
+      "acceptance": [
+        "Pin current origin/main and the independently reviewed F-036 candidate 88fd7069e79d8650a95786d2638d25955aa87874. Record which real-secret gates remain after the reviewed pending scope label: verified recipient, independently verified same-repo transport, authenticated sender/manifest provenance, and authorized service scope. Treat pending scope01 as public metadata, not a service grant.",
+        "Do not encrypt real credentials, publish envelopes, enroll a real sender, modify the recipient registry, change transport, or authorize the pending scope. Do not approve recipient trust. Do not treat F-036 as promoted unless origin/main already contains the reviewed candidate.",
+        "Propose the smallest later synthetic or documentation follow-up that does not require real secrets. Run node --test only as baseline observation.",
+        "Record sanitized findings, missing evidence and provenance in the allowed report path only."
+      ],
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-25T00:01:44Z",
+          "reason": "Refill ready I work from F-036 review: pending scope label is reviewed but remaining real-secret gates still need a pin. Report only; no secrets, registry, transport, or scope authorization.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "laptop queue-only push of coordinator-verified F-037 completion, F-036 promotion_ready, and F-038/F-039 ready refill after cloud GitHub write failed",
+            "evidence_source": "origin/main queue, pinned reviewed F-036/F-037 SHAs, independent laptop R reviews, and coordinator intended queue change; coordinator commit f6be20f was not fetchable",
+            "uncertainty": "exact coordinator queue blob 58f2b05 was unavailable; reconstruction follows the coordinator intended status changes, refill titles, dependencies, and acceptance"
+          }
+        }
+      ],
+      "claim": null
+    },
+    {
+      "id": "F-039",
+      "priority": 35,
+      "title": "Offline measurement of context-cli search versus files for graph-omitted queue.json",
+      "kind": "report",
+      "status": "ready",
+      "depends_on": [
+        "F-037"
+      ],
+      "allowed_paths": [
+        "docs/agent-evidence/F-039.md"
+      ],
+      "acceptance": [
+        "Pin current origin/main. Using existing context-cli operations only, measure whether search can locate tracked coordination/queue.json that the graph index omits, compared with files --all. Record wall time, result counts and any exposed usage. Unknown usage is null.",
+        "Do not start live model inference, do not modify context, graph, tests, policy, dashboard, or queue, and do not claim a quality or quota gain without a comparator. Do not overlap claimed F-002 dashboard work.",
+        "Keep unrestricted file listing as the control. Run node --test only as baseline observation.",
+        "Record sanitized commands, results, missing evidence and provenance in the allowed report path only."
+      ],
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-25T00:01:44Z",
+          "reason": "Refill ready I work from F-037 review: measure whether context-cli search can locate graph-omitted coordination/queue.json. Report only; no context or graph edits.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "laptop queue-only push of coordinator-verified F-037 completion, F-036 promotion_ready, and F-038/F-039 ready refill after cloud GitHub write failed",
+            "evidence_source": "origin/main queue, pinned reviewed F-036/F-037 SHAs, independent laptop R reviews, and coordinator intended queue change; coordinator commit f6be20f was not fetchable",
+            "uncertainty": "exact coordinator queue blob 58f2b05 was unavailable; reconstruction follows the coordinator intended status changes, refill titles, dependencies, and acceptance"
+          }
         }
       ],
       "claim": null
@@ -10877,6 +11003,25 @@
         "contribution": "laptop queue-only push of coordinator-verified F-036/F-037 review_ready release",
         "evidence_source": "origin/main at 27b037f06ddd7217133e96a86ecf94c2766b0d5e and submitted F-036/F-037 candidate SHAs",
         "uncertainty": "cloud coordinator verification is reported by the assignment; this worker rechecked candidate SHAs and candidate diffs"
+      }
+    },
+    {
+      "date": "2026-12-25T00:01:44Z",
+      "decision": "Accept reviewed report F-037 as a complete evidence-only deliverable pinned to independently approved SHA bb307a6200a466b29ada3a946b2effa57defa4c2. Set F-036 promotion_ready for exact independently approved candidate 88fd7069e79d8650a95786d2638d25955aa87874; R still performs integration. Pending scope is not a service grant. Do not modify recipient registry. Preserve F-002 claim. Refill ready I tasks F-038 remaining real-secret gates and F-039 context-cli search measurement. No secrets.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push of coordinator-verified F-037 completion, F-036 promotion_ready, and F-038/F-039 ready refill after cloud GitHub write failed",
+        "evidence_source": "origin/main queue, pinned reviewed F-036/F-037 SHAs, independent laptop R reviews, and coordinator intended queue change; coordinator commit f6be20f was not fetchable",
+        "uncertainty": "exact coordinator queue blob 58f2b05 was unavailable; reconstruction follows the coordinator intended status changes, refill titles, dependencies, and acceptance"
       }
     }
   ]
