@@ -42586,7 +42586,7 @@
         "Do not change src/context.mjs, src/context-cli.mjs, src/cli.mjs, extensions/context.ts, docs/context.md, docs/usage.md, coordination/WORKER.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work, review_ready F-115 docs/context.md work, or ready F-116 docs/usage.md work.",
         "Verify the documented factory_context column behavior against current origin/main with a temporary fixture or equivalent deterministic check. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "submitted",
+      "status": "review_ready",
       "claim": null,
       "attempts": [
         {
@@ -42701,6 +42701,26 @@
             "evidence_source": "fresh origin/main at f39c33ba470192d153d089ad138e0fad161cb613, coordinator note c-release-f115-refill-f117.md; did not reuse cloud commit 80a784769b3fd0e0106523cdf77f0d8fd4652cf7",
             "uncertainty": "exact coordinator queue blob e2391070261879050da7b6f26f902b55b391861b was unavailable; reconstruction follows the full coordinator records"
           }
+        },
+        {
+          "date": "2026-12-25T06:04:24Z",
+          "reason": "Release F-117 from submitted to review_ready at 50abf2335a8e4553c048546cf3fd71385f8aa34c. Diff limited to README.md. Attempts preserved. Independent review required. No promotion.",
+          "reviewed_head": "50abf2335a8e4553c048546cf3fd71385f8aa34c",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+            "evidence_source": "fresh origin/main at 0c6e4f6ba36d255d790c9be9b565aa8db9426f20, coordinator note c-release-f117-f118-refill-f121-f122.md; did not reuse parent 2e966454a03b5daa203275024160edf31692445c, commit 22519159a5419132ba10d37af31448b1397fa994, or cloud commit d74745c29632b971b49a5a86ac6cef6545976894",
+            "uncertainty": "exact coordinator queue blob fc6c2ed929f6c6aa43155122652ce153a06aede6 was unavailable; reconstruction follows the full coordinator records"
+          }
         }
       ]
     },
@@ -42720,7 +42740,7 @@
         "Do not change src/context.mjs, src/context-cli.mjs, src/cli.mjs, extensions/context.ts, docs/context.md, docs/usage.md, README.md, coordination/WORKER.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work, review_ready F-116 docs/usage.md work, or ready F-117 README.md work.",
         "Verify the documented CLI --column behavior against current origin/main with a temporary fixture or equivalent deterministic check. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "submitted",
+      "status": "review_ready",
       "claim": null,
       "attempts": [
         {
@@ -42829,6 +42849,26 @@
             "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
             "evidence_source": "fresh origin/main at ac9d71db60676e2a11f574023b8fa11b96898f57, coordinator note c-release-f116-refill-f118.md; did not reuse cloud commit 9443e93ade4c9d00e89c545612e3c8d4f2b78818",
             "uncertainty": "exact coordinator queue blob 97dce170cf3dffbe00b8b65aa432d05f42faf2c8 was unavailable; reconstruction follows the full coordinator records"
+          }
+        },
+        {
+          "date": "2026-12-25T06:04:24Z",
+          "reason": "Release F-118 from submitted to review_ready at 201328a7c0cd1c270fa00266db2e6c0abda0fcf5. Diff limited to docs/operator-quickstart.md. Attempts preserved. Independent review required. No promotion.",
+          "reviewed_head": "201328a7c0cd1c270fa00266db2e6c0abda0fcf5",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+            "evidence_source": "fresh origin/main at 0c6e4f6ba36d255d790c9be9b565aa8db9426f20, coordinator note c-release-f117-f118-refill-f121-f122.md; did not reuse parent 2e966454a03b5daa203275024160edf31692445c, commit 22519159a5419132ba10d37af31448b1397fa994, or cloud commit d74745c29632b971b49a5a86ac6cef6545976894",
+            "uncertainty": "exact coordinator queue blob fc6c2ed929f6c6aa43155122652ce153a06aede6 was unavailable; reconstruction follows the full coordinator records"
           }
         }
       ]
@@ -43801,6 +43841,90 @@
           "F-117 and F-118 were not claimed or reviewed."
         ]
       }
+    },
+    {
+      "id": "F-121",
+      "title": "Document the promoted compound identifier path hints in docs/context.md",
+      "kind": "code",
+      "priority": 24,
+      "depends_on": [
+        "F-120"
+      ],
+      "allowed_paths": [
+        "docs/context.md"
+      ],
+      "acceptance": [
+        "Update docs/context.md to document that promoted graph and focused path hints also match camelCase, PascalCase, acronym, and underscore compound identifier parts, while existing exact/full-path and original whole-word lexical matches remain first. Keep the existing profile table structure, tools-profile notes, read/column notes, graph resolution notes, match-centered snippet notes, context-relevance fixture commands, and the local and nonlocal evaluation instruction.",
+        "Do not change src/graph.mjs, src/context.mjs, src/context-cli.mjs, src/cli.mjs, extensions/context.ts, README.md, docs/usage.md, docs/operator-quickstart.md, coordination/WORKER.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work, review_ready F-117 README.md work, or review_ready F-118 docs/operator-quickstart.md work.",
+        "Verify the documented compound-hint behavior against current origin/main with a temporary fixture or equivalent deterministic check. Run node --test as baseline observation. Independent review required. Do not promote from I."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-25T06:04:24Z",
+          "reason": "Refill ready I work: document the promoted compound identifier path hints in docs/context.md. Depends on complete F-120. Leave F-062 blocked. Do not claim in this step.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+            "evidence_source": "fresh origin/main at 0c6e4f6ba36d255d790c9be9b565aa8db9426f20, coordinator note c-release-f117-f118-refill-f121-f122.md; did not reuse parent 2e966454a03b5daa203275024160edf31692445c, commit 22519159a5419132ba10d37af31448b1397fa994, or cloud commit d74745c29632b971b49a5a86ac6cef6545976894",
+            "uncertainty": "exact coordinator queue blob fc6c2ed929f6c6aa43155122652ce153a06aede6 was unavailable; reconstruction follows the full coordinator records"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-122",
+      "title": "Document the promoted compound identifier path hints in docs/usage.md",
+      "kind": "code",
+      "priority": 25,
+      "depends_on": [
+        "F-120"
+      ],
+      "allowed_paths": [
+        "docs/usage.md"
+      ],
+      "acceptance": [
+        "Update docs/usage.md to document that promoted graph and focused path hints also match camelCase, PascalCase, acronym, and underscore compound identifier parts, while existing exact/full-path and original whole-word lexical matches remain first. Keep the existing tools-profile note, context CLI --column note, queue-audit notes, queue-summary notes, and context-relevance fixture commands. Point to docs/context.md for the full operation list.",
+        "Do not change src/graph.mjs, src/context.mjs, src/context-cli.mjs, src/cli.mjs, extensions/context.ts, README.md, docs/context.md, docs/operator-quickstart.md, coordination/WORKER.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work, review_ready F-117 README.md work, review_ready F-118 docs/operator-quickstart.md work, or ready F-121 docs/context.md work.",
+        "Verify the documented compound-hint behavior against current origin/main with a temporary fixture or equivalent deterministic check. Run node --test as baseline observation. Independent review required. Do not promote from I."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-25T06:04:24Z",
+          "reason": "Refill ready I work: document the promoted compound identifier path hints in docs/usage.md. Depends on complete F-120. Leave F-062 blocked. Do not claim in this step.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+            "evidence_source": "fresh origin/main at 0c6e4f6ba36d255d790c9be9b565aa8db9426f20, coordinator note c-release-f117-f118-refill-f121-f122.md; did not reuse parent 2e966454a03b5daa203275024160edf31692445c, commit 22519159a5419132ba10d37af31448b1397fa994, or cloud commit d74745c29632b971b49a5a86ac6cef6545976894",
+            "uncertainty": "exact coordinator queue blob fc6c2ed929f6c6aa43155122652ce153a06aede6 was unavailable; reconstruction follows the full coordinator records"
+          }
+        }
+      ]
     }
   ],
   "decisions": [
