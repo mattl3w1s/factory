@@ -177,6 +177,61 @@ function addCacheAliases(diagnostic, role, task, rec) {
   }
 }
 
+// Opt-in window over recorded snapshots, filtered by each record's own timestamp.
+const WINDOW_TIMESTAMPS = { attempts: 'submitted_at', reviews: 'reviewed_at', promotions: 'promoted_at' };
+
+// Stricter than parseUtc: Date.parse rolls 02-30 or 24:00 into the next day.
+function parseWindowUtc(value) {
+  const ms = parseUtc(value);
+  return ms != null && new Date(ms).toISOString().slice(0, 19) === value.slice(0, 19) ? ms : null;
+}
+
+function windowError(code) {
+  return Object.assign(new Error(code), { code });
+}
+
+function emptyWindow({ since, asOf }) {
+  if (since == null || asOf == null) throw windowError('window_requires_since_and_as_of');
+  const sinceMs = parseWindowUtc(since);
+  const asOfMs = parseWindowUtc(asOf);
+  if (sinceMs == null || asOfMs == null) throw windowError('invalid_window_timestamp');
+  if (sinceMs > asOfMs) throw windowError('reversed_window');
+  const totals = {
+    ...emptyTokenTotals(),
+    scope: 'records whose own timestamp is inside [since, as_of], both ends inclusive',
+    since,
+    as_of: asOf,
+    timestamp_fields: WINDOW_TIMESTAMPS,
+    excluded: Object.fromEntries(ROLES.map(role =>
+      [role, { outside_window: 0, missing_timestamp: 0, invalid_timestamp: 0 }])),
+    notes: [
+      'each snapshot is selected by when it was recorded; its tokens may have been used before the window',
+      'snapshots are not whole sessions, billed cost, quota or consumption during the window',
+      'sum is null when nothing was measured; unknown records are not zero',
+      'noncanonical cache keys are never added to these sums; in-window values are in this object\'s cache_alias_diagnostic, omitted when none'
+    ]
+  };
+  return { sinceMs, asOfMs, totals, aliases: emptyAliasDiagnostic() };
+}
+
+function addWindowRecord(window, role, task, rec) {
+  const value = rec?.[WINDOW_TIMESTAMPS[role]];
+  const excluded = window.totals.excluded[role];
+  if (value == null) {
+    excluded.missing_timestamp++;
+    return;
+  }
+  const ms = parseWindowUtc(value);
+  if (ms == null) excluded.invalid_timestamp++;
+  else if (!inWindow(ms, window.sinceMs, window.asOfMs)) excluded.outside_window++;
+  else {
+    addTokens(window.totals, role, task, rec);
+    addCacheAliases(window.aliases, role, task, rec);
+  }
+}
+
+const hasAliasCells = diagnostic => ROLES.some(role => Object.keys(diagnostic[role]).length);
+
 const VALID_STATUS = new Set([
   'blocked', 'ready', 'claimed', 'submitted', 'review_ready', 'reviewing',
   'reviewed', 'promotion_ready', 'promoting', 'promoted', 'complete', 'awaiting_approval'
@@ -347,9 +402,13 @@ export function summarizeQueue(queue, options = {}) {
   const promotions = emptyBucket();
   const tokens = options.tokenTotals ? emptyTokenTotals() : null;
   const aliases = tokens ? emptyAliasDiagnostic() : null;
+  const window = options.windowTokenTotals ? emptyWindow(options) : null;
   const addUsage = (role, task, rec) => {
-    addTokens(tokens, role, task, rec);
-    addCacheAliases(aliases, role, task, rec);
+    if (tokens) {
+      addTokens(tokens, role, task, rec);
+      addCacheAliases(aliases, role, task, rec);
+    }
+    if (window) addWindowRecord(window, role, task, rec);
   };
   for (const task of tasks) {
     if (!task || typeof task !== 'object') continue;
@@ -359,15 +418,15 @@ export function summarizeQueue(queue, options = {}) {
     if (id) task_ids.push(id);
     for (const rec of task.attempts || []) {
       addRecord(attempts, 'attempt', rec);
-      if (tokens) addUsage('attempts', task, rec);
+      addUsage('attempts', task, rec);
     }
     for (const rec of task.reviews || []) {
       addRecord(reviews, 'review', rec);
-      if (tokens) addUsage('reviews', task, rec);
+      addUsage('reviews', task, rec);
     }
     if (task.promotion) {
       addRecord(promotions, 'promotion', task.promotion);
-      if (tokens) addUsage('promotions', task, task.promotion);
+      addUsage('promotions', task, task.promotion);
     }
   }
   const summary = {
@@ -386,7 +445,11 @@ export function summarizeQueue(queue, options = {}) {
   };
   if (options.asOf) summary.delivery = summarizeDelivery(queue, options);
   if (tokens) summary.token_totals = tokens;
-  if (aliases && ROLES.some(role => Object.keys(aliases[role]).length)) summary.cache_alias_diagnostic = aliases;
+  if (aliases && hasAliasCells(aliases)) summary.cache_alias_diagnostic = aliases;
+  if (window) {
+    if (hasAliasCells(window.aliases)) window.totals.cache_alias_diagnostic = window.aliases;
+    summary.window_token_totals = window.totals;
+  }
   return boundSummary(summary);
 }
 
@@ -503,6 +566,121 @@ function selfTest() {
   console.log('queue-summary token self-test: 10 checks passed');
   cacheAliasSelfTest();
   console.log('queue-summary cache alias self-test passed');
+  windowSelfTest();
+  console.log('queue-summary window token self-test passed');
+}
+
+// Frozen F-139 comparator: since = 01:00, as-of = 02:00.
+function windowSelfTest() {
+  const since = '2026-12-25T01:00:00Z';
+  const asOf = '2026-12-25T02:00:00Z';
+  const options = { asOf, since, windowTokenTotals: true };
+  const tokens = n => ({
+    input_tokens: n, output_tokens: 0, cache_read_tokens: null,
+    explanation: 'private /Users/secret'
+  });
+  const at = (field, time, usage, path = 'docs/tools/x.mjs') =>
+    ({ [field]: time, worker_id: 'SECRET_WORKER', candidate: { head_sha: 'abcdef1', changed_paths: [path] }, usage });
+  const inside = ['2026-12-25T01:00:00Z', '2026-12-25T01:30:00.500Z', '2026-12-25T02:00:00Z'];
+  const outside = ['2026-12-25T00:59:59.999Z', '2026-12-25T02:00:00.001Z'];
+  const invalid = ['yesterday', '', 0, '2026-12-25T01:30:00+00:00', '2026-12-25T01:30Z',
+    '2026-12-24T24:00:00Z', '2026-11-31T01:30:00Z'];
+  const rows = field => [
+    ...inside.map((time, i) => at(field, time, tokens(10 ** i))),
+    ...outside.map(time => at(field, time, tokens(5000))),
+    ...invalid.map(time => at(field, time, tokens(5000))),
+    at(field, null, tokens(5000)),
+    { usage: tokens(5000) },
+    null
+  ];
+  const promotion = (time, usage) => ({ promoted_at: time, integrated_sha: 'abcdef2', paths: ['docs/a.md'], usage });
+  const queue = {
+    tasks: [
+      { id: 'T-a', kind: 'code', status: 'reviewed', attempts: rows('submitted_at'), reviews: rows('reviewed_at') },
+      ...[...inside, ...outside, ...invalid, null].map((time, i) =>
+        ({ id: 'T-p' + i, kind: 'code', status: 'complete', promotion: promotion(time, tokens(2)) }))
+    ]
+  };
+  const before = JSON.stringify(queue);
+  const out = summarizeQueue(queue, options);
+  const w = out.window_token_totals;
+  const field = (known, unknown, sum) => ({ known, unknown, sum });
+
+  // boundaries are inclusive for each timestamp field; retries each count once
+  for (const role of ['attempts', 'reviews']) {
+    assert.deepEqual(w[role].code_tool, {
+      records: 3, input_tokens: field(3, 0, 111), output_tokens: field(3, 0, 0),
+      cache_read_tokens: field(0, 3, null), cache_write_tokens: field(0, 3, null)
+    });
+    assert.deepEqual(w.excluded[role], { outside_window: 2, missing_timestamp: 3, invalid_timestamp: 7 });
+  }
+  assert.deepEqual(w.promotions.docs_only.input_tokens, field(3, 0, 6));
+  assert.deepEqual(w.excluded.promotions, { outside_window: 2, missing_timestamp: 1, invalid_timestamp: 7 });
+  // every record is either counted or excluded
+  for (const role of ROLES) {
+    const counted = CATEGORIES.reduce((n, c) => n + w[role][c].records, 0);
+    assert.equal(counted + Object.values(w.excluded[role]).reduce((a, b) => a + b, 0), out[role].records);
+  }
+  // a timestamp field belonging to another role does not count
+  const wrong = summarizeQueue({ tasks: [{ id: 'T-w', attempts: [{ reviewed_at: since }],
+    reviews: [{ submitted_at: since }], promotion: { reviewed_at: since } }] }, options).window_token_totals;
+  for (const role of ROLES) assert.equal(wrong.excluded[role].missing_timestamp, 1);
+
+  // mixed categories and invalid token values
+  const one = usage => at('submitted_at', since, usage);
+  const mixed = summarizeQueue({ tasks: [
+    { id: 'T-r', kind: 'report', attempts: [one(tokens(7))] },
+    { id: 'T-c', kind: 'code', attempts: [
+      at('submitted_at', since, tokens(1), 'README.md'),
+      at('submitted_at', since, tokens(3), 'coordination/WORKER.md'),
+      one({ input_tokens: -1, output_tokens: 1.5, cache_read_tokens: '7', cache_write_tokens: 0 }),
+      one(null)
+    ] }
+  ] }, options).window_token_totals.attempts;
+  assert.equal(mixed.report.input_tokens.sum, 7);
+  assert.equal(mixed.docs_only.input_tokens.sum, 1);
+  assert.equal(mixed.unknown_mixed.input_tokens.sum, 3);
+  assert.deepEqual(mixed.code_tool.input_tokens, field(0, 2, null));
+  assert.deepEqual(mixed.code_tool.output_tokens, field(0, 2, null));
+  assert.deepEqual(mixed.code_tool.cache_read_tokens, field(0, 2, null));
+  assert.deepEqual(mixed.code_tool.cache_write_tokens, field(1, 1, 0));
+
+  // aliases are windowed, reported apart and never added
+  const alias = time => at('submitted_at', time, { cache_read_input_tokens: 9 });
+  const aliased = summarizeQueue({ tasks: [{ id: 'T-c', kind: 'code', attempts: [alias(since), alias(outside[0])] }] },
+    { ...options, tokenTotals: true });
+  assert.equal(aliased.window_token_totals.cache_alias_diagnostic.attempts.code_tool.cache_read_input_tokens.sum, 9);
+  assert.equal(aliased.cache_alias_diagnostic.attempts.code_tool.cache_read_input_tokens.sum, 18);
+  assert.equal(aliased.window_token_totals.attempts.code_tool.cache_read_tokens.sum, null);
+  assert.equal('cache_alias_diagnostic' in w, false);
+
+  // interval validation; a single instant is allowed
+  const bad = (change, code) =>
+    assert.throws(() => summarizeQueue(queue, { ...options, ...change }), { code });
+  bad({ since: asOf, asOf: since }, 'reversed_window');
+  bad({ since: undefined }, 'window_requires_since_and_as_of');
+  bad({ asOf: undefined }, 'window_requires_since_and_as_of');
+  bad({ since: 'yesterday' }, 'invalid_window_timestamp');
+  bad({ asOf: '2026-11-31T00:00:00Z' }, 'invalid_window_timestamp');
+  assert.equal(summarizeQueue(queue, { ...options, asOf: since }).window_token_totals.attempts.code_tool.records, 1);
+
+  // opt-in only: other output, including all-time totals, is unchanged; input is not mutated
+  const all = { asOf, since, tokenTotals: true };
+  const { window_token_totals, ...rest } = summarizeQueue(queue, { ...all, windowTokenTotals: true });
+  assert.equal(JSON.stringify(rest), JSON.stringify(summarizeQueue(queue, all)));
+  assert.deepEqual(window_token_totals, w);
+  assert.equal(JSON.stringify(queue), before);
+  // no record ids, identities, explanations or paths
+  assert.doesNotMatch(JSON.stringify(w), /SECRET|private|\/Users|docs\/|abcdef|T-a|T-p/);
+
+  // bounded on large queues with aliases in every cell
+  const large = { tasks: Array.from({ length: 5000 }, (_, i) => ({
+    id: 'T-' + i, kind: 'code', status: 'complete',
+    attempts: [at('submitted_at', since, { input_tokens: 1, cache_read_input_tokens: 1 })]
+  })) };
+  const bounded = summarizeQueue(large, { ...options, tokenTotals: true });
+  assert.equal(bounded.window_token_totals.attempts.code_tool.input_tokens.sum, 5000);
+  assert.ok(Buffer.byteLength(emitSummary(bounded) + '\n') <= MAX_OUTPUT_BYTES);
 }
 
 function tokenSelfTest() {
@@ -772,6 +950,7 @@ function main() {
       'as-of': { type: 'string' },
       since: { type: 'string' },
       'token-totals': { type: 'boolean' },
+      'window-token-totals': { type: 'boolean' },
       'self-test': { type: 'boolean' }
     }
   });
@@ -790,6 +969,7 @@ function main() {
   const queue = JSON.parse(readFileSync(values.queue, 'utf8'));
   const options = values['as-of'] ? { asOf: values['as-of'], since: values.since } : {};
   if (values['token-totals']) options.tokenTotals = true;
+  if (values['window-token-totals']) options.windowTokenTotals = true;
   let pretty;
   try {
     pretty = emitSummary(summarizeQueue(queue, options));
