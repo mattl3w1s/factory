@@ -33541,7 +33541,7 @@
         "Do not change poll.mjs, task-packet.mjs, queue-summary.mjs, docs/usage.md, docs/context.md, docs/operator-quickstart.md, README.md, coordination/WORKER.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work, promotion_ready F-096 usage.md work, or promotion_ready F-097 context.md work.",
         "Freeze synthetic checks for calendar-impossible timestamps, valid timestamps, missing timestamps, and stale heartbeat. Run node docs/tools/queue-audit.mjs --self-test and node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "reviewing",
+      "status": "reviewed",
       "attempts": [
         {
           "attempt": 1,
@@ -33627,7 +33627,114 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T03:35:11Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T03:34:28Z",
+            "heartbeat_at": "2026-12-25T03:35:11Z",
+            "base_sha": "c28440277a7778c5da1830ea7159ad023be81bee"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-098-queue-audit-calendar-timestamps-8ed0",
+            "base_sha": "d15c1cef15c3b03ec295ebfb8d6181ee5b21d557",
+            "head_sha": "244852799ec134f7ef52ae347a3890d98b86c8fe",
+            "changed_paths": [
+              "docs/tools/queue-audit.mjs",
+              "docs/queue-audit.md"
+            ]
+          },
+          "summary": "Independent review approves F-098. Candidate 2448527 changes only docs/tools/queue-audit.mjs and docs/queue-audit.md. parseUtc now rejects UTC-shaped timestamps that Date.parse rolls over, including 2026-02-30T00:00:00Z, 2026-12-25T24:00:00Z, and 2025-02-29T00:00:00Z, and reports them as invalid_claim_timestamp. Valid timestamps, leap-day 2024-02-29T00:00:00Z, millisecond timestamps, missing or malformed timestamp errors, and the stale-heartbeat warning remain. Docs match. Self-test 23/23. Live audit of the current queue had 0 errors. Claude plan-only inspection recommended approve after reading the candidate; independent R checks ran the documented commands. node --test 26/26. Not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent probes: Date.parse still rolls 2026-02-30T00:00:00Z, 2026-12-25T24:00:00Z, 2025-02-29T00:00:00Z, and 2026-04-31T00:00:00Z, but candidate parseUtc returns null. Fixtures with those values in claimed_at or heartbeat_at report invalid_claim_timestamp. Leap day, millis, missing claimed_at, yesterday, and a stale heartbeat with --as-of remain as required. A calendar-impossible heartbeat with --as-of is invalid_claim_timestamp, not stale_heartbeat."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Diff is limited to the two allowed paths from base d15c1ce. Current origin/main still has audit blob a16a5c7 and docs blob cffba11, matching the candidate base. Live audit of the 1910383-byte origin queue: 0 errors, claim_action and promotion_decision null, queue hash unchanged. Unrelated poll, packet, summary, usage, context, quickstart, README, and WORKER blobs are unchanged on the candidate."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "New self-test loop puts impossible timestamps only in claimed_at; independent fixtures covered heartbeat_at. parseUtc is also used for --as-of, so a calendar-impossible as-of now fails closed; that is outside the frozen claim checks. Candidate context.md remains the pre-F-097 blob because this commit does not include later main promotions. Claude could not run node commands. F-062 remains blocked. F-002 claim was not stolen."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status d15c1ce..2448527",
+              "expected": "only docs/tools/queue-audit.mjs and docs/queue-audit.md",
+              "observed": "M docs/queue-audit.md; M docs/tools/queue-audit.mjs"
+            },
+            {
+              "command": "node docs/tools/queue-audit.mjs --self-test",
+              "expected": "calendar fail-closed self-test succeeds",
+              "observed": "23 checks passed"
+            },
+            {
+              "command": "independent parseUtc and audit fixtures for calendar-impossible timestamps, leap day, millis, missing timestamps, malformed timestamps, stale heartbeat, and calendar-impossible heartbeat with --as-of",
+              "expected": "impossible timestamps invalid_claim_timestamp; valid timestamps, missing/malformed errors, and stale warning preserved",
+              "observed": "impossible dates and hour 24 fail closed; leap day and millis remain valid; missing/malformed remain errors; stale heartbeat remains a warning"
+            },
+            {
+              "command": "node docs/tools/queue-audit.mjs --queue <current origin/main queue>",
+              "expected": "read-only live audit",
+              "observed": "1910383 bytes; 0 errors; claim_action and promotion_decision null; queue hash unchanged"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-098 inspection",
+              "expected": "Claude reviews local candidate without git network",
+              "observed": "Claude recommended approve after reading the candidate; node commands required approval and were not counted as a candidate defect"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Claude could not run the self-test or independent fixtures because node commands required approval.",
+            "Quota not measured."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude plan-only preflight reported first-party claude.ai Pro and Sonnet. Token usage and quota coverage were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 150000,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+            "harness_version": null,
+            "model": "sonnet",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, plan-only",
+            "effort": null,
+            "contribution": "independent F-098 queue-audit calendar-impossible timestamp review",
+            "evidence_source": "pinned candidate 2448527, independent timestamp fixtures, current-queue audit, Claude local inspection, and node --test",
+            "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+          },
+          "limitations": [
+            "Code candidate; not promoted.",
+            "Does not review or release F-062.",
+            "Does not overlap claimed F-002 web work."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-25T03:28:41Z",
@@ -33727,15 +33834,29 @@
             "evidence_source": "fresh origin/main c28440277a7778c5da1830ea7159ad023be81bee",
             "uncertainty": null
           }
+        },
+        {
+          "date": "2026-12-25T03:35:11Z",
+          "reason": "Record F-098 independent review approval of candidate 244852799ec134f7ef52ae347a3890d98b86c8fe. Leave F-062 blocked. Do not steal F-002.",
+          "reviewed_head": "244852799ec134f7ef52ae347a3890d98b86c8fe",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-098 review record",
+            "evidence_source": "fresh origin/main 7b657960edea0c51965d53c3faf25524da02d913",
+            "uncertainty": null
+          }
         }
       ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T03:34:28Z",
-        "heartbeat_at": "2026-12-25T03:34:28Z",
-        "base_sha": "c28440277a7778c5da1830ea7159ad023be81bee"
-      }
+      "claim": null
     },
     {
       "id": "F-099",
@@ -35586,7 +35707,7 @@
     },
     {
       "date": "2026-12-25T03:35:06.372Z",
-      "decision": "F-099 blocked; F-102 ready; F-103 ready. Independently inspected exact candidate/integration blobs and main ancestry for F-083, F-085, F-087–F-097; prior completions retained (F-091/F-093 coordination-path authorization ambiguity noted, no retroactive gate bypass). Prioritize actual graph/context retrieval improvements. Do not create additional mirrored documentation tasks or repeat unchanged-input checks; F-100/F-101 already ready but lower priority. Stop repeated live Claude permission-blocked dispatch/plan-only rounds; use existing authorized Cursor and deterministic checks, no paid fallback or permission bypass. F-002 stale claim preserved; F-062 service-purpose/sender gate preserved. C did not promote or rerun worker tests.",
+      "decision": "F-099 blocked; F-102 ready; F-103 ready. Independently inspected exact candidate/integration blobs and main ancestry for F-083, F-085, F-087\u2013F-097; prior completions retained (F-091/F-093 coordination-path authorization ambiguity noted, no retroactive gate bypass). Prioritize actual graph/context retrieval improvements. Do not create additional mirrored documentation tasks or repeat unchanged-input checks; F-100/F-101 already ready but lower priority. Stop repeated live Claude permission-blocked dispatch/plan-only rounds; use existing authorized Cursor and deterministic checks, no paid fallback or permission bypass. F-002 stale claim preserved; F-062 service-purpose/sender gate preserved. C did not promote or rerun worker tests.",
       "agent_provenance": {
         "role": "C",
         "harness": "ChatGPT",
