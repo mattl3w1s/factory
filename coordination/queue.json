@@ -16114,7 +16114,7 @@
       "priority": 51,
       "title": "Read-only design of authorized service-scope publication without activating pending scope01",
       "kind": "report",
-      "status": "claimed",
+      "status": "submitted",
       "depends_on": [
         "F-052",
         "F-054"
@@ -16128,7 +16128,76 @@
         "Run node --test only as baseline observation.",
         "Record sanitized findings, missing evidence and provenance in the allowed report path only."
       ],
-      "attempts": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T01:12:03Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T01:11:38Z",
+            "heartbeat_at": "2026-12-25T01:12:03Z",
+            "base_sha": "65d7720eb0944a9ec930a2401e728da43e2bca2c"
+          },
+          "candidate": {
+            "branch": "cursor/f-057-scope-publication-design-8ed0",
+            "base_sha": "65d7720eb0944a9ec930a2401e728da43e2bca2c",
+            "head_sha": "5fe380d377b0c107808c4beb0e98f973f59293b2",
+            "changed_paths": [
+              "docs/agent-evidence/F-057.md"
+            ]
+          },
+          "summary": "Pinned origin/main and designed authorized service-scope publication without activating pending scope01. Design keeps scope01 pending and synthetic-only, requires a new opaque label, and treats binding as not an owner grant. No scope was authorized. No secrets, registry, transport, or sender changes.",
+          "commands": [
+            {
+              "command": "inspect pin scopes, transport, registry, envelopes",
+              "expected": "scope01 pending synthetic-only; F-052 transport on pin; no authorized label",
+              "observed": "scope01 pending synthetic-only; inject 275c820; envelopes absent; no authorized label"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "No authorized service-scope label.",
+            "No owner or delegated authorization decision.",
+            "No real sender enrollment or published envelope."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No model inference ran. Cursor worker counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 25000,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-057 read-only design of authorized service-scope publication without activating pending scope01",
+            "evidence_source": "pin 65d7720, promoted F-052 transport, pending scope01, and node --test",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Pending scope01 was not authorized or modified.",
+            "Report-only candidate is not promoted runtime code."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -16151,13 +16220,7 @@
           }
         }
       ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T01:11:38Z",
-        "heartbeat_at": "2026-12-25T01:11:38Z",
-        "base_sha": "65d7720eb0944a9ec930a2401e728da43e2bca2c"
-      }
+      "claim": null
     }
   ],
   "decisions": [
