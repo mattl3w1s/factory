@@ -3,6 +3,8 @@
 Frozen synthetic acceptance for F-064 on claim base `60d5f60ead95a9cfba94cbb88e50c52ecf1bcaf6`.
 This is a documentation/support utility, not the Factory runtime CLI. It does not act on claims, reassign work, or produce a promotion decision.
 
+The promoted queue-audit tool remains optional. It is not wired into `poll.mjs`, runtime prompts, or mandatory worker startup. The audit remains read-only.
+
 ## Usage
 
 ```sh
