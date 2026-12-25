@@ -47186,15 +47186,102 @@
         "Do not change src/graph.mjs, src/context.mjs, src/context-cli.mjs, src/cli.mjs, extensions/context.ts, docs/context.md, docs/usage.md, docs/operator-quickstart.md, docs/context-relevance-deck.md, docs/tools/context-relevance-deck.mjs, coordination/WORKER.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work, promotion_ready F-127 docs/context.md work, or review_ready F-128 docs/usage.md work. Do not revive blocked F-123 or F-124 documentation tasks.",
         "Verify the documented related-test truncation behavior against current origin/main with a temporary fixture or equivalent deterministic check. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T07:01:42Z",
-        "heartbeat_at": "2026-12-25T07:01:42Z",
-        "base_sha": "540c2a5d19238aff727b38861342fd3de8c54e07"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T07:02:47Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T07:01:42Z",
+            "heartbeat_at": "2026-12-25T07:02:47Z",
+            "base_sha": "540c2a5d19238aff727b38861342fd3de8c54e07"
+          },
+          "candidate": {
+            "branch": "claude/f-129-readme-related-truncation-8ed0",
+            "base_sha": "540c2a5d19238aff727b38861342fd3de8c54e07",
+            "head_sha": "e0f8c4a9b869974a43dc0629de40bc9c0301bf12",
+            "changed_paths": [
+              "README.md"
+            ]
+          },
+          "summary": "README.md now states that the related-test `tests` action reports truncated when the traversal cap leaves the import neighborhood incomplete or the result list is clipped, names neighborhoodTruncated and limitTruncated, and says tests beyond the requested depth are not flagged. No default depth is claimed. Existing context-tools note, column note and docs/context.md link are kept.",
+          "commands": [
+            {
+              "command": "temporary git fixtures, indexRepo then relatedTests from the candidate worktree (source identical to base; check script sha256 511b2aebdefda7bb58dd364500e872808ca567792f1ab714ce01bd93e8ce65fd)",
+              "expected": "flags match the README wording",
+              "observed": "6 of 6 pass: complete; exactly 100 neighbors (not truncated); traversal cap only; result limit only; both; test beyond depth not flagged"
+            },
+            {
+              "command": "mise exec -- node --test (node v24.11.0, unmodified checkout at 139a661, src identical to base)",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "mise exec -- node --test (node v24.11.0, candidate worktree with the README edit, before commit)",
+              "expected": "all pass",
+              "observed": "26 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "git diff --check; git diff --name-only base head",
+              "expected": "clean, README.md only",
+              "observed": "clean; README.md only"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 mise exec -- node coordination/claude-subscription.mjs --check (after claim, before submission)",
+              "expected": "ready, first-party",
+              "observed": "ready true; claude.ai; firstParty; pro; extra usage operator-confirmed disabled, not independently verified"
+            }
+          ],
+          "missing_evidence": [
+            "Independent R review and fresh integration not yet done.",
+            "Checks did not run in the Docker image from .factory/project.json.",
+            "No vendor integration tests run.",
+            "Fixture exercises relatedTests directly, not the context CLI or Pi extension end to end.",
+            "Fixture script is local, not committed (only README.md is permitted); R should reproduce independently.",
+            "No solver-quality, token or quota claim."
+          ],
+          "usage": {
+            "input_tokens": 28,
+            "output_tokens": 11477,
+            "cache_read_tokens": 658803,
+            "cache_write_tokens": 57222,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Partial: summed from the local Claude Code session transcript (14 assistant messages, deduplicated by message id) before queue submission; excludes the submission and final report turns. Cost and quota coverage not exposed; unknown is null."
+          },
+          "elapsed_ms": 88109,
+          "elapsed_note": "First transcript timestamp to queue submission.",
+          "retries": 1,
+          "retries_note": "First claim push was rejected as non-fast-forward; the claim was rebuilt on fresh main and rechecked.",
+          "interventions": null,
+          "interventions_note": "One harness status-update prompt; no scope or content guidance.",
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "7f3d60e1-5bb2-45af-a01c-63bae1ff2502",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "claude-sonnet-5-6",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, headless sdk-cli, owner_laptop",
+            "effort": "harness reports 1.5; CLAUDE_EFFORT=medium",
+            "contribution": "F-129 claim, README.md change, deterministic verification, submission",
+            "evidence_source": "pinned claim base, pushed candidate head, locally run commands, local session transcript for usage",
+            "uncertainty": "worker ID reused from earlier sessions as directed; extra usage disabled is operator-confirmed, not independently verified"
+          },
+          "limitations": [
+            "neighborhoodTruncated means the 100-node traversal cap was hit; a test may or may not have been omitted.",
+            "Tests beyond the requested depth are not counted as truncation.",
+            "truncated:false does not establish test coverage or completeness; the graph is a regex import heuristic."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
