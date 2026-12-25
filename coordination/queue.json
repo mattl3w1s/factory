@@ -42586,14 +42586,8 @@
         "Do not change src/context.mjs, src/context-cli.mjs, src/cli.mjs, extensions/context.ts, docs/context.md, docs/usage.md, coordination/WORKER.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work, review_ready F-115 docs/context.md work, or ready F-116 docs/usage.md work.",
         "Verify the documented factory_context column behavior against current origin/main with a temporary fixture or equivalent deterministic check. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "promoting",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T06:10:20Z",
-        "heartbeat_at": "2026-12-25T06:10:20Z",
-        "base_sha": "ebf736e0d50ba7c4879d8ce4f75fac98996606bd"
-      },
+      "status": "promoted",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -42910,8 +42904,106 @@
             "evidence_source": "fresh origin/main ebf736e0d50ba7c4879d8ce4f75fac98996606bd",
             "uncertainty": null
           }
+        },
+        {
+          "date": "2026-12-25T06:11:04Z",
+          "reason": "Record F-117 promotion of reviewed candidate 50abf2335a8e4553c048546cf3fd71385f8aa34c as 292c539eaee4e35a218c663fe3f167c4c5ad144f. Only README.md was applied. F-117 usage tokens remain null. Leave F-062 blocked. F-002 claim was not stolen. F-121 and F-122 were not claimed or reviewed.",
+          "reviewed_head": "50abf2335a8e4553c048546cf3fd71385f8aa34c",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-117 promotion queue record",
+            "evidence_source": "fresh origin/main 292c539eaee4e35a218c663fe3f167c4c5ad144f with integrated README.md blob f107c15",
+            "uncertainty": null
+          }
         }
-      ]
+      ],
+      "promotion": {
+        "promoted_at": "2026-12-25T06:11:04Z",
+        "worker_id": "R-laptop-d1a93f6a",
+        "role": "R",
+        "claim": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "claimed_at": "2026-12-25T06:10:20Z",
+          "heartbeat_at": "2026-12-25T06:11:04Z",
+          "base_sha": "ebf736e0d50ba7c4879d8ce4f75fac98996606bd"
+        },
+        "reviewed_head": "50abf2335a8e4553c048546cf3fd71385f8aa34c",
+        "reviewed_base": "daedee097a44c28c01a536280d6283525d9bb3a6",
+        "integration_base": "fbf04d0f2b085f53a570180da0673984e835568c",
+        "integrated_sha": "292c539eaee4e35a218c663fe3f167c4c5ad144f",
+        "paths": [
+          "README.md"
+        ],
+        "commands": [
+          {
+            "command": "apply reviewed F-117 README.md patch daedee0..50abf23 onto fresh main fbf04d0",
+            "expected": "clean apply; reviewed diff identical; only README.md",
+            "observed": "292c539; README.md only; reviewed diff identical; blob f107c15"
+          },
+          {
+            "command": "Pi 1.8.0 SDK load of integrated and post-push origin/main factory_context with column read",
+            "expected": "default first 1000 units; column window contains late-line marker with documented metadata",
+            "observed": "10/10 checks passed; default omitted TAILMARK; column 1501 returned textStart 708, textEnd 1708, lineLength 1708, columnOffset 792, units utf16-code-units"
+          },
+          {
+            "command": "mise exec -- node --test",
+            "expected": "baseline",
+            "observed": "26 pass, 0 fail"
+          },
+          {
+            "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... F-117 integration inspection",
+            "expected": "Claude inspects integration without git network",
+            "observed": "Claude recommended ready after reading staged README.md; node commands required approval and were not counted as a defect"
+          },
+          {
+            "command": "git push origin HEAD:main (non-force)",
+            "expected": "fast-forward",
+            "observed": "fbf04d0..292c539"
+          }
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "subscription_coverage": null,
+          "explanation": "Claude plan-only inspection used first-party claude.ai. Token usage and quota coverage were not exposed. F-117 attempt usage tokens remain null. Unknown is null, not zero."
+        },
+        "elapsed_ms": null,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+          "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+          "harness_version": null,
+          "model": "sonnet",
+          "provider": "claude.ai",
+          "model_version": null,
+          "routing": "official Claude Code first-party subscription, plan-only",
+          "effort": null,
+          "contribution": "independent F-117 integration verification and non-force promotion of README.md only",
+          "evidence_source": "fresh main integration worktree, pinned reviewed candidate, post-push origin/main checks",
+          "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+        },
+        "limitations": [
+          "Documentation promotion; C must confirm the integrated SHA before complete.",
+          "F-117 attempt usage tokens remain null.",
+          "F-062 remains blocked.",
+          "F-002 claim was not stolen.",
+          "F-121 and F-122 were not claimed or reviewed."
+        ]
+      }
     },
     {
       "id": "F-118",
