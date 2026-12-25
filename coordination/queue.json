@@ -44966,15 +44966,109 @@
         "Do not change src/graph.mjs, src/context.mjs, src/context-cli.mjs, src/cli.mjs, extensions/context.ts, README.md, docs/context.md, docs/operator-quickstart.md, coordination/WORKER.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work, review_ready F-117 README.md work, review_ready F-118 docs/operator-quickstart.md work, or ready F-121 docs/context.md work.",
         "Verify the documented compound-hint behavior against current origin/main with a temporary fixture or equivalent deterministic check. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T06:25:40Z",
-        "heartbeat_at": "2026-12-25T06:25:40Z",
-        "base_sha": "b996462082bfadeefa88dbcc69077e58c297c7a4"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T06:26:20Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T06:25:40Z",
+            "heartbeat_at": "2026-12-25T06:26:20Z",
+            "base_sha": "b996462082bfadeefa88dbcc69077e58c297c7a4"
+          },
+          "candidate": {
+            "branch": "claude/f-122-usage-compound-hints-8ed0",
+            "base_sha": "b996462082bfadeefa88dbcc69077e58c297c7a4",
+            "head_sha": "6ed8a596c3a4f2c1843240dad760f587bae7cb26",
+            "changed_paths": [
+              "docs/usage.md"
+            ]
+          },
+          "summary": "Added one paragraph under Context profiles in docs/usage.md: graph hints and focus seeds keep original whole-word matches first, then match camelCase, PascalCase, acronym and underscore parts; full paths lead focus seeds and turn compound matching off for that plan; links to docs/context.md. Existing text unchanged.",
+          "commands": [
+            {
+              "command": "mise exec -- node --test (node v24.11.0, claim base b996462, before the edit)",
+              "expected": "all pass",
+              "observed": "26 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "mise exec -- node --test (node v24.11.0, committed head 6ed8a59)",
+              "expected": "all pass",
+              "observed": "26 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "temporary fixture outside the repo against src/graph.mjs blob eb62723, same on base and origin/main (fixture sha256 bf9e6f78fefe906918457afc3c557616dd6fe54e171b553724bd7e7455e4aaf2)",
+              "expected": "documented matching and ordering hold",
+              "observed": "14 checks passed"
+            },
+            {
+              "command": "same fixture against src/graph.mjs from 740ddb9^ (before F-120)",
+              "expected": "fails on compound matching",
+              "observed": "failed at first assertion, hint PascalCase"
+            },
+            {
+              "command": "node docs/tools/context-relevance-fixture.mjs --self-test (committed head)",
+              "expected": "pass",
+              "observed": "14 checks passed"
+            },
+            {
+              "command": "git diff --check b996462 HEAD; git diff --stat",
+              "expected": "clean, docs/usage.md only",
+              "observed": "clean; 1 file, 2 insertions"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 mise exec -- node coordination/claude-subscription.mjs --check (before claim)",
+              "expected": "ready, first-party",
+              "observed": "ready true; claude.ai; firstParty; pro; extra usage operator-confirmed disabled, not independently verified"
+            }
+          ],
+          "missing_evidence": [
+            "Independent R review and fresh integration not yet done.",
+            "Checks did not run in the Docker image from .factory/project.json.",
+            "No vendor integration tests run.",
+            "The temporary fixture is not committed; R should reproduce independently.",
+            "No solver-quality, token or quota claim."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Token usage and quota coverage were not exposed to the worker. Unknown is null, not zero."
+          },
+          "elapsed_ms": null,
+          "elapsed_note": "Session start time not recorded; claim-to-submission time is available from claim.claimed_at and submitted_at.",
+          "retries": 0,
+          "interventions": null,
+          "interventions_note": "Harness status-update prompts occurred during the session; no scope or content guidance.",
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "71117ff7-238a-4648-a229-ca1a0576c36b",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "claude-sonnet-5-6",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, headless sdk-cli, owner_laptop",
+            "effort": "1.5",
+            "contribution": "F-122 claim, docs/usage.md paragraph, deterministic verification, submission",
+            "evidence_source": "pinned claim base, pushed candidate head, locally run commands",
+            "uncertainty": "worker ID reused from earlier sessions as directed; extra usage disabled is operator-confirmed, not independently verified"
+          },
+          "limitations": [
+            "Documentation only.",
+            "No promotion by I."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -45012,6 +45106,25 @@
             "effort": "1.5",
             "contribution": "atomic F-122 claim",
             "evidence_source": "fresh origin/main b996462082bfadeefa88dbcc69077e58c297c7a4",
+            "uncertainty": "worker ID reused from earlier sessions as directed; extra usage disabled is operator-confirmed, not independently verified"
+          }
+        },
+        {
+          "date": "2026-12-25T06:26:20Z",
+          "reason": "Submit F-122 candidate 6ed8a596c3a4f2c1843240dad760f587bae7cb26 for coordinator review_ready. No promotion.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "71117ff7-238a-4648-a229-ca1a0576c36b",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "claude-sonnet-5-6",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, headless sdk-cli, owner_laptop",
+            "effort": "1.5",
+            "contribution": "F-122 submission",
+            "evidence_source": "pinned claim base, pushed candidate head, locally run commands",
             "uncertainty": "worker ID reused from earlier sessions as directed; extra usage disabled is operator-confirmed, not independently verified"
           }
         }
