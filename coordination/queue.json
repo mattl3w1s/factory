@@ -37327,15 +37327,108 @@
         "Do not change queue-audit.mjs, docs/queue-audit.md, poll.mjs, queue-summary.mjs, task-packet.mjs, docs/usage.md, docs/context.md, docs/operator-quickstart.md, coordination/WORKER.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work, promotion_ready F-103 context.mjs work, review_ready F-105 usage.md work, or review_ready F-106 context.md work.",
         "Verify the documented audit commands against current origin/main. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T04:03:20Z",
-        "heartbeat_at": "2026-12-25T04:03:20Z",
-        "base_sha": "1a28b86725fbfb75e70dc1ede3cded954dbb1796"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T04:03:56Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T04:03:20Z",
+            "heartbeat_at": "2026-12-25T04:03:56Z",
+            "base_sha": "1a28b86725fbfb75e70dc1ede3cded954dbb1796"
+          },
+          "candidate": {
+            "branch": "claude/f-107-readme-audit-calendar-timestamps-8ed0",
+            "base_sha": "1a28b86725fbfb75e70dc1ede3cded954dbb1796",
+            "head_sha": "c79397f73156f478fc986c72b9f5c02f350f5ac2",
+            "changed_paths": [
+              "README.md"
+            ]
+          },
+          "summary": "README.md: the existing queue-audit sentence now says invalid_claim_timestamp includes calendar-impossible ISO timestamps such as 2026-02-30T00:00:00Z, 2026-12-25T24:00:00Z, and 2025-02-29T00:00:00Z. One line changed. Operator-quickstart link, poll large-queue note, poll fail-closed note and queue-audit commands are unchanged.",
+          "commands": [
+            {
+              "command": "mise exec -- node --test (node v24.11.0, candidate worktree at base, before the edit)",
+              "expected": "all pass",
+              "observed": "26 pass, 0 fail"
+            },
+            {
+              "command": "mise exec -- node --test (same worktree, with the edit)",
+              "expected": "all pass",
+              "observed": "26 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "node docs/tools/queue-audit.mjs --self-test",
+              "expected": "pass",
+              "observed": "23 checks passed"
+            },
+            {
+              "command": "node docs/tools/queue-audit.mjs --queue coordination/queue.json (base queue)",
+              "expected": "runs read-only, no claim or promotion action",
+              "observed": "108 tasks, 0 errors, 0 warnings, 2 unknown (heartbeat_age_unknown); claim_action and promotion_decision null"
+            },
+            {
+              "command": "temporary uncommitted script calling auditQueue on an active claim, each timestamp in claimed_at and in heartbeat_at",
+              "expected": "three documented values rejected; 2024-02-29T00:00:00Z and 2026-12-25T23:59:59Z accepted",
+              "observed": "as expected in all 10 cases"
+            },
+            {
+              "command": "git diff --check",
+              "expected": "clean",
+              "observed": "clean"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 mise exec -- node coordination/claude-subscription.mjs --check",
+              "expected": "ready, first-party",
+              "observed": "ready true; claude.ai firstParty; pro; extra usage operator-confirmed disabled, not independently verified"
+            }
+          ],
+          "missing_evidence": [
+            "Independent R review not yet done.",
+            "Checks did not run in the Docker image from .factory/project.json.",
+            "No vendor integration tests run.",
+            "Subscription quota not measured."
+          ],
+          "usage": {
+            "input_tokens": 16,
+            "output_tokens": 7194,
+            "cache_read_tokens": 373993,
+            "cache_write_tokens": 55497,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Summed from this worker session transcript over 8 model responses, snapshot taken before the submission push; later responses are not included. Cost and quota consumption are not exposed."
+          },
+          "elapsed_ms": 36000,
+          "retries": 0,
+          "retry_note": "elapsed_ms is claim to submission.",
+          "intervention_count": 0,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "15b29e44-9fc1-43ea-88b1-bf71f3bc0b3b",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "claude-sonnet-5-6",
+            "provider": "Anthropic",
+            "model_version": null,
+            "routing": "native Claude Code; plan-only wrapper --check reported first-party claude.ai, pro subscription, ready; this session's launch path was not observed",
+            "effort": "1.5",
+            "contribution": "F-107 claim, README change, verification and submission",
+            "evidence_source": "candidate c79397f73156f478fc986c72b9f5c02f350f5ac2 on base 1a28b86725fbfb75e70dc1ede3cded954dbb1796; command output in this session",
+            "uncertainty": "Worker ID was assigned at launch and was also used by earlier sessions, including a different harness."
+          },
+          "limitations": [
+            "Documentation only.",
+            "Branch uses a claude/ prefix.",
+            "Do not promote from I."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
