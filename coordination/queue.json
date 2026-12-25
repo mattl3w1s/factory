@@ -16524,7 +16524,7 @@
       "priority": 52,
       "title": "Document reviewed F-057 service-scope publication rules in the scopes README",
       "kind": "code",
-      "status": "claimed",
+      "status": "submitted",
       "depends_on": [
         "F-057"
       ],
@@ -16536,7 +16536,75 @@
         "Do not change coordination/secrets/scopes/scope01.json, publish a new label, authorize any scope, modify the recipient registry, change transport, encrypt real credentials, publish envelopes, or enroll a sender. Do not approve recipient trust.",
         "Run node --test as baseline observation. Independent review required."
       ],
-      "attempts": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T01:16:47Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T01:16:29Z",
+            "heartbeat_at": "2026-12-25T01:16:47Z",
+            "base_sha": "7f4315d37ee46d4de3aff0520308a619a0525183"
+          },
+          "candidate": {
+            "branch": "cursor/f-058-scopes-readme-8ed0",
+            "base_sha": "7f4315d37ee46d4de3aff0520308a619a0525183",
+            "head_sha": "793efc93b62cb68a43445ad524430c691957e7d1",
+            "changed_paths": [
+              "coordination/secrets/scopes/README.md"
+            ]
+          },
+          "summary": "Documented reviewed F-057 publication rules in coordination/secrets/scopes/README.md: keep pending scope01 unchanged, publish any later authorized label as a new opaque record, and treat binding as not an owner grant. scope01.json unchanged. No new label published. Pending scope01 not activated.",
+          "commands": [
+            {
+              "command": "inspect candidate diff and scope01.json",
+              "expected": "README only; scope01 unchanged; no new label",
+              "observed": "only coordination/secrets/scopes/README.md changed; scope01 pending synthetic-only; scopes dir still README.md and scope01.json"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Independent review has not run."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No model inference ran. Cursor worker counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 18000,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-058 scopes README documentation of reviewed F-057 publication rules",
+            "evidence_source": "candidate 793efc93b62cb68a43445ad524430c691957e7d1, unchanged scope01.json, and node --test",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Candidate is not promoted.",
+            "Pending scope01 was not authorized or modified.",
+            "No new label was published."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -16559,13 +16627,7 @@
           }
         }
       ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T01:16:29Z",
-        "heartbeat_at": "2026-12-25T01:16:29Z",
-        "base_sha": "7f4315d37ee46d4de3aff0520308a619a0525183"
-      }
+      "claim": null
     },
     {
       "id": "F-059",
