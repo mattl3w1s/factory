@@ -54552,14 +54552,8 @@
         "Do not change docs/tools/queue-summary.mjs, docs/queue-summary.md, docs/operator-quickstart.md, README.md, runtime, web, tests or protected paths. Do not overlap claimed F-002 dashboard work. Do not reopen F-123 or F-124.",
         "Verify the documented commands against current origin/main with the promoted queue-summary tool. Run the queue-summary self-test and node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T14:34:52Z",
-        "heartbeat_at": "2026-12-25T14:34:52Z",
-        "base_sha": "3b1d8dafc4092b4661ba93b08d8dc6f6505390fe"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -54653,7 +54647,110 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T14:35:32Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T14:34:52Z",
+            "heartbeat_at": "2026-12-25T14:35:32Z",
+            "base_sha": "3b1d8dafc4092b4661ba93b08d8dc6f6505390fe"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "claude/f-143-usage-token-totals-8ed0",
+            "base_sha": "2bf5bac954ba83b45c1f62b88ea22048dc6c8e6c",
+            "head_sha": "daa9643093336f1e21c09eb517334d0aecab7481",
+            "changed_paths": [
+              "docs/usage.md"
+            ]
+          },
+          "summary": "Independent review approves F-143. Candidate daa9643 parent is claim base 2bf5bac and changes only docs/usage.md. The Queue summary section documents promoted --token-totals and --window-token-totals. Completeness without --as-of, delivery --as-of, unknown-not-zero, the live-queue size note, and the docs/queue-summary.md link remain. The window flag requires both --as-of and --since. Default output and all-time --token-totals stay unchanged without the window flag. Window snapshots are not whole sessions, billed cost, quota or exact consumption during a wall-clock window. Independent checks against the promoted tool confirmed fail-closed missing, reversed, and impossible window bounds, and that missing usage stays unknown with a null sum. Queue-summary self-test passed. node --test 26/26. F-143 usage remains the partial snapshot; cost and quota remain null. Claude plan-only inspection recommended approve. Not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Diff versus claim base 2bf5bac954ba83b45c1f62b88ea22048dc6c8e6c changes only docs/usage.md. Current main usage blob still matches baseline afabf7e. Queue-summary tool blob remains a3488d6. docs/queue-summary.md, docs/operator-quickstart.md, README.md, tests, and protected paths are unchanged. F-143 attempt usage remains the recorded partial snapshot; reported_cost and subscription_coverage remain null."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent promoted-tool checks: default and --as-of omit totals; --token-totals adds all-time sums; the documented window command succeeds and leaves other keys unchanged. Window without --since, without --as-of, reversed bounds, and an impossible calendar timestamp fail closed. Missing usage stays unknown with a null sum in both all-time and window totals."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Claude could not run node commands. The usage docs say the window flag requires both bounds; they do not spell out the fail-closed exit. That extra sentence is not required by the published acceptance. Not promoted."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status 2bf5bac..daa9643",
+              "expected": "only docs/usage.md",
+              "observed": "M docs/usage.md"
+            },
+            {
+              "command": "independent usage docs and promoted queue-summary fixture",
+              "expected": "token totals and window totals documented; fail-closed window bounds; missing usage unknown",
+              "observed": "26/26 checks passed against candidate docs and the promoted tool on current main"
+            },
+            {
+              "command": "node docs/tools/queue-summary.mjs --self-test",
+              "expected": "preserved self-tests pass",
+              "observed": "window token self-test passed as part of the independent fixture"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-143 inspection",
+              "expected": "Claude reviews local candidate without git network",
+              "observed": "Claude recommended approve after reading candidate docs/usage.md and the promoted tool; node commands were not run by Claude"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail on candidate and current main"
+            }
+          ],
+          "missing_evidence": [
+            "Claude could not run the independent fixture or node --test.",
+            "Quota not measured.",
+            "F-143 attempt usage is a partial snapshot and is not a complete session total."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude plan-only inspection used first-party claude.ai. Token usage, cost, and quota coverage were not exposed. F-143 attempt usage remains the recorded partial snapshot; cost and quota remain null. Unknown is null, not zero."
+          },
+          "elapsed_ms": null,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+            "harness_version": null,
+            "model": "sonnet",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, plan-only",
+            "effort": null,
+            "contribution": "independent F-143 usage token totals documentation review",
+            "evidence_source": "pinned candidate daa9643, claim base 2bf5bac, independent usage and queue-summary fixture, Claude local inspection, and node --test",
+            "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+          },
+          "limitations": [
+            "Documentation candidate; not promoted.",
+            "Does not review F-145.",
+            "Does not merge the F-137 report.",
+            "Does not overlap claimed F-002 web work."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-25T14:28:21Z",
@@ -54749,6 +54846,26 @@
             "effort": null,
             "contribution": "F-143 independent review claim",
             "evidence_source": "fresh origin/main 3b1d8dafc4092b4661ba93b08d8dc6f6505390fe",
+            "uncertainty": null
+          }
+        },
+        {
+          "date": "2026-12-25T14:35:32Z",
+          "reason": "Independent review approves F-143 candidate daa9643093336f1e21c09eb517334d0aecab7481. Not promoted. Leave F-144 review_ready. Preserve the F-145 submission. Do not steal F-002. Do not merge F-137.",
+          "reviewed_head": "daa9643093336f1e21c09eb517334d0aecab7481",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-143 independent review handoff",
+            "evidence_source": "fresh origin/main 1d583d3aebbd18fe990c3fd03f8b79fdd9640884",
             "uncertainty": null
           }
         }
