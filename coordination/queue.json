@@ -51827,16 +51827,102 @@
         "Add standalone offline read-only CLI accepting local F-135 manifest, config, suite and benchmark report. Verify SHA-256 pins, target base and exact one-repeat task/variant/context contract against suite, reject missing/duplicate/extra trials or mismatches and unsupported schema. Clearly label report's absence of model/route/Factory provenance where not carried; do not infer it from hashes. Summarize per-variant verified status, observed input/output/cacheRead/cacheWrite separately and total only when all nonnegative finite integer values known, context prompt/result bytes when known, durations, nulls and reasons, and predetermined F-135 retention gate (both verified and all usage observed; treatment strictly lower => repeat candidate only, never claim savings/remaining quota). Report sanitized bounded aggregates without raw prompts, source, run IDs or paths. No automatic launches or changes to existing pilot, frozen oracle, benchmark, kernel, tests or provider calls.",
         "Use deterministic synthetic reports and generated F-135 manifest/config/suite: both pass lower/equal/higher, one failed, null/missing/invalid usage, zero, malformed/mismatched pins/base/schema, duplicate/missing trial, invalid context, no native inference, unchanged input bytes; independent evaluator recomputes expected aggregates. Existing node --test and preserved pilot self-test as available (Docker absence explicitly labeled); independent R review."
       ],
-      "status": "claimed",
-      "attempts": [],
+      "status": "submitted",
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T13:39:53Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T13:37:49Z",
+            "heartbeat_at": "2026-12-25T13:39:53Z",
+            "base_sha": "8709dd877861bc5ec250ad0490a5e08ab6dab2e3"
+          },
+          "candidate": {
+            "branch": "claude/f-138-pilot-report-8ed0",
+            "base_sha": "8709dd877861bc5ec250ad0490a5e08ab6dab2e3",
+            "head_sha": "dd1259c3f1a123dc21837ee65dfedfd9905309d5",
+            "changed_paths": [
+              "docs/tools/paired-context-pilot-report.mjs"
+            ]
+          },
+          "summary": "Standalone offline read-only CLI that checks a local F-135 manifest, config, suite and benchmark report and prints a bounded JSON summary: SHA-256 pins (optional --manifest-sha256), target base, the fixed retention text, exactly one task by minimal/focused by one repeat, per-component usage with nulls and reasons, context bytes, durations and the retention decision. Report adapter, model, route and Factory revision are null; suite and manifest values are labeled requested or declared. Any mismatch exits 1 with a fixed error code and no input text or paths.",
+          "judgment_calls": [
+            "All four usage components zero: values and total are reported as zero, but the gate gives no_conclusion (no inference observed). A single zero component counts as observed.",
+            "Unknown manifest, suite, report or trial fields are rejected as unsupported schema, so a future benchmark field needs a tool update.",
+            "Only the F-135 shape is accepted: one task, variants minimal and focused; trial status verified, failed, no_change or cancelled."
+          ],
+          "commands": [
+            {
+              "command": "mise exec -- node docs/tools/paired-context-pilot-report.mjs --self-test (Node v24.11.0, committed candidate)",
+              "expected": "pass",
+              "observed": "49 checks passed, including independent recomputation of usage totals and decisions, a real CLI report with native trust off and a sentinel client never launched, and unchanged input bytes"
+            },
+            {
+              "command": "mise exec -- node --test (committed candidate)",
+              "expected": "pass",
+              "observed": "26 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "mise exec -- node docs/tools/paired-context-pilot.mjs --self-test",
+              "expected": "preserved pass",
+              "observed": "passed with local non-Docker behavior checks; Docker verification reported missing (daemon not running)"
+            },
+            {
+              "command": "git diff --numstat / --check base head",
+              "expected": "one allowed file, clean",
+              "observed": "384 added, 0 removed in docs/tools/paired-context-pilot-report.mjs; check clean"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 mise exec -- node coordination/claude-subscription.mjs --check (run after implementation, no inference)",
+              "expected": "record preflight state",
+              "observed": "ready true; claude.ai; firstParty; pro; extra usage operator-confirmed-disabled-not-independently-verified"
+            }
+          ],
+          "missing_evidence": [
+            "Docker behavior checks not run (daemon unavailable).",
+            "No real native pilot report exists; inputs were synthetic plus one no-inference CLI report.",
+            "The self-test evaluator was written by the implementer; independent R review not yet done.",
+            "Candidate not retested on main after the F-133 promotion (c3d3583); R must verify the integration."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude Code session inference was used; the session did not expose usage, cost or remaining quota to the worker. Unknown, not zero."
+          },
+          "elapsed_ms": 124000,
+          "retries": 0,
+          "intervention_count": 0,
+          "limitations": [
+            "Verified status is read from the report and not rechecked or authenticated.",
+            "No pilot, kernel, benchmark, test or protected path changed."
+          ],
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "5de51595-cbb5-473a-bd58-0b52ef877749",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358 (installed CLI)",
+            "model": "claude-sonnet-5-6",
+            "provider": "Anthropic",
+            "model_version": null,
+            "routing": "native Claude Code session on owner laptop; the plan-only wrapper did not launch this session",
+            "effort": null,
+            "contribution": "claim, implementation, self-test, candidate publication, submission",
+            "evidence_source": "observed local command output; model and session identity from harness context",
+            "uncertainty": "billing route of this session not independently verified; effort not recorded"
+          }
+        }
+      ],
       "reviews": [],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T13:37:49Z",
-        "heartbeat_at": "2026-12-25T13:37:49Z",
-        "base_sha": "8709dd877861bc5ec250ad0490a5e08ab6dab2e3"
-      },
+      "claim": null,
       "history": [
         {
           "date": "2026-12-25T13:31:46Z",
