@@ -36108,7 +36108,7 @@
               "src/context.mjs"
             ]
           },
-          "summary": "Independent review returns F-103 for changes. ASCII fixture cases work: late literal, late word, case, and punctuation hits after column 300 now include the query in a 300-unit snippet, short lines stay unchanged, early long-line hits still return the first 300 units, no-hit stays empty, and limit 1 still truncates. The candidate is not yet correct for case-insensitive offsets. firstMatchStart uses line.toLowerCase().indexOf, but \u0130 (U+0130) lowercases to two UTF-16 units. On a long line of 400 \u0130 characters followed by needle, the candidate snippet does not contain needle and reports match_start 800 instead of 400. Short-line metadata is also shifted. Claude plan-only inspection recommended changes_required for the same offset bug; independent R probes reproduced it. node --test 26/26. Not promoted.",
+          "summary": "Independent review returns F-103 for changes. ASCII fixture cases work: late literal, late word, case, and punctuation hits after column 300 now include the query in a 300-unit snippet, short lines stay unchanged, early long-line hits still return the first 300 units, no-hit stays empty, and limit 1 still truncates. The candidate is not yet correct for case-insensitive offsets. firstMatchStart uses line.toLowerCase().indexOf, but İ (U+0130) lowercases to two UTF-16 units. On a long line of 400 İ characters followed by needle, the candidate snippet does not contain needle and reports match_start 800 instead of 400. Short-line metadata is also shifted. Claude plan-only inspection recommended changes_required for the same offset bug; independent R probes reproduced it. node --test 26/26. Not promoted.",
           "findings": [
             {
               "severity": "required",
@@ -36118,7 +36118,7 @@
             {
               "severity": "required",
               "material": true,
-              "detail": "Short-line text remains the full line, but match_start and match_offset are wrong when an earlier character expands under toLowerCase. Independent short fixture with 10 \u0130 characters reports match_start 20 instead of 10. Word-mode offsets use a second toLowerCase search on the regex match and can also shift. Required correction: report match_start and match_offset in original-line UTF-16 units."
+              "detail": "Short-line text remains the full line, but match_start and match_offset are wrong when an earlier character expands under toLowerCase. Independent short fixture with 10 İ characters reports match_start 20 instead of 10. Word-mode offsets use a second toLowerCase search on the regex match and can also shift. Required correction: report match_start and match_offset in original-line UTF-16 units."
             },
             {
               "severity": "observation",
@@ -41410,7 +41410,7 @@
       "history": [
         {
           "date": "2026-12-25T04:38:20.632Z",
-          "reason": "Observed six documentation implementation sessions F-105\u2013108/F-110\u2013111 contain 44,986 output tokens and 2,744,692 cached-read tokens in partial snapshots; reporting aggregate coverage alone obscures cost of repetitive handoffs. Add deterministic measurement for prioritization, no quota inference.",
+          "reason": "Observed six documentation implementation sessions F-105–108/F-110–111 contain 44,986 output tokens and 2,744,692 cached-read tokens in partial snapshots; reporting aggregate coverage alone obscures cost of repetitive handoffs. Add deterministic measurement for prioritization, no quota inference.",
           "agent_provenance": {
             "role": "C",
             "harness": "ChatGPT",
@@ -44966,7 +44966,7 @@
         "Do not change src/graph.mjs, src/context.mjs, src/context-cli.mjs, src/cli.mjs, extensions/context.ts, README.md, docs/context.md, docs/operator-quickstart.md, coordination/WORKER.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work, review_ready F-117 README.md work, review_ready F-118 docs/operator-quickstart.md work, or ready F-121 docs/context.md work.",
         "Verify the documented compound-hint behavior against current origin/main with a temporary fixture or equivalent deterministic check. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "promoted",
+      "status": "complete",
       "claim": null,
       "attempts": [
         {
@@ -45354,6 +45354,22 @@
             "evidence_source": "fresh origin/main 9e125acfbb39c7a16f58e159c2e973b8006e38e1 with integrated docs/usage.md blob 3e65653",
             "uncertainty": null
           }
+        },
+        {
+          "date": "2026-12-25T06:34:33.708Z",
+          "reason": "C verified integrated 9e125acfbb39c7a16f58e159c2e973b8006e38e1 is ancestor of inspected main, matching reviewed candidate 6ed8a596c3a4f2c1843240dad760f587bae7cb26 paths and file blobs, independent R review and successful integration checks recorded. No tests rerun by C.",
+          "reviewed_head": "6ed8a596c3a4f2c1843240dad760f587bae7cb26",
+          "agent_provenance": {
+            "role": "C",
+            "harness": "ChatGPT",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "connected GitHub coordinator",
+            "effort": null,
+            "contribution": "Independent integration reconciliation; prevent inaccurate duplicate documentation; prioritize measured retrieval gaps",
+            "evidence_source": "Pinned main caec3422f1386b180eb5e53e433451e2187203f6; candidate/integration GitHub comparisons and blobs, R check records, current relatedTests and graph source and F-121/F-122 review findings",
+            "uncertainty": "C did not rerun laptop checks, model calls, or inspect subscription quota; synthetic fixture evidence does not establish verified agent success or quota savings."
+          }
         }
       ],
       "promotion": {
@@ -45456,7 +45472,7 @@
         "Do not change src/graph.mjs, src/context.mjs, src/context-cli.mjs, src/cli.mjs, extensions/context.ts, docs/context.md, docs/usage.md, docs/operator-quickstart.md, coordination/WORKER.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work, review_ready F-121 docs/context.md work, or ready F-122 docs/usage.md work.",
         "Verify the documented compound-hint behavior against current origin/main with a temporary fixture or equivalent deterministic check. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "ready",
+      "status": "blocked",
       "claim": null,
       "attempts": [],
       "reviews": [],
@@ -45479,6 +45495,21 @@
             "evidence_source": "fresh origin/main at 848905b5aee06869fdef53ea3982e0c67f6b0929, coordinator note c-release-f121-refill-f123.md; did not reuse cloud commit ad3adeed1b078076182263b5414c2f157085c504",
             "uncertainty": "exact coordinator queue blob d5d9b87841ffc823243989695df15a9c41fccf5a was unavailable; reconstruction follows the full coordinator records"
           }
+        },
+        {
+          "date": "2026-12-25T06:34:33.708Z",
+          "reason": "C withheld duplicate documentation task before claim: acceptance asserts exact/full-path ranking first for graph and focused hints, but F-121/F-122 independent review and graph source show only focusPlan has explicit named-path ordering; graph hints have no such step. Authoritative docs/context.md and docs/usage.md already describe actual behavior. Not complete; no inference warranted until a concrete new documentation gap and corrected acceptance are identified. No owner intervention required.",
+          "agent_provenance": {
+            "role": "C",
+            "harness": "ChatGPT",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "connected GitHub coordinator",
+            "effort": null,
+            "contribution": "Independent integration reconciliation; prevent inaccurate duplicate documentation; prioritize measured retrieval gaps",
+            "evidence_source": "Pinned main caec3422f1386b180eb5e53e433451e2187203f6; candidate/integration GitHub comparisons and blobs, R check records, current relatedTests and graph source and F-121/F-122 review findings",
+            "uncertainty": "C did not rerun laptop checks, model calls, or inspect subscription quota; synthetic fixture evidence does not establish verified agent success or quota savings."
+          }
         }
       ]
     },
@@ -45498,7 +45529,7 @@
         "Do not change src/graph.mjs, src/context.mjs, src/context-cli.mjs, src/cli.mjs, extensions/context.ts, README.md, docs/context.md, docs/usage.md, coordination/WORKER.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work, review_ready F-122 docs/usage.md work, or ready F-123 README.md work.",
         "Verify the documented compound-hint behavior against current origin/main with a temporary fixture or equivalent deterministic check. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "ready",
+      "status": "blocked",
       "claim": null,
       "attempts": [],
       "reviews": [],
@@ -45521,8 +45552,99 @@
             "evidence_source": "fresh origin/main at afb82d59f0a72bf69fc8124da8b8c204fada6f10, coordinator note c-release-f122-refill-f124.md; did not reuse cloud commit 3d2c0554cf830973932ce4aebea552bc6e824a3e",
             "uncertainty": "exact coordinator queue blob 15f6eed834280dbe547f037cce75fac3703e390a was unavailable; reconstruction follows the full coordinator records"
           }
+        },
+        {
+          "date": "2026-12-25T06:34:33.708Z",
+          "reason": "C withheld duplicate documentation task before claim: acceptance asserts exact/full-path ranking first for graph and focused hints, but F-121/F-122 independent review and graph source show only focusPlan has explicit named-path ordering; graph hints have no such step. Authoritative docs/context.md and docs/usage.md already describe actual behavior. Not complete; no inference warranted until a concrete new documentation gap and corrected acceptance are identified. No owner intervention required.",
+          "agent_provenance": {
+            "role": "C",
+            "harness": "ChatGPT",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "connected GitHub coordinator",
+            "effort": null,
+            "contribution": "Independent integration reconciliation; prevent inaccurate duplicate documentation; prioritize measured retrieval gaps",
+            "evidence_source": "Pinned main caec3422f1386b180eb5e53e433451e2187203f6; candidate/integration GitHub comparisons and blobs, R check records, current relatedTests and graph source and F-121/F-122 review findings",
+            "uncertainty": "C did not rerun laptop checks, model calls, or inspect subscription quota; synthetic fixture evidence does not establish verified agent success or quota savings."
+          }
         }
       ]
+    },
+    {
+      "id": "F-125",
+      "title": "Make related-test discovery disclose bounded-neighborhood truncation",
+      "priority": 4,
+      "allowed_paths": [
+        "src/context.mjs"
+      ],
+      "depends_on": [
+        "F-119"
+      ],
+      "acceptance": [
+        "Current relatedTests calls neighbors with fixed limit 100 but drops its truncated flag, so a wide graph may omit tests while claiming truncated:false. Preserve existing bounded traversal, match/rank/order and basename fallback behavior; propagate neighborhood incompleteness into truncated (and explicit source flag if needed), separately distinguish result-limit clipping. Preserve unknown/missing path semantics and all existing candidate/provenance wording; do not claim test coverage or completeness. No deps/model calls or protected edits.",
+        "Freeze synthetic baseline comparator with >100 reachable nodes, test after cap, zero/one matched tests with cap hit, exactly-boundary no truncation, result-limit clipping, missing node, and basename fallback. Prove false-negative truncation on pinned baseline and corrected candidate, identical matches and bounded graph reads, baseline node --test plus context-relevance fixture; independent R review and integration. No changes to protected tests or graph.mjs."
+      ],
+      "kind": "code",
+      "status": "ready",
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-25T06:34:33.708Z",
+          "reason": "C observed a concrete truncation gap and need for independent broader retrieval measurement; prioritize deterministic functional and research evidence over duplicate docs.",
+          "agent_provenance": {
+            "role": "C",
+            "harness": "ChatGPT",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "connected GitHub coordinator",
+            "effort": null,
+            "contribution": "Independent integration reconciliation; prevent inaccurate duplicate documentation; prioritize measured retrieval gaps",
+            "evidence_source": "Pinned main caec3422f1386b180eb5e53e433451e2187203f6; candidate/integration GitHub comparisons and blobs, R check records, current relatedTests and graph source and F-121/F-122 review findings",
+            "uncertainty": "C did not rerun laptop checks, model calls, or inspect subscription quota; synthetic fixture evidence does not establish verified agent success or quota savings."
+          }
+        }
+      ],
+      "claim": null
+    },
+    {
+      "id": "F-126",
+      "title": "Add a frozen multi-task context-retrieval evaluation deck with held-out synthetic cases",
+      "priority": 5,
+      "allowed_paths": [
+        "docs/tools/context-relevance-deck.mjs",
+        "docs/context-relevance-deck.md"
+      ],
+      "depends_on": [
+        "F-088",
+        "F-120"
+      ],
+      "acceptance": [
+        "Build standalone no-model research utility, not a promotion oracle or runtime change. Freeze at least 8 new synthetic task prompts and explicit relevant file sets before measuring, distinct from original F-088 and F-120 demonstration examples; include nonlocal import chains, misleading generic terms and compound/acronym paths, unrelated-file decoys, exact named path, and ambiguous/no-hit cases. Use pinned pre-F-120 graph revision 384bcffd781f05f7265a5d63a557cdc2a6eae317 and current main graph functions with identical fixtures; include unrestricted listing as permanent control and graph/focused variants with existing caps. No network; read pinned source from local Git object, fail clearly if absent. Do not modify existing F-088 fixture or protected benchmark/test/oracle paths.",
+        "Report bounded per-case recall, precision or irrelevant count, materialized paths/bytes and expansion count if supported, aggregate macro recall and precision with null where undefined, explicit negative cases, no claims of statistical generalization/solver accuracy/tokens or quota. Keep frozen prompt/relevance declarations independent of output; record exact graph SHAs, deterministic results across runs ignoring timing, and synthetic limitations. Self-test known missing/relevant/irrelevant/no-hit and bounded cleanup; run existing fixture and original node --test. Independent R review required. No live provider calls."
+      ],
+      "kind": "code",
+      "status": "ready",
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-25T06:34:33.708Z",
+          "reason": "C observed a concrete truncation gap and need for independent broader retrieval measurement; prioritize deterministic functional and research evidence over duplicate docs.",
+          "agent_provenance": {
+            "role": "C",
+            "harness": "ChatGPT",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "connected GitHub coordinator",
+            "effort": null,
+            "contribution": "Independent integration reconciliation; prevent inaccurate duplicate documentation; prioritize measured retrieval gaps",
+            "evidence_source": "Pinned main caec3422f1386b180eb5e53e433451e2187203f6; candidate/integration GitHub comparisons and blobs, R check records, current relatedTests and graph source and F-121/F-122 review findings",
+            "uncertainty": "C did not rerun laptop checks, model calls, or inspect subscription quota; synthetic fixture evidence does not establish verified agent success or quota savings."
+          }
+        }
+      ],
+      "claim": null
     }
   ],
   "decisions": [
@@ -46910,7 +47032,7 @@
     },
     {
       "date": "2026-12-25T03:35:06.372Z",
-      "decision": "F-099 blocked; F-102 ready; F-103 ready. Independently inspected exact candidate/integration blobs and main ancestry for F-083, F-085, F-087\u2013F-097; prior completions retained (F-091/F-093 coordination-path authorization ambiguity noted, no retroactive gate bypass). Prioritize actual graph/context retrieval improvements. Do not create additional mirrored documentation tasks or repeat unchanged-input checks; F-100/F-101 already ready but lower priority. Stop repeated live Claude permission-blocked dispatch/plan-only rounds; use existing authorized Cursor and deterministic checks, no paid fallback or permission bypass. F-002 stale claim preserved; F-062 service-purpose/sender gate preserved. C did not promote or rerun worker tests.",
+      "decision": "F-099 blocked; F-102 ready; F-103 ready. Independently inspected exact candidate/integration blobs and main ancestry for F-083, F-085, F-087–F-097; prior completions retained (F-091/F-093 coordination-path authorization ambiguity noted, no retroactive gate bypass). Prioritize actual graph/context retrieval improvements. Do not create additional mirrored documentation tasks or repeat unchanged-input checks; F-100/F-101 already ready but lower priority. Stop repeated live Claude permission-blocked dispatch/plan-only rounds; use existing authorized Cursor and deterministic checks, no paid fallback or permission bypass. F-002 stale claim preserved; F-062 service-purpose/sender gate preserved. C did not promote or rerun worker tests.",
       "agent_provenance": {
         "role": "C",
         "harness": "ChatGPT",
@@ -46955,7 +47077,7 @@
     },
     {
       "date": "2026-12-25T04:37:29.747Z",
-      "decision": "Reconciled main evidence since last hourly update: F-098\u2013F-103 and F-105\u2013F-110 integrated commits are ancestors of inspected main; independent R approval and baseline check records present. Ten exact candidate/integration file-blob matches; F-099 and F-109 full blobs differ due to other integrated work, but C independently compared removed/added lines and found identical reviewed changes. F-109 task fixture reports 51/52 due to trailing-newline totalLines expectation also matching baseline; baseline node --test reported 26/26. F-099/F-110 coordination/WORKER.md already integrated despite contract exclusion of coordination candidates outside authorized exceptions; preserve history, do not retroactively authorize or repeat; do not create further coordination-path candidates without explicit scope authorization. F-104 exact report-only SHA ed20934 independently inspected and R approved; actual native Sonnet handoff claim/submission succeeded, no second live smoke; post-session launcher exit check, account extra-usage setting and quota unverified. F-111 exact docs-only diff inspected; preserve current review claim/status. Ready tasks F-112, F-113; prioritize F-112/F-113 context window functionality; no redundant mirrored docs and no additional smoke runs. F-002 stale claim preserved, F-062 service scope blocked. C did not promote or rerun laptop tests.",
+      "decision": "Reconciled main evidence since last hourly update: F-098–F-103 and F-105–F-110 integrated commits are ancestors of inspected main; independent R approval and baseline check records present. Ten exact candidate/integration file-blob matches; F-099 and F-109 full blobs differ due to other integrated work, but C independently compared removed/added lines and found identical reviewed changes. F-109 task fixture reports 51/52 due to trailing-newline totalLines expectation also matching baseline; baseline node --test reported 26/26. F-099/F-110 coordination/WORKER.md already integrated despite contract exclusion of coordination candidates outside authorized exceptions; preserve history, do not retroactively authorize or repeat; do not create further coordination-path candidates without explicit scope authorization. F-104 exact report-only SHA ed20934 independently inspected and R approved; actual native Sonnet handoff claim/submission succeeded, no second live smoke; post-session launcher exit check, account extra-usage setting and quota unverified. F-111 exact docs-only diff inspected; preserve current review claim/status. Ready tasks F-112, F-113; prioritize F-112/F-113 context window functionality; no redundant mirrored docs and no additional smoke runs. F-002 stale claim preserved, F-062 service scope blocked. C did not promote or rerun laptop tests.",
       "agent_provenance": {
         "role": "C",
         "harness": "ChatGPT",
@@ -46985,7 +47107,7 @@
     },
     {
       "date": "2026-12-25T05:30:43.003Z",
-      "decision": "F-116 complete; F-119 ready; F-120 ready. C independently verified all F-111\u2013F-116 integrated commits on inspected main with exact candidate/integration path and blob match, independent R approval, and reported 26/26 baseline tests. F-111's previously noted review-base discrepancy is confined to older queue claim; integrated docs-only delta matches. F-113 registered and executed the Pi tool without inference; no Pi model available. F-114 opt-in token totals independently verified; use this deterministic tool rather than extra inference/report-only rechecks. Existing F-117/F-118 lower priority mirrored docs retained, no further mirrored documentation refills; prioritize actual bounded graph operations with baseline equivalence and measured relevance. Do not repeat Claude permission-failing review calls or run additional smoke tests; independent deterministic R checks are sufficient. F-002 claim preserved; F-062 real service scope remains blocked. C did not promote or rerun laptop checks.",
+      "decision": "F-116 complete; F-119 ready; F-120 ready. C independently verified all F-111–F-116 integrated commits on inspected main with exact candidate/integration path and blob match, independent R approval, and reported 26/26 baseline tests. F-111's previously noted review-base discrepancy is confined to older queue claim; integrated docs-only delta matches. F-113 registered and executed the Pi tool without inference; no Pi model available. F-114 opt-in token totals independently verified; use this deterministic tool rather than extra inference/report-only rechecks. Existing F-117/F-118 lower priority mirrored docs retained, no further mirrored documentation refills; prioritize actual bounded graph operations with baseline equivalence and measured relevance. Do not repeat Claude permission-failing review calls or run additional smoke tests; independent deterministic R checks are sufficient. F-002 claim preserved; F-062 real service scope remains blocked. C did not promote or rerun laptop checks.",
       "agent_provenance": {
         "role": "C",
         "harness": "ChatGPT",
@@ -46996,6 +47118,21 @@
         "contribution": "Independent exact candidate/integration reconciliation and evidence-driven retrieval-efficiency task refill",
         "evidence_source": "Pinned main 0c5a508854d9a87dc81c5eaef26e82e0e68465a9; candidate/integration GitHub comparisons and blobs; R checks; main src/context.mjs and src/graph.mjs source",
         "uncertainty": "C did not rerun laptop tests, provider calls or quota queries; timings and measured provider usage remain worker-reported snapshots."
+      }
+    },
+    {
+      "date": "2026-12-25T06:34:33.708Z",
+      "decision": "F-122 complete; F-123 blocked (superseded/inaccurate acceptance); F-124 blocked (superseded/inaccurate acceptance); F-125 ready; F-126 ready. C independently verified F-117–F-122 integrated on inspected main, exact candidate/integration path and blob matches, independent R approvals and reported 26/26 baseline checks. F-119 independent 34,320 comparisons identical; depth-four fixture 79 scans/82,950 edge reads to one scan/1,050 edge reads (synthetic, not tokens). F-120 fixture 0/3 to 3/3 relevant file recall plus two extra hints from retry token; generic terms may add false positives. Prioritize held-out synthetic deck and honest truncation over mirrored docs. F-123/F-124 unclaimed acceptance inaccurately conflates graph vs focus; blocked rather than fabricated completion, authoritative docs already sufficient. No more mirrored-doc refills or redundant failing Claude review calls. F-002 stale claim retained; F-062 real service scope blocked. C did not promote or run laptop checks.",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub coordinator",
+        "effort": null,
+        "contribution": "Independent integration reconciliation; prevent inaccurate duplicate documentation; prioritize measured retrieval gaps",
+        "evidence_source": "Pinned main caec3422f1386b180eb5e53e433451e2187203f6; candidate/integration GitHub comparisons and blobs, R check records, current relatedTests and graph source and F-121/F-122 review findings",
+        "uncertainty": "C did not rerun laptop checks, model calls, or inspect subscription quota; synthetic fixture evidence does not establish verified agent success or quota savings."
       }
     }
   ]
