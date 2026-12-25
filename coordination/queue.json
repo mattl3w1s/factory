@@ -50122,7 +50122,7 @@
         "Demonstrate deterministic target content and digest reproduction, pinned baseline fails and a separately constructed correct patch passes the unchanged behavior checks, intentionally defective negative patch fails, protected path cannot be admitted, config and task/variant shapes match loadProject/benchmark contract. If preexisting local check image is absent report Docker verification as missing and do not fetch it; run equivalent local assertions only as explicitly non-Docker evidence, and record any limitation for R. Verify no native benchmark executed (mock adapter is demo-only, do not misrepresent it as real pilot). Keep real trial dispatch deferred until the native plan-only route and bounded budget are independently evidenced. Original node --test and relevant preserved fixture checks; independent R review."
       ],
       "kind": "code",
-      "status": "reviewing",
+      "status": "reviewed",
       "attempts": [
         {
           "attempt": 1,
@@ -50231,14 +50231,114 @@
           ]
         }
       ],
-      "reviews": [],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T13:22:10Z",
-        "heartbeat_at": "2026-12-25T13:22:10Z",
-        "base_sha": "c2947023e972988832e6344c513fcc4139da9c90"
-      },
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T13:23:11Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T13:22:10Z",
+            "heartbeat_at": "2026-12-25T13:23:11Z",
+            "base_sha": "c2947023e972988832e6344c513fcc4139da9c90"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "claude/f-135-paired-context-pilot-8ed0",
+            "base_sha": "1dfef4ebce65bceae68e8034e1f0d2e6661f6e1a",
+            "head_sha": "b2f85cea38c2e6c366b9cf89378eb975eff7ee62",
+            "changed_paths": [
+              "docs/tools/paired-context-pilot.mjs"
+            ]
+          },
+          "summary": "Independent review approves F-135. Candidate b2f85ce parent is claim base 1dfef4e and adds only docs/tools/paired-context-pilot.mjs. Independent generation reproduced target base 59f51f6a88a733b0a15d31deacfe4d79fa7ceb96, config digest a6ae42e8cbe83924d8f53934459f791fb3a9188fa2d8bb92a14c66f32189af26, and suite digest 70be7e58fb59a994bf253fdaca56f54c0eb3b10f547dfec7bbf0ca4cc0778fcb. Host oracle: pinned baseline fails, separately constructed half-up patch passes, Math.ceil and process.exit(0) patches fail. checkScope rejects protected test and package.json paths. Docker daemon was not running, so the preexisting image was absent. No image was pulled. The written acceptance allows missing Docker verification when the image is absent, if it is reported and local assertions are labeled non-Docker. Candidate self-test reported dockerVerification missing and labeled the behavioral cases local non-Docker. Independent fixture 29/29. node --test 26/26. Attempt usage remains null; cost and quota remain null. Claude plan-only inspection recommended approve. Not promoted. Dispatch remains deferred.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Diff versus claim base 1dfef4ebce65bceae68e8034e1f0d2e6661f6e1a adds only docs/tools/paired-context-pilot.mjs. Kernel, CLI, F-088 fixture, tests, and protected paths are unchanged versus the claim base. Generated project.json embeds a docker check with the behavioral oracle outside the target. Suite compares minimal versus focused for one repeat with the same prompt. Attempt usage remains null; reported_cost and subscription_coverage remain null."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent checks reproduced the target base and digests from two generations and by hashing the written files. Host-node oracle failed the pinned baseline, passed a separately constructed half-up patch, and failed Math.ceil and process.exit(0) patches. Protected paths were rejected. Docker image inspect failed because the daemon was not running. No pull was attempted. Self-test reported Docker verification missing and labeled local assertions non-Docker. The acceptance allows that absent-image path."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Docker verification was missing because the local daemon was not running, so the preexisting image could not be inspected as present. Host-node oracle results are non-Docker evidence, not a Docker run. Claude could not run node commands. Real trial dispatch remains deferred. F-133 remains blocked. F-136 remains complete. F-002 claim was not stolen. Not promoted."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status 1dfef4e..b2f85ce",
+              "expected": "only docs/tools/paired-context-pilot.mjs",
+              "observed": "A docs/tools/paired-context-pilot.mjs"
+            },
+            {
+              "command": "independent generation, digest, host-oracle, protected-path, and Docker-missing fixture",
+              "expected": "reproduced target base and digests; host oracle baseline fails and correct patch passes; protected paths rejected; missing Docker reported and local assertions labeled non-Docker; no image pull",
+              "observed": "29/29 checks passed; target base 59f51f6; config digest a6ae42e8; suite digest 70be7e58; docker inspect status 1; self-test labeled local non-Docker"
+            },
+            {
+              "command": "node docs/tools/paired-context-pilot.mjs --self-test",
+              "expected": "preserved candidate self-test passes and reports missing Docker",
+              "observed": "8 checks passed; dockerVerification status missing"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-135 inspection",
+              "expected": "Claude reviews local candidate without git network",
+              "observed": "Claude recommended approve after reading the candidate; node commands were not run by Claude"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail on candidate and current main"
+            }
+          ],
+          "missing_evidence": [
+            "Docker verification was missing because the local daemon was not running. No image was pulled.",
+            "Claude could not run the independent fixture or node --test.",
+            "Quota not measured.",
+            "F-135 attempt usage counters were not exposed; unknown is null, not zero.",
+            "Real trial dispatch remains deferred."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude plan-only inspection used first-party claude.ai. Token usage, cost, and quota coverage were not exposed. F-135 attempt usage remains null; cost and quota remain null. Unknown is null, not zero."
+          },
+          "elapsed_ms": null,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+            "harness_version": null,
+            "model": "sonnet",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, plan-only",
+            "effort": null,
+            "contribution": "independent F-135 paired-context-pilot review",
+            "evidence_source": "pinned candidate b2f85ce, claim base 1dfef4e, independent generation and host-oracle fixture, Claude local inspection, and node --test",
+            "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+          },
+          "limitations": [
+            "Pilot generator candidate; not promoted.",
+            "Docker verification missing; local assertions are non-Docker evidence.",
+            "Does not dispatch a native trial.",
+            "Does not review or release F-133.",
+            "Does not overlap claimed F-002 web work."
+          ]
+        }
+      ],
+      "claim": null,
       "history": [
         {
           "date": "2026-12-25T08:38:46Z",
@@ -50292,6 +50392,26 @@
             "effort": null,
             "contribution": "F-135 review claim",
             "evidence_source": "fresh origin/main c2947023e972988832e6344c513fcc4139da9c90",
+            "uncertainty": null
+          }
+        },
+        {
+          "date": "2026-12-25T13:23:11Z",
+          "reason": "Independent review approves F-135 candidate b2f85cea38c2e6c366b9cf89378eb975eff7ee62. Not promoted. Leave F-133 blocked. Leave F-136 complete. Do not steal F-002.",
+          "reviewed_head": "b2f85cea38c2e6c366b9cf89378eb975eff7ee62",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-135 independent review handoff",
+            "evidence_source": "fresh origin/main ea5f0c059e53dd5072e06387d07d4b3589f2cd78",
             "uncertainty": null
           }
         }
