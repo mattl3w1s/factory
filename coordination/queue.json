@@ -57444,16 +57444,107 @@
         "Do not change docs/tools/context-relevance-deck.mjs, the frozen deck cases, src/graph.mjs, docs/context.md, tests or protected paths. Do not overlap claimed F-002 dashboard work. Do not reopen F-123 or F-124.",
         "Reproduce the documented current numbers with node docs/tools/context-relevance-deck.mjs --summary and --case exact-path on current origin/main. Run the deck self-test and node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "claimed",
-      "attempts": [],
+      "status": "submitted",
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T15:25:36Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T15:24:46Z",
+            "heartbeat_at": "2026-12-25T15:25:36Z",
+            "base_sha": "90547335036771b8e2a51a191f5654bc0c64b894"
+          },
+          "candidate": {
+            "branch": "claude/f-149-deck-observations-8ed0",
+            "base_sha": "90547335036771b8e2a51a191f5654bc0c64b894",
+            "head_sha": "4a88ed559f060f12f9a40600b8148e2dc6cada3a",
+            "changed_paths": [
+              "docs/context-relevance-deck.md"
+            ]
+          },
+          "summary": "Updated docs/context-relevance-deck.md observed-results note to current graph blob 624d52b07d0103521c525f00b99a6606c5103ce8. Current graph@current summary remains macro recall 0.667 over 10 cases, macro precision 0.785 over 9 defined cases, 7 irrelevant files and 21 files selected. Exact-path graph@current still selects src/ingest/parseManifest.mjs and src/ingest/schemaRules.mjs with recall 1 and precision 1. The document stays research-only and not a promotion oracle. Pinned-revision numbers remain labeled as pinned. F-147 did not change these deck metrics. No token, quota, cost or solver-accuracy results are claimed.",
+          "commands": [
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 mise exec -- node coordination/claude-subscription.mjs --check",
+              "expected": "ready, first-party",
+              "observed": "ready true; claude.ai; firstParty; pro; extra usage operator-confirmed disabled, not independently verified"
+            },
+            {
+              "command": "FACTORY_WORKER_BACKEND=claude FACTORY_CLAUDE_PLAN_ONLY=1 mise exec -- node coordination/claude-subscription.mjs -p ... F-149 docs plan",
+              "expected": "plan-only Sonnet recommends a docs/context-relevance-deck.md-only update",
+              "observed": "Claude recommended updating the observed-results blob and stating that F-147 did not change the deck metrics"
+            },
+            {
+              "command": "node docs/tools/context-relevance-deck.mjs --summary",
+              "expected": "documented current graph@current numbers",
+              "observed": "graph blob 624d52b; macro recall 0.667 over 10 cases; macro precision 0.785 over 9 defined cases; 7 irrelevant files; 21 files selected"
+            },
+            {
+              "command": "node docs/tools/context-relevance-deck.mjs --case exact-path",
+              "expected": "documented exact-path selection",
+              "observed": "graph@current selected src/ingest/parseManifest.mjs and src/ingest/schemaRules.mjs with recall 1 and precision 1"
+            },
+            {
+              "command": "node docs/tools/context-relevance-deck.mjs --self-test",
+              "expected": "pass",
+              "observed": "39 checks passed"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "git diff --check; git diff --name-only base head",
+              "expected": "clean; docs/context-relevance-deck.md only",
+              "observed": "clean; docs/context-relevance-deck.md only"
+            }
+          ],
+          "missing_evidence": [
+            "Independent R review and fresh integration not yet done.",
+            "Checks did not run in the Docker image from .factory/project.json.",
+            "No vendor integration tests run."
+          ],
+          "usage": {
+            "input_tokens": 6,
+            "output_tokens": 2087,
+            "cache_read_tokens": 86302,
+            "cache_write_tokens": 34642,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Partial: Claude plan-only JSON usage from the pre-implementation planning turn (input 6, output 2087, cache_read_input_tokens 86302 recorded as cache_read_tokens, cache_creation_input_tokens 34642 recorded as cache_write_tokens). Later implementation turns were Cursor Agent and are not included. Cost and quota coverage not exposed; unknown is null. The wrapper JSON listed a list-price costUSD; that is not a subscription charge and is not recorded as reported_cost."
+          },
+          "elapsed_ms": 50000,
+          "elapsed_note": "Claim to queue submission.",
+          "retries": 0,
+          "interventions": 0,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent, with Claude Code plan-only planning",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop; Claude plan-only first-party subscription",
+            "effort": null,
+            "contribution": "F-149 claim, documentation update, deterministic verification, submission",
+            "evidence_source": "pinned claim base 90547335036771b8e2a51a191f5654bc0c64b894, pushed candidate 4a88ed559f060f12f9a40600b8148e2dc6cada3a, locally run commands, Claude plan-only JSON usage",
+            "uncertainty": "worker ID reused from earlier sessions as directed; extra usage disabled is operator-confirmed, not independently verified; Cursor implementation usage not exposed"
+          },
+          "limitations": [
+            "Documentation only; no deck or graph behavior change.",
+            "Does not promote from I."
+          ]
+        }
+      ],
       "reviews": [],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T15:24:46Z",
-        "heartbeat_at": "2026-12-25T15:24:46Z",
-        "base_sha": "90547335036771b8e2a51a191f5654bc0c64b894"
-      },
+      "claim": null,
       "history": [
         {
           "date": "2026-12-25T15:21:30Z",
@@ -57490,6 +57581,25 @@
             "effort": null,
             "contribution": "F-149 claim only; no implementation, review, or promotion in this step",
             "evidence_source": "fresh origin/main at 90547335036771b8e2a51a191f5654bc0c64b894",
+            "uncertainty": null
+          }
+        },
+        {
+          "date": "2026-12-25T15:25:36Z",
+          "reason": "Submit F-149 candidate 4a88ed559f060f12f9a40600b8148e2dc6cada3a correcting stale F-126 deck observations in docs/context-relevance-deck.md. Clear the live F-149 claim. Leave F-150 submitted. Do not steal F-002. Do not review or promote.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-149 submit and claim clear",
+            "evidence_source": "fresh origin/main at submit parent, candidate 4a88ed559f060f12f9a40600b8148e2dc6cada3a",
             "uncertainty": null
           }
         }
