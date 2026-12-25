@@ -58755,7 +58755,7 @@
         "Current report helper returns retention repeat_candidate from verified-as-reported statuses and complete token totals even with no external manifest pin or a dirty declared Factory revision; adapter/model/route/Factory revision are not observed in the report. Preserve original arithmetic, retention thresholds, output compatibility and existing self-test assertions. Add separate bounded machine-readable evidence eligibility/provenance status and reasons; absent external manifest pin, dirty Factory declaration and unobserved actual adapter/model/route/Factory revision must never be mistaken for independently verified evidence or authorization to repeat/promote. Even a hash-matched clean manifest is not proof of actual launch route or oracle execution; no implicit decision, spend or automatic repeat. Unknown remains null.",
         "Independent synthetic examples: lower treatment totals with missing manifest pin, digest mismatch, dirty declaration, clean pinned manifest with unknown actual route, failed/partial/all-zero trials; validate unchanged arithmetic and explicitly diagnostic-only evidence eligibility. Run existing report self-test and node --test; keep frozen pilot, oracle, kernel, launcher, tests, wrapper and benchmark unchanged. No real inference. Independent R checks exact candidate."
       ],
-      "status": "reviewing",
+      "status": "reviewed",
       "attempts": [
         {
           "attempt": 1,
@@ -58848,14 +58848,95 @@
           ]
         }
       ],
-      "reviews": [],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-cloud-chatgpt-f154-1225-1330",
-        "claimed_at": "2026-12-25T19:31:28.389Z",
-        "heartbeat_at": "2026-12-25T19:31:28.389Z",
-        "base_sha": "b921e1052c0cae86457c382ae4d6b6bc9d2d1fae"
-      },
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T19:33:38.851Z",
+          "role": "R",
+          "worker_id": "R-cloud-chatgpt-f154-1225-1330",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-cloud-chatgpt-f154-1225-1330",
+            "claimed_at": "2026-12-25T19:31:28.389Z",
+            "heartbeat_at": "2026-12-25T19:33:38.851Z",
+            "base_sha": "b921e1052c0cae86457c382ae4d6b6bc9d2d1fae"
+          },
+          "verdict": "block",
+          "candidate": {
+            "branch": "chatgpt/f-154-diagnostic-eligibility-1225",
+            "base_sha": "ea386df7cab2bc5018a20f56f893df809a77255e",
+            "head_sha": "ca3b84c728a5c7d9e7adefbf28973482b8cab4a5",
+            "changed_paths": [
+              "docs/tools/paired-context-pilot-report.mjs"
+            ]
+          },
+          "summary": "Scope and additive diagnostic eligibility behavior verified. Full baseline blocked by missing age-keygen on cloud: identical 25 pass/1 fail on base and candidate. Requires preserved baseline on an eligible executable host before promotion. No code correction identified.",
+          "findings": [
+            {
+              "severity": "blocker",
+              "material": true,
+              "detail": "Complete baseline unavailable in this cloud environment: missing age-keygen causes the unchanged transport self-test to fail on both revisions."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "The retention calculation is preserved; new diagnostic evidence fields are bounded and explicitly decline verification, repeat and promotion authorization. Task self-tests ran successfully."
+            }
+          ],
+          "commands": [
+            {
+              "command": "GitHub compare pinned revisions and verify local source bytes using Git blob SHA-1",
+              "expected": "One in-scope helper; unchanged protected oracle",
+              "observed": "One file docs/tools/paired-context-pilot-report.mjs, +68/-1; candidate blob verified 14899ae9929be62f8e943816034800dcc49eb78d; clean diff."
+            },
+            {
+              "command": "node docs/tools/paired-context-pilot-report.mjs --self-test (base and candidate)",
+              "expected": "Preserved original cases and new diagnostic eligibility cases",
+              "observed": "49/49 base, 53/53 candidate. Pin mismatches, unpinned and matching dirty/clean manifests, failed/partial/all-zero trials and no-inference sentinel passed."
+            },
+            {
+              "command": "node --test (base and candidate snapshots)",
+              "expected": "Complete successful original baseline",
+              "observed": "25 passed, 1 failed on both, 0 skipped; unchanged transport self-test fails at age-keygen, unavailable on PATH."
+            },
+            {
+              "command": "git ls-remote https://github.com/mattl3w1s/factory.git HEAD",
+              "expected": "Native Git checkout accessible",
+              "observed": "TLS certificate-chain validation failed; used verified GitHub snapshot, did not bypass TLS."
+            }
+          ],
+          "missing_evidence": [
+            "Successful full unchanged baseline; exact native Git clone on this cloud host; fresh integration checks."
+          ],
+          "limitations": [
+            "No owner laptop or external provider runs. Reconstructed snapshot uses Node 24.24.0. No promotion."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Cloud model telemetry unavailable; test code used no provider inference."
+          },
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-cloud-chatgpt-f154-1225-1330",
+            "session_id": null,
+            "harness": "ChatGPT",
+            "harness_version": null,
+            "model": "GPT-6.2 Sol",
+            "provider": "OpenAI",
+            "model_version": null,
+            "routing": "independent connected GitHub cloud agent with isolated Linux shell",
+            "effort": null,
+            "contribution": "Independent exact diff review and executed base/candidate checks",
+            "evidence_source": "Pinned ea386df7cab2bc5018a20f56f893df809a77255e and ca3b84c728a5c7d9e7adefbf28973482b8cab4a5; 41 GitHub-fetched base files hash-verified, changed candidate blob hash independently checked, isolated snapshot tests",
+            "uncertainty": "A snapshot was reconstructed rather than cloning exact Git objects because TLS validation failed; Node 24.24.0 rather than project pin 24.11.0; full oracle and Docker not verified; usage not exposed."
+          }
+        }
+      ],
+      "claim": null,
       "history": [
         {
           "date": "2026-12-25T16:29:35Z",
@@ -58938,6 +59019,26 @@
             "contribution": "Independent claim",
             "evidence_source": "main b921e1052c0cae86457c382ae4d6b6bc9d2d1fae, queue 591b4aea7b9e5da3d7f72eed310d98b637ef37e5",
             "uncertainty": "Cloud usage and executable dependencies not yet verified."
+          }
+        },
+        {
+          "date": "2026-12-25T19:33:38.851Z",
+          "reason": "Independent R verified scoped F-154 behavior; full baseline blocked by missing age-keygen, same base and candidate. Submitted block verdict without promotion.",
+          "reviewed_head": "ca3b84c728a5c7d9e7adefbf28973482b8cab4a5",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-cloud-chatgpt-f154-1225-1330",
+            "session_id": null,
+            "harness": "ChatGPT",
+            "harness_version": null,
+            "model": "GPT-6.2 Sol",
+            "provider": "OpenAI",
+            "model_version": null,
+            "routing": "independent connected GitHub cloud agent with isolated Linux shell",
+            "effort": null,
+            "contribution": "Independent exact diff review and executed base/candidate checks",
+            "evidence_source": "Pinned ea386df7cab2bc5018a20f56f893df809a77255e and ca3b84c728a5c7d9e7adefbf28973482b8cab4a5; 41 GitHub-fetched base files hash-verified, changed candidate blob hash independently checked, isolated snapshot tests",
+            "uncertainty": "A snapshot was reconstructed rather than cloning exact Git objects because TLS validation failed; Node 24.24.0 rather than project pin 24.11.0; full oracle and Docker not verified; usage not exposed."
           }
         }
       ]
