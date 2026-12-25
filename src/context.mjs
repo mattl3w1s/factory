@@ -37,6 +37,30 @@ export function textFile(repo,path,maxBytes=512*1024){
     return {text:bytes.toString('utf8'),digest:hash(bytes)};
   }catch{return null;}
 }
+const SNIPPET_UNITS=300;
+// toLowerCase can lengthen a character (U+0130), so map a lowercased index back to the original line.
+function originalRange(line,lowerIndex){
+  let start=0,lower=0;
+  for(const char of line){
+    lower+=char.toLowerCase().length;
+    if(lower>lowerIndex)return [start,start+char.length];
+    start+=char.length;
+  }
+  return [start,start];
+}
+// Offsets and lengths are UTF-16 code units of the original line.
+function snippet(line,matchStart,matchEnd){
+  let start=0,end=line.length;
+  if(line.length>SNIPPET_UNITS){
+    const before=Math.max(0,Math.floor((SNIPPET_UNITS-(matchEnd-matchStart))/2));
+    start=Math.max(0,Math.min(matchStart-before,line.length-SNIPPET_UNITS));
+    end=start+SNIPPET_UNITS;
+    // Do not cut a surrogate pair at either edge.
+    if(start<matchStart&&line.codePointAt(start-1)>0xffff)start++;
+    if(line.codePointAt(end-1)>0xffff)end--;
+  }
+  return {text:line.slice(start,end),snippetStart:start,snippetEnd:end,clipped:start>0||end<line.length,matchStart,matchOffset:matchStart-start,units:'utf16-code-units'};
+}
 export function searchFiles(repo,paths,query,{limit=30,word=false}={}){
   required(query,'query');
   const q=query.toLowerCase();
@@ -50,10 +74,16 @@ export function searchFiles(repo,paths,query,{limit=30,word=false}={}){
     scanned++;
     const lines=source.text.split(/\r?\n/);
     for(let i=0;i<lines.length;i++){
-      if(pattern?pattern.test(lines[i]):lines[i].toLowerCase().includes(q)){
-        if(matches.length>=limit){truncated=true;break outer;}
-        matches.push({path,line:i+1,text:lines[i].slice(0,300)});
-      }
+      const line=lines[i];
+      const found=pattern?pattern.exec(line):null;
+      const lowerIndex=pattern?-1:line.toLowerCase().indexOf(q);
+      if(!found&&lowerIndex<0)continue;
+      if(matches.length>=limit){truncated=true;break outer;}
+      // The word pattern may consume one leading delimiter; its trailing boundary is zero-width.
+      const [matchStart,matchEnd]=found
+        ?[found.index+found[0].length-query.length,found.index+found[0].length]
+        :[originalRange(line,lowerIndex)[0],originalRange(line,lowerIndex+q.length-1)[1]];
+      matches.push({path,line:i+1,...snippet(line,matchStart,matchEnd)});
     }
   }
   return {matches,scanned,skipped,eligible:paths.length,truncated,provenance:word?'lexical-identifier':'literal-text'};
