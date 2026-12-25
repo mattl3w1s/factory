@@ -11873,7 +11873,7 @@
       "priority": 40,
       "title": "Read-only design of fail-closed authorized inject against authorized service-scope labels",
       "kind": "report",
-      "status": "reviewed",
+      "status": "complete",
       "depends_on": [
         "F-042"
       ],
@@ -12091,6 +12091,26 @@
         {
           "date": "2026-12-25T00:21:05Z",
           "reason": "R-laptop-d1a93f6a independently reviewed F-044 candidate 215dfb342e0b61203dbb07c053d1d137c189c439. Verdict approve. Report-only fail-closed inject design; pending scope not a service grant; no promotion."
+        },
+        {
+          "date": "2026-12-25T00:24:27Z",
+          "reason": "Accept independently reviewed F-044 report at 215dfb342e0b61203dbb07c053d1d137c189c439. R-laptop-d1a93f6a approved the report-only fail-closed inject design. Completing it does not implement the gate or treat pending scope01 as a service grant. No promotion.",
+          "reviewed_head": "215dfb342e0b61203dbb07c053d1d137c189c439",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "laptop queue-only push of coordinator-verified F-044/F-045 completion and F-046/F-047 ready refill after cloud GitHub write failed; F-046 not implemented in this step",
+            "evidence_source": "origin/main at 79699fb04ce1333a1dd77dc509ba66c2d5962261, independent R approvals of pinned F-044/F-045 SHAs, and coordinator intended queue change; coordinator commit 97ea062 was not fetchable",
+            "uncertainty": "exact coordinator queue blob 3d6ebaf was unavailable; reconstruction follows the coordinator intended status changes, refill titles, dependencies, kind, allowed paths, and acceptance"
+          }
         }
       ],
       "claim": null
@@ -12100,7 +12120,7 @@
       "priority": 41,
       "title": "Offline measurement of poll.mjs selector against the current queue without inference",
       "kind": "report",
-      "status": "reviewed",
+      "status": "complete",
       "depends_on": [
         "F-012"
       ],
@@ -12337,6 +12357,112 @@
         {
           "date": "2026-12-25T00:21:44Z",
           "reason": "R-laptop-d1a93f6a independently reviewed F-045 candidate 48c58cfc33e9f1117c4f9471170f8523e1a873d1. Verdict approve. Report-only poll selector measurement; no promotion."
+        },
+        {
+          "date": "2026-12-25T00:24:27Z",
+          "reason": "Accept independently reviewed F-045 report at 48c58cfc33e9f1117c4f9471170f8523e1a873d1. R-laptop-d1a93f6a approved the report-only poll selector measurement. Completing it does not authorize queue, poll, test, policy, or dashboard changes. No promotion.",
+          "reviewed_head": "48c58cfc33e9f1117c4f9471170f8523e1a873d1",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "laptop queue-only push of coordinator-verified F-044/F-045 completion and F-046/F-047 ready refill after cloud GitHub write failed; F-046 not implemented in this step",
+            "evidence_source": "origin/main at 79699fb04ce1333a1dd77dc509ba66c2d5962261, independent R approvals of pinned F-044/F-045 SHAs, and coordinator intended queue change; coordinator commit 97ea062 was not fetchable",
+            "uncertainty": "exact coordinator queue blob 3d6ebaf was unavailable; reconstruction follows the coordinator intended status changes, refill titles, dependencies, kind, allowed paths, and acceptance"
+          }
+        }
+      ],
+      "claim": null
+    },
+    {
+      "id": "F-046",
+      "priority": 42,
+      "title": "Implement fail-closed authorized inject against authorized service-scope labels",
+      "kind": "code",
+      "status": "ready",
+      "depends_on": [
+        "F-044"
+      ],
+      "allowed_paths": [
+        "coordination/secrets/transport/"
+      ],
+      "acceptance": [
+        "Implement the reviewed F-044 design on the authorized inject path only. Fail closed unless --require-signature is present and --scope-id names a pinned authorized label with matching recipient_id and a non-synthetic-only purpose.",
+        "Use synthetic fixtures only. Do not change published pending scope01, encrypt real credentials, publish envelopes, enroll a real sender, modify the recipient registry, or authorize the pending scope. Do not approve recipient trust.",
+        "Freeze task-specific checks. Retain F-015 and F-028 acceptance. Run node --test. Independent review and gated promotion remain required.",
+        "Record sanitized findings, missing evidence and provenance. Candidate branches must not include coordination/queue.json."
+      ],
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-25T00:24:27Z",
+          "reason": "Refill ready I work after F-044 completion: implement fail-closed authorized inject on the owner-authorized transport path. Synthetic fixtures only; pending scope is not a service grant; independent review and gated promotion required.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "laptop queue-only push of coordinator-verified F-044/F-045 completion and F-046/F-047 ready refill after cloud GitHub write failed; F-046 not implemented in this step",
+            "evidence_source": "origin/main at 79699fb04ce1333a1dd77dc509ba66c2d5962261, independent R approvals of pinned F-044/F-045 SHAs, and coordinator intended queue change; coordinator commit 97ea062 was not fetchable",
+            "uncertainty": "exact coordinator queue blob 3d6ebaf was unavailable; reconstruction follows the coordinator intended status changes, refill titles, dependencies, kind, allowed paths, and acceptance"
+          }
+        }
+      ],
+      "claim": null
+    },
+    {
+      "id": "F-047",
+      "priority": 43,
+      "title": "Read-only remaining real-secret gates after accepted F-044 fail-closed inject design",
+      "kind": "report",
+      "status": "ready",
+      "depends_on": [
+        "F-044"
+      ],
+      "allowed_paths": [
+        "docs/agent-evidence/F-047.md"
+      ],
+      "acceptance": [
+        "Pin current origin/main and the independently reviewed F-044 candidate 215dfb342e0b61203dbb07c053d1d137c189c439. Record which real-secret gates remain after the accepted fail-closed inject design: verified recipient, independently verified same-repo transport, authenticated sender/manifest provenance, and authorized service scope. Treat published pending scope01 as public metadata, not a service grant.",
+        "Do not encrypt real credentials, publish envelopes, enroll a real sender, modify the recipient registry, change transport, or authorize the pending scope. Do not approve recipient trust.",
+        "Run node --test only as baseline observation.",
+        "Record sanitized findings, missing evidence and provenance in the allowed report path only."
+      ],
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-25T00:24:27Z",
+          "reason": "Refill ready I work after F-044 completion: remaining real-secret gates after accepted fail-closed inject design. Report only; pending scope is not a service grant; no secrets, registry, transport, or scope authorization.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "laptop queue-only push of coordinator-verified F-044/F-045 completion and F-046/F-047 ready refill after cloud GitHub write failed; F-046 not implemented in this step",
+            "evidence_source": "origin/main at 79699fb04ce1333a1dd77dc509ba66c2d5962261, independent R approvals of pinned F-044/F-045 SHAs, and coordinator intended queue change; coordinator commit 97ea062 was not fetchable",
+            "uncertainty": "exact coordinator queue blob 3d6ebaf was unavailable; reconstruction follows the coordinator intended status changes, refill titles, dependencies, kind, allowed paths, and acceptance"
+          }
         }
       ],
       "claim": null
@@ -13207,6 +13333,25 @@
         "contribution": "laptop queue-only push of coordinator-verified F-044/F-045 review_ready release after cloud GitHub write failed",
         "evidence_source": "origin/main at 07b4af6b1171e64247266e302d4b046a812067d7, submitted F-044/F-045 candidate SHAs, report-only diffs, and coordinator intended queue change; coordinator commit 215f1f2 was not fetchable",
         "uncertainty": "exact coordinator queue blob aaf21da was unavailable; reconstruction follows the coordinator intended status changes"
+      }
+    },
+    {
+      "date": "2026-12-25T00:24:27Z",
+      "decision": "Accept reviewed reports F-044 and F-045 as complete evidence-only deliverables pinned to independently approved SHAs 215dfb342e0b61203dbb07c053d1d137c189c439 and 48c58cfc33e9f1117c4f9471170f8523e1a873d1. Do not modify recipient registry. Preserve F-002 claim. Pending scope is not a service grant. Refill ready I tasks F-046 fail-closed authorized inject implementation on the owner-authorized transport path and F-047 remaining real-secret gates after accepted F-044. No secrets.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push of coordinator-verified F-044/F-045 completion and F-046/F-047 ready refill after cloud GitHub write failed; F-046 not implemented in this step",
+        "evidence_source": "origin/main at 79699fb04ce1333a1dd77dc509ba66c2d5962261, independent R approvals of pinned F-044/F-045 SHAs, and coordinator intended queue change; coordinator commit 97ea062 was not fetchable",
+        "uncertainty": "exact coordinator queue blob 3d6ebaf was unavailable; reconstruction follows the coordinator intended status changes, refill titles, dependencies, kind, allowed paths, and acceptance"
       }
     }
   ]
