@@ -28326,7 +28326,7 @@
         "Update docs/queue-summary.md to document the output bound. Do not change queue-audit.mjs, task-packet.mjs, poll.mjs, README.md, docs/usage.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work.",
         "Freeze synthetic checks for bounded output, oversized fail-closed or truncated-with-flag behavior, unchanged completeness labels, and no queue mutation. Run the documented summary commands against current origin/main and node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "promoting",
+      "status": "promoted",
       "attempts": [
         {
           "attempt": 1,
@@ -28698,14 +28698,119 @@
             "evidence_source": "fresh origin/main 323c0ac620c19e2d1b989d55df564ecc7530838c",
             "uncertainty": null
           }
+        },
+        {
+          "date": "2026-12-25T03:00:39Z",
+          "reason": "Record F-090 promotion of reviewed candidate a86c95d3b72679c7b5aeaeb1cea6a224267247f0 as 7cea38210181ff13bd5a770a4d3f190b10167ff3. Leave F-062 blocked. F-002 claim was not stolen.",
+          "reviewed_head": "a86c95d3b72679c7b5aeaeb1cea6a224267247f0",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-090 promotion queue record",
+            "evidence_source": "fresh origin/main 7cea38210181ff13bd5a770a4d3f190b10167ff3",
+            "uncertainty": null
+          }
         }
       ],
-      "claim": {
-        "role": "R",
+      "claim": null,
+      "promotion": {
+        "promoted_at": "2026-12-25T03:00:39Z",
         "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T03:00:16Z",
-        "heartbeat_at": "2026-12-25T03:00:16Z",
-        "base_sha": "323c0ac620c19e2d1b989d55df564ecc7530838c"
+        "role": "R",
+        "claim": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "claimed_at": "2026-12-25T03:00:16Z",
+          "heartbeat_at": "2026-12-25T03:00:39Z",
+          "base_sha": "323c0ac620c19e2d1b989d55df564ecc7530838c"
+        },
+        "reviewed_head": "a86c95d3b72679c7b5aeaeb1cea6a224267247f0",
+        "reviewed_base": "6f733fcb19404bf8a7a81af18733956266652958",
+        "integration_base": "ad4278bbe6c679425661ba106808eb4a29c2cbd1",
+        "integrated_sha": "7cea38210181ff13bd5a770a4d3f190b10167ff3",
+        "paths": [
+          "docs/tools/queue-summary.mjs",
+          "docs/queue-summary.md"
+        ],
+        "commands": [
+          {
+            "command": "cherry-pick reviewed F-090 commit onto fresh main ad4278b",
+            "expected": "clean apply; reviewed diff identical",
+            "observed": "7cea382; queue-summary files only; reviewed diff identical; blobs 2f11c39 and 1393128"
+          },
+          {
+            "command": "node docs/tools/queue-summary.mjs --self-test",
+            "expected": "8 completeness and 11 delivery checks",
+            "observed": "8 and 11 checks passed"
+          },
+          {
+            "command": "node docs/tools/queue-summary.mjs --queue <current-queue>",
+            "expected": "bounded completeness summary",
+            "observed": "2108 bytes; task_count 92; output_truncated false; queue hash unchanged"
+          },
+          {
+            "command": "node docs/tools/queue-summary.mjs --queue <current-queue> --as-of 2026-12-25T00:00:00Z",
+            "expected": "bounded delivery summary",
+            "observed": "3108 bytes; claim age does not authorize reassignment"
+          },
+          {
+            "command": "independent 250-task bound fixture",
+            "expected": "task_count 250; 200 task_ids; output_truncated",
+            "observed": "250 200 true"
+          },
+          {
+            "command": "node docs/tools/queue-audit.mjs --self-test",
+            "expected": "promoted F-089 audit preserved",
+            "observed": "19 checks passed"
+          },
+          {
+            "command": "mise exec -- node --test",
+            "expected": "baseline",
+            "observed": "26 pass, 0 fail"
+          },
+          {
+            "command": "git push origin HEAD:main (non-force)",
+            "expected": "fast-forward",
+            "observed": "ad4278b..7cea382"
+          }
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "subscription_coverage": null,
+          "explanation": "No model inference ran for this promotion. Unknown is null, not zero."
+        },
+        "elapsed_ms": 42000,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+          "harness": "Cursor Agent",
+          "harness_version": null,
+          "model": "Composer",
+          "provider": "Cursor",
+          "model_version": null,
+          "routing": "cursor-native-laptop",
+          "effort": null,
+          "contribution": "independent F-090 integration verification and non-force promotion",
+          "evidence_source": "fresh main integration worktree, pinned reviewed candidate, post-push origin/main checks",
+          "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+        },
+        "limitations": [
+          "C must confirm integrated SHA before complete.",
+          "F-062 remains blocked. F-002 claim was not stolen."
+        ]
       }
     },
     {
