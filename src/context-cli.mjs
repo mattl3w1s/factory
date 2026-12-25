@@ -12,6 +12,7 @@ if(!action||action==='help'||action==='--help'){
   symbol NAME [--path PATH --all]    inspect exact declaration or list ambiguities
   tests PATH [--depth 2]             candidate related tests (heuristic)
   read PATH [--start 1 --lines 80]   line-numbered live source
+    [--column N]                     window long lines around 1-based column (UTF-16 units)
   neighbors PATH [--depth 2 --direction both]
   expand PATH|DIR|* [--depth 1]      broaden working set
   check [ID|*]                       run configured checks on the full candidate
@@ -25,7 +26,7 @@ if(!action||action==='help'||action==='--help'){
 Read/search outside the focus freely; native tools remain available.`);
 }else{
   try{
-    const {values,positionals}=parseArgs({args:process.argv.slice(3),allowPositionals:true,options:{all:{type:'boolean'},limit:{type:'string'},start:{type:'string'},lines:{type:'string'},depth:{type:'string'},direction:{type:'string'},backend:{type:'string'},path:{type:'string'},kind:{type:'string'}}});
+    const {values,positionals}=parseArgs({args:process.argv.slice(3),allowPositionals:true,options:{all:{type:'boolean'},limit:{type:'string'},start:{type:'string'},lines:{type:'string'},column:{type:'string'},depth:{type:'string'},direction:{type:'string'},backend:{type:'string'},path:{type:'string'},kind:{type:'string'}}});
     const [first,...rest]=positionals;
     const args={...values};
     if(['read','neighbors','expand','remember','tests'].includes(action))args.path=first;else args.query=positionals.join(' ');
