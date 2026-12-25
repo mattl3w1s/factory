@@ -19620,7 +19620,7 @@
         "Do not document unpromoted F-064 queue-audit as present on main. Do not change poll.mjs, queue.json, runtime, web, or protected paths. Allowed path is docs/operator-quickstart.md only.",
         "Verify the documented poll commands against current origin/main. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "reviewed",
+      "status": "promotion_ready",
       "attempts": [
         {
           "attempt": 1,
@@ -19853,8 +19853,29 @@
             "evidence_source": "origin/main at e14c45e4e40deef94ad97d77167da7371b256d48, submitted F-067/F-068 SHAs, coordinator note c-complete-f064-release-f067-f068.md; coordinator commit 6305d9efc544eadd16c596aa6e8088935025667d was not fetchable",
             "uncertainty": "exact coordinator queue blob 031e7f45d7c7881a1031dd9400e37c60d5ffdc71 was unavailable; reconstruction follows the coordinator intended status changes"
           }
+        },
+        {
+          "date": "2026-12-25T02:01:21Z",
+          "reason": "Set F-067 promotion_ready for independently approved candidate 726ed6308d19b821b03218e9efdf58aa984f2dcc. R still performs integration. Leave F-062 blocked. No promotion in this step.",
+          "reviewed_head": "726ed6308d19b821b03218e9efdf58aa984f2dcc",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "laptop queue-only push of F-067/F-068 promotion_ready and F-069/F-070 ready refill; no implementation, claim, or promotion in this step",
+            "evidence_source": "origin/main at cd6815874bcacb5b2c4bf557ab5dfe9ba0291c8a, independent R approvals of pinned F-067/F-068 SHAs, coordinator note c-promote-f067-f068-refill-f069-f070.md; coordinator commit 5acea64a856d218f185289498257269934980656 was not fetchable",
+            "uncertainty": "exact coordinator queue blob ec6cbf0a03b40269804943831cba5be305ec782b was unavailable; reconstruction follows the coordinator intended status changes and refill titles"
+          }
         }
-      ]
+      ],
+      "claim": null
     },
     {
       "id": "F-068",
@@ -19872,7 +19893,7 @@
         "Do not overlap claimed F-002 web/ work or unpromoted F-064 paths. Do not change task-packet.mjs, poll.mjs, queue schema, runtime, or protected paths. Allowed path is docs/usage.md only.",
         "Verify the documented packet command against current origin/main. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "reviewed",
+      "status": "promotion_ready",
       "attempts": [
         {
           "attempt": 1,
@@ -20106,6 +20127,109 @@
             "contribution": "laptop queue-only push of F-064 completion and F-067/F-068 review_ready release; no promotion performed",
             "evidence_source": "origin/main at e14c45e4e40deef94ad97d77167da7371b256d48, submitted F-067/F-068 SHAs, coordinator note c-complete-f064-release-f067-f068.md; coordinator commit 6305d9efc544eadd16c596aa6e8088935025667d was not fetchable",
             "uncertainty": "exact coordinator queue blob 031e7f45d7c7881a1031dd9400e37c60d5ffdc71 was unavailable; reconstruction follows the coordinator intended status changes"
+          }
+        },
+        {
+          "date": "2026-12-25T02:01:21Z",
+          "reason": "Set F-068 promotion_ready for independently approved candidate ed973b0a39b23b2c0986272c35748fdcdca8998d. R still performs integration. Leave F-062 blocked. No promotion in this step.",
+          "reviewed_head": "ed973b0a39b23b2c0986272c35748fdcdca8998d",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "laptop queue-only push of F-067/F-068 promotion_ready and F-069/F-070 ready refill; no implementation, claim, or promotion in this step",
+            "evidence_source": "origin/main at cd6815874bcacb5b2c4bf557ab5dfe9ba0291c8a, independent R approvals of pinned F-067/F-068 SHAs, coordinator note c-promote-f067-f068-refill-f069-f070.md; coordinator commit 5acea64a856d218f185289498257269934980656 was not fetchable",
+            "uncertainty": "exact coordinator queue blob ec6cbf0a03b40269804943831cba5be305ec782b was unavailable; reconstruction follows the coordinator intended status changes and refill titles"
+          }
+        }
+      ],
+      "claim": null
+    },
+    {
+      "id": "F-069",
+      "title": "Document promoted queue-audit in README.md",
+      "kind": "code",
+      "priority": 60,
+      "depends_on": [
+        "F-064"
+      ],
+      "allowed_paths": [
+        "README.md"
+      ],
+      "acceptance": [
+        "Update README.md to document the promoted docs/tools/queue-audit.mjs support tool now present on origin/main. The audit is read-only and does not act on claims or produce a promotion decision.",
+        "Do not overlap F-067 docs/operator-quickstart.md or F-068 docs/usage.md. Do not change queue-audit.mjs, queue schema, runtime, web, or protected paths. Allowed path is README.md only.",
+        "Verify any documented audit command against current origin/main. Run node --test as baseline observation. Independent review required. Do not promote from I."
+      ],
+      "status": "ready",
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-25T02:01:21Z",
+          "reason": "Refill ready I work after F-067/F-068 review: document promoted queue-audit in README.md. Depends on complete F-064. Do not overlap F-067 or F-068 promotion paths. Leave F-062 blocked.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "laptop queue-only push of F-067/F-068 promotion_ready and F-069/F-070 ready refill; no implementation, claim, or promotion in this step",
+            "evidence_source": "origin/main at cd6815874bcacb5b2c4bf557ab5dfe9ba0291c8a, coordinator note c-promote-f067-f068-refill-f069-f070.md; coordinator commit 5acea64a856d218f185289498257269934980656 was not fetchable",
+            "uncertainty": "exact coordinator queue blob ec6cbf0a03b40269804943831cba5be305ec782b was unavailable; reconstruction follows the coordinator intended refill titles, dependencies, and allowed paths"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-070",
+      "title": "Document promoted poll large-queue read in coordination/WORKER.md",
+      "kind": "code",
+      "priority": 61,
+      "depends_on": [
+        "F-066"
+      ],
+      "allowed_paths": [
+        "coordination/WORKER.md"
+      ],
+      "acceptance": [
+        "Update coordination/WORKER.md to document that promoted coordination/poll.mjs can read coordination/queue.json larger than 1 MiB. Keep the idle no-inference rule.",
+        "Do not overlap F-067 docs/operator-quickstart.md or F-068 docs/usage.md. Do not change poll.mjs, queue.json, runtime, web, or protected paths. Allowed path is coordination/WORKER.md only.",
+        "Verify the documented poll selector command against current origin/main. Run node --test as baseline observation. Independent review required. Do not promote from I."
+      ],
+      "status": "ready",
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-25T02:01:21Z",
+          "reason": "Refill ready I work after F-067/F-068 review: document promoted poll large-queue read in coordination/WORKER.md. Depends on complete F-066. Do not overlap F-067 or F-068 promotion paths. Leave F-062 blocked.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "laptop queue-only push of F-067/F-068 promotion_ready and F-069/F-070 ready refill; no implementation, claim, or promotion in this step",
+            "evidence_source": "origin/main at cd6815874bcacb5b2c4bf557ab5dfe9ba0291c8a, coordinator note c-promote-f067-f068-refill-f069-f070.md; coordinator commit 5acea64a856d218f185289498257269934980656 was not fetchable",
+            "uncertainty": "exact coordinator queue blob ec6cbf0a03b40269804943831cba5be305ec782b was unavailable; reconstruction follows the coordinator intended refill titles, dependencies, and allowed paths"
           }
         }
       ]
