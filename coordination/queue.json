@@ -44966,14 +44966,8 @@
         "Do not change src/graph.mjs, src/context.mjs, src/context-cli.mjs, src/cli.mjs, extensions/context.ts, README.md, docs/context.md, docs/operator-quickstart.md, coordination/WORKER.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work, review_ready F-117 README.md work, review_ready F-118 docs/operator-quickstart.md work, or ready F-121 docs/context.md work.",
         "Verify the documented compound-hint behavior against current origin/main with a temporary fixture or equivalent deterministic check. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T06:29:02Z",
-        "heartbeat_at": "2026-12-25T06:29:02Z",
-        "base_sha": "57c8ca780ef25b987ac00d82ccf424599072fdee"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -45075,7 +45069,114 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T06:29:48Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T06:29:02Z",
+            "heartbeat_at": "2026-12-25T06:29:48Z",
+            "base_sha": "57c8ca780ef25b987ac00d82ccf424599072fdee"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "claude/f-122-usage-compound-hints-8ed0",
+            "base_sha": "b996462082bfadeefa88dbcc69077e58c297c7a4",
+            "head_sha": "6ed8a596c3a4f2c1843240dad760f587bae7cb26",
+            "changed_paths": [
+              "docs/usage.md"
+            ]
+          },
+          "summary": "Independent review approves F-122. Candidate 6ed8a59 parent is b996462 and changes only docs/usage.md. It documents that graph and focused path hints match camelCase, PascalCase, acronym, and underscore compound identifier parts, while original whole-word matches remain first. Named full paths lead focus seeds and turn compound matching off for that plan. Existing tools-profile, context CLI --column, queue-audit, queue-summary, and context-relevance fixture notes remain, with a pointer to docs/context.md. Independent fixture against current origin/main recovered PaymentRetry.ts for retry the payment and HTTPServer.ts for http server. Original whole-word payment matches ranked first. Named full path src/unrelated.ts stayed first. F-122 usage tokens, cost, and quota remain null and were not treated as zero. Claude plan-only inspection recommended approve after reading the candidate; independent R checks ran the fixture and node --test. node --test 26/26. Context-relevance fixture self-test 14/14. Not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Candidate parent is b996462082bfadeefa88dbcc69077e58c297c7a4. Diff versus that parent is limited to docs/usage.md. Current origin/main still has docs/usage.md blob 8a891c8, matching the candidate base. src/graph.mjs blob remains eb62723. Attempt usage input_tokens, output_tokens, cache tokens, reported_cost, and subscription_coverage remain null."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent fixture on current origin/main src/graph.mjs: 15/15. retry the payment recovered PaymentRetry.ts, paymentRetry.ts, and payment_retry.ts. http server recovered HTTPServer.ts. Whole-word payment matches ranked first. Named full path src/unrelated.ts stayed first. All-lowercase paymentretry.ts was not recovered. Graph default cap 12 held."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "The named-path-first and compound-off rules are documented for focus seeds. Graph hints have no explicit full-path step. That matches current main. Claude could not run node commands. F-062 remains blocked. F-002 claim was not stolen. F-123 and F-124 were not claimed or reviewed. Not promoted because the queue is not promotion_ready."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git rev-parse 6ed8a59^",
+              "expected": "b996462082bfadeefa88dbcc69077e58c297c7a4",
+              "observed": "b996462082bfadeefa88dbcc69077e58c297c7a4"
+            },
+            {
+              "command": "git diff --name-status b996462..6ed8a59",
+              "expected": "only docs/usage.md",
+              "observed": "M docs/usage.md"
+            },
+            {
+              "command": "independent compound-hint fixture against current origin/main src/graph.mjs",
+              "expected": "documented examples recovered; whole-word matches first; named full path stays first",
+              "observed": "15/15 checks passed; PaymentRetry.ts and HTTPServer.ts recovered; whole-word payment matches first; named src/unrelated.ts stayed first"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-122 inspection",
+              "expected": "Claude reviews local candidate without git network",
+              "observed": "Claude recommended approve after reading the candidate; node commands required approval and were not counted as a candidate defect"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail"
+            },
+            {
+              "command": "node docs/tools/context-relevance-fixture.mjs --self-test",
+              "expected": "14 checks passed",
+              "observed": "14 checks passed"
+            }
+          ],
+          "missing_evidence": [
+            "Claude could not run the fixture or node --test because node commands required approval.",
+            "Quota not measured."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude plan-only inspection used first-party claude.ai. Token usage, cost, and quota coverage were not exposed. F-122 attempt usage tokens, cost, and quota remain null. Unknown is null, not zero."
+          },
+          "elapsed_ms": null,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+            "harness_version": null,
+            "model": "sonnet",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, plan-only",
+            "effort": null,
+            "contribution": "independent F-122 usage.md compound-hint documentation review",
+            "evidence_source": "pinned candidate 6ed8a59, current origin/main compound-hint fixture, Claude local inspection, and node --test",
+            "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+          },
+          "limitations": [
+            "Documentation candidate; not promoted.",
+            "Does not review or release F-062.",
+            "Does not overlap claimed F-002 web work.",
+            "Does not claim or review F-123 or F-124."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-25T06:04:24Z",
@@ -45171,6 +45272,26 @@
             "effort": null,
             "contribution": "atomic F-122 review claim",
             "evidence_source": "fresh origin/main 57c8ca780ef25b987ac00d82ccf424599072fdee",
+            "uncertainty": null
+          }
+        },
+        {
+          "date": "2026-12-25T06:29:48Z",
+          "reason": "Independent review approves F-122 candidate 6ed8a596c3a4f2c1843240dad760f587bae7cb26. Not promoted. Leave F-062 blocked. Do not steal F-002. Do not claim or review F-123 or F-124.",
+          "reviewed_head": "6ed8a596c3a4f2c1843240dad760f587bae7cb26",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-122 independent review handoff",
+            "evidence_source": "fresh origin/main 1fd82cc4c274ce6417d87612dce7f8d84db668c4",
             "uncertainty": null
           }
         }
