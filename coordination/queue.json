@@ -49649,7 +49649,7 @@
         "Use synthetic cases for valid alias-only, canonical-only, both equal, both conflicting, absent, negative/fractional/nonfinite/string values and mixed categories; independent comparator confirms existing summary fields unchanged and records with aliases are visible without raw paths, IDs or explanations. Reproduce F-133 omission on pinned baseline and bounded diagnostic after; original self-test, node --test and independent R verification, no native model smoke/provider calls."
       ],
       "kind": "code",
-      "status": "promoting",
+      "status": "promoted",
       "attempts": [
         {
           "attempt": 1,
@@ -49862,13 +49862,7 @@
           ]
         }
       ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T13:07:51Z",
-        "heartbeat_at": "2026-12-25T13:07:51Z",
-        "base_sha": "e2b983525e48bcc2c7689d9e414826ab9adbdcab"
-      },
+      "claim": null,
       "history": [
         {
           "date": "2026-12-25T08:38:46Z",
@@ -49984,8 +49978,111 @@
             "evidence_source": "fresh origin/main e2b983525e48bcc2c7689d9e414826ab9adbdcab",
             "uncertainty": null
           }
+        },
+        {
+          "date": "2026-12-25T13:09:04Z",
+          "reason": "Promote F-134 reviewed candidate c8037be107026c244974d920429d1c63598bef3d as aee5a7969686c8d39d9a1a4d74a901f78b54c276. C must confirm before complete. Leave F-136 claimed. Leave F-135 ready. Leave F-133 blocked. Do not steal F-002.",
+          "reviewed_head": "c8037be107026c244974d920429d1c63598bef3d",
+          "integrated_sha": "aee5a7969686c8d39d9a1a4d74a901f78b54c276",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-134 promotion record",
+            "evidence_source": "fresh origin/main aee5a7969686c8d39d9a1a4d74a901f78b54c276",
+            "uncertainty": null
+          }
         }
-      ]
+      ],
+      "promotion": {
+        "promoted_at": "2026-12-25T13:09:04Z",
+        "worker_id": "R-laptop-d1a93f6a",
+        "role": "R",
+        "claim": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "claimed_at": "2026-12-25T13:07:51Z",
+          "heartbeat_at": "2026-12-25T13:09:04Z",
+          "base_sha": "e2b983525e48bcc2c7689d9e414826ab9adbdcab"
+        },
+        "reviewed_head": "c8037be107026c244974d920429d1c63598bef3d",
+        "reviewed_base": "701152a42f8a598b53a0912a882bff21c9bb6c73",
+        "integration_base": "daf29b4a69721465f8efcb1da883721bd52ba39d",
+        "integrated_sha": "aee5a7969686c8d39d9a1a4d74a901f78b54c276",
+        "paths": [
+          "docs/tools/queue-summary.mjs"
+        ],
+        "commands": [
+          {
+            "command": "apply reviewed F-134 docs/tools/queue-summary.mjs from c8037be onto fresh main daf29b4",
+            "expected": "only docs/tools/queue-summary.mjs; reviewed blob identical",
+            "observed": "aee5a79; queue-summary.mjs only; blob b2c43d9; current main parent blob matched candidate parent ab4944f"
+          },
+          {
+            "command": "independent queue-summary promotion fixture against pre-integration main and integrated tool",
+            "expected": "cache-alias diagnostic visible; existing summary keys unchanged; missing usage not treated as zero",
+            "observed": "39/39 before push and after push"
+          },
+          {
+            "command": "node docs/tools/queue-summary.mjs --self-test",
+            "expected": "preserved self-tests pass",
+            "observed": "integration self-tests passed, including cache alias self-test"
+          },
+          {
+            "command": "mise exec -- node --test",
+            "expected": "baseline",
+            "observed": "26 pass, 0 fail before and after push"
+          },
+          {
+            "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... F-134 integration inspection",
+            "expected": "Claude inspects integration without git network",
+            "observed": "Claude recommended ready after reading staged docs/tools/queue-summary.mjs; node commands were not run by Claude"
+          },
+          {
+            "command": "git push origin HEAD:main (non-force)",
+            "expected": "fast-forward",
+            "observed": "daf29b4..aee5a79 after F-136 claim moved main from 640e0fe with a queue-only commit. First integration be54669 was not pushed."
+          }
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "subscription_coverage": null,
+          "explanation": "Claude plan-only inspection used first-party claude.ai. Token usage, cost, and quota coverage were not exposed. F-134 attempt usage remains the recorded partial snapshot; cost and quota remain null. Unknown is null, not zero."
+        },
+        "elapsed_ms": null,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+          "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+          "harness_version": null,
+          "model": "sonnet",
+          "provider": "claude.ai",
+          "model_version": null,
+          "routing": "official Claude Code first-party subscription, plan-only",
+          "effort": null,
+          "contribution": "independent F-134 queue-summary cache-alias diagnostic promotion",
+          "evidence_source": "pinned candidate c8037be, integration aee5a79, independent queue-summary fixture, Claude local inspection, and node --test",
+          "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+        },
+        "limitations": [
+          "Queue-summary candidate; C must confirm before complete.",
+          "Does not promote F-136.",
+          "Does not review F-136.",
+          "Does not overlap claimed F-002 web work."
+        ]
+      }
     },
     {
       "id": "F-135",
