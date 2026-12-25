@@ -10395,7 +10395,7 @@
       "priority": 35,
       "title": "Offline measurement of context-cli search versus files for graph-omitted queue.json",
       "kind": "report",
-      "status": "claimed",
+      "status": "submitted",
       "depends_on": [
         "F-037"
       ],
@@ -10408,7 +10408,90 @@
         "Keep unrestricted file listing as the control. Run node --test only as baseline observation.",
         "Record sanitized commands, results, missing evidence and provenance in the allowed report path only."
       ],
-      "attempts": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T00:03:29Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T00:02:59Z",
+            "heartbeat_at": "2026-12-25T00:03:29Z",
+            "base_sha": "9e90896681b40bd8601fcc602ba598341ff477f3"
+          },
+          "candidate": {
+            "branch": "cursor/f-039-search-measure-8ed0",
+            "base_sha": "9e90896681b40bd8601fcc602ba598341ff477f3",
+            "head_sha": "a44483e65015bb4b9dde0f7b5f43dc5840b3fd2f",
+            "changed_paths": [
+              "docs/agent-evidence/F-039.md"
+            ]
+          },
+          "summary": "Offline search versus files measurement on pin 9e90896. Control listing 59 files including coordination/queue.json at 582896 bytes. indexRepo 58, omits that path. files --all still lists it. search --all skips it as larger than 512 KiB and cannot locate queue contents. No inference. No quality or quota claim.",
+          "commands": [
+            {
+              "command": "git ls-files on pin clone",
+              "expected": "unrestricted listing control",
+              "observed": "59 files; includes coordination/queue.json; median 0.005 s; 582896 bytes"
+            },
+            {
+              "command": "indexRepo on the same pin clone",
+              "expected": "graph coverage comparator",
+              "observed": "58 indexed files; omits coordination/queue.json; median 0.006 s"
+            },
+            {
+              "command": "context-cli files --all and files queue.json --all",
+              "expected": "whether listing still observes graph-omitted queue.json",
+              "observed": "files --all total 59 returned 30 truncated and includes queue.json; files queue.json --all returns the path"
+            },
+            {
+              "command": "context-cli search F-039 --all",
+              "expected": "whether search can locate queue contents omitted by the graph",
+              "observed": "0 matches; scanned 58; skipped 1; eligible 59; queue.json skipped above 512 KiB"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "No live model usage or quality comparator.",
+            "No pin where queue.json is above 256000 bytes but at or below 512 KiB."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No model inference ran. Cursor worker counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 30480,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-039 offline context-cli search versus files measurement for graph-omitted queue.json",
+            "evidence_source": "pinned clone, git ls-files, indexRepo, and context-cli files/search operations",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "One pin; not a quality or quota finding.",
+            "Search skip follows the existing 512 KiB live-file limit."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -10430,14 +10513,7 @@
             "uncertainty": "exact coordinator queue blob 58f2b05 was unavailable; reconstruction follows the coordinator intended status changes, refill titles, dependencies, and acceptance"
           }
         }
-      ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T00:02:59Z",
-        "heartbeat_at": "2026-12-25T00:02:59Z",
-        "base_sha": "9e90896681b40bd8601fcc602ba598341ff477f3"
-      }
+      ]
     }
   ],
   "decisions": [
