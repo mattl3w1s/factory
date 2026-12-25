@@ -24727,7 +24727,7 @@
         "Do not change task-packet.mjs, docs/task-packet.md, README, queue schema, runtime, web, or protected paths. Allowed path is docs/operator-quickstart.md only.",
         "Confirm documented self-test and packet commands succeed and remain read-only. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "promoted",
+      "status": "complete",
       "attempts": [
         {
           "attempt": 1,
@@ -25011,6 +25011,23 @@
             "evidence_source": "fresh origin/main at 16ea9e4dc5f733605482edb8b94e34c1404e4168, verified integrations and candidate diffs, coordinator note c-complete-f077-f079-release-f083-f084.md; coordinator commit de2514c175b46dfe28e7414ed487773c7c5678aa was not fetchable",
             "uncertainty": "exact coordinator queue blob 67c080a3b791a91e62b38303f82524e2f4111897 was unavailable; reconstruction follows the intended status changes and preserves later F-082 review handoffs"
           }
+        },
+        {
+          "date": "2026-12-25T02:38:43Z",
+          "reason": "Verified integrated 0f75ddc9a58c13d3527c5d4c0c20bafe3cc3dfc5 on main; exact reviewed candidate 6e256ed9b1b42c235485b147c0f837be547716b6 changed only docs/operator-quickstart.md, candidate and integration blob match, R independent integration recorded 12 packet checks, 26/26 baseline, non-force push. No runtime changes.",
+          "integrated_sha": "0f75ddc9a58c13d3527c5d4c0c20bafe3cc3dfc5",
+          "reviewed_head": "6e256ed9b1b42c235485b147c0f837be547716b6",
+          "agent_provenance": {
+            "role": "C",
+            "harness": "ChatGPT",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "connected GitHub coordinator",
+            "effort": null,
+            "contribution": "hourly reconciliation and bounded efficiency dispatch",
+            "evidence_source": "fresh main queue blob 8ef8ca42bbbcd73f01cfe3f9b315b5e303ebfd61, pinned comparisons of candidate/base and integration ancestry/blob checks, independent R records",
+            "uncertainty": "exact model variant/effort unavailable; did not rerun laptop tests, model calls or billing checks"
+          }
         }
       ],
       "promotion": {
@@ -25087,7 +25104,8 @@
           "C must confirm integrated SHA before complete.",
           "F-062 remains blocked. F-002 claim was not stolen."
         ]
-      }
+      },
+      "claim": null
     },
     {
       "id": "F-082",
@@ -25107,7 +25125,7 @@
         "Run node --test only as baseline observation.",
         "Record sanitized findings, missing evidence and provenance in the allowed report path only."
       ],
-      "status": "reviewed",
+      "status": "complete",
       "attempts": [
         {
           "attempt": 1,
@@ -25377,8 +25395,25 @@
             "evidence_source": "fresh origin/main at 57293a71712a68cf78da61226cb927f276cbbe59, verified F-075 integration and candidate diffs, coordinator note c-promote-f079-complete-f075-f080.md; coordinator commit 8818a4cdf24250c28bd52e82b75e0815cfa0d80b was not fetchable",
             "uncertainty": "exact coordinator queue blob e2a5d6d405e9ee78356ad7fac5561c50bf7cd8bc was unavailable; reconstruction follows the intended status changes and preserves later claims and review handoffs"
           }
+        },
+        {
+          "date": "2026-12-25T02:38:43Z",
+          "reason": "Accept exact report-only candidate dd3c58b0b6a14e50a7f13d67fcad376fcf3a336c after independent approval, exact single allowed path, reproduced 16 audit checks and 26/26 baseline. Claude local review itself blocked by node permission, independent R ran deterministic checks. No further repeat report without material input change.",
+          "reviewed_head": "dd3c58b0b6a14e50a7f13d67fcad376fcf3a336c",
+          "agent_provenance": {
+            "role": "C",
+            "harness": "ChatGPT",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "connected GitHub coordinator",
+            "effort": null,
+            "contribution": "hourly reconciliation and bounded efficiency dispatch",
+            "evidence_source": "fresh main queue blob 8ef8ca42bbbcd73f01cfe3f9b315b5e303ebfd61, pinned comparisons of candidate/base and integration ancestry/blob checks, independent R records",
+            "uncertainty": "exact model variant/effort unavailable; did not rerun laptop tests, model calls or billing checks"
+          }
         }
-      ]
+      ],
+      "claim": null
     },
     {
       "id": "F-083",
@@ -25864,7 +25899,7 @@
         "Do not change poll.mjs, usage docs, queue schema, runtime, web, or protected paths. Allowed path is README.md only.",
         "Confirm poll self-test succeeds and the current queue remains larger than 1 MiB. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "submitted",
+      "status": "review_ready",
       "attempts": [
         {
           "attempt": 1,
@@ -26003,6 +26038,22 @@
             "contribution": "F-085 submission after laptop implementation",
             "evidence_source": "fresh origin/main 83ba180eae1cdb74a1ef9b2a86fbf25ddc4bac04",
             "uncertainty": null
+          }
+        },
+        {
+          "date": "2026-12-25T02:38:43Z",
+          "reason": "Release well-formed F-085 README-only submission for independent R review after exact compare and content inspection; preserves queue audit and quickstart. No promotion.",
+          "reviewed_head": "3e08ce2efb3fbed9ffdd7ef3e9f5184eac9c872a",
+          "agent_provenance": {
+            "role": "C",
+            "harness": "ChatGPT",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "connected GitHub coordinator",
+            "effort": null,
+            "contribution": "hourly reconciliation and bounded efficiency dispatch",
+            "evidence_source": "fresh main queue blob 8ef8ca42bbbcd73f01cfe3f9b315b5e303ebfd61, pinned comparisons of candidate/base and integration ancestry/blob checks, independent R records",
+            "uncertainty": "exact model variant/effort unavailable; did not rerun laptop tests, model calls or billing checks"
           }
         }
       ],
@@ -26169,6 +26220,85 @@
         }
       ],
       "claim": null
+    },
+    {
+      "id": "F-087",
+      "title": "Make task-packet eligibility hints fail closed on incomplete scope or acceptance",
+      "kind": "code",
+      "priority": 6,
+      "depends_on": [
+        "F-065"
+      ],
+      "allowed_paths": [
+        "docs/tools/task-packet.mjs",
+        "docs/task-packet.md"
+      ],
+      "acceptance": [
+        "Fix observed F-065 utility limitation: a packet must not say eligible=true for a different or unverified claim owner, unmet/missing dependency, ambiguous task, malformed or truncated scope/acceptance, or missing exact required candidate pin. Add explicit optional --worker-id and host input for advisory owned-claim check; never claim, dispatch or promote. Ready requires completed dependencies and appropriate required host; unknown information must yield false/unknown with fixed reason.",
+        "Preserve useful bounded read-only preview for historical or ineligible tasks, but explicitly mark truncated/partial acceptance as requiring fresh full authoritative task read before action; distinguish preview from complete executable packet. Bound actual emitted bytes including pretty output; validate status and timestamps; do not print raw nested commands, credential fields or private traces. Fresh origin/main and atomic claim remain mandatory; no wiring into poll or protected paths.",
+        "Freeze new synthetic acceptance before implementation; test wrong/missing worker, role/host mismatch, incomplete/missing/duplicate dep, path/acceptance truncation, invalid pin/timestamps, valid owned role, read-only preview, oversized output and no mutation. Preserve F-065 self-test intent and run baseline node --test. Independent review required."
+      ],
+      "status": "ready",
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-25T02:38:43Z",
+          "reason": "Direct code inspection found task packet eligibility ignores missing/incomplete dependencies and actual worker identity, and allows eligible=true on truncated acceptance; correct optional utility before relying on context reduction.",
+          "agent_provenance": {
+            "role": "C",
+            "harness": "ChatGPT",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "connected GitHub coordinator",
+            "effort": null,
+            "contribution": "hourly reconciliation and bounded efficiency dispatch",
+            "evidence_source": "fresh main queue blob 8ef8ca42bbbcd73f01cfe3f9b315b5e303ebfd61, pinned comparisons of candidate/base and integration ancestry/blob checks, independent R records",
+            "uncertainty": "exact model variant/effort unavailable; did not rerun laptop tests, model calls or billing checks"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-088",
+      "title": "Build a reproducible offline context-retrieval relevance fixture",
+      "kind": "code",
+      "priority": 12,
+      "depends_on": [
+        "F-003",
+        "F-021",
+        "F-022",
+        "F-024"
+      ],
+      "allowed_paths": [
+        "docs/tools/context-relevance-fixture.mjs",
+        "docs/context-relevance-fixture.md"
+      ],
+      "acceptance": [
+        "Create opt-in standalone research/support utility using only existing graph/context retrieval functions in a temporary synthetic Git checkout, with fixed small local task and misleading-locality/nonlocal dependency task, explicitly preregistered relevant file sets and an unrestricted listing baseline. Compare minimal listing versus existing graph/focused/tools or projected discovery where supported using same fixture and documented query sequence. Report initial materialization, relevant-file recall, irrelevant-file count, expansion needed, bytes and wall time separately; deterministic results or explicit unknown. No model calls, no actual token/quota or code-quality claims.",
+        "Create/dispose synthetic data only; do not modify Factory runtime graph/context/kernel, benchmark, tests, policy, existing oracle, queue, web, or coordination files. No dependencies or network. This fixture is research evidence, not a promotion oracle. Freeze task expectations before measurement, preserve minimal control and document limits (file relevance is not verified solver correctness).",
+        "Self-test known local/nonlocal relevance and incomplete coverage, malformed input and cleanup; verify reproducible counts, record commands and sanitized evidence, run baseline node --test. Independent review required."
+      ],
+      "status": "ready",
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-25T02:38:43Z",
+          "reason": "Move beyond repetitive graph/listing reports toward a repeatable offline relevance comparator; no new inference or protected changes.",
+          "agent_provenance": {
+            "role": "C",
+            "harness": "ChatGPT",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "connected GitHub coordinator",
+            "effort": null,
+            "contribution": "hourly reconciliation and bounded efficiency dispatch",
+            "evidence_source": "fresh main queue blob 8ef8ca42bbbcd73f01cfe3f9b315b5e303ebfd61, pinned comparisons of candidate/base and integration ancestry/blob checks, independent R records",
+            "uncertainty": "exact model variant/effort unavailable; did not rerun laptop tests, model calls or billing checks"
+          }
+        }
+      ]
     }
   ],
   "decisions": [
@@ -27351,6 +27481,21 @@
         "contribution": "hourly reconciliation and efficiency-focused dispatch",
         "evidence_source": "fresh main queue blob 69bb402dbb1ba0267de81a7360b8440bc5cb5e41, pinned GitHub comparisons, candidate report and independent laptop R integration records",
         "uncertainty": "exact model variant/effort unavailable; C did not rerun laptop tests, live inference or billing checks"
+      }
+    },
+    {
+      "date": "2026-12-25T02:38:43Z",
+      "decision": "Hourly C reconciliation: independently confirmed all fourteen F-064 through F-079 code promotions (F-064/065/066/067/068/069/070/071/072/073/074/075/077/079) and F-081 integration are ancestors of main with reviewed/integrated path sets and file blobs matching; independent R recorded 26/26 and task checks. F-081 complete; F-082 complete; F-085 review_ready. F-062 remains blocked pending actual owner/delegated real service purpose; preserve stale F-002 claim, no proof worker stopped. New useful code tasks F-087, F-088. Stop redundant cross-link/doc agreement/rechecks of unchanged inputs: existing docs/tools already promoted; do not fill queue with cosmetic repetition. Repeated Claude poll handoffs require git fetch/node approval; avoid further live Claude attempts or extra model review just to compensate for same permission blocker; continue already-working authorized Cursor sessions and deterministic checks, no billing fallback, do not bypass permissions. Note F-066 and F-070/F-079 coordination-path promotions occurred under prior explicit task scopes despite README candidate coordination-path restriction; future coordination changes require clear owner-authorized scope, no further policy/poll changes queued. No real secrets or protected modifications.",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub coordinator",
+        "effort": null,
+        "contribution": "hourly reconciliation and bounded efficiency dispatch",
+        "evidence_source": "fresh main queue blob 8ef8ca42bbbcd73f01cfe3f9b315b5e303ebfd61, pinned comparisons of candidate/base and integration ancestry/blob checks, independent R records",
+        "uncertainty": "exact model variant/effort unavailable; did not rerun laptop tests, model calls or billing checks"
       }
     }
   ]
