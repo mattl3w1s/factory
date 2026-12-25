@@ -52027,7 +52027,7 @@
         "Add standalone offline read-only CLI accepting local F-135 manifest, config, suite and benchmark report. Verify SHA-256 pins, target base and exact one-repeat task/variant/context contract against suite, reject missing/duplicate/extra trials or mismatches and unsupported schema. Clearly label report's absence of model/route/Factory provenance where not carried; do not infer it from hashes. Summarize per-variant verified status, observed input/output/cacheRead/cacheWrite separately and total only when all nonnegative finite integer values known, context prompt/result bytes when known, durations, nulls and reasons, and predetermined F-135 retention gate (both verified and all usage observed; treatment strictly lower => repeat candidate only, never claim savings/remaining quota). Report sanitized bounded aggregates without raw prompts, source, run IDs or paths. No automatic launches or changes to existing pilot, frozen oracle, benchmark, kernel, tests or provider calls.",
         "Use deterministic synthetic reports and generated F-135 manifest/config/suite: both pass lower/equal/higher, one failed, null/missing/invalid usage, zero, malformed/mismatched pins/base/schema, duplicate/missing trial, invalid context, no native inference, unchanged input bytes; independent evaluator recomputes expected aggregates. Existing node --test and preserved pilot self-test as available (Docker absence explicitly labeled); independent R review."
       ],
-      "status": "reviewing",
+      "status": "reviewed",
       "attempts": [
         {
           "attempt": 1,
@@ -52121,14 +52121,116 @@
           }
         }
       ],
-      "reviews": [],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T13:44:08Z",
-        "heartbeat_at": "2026-12-25T13:44:08Z",
-        "base_sha": "03684a1ecfbc44ea525eb14e62c08c154265180f"
-      },
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T13:45:02Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T13:44:08Z",
+            "heartbeat_at": "2026-12-25T13:45:02Z",
+            "base_sha": "03684a1ecfbc44ea525eb14e62c08c154265180f"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "claude/f-138-pilot-report-8ed0",
+            "base_sha": "8709dd877861bc5ec250ad0490a5e08ab6dab2e3",
+            "head_sha": "dd1259c3f1a123dc21837ee65dfedfd9905309d5",
+            "changed_paths": [
+              "docs/tools/paired-context-pilot-report.mjs"
+            ]
+          },
+          "summary": "Independent review approves F-138. Candidate dd1259c parent is claim base 8709dd8 and adds only docs/tools/paired-context-pilot-report.mjs. Independent evaluator 172/172: treatment lower is repeat_candidate; equal and higher are not_retained; failed, null, missing, and invalid usage are no_conclusion; totals stay null when a component is unknown; a single zero component remains observed 0; all-zero usage is no_conclusion. Schema, base, duplicate, missing-trial, invalid-context, and pin mismatches fail closed. Input bytes stayed unchanged. Real CLI report with native trust off launched no native client and retained no_conclusion. Report self-test 49/49. Preserved pilot self-test 8/8 with Docker missing and local non-Docker labels. node --test 26/26. Attempt usage remains null; cost and quota remain null. Claude plan-only inspection recommended approve. Not promoted. F-139 left submitted. F-137 report not merged.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Diff versus claim base 8709dd877861bc5ec250ad0490a5e08ab6dab2e3 adds only docs/tools/paired-context-pilot-report.mjs. Pilot generator, kernel, CLI, benchmark, and tests are unchanged versus the claim base. Attempt usage remains null; reported_cost and subscription_coverage remain null."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent checks recomputed retention aggregates without the candidate helpers. Fail-closed retention held for failed, missing, null, and invalid usage. A reported zero component stayed observed. Input manifest, config, suite, and report bytes were unchanged. The real CLI report with native trust off did not create the sentinel client marker. Output omitted the task prompt, run IDs, and scratch paths. Remaining quota stayed null."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Claude could not run node commands. Without --manifest-sha256 the tool can still return a retention decision while reporting manifestPinned false. Verified status is taken from the report and is not rechecked. F-139 left submitted and was not reviewed. F-137 report was not merged. Not promoted."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status 8709dd8..dd1259c",
+              "expected": "only docs/tools/paired-context-pilot-report.mjs",
+              "observed": "A docs/tools/paired-context-pilot-report.mjs"
+            },
+            {
+              "command": "independent synthetic evaluator against generated F-135 manifest/config/suite and a real no-inference CLI report",
+              "expected": "fail-closed retention gates; unchanged input bytes; no native client launched",
+              "observed": "172/172 checks passed; sentinel marker absent; input bytes unchanged"
+            },
+            {
+              "command": "node docs/tools/paired-context-pilot-report.mjs --self-test",
+              "expected": "preserved candidate self-test passes",
+              "observed": "49 checks passed"
+            },
+            {
+              "command": "node docs/tools/paired-context-pilot.mjs --self-test",
+              "expected": "preserved pilot self-test passes and labels Docker absence",
+              "observed": "8 checks passed; dockerVerification missing; local non-Docker labels"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-138 inspection",
+              "expected": "Claude reviews local candidate without git network",
+              "observed": "Claude recommended approve after reading the candidate; node commands were not run by Claude"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail on candidate and current main"
+            }
+          ],
+          "missing_evidence": [
+            "Claude could not run the independent evaluator or node --test.",
+            "Quota not measured.",
+            "F-138 attempt usage counters were not exposed; unknown is null, not zero."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude plan-only inspection used first-party claude.ai. Token usage, cost, and quota coverage were not exposed. F-138 attempt usage remains null; cost and quota remain null. Unknown is null, not zero."
+          },
+          "elapsed_ms": null,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+            "harness_version": null,
+            "model": "sonnet",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, plan-only",
+            "effort": null,
+            "contribution": "independent F-138 paired-context-pilot-report review",
+            "evidence_source": "pinned candidate dd1259c, claim base 8709dd8, independent evaluator, preserved self-tests, Claude local inspection, and node --test",
+            "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+          },
+          "limitations": [
+            "Report-tool candidate; not promoted.",
+            "Does not review F-139.",
+            "Does not merge the F-137 report.",
+            "Does not overlap claimed F-002 web work."
+          ]
+        }
+      ],
+      "claim": null,
       "history": [
         {
           "date": "2026-12-25T13:31:46Z",
@@ -52182,6 +52284,26 @@
             "effort": null,
             "contribution": "F-138 review claim",
             "evidence_source": "fresh origin/main 03684a1ecfbc44ea525eb14e62c08c154265180f",
+            "uncertainty": null
+          }
+        },
+        {
+          "date": "2026-12-25T13:45:02Z",
+          "reason": "Independent review approves F-138 candidate dd1259c3f1a123dc21837ee65dfedfd9905309d5. Not promoted. Leave F-139 submitted. Do not merge F-137. Do not steal F-002.",
+          "reviewed_head": "dd1259c3f1a123dc21837ee65dfedfd9905309d5",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-138 independent review handoff",
+            "evidence_source": "fresh origin/main f9f44000ba40e05f7bf8ad114fc29e714c98b957",
             "uncertainty": null
           }
         }
