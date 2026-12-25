@@ -30,7 +30,7 @@ The unrestricted listing baseline is the `minimal` strategy: every tracked fixtu
 The same fixture and documented query sequence compare:
 
 - `minimal`: unrestricted listing
-- `graph`: lexical path hints
+- `graph`: path hints. A tracked path named in the prompt ranks first, and its direct import neighbors are also candidates. A prompt that names no tracked path uses lexical path hints.
 - `focused`: lexical seeds plus direct import neighbors
 - `tools`: bounded `searchFiles` over fixture contents using the frozen content query. Empty search results stay empty. Tools does not fall back to graph path hints.
 - `projected`: materialized focused view
@@ -54,11 +54,14 @@ File relevance is not verified solver correctness. The fixture makes no token, q
 
 ## Self-test
 
-The self-test covers known local and nonlocal relevance, incomplete initial coverage (`nonlocal` graph recall `0.5` with expansion `1`), tools search that differs from graph hints, malformed task or strategy input, reproducible counts, and disposal of the fixture checkout plus projected view and run directories.
+The self-test covers known local and nonlocal relevance, incomplete initial coverage (`nonlocal` graph recall `0.5` with expansion `1`), malformed task or strategy input, reproducible counts, and disposal of the fixture checkout plus projected view and run directories.
+
+It requires `nonlocal` tools and graph selections to differ. It requires `local` tools and graph selections to differ only when either one has recall other than `1`.
 
 ## F-088 attempt 2 checks
 
 1. Tools search uses frozen content queries `twice` and `tax`.
-2. Tools selected files are not identical to graph selected files on either frozen task.
-3. Nonlocal graph initial recall is `0.5` and expansion needed is `1`.
-4. After `runFixture`, the synthetic checkout, projected view, and run directories are gone.
+2. On the `local` task, graph and tools both select `src/local/add.mjs` and `src/local/util.mjs` with recall `1`. The `local` prompt names `src/local/add.mjs`, which graph hints rank first.
+3. On the `nonlocal` task, tools selects `lib/tax.mjs` and `src/checkout/pay.mjs`, while graph selects only `src/checkout/pay.mjs`.
+4. Nonlocal graph initial recall is `0.5` and expansion needed is `1`.
+5. After `runFixture`, the synthetic checkout, projected view, and run directories are gone.
