@@ -56231,10 +56231,16 @@
         "Current indexRepo builds the import resolution set from all tracked paths but omits missing, nonregular/symlink and >256000-byte paths from graph nodes; relative-import edges can target omitted nonnodes and neighbors can return a path that itself is unknown. Ensure emitted graph edges have both endpoints present in the eligible graph snapshot, while keeping first tracked-path resolution precedence (if the preferred target is omitted, do not silently substitute a lower-priority extension or index). This is a graph snapshot consistency fix, not access control. Native reads remain available; preserve eligible ordinary relative import edges, extension ordering, graph hint ranking and focus behavior, no core/test/oracle changes.",
         "Use independent temporary Git fixtures: tracked missing file, oversized file, symlink, regular eligible target and exact omitted target with lower-priority eligible extension; show baseline dangling edges, candidate none, no false alternative resolution, ordinary graph/neighbor/focus unchanged, no broad context loss. Run original F-088 and F-126 deck unchanged, report any metric changes without inference/quality claims, node --test and independent R review. Do not edit the decks, protected tests or existing oracle, no model smoke."
       ],
-      "status": "ready",
+      "status": "claimed",
       "attempts": [],
       "reviews": [],
-      "claim": null,
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "claimed_at": "2026-12-25T14:52:28Z",
+        "heartbeat_at": "2026-12-25T14:52:28Z",
+        "base_sha": "fefd6cb5b1259e275caaf9fd0bfba67e35bf898d"
+      },
       "history": [
         {
           "date": "2026-12-25T14:34:38Z",
@@ -56249,6 +56255,25 @@
             "contribution": "Independent integration reconciliation, exact submitted documentation diff inspection, and bounded evidence-driven pilot/graph dispatch",
             "evidence_source": "Pinned main 6c7aa05b0e9ba9ab17ecee49b58521efa9410598 and fresh queue blob f490850c7469fc3943ce9bf35566b64520522ea9; exact F-133 and F-138–F-142 candidate/integration paths, blobs and ancestry; pinned F-137 report and approval; F-143/F-144 candidate/base/main blobs and diffs; current adapter/official wrapper, graph and context neighbors source",
             "uncertainty": "C did not rerun worker tests, Docker, or model calls. F-137 report establishes missing Docker and explicit wrapper wiring, not native trial readiness. F-133 owner clearance is recorded by laptop handoff; C checked the integration and independent review. Actual quota and complete token usage unknown."
+          }
+        },
+        {
+          "date": "2026-12-25T14:52:28Z",
+          "reason": "Claim F-147 to keep indexed-import edges inside the eligible graph snapshot in src/graph.mjs. Leave F-146 submitted. Do not steal F-002. Leave F-062, F-123, and F-124 blocked. Do not promote.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-147 claim only; no implementation, review, or promotion in this step",
+            "evidence_source": "fresh origin/main at fefd6cb5b1259e275caaf9fd0bfba67e35bf898d",
+            "uncertainty": null
           }
         }
       ]
