@@ -37,6 +37,32 @@ export function textFile(repo,path,maxBytes=512*1024){
     return {text:bytes.toString('utf8'),digest:hash(bytes)};
   }catch{return null;}
 }
+const SNIPPET_LIMIT=300;
+function firstMatchStart(line,query,pattern){
+  if(pattern){
+    pattern.lastIndex=0;
+    const found=pattern.exec(line);
+    if(!found)return -1;
+    const matched=found[0];
+    const at=matched.toLowerCase().lastIndexOf(query.toLowerCase());
+    return found.index+(at<0?0:at);
+  }
+  return line.toLowerCase().indexOf(query.toLowerCase());
+}
+function boundedSnippet(line,matchStart,matchLength){
+  if(line.length<=SNIPPET_LIMIT){
+    return {text:line,snippet_start:0,snippet_end:line.length,clipped:false,match_start:matchStart,match_offset:matchStart,units:'utf16-code-units'};
+  }
+  let start=0;
+  if(matchLength>=SNIPPET_LIMIT) start=Math.max(0,Math.min(matchStart,line.length-SNIPPET_LIMIT));
+  else{
+    start=matchStart-Math.floor((SNIPPET_LIMIT-matchLength)/2);
+    if(start<0)start=0;
+    if(start+SNIPPET_LIMIT>line.length)start=line.length-SNIPPET_LIMIT;
+  }
+  const text=line.slice(start,start+SNIPPET_LIMIT);
+  return {text,snippet_start:start,snippet_end:start+text.length,clipped:start>0||start+text.length<line.length,match_start:matchStart,match_offset:matchStart-start,units:'utf16-code-units'};
+}
 export function searchFiles(repo,paths,query,{limit=30,word=false}={}){
   required(query,'query');
   const q=query.toLowerCase();
@@ -50,9 +76,11 @@ export function searchFiles(repo,paths,query,{limit=30,word=false}={}){
     scanned++;
     const lines=source.text.split(/\r?\n/);
     for(let i=0;i<lines.length;i++){
-      if(pattern?pattern.test(lines[i]):lines[i].toLowerCase().includes(q)){
+      const matchStart=firstMatchStart(lines[i],query,pattern);
+      if(matchStart>=0){
         if(matches.length>=limit){truncated=true;break outer;}
-        matches.push({path,line:i+1,text:lines[i].slice(0,300)});
+        const snippet=boundedSnippet(lines[i],matchStart,query.length);
+        matches.push({path,line:i+1,...snippet});
       }
     }
   }
