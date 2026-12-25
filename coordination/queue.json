@@ -24236,8 +24236,86 @@
         "Do not change task-packet.mjs, docs/task-packet.md, README, queue schema, runtime, web, or protected paths. Allowed path is docs/operator-quickstart.md only.",
         "Confirm documented self-test and packet commands succeed and remain read-only. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "claimed",
-      "attempts": [],
+      "status": "submitted",
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T02:28:52Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T02:28:22Z",
+            "heartbeat_at": "2026-12-25T02:28:52Z",
+            "base_sha": "d4dabaedd74a6d90bfff82b9bf6b6b5d688558bb"
+          },
+          "candidate": {
+            "branch": "cursor/f-081-quickstart-task-packet-8ed0",
+            "base_sha": "d4dabaedd74a6d90bfff82b9bf6b6b5d688558bb",
+            "head_sha": "6e256ed9b1b42c235485b147c0f837be547716b6",
+            "changed_paths": [
+              "docs/operator-quickstart.md"
+            ]
+          },
+          "summary": "docs/operator-quickstart.md now documents optional read-only task-packet usage and preserves existing promoted operator-quickstart content. Documented self-test and packet commands succeeded and remained read-only. Claude poll dispatch could not claim because git fetch required approval; implementation completed on the laptop I worker after that failed handoff.",
+          "commands": [
+            {
+              "command": "FACTORY_WORKER_BACKEND=claude FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/poll.mjs I",
+              "expected": "dispatch F-081",
+              "observed": "Claude reported git fetch approval refusal; no claim; poll stopped"
+            },
+            {
+              "command": "node docs/tools/task-packet.mjs --self-test",
+              "expected": "documented self-test succeeds",
+              "observed": "12 checks passed"
+            },
+            {
+              "command": "node docs/tools/task-packet.mjs --queue coordination/queue.json --id F-065 --role I",
+              "expected": "bounded read-only packet",
+              "observed": "2278 packet bytes; dispatch and promotion_decision null; queue hash unchanged"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Claude dispatch did not complete the claim or implementation.",
+            "Quota not measured."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude dispatch ran but counters were not exposed. Cursor worker counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 180000,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+            "effort": null,
+            "contribution": "F-081 operator-quickstart task-packet documentation",
+            "evidence_source": "claim base d4dabae, candidate 6e256ed, and documented task-packet commands",
+            "uncertainty": "Claude dispatch token usage not exposed"
+          },
+          "limitations": [
+            "Docs only.",
+            "Not promoted."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -24277,15 +24355,29 @@
             "evidence_source": "fresh origin/main d4dabaedd74a6d90bfff82b9bf6b6b5d688558bb",
             "uncertainty": null
           }
+        },
+        {
+          "date": "2026-12-25T02:28:52Z",
+          "reason": "Submit F-081 at 6e256ed9b1b42c235485b147c0f837be547716b6. Diff limited to docs/operator-quickstart.md. Independent review required. No promotion.",
+          "reviewed_head": "6e256ed9b1b42c235485b147c0f837be547716b6",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+            "effort": null,
+            "contribution": "F-081 submission after laptop implementation",
+            "evidence_source": "fresh origin/main b972a73ee343a788a6043c00c2d40f43422a03ce",
+            "uncertainty": null
+          }
         }
       ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T02:28:22Z",
-        "heartbeat_at": "2026-12-25T02:28:22Z",
-        "base_sha": "d4dabaedd74a6d90bfff82b9bf6b6b5d688558bb"
-      }
+      "claim": null
     },
     {
       "id": "F-082",
