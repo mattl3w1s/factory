@@ -58957,7 +58957,7 @@
         "Create a concrete standalone runbook for two user LaunchAgents (or an explicit lightweight foreground alternative) in separate dedicated clean checkout paths, stable worker IDs, absolute mise path and working directories, explicit Claude/Pi selection, plan-only/no paid overflow, owner laptop host flag, and start/stop/status commands. Show sample plists or scripts only, not installation on any host. Explain awake/power/network/login prerequisites, sleep/offline behavior, logs privacy, auth preflight, owner-controlled updates, no blanket restart loops on quota/error/incomplete handoff; preserve poll.mjs fail-stop semantics and never steal claims. Distinguish continuous deterministic polling from model inference and development queue from runtime dashboard.",
         "Verify examples against current poll/worker contracts; validate any plist/XML examples with a local parser and run baseline node --test if exact checkout available. No new service provisioning, paid API, laptop login, credentials, direct dashboard exposure, or changes to protected runtime/coordination files. Report host-specific install verification as not run. Independent R review and eligible integration."
       ],
-      "status": "reviewing",
+      "status": "reviewed",
       "attempts": [
         {
           "attempt": 1,
@@ -59056,14 +59056,94 @@
           ]
         }
       ],
-      "reviews": [],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-cloud-chatgpt-f155-1225",
-        "claimed_at": "2026-12-25T19:31:57.554Z",
-        "heartbeat_at": "2026-12-25T19:31:57.554Z",
-        "base_sha": "ab3760fb43270855c94bc696346b7b27fef9dc7f"
-      },
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T19:32:51.607Z",
+          "worker_id": "R-cloud-chatgpt-f155-1225",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-cloud-chatgpt-f155-1225",
+            "claimed_at": "2026-12-25T19:31:57.554Z",
+            "heartbeat_at": "2026-12-25T19:32:51.607Z",
+            "base_sha": "ab3760fb43270855c94bc696346b7b27fef9dc7f"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cloud/f-155-unattended-laptop-1225",
+            "base_sha": "b3457f524ce37826aa87a4f470abe121ab60d80c",
+            "head_sha": "27a45c973091a45e9b8616e46413a1746b6069c3",
+            "changed_paths": [
+              "docs/unattended-laptop.md"
+            ]
+          },
+          "summary": "Documentation scope and acceptance verified by exact diff and independent offline checks. Full preserved baseline unavailable on this cloud host; promotion remains gated.",
+          "findings": [
+            {
+              "severity": "limitation",
+              "material": true,
+              "detail": "Exact Git checkout failed certificate-chain verification. Host also lacks Docker, mise and age-keygen. No full node --test or clean integration check ran. Obtain required fresh integration baseline before promotion."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "No macOS launchctl/plutil or live provider checks. Linux plist parser validates syntax and settings only."
+            }
+          ],
+          "commands": [
+            {
+              "command": "GitHub compare pinned base..candidate; git hash-object candidate doc and pinned poll.mjs",
+              "expected": "One allowed file, exact pinned bytes",
+              "observed": "One added docs/unattended-laptop.md; hashes matched 95c4dc2 and 79ee335 respectively. Pinned wrapper, mise, project and worker contracts consistent with examples."
+            },
+            {
+              "command": "node <pinned poll.mjs> --self-test",
+              "expected": "Offline selector tests pass",
+              "observed": "24 checks passed on Node v24.24.0 without provider inference."
+            },
+            {
+              "command": "Python plistlib parse I and derived R; bash -n fenced sh",
+              "expected": "Separate process identities, paths and logs; fail-stop settings; syntax valid",
+              "observed": "2 plists and 5 shell snippets passed. No commands from snippets executed."
+            },
+            {
+              "command": "git ls-remote public repository refs/heads/main; check local tools",
+              "expected": "Clean exact checkout feasible",
+              "observed": "GitHub TLS chain failed, no bypass; Docker, mise and age-keygen absent."
+            }
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Cloud session telemetry not exposed. No personal provider calls by the checks."
+          },
+          "elapsed_ms": 54053,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-cloud-chatgpt-f155-1225",
+            "session_id": "cloud-r-f155-1225",
+            "harness": "ChatGPT",
+            "harness_version": null,
+            "provider": "OpenAI",
+            "model": "GPT-6.2 Sol",
+            "model_version": null,
+            "effort": null,
+            "routing": "connected GitHub and Linux Node/Python/Bash",
+            "contribution": "Independent F-155 review of exact documentation candidate",
+            "evidence_source": "Pinned GitHub compare b3457f524ce37826aa87a4f470abe121ab60d80c..27a45c973091a45e9b8616e46413a1746b6069c3, candidate and tool blobs, independently executed syntax and selector checks",
+            "uncertainty": "No preserved full baseline, macOS install/runtime, provider, or live supervision observation. Cloud usage not exposed."
+          },
+          "limitations": [
+            "No full baseline or integration evidence.",
+            "No owner laptop checks."
+          ]
+        }
+      ],
+      "claim": null,
       "history": [
         {
           "date": "2026-12-25T18:54:47.939Z",
@@ -59148,6 +59228,26 @@
             "contribution": "Independent review claim",
             "evidence_source": "Queue at ab3760fb43270855c94bc696346b7b27fef9dc7f",
             "uncertainty": "No tests performed at claim time."
+          }
+        },
+        {
+          "date": "2026-12-25T19:32:51.607Z",
+          "reason": "Independent R approved scoped runbook after offline validation; C must preserve full baseline gate for promotion.",
+          "reviewed_head": "27a45c973091a45e9b8616e46413a1746b6069c3",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-cloud-chatgpt-f155-1225",
+            "session_id": "cloud-r-f155-1225",
+            "harness": "ChatGPT",
+            "harness_version": null,
+            "provider": "OpenAI",
+            "model": "GPT-6.2 Sol",
+            "model_version": null,
+            "effort": null,
+            "routing": "connected GitHub and Linux Node/Python/Bash",
+            "contribution": "Independent F-155 review of exact documentation candidate",
+            "evidence_source": "Pinned GitHub compare b3457f524ce37826aa87a4f470abe121ab60d80c..27a45c973091a45e9b8616e46413a1746b6069c3, candidate and tool blobs, independently executed syntax and selector checks",
+            "uncertainty": "No preserved full baseline, macOS install/runtime, provider, or live supervision observation. Cloud usage not exposed."
           }
         }
       ]
