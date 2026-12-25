@@ -45,6 +45,7 @@ See [self-hosting and autoresearch](docs/autoresearch.md). Use a stable referenc
 
 ## Documentation
 
+- [Operator quickstart](docs/operator-quickstart.md)
 - [Architecture and roadmap](docs/architecture.md)
 - [Running and configuring projects](docs/usage.md)
 - [Providers and subscription billing](docs/providers.md)
