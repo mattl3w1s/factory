@@ -24160,7 +24160,7 @@
         "Run node --test only as baseline observation.",
         "Record sanitized findings, missing evidence and provenance in the allowed report path only."
       ],
-      "status": "reviewing",
+      "status": "reviewed",
       "attempts": [
         {
           "attempt": 1,
@@ -24235,7 +24235,113 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T02:30:06Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T02:29:14Z",
+            "heartbeat_at": "2026-12-25T02:30:06Z",
+            "base_sha": "c1f5447532ea2330080be8c015b0a8aad38a03e8"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-080-task-packet-agree-8ed0",
+            "base_sha": "e6d77b5b09c28822e082800595b554a39f10b661",
+            "head_sha": "588238d56bccdaddb32da3f93e36596b3a48fe96",
+            "changed_paths": [
+              "docs/agent-evidence/F-080.md"
+            ]
+          },
+          "summary": "Independent review approves F-080. Candidate adds only docs/agent-evidence/F-080.md. Pin blobs match the report. Independent recheck on current origin/main confirms documented task-packet self-test and packet commands succeed, packet generation remains read-only, and docs/task-packet.md plus docs/usage.md still document the same commands. Claude plan-only backend inspected local files and recommended block only because it could not run node commands; independent verification ran those checks. node --test 26/26. Report only; not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Diff is only the allowed docs/agent-evidence/F-080.md. Pin e6d77b5 blobs match the report: task-packet.md 1f93ef6, task-packet.mjs e122625, usage.md 082c1cc, queue 9c27c78 and 1332122 bytes. F-065 and F-072 were complete on that pin. F-002 web/ work was not overlapped."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent current-main recheck: self-test 12 checks passed; documented F-065 I packet returned packet_bytes 2278 versus current queue 1380666, read_only true, dispatch and promotion_decision null; queue hash and size unchanged. Current task-packet.md and usage.md still document the packet commands. CLI parseArgs options remain queue, id, role, and self-test."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Report only. Claude recommended block because node commands required approval in that session. Independent R checks ran those commands. F-062 remains blocked. F-002 claim was not stolen. F-077 was not promoted."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status e6d77b5..588238d",
+              "expected": "only docs/agent-evidence/F-080.md",
+              "observed": "A docs/agent-evidence/F-080.md"
+            },
+            {
+              "command": "verify reported pin blobs and F-065/F-072 complete",
+              "expected": "report pin matches e6d77b5",
+              "observed": "blobs and statuses match"
+            },
+            {
+              "command": "node docs/tools/task-packet.mjs --self-test",
+              "expected": "documented self-test succeeds",
+              "observed": "12 checks passed"
+            },
+            {
+              "command": "node docs/tools/task-packet.mjs --queue <current-queue> --id F-065 --role I",
+              "expected": "bounded read-only packet",
+              "observed": "2278 packet bytes vs 1380666 queue bytes; dispatch and promotion_decision null; queue hash unchanged"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-080 inspection",
+              "expected": "Claude reviews local report without git network",
+              "observed": "Claude recommended block only because node commands required approval; local pin and docs/CLI agreement observed"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Claude could not run the packet commands or node --test because those commands required approval.",
+            "Quota not measured."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude plan-only preflight reported first-party claude.ai Pro and Sonnet. Token usage and quota coverage were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 52000,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+            "harness_version": null,
+            "model": "sonnet",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, plan-only",
+            "effort": null,
+            "contribution": "independent F-080 task-packet docs and CLI agreement report review",
+            "evidence_source": "pinned candidate F-080.md, current origin/main packet docs and CLI, independent command reruns, Claude local inspection, and node --test",
+            "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+          },
+          "limitations": [
+            "Report only; reports need not be merged.",
+            "Does not change task-packet code, README, operator docs, runtime, web, or protected paths.",
+            "Does not promote F-077."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-25T02:23:28Z",
@@ -24315,14 +24421,7 @@
             "uncertainty": "exact coordinator queue blob 3a213e3338e32d86ed0ad2f32db92665eef813d9 was unavailable; reconstruction follows the intended status changes and preserves later F-077/F-078 review handoffs"
           }
         }
-      ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T02:29:14Z",
-        "heartbeat_at": "2026-12-25T02:29:14Z",
-        "base_sha": "c1f5447532ea2330080be8c015b0a8aad38a03e8"
-      }
+      ]
     },
     {
       "id": "F-081",
