@@ -48086,15 +48086,99 @@
         "Do not change src/graph.mjs, src/context.mjs, src/cli.mjs, extensions/context.ts, README.md, docs/context.md, docs/usage.md, docs/operator-quickstart.md, docs/context-relevance-deck.md, docs/tools/context-relevance-deck.mjs, coordination/WORKER.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work, promotion_ready F-129 README.md work, or review_ready F-130 docs/operator-quickstart.md work. Do not revive blocked F-123 or F-124 documentation tasks.",
         "Verify omitted-depth behavior against current origin/main with a temporary fixture or equivalent deterministic check: invoking tests without depth must match depth 1, not depth 2. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T07:12:32Z",
-        "heartbeat_at": "2026-12-25T07:12:32Z",
-        "base_sha": "1c4b7bb8b3db5d86ba2d8cffec8afa4cfad396ba"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T07:13:20Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T07:12:32Z",
+            "heartbeat_at": "2026-12-25T07:13:20Z",
+            "base_sha": "1c4b7bb8b3db5d86ba2d8cffec8afa4cfad396ba"
+          },
+          "candidate": {
+            "branch": "claude/f-131-context-depth-help-8ed0",
+            "base_sha": "1c4b7bb8b3db5d86ba2d8cffec8afa4cfad396ba",
+            "head_sha": "811bdadc3e11ceb944a6dfb416f7cb020de1b532",
+            "changed_paths": [
+              "src/context-cli.mjs"
+            ]
+          },
+          "summary": "src/context-cli.mjs help now shows --depth 1, the omitted default, for tests PATH and neighbors PATH (previously --depth 2). Two help-text lines; no behavior change.",
+          "commands": [
+            {
+              "command": "temporary git fixture, indexRepo + initializeContext + context-cli.mjs tests/neighbors with no depth, --depth 1, --depth 2 and --help, on a clean base checkout and the candidate worktree before commit (check script sha256 47e6c4a791e8f27e36f2bce43cc547cd49d7dd85fcde3e9c905372c75fb2e7a9)",
+              "expected": "omitted equals depth 1 and differs from depth 2; base and candidate results equal; only candidate help shows depth 1",
+              "observed": "pass for both actions; tests omitted: near.test.mjs, depth 2 adds far.test.mjs; neighbors omitted: mid.mjs,near.test.mjs, depth 2 adds far.test.mjs"
+            },
+            {
+              "command": "mise exec -- node --test (node v24.11.0, clean detached checkout of base)",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "mise exec -- node --test (node v24.11.0, candidate worktree with the edit, before commit)",
+              "expected": "all pass",
+              "observed": "26 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "git diff --check; git diff --name-only base head",
+              "expected": "clean, src/context-cli.mjs only",
+              "observed": "clean; src/context-cli.mjs only"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 mise exec -- node coordination/claude-subscription.mjs --check (before claim)",
+              "expected": "ready, first-party",
+              "observed": "ready true; claude.ai; firstParty; pro; extra usage operator-confirmed disabled, not independently verified"
+            }
+          ],
+          "missing_evidence": [
+            "Independent R review and fresh integration not yet done.",
+            "Checks did not run in the Docker image from .factory/project.json.",
+            "No vendor integration tests run.",
+            "Pi extension not exercised.",
+            "Fixture script is local, not committed; R should reproduce independently.",
+            "No solver-quality, token or quota claim."
+          ],
+          "usage": {
+            "input_tokens": 20,
+            "output_tokens": 9688,
+            "cache_read_tokens": 455016,
+            "cache_write_tokens": 53132,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Partial: summed from the local Claude Code session transcript (10 assistant messages, deduplicated by message id) before queue submission; excludes later turns. Cost and quota coverage not exposed; unknown is null."
+          },
+          "elapsed_ms": 69461,
+          "elapsed_note": "First transcript timestamp to queue submission.",
+          "retries": 0,
+          "interventions": 0,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "77ef685b-1e56-49b3-8cdf-b6adbe85791d",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "claude-sonnet-5-6",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, headless sdk-cli, owner_laptop",
+            "effort": "harness reports 1.5; CLAUDE_EFFORT=medium",
+            "contribution": "F-131 claim, help-text change, deterministic verification, submission",
+            "evidence_source": "pinned claim base, pushed candidate head, locally run commands, local session transcript for usage",
+            "uncertainty": "worker ID reused from earlier sessions as directed; extra usage disabled is operator-confirmed, not independently verified"
+          },
+          "limitations": [
+            "Help text only; no test asserts the help wording.",
+            "The help shows the default, not the accepted 1-4 range."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
