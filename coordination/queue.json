@@ -18180,7 +18180,7 @@
         "Bound output to safe task identifiers, counts and fixed diagnostic codes; never print raw traces, commands, prompts, secret fields or arbitrary untrusted strings. Use existing 1 MB queue as a read-only test input; report summary and limitations, not full content. Preserve existing queue-summary tool; avoid automatic gate or policy modifications.",
         "Freeze new task-specific synthetic checks before implementation, exercise duplicates, cycles, missing dep, inconsistent/duplicate claims, malformed fields, scope collisions, nonindependent review, missing promotion evidence, valid and stale claim, empty queue, sanitized output and no mutation. Run existing node --test. Document read-only use; independent R review required."
       ],
-      "status": "promoting",
+      "status": "promoted",
       "attempts": [
         {
           "attempt": 1,
@@ -18713,12 +18713,87 @@
           }
         }
       ],
-      "claim": {
-        "role": "R",
+      "promotion": {
+        "promoted_at": "2026-12-25T01:55:23Z",
         "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T01:54:28Z",
-        "heartbeat_at": "2026-12-25T01:54:28Z",
-        "base_sha": "1441a841c9bfa09e016f83ab40107a90258f97d6"
+        "role": "R",
+        "claim": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "claimed_at": "2026-12-25T01:54:28Z",
+          "heartbeat_at": "2026-12-25T01:55:23Z",
+          "base_sha": "1441a841c9bfa09e016f83ab40107a90258f97d6"
+        },
+        "reviewed_head": "64d31d1c48b4c00617c2c2df04a131d3ec374f8b",
+        "reviewed_base": "17cbfac9bf64309fd0abc7cf9061597ebb4e0d8d",
+        "integration_base": "7844fee0790d6581ee76b0e9edd1d13648258e7d",
+        "integrated_sha": "13b4021e1097724b7028042441c5bca32e8c61ad",
+        "paths": [
+          "docs/tools/queue-audit.mjs",
+          "docs/queue-audit.md"
+        ],
+        "commands": [
+          {
+            "command": "cherry-pick reviewed F-064 attempt 2 commit onto fresh main 7844fee",
+            "expected": "clean apply; reviewed diff identical",
+            "observed": "13b4021; audit tool and docs only; reviewed diff identical"
+          },
+          {
+            "command": "node docs/tools/queue-audit.mjs --self-test",
+            "expected": "16 checks passed",
+            "observed": "16 checks passed"
+          },
+          {
+            "command": "directory-prefix submitted fixture and path-prefix collision fixture",
+            "expected": "prefix accepted; collisions still fail",
+            "observed": "transport prefix 0 errors; web/ vs web/app.mjs scope_collision"
+          },
+          {
+            "command": "node docs/tools/queue-audit.mjs --queue <current-queue>",
+            "expected": "read-only audit of current >1MB queue",
+            "observed": "68 tasks; 0 errors; file hash unchanged"
+          },
+          {
+            "command": "mise exec -- node --test",
+            "expected": "baseline",
+            "observed": "26 pass, 0 fail"
+          },
+          {
+            "command": "git push origin HEAD:main (non-force)",
+            "expected": "fast-forward",
+            "observed": "7844fee..13b4021"
+          }
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "subscription_coverage": null,
+          "explanation": "No model inference ran. Promotion used deterministic local checks. Unknown is null, not zero."
+        },
+        "elapsed_ms": 55000,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+          "harness": "Cursor Agent",
+          "harness_version": null,
+          "model": "Composer",
+          "provider": "Cursor",
+          "model_version": null,
+          "routing": "cursor-native-laptop",
+          "effort": null,
+          "contribution": "independent F-064 integration verification and non-force promotion",
+          "evidence_source": "fresh main integration worktree, pinned reviewed candidate, post-push origin/main checks",
+          "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+        },
+        "limitations": [
+          "C must confirm integrated SHA before complete.",
+          "First proposed integration 8d62d52 was not pushed because origin/main moved to 7844fee.",
+          "F-062 remains blocked."
+        ]
       }
     },
     {
