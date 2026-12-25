@@ -56577,7 +56577,7 @@
         "Current indexRepo builds the import resolution set from all tracked paths but omits missing, nonregular/symlink and >256000-byte paths from graph nodes; relative-import edges can target omitted nonnodes and neighbors can return a path that itself is unknown. Ensure emitted graph edges have both endpoints present in the eligible graph snapshot, while keeping first tracked-path resolution precedence (if the preferred target is omitted, do not silently substitute a lower-priority extension or index). This is a graph snapshot consistency fix, not access control. Native reads remain available; preserve eligible ordinary relative import edges, extension ordering, graph hint ranking and focus behavior, no core/test/oracle changes.",
         "Use independent temporary Git fixtures: tracked missing file, oversized file, symlink, regular eligible target and exact omitted target with lower-priority eligible extension; show baseline dangling edges, candidate none, no false alternative resolution, ordinary graph/neighbor/focus unchanged, no broad context loss. Run original F-088 and F-126 deck unchanged, report any metric changes without inference/quality claims, node --test and independent R review. Do not edit the decks, protected tests or existing oracle, no model smoke."
       ],
-      "status": "promoting",
+      "status": "promoted",
       "attempts": [
         {
           "attempt": 1,
@@ -56792,13 +56792,7 @@
           ]
         }
       ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T15:06:39Z",
-        "heartbeat_at": "2026-12-25T15:06:39Z",
-        "base_sha": "a6e3f2ce27d77e24f658a9aaa7f91352d1ce601d"
-      },
+      "claim": null,
       "history": [
         {
           "date": "2026-12-25T14:34:38Z",
@@ -56952,8 +56946,116 @@
             "evidence_source": "fresh origin/main a6e3f2ce27d77e24f658a9aaa7f91352d1ce601d",
             "uncertainty": null
           }
+        },
+        {
+          "date": "2026-12-25T15:07:24Z",
+          "reason": "Promote F-147 reviewed candidate 662f5ecbcc8247c0b245f813086b9b693d6fdb58 as 6a918152d7418adb4808aba06c6355177089208f. C must confirm before complete. Leave F-146 complete. Do not claim F-148. Do not merge F-137. Do not steal F-002.",
+          "reviewed_head": "662f5ecbcc8247c0b245f813086b9b693d6fdb58",
+          "integrated_sha": "6a918152d7418adb4808aba06c6355177089208f",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-147 promotion record",
+            "evidence_source": "fresh origin/main 6a918152d7418adb4808aba06c6355177089208f",
+            "uncertainty": null
+          }
         }
-      ]
+      ],
+      "promotion": {
+        "promoted_at": "2026-12-25T15:07:24Z",
+        "worker_id": "R-laptop-d1a93f6a",
+        "role": "R",
+        "claim": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "claimed_at": "2026-12-25T15:06:39Z",
+          "heartbeat_at": "2026-12-25T15:07:24Z",
+          "base_sha": "a6e3f2ce27d77e24f658a9aaa7f91352d1ce601d"
+        },
+        "reviewed_head": "662f5ecbcc8247c0b245f813086b9b693d6fdb58",
+        "reviewed_base": "fefd6cb5b1259e275caaf9fd0bfba67e35bf898d",
+        "integration_base": "eaf82de1aab9112bb503d3891061b9b109e082fd",
+        "integrated_sha": "6a918152d7418adb4808aba06c6355177089208f",
+        "paths": [
+          "src/graph.mjs"
+        ],
+        "commands": [
+          {
+            "command": "apply reviewed F-147 src/graph.mjs from 662f5ec onto fresh main eaf82de",
+            "expected": "only src/graph.mjs; reviewed blob identical",
+            "observed": "6a91815; src/graph.mjs only; blob 624d52b07d0103521c525f00b99a6606c5103ce8; parent blob matched 4eaa2348"
+          },
+          {
+            "command": "independent F-147 promotion graph fixture against pre-integration and integrated graph",
+            "expected": "omitted non-node neighbor targets gone; ordinary edges stay; no lower-priority extension fallback",
+            "observed": "32/32 before push and after push"
+          },
+          {
+            "command": "node docs/tools/context-relevance-fixture.mjs --self-test and full run on pre-integration main and integrated graph",
+            "expected": "F-088 metrics unchanged",
+            "observed": "self-test 14/14; selections and recall unchanged before and after push"
+          },
+          {
+            "command": "node docs/tools/context-relevance-deck.mjs --self-test and --summary on pre-integration main and integrated graph",
+            "expected": "F-126 metrics unchanged",
+            "observed": "self-test 39/39; graph@current and focused@current summaries unchanged before and after push"
+          },
+          {
+            "command": "mise exec -- node --test",
+            "expected": "baseline",
+            "observed": "26 pass, 0 fail before and after push"
+          },
+          {
+            "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... F-147 integration inspection",
+            "expected": "Claude inspects integration without git network",
+            "observed": "Claude recommended ready after reading src/graph.mjs; node commands were not run by Claude"
+          },
+          {
+            "command": "git push origin HEAD:main (non-force)",
+            "expected": "fast-forward",
+            "observed": "eaf82de..6a91815"
+          }
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "subscription_coverage": null,
+          "explanation": "Claude plan-only inspection used first-party claude.ai. Token usage, cost, and quota coverage were not exposed. F-147 attempt usage remains the recorded partial snapshot; cost and quota remain null. Unknown is null, not zero."
+        },
+        "elapsed_ms": null,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+          "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+          "harness_version": null,
+          "model": "sonnet",
+          "provider": "claude.ai",
+          "model_version": null,
+          "routing": "official Claude Code first-party subscription, plan-only",
+          "effort": null,
+          "contribution": "independent F-147 graph snapshot promotion",
+          "evidence_source": "pinned candidate 662f5ec, integration 6a91815, independent graph fixture, F-088, F-126, Claude local inspection, and node --test",
+          "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+        },
+        "limitations": [
+          "C must confirm before complete.",
+          "Does not claim F-148.",
+          "Does not merge the F-137 report.",
+          "Does not overlap claimed F-002 web work."
+        ]
+      }
     },
     {
       "id": "F-148",
