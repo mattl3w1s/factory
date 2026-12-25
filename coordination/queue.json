@@ -12100,7 +12100,7 @@
       "priority": 41,
       "title": "Offline measurement of poll.mjs selector against the current queue without inference",
       "kind": "report",
-      "status": "reviewing",
+      "status": "reviewed",
       "depends_on": [
         "F-012"
       ],
@@ -12193,7 +12193,108 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T00:21:44Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T00:21:14Z",
+            "heartbeat_at": "2026-12-25T00:21:44Z",
+            "base_sha": "0cd3d4b64bfafd805a1e7c03de443fa599741a43"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-045-poll-selector-measure-8ed0",
+            "base_sha": "50b39a3bdb5cd3c4108508d9c85b62f13b4779fc",
+            "head_sha": "48c58cfc33e9f1117c4f9471170f8523e1a873d1",
+            "changed_paths": [
+              "docs/agent-evidence/F-045.md"
+            ]
+          },
+          "summary": "Independent review approves the F-045 poll selector measurement. Candidate adds only the allowed report. Pin 50b39a3 poll.mjs unchanged. Independent selector: I selected F-045 ready; R selected none. Post-claim c014674: distinct idle I and R selected none; owning I worker resumed F-045 claimed. Self-test 7/7. Independent idle one-shot I/R polls with distinct worker ids printed no eligible work and invoked no inference. node --test 26/26. F-002 left claimed. Queue and poll unmodified by the candidate.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Pinned parent is 50b39a3bdb5cd3c4108508d9c85b62f13b4779fc. Diff is only docs/agent-evidence/F-045.md. poll.mjs blob 83352f5 unchanged. Independent node --test: 26 pass, 0 fail."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent pin selector: F-002 claimed by I-cursor-bc4abf3507; F-044 submitted; F-045 ready; no review_ready or promotion_ready. I selection returned F-045 ready; R selection returned none. Post-claim c014674: distinct idle I selected none; owning I worker resumed F-045 claimed; R selected none. Self-test 7 checks passed."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Full one-shot poll.mjs I against the pin was correctly not run because eligible I work existed. Independent idle one-shot checks used distinct worker ids after this review claim and also invoked no inference. No quality or quota claim."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status 50b39a3..48c58cf",
+              "expected": "only docs/agent-evidence/F-045.md",
+              "observed": "A docs/agent-evidence/F-045.md"
+            },
+            {
+              "command": "selector evaluation against pin and post-claim queues",
+              "expected": "I selects F-045 on pin; idle after claim",
+              "observed": "pin I F-045 ready; pin R none; postclaim idle I/R none; owning I resumes F-045 claimed"
+            },
+            {
+              "command": "node coordination/poll.mjs --self-test",
+              "expected": "7 checks",
+              "observed": "7 checks passed"
+            },
+            {
+              "command": "one-shot poll.mjs I and R with distinct idle worker ids",
+              "expected": "no eligible work and no inference",
+              "observed": "both printed No eligible work; no inference invoked"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Full one-shot poll.mjs I against the pin was not run because eligible I work existed.",
+            "Owning-worker idle poll was skipped to avoid dispatch inference."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No model inference ran. Cursor session counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 30781,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "independent F-045 poll selector review",
+            "evidence_source": "pinned candidate report, poll.mjs eligibility rules, pin and post-claim queues, and idle one-shot polls",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Report-only.",
+            "Does not authorize queue, poll, test, policy, or dashboard changes.",
+            "Does not treat pending scope as a service grant."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-25T00:17:47Z",
@@ -12232,15 +12333,13 @@
             "evidence_source": "origin/main at 07b4af6b1171e64247266e302d4b046a812067d7, submitted F-044/F-045 candidate SHAs, report-only diffs, and coordinator intended queue change; coordinator commit 215f1f2 was not fetchable",
             "uncertainty": "exact coordinator queue blob aaf21da was unavailable; reconstruction follows the coordinator intended status changes"
           }
+        },
+        {
+          "date": "2026-12-25T00:21:44Z",
+          "reason": "R-laptop-d1a93f6a independently reviewed F-045 candidate 48c58cfc33e9f1117c4f9471170f8523e1a873d1. Verdict approve. Report-only poll selector measurement; no promotion."
         }
       ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T00:21:14Z",
-        "heartbeat_at": "2026-12-25T00:21:14Z",
-        "base_sha": "0cd3d4b64bfafd805a1e7c03de443fa599741a43"
-      }
+      "claim": null
     }
   ],
   "decisions": [
