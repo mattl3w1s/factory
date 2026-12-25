@@ -56577,7 +56577,7 @@
         "Current indexRepo builds the import resolution set from all tracked paths but omits missing, nonregular/symlink and >256000-byte paths from graph nodes; relative-import edges can target omitted nonnodes and neighbors can return a path that itself is unknown. Ensure emitted graph edges have both endpoints present in the eligible graph snapshot, while keeping first tracked-path resolution precedence (if the preferred target is omitted, do not silently substitute a lower-priority extension or index). This is a graph snapshot consistency fix, not access control. Native reads remain available; preserve eligible ordinary relative import edges, extension ordering, graph hint ranking and focus behavior, no core/test/oracle changes.",
         "Use independent temporary Git fixtures: tracked missing file, oversized file, symlink, regular eligible target and exact omitted target with lower-priority eligible extension; show baseline dangling edges, candidate none, no false alternative resolution, ordinary graph/neighbor/focus unchanged, no broad context loss. Run original F-088 and F-126 deck unchanged, report any metric changes without inference/quality claims, node --test and independent R review. Do not edit the decks, protected tests or existing oracle, no model smoke."
       ],
-      "status": "promoted",
+      "status": "complete",
       "attempts": [
         {
           "attempt": 1,
@@ -56966,6 +56966,27 @@
             "contribution": "F-147 promotion record",
             "evidence_source": "fresh origin/main 6a918152d7418adb4808aba06c6355177089208f",
             "uncertainty": null
+          }
+        },
+        {
+          "date": "2026-12-25T15:10:00Z",
+          "reason": "C confirms F-147 integrated commit on main, exact reviewed graph blob unchanged, dangling omitted-target edges gone, ordinary edges kept, and F-088/F-126 metrics unchanged. Partial usage snapshot remains; promotion usage, cost, and quota remain null. Leave F-146 complete. Leave F-148 ready and unclaimed. C does not promote.",
+          "reviewed_head": "662f5ecbcc8247c0b245f813086b9b693d6fdb58",
+          "integrated_sha": "6a918152d7418adb4808aba06c6355177089208f",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+            "evidence_source": "fresh origin/main at a74df28cebca5c5ae0e35bee8ea882ad28b9cc7c, coordinator note c-complete-f147-inspect-f148.md; did not reuse cloud commit aec342ce9aed76df21a577b04c2fd12f969097a3",
+            "uncertainty": "exact coordinator unpublished queue blob 1266a38b787493a9ac798c508e5b63b791c41cfa was unavailable; reconstruction follows the coordinator record and copies title and acceptance exactly"
           }
         }
       ],
