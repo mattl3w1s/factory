@@ -29472,7 +29472,7 @@
         "Do not change queue-audit.mjs, queue-summary.mjs, task-packet.mjs, README.md, docs/usage.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work.",
         "Freeze synthetic checks for invalid owned-claim timestamps, valid owned claims, idle selection, and large-queue read. Run node coordination/poll.mjs --self-test and node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "reviewing",
+      "status": "reviewed",
       "attempts": [
         {
           "attempt": 1,
@@ -29546,7 +29546,118 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T03:09:10Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T03:08:03Z",
+            "heartbeat_at": "2026-12-25T03:09:10Z",
+            "base_sha": "26ed8bf71bd97f6c9619775b10d97a74e389d684"
+          },
+          "verdict": "changes_required",
+          "candidate": {
+            "branch": "cursor/f-091-poll-owned-claim-timestamps-8ed0",
+            "base_sha": "1d48f321954dc0b3d95be27d7f28bfb43effeb84",
+            "head_sha": "8f0662affd86e885d4f5baae6288dda67c7fb119",
+            "changed_paths": [
+              "coordination/poll.mjs"
+            ]
+          },
+          "summary": "Independent review requires changes on F-091. Candidate changes only coordination/poll.mjs. Missing or malformed owned-claim timestamps and base pins fail closed with a fixed error and do not fall through to other ready work. Valid owned claims, idle selection, host checks, and 16 MiB large-queue reads are preserved. Independent probes show impossible timestamps such as 2026-02-30T00:00:00Z and 2026-12-25T24:00:00Z still resume the owned claim because Date.parse rolls them over. Acceptance requires invalid claimed_at or heartbeat_at not to be treated as a valid resume target. Self-test 18/18. node --test 26/26. Not promoted.",
+          "findings": [
+            {
+              "severity": "defect",
+              "material": true,
+              "detail": "validUtc accepts a UTC-shaped string when Date.parse returns a finite rolled-over value. Independent probes: 2026-02-30T00:00:00Z parses to 2026-03-02T00:00:00.000Z, and 2026-12-25T24:00:00Z parses to 2026-12-26T00:00:00.000Z. An owned I claim using either value was resumed as task b rather than failing closed. Month 13 is rejected. Acceptance requires a missing or invalid claimed_at or heartbeat_at not to be a valid resume target and not to invoke a model."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Diff is limited to coordination/poll.mjs from base 1d48f32. Current main still has poll blob 9fec3c1. Self-test 18/18. Independent probes: missing claimed_at, missing heartbeat_at, missing base_sha, yesterday, offset timestamp, and invalid SHA throw the fixed error and do not select another ready task; valid owned claim resumes; R reviewing missing heartbeat and R promoting invalid base fail closed; idle empty queue returns no task; host mismatch still throws; another worker claim is ignored. Current origin queue is 1681742 bytes; 16 MiB read succeeds and 1 MiB read fails. Live F-002 and F-091 claims currently have regex-valid timestamps and 40-hex base pins. node --test 26/26."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Self-test large-queue check uses a local spawnSync wrapper rather than git()/readQueue(); independent current-queue reads confirmed the 16 MiB production buffer. Printed check count is 18. Claude recommended changes_required for impossible dates and self-test gaps; independent R probes confirmed the impossible-date resume. F-062 remains blocked. F-002 claim was not stolen. F-087 was not reviewed."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status 1d48f32..8f0662a",
+              "expected": "only coordination/poll.mjs",
+              "observed": "M coordination/poll.mjs"
+            },
+            {
+              "command": "node coordination/poll.mjs --self-test",
+              "expected": "owned-claim timestamp fail-closed self-test succeeds",
+              "observed": "18 checks passed"
+            },
+            {
+              "command": "independent eligible() probes for missing/invalid timestamps, valid owned claim, R reviewing/promoting, idle selection, host mismatch, and no fallthrough",
+              "expected": "invalid owned claims fail closed; valid owned claims resume; idle and host checks preserved",
+              "observed": "fixed error on invalid owned claims; no fallthrough; valid resume; idle undefined; host mismatch preserved"
+            },
+            {
+              "command": "independent impossible-date probes 2026-02-30T00:00:00Z and 2026-12-25T24:00:00Z",
+              "expected": "invalid timestamps fail closed",
+              "observed": "owned claim resumed"
+            },
+            {
+              "command": "git show origin/main:coordination/queue.json with 16 MiB and 1 MiB buffers",
+              "expected": "large-queue read support preserved",
+              "observed": "1681742 bytes; 94 tasks; 16 MiB succeeded; 1 MiB failed"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-091 inspection",
+              "expected": "Claude reviews local candidate without git network",
+              "observed": "Claude recommended changes_required after reading the candidate; node commands required approval"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Claude could not run the self-test or node --test because those commands required approval.",
+            "Quota not measured."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude plan-only preflight reported first-party claude.ai Pro and Sonnet. Token usage and quota coverage were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 150000,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+            "harness_version": null,
+            "model": "sonnet",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, plan-only",
+            "effort": null,
+            "contribution": "independent F-091 poll owned-claim timestamp review",
+            "evidence_source": "pinned candidate 8f0662a, independent selector probes, current-queue large read, Claude local inspection, and node --test",
+            "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+          },
+          "limitations": [
+            "Code candidate; not promoted.",
+            "Does not review or release F-062.",
+            "Does not overlap claimed F-002 web work."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-25T02:59:07Z",
@@ -29646,15 +29757,29 @@
             "evidence_source": "fresh origin/main 26ed8bf71bd97f6c9619775b10d97a74e389d684",
             "uncertainty": null
           }
+        },
+        {
+          "date": "2026-12-25T03:09:10Z",
+          "reason": "Record F-091 independent review changes_required at 8f0662affd86e885d4f5baae6288dda67c7fb119. Impossible owned-claim timestamps such as 2026-02-30 still resume. Leave F-062 blocked. No promotion.",
+          "reviewed_head": "8f0662affd86e885d4f5baae6288dda67c7fb119",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+            "harness_version": null,
+            "model": "sonnet",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, plan-only",
+            "effort": null,
+            "contribution": "independent F-091 review handoff",
+            "evidence_source": "fresh origin/main after F-093 submission, pinned candidate 8f0662a, independent timestamp probes",
+            "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+          }
         }
       ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T03:08:03Z",
-        "heartbeat_at": "2026-12-25T03:08:03Z",
-        "base_sha": "26ed8bf71bd97f6c9619775b10d97a74e389d684"
-      }
+      "claim": null
     },
     {
       "id": "F-092",
