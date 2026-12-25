@@ -13959,7 +13959,7 @@
         "Add deterministic delivery metrics to the existing F-029 docs/support utility: explicit UTC --as-of and optional interval start, completed report vs independently promoted code counts, submissions/reviews/promotion counts, known latency denominators and medians for submitted-to-reviewed matching candidate SHA, reviewed-to-integrated, integration-to-C-completion where evidence exists; omit unknown timestamps, flag invalid or inconsistent evidence. Derive claim age/last recorded heartbeat without assuming activity or authorizing reassignment.",
         "Do not mutate queue/history or print private paths, unsanitized raw fields, logs or commands; validate task ID/status or aggregate invalid entries. Preserve existing F-029 completeness classification and checks, no quota/charge claims, no runtime/dashboard changes. Freeze separate synthetic checks before implementation for empty data, missing/invalid/out-of-order timestamps, multiple attempt/review revisions, unmatched SHA, stale claim, explicit window, known-zero usage and sanitized output. Run baseline node --test."
       ],
-      "status": "claimed",
+      "status": "submitted",
       "attempts": [
         {
           "attempt": 1,
@@ -14032,6 +14032,88 @@
           "limitations": [
             "Docs/support utility only; runtime and dashboard unchanged.",
             "Claim age does not authorize reassignment."
+          ]
+        },
+        {
+          "attempt": 2,
+          "submitted_at": "2026-12-25T00:50:13Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T00:49:49Z",
+            "heartbeat_at": "2026-12-25T00:50:13Z",
+            "base_sha": "43121dca5cd0ce56ab727db873a6bb1a7c4ebc4a"
+          },
+          "candidate": {
+            "branch": "cursor/f-051-optional-as-of-8ed0",
+            "base_sha": "43121dca5cd0ce56ab727db873a6bb1a7c4ebc4a",
+            "head_sha": "65ec5bfa731ced9d376602ba20c5c02c79923620",
+            "changed_paths": [
+              "docs/queue-summary.md",
+              "docs/tools/queue-summary.mjs"
+            ]
+          },
+          "summary": "Corrected the F-051 CLI so the F-029 invocation without --as-of still prints the completeness summary. Delivery metrics still require explicit UTC --as-of. --since without --as-of is rejected. F-029 8 checks and F-051 11 checks preserved. The F-050 documented command succeeded against this CLI.",
+          "commands": [
+            {
+              "command": "node docs/tools/queue-summary.mjs --self-test",
+              "expected": "F-029 8 checks and F-051 11 checks",
+              "observed": "8 checks passed; 11 delivery checks passed"
+            },
+            {
+              "command": "node docs/tools/queue-summary.mjs --queue coordination/queue.json",
+              "expected": "F-029 completeness summary without --as-of",
+              "observed": "exit 0; no delivery object"
+            },
+            {
+              "command": "node docs/tools/queue-summary.mjs --queue coordination/queue.json --as-of 2026-12-25T00:50:00Z",
+              "expected": "delivery metrics present",
+              "observed": "exit 0; delivery object present"
+            },
+            {
+              "command": "node docs/tools/queue-summary.mjs --queue coordination/queue.json --since 2026-12-24T00:00:00Z",
+              "expected": "reject delivery window without --as-of",
+              "observed": "exit 1; Delivery metrics require --as-of."
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Independent review of attempt 2 has not run."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No model inference ran. Cursor worker counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 24000,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-051 bounded correction restoring the F-029 queue-summary invocation",
+            "evidence_source": "candidate 65ec5bfa731ced9d376602ba20c5c02c79923620, F-029 CLI probe, delivery CLI probe, and node --test",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Candidate is not promoted.",
+            "Current origin/main still has the F-029 CLI until gated promotion."
           ]
         }
       ],
@@ -14226,13 +14308,7 @@
           }
         }
       ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T00:49:49Z",
-        "heartbeat_at": "2026-12-25T00:49:49Z",
-        "base_sha": "43121dca5cd0ce56ab727db873a6bb1a7c4ebc4a"
-      }
+      "claim": null
     },
     {
       "id": "F-052",
