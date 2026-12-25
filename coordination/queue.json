@@ -45899,8 +45899,142 @@
         "Report bounded per-case recall, precision or irrelevant count, materialized paths/bytes and expansion count if supported, aggregate macro recall and precision with null where undefined, explicit negative cases, no claims of statistical generalization/solver accuracy/tokens or quota. Keep frozen prompt/relevance declarations independent of output; record exact graph SHAs, deterministic results across runs ignoring timing, and synthetic limitations. Self-test known missing/relevant/irrelevant/no-hit and bounded cleanup; run existing fixture and original node --test. Independent R review required. No live provider calls."
       ],
       "kind": "code",
-      "status": "claimed",
-      "attempts": [],
+      "status": "submitted",
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T06:44:26Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T06:42:11Z",
+            "heartbeat_at": "2026-12-25T06:44:26Z",
+            "base_sha": "4f91374361337ac1c7b7ac33a3223ea9f7fee3aa"
+          },
+          "candidate": {
+            "branch": "claude/f-126-context-deck-8ed0",
+            "base_sha": "4f91374361337ac1c7b7ac33a3223ea9f7fee3aa",
+            "head_sha": "6c85a20848d8cc087f1d05733988414b6e650555",
+            "deck_freeze_sha": "aa52f45a8a0ab88ea0b8ce080814182b414715a9",
+            "changed_paths": [
+              "docs/context-relevance-deck.md",
+              "docs/tools/context-relevance-deck.mjs"
+            ]
+          },
+          "summary": "Standalone no-model retrieval deck: 12 frozen synthetic cases (10 with relevant files, 2 negative) in one 32-file temporary checkout. Compares unrestricted listing with graph and focused variants from pinned 384bcff graph.mjs and the checkout graph.mjs at existing caps. Per-case and macro recall/precision with null where undefined, materialized paths/bytes, best-case one-hop expansion rounds. No runtime, test or protected-path change.",
+          "results_proposed": {
+            "note": "Synthetic deck only; macro recall over 10 cases; precision over the defined cases in parentheses.",
+            "unrestricted": {
+              "macro_recall": 1,
+              "macro_precision": "0.057 (12)",
+              "irrelevant": 362
+            },
+            "graph@pinned": {
+              "macro_recall": 0.367,
+              "macro_precision": "0.611 (6)",
+              "irrelevant": 14
+            },
+            "focused@pinned": {
+              "macro_recall": 0.433,
+              "macro_precision": "0.694 (6)",
+              "irrelevant": 5
+            },
+            "graph@current": {
+              "macro_recall": 0.667,
+              "macro_precision": "0.693 (9)",
+              "irrelevant": 17
+            },
+            "focused@current": {
+              "macro_recall": 0.833,
+              "macro_precision": "0.778 (9)",
+              "irrelevant": 7
+            },
+            "observation": "With a full path named in the prompt, the graph hint fills all 12 slots (10 irrelevant) at both revisions; focused selects 3."
+          },
+          "commands": [
+            {
+              "command": "mise exec -- node --test (node v24.11.0; freeze commit aa52f45, declarations only, and committed head)",
+              "expected": "all pass",
+              "observed": "26 pass, 0 fail, 0 skipped both times"
+            },
+            {
+              "command": "node docs/tools/context-relevance-fixture.mjs --self-test (same two points)",
+              "expected": "pass",
+              "observed": "14 checks passed"
+            },
+            {
+              "command": "mise exec -- node docs/tools/context-relevance-deck.mjs --self-test",
+              "expected": "scoring, null, no-hit, negative, determinism, caps, failure and cleanup checks pass",
+              "observed": "39 checks passed"
+            },
+            {
+              "command": "full report run twice, shasum -a 256",
+              "expected": "identical",
+              "observed": "identical: e149364374bc7c0bf7afafab423e0a26b2c37d0b9554c39b42355fb9c9eefa45 (includes HEAD commit, so differs on other commits)"
+            },
+            {
+              "command": "depth-1 clone of the branch, run deck",
+              "expected": "clear failure without the pinned object",
+              "observed": "pinned_revision_absent"
+            },
+            {
+              "command": "git diff --check 4f91374 HEAD; git diff --stat; removed lines between freeze commit and head in the deck script",
+              "expected": "clean; two permitted files; declarations unchanged",
+              "observed": "clean; 2 files, 427 insertions; 0 removed lines"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 mise exec -- node coordination/claude-subscription.mjs --check (before claim)",
+              "expected": "ready, first-party",
+              "observed": "ready true; claude.ai; firstParty; pro; extra usage operator-confirmed disabled, not independently verified"
+            }
+          ],
+          "missing_evidence": [
+            "Independent R review and fresh integration not yet done.",
+            "Checks did not run in the Docker image from .factory/project.json.",
+            "No vendor integration tests or live provider runs beyond this worker session.",
+            "No solver-quality, token or quota claim."
+          ],
+          "usage": {
+            "input_tokens": 30,
+            "output_tokens": 25958,
+            "cache_read_tokens": 796589,
+            "cache_write_tokens": 81326,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Partial: summed from the local Claude Code session transcript (15 assistant messages, deduplicated by message id) before queue submission; excludes the submission and final report turns. Cost and quota coverage not exposed; unknown is null."
+          },
+          "elapsed_ms": 164350,
+          "elapsed_note": "First transcript timestamp to queue submission.",
+          "retries": 1,
+          "retries_note": "First claim push was rejected because main advanced (an F-125 review claim); claim rebuilt on fresh head after rechecking eligibility.",
+          "interventions": 0,
+          "interventions_note": "No owner or operator input after the launch prompt.",
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "cd6be9e0-5230-473d-8bae-8930a6b4a7d0",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "claude-sonnet-5-6",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, owner laptop",
+            "effort": "harness reports 1.5; CLAUDE_EFFORT=medium",
+            "contribution": "F-126 claim, frozen declarations, deck utility and doc, deterministic verification, submission",
+            "evidence_source": "pinned claim base, pushed candidate head, locally run commands, local session transcript for usage",
+            "uncertainty": "worker ID reused from earlier sessions as directed; extra usage disabled is operator-confirmed, not independently verified"
+          },
+          "limitations": [
+            "Cases are synthetic; the author had read both graph implementations, so they are not blind.",
+            "Freeze ordering is shown by local commit order (declarations commit precedes measurement code); it cannot prove nothing was run informally.",
+            "Expansion rounds assume knowledge of the relevant files and use the current neighbors function for both revisions.",
+            "Macro precision averages a different number of cases per variant.",
+            "The pinned run needs the pinned Git object locally (not available in shallow clones)."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -45919,13 +46053,7 @@
           }
         }
       ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T06:42:11Z",
-        "heartbeat_at": "2026-12-25T06:42:11Z",
-        "base_sha": "4f91374361337ac1c7b7ac33a3223ea9f7fee3aa"
-      }
+      "claim": null
     }
   ],
   "decisions": [
