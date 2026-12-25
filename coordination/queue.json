@@ -18873,7 +18873,7 @@
         "Preserve idle selection without inference: a deterministic queue check that finds no eligible task must still return without invoking a model. Keep poll selector self-test passing.",
         "Independent R review required. Do not promote from I."
       ],
-      "status": "promoting",
+      "status": "promoted",
       "attempts": [
         {
           "attempt": 1,
@@ -19145,12 +19145,86 @@
           }
         }
       ],
-      "claim": {
-        "role": "R",
+      "promotion": {
+        "promoted_at": "2026-12-25T01:48:38Z",
         "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T01:47:39Z",
-        "heartbeat_at": "2026-12-25T01:47:39Z",
-        "base_sha": "52242ae7b8a5314e2b480fdc6012809ba4e112e6"
+        "role": "R",
+        "claim": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "claimed_at": "2026-12-25T01:47:39Z",
+          "heartbeat_at": "2026-12-25T01:48:38Z",
+          "base_sha": "52242ae7b8a5314e2b480fdc6012809ba4e112e6"
+        },
+        "reviewed_head": "83dfc7ec6ebd077d4e0312dc6b34e3db943d1aec",
+        "reviewed_base": "814cca7a82cf0e63e2eac167b4c3ff59bf57d717",
+        "integration_base": "0cec3d751b1f839db6a69104f1bf89bd3f21e105",
+        "integrated_sha": "5f9fb909ffb9153e31a6aba06ad435285f15a8cb",
+        "paths": [
+          "coordination/poll.mjs"
+        ],
+        "commands": [
+          {
+            "command": "cherry-pick reviewed F-066 commit onto fresh main 0cec3d7",
+            "expected": "clean apply; reviewed diff identical",
+            "observed": "5f9fb90; poll.mjs only; reviewed diff identical; blob 9fec3c1"
+          },
+          {
+            "command": "node coordination/poll.mjs --self-test on proposed integration",
+            "expected": "7 checks passed",
+            "observed": "7 checks passed"
+          },
+          {
+            "command": "FACTORY_WORKER_ID=I-idle-f066p node coordination/poll.mjs I on proposed integration",
+            "expected": "reads current queue and returns idle without inference",
+            "observed": "No eligible work; no inference invoked."
+          },
+          {
+            "command": "mise exec -- node --test",
+            "expected": "baseline",
+            "observed": "26 pass, 0 fail"
+          },
+          {
+            "command": "git push origin HEAD:main (non-force)",
+            "expected": "fast-forward",
+            "observed": "0cec3d7..5f9fb90"
+          },
+          {
+            "command": "post-push main poll.mjs I-idle read of origin/main queue.json",
+            "expected": "main poll can read current queue larger than 1 MiB",
+            "observed": "No eligible work; no inference invoked.; queue 1097167 bytes"
+          }
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "subscription_coverage": null,
+          "explanation": "No model inference ran. Promotion used deterministic local checks. Unknown is null, not zero."
+        },
+        "elapsed_ms": 59000,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+          "harness": "Cursor Agent",
+          "harness_version": null,
+          "model": "Composer",
+          "provider": "Cursor",
+          "model_version": null,
+          "routing": "cursor-native-laptop",
+          "effort": null,
+          "contribution": "independent F-066 integration verification and non-force promotion",
+          "evidence_source": "fresh main integration worktree, pinned reviewed candidate, post-push origin/main poll read",
+          "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+        },
+        "limitations": [
+          "C must confirm integrated SHA before complete.",
+          "16 MiB is a bounded raise, not an unbounded read.",
+          "F-062 remains blocked."
+        ]
       }
     }
   ],
