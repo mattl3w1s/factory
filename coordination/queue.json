@@ -37010,14 +37010,8 @@
         "Do not change queue-audit.mjs, docs/queue-audit.md, poll.mjs, queue-summary.mjs, task-packet.mjs, README.md, docs/operator-quickstart.md, docs/context.md, coordination/WORKER.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work, review_ready F-103 context.mjs work, or review_ready F-104 evidence work.",
         "Verify the documented audit commands against current origin/main. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "promoting",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T04:10:24Z",
-        "heartbeat_at": "2026-12-25T04:10:24Z",
-        "base_sha": "dc45a5dede67880204b8b8f0441a156b775296dc"
-      },
+      "status": "promoted",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -37340,8 +37334,108 @@
             "evidence_source": "fresh origin/main dc45a5dede67880204b8b8f0441a156b775296dc",
             "uncertainty": null
           }
+        },
+        {
+          "date": "2026-12-25T04:10:46Z",
+          "reason": "Record F-105 promotion of reviewed candidate 59489f1eff9f2d6988fa8af1dd5eecf53e0167a1 as fd1cac1e2bbff25adc45424c3fd69098b3dc0833. Leave F-062 blocked. F-002 claim was not stolen.",
+          "reviewed_head": "59489f1eff9f2d6988fa8af1dd5eecf53e0167a1",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-105 promotion queue record",
+            "evidence_source": "fresh origin/main fd1cac1e2bbff25adc45424c3fd69098b3dc0833 with integrated usage.md blob db8c327",
+            "uncertainty": null
+          }
         }
-      ]
+      ],
+      "promotion": {
+        "promoted_at": "2026-12-25T04:10:46Z",
+        "worker_id": "R-laptop-d1a93f6a",
+        "role": "R",
+        "claim": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "claimed_at": "2026-12-25T04:10:24Z",
+          "heartbeat_at": "2026-12-25T04:10:46Z",
+          "base_sha": "dc45a5dede67880204b8b8f0441a156b775296dc"
+        },
+        "reviewed_head": "59489f1eff9f2d6988fa8af1dd5eecf53e0167a1",
+        "reviewed_base": "7be9bda5204339e3b0598036dd1185bcfca95c06",
+        "integration_base": "6607212f90373cd677d8ab68285e902888b8c872",
+        "integrated_sha": "fd1cac1e2bbff25adc45424c3fd69098b3dc0833",
+        "paths": [
+          "docs/usage.md"
+        ],
+        "commands": [
+          {
+            "command": "cherry-pick reviewed F-105 commit onto fresh main 6607212",
+            "expected": "clean apply; reviewed diff identical",
+            "observed": "fd1cac1; usage.md only; reviewed diff identical; blob db8c327"
+          },
+          {
+            "command": "node docs/tools/queue-audit.mjs --self-test",
+            "expected": "23 checks passed",
+            "observed": "23 checks passed"
+          },
+          {
+            "command": "node docs/tools/queue-audit.mjs --queue <current-queue>",
+            "expected": "read-only live audit",
+            "observed": "2148004 bytes; 0 errors; exit 0; queue hash unchanged"
+          },
+          {
+            "command": "independent 2026-02-30T00:00:00Z fixture",
+            "expected": "invalid_claim_timestamp; exit 0",
+            "observed": "invalid_claim_timestamp; exit 0"
+          },
+          {
+            "command": "mise exec -- node --test",
+            "expected": "baseline",
+            "observed": "26 pass, 0 fail"
+          },
+          {
+            "command": "git push origin HEAD:main (non-force)",
+            "expected": "fast-forward",
+            "observed": "6607212..fd1cac1"
+          }
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "subscription_coverage": null,
+          "explanation": "No model inference ran for this promotion. Unknown is null, not zero."
+        },
+        "elapsed_ms": 70000,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+          "harness": "Cursor Agent",
+          "harness_version": null,
+          "model": "Composer",
+          "provider": "Cursor",
+          "model_version": null,
+          "routing": "cursor-native-laptop",
+          "effort": null,
+          "contribution": "independent F-105 integration verification and non-force promotion",
+          "evidence_source": "fresh main integration worktree, pinned reviewed candidate, post-push origin/main checks",
+          "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+        },
+        "limitations": [
+          "C must confirm integrated SHA before complete.",
+          "F-062 remains blocked. F-002 claim was not stolen."
+        ]
+      }
     },
     {
       "id": "F-106",
