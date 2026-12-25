@@ -15295,7 +15295,7 @@
       "priority": 48,
       "title": "Read-only remaining sender-enrollment gates after completed F-046 and reviewed F-052",
       "kind": "report",
-      "status": "claimed",
+      "status": "submitted",
       "depends_on": [
         "F-046",
         "F-053"
@@ -15309,7 +15309,78 @@
         "Run node --test only as baseline observation.",
         "Record sanitized findings, missing evidence and provenance in the allowed report path only."
       ],
-      "attempts": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T00:59:42Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T00:59:12Z",
+            "heartbeat_at": "2026-12-25T00:59:42Z",
+            "base_sha": "aeab3559208334079a28cb06be0fdd08646ec33a"
+          },
+          "candidate": {
+            "branch": "cursor/f-055-sender-enrollment-gates-8ed0",
+            "base_sha": "aeab3559208334079a28cb06be0fdd08646ec33a",
+            "head_sha": "133094e88875e43336adc2190d3edf603e919d9c",
+            "changed_paths": [
+              "docs/agent-evidence/F-055.md"
+            ]
+          },
+          "summary": "Pinned origin/main and recorded remaining sender-enrollment gates after completed F-046 and reviewed F-052. Detached signature and external allowed-signers mechanisms are present. No real sender is enrolled. Pin signed manifests do not bind scope. F-052 was promoting and not on the pin. Pending scope01 remains public metadata, not a grant. No sender was enrolled.",
+          "commands": [
+            {
+              "command": "inspect pin coordination/secrets and reviewed F-052 candidate 455b99de0db6a88ac6e53d3b147ab8addbfde269",
+              "expected": "no real sender enrollment; F-052 not on pin unless already promoted",
+              "observed": "no allowed-signers or sender record; envelopes absent; pin inject a438c59; F-052 files absent"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "No real sender enrollment.",
+            "No published envelope.",
+            "F-052 is not on origin/main.",
+            "No operator allowed-signers file was inspected."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No model inference ran. Cursor worker counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 30000,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-055 read-only remaining sender-enrollment gates report",
+            "evidence_source": "pin aeab355, reviewed F-052 candidate 455b99d, and node --test",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Pending scope01 was not authorized or modified.",
+            "No real sender was enrolled.",
+            "Report-only candidate is not promoted runtime code."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -15332,13 +15403,7 @@
           }
         }
       ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T00:59:12Z",
-        "heartbeat_at": "2026-12-25T00:59:12Z",
-        "base_sha": "aeab3559208334079a28cb06be0fdd08646ec33a"
-      }
+      "claim": null
     }
   ],
   "decisions": [
