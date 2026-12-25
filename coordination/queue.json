@@ -29798,7 +29798,7 @@
         "Do not change queue-summary.mjs, queue-audit.mjs, task-packet.mjs, poll.mjs, README.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work.",
         "Verify the documented summary commands against current origin/main. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "reviewing",
+      "status": "reviewed",
       "attempts": [
         {
           "attempt": 1,
@@ -29882,7 +29882,114 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T03:10:08Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T03:09:19Z",
+            "heartbeat_at": "2026-12-25T03:10:08Z",
+            "base_sha": "4387aa2400ebc63b2e4b2310b520353047402e0e"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-092-usage-queue-summary-8ed0",
+            "base_sha": "320ca48c98824e272e235792e9df5ada1a6237b7",
+            "head_sha": "88d451db0958898ae779a7abf69c8e54181d4f07",
+            "changed_paths": [
+              "docs/usage.md"
+            ]
+          },
+          "summary": "Independent review approves F-092. Candidate changes only docs/usage.md. It documents the promoted queue-summary completeness and delivery commands, including that missing usage stays unknown and numeric zero stays known. Existing optional task-packet, queue-audit, and poll notes remain. Independent current-main commands succeeded: self-test 8 and 11, completeness summary without --as-of, delivery summary with --as-of, queue hash unchanged. Claude plan-only inspection recommended approve after reading the candidate; independent R checks ran the documented commands. node --test 26/26. Report-style docs candidate; not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Diff is limited to docs/usage.md from base 320ca48. Current main usage.md still matches that base blob f1512af. Current main queue-summary blob remains 2f11c39. Candidate keeps task-packet, queue-audit, and poll sections and adds the queue-summary commands, unknown-not-zero rule, numeric-zero rule, and --as-of delivery requirement."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent current-main verification: queue-summary self-test 8 and 11; current queue 1697725 bytes; completeness summary 2136 bytes with no delivery key and notes that null usage is unknown and numeric zero is known; --as-of summary 3136 bytes with delivery present; queue hash unchanged. Current main queue-audit self-test 19/19, task-packet self-test 12/12, and poll self-test 7/7 still match the preserved usage notes. node --test 26/26."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "The documented --as-of example is a fixed timestamp, matching docs/queue-summary.md. Optional --since is documented in queue-summary.md and was not required by F-092. Claude could not run node commands and recommended approve from source inspection. F-062 remains blocked. F-002 claim was not stolen. F-087 was not reviewed."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status 320ca48..88d451d",
+              "expected": "only docs/usage.md",
+              "observed": "M docs/usage.md"
+            },
+            {
+              "command": "node docs/tools/queue-summary.mjs --self-test",
+              "expected": "completeness and delivery self-tests succeed",
+              "observed": "8 checks passed; delivery 11 checks passed"
+            },
+            {
+              "command": "node docs/tools/queue-summary.mjs --queue <current-queue>",
+              "expected": "completeness summary without delivery; queue unchanged",
+              "observed": "2136-byte summary; no delivery key; notes include unknown-not-zero and numeric zero known; queue hash unchanged"
+            },
+            {
+              "command": "node docs/tools/queue-summary.mjs --queue <current-queue> --as-of 2026-12-25T00:00:00Z",
+              "expected": "delivery metrics present",
+              "observed": "delivery key present; 3136 bytes; queue hash unchanged"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-092 inspection",
+              "expected": "Claude reviews local candidate without git network",
+              "observed": "Claude recommended approve after reading the candidate; node commands required approval and were not counted as a candidate defect"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Claude could not run the summary commands or node --test because those commands required approval.",
+            "Quota not measured."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude plan-only preflight reported first-party claude.ai Pro and Sonnet. Token usage and quota coverage were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 120000,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+            "harness_version": null,
+            "model": "sonnet",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, plan-only",
+            "effort": null,
+            "contribution": "independent F-092 usage.md queue-summary documentation review",
+            "evidence_source": "pinned candidate 88d451d, current origin/main queue-summary commands, Claude local inspection, and node --test",
+            "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+          },
+          "limitations": [
+            "Docs candidate; not promoted.",
+            "Does not change queue-summary, queue-audit, task-packet, poll, README, runtime, web, or protected paths.",
+            "Does not review or release F-062.",
+            "Does not overlap claimed F-002 web work."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-25T02:59:07Z",
@@ -29982,15 +30089,29 @@
             "evidence_source": "fresh origin/main 4387aa2400ebc63b2e4b2310b520353047402e0e",
             "uncertainty": null
           }
+        },
+        {
+          "date": "2026-12-25T03:10:08Z",
+          "reason": "Record F-092 independent review approval at 88d451db0958898ae779a7abf69c8e54181d4f07. usage.md documents promoted queue-summary completeness and delivery commands. Leave F-062 blocked. No promotion.",
+          "reviewed_head": "88d451db0958898ae779a7abf69c8e54181d4f07",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+            "harness_version": null,
+            "model": "sonnet",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, plan-only",
+            "effort": null,
+            "contribution": "independent F-092 review handoff",
+            "evidence_source": "fresh origin/main after F-094 submission, pinned candidate 88d451d, current-main summary commands",
+            "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+          }
         }
       ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T03:09:19Z",
-        "heartbeat_at": "2026-12-25T03:09:19Z",
-        "base_sha": "4387aa2400ebc63b2e4b2310b520353047402e0e"
-      }
+      "claim": null
     },
     {
       "id": "F-093",
