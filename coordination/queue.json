@@ -52971,14 +52971,8 @@
         "Do not change docs/tools/queue-summary.mjs, docs/usage.md, docs/operator-quickstart.md, README.md, runtime, web, tests or protected paths. Do not overlap claimed F-002 dashboard work. Do not reopen F-123 or F-124.",
         "Verify the documented window behavior against current origin/main with the promoted tool and a temporary fixture or equivalent deterministic check. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "promoting",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T14:08:36Z",
-        "heartbeat_at": "2026-12-25T14:08:36Z",
-        "base_sha": "a316987e7e488a4a31e047cadbcc5175bc944885"
-      },
+      "status": "promoted",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -53354,8 +53348,112 @@
             "evidence_source": "fresh origin/main a316987e7e488a4a31e047cadbcc5175bc944885",
             "uncertainty": null
           }
+        },
+        {
+          "date": "2026-12-25T14:09:45Z",
+          "reason": "Promote F-140 reviewed candidate 809a0a34129c3b1f6fd0ea863cdd256d7d980ea4 as 9134aee3730a1dbbed1ffb040b0a715a6fda7ade. C must confirm before complete. Preserve F-141 submission. Do not review F-141. Do not claim F-142. Do not merge F-137. Leave F-137, F-138, and F-139 complete. Do not steal F-002.",
+          "reviewed_head": "809a0a34129c3b1f6fd0ea863cdd256d7d980ea4",
+          "integrated_sha": "9134aee3730a1dbbed1ffb040b0a715a6fda7ade",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-140 promotion record",
+            "evidence_source": "fresh origin/main 9134aee3730a1dbbed1ffb040b0a715a6fda7ade",
+            "uncertainty": null
+          }
         }
-      ]
+      ],
+      "promotion": {
+        "promoted_at": "2026-12-25T14:09:45Z",
+        "worker_id": "R-laptop-d1a93f6a",
+        "role": "R",
+        "claim": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "claimed_at": "2026-12-25T14:08:36Z",
+          "heartbeat_at": "2026-12-25T14:09:45Z",
+          "base_sha": "a316987e7e488a4a31e047cadbcc5175bc944885"
+        },
+        "reviewed_head": "809a0a34129c3b1f6fd0ea863cdd256d7d980ea4",
+        "reviewed_base": "76809f34ad67195ad4424992603a77744eb89be1",
+        "integration_base": "6356d55c67627fa87db330764f04352320ff99bd",
+        "integrated_sha": "9134aee3730a1dbbed1ffb040b0a715a6fda7ade",
+        "paths": [
+          "docs/queue-summary.md"
+        ],
+        "commands": [
+          {
+            "command": "apply reviewed F-140 docs/queue-summary.md from 809a0a3 onto fresh main 6356d55",
+            "expected": "only docs/queue-summary.md; reviewed blob identical",
+            "observed": "9134aee; queue-summary.md only; blob 0aafe6e; current main parent blob matched candidate parent 38d467f"
+          },
+          {
+            "command": "independent F-140 promotion fixture against pre-integration docs and integrated docs with the promoted tool",
+            "expected": "window totals documented including separate alias sums; default and all-time output unchanged; missing usage stays unknown",
+            "observed": "35/35 before push and after push"
+          },
+          {
+            "command": "node docs/tools/queue-summary.mjs --self-test",
+            "expected": "preserved self-tests pass",
+            "observed": "completeness, delivery, token, cache alias, and window token self-tests passed"
+          },
+          {
+            "command": "mise exec -- node --test",
+            "expected": "baseline",
+            "observed": "26 pass, 0 fail before and after push"
+          },
+          {
+            "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... F-140 integration inspection",
+            "expected": "Claude inspects integration without git network",
+            "observed": "Claude recommended ready after reading docs/queue-summary.md and the promoted tool; node commands were not run by Claude"
+          },
+          {
+            "command": "git push origin HEAD:main (non-force)",
+            "expected": "fast-forward",
+            "observed": "6356d55..9134aee"
+          }
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "subscription_coverage": null,
+          "explanation": "Claude plan-only inspection used first-party claude.ai. Token usage, cost, and quota coverage were not exposed. F-140 attempt usage remains the recorded partial snapshot; cost and quota remain null. Unknown is null, not zero."
+        },
+        "elapsed_ms": null,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+          "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+          "harness_version": null,
+          "model": "sonnet",
+          "provider": "claude.ai",
+          "model_version": null,
+          "routing": "official Claude Code first-party subscription, plan-only",
+          "effort": null,
+          "contribution": "independent F-140 window token totals documentation promotion",
+          "evidence_source": "pinned candidate 809a0a3, integration 9134aee, independent docs and promoted-tool fixture, Claude local inspection, and node --test",
+          "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+        },
+        "limitations": [
+          "Documentation candidate; C must confirm before complete.",
+          "Does not review F-141.",
+          "Does not claim F-142.",
+          "Does not merge the F-137 report.",
+          "Does not overlap claimed F-002 web work."
+        ]
+      }
     },
     {
       "id": "F-141",
