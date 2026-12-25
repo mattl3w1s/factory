@@ -49879,16 +49879,107 @@
         "Keep the other F-088 self-test checks: local minimal recall 1, local focused recall greater than 0, nonlocal minimal recall 1, nonlocal graph recall 0.5 and expansion_needed 1, nonlocal minimal expansion_needed 0, nonempty local and nonlocal tools selections, nonlocal tools recall 1, and at least one incomplete initial coverage. Demonstrate that current main still fails the unchanged local notDeepEqual check when graph and tools select the same relevant local files, and that the revised assertion passes that case without accepting a graph selection that drops a relevant local file. Run the original F-088 self-test and node --test. Independent review required. Do not promote from I.",
         "Leave F-133 blocked until this fixture change is independently reviewed and integrated. Do not overlap claimed F-002 dashboard work, claimed F-134 queue-summary work, or ready F-135 paired-context-pilot work. Do not revive blocked F-123 or F-124."
       ],
-      "status": "claimed",
-      "attempts": [],
+      "status": "submitted",
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T13:02:28Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T13:01:17Z",
+            "heartbeat_at": "2026-12-25T13:02:28Z",
+            "base_sha": "02a178663187f354a851aa7c3510799e0b9eb71a"
+          },
+          "candidate": {
+            "branch": "claude/f-136-local-selection-assert-8ed0",
+            "base_sha": "02a178663187f354a851aa7c3510799e0b9eb71a",
+            "head_sha": "770ccc0b98d007b2c67c65ff1a8b82d58642032a",
+            "changed_paths": [
+              "docs/tools/context-relevance-fixture.mjs"
+            ]
+          },
+          "summary": "One line: assert.notDeepEqual(localTools.selected, localGraph.selected) is now assert.equal(localGraph.relevant_file_recall, 1). Matching graph and tools lists pass when graph has every relevant local file. Reviewer note: this is also stricter than before, because any graph selection that drops a relevant local file now fails, including one that differs from tools and passed the old line. The nonlocal notDeepEqual and all other checks are unchanged.",
+          "commands": [
+            {
+              "command": "mise exec -- node docs/tools/context-relevance-fixture.mjs --self-test (Node v24.11.0, candidate)",
+              "expected": "pass",
+              "observed": "14 checks passed"
+            },
+            {
+              "command": "mise exec -- node --test (candidate tree)",
+              "expected": "pass",
+              "observed": "26 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "mise exec -- node docs/tools/context-relevance-deck.mjs --self-test (candidate tree)",
+              "expected": "pass",
+              "observed": "39 checks passed"
+            },
+            {
+              "command": "temporary clone at base: base and candidate fixture --self-test with main src/graph.mjs",
+              "expected": "both pass",
+              "observed": "both 14 checks passed; graph/local selects the 2 relevant plus 3 irrelevant files"
+            },
+            {
+              "command": "same clone with src/graph.mjs from F-133 attempt 2 (e19aa2ba768f9925e1f8c2fc14af3c6a0cd0c0c6)",
+              "expected": "base fixture fails at line 220, candidate passes",
+              "observed": "base AssertionError at line 220 with identical [add.mjs, util.mjs] lists; candidate 14 checks passed"
+            },
+            {
+              "command": "same clone with src/graph.mjs from F-133 attempt 1 (77bed75c0011fc4e430479ab67dce53731e125d7), which drops util.mjs",
+              "expected": "candidate rejects the dropped relevant file",
+              "observed": "base fixture passed; candidate AssertionError at line 220, recall 0.5 instead of 1"
+            },
+            {
+              "command": "git diff --check; git diff --numstat base head",
+              "expected": "clean; one line in allowed path",
+              "observed": "clean; 1 insertion, 1 deletion in docs/tools/context-relevance-fixture.mjs"
+            }
+          ],
+          "missing_evidence": [
+            "Independent review not yet done.",
+            "project.json docker baseline (node:24.11.0-bookworm) not run; node --test ran on macOS host only.",
+            "Token counters and subscription quota not exposed to the worker."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Counters not exposed inside the session. Unknown is null, not zero."
+          },
+          "elapsed_ms": 71000,
+          "retries": 1,
+          "interventions": 0,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "d1a3d4ac-6967-4da6-92eb-5454156d5c73",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "claude-sonnet-5-6",
+            "provider": "Anthropic",
+            "model_version": null,
+            "routing": "claude-native-laptop (FACTORY_WORKER_BACKEND=claude, FACTORY_EXECUTION_HOST=owner_laptop)",
+            "effort": "medium",
+            "contribution": "F-136 one-line fixture assertion change and diagnostics",
+            "evidence_source": "claim base 02a1786, candidate 770ccc0, temporary-clone runs",
+            "uncertainty": "harness_version is from claude --version on the host; billing coverage not observed by the worker. One diagnostic run was invalid (zsh expanded a git revision path wrongly) and was rerun."
+          },
+          "limitations": [
+            "Research fixture only; file relevance is not solver correctness.",
+            "F-133 graph.mjs variants were used only as diagnostic inputs in a temporary clone. F-133 stays blocked and its acceptance is unchanged.",
+            "Not promoted."
+          ]
+        }
+      ],
       "reviews": [],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T13:01:17Z",
-        "heartbeat_at": "2026-12-25T13:01:17Z",
-        "base_sha": "02a178663187f354a851aa7c3510799e0b9eb71a"
-      },
+      "claim": null,
       "history": [
         {
           "date": "2026-12-25T12:58:54Z",
