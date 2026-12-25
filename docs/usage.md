@@ -70,6 +70,8 @@ node docs/tools/queue-audit.mjs --self-test
 node docs/tools/queue-audit.mjs --queue coordination/queue.json
 ```
 
+An active claim (status `claimed`, `reviewing` or `promoting`) with a missing or invalid `claimed_at` or `heartbeat_at` is reported as an `invalid_claim_timestamp` error. This includes calendar-impossible ISO timestamps such as `2026-02-30T00:00:00Z`, `2026-12-25T24:00:00Z`, and `2025-02-29T00:00:00Z`. The finding appears in the JSON output and does not change the exit status, so read `counts.error` and `codes`.
+
 See [docs/queue-audit.md](queue-audit.md).
 
 ## Queue summary
