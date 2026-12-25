@@ -39,6 +39,16 @@ mise run start
 
 Open `http://127.0.0.1:7310`. A server without `--repo` registers the isolated demo fixture. Use a separate data root for concurrent processes. See [docs/usage.md](usage.md).
 
+## Context CLI long lines
+
+The context CLI `read` command accepts an optional `--column N`, a 1-based column counted in UTF-16 code units. On a line longer than 1000 units, it returns a window of at most 1000 units containing that column instead of the first 1000. The same column applies to every line read, so add `--lines 1` when targeting one position. The CLI works inside a tools or projected run; use the `context-cli.mjs` path given in the prompt:
+
+```sh
+node /path/to/context-cli.mjs read src/payment.ts --start 10 --lines 1 --column 3001
+```
+
+For the full operation list, see [docs/context.md](context.md) and [docs/usage.md](usage.md).
+
 ## Queue summary
 
 The operator command is the F-029 completeness invocation. It succeeds on current `origin/main` without `--as-of`:
