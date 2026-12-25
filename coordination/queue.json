@@ -16619,7 +16619,7 @@
       "priority": 52,
       "title": "Document reviewed F-057 service-scope publication rules in the scopes README",
       "kind": "code",
-      "status": "reviewed",
+      "status": "promotion_ready",
       "depends_on": [
         "F-057"
       ],
@@ -16841,6 +16841,26 @@
         {
           "date": "2026-12-25T01:20:15Z",
           "reason": "R-laptop-d1a93f6a independently reviewed F-058 candidate 793efc93b62cb68a43445ad524430c691957e7d1. Verdict approve. Scopes README documents F-057 rules; scope01 unchanged; no new label; no promotion."
+        },
+        {
+          "date": "2026-12-25T01:21:55Z",
+          "reason": "Authorize promotion of independently reviewed F-058 candidate 793efc93b62cb68a43445ad524430c691957e7d1. Task kind is code; allowed path is coordination/secrets/scopes/README.md. R-laptop-d1a93f6a approved the scopes README documentation of reviewed F-057 rules. Current origin/main still has the pre-F-058 README. R must still integrate from fresh main with preserved checks and non-force push. This worker does not promote. scope01 is not changed.",
+          "reviewed_head": "793efc93b62cb68a43445ad524430c691957e7d1",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "laptop queue-only push of F-059 completion, F-058 promotion_ready, and F-060/F-061 ready refill; no promotion performed",
+            "evidence_source": "origin/main at fb44d651c256fee753157e8027d8e47bd1529261, independent R approvals of pinned F-058/F-059 SHAs, coordinator note c-accept-f058-f059-refill.md; coordinator commit 2bced08e2a7bba1cf621043d4a1d04c3f76fba8e was not fetchable",
+            "uncertainty": "exact coordinator queue blob e2ae6acd98b142fc40fcc8829087a0cd1463d586 was unavailable; reconstruction follows the coordinator intended status changes, refill titles, dependencies, and acceptance"
+          }
         }
       ],
       "claim": null
@@ -16850,7 +16870,7 @@
       "priority": 53,
       "title": "Read-only check that published scope labels still match the reviewed F-057 design",
       "kind": "report",
-      "status": "reviewed",
+      "status": "complete",
       "depends_on": [
         "F-057"
       ],
@@ -17074,6 +17094,113 @@
         {
           "date": "2026-12-25T01:20:43Z",
           "reason": "R-laptop-d1a93f6a independently reviewed F-059 candidate 3eacb7c28d4431058c7c8c25f48874822789bd20. Verdict approve. Report-only published-label check; scope01 unchanged; no promotion."
+        },
+        {
+          "date": "2026-12-25T01:21:55Z",
+          "reason": "Accept independently reviewed F-059 report at 3eacb7c28d4431058c7c8c25f48874822789bd20. R-laptop-d1a93f6a approved the report-only published-label check against the reviewed F-057 design. Completing it does not change scope01 or treat the pending label as a service grant. No promotion.",
+          "reviewed_head": "3eacb7c28d4431058c7c8c25f48874822789bd20",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "laptop queue-only push of F-059 completion, F-058 promotion_ready, and F-060/F-061 ready refill; no promotion performed",
+            "evidence_source": "origin/main at fb44d651c256fee753157e8027d8e47bd1529261, independent R approvals of pinned F-058/F-059 SHAs, coordinator note c-accept-f058-f059-refill.md; coordinator commit 2bced08e2a7bba1cf621043d4a1d04c3f76fba8e was not fetchable",
+            "uncertainty": "exact coordinator queue blob e2ae6acd98b142fc40fcc8829087a0cd1463d586 was unavailable; reconstruction follows the coordinator intended status changes, refill titles, dependencies, and acceptance"
+          }
+        }
+      ],
+      "claim": null
+    },
+    {
+      "id": "F-060",
+      "priority": 54,
+      "title": "Read-only check that authorized inject still fail-closes on pending scope01",
+      "kind": "report",
+      "status": "ready",
+      "depends_on": [
+        "F-052",
+        "F-059"
+      ],
+      "allowed_paths": [
+        "docs/agent-evidence/F-060.md"
+      ],
+      "acceptance": [
+        "Pin current origin/main. Record whether authorized inject still fail-closes on published pending scope01. Treat pending scope01 as public metadata, not a service grant. Use synthetic fixtures only.",
+        "Do not change scope01, publish a new label, authorize any scope, modify the recipient registry, change transport, encrypt real credentials, publish envelopes, or enroll a sender. Do not approve recipient trust.",
+        "Run node --test only as baseline observation.",
+        "Record sanitized findings, missing evidence and provenance in the allowed report path only."
+      ],
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-25T01:21:55Z",
+          "reason": "Refill ready I work after F-059 completion: read-only check that authorized inject still fail-closes on pending scope01. Report only; do not change scope01 or publish a new label. Pending scope is not a service grant.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "laptop queue-only push of F-059 completion, F-058 promotion_ready, and F-060/F-061 ready refill; no promotion performed",
+            "evidence_source": "origin/main at fb44d651c256fee753157e8027d8e47bd1529261, independent R approvals of pinned F-058/F-059 SHAs, coordinator note c-accept-f058-f059-refill.md; coordinator commit 2bced08e2a7bba1cf621043d4a1d04c3f76fba8e was not fetchable",
+            "uncertainty": "exact coordinator queue blob e2ae6acd98b142fc40fcc8829087a0cd1463d586 was unavailable; reconstruction follows the coordinator intended status changes, refill titles, dependencies, and acceptance"
+          }
+        }
+      ],
+      "claim": null
+    },
+    {
+      "id": "F-061",
+      "priority": 55,
+      "title": "Read-only check that queue-summary docs and CLI still agree after F-056",
+      "kind": "report",
+      "status": "ready",
+      "depends_on": [
+        "F-056"
+      ],
+      "allowed_paths": [
+        "docs/agent-evidence/F-061.md"
+      ],
+      "acceptance": [
+        "Pin current origin/main. Record whether queue-summary docs and CLI still agree after completed F-056: the documented completeness command without --as-of succeeds, and --as-of remains optional for delivery metrics. Do not overlap claimed F-002 web/ work.",
+        "Do not change queue-summary code, operator docs, runtime, web, or protected paths.",
+        "Run node --test only as baseline observation.",
+        "Record sanitized findings, missing evidence and provenance in the allowed report path only."
+      ],
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-25T01:21:55Z",
+          "reason": "Refill ready I work after F-056 completion: read-only check that queue-summary docs and CLI still agree after F-056. Report only; no F-002 overlap.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "laptop queue-only push of F-059 completion, F-058 promotion_ready, and F-060/F-061 ready refill; no promotion performed",
+            "evidence_source": "origin/main at fb44d651c256fee753157e8027d8e47bd1529261, independent R approvals of pinned F-058/F-059 SHAs, coordinator note c-accept-f058-f059-refill.md; coordinator commit 2bced08e2a7bba1cf621043d4a1d04c3f76fba8e was not fetchable",
+            "uncertainty": "exact coordinator queue blob e2ae6acd98b142fc40fcc8829087a0cd1463d586 was unavailable; reconstruction follows the coordinator intended status changes, refill titles, dependencies, and acceptance"
+          }
         }
       ],
       "claim": null
@@ -18187,6 +18314,25 @@
         "contribution": "laptop queue-only push of F-056 completion and F-058/F-059 review_ready release; no promotion performed",
         "evidence_source": "origin/main at 627f9044428e746a4943bb3c17f23d1a5200029e, verified F-056 integration d2d6329a18f31d14f3b5e3e1a7a38ae3282bc268 matching candidate 3c51b5a992c6cd12cc505a88393b136109eef125, submitted F-058/F-059 SHAs, and the assignment status changes; coordinator complete document was not present at publish time",
         "uncertainty": "exact coordinator queue blob was unavailable; reconstruction follows the assignment status changes"
+      }
+    },
+    {
+      "date": "2026-12-25T01:21:55Z",
+      "decision": "Accept reviewed report F-059 as a complete evidence-only deliverable pinned to independently approved SHA 3eacb7c28d4431058c7c8c25f48874822789bd20. Set F-058 promotion_ready for exact independently approved candidate 793efc93b62cb68a43445ad524430c691957e7d1; R still performs integration. C does not promote. Do not change scope01. Preserve F-002 claim. Refill F-060 fail-closed inject check and F-061 queue-summary docs/CLI agreement check. Do not modify recipient registry. No secrets.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push of F-059 completion, F-058 promotion_ready, and F-060/F-061 ready refill; no promotion performed",
+        "evidence_source": "origin/main at fb44d651c256fee753157e8027d8e47bd1529261, independent R approvals of pinned F-058/F-059 SHAs, coordinator note c-accept-f058-f059-refill.md; coordinator commit 2bced08e2a7bba1cf621043d4a1d04c3f76fba8e was not fetchable",
+        "uncertainty": "exact coordinator queue blob e2ae6acd98b142fc40fcc8829087a0cd1463d586 was unavailable; reconstruction follows the coordinator intended status changes, refill titles, dependencies, and acceptance"
       }
     }
   ]
