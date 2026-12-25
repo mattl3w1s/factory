@@ -19525,8 +19525,81 @@
         "Do not document unpromoted F-064 queue-audit as present on main. Do not change poll.mjs, queue.json, runtime, web, or protected paths. Allowed path is docs/operator-quickstart.md only.",
         "Verify the documented poll commands against current origin/main. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "claimed",
-      "attempts": [],
+      "status": "submitted",
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T01:55:21Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T01:54:47Z",
+            "heartbeat_at": "2026-12-25T01:55:21Z",
+            "base_sha": "7670f08713a6a2aabd21cb67ade40d7af91ee1fb"
+          },
+          "candidate": {
+            "branch": "cursor/f-067-quickstart-poll-large-queue-8ed0",
+            "base_sha": "7670f08713a6a2aabd21cb67ade40d7af91ee1fb",
+            "head_sha": "726ed6308d19b821b03218e9efdf58aa984f2dcc",
+            "changed_paths": [
+              "docs/operator-quickstart.md"
+            ]
+          },
+          "summary": "Operator quickstart now documents that promoted poll.mjs on origin/main can read queue.json larger than 1 MiB, and that idle selection still returns without inference. F-064 is not documented as on main.",
+          "commands": [
+            {
+              "command": "node coordination/poll.mjs --self-test",
+              "expected": "documented selector command succeeds",
+              "observed": "7 checks passed"
+            },
+            {
+              "command": "evaluate promoted poll git() against origin/main queue.json",
+              "expected": "queue larger than 1 MiB is readable",
+              "observed": "1124743 trimmed bytes; 68 tasks"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Live poll was not run because eligible or claimed work existed and would dispatch inference.",
+            "Quota not measured."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No model inference ran. Cursor worker counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 34000,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-067 operator quickstart poll large-queue note",
+            "evidence_source": "claim base 7670f08, promoted poll.mjs, and documented poll commands",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Docs only.",
+            "Not promoted."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -19547,15 +19620,29 @@
             "evidence_source": "origin/main at 5669b6112dee2c5b12420ebcc9750178ceedf44a, coordinator note c-promote-f064-refill-f067-f068.md; coordinator commit 0feb1519db5729868f59503d27c7359d4431c627 was not fetchable",
             "uncertainty": "exact coordinator queue blob 568b13e95fe68efec0875b4076b40131ececd793 was unavailable; reconstruction follows the coordinator intended refill titles, dependencies, and allowed paths"
           }
+        },
+        {
+          "date": "2026-12-25T01:55:21Z",
+          "reason": "Submit F-067 operator quickstart poll large-queue note. Reconstructed after origin/main moved. F-064 not documented as on main. F-002 left claimed. F-062 left blocked.",
+          "reviewed_head": "726ed6308d19b821b03218e9efdf58aa984f2dcc",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-067 submission",
+            "evidence_source": "candidate 726ed6308d19b821b03218e9efdf58aa984f2dcc",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          }
         }
       ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T01:54:47Z",
-        "heartbeat_at": "2026-12-25T01:54:47Z",
-        "base_sha": "7670f08713a6a2aabd21cb67ade40d7af91ee1fb"
-      }
+      "claim": null
     },
     {
       "id": "F-068",
