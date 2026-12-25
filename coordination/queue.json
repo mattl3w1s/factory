@@ -23874,7 +23874,7 @@
         "Do not change queue-audit.mjs, README.md, queue schema, runtime, web, or protected paths. Allowed path is coordination/WORKER.md only.",
         "Confirm documented self-test and live audit commands succeed and remain read-only. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "reviewing",
+      "status": "reviewed",
       "attempts": [
         {
           "attempt": 1,
@@ -23954,7 +23954,113 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T02:29:07Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T02:28:28Z",
+            "heartbeat_at": "2026-12-25T02:29:07Z",
+            "base_sha": "2de9832c272b661e44cd1a81c205809d386f4699"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-079-worker-queue-audit-8ed0",
+            "base_sha": "743c001345680ad117033949103ffeba31863ac1",
+            "head_sha": "72e59fee4890a454b33c073406dbe0d03efcfc6e",
+            "changed_paths": [
+              "coordination/WORKER.md"
+            ]
+          },
+          "summary": "Independent review approves F-079. Candidate changes only coordination/WORKER.md. WORKER.md now documents the promoted read-only queue-audit tool and preserves the existing poll large-queue notes. Documented self-test and live audit commands succeeded against current origin/main and remained read-only. Claude plan-only backend inspected the local candidate and also recommended approve, but could not run node checks. node --test 26/26. Not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Diff is only the allowed coordination/WORKER.md. queue-audit.mjs, poll.mjs, and README.md blobs match current origin/main. Poll large-queue notes remain present."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent checks: queue-audit --self-test 16 checks; live audit of current queue 0 errors; read_only true; claim_action and promotion_decision null; queue hash unchanged. Claude local inspection confirmed docs-only scope. Optional note about audit exit status is non-blocking and outside F-079 acceptance."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Docs-only; not promoted. F-062 remains blocked. F-002 claim was not stolen. F-077 was not promoted."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status 743c001..72e59fe",
+              "expected": "only coordination/WORKER.md",
+              "observed": "M coordination/WORKER.md"
+            },
+            {
+              "command": "inspect candidate coordination/WORKER.md",
+              "expected": "read-only queue-audit docs; preserve poll large-queue notes",
+              "observed": "those statements are present"
+            },
+            {
+              "command": "node docs/tools/queue-audit.mjs --self-test",
+              "expected": "documented self-test succeeds",
+              "observed": "16 checks passed"
+            },
+            {
+              "command": "node docs/tools/queue-audit.mjs --queue <current-queue>",
+              "expected": "read-only live audit",
+              "observed": "0 errors; read_only true; claim_action and promotion_decision null; queue hash unchanged"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-079 inspection",
+              "expected": "Claude reviews local candidate without git network",
+              "observed": "Claude recommended approve from static inspection; node checks not run by Claude"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Claude could not run the audit commands or node --test because those commands required approval.",
+            "Quota not measured."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude plan-only preflight reported first-party claude.ai Pro and Sonnet. Token usage and quota coverage were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 39000,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+            "harness_version": null,
+            "model": "sonnet",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, plan-only",
+            "effort": null,
+            "contribution": "independent F-079 WORKER.md queue-audit documentation review",
+            "evidence_source": "pinned candidate WORKER.md, current origin/main audit tool and queue.json, Claude local inspection, and node --test",
+            "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+          },
+          "limitations": [
+            "Docs-only; not promoted.",
+            "Does not change queue-audit.mjs, README.md, queue schema, runtime, web, or protected paths.",
+            "Does not promote F-077."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-25T02:23:28Z",
@@ -24034,14 +24140,7 @@
             "uncertainty": "exact coordinator queue blob 3a213e3338e32d86ed0ad2f32db92665eef813d9 was unavailable; reconstruction follows the intended status changes and preserves later F-077/F-078 review handoffs"
           }
         }
-      ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T02:28:28Z",
-        "heartbeat_at": "2026-12-25T02:28:28Z",
-        "base_sha": "2de9832c272b661e44cd1a81c205809d386f4699"
-      }
+      ]
     },
     {
       "id": "F-080",
