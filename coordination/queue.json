@@ -35295,7 +35295,7 @@
       ],
       "priority": 6,
       "kind": "code",
-      "status": "reviewing",
+      "status": "reviewed",
       "attempts": [
         {
           "attempt": 1,
@@ -35372,7 +35372,118 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T03:47:05Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T03:45:58Z",
+            "heartbeat_at": "2026-12-25T03:47:05Z",
+            "base_sha": "0f8e7971b9a892bbc4242ce5bd7b19b1995254d4"
+          },
+          "verdict": "changes_required",
+          "candidate": {
+            "branch": "cursor/f-103-match-centered-snippets-8ed0",
+            "base_sha": "0999855697bbee6ef3e0a3e7c6e0cbf5bba053e8",
+            "head_sha": "6d39ea6c7eaca182a4da24c1b6f15211243c55ed",
+            "changed_paths": [
+              "src/context.mjs"
+            ]
+          },
+          "summary": "Independent review returns F-103 for changes. ASCII fixture cases work: late literal, late word, case, and punctuation hits after column 300 now include the query in a 300-unit snippet, short lines stay unchanged, early long-line hits still return the first 300 units, no-hit stays empty, and limit 1 still truncates. The candidate is not yet correct for case-insensitive offsets. firstMatchStart uses line.toLowerCase().indexOf, but \u0130 (U+0130) lowercases to two UTF-16 units. On a long line of 400 \u0130 characters followed by needle, the candidate snippet does not contain needle and reports match_start 800 instead of 400. Short-line metadata is also shifted. Claude plan-only inspection recommended changes_required for the same offset bug; independent R probes reproduced it. node --test 26/26. Not promoted.",
+          "findings": [
+            {
+              "severity": "required",
+              "material": true,
+              "detail": "Literal match offsets are computed on the lowercased line and then applied to the original line. Independent fixture: 400 U+0130 characters plus needle. Baseline snippet misses needle because it returns the first 300 units. Candidate also misses needle: snippet_start 506, match_start 800, text is only trailing x characters. Required correction: find the first match in original-line coordinates, keep the same matching lines, keep the 300-unit bound, and keep case-insensitive matching."
+            },
+            {
+              "severity": "required",
+              "material": true,
+              "detail": "Short-line text remains the full line, but match_start and match_offset are wrong when an earlier character expands under toLowerCase. Independent short fixture with 10 \u0130 characters reports match_start 20 instead of 10. Word-mode offsets use a second toLowerCase search on the regex match and can also shift. Required correction: report match_start and match_offset in original-line UTF-16 units."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "ASCII independent fixture: baseline late literal, late word, case, and punctuation snippets omitted the query; candidate snippets included it, stayed within 300 units, and recorded utf16-code-units, clipping, and offsets. Short line text unchanged. Early long-line hit still starts at 0. No-hit empty. limit 1 truncated. F-088 fixture self-test 14/14. Diff limited to src/context.mjs. tests/ unchanged."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Snippet bounds can split a surrogate pair; units are documented as utf16-code-units. Returned JSON is larger because every match now carries snippet metadata. Claude could not run node commands. F-062 remains blocked. F-002 claim was not stolen."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status 0999855..6d39ea6",
+              "expected": "only src/context.mjs",
+              "observed": "M src/context.mjs"
+            },
+            {
+              "command": "independent temporary fixture comparing origin/main and candidate searchFiles on late literal, late word, early, short, case, punctuation, no hit, limit, and long query",
+              "expected": "baseline late hits omit query; candidate late hits include query within 300 units; short/early/no-hit/limit preserved",
+              "observed": "ASCII cases passed; candidate late snippets included the query and stayed bounded"
+            },
+            {
+              "command": "independent Unicode fixture with U+0130 before needle",
+              "expected": "candidate snippet contains the actual match and match_start uses original-line coordinates",
+              "observed": "long-line candidate snippet omitted needle; match_start 800 instead of 400; short-line match_start 20 instead of 10"
+            },
+            {
+              "command": "node docs/tools/context-relevance-fixture.mjs --self-test",
+              "expected": "F-088 fixture preserved",
+              "observed": "14 checks passed"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-103 inspection",
+              "expected": "Claude reviews local candidate without git network",
+              "observed": "Claude recommended changes_required for lowercased offset mismatch; node commands required approval and were not counted as a candidate defect"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Claude could not run the fixture or node --test because node commands required approval.",
+            "Quota not measured."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude plan-only preflight reported first-party claude.ai Pro and Sonnet. Token usage and quota coverage were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 200000,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+            "harness_version": null,
+            "model": "sonnet",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, plan-only",
+            "effort": null,
+            "contribution": "independent F-103 match-centered snippet review",
+            "evidence_source": "pinned candidate 6d39ea6, independent ASCII and Unicode searchFiles fixtures, F-088 fixture, Claude local inspection, and node --test",
+            "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+          },
+          "limitations": [
+            "Code candidate; not promoted.",
+            "Does not review or release F-062.",
+            "Does not overlap claimed F-002 web work."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-25T03:35:06.372Z",
@@ -35468,15 +35579,29 @@
             "evidence_source": "fresh origin/main 0f8e7971b9a892bbc4242ce5bd7b19b1995254d4",
             "uncertainty": null
           }
+        },
+        {
+          "date": "2026-12-25T03:47:05Z",
+          "reason": "Record F-103 independent review changes_required for candidate 6d39ea6c7eaca182a4da24c1b6f15211243c55ed. Leave F-062 blocked. Do not steal F-002.",
+          "reviewed_head": "6d39ea6c7eaca182a4da24c1b6f15211243c55ed",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-103 review record",
+            "evidence_source": "fresh origin/main 0e607057a4e217435613fce9c5ef770868c15b8b",
+            "uncertainty": null
+          }
         }
       ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T03:45:58Z",
-        "heartbeat_at": "2026-12-25T03:45:58Z",
-        "base_sha": "0f8e7971b9a892bbc4242ce5bd7b19b1995254d4"
-      }
+      "claim": null
     }
   ],
   "decisions": [
