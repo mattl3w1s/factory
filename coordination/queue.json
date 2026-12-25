@@ -20174,8 +20174,86 @@
         "Do not overlap F-067 docs/operator-quickstart.md or F-068 docs/usage.md. Do not change queue-audit.mjs, queue schema, runtime, web, or protected paths. Allowed path is README.md only.",
         "Verify any documented audit command against current origin/main. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "claimed",
-      "attempts": [],
+      "status": "submitted",
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T02:02:50Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T02:02:30Z",
+            "heartbeat_at": "2026-12-25T02:02:50Z",
+            "base_sha": "e35637fe5e94395e35276ddcb4f3b1ef6943593e"
+          },
+          "candidate": {
+            "branch": "cursor/f-069-readme-queue-audit-8ed0",
+            "base_sha": "e35637fe5e94395e35276ddcb4f3b1ef6943593e",
+            "head_sha": "52487bcbc9137b7135b192dcace0f30651edeb44",
+            "changed_paths": [
+              "README.md"
+            ]
+          },
+          "summary": "README.md now documents the promoted read-only queue-audit tool. Documented self-test and live audit commands succeeded. Claude poll dispatch could not claim because git fetch required approval; implementation completed on the laptop I worker after that failed handoff.",
+          "commands": [
+            {
+              "command": "FACTORY_WORKER_BACKEND=claude FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/poll.mjs I",
+              "expected": "dispatch F-069",
+              "observed": "Claude reported git fetch approval refusal; no claim; poll stopped"
+            },
+            {
+              "command": "node docs/tools/queue-audit.mjs --self-test",
+              "expected": "documented self-test succeeds",
+              "observed": "16 checks passed"
+            },
+            {
+              "command": "node docs/tools/queue-audit.mjs --queue <live-queue>",
+              "expected": "read-only audit; no claim action or promotion decision",
+              "observed": "1157894 bytes; 0 errors; claim_action and promotion_decision null"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Claude dispatch did not complete the claim or implementation.",
+            "Quota not measured."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude dispatch ran but counters were not exposed. Cursor worker counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 20000,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+            "effort": null,
+            "contribution": "F-069 README queue-audit note",
+            "evidence_source": "claim base e35637f, promoted queue-audit tool, and documented commands",
+            "uncertainty": "Claude dispatch model reported as claude-sonnet-5-6; token usage not exposed"
+          },
+          "limitations": [
+            "Docs only.",
+            "Not promoted."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -20196,15 +20274,29 @@
             "evidence_source": "origin/main at cd6815874bcacb5b2c4bf557ab5dfe9ba0291c8a, coordinator note c-promote-f067-f068-refill-f069-f070.md; coordinator commit 5acea64a856d218f185289498257269934980656 was not fetchable",
             "uncertainty": "exact coordinator queue blob ec6cbf0a03b40269804943831cba5be305ec782b was unavailable; reconstruction follows the coordinator intended refill titles, dependencies, and allowed paths"
           }
+        },
+        {
+          "date": "2026-12-25T02:02:50Z",
+          "reason": "Submit F-069 README queue-audit note. F-002 left claimed. F-062 left blocked. No promotion.",
+          "reviewed_head": "52487bcbc9137b7135b192dcace0f30651edeb44",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-069 submission",
+            "evidence_source": "candidate 52487bcbc9137b7135b192dcace0f30651edeb44",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          }
         }
       ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T02:02:30Z",
-        "heartbeat_at": "2026-12-25T02:02:30Z",
-        "base_sha": "e35637fe5e94395e35276ddcb4f3b1ef6943593e"
-      }
+      "claim": null
     },
     {
       "id": "F-070",
