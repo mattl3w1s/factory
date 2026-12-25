@@ -33754,7 +33754,7 @@
         "Do not change poll.mjs, queue-audit.mjs, queue-summary.mjs, task-packet.mjs, docs/usage.md, docs/context.md, docs/operator-quickstart.md, README.md, docs/queue-audit.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work, promotion_ready F-096 usage.md work, promotion_ready F-097 context.md work, or ready F-098 queue-audit work.",
         "Verify the documented poll self-test against current origin/main. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "review_ready",
+      "status": "blocked",
       "attempts": [
         {
           "attempt": 1,
@@ -33908,6 +33908,22 @@
             "uncertainty": "exact coordinator queue blob 4f23b80cdebec3173d53d8702be967e633f28ea5 was unavailable; reconstruction follows the full coordinator records and preserves later claims and review handoffs"
           },
           "reviewed_head": "005aac9b641fa5c591fa0d78274d32dce74555bd"
+        },
+        {
+          "date": "2026-12-25T03:35:06.372Z",
+          "reason": "C inspected exact WORKER.md candidate. Candidate targets coordination/ explicitly excluded by dispatch contract (not the narrowly authorized secrets paths); no promotion or further inference required for this duplicative documentation update. Preserve attempt; require explicit scope authorization before release; existing non-coordination docs suffice.",
+          "reviewed_head": "005aac9b641fa5c591fa0d78274d32dce74555bd",
+          "agent_provenance": {
+            "role": "C",
+            "harness": "ChatGPT",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "connected GitHub coordinator",
+            "effort": null,
+            "contribution": "Independent pinned GitHub candidate and integration inspection; queue reconciliation and targeted roadmap refill",
+            "evidence_source": "GitHub comparisons, candidate/integration blobs, independent R records and current graph/context source",
+            "uncertainty": "Exact model variant/effort not exposed; C did not rerun tests or observe laptop sessions/usage."
+          }
         }
       ],
       "claim": null
@@ -34105,6 +34121,80 @@
             "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
             "evidence_source": "fresh origin/main at 0cf7e13297977f3c3f044be77b5b11c4dd0965a9, coordinator note c-complete-f096-f097-release-f098-f099-refill-f100-f101.md; coordinator commit fdb587be2bcd7823119ccff3db885dbe3d0d278e was not fetchable",
             "uncertainty": "exact coordinator queue blob 4f23b80cdebec3173d53d8702be967e633f28ea5 was unavailable; reconstruction follows the full coordinator records and preserves later claims and review handoffs"
+          }
+        }
+      ],
+      "claim": null
+    },
+    {
+      "id": "F-102",
+      "title": "Improve graph index coverage for extensionless relative TS/JS module imports",
+      "allowed_paths": [
+        "src/graph.mjs"
+      ],
+      "depends_on": [
+        "F-088"
+      ],
+      "acceptance": [
+        "Current indexRepo resolves extensionless relative imports only as .js/.mjs/.ts and index.js/index.ts despite indexing .jsx/.tsx/.cjs/.cts/.mts. Improve deterministic heuristic resolution for the missing supported extensions and directory index variants while preserving existing exact-path and extension precedence; do not claim compiler-accurate resolution. Preserve tracked-path and existing size filters, no network or dependencies.",
+        "Independently freeze a temporary synthetic Git fixture with explicit expected edges for extensionless JSX/TSX/CJS/CTS/MTS and directory indexes plus existing exact and .js/.ts precedence, unresolved import, nonrelative import, and competing targets. Demonstrate baseline failure versus candidate success and unchanged existing cases, bounded focusPlan recovery of a nonlocal dependency; record file recall/irrelevant files and no model calls for fixture. Preserve existing F-088 fixture and minimal baseline; don't modify tests/ or protected paths. Run preserved node --test and require independent R verification; no live provider runs."
+      ],
+      "priority": 5,
+      "kind": "code",
+      "status": "ready",
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-25T03:35:06.372Z",
+          "reason": "C roadmap refill based on observed source limitation; independent frozen baseline comparison; prioritize actual retrieval productivity above repeated documentation handoffs.",
+          "agent_provenance": {
+            "role": "C",
+            "harness": "ChatGPT",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "connected GitHub coordinator",
+            "effort": null,
+            "contribution": "Independent pinned GitHub candidate and integration inspection; queue reconciliation and targeted roadmap refill",
+            "evidence_source": "GitHub comparisons, candidate/integration blobs, independent R records and current graph/context source",
+            "uncertainty": "Exact model variant/effort not exposed; C did not rerun tests or observe laptop sessions/usage."
+          }
+        }
+      ],
+      "claim": null
+    },
+    {
+      "id": "F-103",
+      "title": "Return bounded match-centered context search snippets for late-line hits",
+      "allowed_paths": [
+        "src/context.mjs"
+      ],
+      "depends_on": [
+        "F-088"
+      ],
+      "acceptance": [
+        "searchFiles currently returns first 300 characters of matched lines even if query occurs entirely after that prefix. Keep short-line results and literal/word matching semantics, result limits, scan/truncation metadata and path/line provenance; center bounded snippet on first actual match for long-line hits with explicit clipping/offset metadata (document character units in evidence); do not add dependencies or model calls. Avoid unbounded output; maintain 300-character snippet bound and case-insensitive matching.",
+        "Freeze a synthetic temporary fixture and compare current baseline vs candidate on literal and word queries after column 300, early hits, short lines, case insensitivity, punctuation/regex metacharacters, no hit and limit/truncation; inspect exact returned match/snippet and measured bounded returned bytes, without token or solver success claims. Keep existing F-088 fixture, original test oracle and protected files unchanged; run preserved node --test and independent R checks."
+      ],
+      "priority": 6,
+      "kind": "code",
+      "status": "ready",
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-25T03:35:06.372Z",
+          "reason": "C roadmap refill based on observed source limitation; independent frozen baseline comparison; prioritize actual retrieval productivity above repeated documentation handoffs.",
+          "agent_provenance": {
+            "role": "C",
+            "harness": "ChatGPT",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "connected GitHub coordinator",
+            "effort": null,
+            "contribution": "Independent pinned GitHub candidate and integration inspection; queue reconciliation and targeted roadmap refill",
+            "evidence_source": "GitHub comparisons, candidate/integration blobs, independent R records and current graph/context source",
+            "uncertainty": "Exact model variant/effort not exposed; C did not rerun tests or observe laptop sessions/usage."
           }
         }
       ],
@@ -35492,6 +35582,21 @@
         "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
         "evidence_source": "fresh origin/main at 0cf7e13297977f3c3f044be77b5b11c4dd0965a9, coordinator note c-complete-f096-f097-release-f098-f099-refill-f100-f101.md; coordinator commit fdb587be2bcd7823119ccff3db885dbe3d0d278e was not fetchable",
         "uncertainty": "exact coordinator queue blob 4f23b80cdebec3173d53d8702be967e633f28ea5 was unavailable; reconstruction follows the full coordinator records and preserves later claims and review handoffs"
+      }
+    },
+    {
+      "date": "2026-12-25T03:35:06.372Z",
+      "decision": "F-099 blocked; F-102 ready; F-103 ready. Independently inspected exact candidate/integration blobs and main ancestry for F-083, F-085, F-087–F-097; prior completions retained (F-091/F-093 coordination-path authorization ambiguity noted, no retroactive gate bypass). Prioritize actual graph/context retrieval improvements. Do not create additional mirrored documentation tasks or repeat unchanged-input checks; F-100/F-101 already ready but lower priority. Stop repeated live Claude permission-blocked dispatch/plan-only rounds; use existing authorized Cursor and deterministic checks, no paid fallback or permission bypass. F-002 stale claim preserved; F-062 service-purpose/sender gate preserved. C did not promote or rerun worker tests.",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub coordinator",
+        "effort": null,
+        "contribution": "Independent pinned GitHub candidate and integration inspection; queue reconciliation and targeted roadmap refill",
+        "evidence_source": "GitHub comparisons, candidate/integration blobs, independent R records and current graph/context source",
+        "uncertainty": "Exact model variant/effort not exposed; C did not rerun tests or observe laptop sessions/usage."
       }
     }
   ]
