@@ -18180,7 +18180,7 @@
         "Bound output to safe task identifiers, counts and fixed diagnostic codes; never print raw traces, commands, prompts, secret fields or arbitrary untrusted strings. Use existing 1 MB queue as a read-only test input; report summary and limitations, not full content. Preserve existing queue-summary tool; avoid automatic gate or policy modifications.",
         "Freeze new task-specific synthetic checks before implementation, exercise duplicates, cycles, missing dep, inconsistent/duplicate claims, malformed fields, scope collisions, nonindependent review, missing promotion evidence, valid and stale claim, empty queue, sanitized output and no mutation. Run existing node --test. Document read-only use; independent R review required."
       ],
-      "status": "reviewed",
+      "status": "promotion_ready",
       "attempts": [
         {
           "attempt": 1,
@@ -18691,8 +18691,29 @@
             "evidence_source": "origin/main at 814d8c978557eb2e18603272222204d031140acf, submitted F-064 attempt 2 SHA, coordinator note c-complete-f065-f066-release-f064.md; coordinator commit f9f6c5a1e32b3d35e58d964c42471ea721bd2738 was not fetchable",
             "uncertainty": "exact coordinator queue blob 7dd2ace67032040503a2f9cc8e8cabda1c627504 was unavailable; reconstruction follows the coordinator intended status changes"
           }
+        },
+        {
+          "date": "2026-12-25T01:54:08Z",
+          "reason": "Set F-064 promotion_ready for independently approved attempt 2 candidate 64d31d1c48b4c00617c2c2df04a131d3ec374f8b. Prior changes_required review preserved. R still performs integration. Leave F-062 blocked. No promotion in this step.",
+          "reviewed_head": "64d31d1c48b4c00617c2c2df04a131d3ec374f8b",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "laptop queue-only push of F-064 promotion_ready and F-067/F-068 ready refill; no implementation or promotion in this step",
+            "evidence_source": "origin/main at 5669b6112dee2c5b12420ebcc9750178ceedf44a, independent R approval of pinned F-064 attempt 2 SHA, coordinator note c-promote-f064-refill-f067-f068.md; coordinator commit 0feb1519db5729868f59503d27c7359d4431c627 was not fetchable",
+            "uncertainty": "exact coordinator queue blob 568b13e95fe68efec0875b4076b40131ececd793 was unavailable; reconstruction follows the coordinator intended status changes and refill titles"
+          }
         }
-      ]
+      ],
+      "claim": null
     },
     {
       "id": "F-065",
@@ -19481,6 +19502,88 @@
           "F-062 remains blocked."
         ]
       }
+    },
+    {
+      "id": "F-067",
+      "title": "Document promoted poll.mjs large-queue read in the operator quickstart",
+      "kind": "code",
+      "priority": 58,
+      "depends_on": [
+        "F-066"
+      ],
+      "allowed_paths": [
+        "docs/operator-quickstart.md"
+      ],
+      "acceptance": [
+        "Update docs/operator-quickstart.md to document that promoted coordination/poll.mjs on origin/main can read coordination/queue.json larger than 1 MiB. Keep the idle no-inference selector note.",
+        "Do not document unpromoted F-064 queue-audit as present on main. Do not change poll.mjs, queue.json, runtime, web, or protected paths. Allowed path is docs/operator-quickstart.md only.",
+        "Verify the documented poll commands against current origin/main. Run node --test as baseline observation. Independent review required. Do not promote from I."
+      ],
+      "status": "ready",
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-25T01:54:08Z",
+          "reason": "Refill ready I work after F-064 review: document promoted poll.mjs large-queue read in the operator quickstart. Depends on complete F-066. Do not document unpromoted F-064 as on main. Leave F-062 blocked.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "laptop queue-only push of F-064 promotion_ready and F-067/F-068 ready refill; no implementation or promotion in this step",
+            "evidence_source": "origin/main at 5669b6112dee2c5b12420ebcc9750178ceedf44a, coordinator note c-promote-f064-refill-f067-f068.md; coordinator commit 0feb1519db5729868f59503d27c7359d4431c627 was not fetchable",
+            "uncertainty": "exact coordinator queue blob 568b13e95fe68efec0875b4076b40131ececd793 was unavailable; reconstruction follows the coordinator intended refill titles, dependencies, and allowed paths"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-068",
+      "title": "Document optional promoted task-packet usage in docs/usage.md",
+      "kind": "code",
+      "priority": 59,
+      "depends_on": [
+        "F-065"
+      ],
+      "allowed_paths": [
+        "docs/usage.md"
+      ],
+      "acceptance": [
+        "Update docs/usage.md to document optional use of the promoted docs/tools/task-packet.mjs support tool. The packet is read-only and is not a claim, dispatch, or promotion decision. Fresh origin/main and an atomic claim remain mandatory.",
+        "Do not overlap claimed F-002 web/ work or unpromoted F-064 paths. Do not change task-packet.mjs, poll.mjs, queue schema, runtime, or protected paths. Allowed path is docs/usage.md only.",
+        "Verify the documented packet command against current origin/main. Run node --test as baseline observation. Independent review required. Do not promote from I."
+      ],
+      "status": "ready",
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-25T01:54:08Z",
+          "reason": "Refill ready I work after F-064 review: document optional promoted task-packet usage in docs/usage.md. Depends on complete F-065. Do not overlap F-002 web/ or unpromoted F-064 paths. Leave F-062 blocked.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "laptop queue-only push of F-064 promotion_ready and F-067/F-068 ready refill; no implementation or promotion in this step",
+            "evidence_source": "origin/main at 5669b6112dee2c5b12420ebcc9750178ceedf44a, coordinator note c-promote-f064-refill-f067-f068.md; coordinator commit 0feb1519db5729868f59503d27c7359d4431c627 was not fetchable",
+            "uncertainty": "exact coordinator queue blob 568b13e95fe68efec0875b4076b40131ececd793 was unavailable; reconstruction follows the coordinator intended refill titles, dependencies, and allowed paths"
+          }
+        }
+      ]
     }
   ],
   "decisions": [
