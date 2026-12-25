@@ -40352,8 +40352,109 @@
         "Current queue-summary reports coverage labels but does not total observed input/output/cache tokens. Add opt-in bounded aggregate output with per-field known count, unknown count, numeric sum (null if no measurements), broken down by attempt/review/promotion and delivery category: docs-only (actual pinned changed paths under docs/ or README.md, excluding executable tools), code/tool, report, unknown/mixed. Do not infer category or spend from missing paths. Preserve existing default output, flags and window semantics; do not emit raw explanations, prompts, identities or paths. Totals represent recorded snapshots, including failed/retried attempts, not complete usage, cost or remaining subscription quota; preserve null vs measured zero and cache read/write separately.",
         "Freeze synthetic checks for zero, missing, invalid, partial, retries, docs/report/tool/mixed/unknown, per-role counts, bounded output on large queues, no mutation/secret output. Compare default before/after identical and opt-in report against independently computed fixture totals. Run existing queue-summary self-test and preserved node --test. No inference, dependencies, network, or protected changes. Independent R review required."
       ],
-      "status": "claimed",
-      "attempts": [],
+      "status": "submitted",
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T04:43:29Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T04:42:03Z",
+            "heartbeat_at": "2026-12-25T04:43:29Z",
+            "base_sha": "9093165b652a79142bc61c845fa4e677311d8d46"
+          },
+          "candidate": {
+            "branch": "claude/f-114-token-totals-8ed0",
+            "base_sha": "9093165b652a79142bc61c845fa4e677311d8d46",
+            "head_sha": "b0d8ab98a885e2a5b21a4a83785104f88ca2002e",
+            "changed_paths": [
+              "docs/queue-summary.md",
+              "docs/tools/queue-summary.mjs"
+            ]
+          },
+          "summary": "Added opt-in --token-totals to queue-summary: per attempt/review/promotion and per category (docs_only, code_tool, report, unknown_mixed), record count plus known, unknown and sum (null if unmeasured) for input, output, cache read and cache write tokens. Output without the flag is unchanged. Choices for R to check: report tasks are 'report' by task kind; a tool change that also edits its docs is unknown_mixed; --as-of/--since do not filter token totals, as with the completeness counts, and the output says so.",
+          "commands": [
+            {
+              "command": "mise exec -- node --test (node v24.11.0, base 9093165, before the edit)",
+              "expected": "all pass",
+              "observed": "26 pass, 0 fail"
+            },
+            {
+              "command": "mise exec -- node --test (candidate b0d8ab9)",
+              "expected": "all pass",
+              "observed": "26 pass, 0 fail"
+            },
+            {
+              "command": "mise exec -- node docs/tools/queue-summary.mjs --self-test",
+              "expected": "existing checks and new token checks pass",
+              "observed": "8 completeness, 11 delivery, 10 token checks passed"
+            },
+            {
+              "command": "cmp of base 9093165 tool output vs candidate output on a copy of the queue: no flags; --as-of; --as-of with --since",
+              "expected": "byte-identical",
+              "observed": "identical in all three cases"
+            },
+            {
+              "command": "--token-totals on that queue copy compared with a separate uncommitted Python computation; shasum before and after",
+              "expected": "all 12 cells match; file unmodified",
+              "observed": "0 mismatched cells; unmodified; 8692 bytes of output"
+            },
+            {
+              "command": "git diff --check",
+              "expected": "clean",
+              "observed": "clean"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 mise exec -- node coordination/claude-subscription.mjs --check",
+              "expected": "ready, first-party",
+              "observed": "ready true; claude.ai firstParty; pro; extra usage operator-confirmed disabled, not independently verified"
+            }
+          ],
+          "missing_evidence": [
+            "Independent R review not yet done.",
+            "Checks did not run in the Docker image from .factory/project.json.",
+            "No vendor integration tests run.",
+            "No before-change failing run of the new token checks; the flag did not exist.",
+            "Subscription quota not measured."
+          ],
+          "usage": {
+            "input_tokens": 18,
+            "output_tokens": 15596,
+            "cache_read_tokens": 422266,
+            "cache_write_tokens": 64664,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Summed from this worker session transcript over 9 model responses up to the submission step; later responses are not included. Cost and quota consumption are not exposed."
+          },
+          "elapsed_ms": 86858,
+          "retries": 0,
+          "retry_note": "elapsed_ms is claim to submission.",
+          "intervention_count": 0,
+          "intervention_note": "One automated prompt asked for a short progress update; it did not change the work.",
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "b19b12e4-d8e4-4fc6-8623-0e408a2bb8b1",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "claude-sonnet-5-6",
+            "provider": "Anthropic",
+            "model_version": null,
+            "routing": "native Claude Code; plan-only --check reported first-party claude.ai, pro subscription, ready; this session's launch path was not observed",
+            "effort": "1.5",
+            "contribution": "F-114 claim, implementation, docs, verification and submission",
+            "evidence_source": "candidate b0d8ab98a885e2a5b21a4a83785104f88ca2002e on base 9093165b652a79142bc61c845fa4e677311d8d46; command output in this session",
+            "uncertainty": "Harness version is from the installed CLI. Worker ID was assigned at launch and was also used by earlier sessions."
+          },
+          "limitations": [
+            "Totals cover only records with measured usage; most records in the current queue are unknown.",
+            "Do not promote from I."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -40372,13 +40473,7 @@
           }
         }
       ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T04:42:03Z",
-        "heartbeat_at": "2026-12-25T04:42:03Z",
-        "base_sha": "9093165b652a79142bc61c845fa4e677311d8d46"
-      }
+      "claim": null
     }
   ],
   "decisions": [
