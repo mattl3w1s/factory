@@ -40725,15 +40725,106 @@
         "Do not change src/context.mjs, src/context-cli.mjs, src/cli.mjs, docs/context.md, coordination/WORKER.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work, review_ready F-111 docs/context.md work, or ready F-112 context-cli.mjs work.",
         "Verify with a temporary fixture that default read output matches current origin/main, and that column retrieves a bounded window containing a late-line marker that the default prefix omits. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T04:59:28Z",
-        "heartbeat_at": "2026-12-25T04:59:28Z",
-        "base_sha": "8cc8da2af52cf4e863f215fe6978b01d22d2cc7a"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T05:00:24Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T04:59:28Z",
+            "heartbeat_at": "2026-12-25T05:00:24Z",
+            "base_sha": "8cc8da2af52cf4e863f215fe6978b01d22d2cc7a"
+          },
+          "candidate": {
+            "branch": "claude/f-113-context-tool-column-8ed0",
+            "base_sha": "8cc8da2af52cf4e863f215fe6978b01d22d2cc7a",
+            "head_sha": "9d7d4a6a0d31ad6818c7bd8fbaaacfcddfd89662",
+            "changed_paths": [
+              "extensions/context.ts"
+            ]
+          },
+          "summary": "factory_context now declares an optional integer column, which the existing argument pass-through hands to the promoted readRange column window; the tool description documents it for read. No other code change: range validation (integer 1..1000000) is the existing check in context.mjs.",
+          "commands": [
+            {
+              "command": "mise exec -- node --test (node v24.11.0, base 8cc8da2, before the edit)",
+              "expected": "all pass",
+              "observed": "26 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "mise exec -- node --test (committed head 9d7d4a6)",
+              "expected": "all pass",
+              "observed": "26 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "temporary uncommitted Node script outside the repo (stub typebox, fake registerTool, temp Git repo and context sessions), loading base extension (tree at 9857adf, code identical to base 8cc8da2) and candidate extension: default read output for four argument sets",
+              "expected": "byte-identical",
+              "observed": "identical"
+            },
+            {
+              "command": "temporary uncommitted Node script outside the repo (stub typebox, fake registerTool, temp Git repo and context sessions), loading base extension (tree at 9857adf, code identical to base 8cc8da2) and candidate extension: late-line marker at column 3001 of a long line",
+              "expected": "default omits marker; column 3001 returns a window of at most 1000 units containing it at the reported columnOffset",
+              "observed": "as expected"
+            },
+            {
+              "command": "temporary uncommitted Node script outside the repo (stub typebox, fake registerTool, temp Git repo and context sessions), loading base extension (tree at 9857adf, code identical to base 8cc8da2) and candidate extension: schema, description, and column 0, -1, 1.5, 1000001",
+              "expected": "candidate declares optional integer column (base does not) and documents it; invalid values rejected",
+              "observed": "as expected; 13 checks passed in total"
+            },
+            {
+              "command": "git diff --check",
+              "expected": "clean",
+              "observed": "clean"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 mise exec -- node coordination/claude-subscription.mjs --check",
+              "expected": "ready, first-party",
+              "observed": "ready true; claude.ai; pro; extra usage operator-confirmed disabled, not independently verified"
+            }
+          ],
+          "missing_evidence": [
+            "Independent R review not yet done.",
+            "Pi is not installed on this host: the extension was not loaded by Pi, the real typebox schema was not built (stubbed) and it was not type-checked.",
+            "Checks did not run in the Docker image from .factory/project.json.",
+            "No vendor integration tests run.",
+            "The fixture script is not committed; R should reproduce independently.",
+            "Subscription quota not measured."
+          ],
+          "usage": {
+            "input_tokens": 28,
+            "output_tokens": 10200,
+            "cache_read_tokens": 761440,
+            "cache_write_tokens": 62933,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Summed from this worker session transcript over 14 model responses up to the queue submission step; later responses are not included. Cost and quota consumption are not exposed."
+          },
+          "elapsed_ms": 56000,
+          "retries": 0,
+          "retry_note": "elapsed_ms is claim to submission.",
+          "intervention_count": 0,
+          "intervention_note": "One automated prompt asked for a short progress update; it did not change the work.",
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "842d102d-ec28-4c85-b04b-ed1dcb4794ec",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "claude-sonnet-5-6",
+            "provider": "Anthropic",
+            "model_version": null,
+            "routing": "native Claude Code; plan-only --check reported first-party claude.ai, pro subscription, ready; this session's launch path was not observed",
+            "effort": "medium (CLAUDE_EFFORT)",
+            "contribution": "F-113 claim, implementation, verification and submission; no review or promotion",
+            "evidence_source": "session environment, CLI version output, transcript usage fields, command output",
+            "uncertainty": "exact model version beyond the model ID not exposed"
+          }
+        }
+      ],
       "reviews": [],
       "history": [
         {
