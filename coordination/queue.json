@@ -32760,7 +32760,7 @@
         "Do not change context-relevance-fixture.mjs, queue-summary.mjs, queue-audit.mjs, task-packet.mjs, poll.mjs, README.md, docs/usage.md, docs/operator-quickstart.md, coordination/WORKER.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work, promotion_ready F-087 task-packet work, reviewing F-093 WORKER.md work, review_ready F-094 README.md work, F-091 poll.mjs work, or F-095 operator-quickstart work.",
         "Verify the documented fixture commands against current origin/main. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "reviewing",
+      "status": "reviewed",
       "attempts": [
         {
           "attempt": 1,
@@ -32839,7 +32839,108 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T03:25:46Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T03:25:09Z",
+            "heartbeat_at": "2026-12-25T03:25:46Z",
+            "base_sha": "19357c72a8fdbf0d9cc0dd2b443678f09c4e4172"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-097-context-fixture-docs-8ed0",
+            "base_sha": "d7cd3620fd399591df17105576a8bed58f6d3ffd",
+            "head_sha": "0399bfeeb28ccec32795243809a3940c56666872",
+            "changed_paths": [
+              "docs/context.md"
+            ]
+          },
+          "summary": "Independent review approves F-097. Candidate 0399bfe changes only docs/context.md and documents the promoted context-relevance fixture self-test and run commands, including that the fixture is research-only, makes no model calls, and is not a promotion oracle. Existing context-profile notes and the instruction to evaluate local and nonlocal tasks remain. Documented fixture commands succeeded on current origin/main: self-test 14/14; run reports research_only true, model_calls 0, promotion_oracle false, and both local and nonlocal tasks. Claude plan-only inspection recommended approve after reading the candidate; independent R checks ran the documented commands. node --test 26/26. Not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Diff is limited to docs/context.md from base d7cd362. Current origin/main still has context.md blob 8a50c64, matching the candidate base. Fixture blob f5f43d6 is unchanged. The new paragraph follows the existing local and nonlocal evaluation instruction and links docs/context-relevance-fixture.md."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Current-main fixture self-test 14/14. Unflagged run reports research_only true, promotion_oracle false, model_calls 0, and tasks local and nonlocal. Context-profile table and local/nonlocal evaluation instruction remain. node --test 26/26."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "The new fixture paragraph has no heading of its own. Candidate poll.mjs, README.md, and WORKER.md remain pre-promotion blobs from the candidate base because this docs commit does not include later main promotions. Claude could not run node commands. F-062 remains blocked. F-002 claim was not stolen."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status d7cd362..0399bfe",
+              "expected": "only docs/context.md",
+              "observed": "M docs/context.md"
+            },
+            {
+              "command": "node docs/tools/context-relevance-fixture.mjs --self-test",
+              "expected": "fixture self-test succeeds",
+              "observed": "14 checks passed"
+            },
+            {
+              "command": "node docs/tools/context-relevance-fixture.mjs",
+              "expected": "research-only run with no model calls and not a promotion oracle",
+              "observed": "research_only true; model_calls 0; promotion_oracle false; local and nonlocal tasks"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-097 inspection",
+              "expected": "Claude reviews local candidate without git network",
+              "observed": "Claude recommended approve after reading the candidate; node commands required approval and were not counted as a candidate defect"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Claude could not run the documented fixture commands because node commands required approval.",
+            "Quota not measured."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude plan-only preflight reported first-party claude.ai Pro and Sonnet. Token usage and quota coverage were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 120000,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+            "harness_version": null,
+            "model": "sonnet",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, plan-only",
+            "effort": null,
+            "contribution": "independent F-097 context.md context-relevance fixture documentation review",
+            "evidence_source": "pinned candidate 0399bfe, current origin/main fixture commands, Claude local inspection, and node --test",
+            "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+          },
+          "limitations": [
+            "Documentation candidate; not promoted.",
+            "Does not review or release F-062.",
+            "Does not overlap claimed F-002 web work."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-25T03:16:54Z",
@@ -32939,15 +33040,29 @@
             "evidence_source": "fresh origin/main 19357c72a8fdbf0d9cc0dd2b443678f09c4e4172",
             "uncertainty": null
           }
+        },
+        {
+          "date": "2026-12-25T03:25:46Z",
+          "reason": "Record F-097 independent review approval of candidate 0399bfeeb28ccec32795243809a3940c56666872. Leave F-062 blocked. Do not steal F-002.",
+          "reviewed_head": "0399bfeeb28ccec32795243809a3940c56666872",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-097 review record",
+            "evidence_source": "fresh origin/main a6de8c4ceefdffa00d1b5a502986cabac70dabe0",
+            "uncertainty": null
+          }
         }
       ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T03:25:09Z",
-        "heartbeat_at": "2026-12-25T03:25:09Z",
-        "base_sha": "19357c72a8fdbf0d9cc0dd2b443678f09c4e4172"
-      }
+      "claim": null
     }
   ],
   "decisions": [
