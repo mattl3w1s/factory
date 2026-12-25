@@ -41666,15 +41666,96 @@
         "Do not change src/context.mjs, src/context-cli.mjs, src/cli.mjs, extensions/context.ts, coordination/WORKER.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work, review_ready F-112 context-cli.mjs work, or ready F-113 extensions/context.ts work.",
         "Verify the documented readRange column behavior against current origin/main with a temporary fixture or equivalent deterministic check. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T05:08:34Z",
-        "heartbeat_at": "2026-12-25T05:08:34Z",
-        "base_sha": "93c40f02eda90975685dc11dfa53021801be16f2"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T05:09:18Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T05:08:34Z",
+            "heartbeat_at": "2026-12-25T05:09:18Z",
+            "base_sha": "93c40f02eda90975685dc11dfa53021801be16f2"
+          },
+          "candidate": {
+            "branch": "claude/f-115-context-column-docs-8ed0",
+            "base_sha": "93c40f02eda90975685dc11dfa53021801be16f2",
+            "head_sha": "25cdfec87578d82bc3163c7e077dec09ae2b6bc2",
+            "changed_paths": [
+              "docs/context.md"
+            ]
+          },
+          "summary": "docs/context.md now documents the promoted readRange column argument: default first-1000-unit output when omitted, the bounded window on lines over 1000 UTF-16 units and its textStart, textEnd, lineLength, columnOffset and units metadata. Also adds a --column example and lists column among the Pi named arguments. Existing notes and fixture commands are unchanged. Documentation only.",
+          "commands": [
+            {
+              "command": "mise exec -- node --test (node v24.11.0, base 93c40f0, before the edit)",
+              "expected": "all pass",
+              "observed": "26 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "mise exec -- node --test (node v24.11.0, committed head 25cdfec)",
+              "expected": "all pass",
+              "observed": "26 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "temporary uncommitted Node script outside the repo (temp Git repo and context session) against src/ identical to origin/main: default prefix, column window at start, middle, end and past end, short and exactly-1000-unit lines, surrogate pairs, multi-line request, invalid columns, search matchStart + 1, and context-cli --column",
+              "expected": "behavior matches the documented text",
+              "observed": "13 checks passed"
+            },
+            {
+              "command": "node docs/tools/context-relevance-fixture.mjs --self-test",
+              "expected": "pass",
+              "observed": "14 checks passed"
+            },
+            {
+              "command": "git diff --check",
+              "expected": "clean",
+              "observed": "clean"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 mise exec -- node coordination/claude-subscription.mjs --check",
+              "expected": "ready, first-party",
+              "observed": "ready true; claude.ai; pro; extra usage operator-confirmed disabled, not independently verified"
+            }
+          ],
+          "missing_evidence": [
+            "Independent R review not yet done.",
+            "Checks did not run in the Docker image from .factory/project.json.",
+            "No vendor integration tests run; the Pi extension was not exercised (unchanged).",
+            "The fixture script is not committed; R should reproduce independently."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_tokens": null,
+            "note": "Token usage is not exposed to this session; unknown, not zero.",
+            "wall_time_seconds": 44,
+            "wall_time_scope": "claim to submission only",
+            "retries": 0,
+            "interventions": 0,
+            "subscription_coverage": "preflight reports first-party claude.ai pro; no quota measurement"
+          },
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "f3b0f1dc-b843-487f-a76b-dd39e58090c7",
+            "harness": "Claude Code (Claude Agent SDK)",
+            "harness_version": "2.1.358",
+            "model": "claude-sonnet-5-6",
+            "provider": "Anthropic",
+            "model_version": null,
+            "routing": "claude-native-laptop",
+            "effort": null,
+            "contribution": "claim, documentation edit, verification and submission; no review or promotion",
+            "evidence_source": "observed commands in this session",
+            "uncertainty": "harness_version is from claude --version on the host; model is as reported by the session; effort not recorded"
+          }
+        }
+      ],
       "reviews": [],
       "history": [
         {
