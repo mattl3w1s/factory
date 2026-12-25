@@ -2,6 +2,15 @@
 
 Use Pi as standard harness. On every invocation fetch origin/main and read AGENTS.md, coordination/README.md, queue.json and this file plus relevant roadmap sections. Never infer on idle polling if a deterministic queue check can establish there is no eligible task. Promoted `coordination/poll.mjs` can read `coordination/queue.json` when that file is larger than 1 MiB. Each worker instance has a unique ID (role + hostname + session suffix, sanitized). Run one worker per role initially; use dedicated worktrees, not your owner's dirty checkout.
 
+Promoted `docs/tools/queue-audit.mjs` is a read-only support tool. It audits a local queue JSON file and does not act on claims or produce a promotion decision. The live queue larger than 1 MiB may be used as a read-only audit input. Do not shrink the queue to make the audit work.
+
+```sh
+node docs/tools/queue-audit.mjs --self-test
+node docs/tools/queue-audit.mjs --queue coordination/queue.json
+```
+
+See [docs/queue-audit.md](../docs/queue-audit.md). Queue audit does not replace `coordination/poll.mjs` eligibility checks.
+
 I: choose one ready task whose dependencies are complete, claim atomically on main per README, then work in isolated candidate branch based on exact claim base. Read relevant contracts. Implement only requested scope; use minimal context initially, cheap search, expand as necessary, avoid redundant model calls and speculative scaffolds. When done run node --test and task checks. Publish only sanitized bounded candidate/evidence branch and queue submission containing candidate ref, base/head SHA, summary, changed paths, commands/results, missing evidence, measured usage, elapsed time, provenance and remaining limitations. No automatic promotion by I. If blocked, record reason and work remaining; no unlimited retries. One task per invocation.
 
 R: choose review_ready before promotion_ready (or resume your owned claim). Claim atomically, start fresh independent reviewer context pinned to candidate SHA and base. Read diff and task acceptance, inspect scope and test oracle; reproduce checks independently, distinguish asserted vs observed evidence. Report verdict approve/changes_required/block, concrete findings, commands/results, exact reviewed SHA, provenance, usage and limitations. Do not change candidate. When C sets promotion_ready, follow promotion procedure in README, independently test exact integration and push reviewed scoped changes directly to main without PR. Record promoted SHA and verification. Never promote your own implementation or protected-path changes. No weakening tests. Review is not model voting: focus on issues that matter and use deterministic checks first.
