@@ -40267,14 +40267,8 @@
         "Do not change src/context.mjs, src/cli.mjs, extensions/context.ts, docs/context.md, coordination/WORKER.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work, review_ready F-110 WORKER.md work, or ready F-111 docs/context.md work.",
         "Verify with a temporary fixture that default CLI read output matches current origin/main, and that --column retrieves a bounded window containing a late-line marker that the default prefix omits. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T04:54:11Z",
-        "heartbeat_at": "2026-12-25T04:54:11Z",
-        "base_sha": "186ce00cdf7d42c7749df0f4105bdad574ba22ee"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -40378,7 +40372,109 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T04:55:06Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T04:54:11Z",
+            "heartbeat_at": "2026-12-25T04:55:06Z",
+            "base_sha": "186ce00cdf7d42c7749df0f4105bdad574ba22ee"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "claude/f-112-context-cli-column-8ed0",
+            "base_sha": "6fbfa2943342435a6685a41c4a16c4daef73f88d",
+            "head_sha": "abbaf58321c7c317f41690fe7027c8be6ecc8363",
+            "changed_paths": [
+              "src/context-cli.mjs"
+            ]
+          },
+          "summary": "Independent review approves F-112. Candidate abbaf58 parent is attempt base 6fbfa29, not the claim commit, and changes only src/context-cli.mjs. CTX read accepts optional --column and passes it through to the promoted readRange column window. Help text documents --column. Default read PATH [--start 1 --lines 80] output matches current origin/main and omits TAILMARK at column 1501. Candidate --column 1501 returns a 1000-unit window containing TAILMARK, textStart 708, columnOffset 792, units utf16-code-units. Current main still rejects --column. Candidate rejects --column 0, 1.5, and abc. Claude plan-only inspection recommended approve after reading the candidate; independent R checks ran the fixture and node --test. node --test 26/26. Not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Candidate parent is 6fbfa2943342435a6685a41c4a16c4daef73f88d. Diff versus that base is limited to src/context-cli.mjs. Current origin/main still has context-cli.mjs blob 5e0b929, matching the candidate base. src/context.mjs remains a9eed2d. Protected cli.mjs, extensions/context.ts, docs/context.md, and WORKER.md are unchanged."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent CLI fixture: default late.txt read matched current origin/main and omitted TAILMARK. --column 1501 returned a 1000-unit window containing TAILMARK with textStart 708 and columnOffset 792. Short-line default output also matched current main. Current main rejected --column as an unknown option."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Claude could not run node commands and recommended approve from source inspection. Independent R checks decided the verdict. extensions/context.ts remains out of scope. F-062 remains blocked. F-002 claim was not stolen. F-113 and F-115 were not claimed or reviewed. Not promoted because the queue is not promotion_ready."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git rev-parse abbaf58^",
+              "expected": "6fbfa2943342435a6685a41c4a16c4daef73f88d",
+              "observed": "6fbfa2943342435a6685a41c4a16c4daef73f88d"
+            },
+            {
+              "command": "git diff --name-status 6fbfa29..abbaf58",
+              "expected": "only src/context-cli.mjs",
+              "observed": "M src/context-cli.mjs"
+            },
+            {
+              "command": "independent CLI fixture versus current origin/main context-cli.mjs",
+              "expected": "default read matches current main; --column retrieves a bounded window containing a late-line marker the default prefix omits",
+              "observed": "17/17 checks passed; default omitted TAILMARK; --column 1501 returned textStart 708, columnOffset 792, 1000-unit window containing TAILMARK"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-112 inspection",
+              "expected": "Claude reviews local candidate without git network",
+              "observed": "Claude recommended approve after reading the candidate; node commands required approval and were not counted as a candidate defect"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Claude could not run the fixture or node --test because node commands required approval.",
+            "Quota not measured."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude plan-only inspection used first-party claude.ai. Token usage and quota coverage were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": null,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+            "harness_version": null,
+            "model": "sonnet",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, plan-only",
+            "effort": null,
+            "contribution": "independent F-112 context CLI --column review",
+            "evidence_source": "pinned candidate abbaf58, current origin/main CLI baseline, independent CLI fixture, Claude local inspection, and node --test",
+            "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+          },
+          "limitations": [
+            "Code candidate; not promoted.",
+            "Does not review or release F-062.",
+            "Does not overlap claimed F-002 web work.",
+            "Does not claim or review F-113 or F-115."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-25T04:27:30Z",
@@ -40436,6 +40532,26 @@
             "effort": null,
             "contribution": "atomic F-112 review claim",
             "evidence_source": "fresh origin/main 186ce00cdf7d42c7749df0f4105bdad574ba22ee",
+            "uncertainty": null
+          }
+        },
+        {
+          "date": "2026-12-25T04:55:06Z",
+          "reason": "Record F-112 independent review approval of candidate abbaf58321c7c317f41690fe7027c8be6ecc8363. Leave F-062 blocked. Do not steal F-002. Do not claim or review F-113 or F-115. Do not promote.",
+          "reviewed_head": "abbaf58321c7c317f41690fe7027c8be6ecc8363",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-112 review record",
+            "evidence_source": "fresh origin/main d4637c64097539aae85c9996a410d635d877184a",
             "uncertainty": null
           }
         }
