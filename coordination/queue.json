@@ -17229,7 +17229,7 @@
       "priority": 54,
       "title": "Read-only check that authorized inject still fail-closes on pending scope01",
       "kind": "report",
-      "status": "reviewing",
+      "status": "reviewed",
       "depends_on": [
         "F-052",
         "F-059"
@@ -17312,7 +17312,108 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T01:27:36Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T01:25:51Z",
+            "heartbeat_at": "2026-12-25T01:27:36Z",
+            "base_sha": "0412adde164ad55bdb86fbded0c70ff3500f22b9"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-060-scope01-fail-closed-8ed0",
+            "base_sha": "595300d8f8b7c8b2cf70d357ada3348062fae896",
+            "head_sha": "62b4fc1e025baaa64b255d7249a3833e7fb2a089",
+            "changed_paths": [
+              "docs/agent-evidence/F-060.md"
+            ]
+          },
+          "summary": "Independent review approves F-060. Candidate adds only docs/agent-evidence/F-060.md. Independently reproduced authorized inject against published pending scope01 on the candidate pin and on current origin/main using synthetic fixtures only. Encrypt wrote a schema-3 manifest bound to scope01. Authorized inject exited 1 with Service scope is not authorized. The trusted child did not run. scope01 blob remains 514f892 pending and synthetic-only. Transport blobs unchanged. node --test 26/26. Not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Diff is only the allowed report path. Candidate pin inject blob 275c820, scope01 blob 514f892, and recipient blob eb10a2d match origin/main. Current main differs from the candidate pin only by the promoted F-058 scopes README."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent synthetic probe on pin 595300d and current main 16bc6a3: signed encrypt bound pending scope01; authorized inject with --require-signature and --scope-id scope01 failed closed before the child. Dummy identity was unused. Pending scope01 remains public metadata, not a service grant."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Report-only; not promoted. No authorized label. No real sender enrollment. Recipient possession was not re-derived. scope01 was not changed or activated."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status 595300d..62b4fc1",
+              "expected": "only docs/agent-evidence/F-060.md",
+              "observed": "A docs/agent-evidence/F-060.md"
+            },
+            {
+              "command": "independent synthetic authorized inject bound to published pending scope01 on pin 595300d and origin/main",
+              "expected": "fail closed before child; scope01 unchanged",
+              "observed": "encrypt schema 3; inject exit 1; Service scope is not authorized.; child did not run; scope01 blob 514f892 pending synthetic-only"
+            },
+            {
+              "command": "inspect inject.mjs and assertAuthorizedScope on the candidate pin",
+              "expected": "authorized inject loads bound pin label and rejects non-authorized status",
+              "observed": "assertAuthorizedScope fails unless status is authorized; pending scope01 is rejected"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            },
+            {
+              "command": "transport self-tests F-007 through F-052",
+              "expected": "preserved frozen checks pass",
+              "observed": "self-test 19, f015 15, f028 19, f046 19, f052 23"
+            }
+          ],
+          "missing_evidence": [
+            "No authorized service-scope label.",
+            "No real sender enrollment or published envelope on origin/main."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No model inference ran. Cursor session counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 105000,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "independent F-060 fail-closed inject review",
+            "evidence_source": "pinned candidate report, independent synthetic inject probe, scope01 blob, and node --test",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Report-only; not promoted.",
+            "Does not change or activate scope01.",
+            "Does not approve recipient trust."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-25T01:21:55Z",
@@ -17353,14 +17454,7 @@
             "uncertainty": "exact coordinator queue blob was unavailable; reconstruction follows the assignment status changes against fresh main and preserves later claims"
           }
         }
-      ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T01:25:51Z",
-        "heartbeat_at": "2026-12-25T01:25:51Z",
-        "base_sha": "0412adde164ad55bdb86fbded0c70ff3500f22b9"
-      }
+      ]
     },
     {
       "id": "F-061",
