@@ -49188,8 +49188,108 @@
         "Freeze independent comparator with named-file plus other meaningful words, multiple paths, similarly named false-prefix files, paths embedded in code/quoted text, pure natural-language and compound queries, negative cases and full caps. Confirm named file prioritized, structural path token noise reduced without losing relevant exact-path candidates or changing non-explicit and focus results. Re-run unchanged Frozen F-126 deck as development regression (not blind), report per-case recall/precision/irrelevant-file count and any recall trade-off; no token/quota claims. Keep current graph baseline pinned; original node --test and F-088 fixture; independent R review. No changes to decks, core verifier, protected paths or tests."
       ],
       "kind": "code",
-      "status": "claimed",
-      "attempts": [],
+      "status": "submitted",
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T08:08:23Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T08:06:45Z",
+            "heartbeat_at": "2026-12-25T08:08:23Z",
+            "base_sha": "22c8f0367cf44007ae87c0eb879237ea35b5aaaa"
+          },
+          "candidate": {
+            "branch": "claude/f-133-named-path-hints-8ed0",
+            "base_sha": "22c8f0367cf44007ae87c0eb879237ea35b5aaaa",
+            "head_sha": "77bed75c0011fc4e430479ab67dce53731e125d7",
+            "changed_paths": [
+              "src/graph.mjs"
+            ]
+          },
+          "summary": "contextHint now recognizes full tracked paths named as whole tokens (case-insensitive, optional leading ./, path must contain a slash or dot), lists them first in prompt order, removes those spans and ranks only the remaining words for the other slots. With no recognized path the previous ranking runs unchanged. focusPlan calls that unchanged ranker, so focus results are the same.",
+          "commands": [
+            {
+              "command": "mise exec -- node --test (Node v24.11.0): base checkout, candidate before commit, candidate commit",
+              "expected": "all pass",
+              "observed": "26 pass, 0 fail each time"
+            },
+            {
+              "command": "mise exec -- node docs/tools/context-relevance-fixture.mjs --self-test (F-088), base and candidate",
+              "expected": "pass",
+              "observed": "14 checks passed both"
+            },
+            {
+              "command": "mise exec -- node docs/tools/context-relevance-deck.mjs --self-test, base and candidate",
+              "expected": "pass",
+              "observed": "39 checks passed both; deck file and declarations unchanged"
+            },
+            {
+              "command": "local compare.mjs, not committed (final sha256 d81c0b57060ae7c288c5bf504c28f413ecf4f1f742d7a02ef6ea992f45d6276d): candidate vs src/graph.mjs from the claim base",
+              "expected": "named paths first without structural noise; unrecognized prompts and all focusPlan results equal to base",
+              "observed": "278 checks, 0 failed. First run had 4 failures from a comparator error (a tracked false-prefix file was listed as unrecognized); corrected, and cases added for a shorter path inside a longer named path"
+            },
+            {
+              "command": "F-126 deck full report, base vs candidate (development regression, not blind)",
+              "expected": "report per-case changes",
+              "observed": "graph@current macro recall 0.667->0.617, macro precision 0.693->0.785 (9 defined cases), irrelevant 17->7, selected 31->20. Only exact-path changed: recall 1->0.5, precision 0.167->1, irrelevant 10->0, expansion rounds 0->1. focused@current and both pinned variants unchanged"
+            },
+            {
+              "command": "F-088 fixture full report, base vs candidate",
+              "expected": "report any recall trade-off",
+              "observed": "one of 10 rows changed: graph/local recall 1->0.5, irrelevant 3->0, expansion 0->1"
+            },
+            {
+              "command": "git diff --check; git diff --name-only base head",
+              "expected": "clean; allowed path only",
+              "observed": "clean; src/graph.mjs"
+            }
+          ],
+          "trade_offs": "In graph hints, files that were selected only through the named path's directory words are no longer preloaded. In both regressions the lost relevant file is a direct import of the named file and is reached by one neighbor step, which is a best-case measure and not agent behavior.",
+          "limitations": [
+            "Absolute paths, ../ paths and a/ or b/ diff prefixes are not recognized and keep the previous ranking.",
+            "Untracked paths and bare file names are not recognized.",
+            "Root files without a slash or dot are still scored as words."
+          ],
+          "missing_evidence": [
+            "Independent R review and fresh integration not done.",
+            "The comparator was written by the implementer after the implementation; it is not an independent or blind oracle.",
+            "Checks did not run in the Docker image from .factory/project.json.",
+            "No vendor integration tests; no token, quota, cost or solver-accuracy measurement."
+          ],
+          "usage": {
+            "input_tokens": 24,
+            "output_tokens": 17187,
+            "cache_creation_input_tokens": 86598,
+            "cache_read_input_tokens": 804179,
+            "cost": null,
+            "quota": null,
+            "coverage": "partial: this session's local transcript up to submission; excludes the submission response and the final report"
+          },
+          "wall_time_seconds": 125,
+          "retries": 1,
+          "retry_note": "one rejected claim push, rebuilt on the new head",
+          "intervention_count": 0,
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "f98bede3-619f-47a7-bfc5-32482456f87a",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "claude-sonnet-5-6",
+            "provider": "Anthropic",
+            "model_version": null,
+            "routing": "native Claude Code on owner laptop; subscription preflight firstParty pro; extra usage operator-confirmed disabled, not independently verified",
+            "effort": null,
+            "contribution": "claim, implementation, checks, candidate publication, submission",
+            "evidence_source": "observed local command output",
+            "uncertainty": "effort setting not recorded; preflight ran before claim in this session"
+          }
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -49208,13 +49308,7 @@
           }
         }
       ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T08:06:45Z",
-        "heartbeat_at": "2026-12-25T08:06:45Z",
-        "base_sha": "22c8f0367cf44007ae87c0eb879237ea35b5aaaa"
-      }
+      "claim": null
     }
   ],
   "decisions": [
