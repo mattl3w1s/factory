@@ -37873,14 +37873,8 @@
         "Do not change queue-audit.mjs, docs/queue-audit.md, poll.mjs, queue-summary.mjs, task-packet.mjs, docs/usage.md, docs/context.md, docs/operator-quickstart.md, coordination/WORKER.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work, promotion_ready F-103 context.mjs work, review_ready F-105 usage.md work, or review_ready F-106 context.md work.",
         "Verify the documented audit commands against current origin/main. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T04:11:26Z",
-        "heartbeat_at": "2026-12-25T04:11:26Z",
-        "base_sha": "d70ded8a8b340a032b373efacf55bb0bfe14a93d"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -37981,7 +37975,114 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T04:12:19Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T04:11:26Z",
+            "heartbeat_at": "2026-12-25T04:12:19Z",
+            "base_sha": "d70ded8a8b340a032b373efacf55bb0bfe14a93d"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "claude/f-107-readme-audit-calendar-timestamps-8ed0",
+            "base_sha": "1a28b86725fbfb75e70dc1ede3cded954dbb1796",
+            "head_sha": "c79397f73156f478fc986c72b9f5c02f350f5ac2",
+            "changed_paths": [
+              "README.md"
+            ]
+          },
+          "summary": "Independent review approves F-107. Candidate c79397f changes only README.md and documents that promoted queue-audit reports invalid_claim_timestamp for calendar-impossible ISO timestamps such as 2026-02-30T00:00:00Z, 2026-12-25T24:00:00Z, and 2025-02-29T00:00:00Z. Operator-quickstart link, poll large-queue note, poll fail-closed note, and queue-audit documentation remain. Documented audit commands succeeded on current origin/main. Independent fixtures confirmed the three calendar-impossible examples report invalid_claim_timestamp with exit status 0. Claude plan-only inspection recommended approve after reading the candidate; independent R checks ran the documented commands. node --test 26/26. Not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Diff is limited to README.md from base 1a28b86. Current origin/main still has README.md blob 4d35dcf, matching the candidate base. Protected audit/poll/context files are unchanged from the candidate base. Self-test 23/23. Live audit of the 2157960-byte origin queue: 0 errors, exit 0."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent fixtures: 2026-02-30T00:00:00Z, heartbeat 2026-12-25T24:00:00Z, and 2025-02-29T00:00:00Z reported invalid_claim_timestamp with exit 0. Leap day 2024-02-29 remained valid."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Claude could not run node commands and recommended approve from source inspection. Independent R checks decided the verdict. F-062 remains blocked. F-002 claim was not stolen. F-109 was not reviewed. F-110 was not claimed."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status 1a28b86..c79397f",
+              "expected": "only README.md",
+              "observed": "M README.md"
+            },
+            {
+              "command": "node docs/tools/queue-audit.mjs --self-test",
+              "expected": "23 checks passed",
+              "observed": "23 checks passed"
+            },
+            {
+              "command": "node docs/tools/queue-audit.mjs --queue <current origin/main queue>",
+              "expected": "read-only live audit",
+              "observed": "2157960 bytes; 0 errors; 2 unknown heartbeat_age_unknown"
+            },
+            {
+              "command": "independent calendar-impossible timestamp fixtures",
+              "expected": "invalid_claim_timestamp; leap day remains valid; exit 0",
+              "observed": "feb30, hour 24, and nonleap reported invalid_claim_timestamp with exit 0; leap day valid"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-107 inspection",
+              "expected": "Claude reviews local candidate without git network",
+              "observed": "Claude recommended approve after reading the candidate; node commands required approval and were not counted as a candidate defect"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Claude could not run the audit commands or node --test because node commands required approval.",
+            "Quota not measured."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude plan-only inspection used first-party claude.ai. Token usage and quota coverage were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": null,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+            "harness_version": null,
+            "model": "sonnet",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, plan-only",
+            "effort": null,
+            "contribution": "independent F-107 README queue-audit calendar-impossible timestamp documentation review",
+            "evidence_source": "pinned candidate c79397f, current origin/main queue-audit checks, Claude local inspection, and node --test",
+            "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+          },
+          "limitations": [
+            "Documentation candidate; not promoted.",
+            "Does not review or release F-062.",
+            "Does not overlap claimed F-002 web work.",
+            "Does not review F-109 or claim F-110."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-25T04:02:38Z",
@@ -38039,6 +38140,26 @@
             "effort": null,
             "contribution": "atomic F-107 review claim",
             "evidence_source": "fresh origin/main d70ded8a8b340a032b373efacf55bb0bfe14a93d",
+            "uncertainty": null
+          }
+        },
+        {
+          "date": "2026-12-25T04:12:19Z",
+          "reason": "Record F-107 independent review approval of candidate c79397f73156f478fc986c72b9f5c02f350f5ac2. Leave F-062 blocked. Do not steal F-002. Do not review F-109. Do not claim F-110.",
+          "reviewed_head": "c79397f73156f478fc986c72b9f5c02f350f5ac2",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-107 review record",
+            "evidence_source": "fresh origin/main 1a2360308c0290489378c68ff91ddaca315684c0",
             "uncertainty": null
           }
         }
