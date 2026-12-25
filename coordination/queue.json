@@ -52494,7 +52494,7 @@
         "Add an explicitly opt-in windowed usage report (e.g. --window-token-totals requiring --as-of and --since) to show recent recorded attempt/review/promotion token snapshots by existing role/category, using the record's valid submitted_at/reviewed_at/promoted_at respectively, inclusive window boundaries. Keep current default, existing all-time --token-totals, coverage categories and alias diagnostics unchanged; display canonical per-field known/unknown/sum null semantics; show alias sums separately or label their absence from new window explicitly; disclose count of missing/invalid timestamps excluded without dumping record IDs or paths. Do not interpret snapshots as whole sessions, billed cost, quota or exact consumption during a wall-clock window.",
         "Freeze deterministic comparator covering each timestamp field and boundaries, invalid or missing timestamps, reversed interval, token zero/missing/invalid, aliases, mixed categories, retries, bounded large queue output, no mutation; independently recount live-window samples without publishing trace or raw paths. Existing self-tests and node --test, independent R review. No provider calls or protected changes."
       ],
-      "status": "promotion_ready",
+      "status": "promoting",
       "attempts": [
         {
           "attempt": 1,
@@ -52694,7 +52694,13 @@
           ]
         }
       ],
-      "claim": null,
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "claimed_at": "2026-12-25T13:52:25Z",
+        "heartbeat_at": "2026-12-25T13:52:25Z",
+        "base_sha": "4a08beb34ca53ba7fc383cb2151d162314fd40b6"
+      },
       "history": [
         {
           "date": "2026-12-25T13:31:46Z",
@@ -52808,6 +52814,26 @@
             "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
             "evidence_source": "fresh origin/main at e48f10e57e50b7421e7a8580aa072ad956cafdc7, coordinator note c-complete-f138-authorize-f139.md; did not reuse cloud commit 5e331bf0730405da9179e188071f7616d45e425a",
             "uncertainty": "exact coordinator queue blob 83a8a38410eeb12df57d5b75e3a501d00566267b was unavailable; reconstruction follows the coordinator records"
+          }
+        },
+        {
+          "date": "2026-12-25T13:52:25Z",
+          "reason": "Claim F-139 for promotion of reviewed candidate f71fd8b01797b1b7f87977a96addb34b0b2e530b. Apply docs/tools/queue-summary.mjs only. Do not merge F-137. Leave F-138 and F-137 complete. Do not steal F-002. Do not complete F-139.",
+          "reviewed_head": "f71fd8b01797b1b7f87977a96addb34b0b2e530b",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-139 promotion claim",
+            "evidence_source": "fresh origin/main 4a08beb34ca53ba7fc383cb2151d162314fd40b6",
+            "uncertainty": null
           }
         }
       ]
