@@ -42883,14 +42883,8 @@
         "Do not change src/context.mjs, src/context-cli.mjs, src/cli.mjs, extensions/context.ts, docs/context.md, docs/usage.md, README.md, coordination/WORKER.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work, review_ready F-116 docs/usage.md work, or ready F-117 README.md work.",
         "Verify the documented CLI --column behavior against current origin/main with a temporary fixture or equivalent deterministic check. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T06:05:59Z",
-        "heartbeat_at": "2026-12-25T06:05:59Z",
-        "base_sha": "42510b7bf55bffea1a3dfac4ed7890303fac7194"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -42979,7 +42973,110 @@
           }
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T06:06:42Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T06:05:59Z",
+            "heartbeat_at": "2026-12-25T06:06:42Z",
+            "base_sha": "42510b7bf55bffea1a3dfac4ed7890303fac7194"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "claude/f-118-quickstart-column-8ed0",
+            "base_sha": "2e966454a03b5daa203275024160edf31692445c",
+            "head_sha": "201328a7c0cd1c270fa00266db2e6c0abda0fcf5",
+            "changed_paths": [
+              "docs/operator-quickstart.md"
+            ]
+          },
+          "summary": "Independent review approves F-118. Candidate 201328a parent is 2e96645 and changes only docs/operator-quickstart.md. It documents optional context CLI --column as a 1-based UTF-16 column and a window of at most 1000 units containing that column on longer lines. Existing clone, mise, test, dashboard, queue-summary, queue-audit, task-packet, I/R dispatch, Claude plan-only, Pi login, stale-claim, and secret-gate sections remain, with pointers to docs/context.md and docs/usage.md. Independent CLI fixture against current origin/main confirmed help documents --column, default read returns the first 1000 UTF-16 units and omits TAILMARK, and --column 1501 returns a window containing TAILMARK with textStart 708, textEnd 1708, lineLength 1708, columnOffset 792, units utf16-code-units. F-118 attempt usage remains a partial snapshot: input 22, output 7815, cache read 783886, cache write 99481. reported_cost remains null. Quota remains unmeasured. Missing cost and quota were not treated as zero. Claude plan-only inspection recommended approve after reading the candidate; independent R checks ran the fixture and node --test. node --test 26/26. Not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Candidate parent is 2e966454a03b5daa203275024160edf31692445c. Diff versus that parent is limited to docs/operator-quickstart.md. Current origin/main still has docs/operator-quickstart.md blob 5b002f6, matching the candidate base. Protected context/cli/extension paths and README.md are unchanged. Attempt usage remains the recorded partial snapshot; reported_cost is null."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent CLI fixture on current origin/main src/context-cli.mjs: help documents --column N. Default late.txt read returned 1000 units and omitted TAILMARK. --column 1501 returned a 1000-unit window containing TAILMARK with textStart 708, textEnd 1708, lineLength 1708, columnOffset 792, units utf16-code-units. Short line with --column returned whole. Past-end column yielded null columnOffset. --column applied to every requested line. Columns 0, 1000001, 1.5, and abc were rejected."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "A column past the end of a line returns the last window rather than a window containing that column; docs/context.md covers that case. The runbook intro list does not name the new section. Claude could not run node commands. F-062 remains blocked. F-002 claim was not stolen. F-121 and F-122 were not claimed or reviewed. Not promoted because the queue is not promotion_ready."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git rev-parse 201328a^",
+              "expected": "2e966454a03b5daa203275024160edf31692445c",
+              "observed": "2e966454a03b5daa203275024160edf31692445c"
+            },
+            {
+              "command": "git diff --name-status 2e96645..201328a",
+              "expected": "only docs/operator-quickstart.md",
+              "observed": "M docs/operator-quickstart.md"
+            },
+            {
+              "command": "independent context CLI --column fixture against current origin/main src/context-cli.mjs",
+              "expected": "default first 1000 units; --column window contains late-line marker with documented metadata",
+              "observed": "16/16 checks passed; default omitted TAILMARK; --column 1501 returned textStart 708, textEnd 1708, lineLength 1708, columnOffset 792, units utf16-code-units"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-118 inspection",
+              "expected": "Claude reviews local candidate without git network",
+              "observed": "Claude recommended approve after reading the candidate; node commands required approval and were not counted as a candidate defect"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Claude could not run the fixture or node --test because node commands required approval.",
+            "Quota not measured.",
+            "F-118 attempt usage is a partial snapshot and is not a complete session total."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude plan-only inspection used first-party claude.ai. Token usage and quota coverage were not exposed. F-118 attempt usage remains the recorded partial snapshot; reported_cost remains null. Unknown cost and quota were not treated as zero."
+          },
+          "elapsed_ms": null,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+            "harness_version": null,
+            "model": "sonnet",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, plan-only",
+            "effort": null,
+            "contribution": "independent F-118 operator-quickstart CLI --column documentation review",
+            "evidence_source": "pinned candidate 201328a, current origin/main CLI --column fixture, Claude local inspection, and node --test",
+            "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+          },
+          "limitations": [
+            "Documentation candidate; not promoted.",
+            "Does not review or release F-062.",
+            "Does not overlap claimed F-002 web work.",
+            "Does not claim or review F-121 or F-122."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-25T05:22:01Z",
@@ -43037,6 +43134,26 @@
             "effort": null,
             "contribution": "atomic F-118 review claim",
             "evidence_source": "fresh origin/main 42510b7bf55bffea1a3dfac4ed7890303fac7194",
+            "uncertainty": null
+          }
+        },
+        {
+          "date": "2026-12-25T06:06:42Z",
+          "reason": "Independent review approves F-118 candidate 201328a7c0cd1c270fa00266db2e6c0abda0fcf5. Not promoted. Leave F-062 blocked. Do not steal F-002. Do not claim or review F-121 or F-122.",
+          "reviewed_head": "201328a7c0cd1c270fa00266db2e6c0abda0fcf5",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-118 independent review handoff",
+            "evidence_source": "fresh origin/main 2ce491843eca40d7e3c2c97fcc5d6929089e85b5",
             "uncertainty": null
           }
         }
