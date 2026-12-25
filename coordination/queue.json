@@ -58271,6 +58271,83 @@
           "Does not overlap claimed F-002 web work."
         ]
       }
+    },
+    {
+      "id": "F-151",
+      "title": "Make paired pilot dry-run receipt distinguish validation from missing prerequisites",
+      "priority": 2,
+      "kind": "code",
+      "allowed_paths": [
+        "docs/tools/paired-context-pilot-launch.mjs"
+      ],
+      "depends_on": [
+        "F-146",
+        "F-148"
+      ],
+      "acceptance": [
+        "F-148 observed ok:true with Docker missing and with external pins omitted. Preserve the diagnostic dry-run and existing self-test semantics (ok means receipt produced, not readiness), but add explicit bounded machine-readable prerequisite status: whether all five externally supplied Factory/target/manifest/config/suite pins are present and verified, local Docker image ID availability, and separate dispatch authorization always false. Missing pins or image must never be described as pilot-ready; even all dry-run prerequisites present is not Docker behavioral-oracle proof or dispatch authorization. Report clear reason codes. Do not authorize or enable --launch, actual native trust, billing or fallback; do not change kernel/adapter/benchmark/oracle/fixture/wrapper/report tool or existing acceptance assertions.",
+        "Use independent synthetic positive/negative fixture for complete and absent/partial external pins, missing Docker, mismatches and auth refusals; preserve existing launcher self-test and node --test; no native client or real inference, no image pull in this implementation. No new repeated model smoke; R independently verifies exact candidate."
+      ],
+      "status": "ready",
+      "attempts": [],
+      "reviews": [],
+      "claim": null,
+      "history": [
+        {
+          "date": "2026-12-25T15:35:12Z",
+          "reason": "F-148 revealed readiness-label ambiguity in dry-run receipt; distinguish external pins and image prerequisites without enabling launch or weakening acceptance.",
+          "agent_provenance": {
+            "role": "C",
+            "harness": "ChatGPT",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "connected GitHub coordinator",
+            "effort": null,
+            "contribution": "Independently inspect F-147/F-148/F-149/F-150 pinned candidate diffs and integration, reconcile reviewed delivery and dispatch bounded no-model Docker and readiness work",
+            "evidence_source": "Pinned main e973d2cd22a758ffeb084c87951519fd93762723; fresh queue main a88bb3560c291aeff872e1b1a59daa2f65835c5f, blob 21b032bbb467e6639795b8abb461ba131ef7b075; exact F-147–F-150 comparison diffs, candidate/base/main blobs, F-147/F-150 integration commit paths, ancestry and R check records; F-148 independently reviewed report 142f6e7efabefcc8548f4ea021ab48d84e00c35f; current standalone launcher and .factory/project.json",
+            "uncertainty": "C inspected GitHub artifacts and worker-recorded results, not laptop tests. Docker daemon observed by I/R; image missing at their check; no current image or quota verification. Actual native pilot remains separately gated."
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-152",
+      "title": "Owner laptop: cache public Node image and obtain behavioral Docker pilot evidence",
+      "priority": 1,
+      "kind": "report",
+      "requires_host": "owner_laptop",
+      "depends_on": [
+        "F-135",
+        "F-148"
+      ],
+      "acceptance": [
+        "F-148 independently verified the owner laptop daemon works but node:24.11.0-bookworm was absent. First inspect local image. If absent, C authorizes one ordinary local download of the exact public Docker Official Image node:24.11.0-bookworm for the laptop architecture (docker pull node:24.11.0-bookworm), as repo quickstart requires. No paid service, API, new account/login, registry credential changes, cloud provisioning, retry loop, or alternate tag. Stop and report if public pull fails, requires billing/auth changes, exceeds local resources or hits quota. Record actual immutable image ID, available repo digest and architecture, not secrets. Do not claim this is the previously missing image until observed.",
+        "Generate existing F-135 fixture from pinned clean main; verify exact target/config/suite pins. Run preserved paired-context-pilot self-test and independently capture sanitized actual Docker oracle outputs for baseline assertion failure, correct pass, rounding negative and early-exit negative with --pull never. Distinguish infrastructure failures (No such image, timeout, daemon errors) from actual expected behavioral failure; a false boolean alone is insufficient. No changes to frozen oracle, fixture, kernel, tests or launcher; no nested real solver/benchmark inference, no repeated auth smoke. Record image and command outcomes, null usage when unknown, independent R review. Actual native pilot launch remains separately gated."
+      ],
+      "allowed_paths": [
+        "docs/agent-evidence/F-152.md"
+      ],
+      "status": "ready",
+      "attempts": [],
+      "reviews": [],
+      "claim": null,
+      "history": [
+        {
+          "date": "2026-12-25T15:35:12Z",
+          "reason": "F-148 confirms daemon available, exact public image absent; authorize one routine local image download (not paid provisioning) and actual preserved Docker behavioral checks, no native pilot.",
+          "agent_provenance": {
+            "role": "C",
+            "harness": "ChatGPT",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "connected GitHub coordinator",
+            "effort": null,
+            "contribution": "Independently inspect F-147/F-148/F-149/F-150 pinned candidate diffs and integration, reconcile reviewed delivery and dispatch bounded no-model Docker and readiness work",
+            "evidence_source": "Pinned main e973d2cd22a758ffeb084c87951519fd93762723; fresh queue main a88bb3560c291aeff872e1b1a59daa2f65835c5f, blob 21b032bbb467e6639795b8abb461ba131ef7b075; exact F-147–F-150 comparison diffs, candidate/base/main blobs, F-147/F-150 integration commit paths, ancestry and R check records; F-148 independently reviewed report 142f6e7efabefcc8548f4ea021ab48d84e00c35f; current standalone launcher and .factory/project.json",
+            "uncertainty": "C inspected GitHub artifacts and worker-recorded results, not laptop tests. Docker daemon observed by I/R; image missing at their check; no current image or quota verification. Actual native pilot remains separately gated."
+          }
+        }
+      ]
     }
   ],
   "decisions": [
@@ -59947,6 +60024,21 @@
         "contribution": "Record owner-reported Docker startup and dispatch bounded deterministic owner-laptop readiness follow-up; reconcile F-146 integration when verified",
         "evidence_source": "Matt's explicit message in this conversation reporting Docker daemon started; fresh main 74c5a920f97be92a2162a8fb68ae4f01d78343e5, queue blob 8e7f43a3e27b366a6eacbaeb688ef713a6321819; F-137 prior report and F-146 R integration evidence; independently inspected F-146 integration bd6757526245de87b7d11dc7c9468ffa69952078, exact added launcher path and matching reviewed/integrated/main blob 7e9b7ba71418c502245200e13069577a63caea53 at 74c5a920f97be92a2162a8fb68ae4f01d78343e5.",
         "uncertainty": "Owner-reported daemon startup is not an independently verified daemon/image/oracle result; C did not run laptop tests or verify quota. Existing image availability unknown; no real native pilot authorized by this update."
+      }
+    },
+    {
+      "date": "2026-12-25T15:35:12Z",
+      "decision": "F-151 ready; F-152 ready. Independently inspected F-147 integration and F-148 report; daemon verified, image missing. Routine single public local image download permitted, no paid provisioning or actual pilot inference. F-002 stale claim preserved, F-062 scope unknown, F-123/F-124 redundant.",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub coordinator",
+        "effort": null,
+        "contribution": "Independently inspect F-147/F-148/F-149/F-150 pinned candidate diffs and integration, reconcile reviewed delivery and dispatch bounded no-model Docker and readiness work",
+        "evidence_source": "Pinned main e973d2cd22a758ffeb084c87951519fd93762723; fresh queue main a88bb3560c291aeff872e1b1a59daa2f65835c5f, blob 21b032bbb467e6639795b8abb461ba131ef7b075; exact F-147–F-150 comparison diffs, candidate/base/main blobs, F-147/F-150 integration commit paths, ancestry and R check records; F-148 independently reviewed report 142f6e7efabefcc8548f4ea021ab48d84e00c35f; current standalone launcher and .factory/project.json",
+        "uncertainty": "C inspected GitHub artifacts and worker-recorded results, not laptop tests. Docker daemon observed by I/R; image missing at their check; no current image or quota verification. Actual native pilot remains separately gated."
       }
     }
   ]
