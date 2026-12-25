@@ -95,11 +95,12 @@ function signedInject(pin, extra = [], replayName = 'inj.json') {
 try {
   let r = run('encrypt.mjs', [
     '--factory-checkout', checkout, '--recipient-id', 'synth', '--envelope-id', 's1',
-    '--replay-log', join(root, 'replay.json'), '--version', '1', '--signing-key', signer
+    '--replay-log', join(root, 'replay.json'), '--version', '1', '--signing-key', signer,
+    '--scope-id', 'f028scope'
   ], payload);
   ok('signed_encrypt', r.status === 0 && existsSync(join(checkout, 'coordination/secrets/envelopes/s1.age')) && existsSync(join(checkout, 'coordination/secrets/envelopes/s1.manifest.json.sig')));
   const manifest = JSON.parse(readFileSync(join(checkout, 'coordination/secrets/envelopes/s1.manifest.json'), 'utf8'));
-  ok('signed_manifest_binds_fields', manifest.envelope_id === 's1' && manifest.version === '1' && manifest.ciphertext_sha256 && manifest.recipient_sha256 && manifest.source_commit);
+  ok('signed_manifest_binds_fields', manifest.envelope_id === 's1' && manifest.version === '1' && manifest.ciphertext_sha256 && manifest.recipient_sha256 && manifest.source_commit && manifest.scope_id === 'f028scope' && manifest.scope_recipient_id === 'synth' && manifest.scope_purpose === 'fixture-delivery');
   git(checkout, ['add', 'coordination/secrets/envelopes']);
   git(checkout, ['commit', '-qm', 'signed-envelope']);
   const pin = git(checkout, ['rev-parse', 'HEAD']);

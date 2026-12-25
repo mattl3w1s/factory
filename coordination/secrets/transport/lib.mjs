@@ -5,6 +5,8 @@ import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
 
 export const SCHEMA = 1;
+export const SAME_REPO_SCHEMA = 2;
+export const SIGNED_SCOPE_SCHEMA = 3;
 export const SIGN_NAMESPACE = 'factory-envelope';
 
 export function fail(message) {
@@ -146,6 +148,39 @@ export function verifyManifestSignature({ allowedSigners, signerId, manifestByte
     if (r.status !== 0) fail('Manifest signature rejected.');
   } finally {
     rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+export function scopeRel(scopeId) {
+  return 'coordination/secrets/scopes/' + safeId(scopeId, 'scope id') + '.json';
+}
+
+export function loadPinnedScopeRecord(checkout, pin, scopeId) {
+  const id = safeId(scopeId, 'scope id');
+  const rel = scopeRel(id);
+  let scope;
+  try { scope = JSON.parse(Buffer.from(gitShow(checkout, pin, rel)).toString('utf8')); }
+  catch { fail('Service scope missing.'); }
+  if (!scope || typeof scope !== 'object') fail('Invalid service scope.');
+  if (scope.scope_id !== id) fail('Service scope mismatch.');
+  if (typeof scope.recipient_id !== 'string' || !scope.recipient_id) fail('Invalid service scope.');
+  if (typeof scope.purpose !== 'string' || !scope.purpose) fail('Service scope purpose missing.');
+  return scope;
+}
+
+export function assertAuthorizedScope(scope, recipientId) {
+  if (scope.recipient_id !== recipientId) fail('Service scope recipient mismatch.');
+  if (scope.status !== 'authorized') fail('Service scope is not authorized.');
+  if (scope.purpose === 'synthetic-only') fail('Service scope purpose is not authorized.');
+}
+
+export function assertManifestScopeBinding(manifest) {
+  if (!manifest || manifest.schema !== SIGNED_SCOPE_SCHEMA) fail('Signed manifest is missing scope binding.');
+  safeId(manifest.scope_id, 'scope id');
+  safeId(manifest.scope_recipient_id, 'recipient id');
+  if (typeof manifest.scope_purpose !== 'string' || !manifest.scope_purpose) fail('Signed manifest is missing scope binding.');
+  if (typeof manifest.source_commit !== 'string' || !/^[0-9a-f]{40}$/.test(manifest.source_commit)) {
+    fail('Signed manifest is missing source pin.');
   }
 }
 
