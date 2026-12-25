@@ -11052,7 +11052,7 @@
       "priority": 37,
       "title": "Offline measurement of context-cli read versus files for graph-omitted queue.json",
       "kind": "report",
-      "status": "reviewing",
+      "status": "reviewed",
       "depends_on": [
         "F-039"
       ],
@@ -11160,7 +11160,99 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T00:11:32Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T00:11:13Z",
+            "heartbeat_at": "2026-12-25T00:11:32Z",
+            "base_sha": "2b10677b71199469c390a0b158798dbb21756dee"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-041-read-measure-8ed0",
+            "base_sha": "8b8877859ca2fb51cc4c9ed75a545447321cb5d4",
+            "head_sha": "36fe03769d8c212e7e452ea1bba991060af51c0c",
+            "changed_paths": [
+              "docs/agent-evidence/F-041.md"
+            ]
+          },
+          "summary": "Independent review approves the F-041 read versus files measurement. Candidate adds only the allowed report. Pin 8b88778 has 59 tracked files including coordination/queue.json at 619365 bytes, which contains F-041. Independent indexRepo: 58 files, omits queue.json. files --all still lists it. search F-041 --all skips it. context-cli read of queue.json exits 1 as over 512 KiB, including a one-line request. Read succeeds for README.md and scope01.json. No inference, no quality or quota claim. Context/graph/tests/policy/dashboard/queue unchanged.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Pinned parent is 8b8877859ca2fb51cc4c9ed75a545447321cb5d4. Diff is only docs/agent-evidence/F-041.md. Independent node --test: 26 pass, 0 fail."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent pin measurement: git ls-files 59 including coordination/queue.json; queue.json 619365 bytes, contains F-041, over 512 KiB. indexRepo 58 omitting that path. files --all total 59 returned 30 truncated and includes queue.json. search F-041 --all 0 matches scanned 58 skipped 1 eligible 59. read coordination/queue.json and one-line read both exit 1 with the 512 KiB rejection and no lines. read README.md returns 1 line; read scope01.json returns 5 lines."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Native-tool read of the omitted file was not measured. No pin was measured where queue.json is above 256000 bytes but at or below 512 KiB. Independent wall times differed from the report samples. No quality or quota gain is claimed. Pending scope was not treated as a service grant."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status 8b88778..36fe037",
+              "expected": "only docs/agent-evidence/F-041.md",
+              "observed": "A docs/agent-evidence/F-041.md"
+            },
+            {
+              "command": "git ls-files, indexRepo, files --all, search, and read on pin 8b88778",
+              "expected": "whether read can open graph-omitted queue.json",
+              "observed": "59 tracked; 58 indexed omitting queue.json; files --all includes it; search skips it; read exits 1 over 512 KiB"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "No live model usage or quality comparator.",
+            "No pin where queue.json is above 256000 bytes but at or below 512 KiB.",
+            "Native-tool read of the omitted file was not measured."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No model inference ran. Cursor session counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 19384,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "independent F-041 read measurement review",
+            "evidence_source": "pinned candidate report, indexRepo, context-cli, and independent pin measurement",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed; wall times are local samples"
+          },
+          "limitations": [
+            "Report-only.",
+            "Does not authorize context, graph, test, policy, dashboard, or queue changes.",
+            "Does not treat pending scope as a service grant."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-25T00:07:16Z",
@@ -11199,15 +11291,13 @@
             "evidence_source": "origin/main at cbf359b942507a27ec72627caa9e12e5f5fddb46, submitted F-040/F-041 candidate SHAs, report-only diffs, and coordinator intended queue change; coordinator commit 81643ff was not fetchable",
             "uncertainty": "exact coordinator queue blob 1ab0f83 was unavailable; reconstruction follows the coordinator intended status changes"
           }
+        },
+        {
+          "date": "2026-12-25T00:11:32Z",
+          "reason": "R-laptop-d1a93f6a independently reviewed F-041 candidate 36fe03769d8c212e7e452ea1bba991060af51c0c. Verdict approve. Report-only read measurement; no promotion."
         }
       ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T00:11:13Z",
-        "heartbeat_at": "2026-12-25T00:11:13Z",
-        "base_sha": "2b10677b71199469c390a0b158798dbb21756dee"
-      }
+      "claim": null
     }
   ],
   "decisions": [
