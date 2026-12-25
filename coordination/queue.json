@@ -40725,14 +40725,8 @@
         "Do not change src/context.mjs, src/context-cli.mjs, src/cli.mjs, docs/context.md, coordination/WORKER.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work, review_ready F-111 docs/context.md work, or ready F-112 context-cli.mjs work.",
         "Verify with a temporary fixture that default read output matches current origin/main, and that column retrieves a bounded window containing a late-line marker that the default prefix omits. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "promoting",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T05:06:02Z",
-        "heartbeat_at": "2026-12-25T05:06:02Z",
-        "base_sha": "1d0e9db875e860d0064a3f62d871430f671852b0"
-      },
+      "status": "promoted",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -41064,8 +41058,100 @@
             "evidence_source": "fresh origin/main 1d0e9db875e860d0064a3f62d871430f671852b0",
             "uncertainty": null
           }
+        },
+        {
+          "date": "2026-12-25T05:06:28Z",
+          "reason": "Record F-113 promotion of reviewed candidate 9d7d4a6a0d31ad6818c7bd8fbaaacfcddfd89662 as 242212c35827006eb6435526c9209cbaabdf6961. Only extensions/context.ts was applied. Leave F-062 blocked. F-002 claim was not stolen.",
+          "reviewed_head": "9d7d4a6a0d31ad6818c7bd8fbaaacfcddfd89662",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-113 promotion queue record",
+            "evidence_source": "fresh origin/main 242212c35827006eb6435526c9209cbaabdf6961 with integrated extensions/context.ts blob 82086e5",
+            "uncertainty": null
+          }
         }
-      ]
+      ],
+      "promotion": {
+        "promoted_at": "2026-12-25T05:06:28Z",
+        "worker_id": "R-laptop-d1a93f6a",
+        "role": "R",
+        "claim": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "claimed_at": "2026-12-25T05:06:02Z",
+          "heartbeat_at": "2026-12-25T05:06:28Z",
+          "base_sha": "1d0e9db875e860d0064a3f62d871430f671852b0"
+        },
+        "reviewed_head": "9d7d4a6a0d31ad6818c7bd8fbaaacfcddfd89662",
+        "reviewed_base": "8cc8da2af52cf4e863f215fe6978b01d22d2cc7a",
+        "integration_base": "6645611fbf87c7c3783cc09fc912f5fde3de84ab",
+        "integrated_sha": "242212c35827006eb6435526c9209cbaabdf6961",
+        "paths": [
+          "extensions/context.ts"
+        ],
+        "commands": [
+          {
+            "command": "apply reviewed F-113 extensions/context.ts patch 8cc8da2..9d7d4a6 onto fresh main 6645611",
+            "expected": "clean apply; reviewed diff identical; only extensions/context.ts",
+            "observed": "242212c; extensions/context.ts only; reviewed diff identical; blob 82086e5"
+          },
+          {
+            "command": "Pi SDK load claim-main vs integrated extensions/context.ts",
+            "expected": "factory_context registered; default read matches claim main; column retrieves bounded late-line window",
+            "observed": "both loaded; default JSON identical and omitted TAILMARK; integrated schema has column; column 1501 returned textStart 708, columnOffset 792, 1000-unit window containing TAILMARK"
+          },
+          {
+            "command": "mise exec -- node --test",
+            "expected": "baseline",
+            "observed": "26 pass, 0 fail"
+          },
+          {
+            "command": "git push origin HEAD:main (non-force)",
+            "expected": "fast-forward",
+            "observed": "6645611..242212c"
+          }
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "subscription_coverage": null,
+          "explanation": "No model inference ran for this promotion. Unknown is null, not zero."
+        },
+        "elapsed_ms": null,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+          "harness": "Cursor Agent",
+          "harness_version": null,
+          "model": "Composer",
+          "provider": "Cursor",
+          "model_version": null,
+          "routing": "cursor-native-laptop",
+          "effort": null,
+          "contribution": "independent F-113 integration verification and non-force promotion of extensions/context.ts only",
+          "evidence_source": "fresh main integration worktree, pinned reviewed candidate, laptop Pi SDK load, post-push origin/main checks",
+          "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+        },
+        "limitations": [
+          "C must confirm the integrated SHA before complete.",
+          "F-062 remains blocked.",
+          "F-002 claim was not stolen.",
+          "F-115 and F-116 were not claimed or reviewed."
+        ]
+      }
     },
     {
       "id": "F-114",
