@@ -48,6 +48,12 @@ writeFileSync(join(checkout, 'coordination/secrets/recipients/synth.json'), JSON
 }, null, 2) + '\n');
 git(checkout, ['add', 'coordination/secrets/recipients/synth.json']);
 git(checkout, ['commit', '-qm', 'recipient']);
+mkdirSync(join(checkout, 'coordination/secrets/scopes'), { recursive: true });
+writeFileSync(join(checkout, 'coordination/secrets/scopes/f028scope.json'), JSON.stringify({
+  scope_id: 'f028scope', recipient_id: 'synth', purpose: 'fixture-delivery', status: 'authorized', created_at: '2026-12-24T00:00:00Z'
+}, null, 2) + '\n');
+git(checkout, ['add', 'coordination/secrets/scopes/f028scope.json']);
+git(checkout, ['commit', '-qm', 'fixture-scope']);
 
 const signer = join(root, 'signer');
 ssh(['-t', 'ed25519', '-N', '', '-f', signer, '-C', 'synth-f028', '-q']);
@@ -81,7 +87,7 @@ function signedInject(pin, extra = [], replayName = 'inj.json') {
     '--recipient-id', extra.recipient || 'synth', '--identity', identity,
     '--replay-log', join(root, replayName), '--expect-version', extra.version || '1',
     '--allowed-signers', extra.allowed || allowed, '--signer-id', extra.signer || 'synth-signer',
-    '--require-signature',
+    '--require-signature', '--scope-id', extra.scope || 'f028scope',
     '--', process.execPath, extra.child || hashChild
   ]);
 }
@@ -104,7 +110,7 @@ try {
   r = run('inject.mjs', [
     '--factory-checkout', checkout, '--pin-commit', pin, '--envelope-id', 's1', '--recipient-id', 'synth',
     '--identity', identity, '--replay-log', join(root, 'inj-nosig.json'), '--expect-version', '1',
-    '--require-signature', '--', process.execPath, markerChild
+    '--require-signature', '--scope-id', 'f028scope', '--', process.execPath, markerChild
   ]);
   ok('missing_external_trust_rejected', r.status !== 0 && !existsSync(childMark));
 
@@ -172,7 +178,7 @@ try {
   r = run('inject.mjs', [
     '--factory-checkout', checkout, '--pin-commit', unsignedPin, '--envelope-id', 'u1',
     '--recipient-id', 'synth', '--identity', identity, '--replay-log', join(root, 'inj-unsigned-req.json'),
-    '--expect-version', '1', '--require-signature', '--allowed-signers', allowed, '--signer-id', 'synth-signer',
+    '--expect-version', '1', '--require-signature', '--scope-id', 'f028scope', '--allowed-signers', allowed, '--signer-id', 'synth-signer',
     '--', process.execPath, markerChild
   ]);
   ok('unsigned_rejected_when_signature_required', r.status !== 0 && !existsSync(childMark));
