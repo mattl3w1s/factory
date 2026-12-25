@@ -1,7 +1,11 @@
 #!/usr/bin/env node
-import { readFileSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import assert from 'node:assert/strict';
+
+const MAX_TASK_IDS = 200;
+const MAX_CLAIMS = 50;
+const MAX_OUTPUT_BYTES = 65536;
 
 const KEYS = [
   'input_tokens',
@@ -252,7 +256,35 @@ export function summarizeQueue(queue, options = {}) {
     ]
   };
   if (options.asOf) summary.delivery = summarizeDelivery(queue, options);
-  return summary;
+  return boundSummary(summary);
+}
+
+function boundSummary(summary) {
+  const out = { ...summary, output_truncated: false, task_ids_truncated: false };
+  if (Array.isArray(out.task_ids) && out.task_ids.length > MAX_TASK_IDS) {
+    out.task_ids = out.task_ids.slice(0, MAX_TASK_IDS);
+    out.task_ids_truncated = true;
+    out.output_truncated = true;
+  }
+  if (out.delivery && Array.isArray(out.delivery.claims) && out.delivery.claims.length > MAX_CLAIMS) {
+    out.delivery = {
+      ...out.delivery,
+      claims: out.delivery.claims.slice(0, MAX_CLAIMS),
+      claims_truncated: true
+    };
+    out.output_truncated = true;
+  }
+  return out;
+}
+
+function emitSummary(summary) {
+  const pretty = JSON.stringify(summary, null, 2);
+  if (Buffer.byteLength(pretty + '\n') > MAX_OUTPUT_BYTES) {
+    const err = new Error('summary_too_large');
+    err.code = 'summary_too_large';
+    throw err;
+  }
+  return pretty;
 }
 
 function selfTest() {
@@ -440,6 +472,32 @@ function deliverySelfTest() {
   assert.equal(text.includes('SECRET_PROMPT'), false);
   assert.equal(text.includes('secret-command'), false);
   assert.equal(text.includes('/Users/secret'), false);
+
+  const many = {
+    tasks: Array.from({ length: 250 }, (_, i) => ({
+      id: 'F-' + String(i + 1).padStart(3, '0'),
+      status: 'complete',
+      kind: 'report'
+    }))
+  };
+  const bounded = summarizeQueue(many);
+  assert.equal(bounded.task_count, 250);
+  assert.equal(bounded.task_ids.length, MAX_TASK_IDS);
+  assert.equal(bounded.task_ids_truncated, true);
+  assert.equal(bounded.output_truncated, true);
+  assert.equal(bounded.attempts.complete, 0);
+  const pretty = emitSummary(bounded);
+  assert.ok(Buffer.byteLength(pretty + '\n') <= MAX_OUTPUT_BYTES);
+
+  const small = summarizeQueue({
+    tasks: [{
+      id: 'F-001', status: 'complete', kind: 'report',
+      attempts: [{ usage: { input_tokens: 0, output_tokens: 0, cache_read_tokens: 0, cache_write_tokens: 0, reported_cost: 0, subscription_coverage: 0 } }]
+    }]
+  });
+  assert.equal(small.attempts.complete, 1);
+  assert.equal(small.output_truncated, false);
+  assert.throws(() => emitSummary({ reminder: 'X'.repeat(70000) }), /summary_too_large/);
 }
 
 function main() {
@@ -462,9 +520,24 @@ function main() {
     process.exitCode = 1;
     return;
   }
+  const before = statSync(values.queue);
   const queue = JSON.parse(readFileSync(values.queue, 'utf8'));
   const options = values['as-of'] ? { asOf: values['as-of'], since: values.since } : {};
-  console.log(JSON.stringify(summarizeQueue(queue, options), null, 2));
+  let pretty;
+  try {
+    pretty = emitSummary(summarizeQueue(queue, options));
+  } catch (err) {
+    console.error(err.code || 'summary_failed');
+    process.exitCode = 1;
+    return;
+  }
+  const after = statSync(values.queue);
+  if (after.mtimeMs !== before.mtimeMs || after.size !== before.size) {
+    console.error('Queue file changed during read-only summary.');
+    process.exitCode = 1;
+    return;
+  }
+  console.log(pretty);
 }
 
 const invoked = process.argv[1] && process.argv[1].endsWith('queue-summary.mjs');
