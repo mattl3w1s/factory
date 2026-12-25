@@ -52027,7 +52027,7 @@
         "Add standalone offline read-only CLI accepting local F-135 manifest, config, suite and benchmark report. Verify SHA-256 pins, target base and exact one-repeat task/variant/context contract against suite, reject missing/duplicate/extra trials or mismatches and unsupported schema. Clearly label report's absence of model/route/Factory provenance where not carried; do not infer it from hashes. Summarize per-variant verified status, observed input/output/cacheRead/cacheWrite separately and total only when all nonnegative finite integer values known, context prompt/result bytes when known, durations, nulls and reasons, and predetermined F-135 retention gate (both verified and all usage observed; treatment strictly lower => repeat candidate only, never claim savings/remaining quota). Report sanitized bounded aggregates without raw prompts, source, run IDs or paths. No automatic launches or changes to existing pilot, frozen oracle, benchmark, kernel, tests or provider calls.",
         "Use deterministic synthetic reports and generated F-135 manifest/config/suite: both pass lower/equal/higher, one failed, null/missing/invalid usage, zero, malformed/mismatched pins/base/schema, duplicate/missing trial, invalid context, no native inference, unchanged input bytes; independent evaluator recomputes expected aggregates. Existing node --test and preserved pilot self-test as available (Docker absence explicitly labeled); independent R review."
       ],
-      "status": "promotion_ready",
+      "status": "promoting",
       "attempts": [
         {
           "attempt": 1,
@@ -52230,7 +52230,13 @@
           ]
         }
       ],
-      "claim": null,
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "claimed_at": "2026-12-25T13:48:10Z",
+        "heartbeat_at": "2026-12-25T13:48:10Z",
+        "base_sha": "8a6afd367fa93607a067c44307811cdaa1db90ed"
+      },
       "history": [
         {
           "date": "2026-12-25T13:31:46Z",
@@ -52325,6 +52331,26 @@
             "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
             "evidence_source": "fresh origin/main at efa039cfe6c3b81dee013fa8782cc86614fbf447, coordinator note c-authorize-f138-release-f139.md; did not reuse cloud commit 97ba44280dfed31326fe15b0c7937bddf44e27de",
             "uncertainty": "exact coordinator queue blob 7b6c157d3adf03dd29da12092bb94cc90aad6a1f was unavailable; reconstruction follows the coordinator records"
+          }
+        },
+        {
+          "date": "2026-12-25T13:48:10Z",
+          "reason": "Claim F-138 for promotion of reviewed candidate dd1259c3f1a123dc21837ee65dfedfd9905309d5. Apply docs/tools/paired-context-pilot-report.mjs only. Do not promote F-139. Do not merge F-137. Do not steal F-002.",
+          "reviewed_head": "dd1259c3f1a123dc21837ee65dfedfd9905309d5",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-138 promotion claim",
+            "evidence_source": "fresh origin/main 8a6afd367fa93607a067c44307811cdaa1db90ed",
+            "uncertainty": null
           }
         }
       ]
