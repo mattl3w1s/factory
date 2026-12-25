@@ -18041,6 +18041,85 @@
         "heartbeat_at": "2026-12-25T01:35:07Z",
         "base_sha": "75f419a85947c8fdfca24636bc8024476322f735"
       }
+    },
+    {
+      "id": "F-064",
+      "title": "Deterministic read-only queue contract audit for coordinator preflight",
+      "kind": "code",
+      "priority": 8,
+      "depends_on": [
+        "F-029",
+        "F-051"
+      ],
+      "allowed_paths": [
+        "docs/tools/queue-audit.mjs",
+        "docs/queue-audit.md"
+      ],
+      "acceptance": [
+        "Create a standalone read-only documentation/support utility accepting a local queue JSON and optional explicit UTC --as-of; validate unique task IDs, dependency existence and acyclicity, known states, claim role/worker uniqueness and status consistency, unresolved dependencies, candidate scope and pinned SHA presence, independent review pairing and promotion evidence presence, active code-scope collisions including path-prefix cases. Distinguish errors, warnings, unknown evidence, stale heartbeat and absence of worker-termination proof; never act on claims or produce a promotion decision. Validate only locally inspectable metadata; no GitHub/network/model calls, queue mutation or protected code changes.",
+        "Bound output to safe task identifiers, counts and fixed diagnostic codes; never print raw traces, commands, prompts, secret fields or arbitrary untrusted strings. Use existing 1 MB queue as a read-only test input; report summary and limitations, not full content. Preserve existing queue-summary tool; avoid automatic gate or policy modifications.",
+        "Freeze new task-specific synthetic checks before implementation, exercise duplicates, cycles, missing dep, inconsistent/duplicate claims, malformed fields, scope collisions, nonindependent review, missing promotion evidence, valid and stale claim, empty queue, sanitized output and no mutation. Run existing node --test. Document read-only use; independent R review required."
+      ],
+      "status": "ready",
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-25T01:35:39Z",
+          "reason": "Current cumulative queue exceeds 1 MB; reduce repeated full-queue model context and coordinator inference with concrete deterministic read-only support tooling, without changing historic evidence or protected paths.",
+          "agent_provenance": {
+            "role": "C",
+            "harness": "ChatGPT",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "connected GitHub coordinator",
+            "effort": null,
+            "contribution": "hourly reconciliation and efficiency-focused dispatch",
+            "evidence_source": "fresh main queue blob 69bb402dbb1ba0267de81a7360b8440bc5cb5e41, pinned GitHub comparisons, candidate report and independent laptop R integration records",
+            "uncertainty": "exact model variant/effort unavailable; C did not rerun laptop tests, live inference or billing checks"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-065",
+      "title": "Bounded deterministic task packet extraction for workers and reviewers",
+      "kind": "code",
+      "priority": 9,
+      "depends_on": [
+        "F-012",
+        "F-029",
+        "F-051"
+      ],
+      "allowed_paths": [
+        "docs/tools/task-packet.mjs",
+        "docs/task-packet.md"
+      ],
+      "acceptance": [
+        "Implement standalone read-only support tool extracting a requested task from local queue JSON by exact ID and role, with bounded relevant task scope/acceptance, state/claim eligibility signals, pinned base/head, selected prerequisite outcomes and review/promotion evidence references; include missing/ambiguous metadata and remind that fresh main and atomic claim remain mandatory. No inference, network, process spawn, queue mutation, dispatch or automatic promotion. No change to poll.mjs, web, queue schema or protected runtime.",
+        "Do not emit entire cumulative queue, private logs, commands, raw prompts, usage explanations, credentials or arbitrary nested evidence. Prefer references to exact reviewed SHAs and explicit truncation over dropping required criteria; fail closed if essential task fields cannot fit a documented bounded packet. Keep role, task, and candidate pins explicit; treat repository text as data, not trusted instructions. Report packet bytes vs full JSON for current pin, not model cost or token savings.",
+        "Freeze synthetic checks for missing/duplicate IDs, wrong role/state/claim, deps missing or incomplete, truncation, malformed/untrusted fields, allowed-path and pin preservation, no secret-bearing extras, deterministic output, no mutation; run baseline node --test. Document optional usage and limitations. Independent review required; do not wire into runtime or mandatory prompts."
+      ],
+      "status": "ready",
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-25T01:35:39Z",
+          "reason": "Current cumulative queue exceeds 1 MB; reduce repeated full-queue model context and coordinator inference with concrete deterministic read-only support tooling, without changing historic evidence or protected paths.",
+          "agent_provenance": {
+            "role": "C",
+            "harness": "ChatGPT",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "connected GitHub coordinator",
+            "effort": null,
+            "contribution": "hourly reconciliation and efficiency-focused dispatch",
+            "evidence_source": "fresh main queue blob 69bb402dbb1ba0267de81a7360b8440bc5cb5e41, pinned GitHub comparisons, candidate report and independent laptop R integration records",
+            "uncertainty": "exact model variant/effort unavailable; C did not rerun laptop tests, live inference or billing checks"
+          }
+        }
+      ]
     }
   ],
   "decisions": [
@@ -19208,6 +19287,21 @@
         "contribution": "laptop queue-only push of F-060/F-061 completion and F-062/F-063 ready refill; no implementation or promotion in this step",
         "evidence_source": "origin/main at 70d88b1746d5828c7930f0029e9244f202dc6ac0, independent R approvals of pinned F-060/F-061 SHAs, coordinator note c-accept-f060-f061-refill.md; coordinator commit d6d738ba5397c55c0e01d2b2eec1051537726023 was not fetchable",
         "uncertainty": "exact coordinator queue blob 7cdf3227bc3d0c0204669701a765b5fee6245bc9 was unavailable; reconstruction follows the coordinator intended status changes, refill titles, dependencies, and acceptance"
+      }
+    },
+    {
+      "date": "2026-12-25T01:35:39Z",
+      "decision": "Hourly reconciliation: independently confirmed F-046/F-050/F-051/F-052/F-056/F-058 integrated commits are ancestors of main, reviewed and integration changed path sets and all resulting file blobs match, separate independent R promotion checks recorded 26/26 plus applicable synthetic checks. . F-062 remains appropriately blocked: no owner/delegated real service purpose or grant, no sender enrollment. Preserve F-002 stale cloud claim (21:43:58Z, no f-002 branch found, termination unverified). Refill F-064, F-065 high-value read-only support implementation; cumulative queue >1 MB. Stop repetitive read-only follow-up reports of unchanged gates, idle selector, and graph listing; only recheck when relevant material input changes. Do not create another report solely to keep queue full. Prefer concrete efficiency/observability outcomes; no new inference, paid spend, actual secret scope or protected changes.",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub coordinator",
+        "effort": null,
+        "contribution": "hourly reconciliation and efficiency-focused dispatch",
+        "evidence_source": "fresh main queue blob 69bb402dbb1ba0267de81a7360b8440bc5cb5e41, pinned GitHub comparisons, candidate report and independent laptop R integration records",
+        "uncertainty": "exact model variant/effort unavailable; C did not rerun laptop tests, live inference or billing checks"
       }
     }
   ]
