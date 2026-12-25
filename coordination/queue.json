@@ -53492,14 +53492,8 @@
         "Do not change src/graph.mjs, src/context.mjs, src/context-cli.mjs, README.md, docs/usage.md, docs/operator-quickstart.md, docs/context-relevance-deck.md, runtime, web, tests or protected paths. Do not overlap claimed F-002 dashboard work. Do not reopen F-123 or F-124.",
         "Verify the documented graph named-path behavior against current origin/main with a temporary fixture or equivalent deterministic check, including that a named exact path keeps its import neighbor. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "promoting",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T14:17:39Z",
-        "heartbeat_at": "2026-12-25T14:17:39Z",
-        "base_sha": "740e005070fb0bc4a4d64984004bfc8ce6899344"
-      },
+      "status": "promoted",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -53874,8 +53868,110 @@
             "evidence_source": "fresh origin/main 740e005070fb0bc4a4d64984004bfc8ce6899344",
             "uncertainty": null
           }
+        },
+        {
+          "date": "2026-12-25T14:18:38Z",
+          "reason": "Promote F-141 reviewed candidate c1589138115374311c54bfaf56d12a79087c643c as f76456a02e02bd7399c4e508b853272c4fbff445. C must confirm before complete. Leave F-142 review_ready. Do not merge F-137. Leave F-140 complete. Do not steal F-002.",
+          "reviewed_head": "c1589138115374311c54bfaf56d12a79087c643c",
+          "integrated_sha": "f76456a02e02bd7399c4e508b853272c4fbff445",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-141 promotion record",
+            "evidence_source": "fresh origin/main f76456a02e02bd7399c4e508b853272c4fbff445",
+            "uncertainty": null
+          }
         }
-      ]
+      ],
+      "promotion": {
+        "promoted_at": "2026-12-25T14:18:38Z",
+        "worker_id": "R-laptop-d1a93f6a",
+        "role": "R",
+        "claim": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "claimed_at": "2026-12-25T14:17:39Z",
+          "heartbeat_at": "2026-12-25T14:18:38Z",
+          "base_sha": "740e005070fb0bc4a4d64984004bfc8ce6899344"
+        },
+        "reviewed_head": "c1589138115374311c54bfaf56d12a79087c643c",
+        "reviewed_base": "c899d4714971e00c61a2e267da7c3cd6b4bb1da8",
+        "integration_base": "e9e0102200a1cab0db5aaec25bcbf11938dc9dfa",
+        "integrated_sha": "f76456a02e02bd7399c4e508b853272c4fbff445",
+        "paths": [
+          "docs/context.md"
+        ],
+        "commands": [
+          {
+            "command": "apply reviewed F-141 docs/context.md from c158913 onto fresh main e9e0102",
+            "expected": "only docs/context.md; reviewed blob identical",
+            "observed": "f76456a; context.md only; blob e266944; current main parent blob matched candidate parent 9acba09"
+          },
+          {
+            "command": "independent F-141 promotion fixture against pre-integration docs and integrated docs with current src/graph.mjs",
+            "expected": "named-path graph hints documented; named exact path keeps import neighbor",
+            "observed": "22/22 before push and after push"
+          },
+          {
+            "command": "node docs/tools/context-relevance-fixture.mjs --self-test",
+            "expected": "preserved self-test pass",
+            "observed": "14 checks passed"
+          },
+          {
+            "command": "mise exec -- node --test",
+            "expected": "baseline",
+            "observed": "26 pass, 0 fail before and after push"
+          },
+          {
+            "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... F-141 integration inspection",
+            "expected": "Claude inspects integration without git network",
+            "observed": "Claude recommended ready after reading docs/context.md and src/graph.mjs; node commands were not run by Claude"
+          },
+          {
+            "command": "git push origin HEAD:main (non-force)",
+            "expected": "fast-forward",
+            "observed": "e9e0102..f76456a"
+          }
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "subscription_coverage": null,
+          "explanation": "Claude plan-only inspection used first-party claude.ai. Token usage, cost, and quota coverage were not exposed. F-141 attempt usage remains the recorded partial snapshot; cost and quota remain null. Unknown is null, not zero."
+        },
+        "elapsed_ms": null,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+          "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+          "harness_version": null,
+          "model": "sonnet",
+          "provider": "claude.ai",
+          "model_version": null,
+          "routing": "official Claude Code first-party subscription, plan-only",
+          "effort": null,
+          "contribution": "independent F-141 named-path graph hints documentation promotion",
+          "evidence_source": "pinned candidate c158913, integration f76456a, independent docs and graph fixture, Claude local inspection, and node --test",
+          "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+        },
+        "limitations": [
+          "Documentation candidate; C must confirm before complete.",
+          "Does not merge the F-137 report.",
+          "Does not overlap claimed F-002 web work."
+        ]
+      }
     },
     {
       "id": "F-142",
