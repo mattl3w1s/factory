@@ -42669,8 +42669,118 @@
         "Freeze a synthetic graph comparator against pinned baseline including incoming/outgoing/both, duplicate and parallel edges, cycles, equal-path tie ordering, missing nodes, depths and limits; prove exact output equality and record deterministic edge-access/iteration counts on a broad multi-hop fixture, with timings optional and no claimed token or solver-quality gain. Preserve node --test and existing context relevance fixture; independent R review and fresh integration required. Do not change graph.mjs, runtime kernel, protected files, tests or other code."
       ],
       "kind": "code",
-      "status": "claimed",
-      "attempts": [],
+      "status": "submitted",
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T05:34:43Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T05:32:16Z",
+            "heartbeat_at": "2026-12-25T05:34:43Z",
+            "base_sha": "715c6d9173d9ee74688fb2182440c91746666e35"
+          },
+          "candidate": {
+            "branch": "claude/f-119-neighbor-adjacency-8ed0",
+            "base_sha": "5c7f292d296d54aba9fb2eca0fa1b36ddda84b69",
+            "head_sha": "9ddfb6b5929775b7522a6c443873ba4f7de4d19b",
+            "changed_paths": [
+              "src/context.mjs"
+            ]
+          },
+          "summary": "neighbors now builds a per-call adjacency map in at most one pass over graph.edges (lazily; only the start node when depth<=1), replacing a full rescan per expanded BFS node. API and output unchanged in the comparator; no persistent cache or dependencies. Trade-off: depth 2+ calls whose limit is reached at the start node are slower, because the whole adjacency is built.",
+          "commands": [
+            {
+              "command": "mise exec -- node --test (node v24.11.0, claim base 5c7f292, before the edit)",
+              "expected": "all pass",
+              "observed": "26 pass, 0 fail"
+            },
+            {
+              "command": "mise exec -- node --test (node v24.11.0, committed head 9ddfb6b)",
+              "expected": "all pass",
+              "observed": "26 pass, 0 fail"
+            },
+            {
+              "command": "temporary comparator outside the repo (sha256 80562bb0b6c361de60efc624ec1a58b92fe32c24bc42eb897a3b4c20e6edaf25): src/context.mjs from pinned 715c6d9 vs candidate; fixed cases (self-loop, two-way pair, parallel and duplicate edges, cycles, ties, missing and isolated nodes, invalid direction, absent edges) and 150 seeded random graphs over depths, directions and limits including exact and exact-1",
+              "expected": "identical results, key order and errors; input graph unmodified",
+              "observed": "109693 comparisons identical"
+            },
+            {
+              "command": "same comparator, access counts on a 1050-edge broad graph; [edge elements read by baseline -> candidate]",
+              "expected": "candidate reads at most 1050 edge elements",
+              "observed": "depth1: 1050->1050; depth2 limit30: 1050->1050; depth2 limit100: 4200->1050; depth2 limit2000: 53550->1050; depth4 limit2000: 1103550->1050; depth0: 0->0"
+            },
+            {
+              "command": "same comparator, timing median of 7 batches of 200 calls, ms per call, baseline vs candidate (indicative only)",
+              "expected": "informational",
+              "observed": "depth1: 0.018 vs 0.019; depth2 limit30: 0.018 vs 0.096 (slower); depth2 limit2000: 1.068 vs 0.249; depth4 limit2000: 19.137 vs 0.291"
+            },
+            {
+              "command": "node docs/tools/context-relevance-fixture.mjs --self-test",
+              "expected": "pass",
+              "observed": "14 checks passed"
+            },
+            {
+              "command": "node docs/tools/queue-audit.mjs --self-test",
+              "expected": "pass",
+              "observed": "23 checks passed"
+            },
+            {
+              "command": "node docs/tools/queue-summary.mjs --self-test",
+              "expected": "pass",
+              "observed": "8, 11 delivery and 10 token checks passed"
+            },
+            {
+              "command": "git diff --check",
+              "expected": "clean",
+              "observed": "clean"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 mise exec -- node coordination/claude-subscription.mjs --check (before claim)",
+              "expected": "ready, first-party",
+              "observed": "ready true; claude.ai; firstParty; pro; extra usage operator-confirmed disabled, not independently verified"
+            }
+          ],
+          "missing_evidence": [
+            "Independent R review and fresh integration not yet done.",
+            "Checks did not run in the Docker image from .factory/project.json.",
+            "No vendor integration tests run.",
+            "The comparator is not committed (only src/context.mjs is in scope); R should reproduce independently.",
+            "No token, quota or solver-quality measurement or claim."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_tokens": null,
+            "note": "Token usage is not exposed to this session; unknown, not zero.",
+            "wall_time_seconds": 147,
+            "wall_time_scope": "claim to submission only",
+            "retries": 1,
+            "retry_note": "First comparator run found a different TypeError message for a graph without edges; fixed before commit.",
+            "interventions": 1,
+            "intervention_note": "One mid-task status request from the session; no change to the work.",
+            "subscription_coverage": "preflight reports first-party claude.ai pro; no quota measurement"
+          },
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "571cc50e-6ec8-4e08-b77e-9c3e9d694795",
+            "harness": "Claude Code (Claude Agent SDK)",
+            "harness_version": "2.1.358",
+            "model": "claude-sonnet-5-6",
+            "provider": "Anthropic",
+            "model_version": null,
+            "routing": "claude-native-laptop",
+            "effort": null,
+            "contribution": "claim, implementation, verification and submission; no review or promotion",
+            "evidence_source": "observed commands in this session",
+            "uncertainty": "harness_version is from claude --version on the host; model is as reported by the session; effort not recorded"
+          }
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -42689,13 +42799,7 @@
           }
         }
       ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T05:32:16Z",
-        "heartbeat_at": "2026-12-25T05:32:16Z",
-        "base_sha": "715c6d9173d9ee74688fb2182440c91746666e35"
-      }
+      "claim": null
     },
     {
       "id": "F-120",
