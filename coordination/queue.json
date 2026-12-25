@@ -42586,14 +42586,8 @@
         "Do not change src/context.mjs, src/context-cli.mjs, src/cli.mjs, extensions/context.ts, docs/context.md, docs/usage.md, coordination/WORKER.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work, review_ready F-115 docs/context.md work, or ready F-116 docs/usage.md work.",
         "Verify the documented factory_context column behavior against current origin/main with a temporary fixture or equivalent deterministic check. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T06:05:04Z",
-        "heartbeat_at": "2026-12-25T06:05:04Z",
-        "base_sha": "f156233e9f76393e1342ece2a6c1eea29eac7916"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -42687,7 +42681,110 @@
           }
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T06:05:50Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T06:05:04Z",
+            "heartbeat_at": "2026-12-25T06:05:50Z",
+            "base_sha": "f156233e9f76393e1342ece2a6c1eea29eac7916"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "claude/f-117-readme-column-docs-8ed0",
+            "base_sha": "daedee097a44c28c01a536280d6283525d9bb3a6",
+            "head_sha": "50abf2335a8e4553c048546cf3fd71385f8aa34c",
+            "changed_paths": [
+              "README.md"
+            ]
+          },
+          "summary": "Independent review approves F-117. Candidate 50abf23 parent is daedee0 and changes only README.md. It documents that the Pi factory_context read action accepts an optional 1-based UTF-16 column and returns a bounded window around that column on long lines. Existing context-tools note and docs/context.md link remain. Pi 1.8.0 loaded current origin/main factory_context. Default read returned the first 1000 UTF-16 units and omitted TAILMARK. column 1501 returned a window containing TAILMARK with textStart 708, textEnd 1708, lineLength 1708, columnOffset 792, units utf16-code-units. F-117 usage tokens remain null and were not treated as zero. Claude plan-only inspection recommended approve after reading the candidate; independent R checks loaded Pi and ran node --test. node --test 26/26. Not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Candidate parent is daedee097a44c28c01a536280d6283525d9bb3a6. Diff versus that parent is limited to README.md. Current origin/main still has README.md blob 3d95468, matching the candidate base. Protected context/cli/extension paths are unchanged. Attempt usage input_tokens and output_tokens remain null."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Pi 1.8.0 SDK loaded current origin/main extensions/context.ts and registered factory_context. Schema includes column. Default late.txt read returned 1000 units and omitted TAILMARK. column 1501 returned a 1000-unit window containing TAILMARK with textStart 708, textEnd 1708, lineLength 1708, columnOffset 792, units utf16-code-units. Short line with column returned whole. Column 0 was rejected."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "The README sentence does not restate every-line application or past-end behavior; docs/context.md covers those and remains linked. Pi reported no live model prompt. Claude could not run node commands. F-062 remains blocked. F-002 claim was not stolen. F-121 and F-122 were not claimed or reviewed. Not promoted because the queue is not promotion_ready."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git rev-parse 50abf23^",
+              "expected": "daedee097a44c28c01a536280d6283525d9bb3a6",
+              "observed": "daedee097a44c28c01a536280d6283525d9bb3a6"
+            },
+            {
+              "command": "git diff --name-status daedee0..50abf23",
+              "expected": "only README.md",
+              "observed": "M README.md"
+            },
+            {
+              "command": "Pi 1.8.0 SDK load of current origin/main factory_context with column read",
+              "expected": "default first 1000 units; column window contains late-line marker with documented metadata",
+              "observed": "10/10 checks passed; default omitted TAILMARK; column 1501 returned textStart 708, textEnd 1708, lineLength 1708, columnOffset 792, units utf16-code-units"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-117 inspection",
+              "expected": "Claude reviews local candidate without git network",
+              "observed": "Claude recommended approve after reading the candidate; node commands required approval and were not counted as a candidate defect"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Claude could not run Pi or node --test because node commands required approval.",
+            "No live Pi model prompt; Pi reported no models in earlier F-113 review and this check loaded the extension without inference.",
+            "Quota not measured."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude plan-only inspection used first-party claude.ai. Token usage and quota coverage were not exposed. F-117 attempt usage tokens remain null. Unknown is null, not zero."
+          },
+          "elapsed_ms": null,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+            "harness_version": null,
+            "model": "sonnet",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, plan-only",
+            "effort": null,
+            "contribution": "independent F-117 README factory_context column documentation review",
+            "evidence_source": "pinned candidate 50abf23, current origin/main Pi factory_context column check, Claude local inspection, and node --test",
+            "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+          },
+          "limitations": [
+            "Documentation candidate; not promoted.",
+            "Does not review or release F-062.",
+            "Does not overlap claimed F-002 web work.",
+            "Does not claim or review F-121 or F-122."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-25T05:11:46Z",
@@ -42745,6 +42842,26 @@
             "effort": null,
             "contribution": "atomic F-117 review claim",
             "evidence_source": "fresh origin/main f156233e9f76393e1342ece2a6c1eea29eac7916",
+            "uncertainty": null
+          }
+        },
+        {
+          "date": "2026-12-25T06:05:50Z",
+          "reason": "Independent review approves F-117 candidate 50abf2335a8e4553c048546cf3fd71385f8aa34c. Not promoted. Leave F-062 blocked. Do not steal F-002. Do not claim or review F-121 or F-122.",
+          "reviewed_head": "50abf2335a8e4553c048546cf3fd71385f8aa34c",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-117 independent review handoff",
+            "evidence_source": "fresh origin/main 3c9afb568074f5bb3ea98313543c7b1471da19f4",
             "uncertainty": null
           }
         }
