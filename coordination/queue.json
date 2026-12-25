@@ -13045,8 +13045,92 @@
         "Create concise actionable runbook in one new docs file: clone/mise, deterministic offline demo and tests, local dashboard startup, current queue summary command, separate I/R worktree dispatch, official Claude Sonnet plan-only preflight, Pi login readiness caveat and explicit stop/no paid fallback. Verify commands against current scripts; exercise safe offline commands only on existing authorized laptop tools, no live smoke or spending.",
         "Distinguish code on main from report-only findings, development promotion from Factory runtime verification, and actual usage completeness from billing. Include stale-claim recovery procedure requiring positively confirmed worker stop, clean worktree, exact queue CAS and no claim theft. Include actual secret gates (no real credentials or pending scope activation), link existing docs rather than duplicate them. No changes to runtime, web, queue or protected paths. Run baseline node --test; independent review."
       ],
-      "status": "claimed",
-      "attempts": [],
+      "status": "submitted",
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T00:33:15Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T00:32:46Z",
+            "heartbeat_at": "2026-12-25T00:33:15Z",
+            "base_sha": "7a7acce6bc3625eee1c72febc90947bb33cfba14"
+          },
+          "candidate": {
+            "branch": "cursor/f-050-operator-quickstart-8ed0",
+            "base_sha": "7a7acce6bc3625eee1c72febc90947bb33cfba14",
+            "head_sha": "8df28382a9d7bc83ff529c78286d45b3a1ca0695",
+            "changed_paths": [
+              "docs/operator-quickstart.md"
+            ]
+          },
+          "summary": "Added docs/operator-quickstart.md covering clone/mise, offline test and demo, dashboard startup, queue summary, I/R dispatch, Claude plan-only preflight, Pi login caveat, no paid fallback, stale-claim recovery, and secret gates. Safe offline commands were exercised on the claim pin. No live smoke. No F-002 overlap.",
+          "commands": [
+            {
+              "command": "mise run test",
+              "expected": "baseline tests",
+              "observed": "26 pass, 0 fail"
+            },
+            {
+              "command": "mise run demo",
+              "expected": "offline demo verification",
+              "observed": "exit 0; demo check passed"
+            },
+            {
+              "command": "node docs/tools/queue-summary.mjs --self-test",
+              "expected": "8 checks",
+              "observed": "8 checks passed"
+            },
+            {
+              "command": "node coordination/poll.mjs --self-test",
+              "expected": "7 checks",
+              "observed": "7 checks passed"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs --check",
+              "expected": "plan-only preflight",
+              "observed": "ready; first-party claude.ai Pro; Sonnet default"
+            }
+          ],
+          "missing_evidence": [
+            "Dashboard startup was documented and not left running.",
+            "No live model smoke.",
+            "Pi login status was not independently verified."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No model inference ran. Cursor worker counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 29520,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-050 operator quickstart for offline demo, dispatch and subscription-safe readiness",
+            "evidence_source": "claim pin 7a7acce6, existing README/coordination/docs commands, and offline test/demo/self-test/preflight checks",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Runbook only; runtime, web, queue, and protected paths unchanged.",
+            "No live inference or paid fallback."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -13065,13 +13149,7 @@
           }
         }
       ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T00:32:46Z",
-        "heartbeat_at": "2026-12-25T00:32:46Z",
-        "base_sha": "7a7acce6bc3625eee1c72febc90947bb33cfba14"
-      }
+      "claim": null
     },
     {
       "id": "F-051",
