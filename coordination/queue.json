@@ -35840,7 +35840,7 @@
       ],
       "priority": 6,
       "kind": "code",
-      "status": "claimed",
+      "status": "submitted",
       "attempts": [
         {
           "attempt": 1,
@@ -35913,6 +35913,96 @@
           "limitations": [
             "Snippet offsets use JavaScript UTF-16 code units.",
             "Temporary fixture is not in the repository.",
+            "Do not promote from I."
+          ]
+        },
+        {
+          "attempt": 2,
+          "submitted_at": "2026-12-25T03:54:26Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T03:53:15Z",
+            "heartbeat_at": "2026-12-25T03:54:26Z",
+            "base_sha": "ea47db563b445c2adb89a2ab2c701eba6fff4138"
+          },
+          "candidate": {
+            "branch": "cursor/f-103-match-centered-snippets-a2-8ed0",
+            "base_sha": "ea47db563b445c2adb89a2ab2c701eba6fff4138",
+            "head_sha": "ba3c106d8ef7b65a3c056996e03f78959a168314",
+            "changed_paths": [
+              "src/context.mjs"
+            ]
+          },
+          "summary": "Long-line hits now return at most 300 UTF-16 units centered on the first match, with snippetStart, snippetEnd, clipped, matchStart, matchOffset and units. Fixes both required R findings: offsets are in original-line coordinates when toLowerCase lengthens U+0130, for literal and word queries, on long and short lines. The matching predicates are unchanged. Snippet edges no longer split a surrogate pair, so a clipped snippet can be 299 units. Short lines keep the full line text. Metadata field names are camelCase (attempt 1 used snake_case).",
+          "commands": [
+            {
+              "command": "node fixture.mjs <baseline ea47db5> <candidate> (temporary, not committed; sha256 2388f545dba99668e345092ce3187e5c8aa62290b351337f55f670bbfd99c2ae)",
+              "expected": "same matched lines, counts and truncation as baseline; snippets bounded to 300 units, containing queries shorter than 300 units, with original-line offsets",
+              "observed": "24 cases passed. 17 returned matches had baseline text that omitted the query and candidate text that included it (queries under 300 units). 400 U+0130 then uni: matchStart 400. 10 U+0130 then short_uni: matchStart 10. Lowercase istanbul matched nothing in both. limit cases truncated true in both."
+            },
+            {
+              "command": "node --test (node v26.13.1)",
+              "expected": "all pass",
+              "observed": "26 pass, 0 fail"
+            },
+            {
+              "command": "node docs/tools/context-relevance-fixture.mjs --self-test",
+              "expected": "preserved",
+              "observed": "14 checks passed"
+            }
+          ],
+          "measured_returned_bytes": {
+            "unit": "UTF-8 bytes of JSON matches array",
+            "late_literal_single_match": {
+              "baseline": 337,
+              "candidate": 450
+            },
+            "short_line_single_match": {
+              "baseline": 54,
+              "candidate": 161
+            },
+            "note": "Metadata adds roughly 110 bytes per match in these cases. No token or solver success claim."
+          },
+          "missing_evidence": [
+            "Independent R verification not yet done.",
+            "Checks did not run under mise exec or the pinned node 24.11.0 image in .factory/project.json.",
+            "No vendor integration tests run.",
+            "Subscription quota not measured."
+          ],
+          "usage": {
+            "input_tokens": 18,
+            "output_tokens": 10842,
+            "cache_read_tokens": 478137,
+            "cache_write_tokens": 67098,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Summed from this worker session transcript over 9 model responses, snapshot taken after the candidate push and before queue submission, so submission and final reporting are excluded. Cost and quota coverage not exposed; unknown is null."
+          },
+          "elapsed_ms": 71000,
+          "retries": 0,
+          "intervention_count": 0,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "ce3f3098-e789-4693-9ae7-c849c9dba173",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "claude-sonnet-5-6",
+            "provider": "Anthropic",
+            "model_version": null,
+            "routing": "native Claude Code; plan-only wrapper --check reported first-party claude.ai ready; launch path of this session not observed",
+            "effort": "1.5",
+            "contribution": "F-103 attempt 2 implementation, fixture comparison and submission",
+            "evidence_source": "candidate ba3c106d8ef7b65a3c056996e03f78959a168314 on src/context.mjs; temporary synthetic fixture; node --test; F-088 self-test",
+            "uncertainty": "Worker ID was assigned at launch and matches attempt 1, which used a different harness. Extra-usage disablement is operator-confirmed, not independently verified."
+          },
+          "limitations": [
+            "Offsets are UTF-16 code units, not code points or bytes.",
+            "Surrogate pairs are protected; combining sequences and grapheme clusters can still be split.",
+            "A match longer than 300 units is shown from its start.",
             "Do not promote from I."
           ]
         }
@@ -36164,15 +36254,29 @@
             "evidence_source": "fresh origin/main at 2397a087f5cf79168b111bb0e3489f8459d4fe52, coordinator note c-complete-f098-authorize-f099-f102-return-f103.md; coordinator commit 669fdaea912ef62f3d521bfbf6cafe70dc2cfa88 was not fetchable",
             "uncertainty": "exact coordinator queue blob 4edfd392e15d6be0cd866f61d4ce54ba17b8f5c7 was unavailable; reconstruction follows the full coordinator records and preserves later claims and review handoffs"
           }
+        },
+        {
+          "date": "2026-12-25T03:54:26Z",
+          "reason": "Submit F-103 attempt 2 candidate at ba3c106d8ef7b65a3c056996e03f78959a168314. Changed src/context.mjs only. Independent review required. No promotion.",
+          "reviewed_head": "ba3c106d8ef7b65a3c056996e03f78959a168314",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "ce3f3098-e789-4693-9ae7-c849c9dba173",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "claude-sonnet-5-6",
+            "provider": "Anthropic",
+            "model_version": null,
+            "routing": "native Claude Code; plan-only wrapper --check reported first-party claude.ai ready; launch path of this session not observed",
+            "effort": "1.5",
+            "contribution": "F-103 attempt 2 implementation, fixture comparison and submission",
+            "evidence_source": "candidate ba3c106d8ef7b65a3c056996e03f78959a168314 on src/context.mjs; temporary synthetic fixture; node --test; F-088 self-test",
+            "uncertainty": "Worker ID was assigned at launch and matches attempt 1, which used a different harness. Extra-usage disablement is operator-confirmed, not independently verified."
+          }
         }
       ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T03:53:15Z",
-        "heartbeat_at": "2026-12-25T03:53:15Z",
-        "base_sha": "ea47db563b445c2adb89a2ab2c701eba6fff4138"
-      }
+      "claim": null
     },
     {
       "id": "F-104",
