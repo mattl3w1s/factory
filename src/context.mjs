@@ -131,18 +131,31 @@ export function symbols(repo,paths,query,{limit=30,backend='auto'}={}){
   }
   return fallbackSymbols(repo,paths,query,limit);
 }
+// One pass over the edges, keeping graph order so the stable path sort breaks ties as before.
+// Pass "only" to collect a single node when nothing else will be expanded.
+function incidentEdges(graph,direction,only){
+  const incident=new Map();
+  const wanted=node=>only===undefined||node===only;
+  const add=(node,entry)=>{
+    const list=incident.get(node);
+    if(list)list.push(entry);else incident.set(node,[entry]);
+  };
+  for(const edge of graph.edges){
+    if(direction!=='in'&&wanted(edge.from))add(edge.from,{path:edge.to,relationship:'imports',provenance:edge.provenance});
+    if(direction!=='out'&&wanted(edge.to))add(edge.to,{path:edge.from,relationship:'imported-by',provenance:edge.provenance});
+  }
+  return incident;
+}
 export function neighbors(graph,path,{depth=1,direction='both',limit=30}={}){
   if(!['in','out','both'].includes(direction))throw Error('Invalid direction');
   if(!graph.nodes.some(n=>n.path===path))return {matches:[],known:false,truncated:false};
   const seen=new Set([path]),matches=[],queue=[{path,distance:0}];
+  let incident;
   while(queue.length){
     const current=queue.shift();
     if(current.distance>=depth)continue;
-    const edges=[];
-    for(const edge of graph.edges){
-      if(direction!=='in'&&edge.from===current.path)edges.push({path:edge.to,relationship:'imports',provenance:edge.provenance});
-      if(direction!=='out'&&edge.to===current.path)edges.push({path:edge.from,relationship:'imported-by',provenance:edge.provenance});
-    }
+    incident??=incidentEdges(graph,direction,depth<=1?path:undefined);
+    const edges=incident.get(current.path)??[];
     edges.sort((a,b)=>order(a.path,b.path));
     for(const edge of edges){
       if(seen.has(edge.path))continue;
