@@ -49,6 +49,15 @@ node /path/to/context-cli.mjs read src/payment.ts --start 10 --lines 1 --column 
 
 For the full operation list, see [docs/context.md](context.md) and [docs/usage.md](usage.md).
 
+## Context CLI related-test truncation
+
+Related-test discovery (`tests PATH` in the context CLI) reports `truncated: true` when the bounded import neighborhood is incomplete or the result list is clipped. The result distinguishes the two:
+
+- `neighborhoodTruncated`: the traversal within the requested depth reached its cap of 100 neighbors with more still to visit. Tests past the cap are not ranked by import proximity, although a matching basename can still list them.
+- `limitTruncated`: more candidates were ranked than the result limit, so the list was clipped.
+
+Both can be true. Tests beyond the requested depth are not flagged, and `truncated: false` does not mean every relevant test was found. For the full operation list, see [docs/context.md](context.md) and [docs/usage.md](usage.md).
+
 ## Queue summary
 
 The operator command is the F-029 completeness invocation. It succeeds on current `origin/main` without `--as-of`:
