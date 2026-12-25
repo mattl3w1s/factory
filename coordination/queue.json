@@ -51540,16 +51540,112 @@
         "Owner laptop only; pin clean main, generate F-135 fixture into disposable local output, record Factory revision, target base and config/suite digests, verify existing local Docker daemon/image and exact image ID only if available. Run the preserved pilot self-test with the existing image, showing actual Docker baseline failure, fixed pass and negative failures; do not pull images or provision anything; if daemon/image unavailable report missing and stop those checks. Host evidence is not Docker evidence.",
         "Without starting any solver or model smoke, independently inspect the real benchmark caller's CLI invocation versus official Claude subscription wrapper, sanitized first-party Sonnet preflight only if extra usage is operator-confirmed disabled, native trust gate, cap and no paid fallback. Identify actual configuration required for two bounded one-repeat trials and trustworthy stop conditions, including any permission mismatch; do not run the real pilot, change wrapper, inspect credentials or estimate remaining quota. Record readiness, unknowns and exact sanitized commands; independent R review of report. No protected or runtime changes."
       ],
-      "status": "claimed",
-      "attempts": [],
+      "status": "submitted",
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T13:35:05Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T13:34:12Z",
+            "heartbeat_at": "2026-12-25T13:34:12Z",
+            "base_sha": "ec122699681411c760d576af92ebaf15c712cf79"
+          },
+          "candidate": {
+            "branch": "claude/f-137-pilot-readiness-8ed0",
+            "base_sha": "ec122699681411c760d576af92ebaf15c712cf79",
+            "head_sha": "3ffd0de6dd8310f03a0e66332cad5c92f4614d02",
+            "changed_paths": [
+              "docs/agent-evidence/F-137.md"
+            ]
+          },
+          "summary": "Owner-laptop no-inference readiness report. Generated the F-135 fixture twice with identical digests. Docker CLI is present but the daemon is unavailable, so image ID and Docker oracle runs are missing. Host-Node self-test passed 8 checks and is not Docker evidence. Plan-only preflight reported first-party pro and Sonnet; extra usage remains operator-confirmed. The runtime Claude adapter would call claude directly with acceptEdits and would not use the plan-only wrapper. Real pilot not run.",
+          "commands": [
+            {
+              "command": "git rev-parse HEAD in isolated worktree at claim base",
+              "expected": "pinned clean main",
+              "observed": "ec122699681411c760d576af92ebaf15c712cf79"
+            },
+            {
+              "command": "mise exec -- node docs/tools/paired-context-pilot.mjs --out <empty-dir>, twice",
+              "expected": "identical manifests",
+              "observed": "target base 59f51f6a88a733b0a15d31deacfe4d79fa7ceb96; config digest a6ae42e8cbe83924d8f53934459f791fb3a9188fa2d8bb92a14c66f32189af26; suite digest 70be7e58fb59a994bf253fdaca56f54c0eb3b10f547dfec7bbf0ca4cc0778fcb"
+            },
+            {
+              "command": "docker --version; docker info; docker image inspect node:24.11.0-bookworm",
+              "expected": "record daemon/image if available; do not pull",
+              "observed": "Docker 24.0.6 present; daemon unavailable; image ID unknown; no pull"
+            },
+            {
+              "command": "mise exec -- node docs/tools/paired-context-pilot.mjs --self-test",
+              "expected": "preserved self-test; Docker if available",
+              "observed": "8 checks passed; Docker missing; host-Node baseline fail, correct pass, negative fail"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline",
+              "observed": "26 pass, 0 fail"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 mise exec -- node coordination/claude-subscription.mjs --check",
+              "expected": "sanitized first-party preflight, no inference",
+              "observed": "ready true; claude.ai; firstParty; pro; sonnet; extra usage operator-confirmed-disabled-not-independently-verified"
+            },
+            {
+              "command": "inspect commandFor for generated suite without launching client",
+              "expected": "record actual runtime invocation",
+              "observed": "claude -p --permission-mode acceptEdits --max-turns 25 --model claude-sonnet-5-6; wrapper not on default path"
+            },
+            {
+              "command": "mise exec -- node src/cli.mjs doctor",
+              "expected": "native trust state",
+              "observed": "Native trust: disabled"
+            }
+          ],
+          "missing_evidence": [
+            "Docker daemon unavailable; image ID and Docker baseline/fix/negative runs missing.",
+            "Host-Node oracle results are not Docker evidence.",
+            "Extra-usage disablement not independently verified.",
+            "Remaining quota unknown.",
+            "Independent R review not yet done."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No model inference was invoked for this report. Usage, cost, and quota are unknown, not zero."
+          },
+          "elapsed_ms": 53000,
+          "limitations": [
+            "Real pilot not run.",
+            "Runtime Claude adapter does not call the plan-only wrapper.",
+            "No protected or runtime path changed."
+          ],
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop; deterministic checks only; Claude inference not invoked",
+            "effort": null,
+            "contribution": "claim, owner-laptop readiness checks, evidence report, candidate publication, submission",
+            "evidence_source": "observed local command output on owner laptop",
+            "uncertainty": "Docker image presence unknown while daemon is down; extra-usage disablement operator-confirmed only"
+          }
+        }
+      ],
       "reviews": [],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T13:34:12Z",
-        "heartbeat_at": "2026-12-25T13:34:12Z",
-        "base_sha": "ec122699681411c760d576af92ebaf15c712cf79"
-      },
+      "claim": null,
       "history": [
         {
           "date": "2026-12-25T13:31:46Z",
