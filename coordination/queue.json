@@ -17884,7 +17884,7 @@
       "priority": 57,
       "title": "Read-only check that idle poll still selects work without inference",
       "kind": "report",
-      "status": "reviewing",
+      "status": "reviewed",
       "depends_on": [
         "F-012"
       ],
@@ -17972,7 +17972,114 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T01:35:48Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T01:35:07Z",
+            "heartbeat_at": "2026-12-25T01:35:48Z",
+            "base_sha": "75f419a85947c8fdfca24636bc8024476322f735"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-063-idle-poll-no-inference-8ed0",
+            "base_sha": "9fbcea6cfd3aef697cda7dd87ee16d08dd43471f",
+            "head_sha": "f4b4e89ad745fa9de2418b19acddd33176db4581",
+            "changed_paths": [
+              "docs/agent-evidence/F-063.md"
+            ]
+          },
+          "summary": "Independent review approves F-063. Candidate adds only docs/agent-evidence/F-063.md. poll.mjs blob remains 83352f5. Selector self-test passed. Source idle path returns before prompt construction and backend spawn. Independent live idle I and R polls with non-owner worker IDs printed No eligible work; no inference invoked. F-002 remains claimed. F-062 was not reviewed or released. node --test 26/26. Not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Diff is only the allowed report path. Candidate queue.json matches the pin. poll.mjs blob 83352f5 matches pin, candidate, and current origin/main."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent checks: poll.mjs --self-test 7 checks; eligible() on the I pin selects ready F-063 for I and none for R; current main live idle I-idle-f063r and R-idle-f063r polls invoked no inference. Owned R-laptop-d1a93f6a poll was not run because it would dispatch reviewing F-063."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Report-only; not promoted. Always-infer control not run. F-002 web work was not overlapped. F-062 remains blocked and was not reviewed. scope01 unchanged."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status 9fbcea6..f4b4e89",
+              "expected": "only docs/agent-evidence/F-063.md",
+              "observed": "A docs/agent-evidence/F-063.md"
+            },
+            {
+              "command": "node coordination/poll.mjs --self-test",
+              "expected": "7 selector checks; no inference",
+              "observed": "poll selector self-test: 7 checks passed"
+            },
+            {
+              "command": "inspect poll.mjs idle return versus backend spawn",
+              "expected": "no eligible task returns before inference",
+              "observed": "idle path prints No eligible work; no inference invoked. before prompt construction and spawn"
+            },
+            {
+              "command": "FACTORY_WORKER_ID=I-idle-f063r node coordination/poll.mjs I",
+              "expected": "idle I check; no inference",
+              "observed": "No eligible work; no inference invoked."
+            },
+            {
+              "command": "FACTORY_WORKER_ID=R-idle-f063r node coordination/poll.mjs R",
+              "expected": "idle R check; no inference",
+              "observed": "No eligible work; no inference invoked."
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Always-infer control not run.",
+            "Quota and token usage not measured."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No model inference ran. Cursor session counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 41000,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "independent F-063 idle-poll no-inference review",
+            "evidence_source": "pinned candidate report, poll.mjs source, selector self-test, live idle I/R polls with non-owner worker IDs, and node --test",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Report-only; not promoted.",
+            "Does not change poll.mjs, runtime, web, or protected paths.",
+            "Does not review or release F-062.",
+            "Does not overlap claimed F-002 web work."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-25T01:30:18Z",
@@ -18033,14 +18140,7 @@
             "uncertainty": "exact coordinator queue blob 002f89d0d82cb5a432a29f893e7dedf6e57460f7 was unavailable; reconstruction follows the coordinator intended status changes"
           }
         }
-      ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T01:35:07Z",
-        "heartbeat_at": "2026-12-25T01:35:07Z",
-        "base_sha": "75f419a85947c8fdfca24636bc8024476322f735"
-      }
+      ]
     },
     {
       "id": "F-064",
