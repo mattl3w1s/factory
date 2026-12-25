@@ -20884,7 +20884,7 @@
         "Do not change queue-audit.mjs, queue-summary.mjs, queue schema, runtime, web, or protected paths. Allowed path is docs/queue-summary.md only.",
         "Verify any documented audit command against current origin/main. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "submitted",
+      "status": "review_ready",
       "attempts": [
         {
           "attempt": 1,
@@ -21009,6 +21009,26 @@
             "evidence_source": "candidate 9f9fef92f31b76d46b3b82c3ad6d060151b74193",
             "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
           }
+        },
+        {
+          "date": "2026-12-25T02:10:13Z",
+          "reason": "Release F-071 from submitted to review_ready at 9f9fef92f31b76d46b3b82c3ad6d060151b74193. Diff limited to allowed docs/queue-summary.md. Preserve F-069 and F-070 reviewed approve handoffs. Leave F-062 blocked. No promotion.",
+          "reviewed_head": "9f9fef92f31b76d46b3b82c3ad6d060151b74193",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "laptop queue-only push of F-071/F-072 review_ready and F-073/F-074 ready refill after F-070 review landed; no implementation, claim, review, or promotion in this step",
+            "evidence_source": "origin/main at b49200715d52c04b2b0e0c1512a269e973aaf92f, submitted F-071/F-072 SHAs, coordinator note c-release-f071-f072-refill-f073-f074.md; coordinator expected parent 06662aa had moved after F-070 review approval; coordinator commit 89e220ca0cdf397f0cf3d0774f4f62272366b84f was not fetchable",
+            "uncertainty": "exact coordinator queue blob 0730b692bebe23bbbf7ef80e77fe645f1122ce93 was unavailable; reconstruction follows the coordinator intended status changes and preserves later F-070 reviewed handoff"
+          }
         }
       ],
       "claim": null
@@ -21029,7 +21049,7 @@
         "Do not change task-packet.mjs, poll.mjs, queue schema, runtime, web, or protected paths. Allowed path is docs/task-packet.md only.",
         "Verify the documented packet command against current origin/main. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "submitted",
+      "status": "review_ready",
       "attempts": [
         {
           "attempt": 1,
@@ -21144,9 +21164,113 @@
             "evidence_source": "candidate 1c3e7f9e27e5344198bbdc48d2c056cfad071f8f",
             "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
           }
+        },
+        {
+          "date": "2026-12-25T02:10:13Z",
+          "reason": "Release F-072 from submitted to review_ready at 1c3e7f9e27e5344198bbdc48d2c056cfad071f8f. Diff limited to allowed docs/task-packet.md. Preserve F-069 and F-070 reviewed approve handoffs. Leave F-062 blocked. No promotion.",
+          "reviewed_head": "1c3e7f9e27e5344198bbdc48d2c056cfad071f8f",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "laptop queue-only push of F-071/F-072 review_ready and F-073/F-074 ready refill after F-070 review landed; no implementation, claim, review, or promotion in this step",
+            "evidence_source": "origin/main at b49200715d52c04b2b0e0c1512a269e973aaf92f, submitted F-071/F-072 SHAs, coordinator note c-release-f071-f072-refill-f073-f074.md; coordinator expected parent 06662aa had moved after F-070 review approval; coordinator commit 89e220ca0cdf397f0cf3d0774f4f62272366b84f was not fetchable",
+            "uncertainty": "exact coordinator queue blob 0730b692bebe23bbbf7ef80e77fe645f1122ce93 was unavailable; reconstruction follows the coordinator intended status changes and preserves later F-070 reviewed handoff"
+          }
         }
       ],
       "claim": null
+    },
+    {
+      "id": "F-073",
+      "title": "Document promoted queue-audit in docs/operator-quickstart.md",
+      "kind": "code",
+      "priority": 64,
+      "depends_on": [
+        "F-064",
+        "F-067"
+      ],
+      "allowed_paths": [
+        "docs/operator-quickstart.md"
+      ],
+      "acceptance": [
+        "Update docs/operator-quickstart.md to document the promoted docs/tools/queue-audit.mjs support tool now present on origin/main. The audit is read-only and does not act on claims or produce a promotion decision. Preserve the existing poll large-queue and idle no-inference notes.",
+        "Do not change queue-audit.mjs, poll.mjs, queue schema, runtime, web, or protected paths. Allowed path is docs/operator-quickstart.md only.",
+        "Verify any documented audit command against current origin/main. Run node --test as baseline observation. Independent review required. Do not promote from I."
+      ],
+      "status": "ready",
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-25T02:10:13Z",
+          "reason": "Refill ready I work after F-071/F-072 release: document promoted queue-audit in docs/operator-quickstart.md. Depends on complete F-064 and F-067. Leave F-062 blocked.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "laptop queue-only push of F-071/F-072 review_ready and F-073/F-074 ready refill; no implementation, claim, review, or promotion in this step",
+            "evidence_source": "origin/main at b49200715d52c04b2b0e0c1512a269e973aaf92f, coordinator note c-release-f071-f072-refill-f073-f074.md; coordinator commit 89e220ca0cdf397f0cf3d0774f4f62272366b84f was not fetchable",
+            "uncertainty": "exact coordinator queue blob 0730b692bebe23bbbf7ef80e77fe645f1122ce93 was unavailable; reconstruction follows the coordinator intended refill titles and dependencies"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-074",
+      "title": "Document promoted queue-audit in docs/usage.md",
+      "kind": "code",
+      "priority": 65,
+      "depends_on": [
+        "F-064",
+        "F-068"
+      ],
+      "allowed_paths": [
+        "docs/usage.md"
+      ],
+      "acceptance": [
+        "Update docs/usage.md to document the promoted docs/tools/queue-audit.mjs support tool now present on origin/main. The audit is read-only and does not act on claims or produce a promotion decision. Preserve the existing optional task-packet note.",
+        "Do not change queue-audit.mjs, task-packet.mjs, queue schema, runtime, web, or protected paths. Allowed path is docs/usage.md only.",
+        "Verify any documented audit command against current origin/main. Run node --test as baseline observation. Independent review required. Do not promote from I."
+      ],
+      "status": "ready",
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-25T02:10:13Z",
+          "reason": "Refill ready I work after F-071/F-072 release: document promoted queue-audit in docs/usage.md. Depends on complete F-064 and F-068. Leave F-062 blocked.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "laptop queue-only push of F-071/F-072 review_ready and F-073/F-074 ready refill; no implementation, claim, review, or promotion in this step",
+            "evidence_source": "origin/main at b49200715d52c04b2b0e0c1512a269e973aaf92f, coordinator note c-release-f071-f072-refill-f073-f074.md; coordinator commit 89e220ca0cdf397f0cf3d0774f4f62272366b84f was not fetchable",
+            "uncertainty": "exact coordinator queue blob 0730b692bebe23bbbf7ef80e77fe645f1122ce93 was unavailable; reconstruction follows the coordinator intended refill titles and dependencies"
+          }
+        }
+      ]
     }
   ],
   "decisions": [
