@@ -94,7 +94,13 @@ Promoted `docs/tools/queue-summary.mjs` is a read-only support tool. It prints a
 node docs/tools/queue-summary.mjs --self-test
 node docs/tools/queue-summary.mjs --queue coordination/queue.json
 node docs/tools/queue-summary.mjs --queue coordination/queue.json --as-of 2026-12-25T00:00:00Z
+node docs/tools/queue-summary.mjs --queue coordination/queue.json --token-totals
+node docs/tools/queue-summary.mjs --queue coordination/queue.json --as-of 2026-12-25T00:00:00Z --since 2026-12-24T00:00:00Z --window-token-totals
 ```
+
+`--token-totals` adds all-time sums of recorded token snapshots. `--as-of` and `--since` do not filter those all-time totals. `--window-token-totals` requires both `--as-of` and `--since` and adds sums for records timestamped within that inclusive window. Without the window flag, default output and all-time `--token-totals` stay unchanged. In both kinds of totals, an unmeasured value is unknown, not zero, and a sum with nothing measured is `null`.
+
+Window snapshots are selected by when they were recorded. They are not whole sessions, billed cost, quota or exact consumption during a wall-clock window.
 
 The live queue may be larger than 1 MiB. Do not shrink it to make the summary work. See [docs/queue-summary.md](queue-summary.md).
 
