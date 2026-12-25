@@ -38813,14 +38813,8 @@
         "Do not change src/graph.mjs, docs/context.md, docs/usage.md, README.md, docs/operator-quickstart.md, coordination/WORKER.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work, promotion_ready F-105 usage.md work, promotion_ready F-106 context.md work, review_ready F-107 README.md work, or review_ready F-108 operator-quickstart work.",
         "Freeze a temporary synthetic fixture comparing baseline and candidate on short lines, a late marker after column 1000, an early marker, and the default prefix behavior. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T04:17:42Z",
-        "heartbeat_at": "2026-12-25T04:17:42Z",
-        "base_sha": "f91ebe3b88b169f8e8dddcdb98fd04750095e322"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -38924,7 +38918,116 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T04:19:51Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T04:17:42Z",
+            "heartbeat_at": "2026-12-25T04:19:51Z",
+            "base_sha": "f91ebe3b88b169f8e8dddcdb98fd04750095e322"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "claude/f-109-read-column-window-8ed0",
+            "base_sha": "c8b1b727c83b544ab5384d85b5a0676d96bf8219",
+            "head_sha": "e959820684e7848585fe33881485a927df4fbc83",
+            "changed_paths": [
+              "src/context.mjs"
+            ]
+          },
+          "summary": "Independent review approves F-109. Candidate e959820 changes only src/context.mjs versus claim parent 7ca1794. Without column, baseline and candidate readRange output is identical for short lines, long-line default prefixes, start/count bounds, digest, byte cap, and a surrogate at the 1000-unit boundary. Default late-line reads still omit TAILMARK after column 1000. With 1-based column 1501, the candidate returns a 1000-unit UTF-16 window containing TAILMARK, textStart 708, columnOffset 792, units utf16-code-units. Early marker, short line, past-end last window, last column, surrogate-edge columns, U+0130 UTF-16 column, and contextOperation column handling matched the acceptance. Line text stays bounded. CLI --column is not exposed because src/context-cli.mjs is outside allowed paths. Claude plan-only inspection recommended approve after reading the candidate; independent R checks ran the fixture and node --test. node --test 26/26. Context-relevance fixture self-test 14/14. Not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Candidate commit versus claim parent changes only src/context.mjs. Current origin/main still has context.mjs blob fb2e5f7, matching the candidate base. Protected graph, docs, README, quickstart, and WORKER paths match the attempt base. Default readRange JSON for late.txt was 1183 bytes and omitted TAILMARK; column 1501 JSON was 1278 bytes and included TAILMARK."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent fixture compared current origin/main context.mjs to the candidate on short lines, early marker, late marker after column 1000, default prefix, start/count, digest, 16000-byte cap, and surrogate edges. 51 of 52 fixture assertions passed; the remaining assertion used the wrong expected totalLines because a trailing newline yields 2 lines, matching baseline. Surrogate-edge columns stayed inside the window without splitting pairs. contextOperation default output matched baseline; column 1501 included TAILMARK; column 0 and -1 were rejected."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "src/context-cli.mjs and extensions/context.ts were outside allowed paths, so --column is not exposed there. Candidate tree is behind current main for later docs promotions; later integration must apply only src/context.mjs. Claude could not run node commands. F-062 remains blocked. F-002 claim was not stolen. F-110 and F-111 were not claimed or reviewed."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status 7ca1794..e959820",
+              "expected": "only src/context.mjs",
+              "observed": "M src/context.mjs"
+            },
+            {
+              "command": "independent baseline vs candidate readRange fixture on current origin/main context.mjs",
+              "expected": "default identical; baseline omits late marker; candidate column window includes it with UTF-16 offsets; short lines, early marker, digest, bounds, byte cap preserved",
+              "observed": "51/52 checks passed; remaining assertion was a fixture totalLines mismatch; late default 1183 bytes without TAILMARK; column window 1278 bytes with TAILMARK, textStart 708, columnOffset 792"
+            },
+            {
+              "command": "contextOperation read probe",
+              "expected": "default identical; column retrieves late marker; invalid column rejected",
+              "observed": "default identical; column included TAILMARK; column 0 and -1 rejected"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-109 inspection",
+              "expected": "Claude reviews local candidate without git network",
+              "observed": "Claude recommended approve after reading the candidate; node commands required approval and were not counted as a candidate defect"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail"
+            },
+            {
+              "command": "node docs/tools/context-relevance-fixture.mjs --self-test",
+              "expected": "14 checks passed",
+              "observed": "14 checks passed"
+            }
+          ],
+          "missing_evidence": [
+            "Claude could not run the fixture or node --test because node commands required approval.",
+            "CLI --column is not part of this candidate.",
+            "Quota not measured."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude plan-only inspection used first-party claude.ai. Token usage and quota coverage were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": null,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+            "harness_version": null,
+            "model": "sonnet",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, plan-only",
+            "effort": null,
+            "contribution": "independent F-109 context readRange column-window review",
+            "evidence_source": "pinned candidate e959820, current origin/main baseline readRange fixture, Claude local inspection, and node --test",
+            "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+          },
+          "limitations": [
+            "Code candidate; not promoted.",
+            "CLI and extension column exposure is out of allowed paths.",
+            "Does not review or release F-062.",
+            "Does not overlap claimed F-002 web work.",
+            "Does not claim or review F-110 or F-111."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-25T04:07:53Z",
@@ -38982,6 +39085,26 @@
             "effort": null,
             "contribution": "atomic F-109 review claim",
             "evidence_source": "fresh origin/main f91ebe3b88b169f8e8dddcdb98fd04750095e322",
+            "uncertainty": null
+          }
+        },
+        {
+          "date": "2026-12-25T04:19:51Z",
+          "reason": "Record F-109 independent review approval of candidate e959820684e7848585fe33881485a927df4fbc83. Leave F-062 blocked. Do not steal F-002. Do not claim or review F-110 or F-111.",
+          "reviewed_head": "e959820684e7848585fe33881485a927df4fbc83",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-109 review record",
+            "evidence_source": "fresh origin/main a0669c5b630b152f5cd2d4793f63820474b58a7c",
             "uncertainty": null
           }
         }
