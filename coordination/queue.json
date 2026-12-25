@@ -27369,8 +27369,87 @@
         "Update docs/queue-audit.md to document the fail-closed timestamp rule. Do not change queue-summary.mjs, task-packet.mjs, poll.mjs, README.md, docs/usage.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work.",
         "Freeze synthetic checks for invalid claimed_at, invalid heartbeat_at, valid timestamps, and no queue mutation. Run the documented audit commands against current origin/main and node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "claimed",
-      "attempts": [],
+      "status": "submitted",
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T02:50:49Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T02:50:16Z",
+            "heartbeat_at": "2026-12-25T02:50:49Z",
+            "base_sha": "c6c417fd4f4aa6f70c959462df2f0361fa941434"
+          },
+          "candidate": {
+            "branch": "cursor/f-089-queue-audit-timestamps-8ed0",
+            "base_sha": "c6c417fd4f4aa6f70c959462df2f0361fa941434",
+            "head_sha": "f8dfe1766dbb8144ba7023dd6f96ddb413bf214e",
+            "changed_paths": [
+              "docs/tools/queue-audit.mjs",
+              "docs/queue-audit.md"
+            ]
+          },
+          "summary": "Queue-audit now reports invalid_claim_timestamp as an error when an active claim has a missing or invalid claimed_at or heartbeat_at. Stale-heartbeat remains a warning that does not authorize reassignment. Claude poll dispatch could not claim because git fetch required approval; implementation completed on the laptop I worker after that failed handoff.",
+          "commands": [
+            {
+              "command": "FACTORY_WORKER_BACKEND=claude FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/poll.mjs I",
+              "expected": "dispatch F-089",
+              "observed": "Claude reported git fetch approval refusal; no claim; poll stopped"
+            },
+            {
+              "command": "node docs/tools/queue-audit.mjs --self-test",
+              "expected": "timestamp fail-closed self-test succeeds",
+              "observed": "19 checks passed"
+            },
+            {
+              "command": "node docs/tools/queue-audit.mjs --queue <current origin/main queue>",
+              "expected": "read-only live audit",
+              "observed": "1544861 bytes; 0 errors; claim_action and promotion_decision null; queue hash unchanged"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Claude dispatch did not complete the claim or implementation.",
+            "Quota not measured."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude dispatch ran but counters were not exposed. Cursor worker counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 240000,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+            "effort": null,
+            "contribution": "F-089 queue-audit fail-closed claim timestamps",
+            "evidence_source": "claim base c6c417f, candidate f8dfe17, self-test, and node --test",
+            "uncertainty": "Claude dispatch token usage not exposed"
+          },
+          "limitations": [
+            "Audit support tool only.",
+            "Not promoted."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -27429,15 +27508,29 @@
             "evidence_source": "fresh origin/main c6c417fd4f4aa6f70c959462df2f0361fa941434",
             "uncertainty": null
           }
+        },
+        {
+          "date": "2026-12-25T02:50:49Z",
+          "reason": "Submit F-089 at f8dfe1766dbb8144ba7023dd6f96ddb413bf214e. Diff limited to docs/tools/queue-audit.mjs and docs/queue-audit.md. Independent review required. No promotion.",
+          "reviewed_head": "f8dfe1766dbb8144ba7023dd6f96ddb413bf214e",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+            "effort": null,
+            "contribution": "F-089 submission after laptop implementation",
+            "evidence_source": "fresh origin/main d41dd67cd420fbbe478fa5990320c6b6578de9d6",
+            "uncertainty": null
+          }
         }
       ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T02:50:16Z",
-        "heartbeat_at": "2026-12-25T02:50:16Z",
-        "base_sha": "c6c417fd4f4aa6f70c959462df2f0361fa941434"
-      }
+      "claim": null
     },
     {
       "id": "F-090",
