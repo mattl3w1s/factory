@@ -11873,7 +11873,7 @@
       "priority": 40,
       "title": "Read-only design of fail-closed authorized inject against authorized service-scope labels",
       "kind": "report",
-      "status": "claimed",
+      "status": "submitted",
       "depends_on": [
         "F-042"
       ],
@@ -11886,7 +11886,76 @@
         "Run node --test only as baseline observation.",
         "Record sanitized findings, missing evidence and provenance in the allowed report path only."
       ],
-      "attempts": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T00:18:43Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T00:18:18Z",
+            "heartbeat_at": "2026-12-25T00:18:43Z",
+            "base_sha": "91c0508c8a4fdda4f4fc465b9c0a25cfdf5bd962"
+          },
+          "candidate": {
+            "branch": "cursor/f-044-fail-closed-inject-design-8ed0",
+            "base_sha": "91c0508c8a4fdda4f4fc465b9c0a25cfdf5bd962",
+            "head_sha": "215dfb342e0b61203dbb07c053d1d137c189c439",
+            "changed_paths": [
+              "docs/agent-evidence/F-044.md"
+            ]
+          },
+          "summary": "Read-only fail-closed authorized inject design on pin 91c0508. Promoted inject still does not consult service-scope labels. Published scope01 remains pending and synthetic-only, not a service grant. Design requires authorized inject to fail closed unless a pinned authorized label matches the recipient and purpose. No transport change. No secrets.",
+          "commands": [
+            {
+              "command": "inspect pin inject, scopes, registry, and envelopes",
+              "expected": "record current fail-open scope gap without treating pending scope as a grant",
+              "observed": "inject blob 691abe19 does not read scopes; scope01 pending synthetic-only; registry eb10a2d verified; envelopes absent"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "No authorized service-scope label.",
+            "Fail-closed scope gate is designed, not implemented.",
+            "No real sender enrollment or published envelope."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No model inference ran. Cursor worker counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 25862,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-044 read-only design of fail-closed authorized inject against authorized service-scope labels",
+            "evidence_source": "pinned origin/main 91c0508c, promoted inject and scope metadata, and node --test",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Pending scope is not a service grant.",
+            "Design only; transport was not changed."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -11909,13 +11978,7 @@
           }
         }
       ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T00:18:18Z",
-        "heartbeat_at": "2026-12-25T00:18:18Z",
-        "base_sha": "91c0508c8a4fdda4f4fc465b9c0a25cfdf5bd962"
-      }
+      "claim": null
     },
     {
       "id": "F-045",
