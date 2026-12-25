@@ -19620,7 +19620,7 @@
         "Do not document unpromoted F-064 queue-audit as present on main. Do not change poll.mjs, queue.json, runtime, web, or protected paths. Allowed path is docs/operator-quickstart.md only.",
         "Verify the documented poll commands against current origin/main. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "reviewing",
+      "status": "reviewed",
       "attempts": [
         {
           "attempt": 1,
@@ -19695,7 +19695,105 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T01:58:56Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T01:58:26Z",
+            "heartbeat_at": "2026-12-25T01:58:56Z",
+            "base_sha": "503f7910abc69e7c4a303788511f4bfcc7e8fd68"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-067-quickstart-poll-large-queue-8ed0",
+            "base_sha": "7670f08713a6a2aabd21cb67ade40d7af91ee1fb",
+            "head_sha": "726ed6308d19b821b03218e9efdf58aa984f2dcc",
+            "changed_paths": [
+              "docs/operator-quickstart.md"
+            ]
+          },
+          "summary": "Independent review approves F-067. Candidate changes only docs/operator-quickstart.md. The quickstart documents that promoted poll.mjs on origin/main can read queue.json larger than 1 MiB, tells operators not to shrink the queue, and keeps the idle no-inference note. F-064 is not documented as on main. Documented poll self-test passed. Current origin/main queue is 1140264 bytes and promoted poll read it; idle I poll returned without inference. poll.mjs unchanged. node --test 26/26. Not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Diff is only the allowed docs/operator-quickstart.md. Candidate poll.mjs blob 9fec3c1 matches current origin/main. Quickstart does not mention queue-audit or F-064."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent checks on current main: poll --self-test 7 checks; queue.json 1140264 bytes; FACTORY_WORKER_ID=I-idle-f067r poll.mjs I printed No eligible work; no inference invoked. Completeness command without --as-of remains documented."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Docs-only; not promoted. F-062 remains blocked. Claimed F-002 web work was not overlapped."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status 7670f08..726ed63",
+              "expected": "only docs/operator-quickstart.md",
+              "observed": "M docs/operator-quickstart.md"
+            },
+            {
+              "command": "inspect candidate operator-quickstart.md",
+              "expected": "documents large-queue poll read and idle no-inference; does not document F-064 as on main",
+              "observed": "large-queue read and idle note present; no queue-audit or F-064 mention"
+            },
+            {
+              "command": "node coordination/poll.mjs --self-test",
+              "expected": "documented selector command succeeds",
+              "observed": "7 checks passed"
+            },
+            {
+              "command": "FACTORY_WORKER_ID=I-idle-f067r node coordination/poll.mjs I on current main",
+              "expected": "promoted poll reads queue larger than 1 MiB and idle returns without inference",
+              "observed": "queue 1140264 bytes; No eligible work; no inference invoked."
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No model inference ran. Cursor session counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 30000,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "independent F-067 operator quickstart poll large-queue review",
+            "evidence_source": "pinned candidate quickstart, current origin/main poll.mjs and queue.json, and node --test",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Docs-only; not promoted.",
+            "Does not change poll.mjs, queue.json, runtime, web, or protected paths.",
+            "Does not review or release F-062."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-25T01:54:08Z",
@@ -19756,14 +19854,7 @@
             "uncertainty": "exact coordinator queue blob 031e7f45d7c7881a1031dd9400e37c60d5ffdc71 was unavailable; reconstruction follows the coordinator intended status changes"
           }
         }
-      ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T01:58:26Z",
-        "heartbeat_at": "2026-12-25T01:58:26Z",
-        "base_sha": "503f7910abc69e7c4a303788511f4bfcc7e8fd68"
-      }
+      ]
     },
     {
       "id": "F-068",
