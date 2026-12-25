@@ -48871,7 +48871,7 @@
         "Run direct path and symlink path --summary in isolated fixture and compare output and exit status, verify invalid --case fails nonzero with no JSON via both, import-only does not run CLI, run missing-pin deterministic probe and --self-test, compare frozen deck report ignoring only checkout provenance; demonstrate baseline symlink no-op vs candidate corrected. Run preserved node --test and F-088 self-test; independent R check all required cases before eligible promotion. No model calls."
       ],
       "kind": "code",
-      "status": "promoting",
+      "status": "promoted",
       "attempts": [
         {
           "attempt": 1,
@@ -49208,14 +49208,117 @@
             "evidence_source": "fresh origin/main 4c4520d5b293bdc2b9f3da9f43e9da1d43c98a1c",
             "uncertainty": null
           }
+        },
+        {
+          "date": "2026-12-25T08:10:33Z",
+          "reason": "Independently promoted F-132 candidate d1bb82452846902d67e72ce552bf05efb278db4a as 67f7c866170fba4055d3200fe1f9d976fee676f1. Path limited to docs/tools/context-relevance-deck.mjs. Partial usage snapshot kept; cost and quota remain null. Leave F-133 submitted. Leave F-062, F-123, and F-124 blocked. Do not steal F-002. C must confirm before complete.",
+          "reviewed_head": "d1bb82452846902d67e72ce552bf05efb278db4a",
+          "integrated_sha": "67f7c866170fba4055d3200fe1f9d976fee676f1",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-132 promotion queue record",
+            "evidence_source": "fresh origin/main 67f7c866170fba4055d3200fe1f9d976fee676f1",
+            "uncertainty": null
+          }
         }
       ],
-      "claim": {
-        "role": "R",
+      "claim": null,
+      "promotion": {
+        "promoted_at": "2026-12-25T08:10:33Z",
         "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T08:09:44Z",
-        "heartbeat_at": "2026-12-25T08:09:44Z",
-        "base_sha": "4c4520d5b293bdc2b9f3da9f43e9da1d43c98a1c"
+        "role": "R",
+        "claim": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "claimed_at": "2026-12-25T08:09:44Z",
+          "heartbeat_at": "2026-12-25T08:10:33Z",
+          "base_sha": "4c4520d5b293bdc2b9f3da9f43e9da1d43c98a1c"
+        },
+        "reviewed_head": "d1bb82452846902d67e72ce552bf05efb278db4a",
+        "reviewed_base": "5522b54ab5b409d8570690c24f44ddfd45371590",
+        "integration_base": "f52d0c0b224d29604f167c152ce6b8229df04ea2",
+        "integrated_sha": "67f7c866170fba4055d3200fe1f9d976fee676f1",
+        "paths": [
+          "docs/tools/context-relevance-deck.mjs"
+        ],
+        "commands": [
+          {
+            "command": "apply reviewed F-132 docs/tools/context-relevance-deck.mjs from d1bb824 onto fresh main f52d0c0",
+            "expected": "only docs/tools/context-relevance-deck.mjs; reviewed blob identical",
+            "observed": "67f7c86; deck only; blob 82cf42d; current main parent blob matched candidate parent 5ff7b4a"
+          },
+          {
+            "command": "independent symlink and missing-pin promotion fixture",
+            "expected": "direct and symlink --summary run; invalid case fails closed; import-only does not run CLI; missing pin fails closed",
+            "observed": "11/11 before and after push"
+          },
+          {
+            "command": "node docs/tools/context-relevance-fixture.mjs --self-test",
+            "expected": "14 checks passed",
+            "observed": "14 checks passed"
+          },
+          {
+            "command": "node docs/tools/context-relevance-deck.mjs --self-test",
+            "expected": "self-test passes",
+            "observed": "39 checks passed"
+          },
+          {
+            "command": "mise exec -- node --test",
+            "expected": "baseline",
+            "observed": "26 pass, 0 fail before and after push"
+          },
+          {
+            "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... F-132 integration inspection",
+            "expected": "Claude inspects integration without git network",
+            "observed": "Claude recommended ready after reading staged deck; node commands were not run by Claude"
+          },
+          {
+            "command": "git push origin HEAD:main (non-force)",
+            "expected": "fast-forward",
+            "observed": "f52d0c0..67f7c86"
+          }
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "subscription_coverage": null,
+          "explanation": "Claude plan-only inspection used first-party claude.ai. Token usage, cost, and quota coverage were not exposed. F-132 attempt usage remains the recorded partial snapshot; cost and quota remain null. Unknown is null, not zero."
+        },
+        "elapsed_ms": null,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+          "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+          "harness_version": null,
+          "model": "sonnet",
+          "provider": "claude.ai",
+          "model_version": null,
+          "routing": "official Claude Code first-party subscription, plan-only",
+          "effort": null,
+          "contribution": "independent F-132 integration verification and non-force promotion of docs/tools/context-relevance-deck.mjs only",
+          "evidence_source": "fresh main integration worktree, pinned reviewed candidate d1bb824, post-push origin/main checks",
+          "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+        },
+        "limitations": [
+          "Code promotion; C must confirm the integrated SHA before complete.",
+          "F-132 attempt usage remains a partial snapshot; cost and quota remain null.",
+          "F-062, F-123, and F-124 remain blocked.",
+          "F-002 claim was not stolen.",
+          "F-133 was left submitted and was not reviewed or promoted."
+        ]
       }
     },
     {
