@@ -42,20 +42,20 @@ Prompts and relevant file sets were committed before any measurement code existe
 
 ## Observed results
 
-Measured with Node 24.11.0 on current `src/graph.mjs` blob `eb62723f5cbdc3f8a03f6481f445164d1dc73bd8` against pinned blob `5b2c1de461ba91e461acd9b5951f43bec8cba6c2`. These are proposed observations about this deck only.
+Measured with Node 24.11.0 on current `src/graph.mjs` blob `4eaa2348d9a9724ccaee19549124c5cb0005d2f5` against pinned blob `5b2c1de461ba91e461acd9b5951f43bec8cba6c2`. These are proposed observations about this deck only.
 
 | Variant | Macro recall (10 cases) | Macro precision (cases) | Irrelevant files | Files selected | Bytes |
 |---|---|---|---|---|---|
 | `unrestricted` | 1.000 | 0.057 (12) | 362 | 384 | 16836 |
 | `graph@pinned` | 0.367 | 0.611 (6) | 14 | 22 | 949 |
 | `focused@pinned` | 0.433 | 0.694 (6) | 5 | 15 | 698 |
-| `graph@current` | 0.667 | 0.693 (9) | 17 | 31 | 1383 |
+| `graph@current` | 0.667 | 0.785 (9) | 7 | 21 | 947 |
 | `focused@current` | 0.833 | 0.778 (9) | 7 | 25 | 1161 |
 
-- Compound matching recovered `generic-terms`, `compound-camel`, `acronym` and `compound-snake`, which the pinned graph missed entirely. It added a few irrelevant files (3 for `graph`, 2 for `focused`).
+- Compound matching recovered `generic-terms`, `compound-camel`, `acronym` and `compound-snake`, which the pinned graph missed entirely. Outside `exact-path`, the current revision selects a few more irrelevant files than the pinned one (3 more for `graph`, 2 more for `focused`).
 - Both revisions miss `vocabulary-gap`, and neighbor expansion cannot reach it from an empty selection.
 - Both revisions select nothing for the two negative cases.
-- In `exact-path`, `graph` fills all 12 slots with 10 irrelevant files at both revisions, because words such as `src` and `mjs` from the named path match many files. `focused` selects 3.
+- In `exact-path`, pinned `graph` fills all 12 slots with 10 irrelevant files, because words such as `src` and `mjs` from the named path match many files. Current `graph` selects only `src/ingest/parseManifest.mjs` and `src/ingest/schemaRules.mjs`, with recall 1 and precision 1. `focused` selects 3 files at both revisions.
 - The two-hop chains are incomplete at the start in both revisions: `focused` finds 2 of 3 files and needs one round.
 
 ## Limits
