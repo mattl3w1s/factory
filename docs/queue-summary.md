@@ -6,11 +6,12 @@ This is a documentation/support utility, not the Factory runtime CLI.
 ## Usage
 
 ```sh
-node docs/tools/queue-summary.mjs --queue coordination/queue.json
+node docs/tools/queue-summary.mjs --queue coordination/queue.json --as-of 2026-12-25T00:00:00Z
+node docs/tools/queue-summary.mjs --queue coordination/queue.json --as-of 2026-12-25T00:00:00Z --since 2026-12-24T00:00:00Z
 node docs/tools/queue-summary.mjs --self-test
 ```
 
-The utility reads a local queue JSON file and prints a bounded sanitized summary. It makes no model calls, network calls, or file mutations.
+The utility reads a local queue JSON file and prints a bounded sanitized summary. It makes no model calls, network calls, or file mutations. Delivery metrics require an explicit UTC `--as-of`. Optional `--since` starts the interval.
 
 ## Completeness rules
 
@@ -37,6 +38,31 @@ Attempts, reviews, and promotions use separate denominators. History is preserve
 6. Empty queue emits zero counts and empty task lists.
 7. Output omits raw prompts, commands, private paths, and raw usage explanations.
 8. Existing `node --test` still passes; Factory tests are unmodified.
+
+## Delivery metrics
+
+When `--as-of` is present, the summary also reports:
+
+- completed report counts versus independently promoted code counts
+- submission, review, and promotion counts inside the UTC window
+- known latency denominators and medians for submitted-to-reviewed matching candidate SHA, reviewed-to-integrated, and integration-to-C-completion where evidence exists
+- claim age and last recorded heartbeat age from `--as-of`, without assuming activity or authorizing reassignment
+
+Unknown timestamps are omitted from latency. Invalid or out-of-order timestamps are flagged. Median uses known latencies only.
+
+## Frozen F-051 synthetic checks
+
+1. Empty queue emits zero delivery counts.
+2. Missing timestamps are omitted from latency denominators.
+3. Invalid timestamps are flagged and omitted.
+4. Out-of-order timestamps are flagged and omitted.
+5. Multiple attempt or review revisions match on candidate SHA.
+6. Unmatched review SHA is flagged and omitted from submitted-to-reviewed latency.
+7. A present claim reports age and last heartbeat without authorizing reassignment.
+8. `--since` excludes earlier events from window counts.
+9. Known-zero usage remains known under the F-029 completeness rules.
+10. Output omits raw prompts, commands, private paths, and raw usage explanations.
+11. Existing F-029 self-test checks still pass.
 
 ## Out of scope
 

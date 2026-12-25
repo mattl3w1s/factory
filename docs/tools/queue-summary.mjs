@@ -59,7 +59,168 @@ function addRecord(bucket, kind, rec) {
   if (evidencePresent(kind, rec)) bucket.evidence_present++;
 }
 
-export function summarizeQueue(queue) {
+const VALID_STATUS = new Set([
+  'blocked', 'ready', 'claimed', 'submitted', 'review_ready', 'reviewing',
+  'reviewed', 'promotion_ready', 'promoting', 'promoted', 'complete', 'awaiting_approval'
+]);
+
+export function parseUtc(value) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z$/.test(value)) return null;
+  const ms = Date.parse(value);
+  return Number.isFinite(ms) ? ms : null;
+}
+
+function inWindow(ms, sinceMs, asOfMs) {
+  if (ms == null) return false;
+  if (ms > asOfMs) return false;
+  if (sinceMs != null && ms < sinceMs) return false;
+  return true;
+}
+
+function median(values) {
+  if (!values.length) return null;
+  const sorted = [...values].sort((a, b) => a - b);
+  const mid = Math.floor(sorted.length / 2);
+  return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+}
+
+function latestHistoryDate(task, pred) {
+  const rows = Array.isArray(task.history) ? task.history : [];
+  for (let i = rows.length - 1; i >= 0; i--) {
+    if (pred(rows[i])) return rows[i] && rows[i].date;
+  }
+  return null;
+}
+
+export function summarizeDelivery(queue, { asOf, since } = {}) {
+  const asOfMs = parseUtc(asOf);
+  if (asOfMs == null) throw new Error('Invalid --as-of.');
+  const sinceMs = since == null ? null : parseUtc(since);
+  if (since != null && sinceMs == null) throw new Error('Invalid --since.');
+  const tasks = Array.isArray(queue?.tasks) ? queue.tasks : [];
+  const flags = [];
+  let invalid_entries = 0;
+  let completed_reports = 0;
+  let promoted_code = 0;
+  let submissions = 0;
+  let reviews = 0;
+  let promotions = 0;
+  const submittedToReviewed = [];
+  const reviewedToIntegrated = [];
+  const integratedToComplete = [];
+  const claims = [];
+
+  for (const task of tasks) {
+    if (!task || typeof task !== 'object') {
+      invalid_entries++;
+      continue;
+    }
+    const idOk = typeof task.id === 'string' && /^[A-Za-z0-9._-]{1,64}$/.test(task.id);
+    const statusOk = typeof task.status === 'string' && VALID_STATUS.has(task.status);
+    if (!idOk || !statusOk) {
+      invalid_entries++;
+      flags.push('invalid_task_entry');
+      continue;
+    }
+    if (task.status === 'complete' && task.kind === 'report') completed_reports++;
+    if (task.status === 'complete' && task.kind === 'code' && task.promotion && task.promotion.integrated_sha) promoted_code++;
+
+    for (const rec of task.attempts || []) {
+      const ms = parseUtc(rec && rec.submitted_at);
+      if (rec && rec.submitted_at != null && ms == null) flags.push(task.id + ':invalid_submitted_at');
+      if (inWindow(ms, sinceMs, asOfMs)) submissions++;
+    }
+    for (const rec of task.reviews || []) {
+      const ms = parseUtc(rec && rec.reviewed_at);
+      if (rec && rec.reviewed_at != null && ms == null) flags.push(task.id + ':invalid_reviewed_at');
+      if (inWindow(ms, sinceMs, asOfMs)) reviews++;
+    }
+    if (task.promotion) {
+      const ms = parseUtc(task.promotion.promoted_at);
+      if (task.promotion.promoted_at != null && ms == null) flags.push(task.id + ':invalid_promoted_at');
+      if (inWindow(ms, sinceMs, asOfMs)) promotions++;
+    }
+
+    const attempts = Array.isArray(task.attempts) ? task.attempts : [];
+    const reviewRows = Array.isArray(task.reviews) ? task.reviews : [];
+    for (const review of reviewRows) {
+      const head = review && review.candidate && review.candidate.head_sha;
+      const reviewedMs = parseUtc(review && review.reviewed_at);
+      if (!head || reviewedMs == null) {
+        if (review && review.reviewed_at != null && reviewedMs == null) flags.push(task.id + ':invalid_reviewed_at');
+        continue;
+      }
+      const match = [...attempts].reverse().find(a => a && a.candidate && a.candidate.head_sha === head);
+      if (!match) {
+        flags.push(task.id + ':unmatched_review_sha');
+        continue;
+      }
+      const submittedMs = parseUtc(match.submitted_at);
+      if (submittedMs == null) continue;
+      if (reviewedMs < submittedMs) {
+        flags.push(task.id + ':out_of_order_review');
+        continue;
+      }
+      if (inWindow(reviewedMs, sinceMs, asOfMs)) submittedToReviewed.push(reviewedMs - submittedMs);
+    }
+
+    if (task.promotion && task.promotion.reviewed_head) {
+      const review = [...reviewRows].reverse().find(r => r && r.candidate && r.candidate.head_sha === task.promotion.reviewed_head);
+      const reviewedMs = parseUtc(review && review.reviewed_at);
+      const promotedMs = parseUtc(task.promotion.promoted_at);
+      if (reviewedMs != null && promotedMs != null) {
+        if (promotedMs < reviewedMs) flags.push(task.id + ':out_of_order_promotion');
+        else if (inWindow(promotedMs, sinceMs, asOfMs)) reviewedToIntegrated.push(promotedMs - reviewedMs);
+      }
+    }
+
+    if (task.status === 'complete') {
+      const completeDate = latestHistoryDate(task, row => row && typeof row.reason === 'string' && /^(Accept|Complete)/.test(row.reason));
+      const completeMs = parseUtc(completeDate);
+      const startMs = task.promotion ? parseUtc(task.promotion.promoted_at) : parseUtc((reviewRows.at(-1) || {}).reviewed_at);
+      if (completeDate != null && completeMs == null) flags.push(task.id + ':invalid_complete_at');
+      if (startMs != null && completeMs != null) {
+        if (completeMs < startMs) flags.push(task.id + ':out_of_order_complete');
+        else if (inWindow(completeMs, sinceMs, asOfMs)) integratedToComplete.push(completeMs - startMs);
+      }
+    }
+
+    if (task.claim && typeof task.claim === 'object') {
+      const claimedMs = parseUtc(task.claim.claimed_at);
+      const heartbeatMs = parseUtc(task.claim.heartbeat_at);
+      if (task.claim.claimed_at != null && claimedMs == null) flags.push(task.id + ':invalid_claimed_at');
+      if (task.claim.heartbeat_at != null && heartbeatMs == null) flags.push(task.id + ':invalid_heartbeat_at');
+      claims.push({
+        task_id: task.id,
+        claim_age_ms: claimedMs == null ? null : Math.max(0, asOfMs - claimedMs),
+        heartbeat_age_ms: heartbeatMs == null ? null : Math.max(0, asOfMs - heartbeatMs)
+      });
+    }
+  }
+
+  return {
+    as_of: asOf,
+    since: since || null,
+    completed_reports,
+    promoted_code,
+    submissions,
+    reviews,
+    promotions,
+    submitted_to_reviewed: { known: submittedToReviewed.length, median_ms: median(submittedToReviewed) },
+    reviewed_to_integrated: { known: reviewedToIntegrated.length, median_ms: median(reviewedToIntegrated) },
+    integrated_to_complete: { known: integratedToComplete.length, median_ms: median(integratedToComplete) },
+    claims,
+    invalid_entries,
+    flags: [...new Set(flags)].slice(0, 50),
+    notes: [
+      'unknown timestamps are omitted from latency',
+      'claim age does not authorize reassignment',
+      'delivery counts are not quota or charges'
+    ]
+  };
+}
+
+export function summarizeQueue(queue, options = {}) {
   const tasks = Array.isArray(queue?.tasks) ? queue.tasks : [];
   const status_counts = {};
   const task_ids = [];
@@ -76,7 +237,7 @@ export function summarizeQueue(queue) {
     for (const rec of task.reviews || []) addRecord(reviews, 'review', rec);
     if (task.promotion) addRecord(promotions, 'promotion', task.promotion);
   }
-  return {
+  const summary = {
     task_count: task_ids.length,
     status_counts,
     task_ids,
@@ -90,6 +251,8 @@ export function summarizeQueue(queue) {
       'quota remains unknown unless subscription_coverage is a valid number'
     ]
   };
+  if (options.asOf) summary.delivery = summarizeDelivery(queue, options);
+  return summary;
 }
 
 function selfTest() {
@@ -168,13 +331,121 @@ function selfTest() {
   assert.equal(text.includes('secret-command'), false);
   assert.equal(text.includes('/Users/secret'), false);
   assert.equal(text.includes('private explanation'), false);
+  deliverySelfTest();
   console.log('queue-summary self-test: 8 checks passed');
+  console.log('queue-summary delivery self-test: 11 checks passed');
+}
+
+function deliverySelfTest() {
+  const empty = summarizeDelivery({ tasks: [] }, { asOf: '2026-12-25T00:00:00Z' });
+  assert.equal(empty.completed_reports, 0);
+  assert.equal(empty.submitted_to_reviewed.known, 0);
+  assert.equal(empty.submitted_to_reviewed.median_ms, null);
+
+  const missing = summarizeDelivery({
+    tasks: [{
+      id: 'T-miss', status: 'reviewed', kind: 'report',
+      attempts: [{ candidate: { head_sha: 'aaa' } }],
+      reviews: [{ candidate: { head_sha: 'aaa' }, reviewed_at: '2026-12-25T00:10:00Z' }]
+    }]
+  }, { asOf: '2026-12-25T01:00:00Z' });
+  assert.equal(missing.submitted_to_reviewed.known, 0);
+
+  const invalid = summarizeDelivery({
+    tasks: [{
+      id: 'T-bad', status: 'reviewed', kind: 'report',
+      attempts: [{ submitted_at: 'yesterday', candidate: { head_sha: 'aaa' } }],
+      reviews: [{ reviewed_at: '2026-12-25T00:10:00Z', candidate: { head_sha: 'aaa' } }]
+    }]
+  }, { asOf: '2026-12-25T01:00:00Z' });
+  assert.ok(invalid.flags.includes('T-bad:invalid_submitted_at'));
+  assert.equal(invalid.submitted_to_reviewed.known, 0);
+
+  const order = summarizeDelivery({
+    tasks: [{
+      id: 'T-ord', status: 'reviewed', kind: 'report',
+      attempts: [{ submitted_at: '2026-12-25T00:20:00Z', candidate: { head_sha: 'aaa' } }],
+      reviews: [{ reviewed_at: '2026-12-25T00:10:00Z', candidate: { head_sha: 'aaa' } }]
+    }]
+  }, { asOf: '2026-12-25T01:00:00Z' });
+  assert.ok(order.flags.includes('T-ord:out_of_order_review'));
+  assert.equal(order.submitted_to_reviewed.known, 0);
+
+  const revisions = summarizeDelivery({
+    tasks: [{
+      id: 'T-rev', status: 'reviewed', kind: 'report',
+      attempts: [
+        { submitted_at: '2026-12-25T00:01:00Z', candidate: { head_sha: 'old' } },
+        { submitted_at: '2026-12-25T00:05:00Z', candidate: { head_sha: 'new' } }
+      ],
+      reviews: [
+        { reviewed_at: '2026-12-25T00:02:00Z', candidate: { head_sha: 'old' } },
+        { reviewed_at: '2026-12-25T00:09:00Z', candidate: { head_sha: 'new' } }
+      ]
+    }]
+  }, { asOf: '2026-12-25T01:00:00Z' });
+  assert.equal(revisions.submitted_to_reviewed.known, 2);
+  assert.equal(revisions.submitted_to_reviewed.median_ms, 150000);
+
+  const unmatched = summarizeDelivery({
+    tasks: [{
+      id: 'T-sha', status: 'reviewed', kind: 'report',
+      attempts: [{ submitted_at: '2026-12-25T00:01:00Z', candidate: { head_sha: 'aaa' } }],
+      reviews: [{ reviewed_at: '2026-12-25T00:10:00Z', candidate: { head_sha: 'bbb' } }]
+    }]
+  }, { asOf: '2026-12-25T01:00:00Z' });
+  assert.ok(unmatched.flags.includes('T-sha:unmatched_review_sha'));
+  assert.equal(unmatched.submitted_to_reviewed.known, 0);
+
+  const claim = summarizeDelivery({
+    tasks: [{
+      id: 'T-claim', status: 'claimed', kind: 'report',
+      claim: { claimed_at: '2026-12-25T00:00:00Z', heartbeat_at: '2026-12-25T00:30:00Z' }
+    }]
+  }, { asOf: '2026-12-25T01:00:00Z' });
+  assert.equal(claim.claims[0].claim_age_ms, 3600000);
+  assert.equal(claim.claims[0].heartbeat_age_ms, 1800000);
+  assert.equal(JSON.stringify(claim).includes('reassign'), true);
+
+  const windowed = summarizeDelivery({
+    tasks: [{
+      id: 'T-win', status: 'submitted', kind: 'report',
+      attempts: [{ submitted_at: '2026-12-24T00:00:00Z', candidate: { head_sha: 'aaa' } }]
+    }]
+  }, { asOf: '2026-12-25T01:00:00Z', since: '2026-12-24T12:00:00Z' });
+  assert.equal(windowed.submissions, 0);
+
+  const zero = classifyUsage({
+    input_tokens: 0, output_tokens: 0, cache_read_tokens: 0,
+    cache_write_tokens: 0, reported_cost: 0, subscription_coverage: 0
+  });
+  assert.equal(zero.label, 'complete');
+
+  const sanitized = summarizeQueue({
+    tasks: [{
+      id: 'T-san', status: 'complete', kind: 'report',
+      prompt: 'SECRET_PROMPT',
+      attempts: [{
+        submitted_at: '2026-12-25T00:01:00Z',
+        candidate: { head_sha: 'aaa' },
+        commands: [{ command: 'secret-command' }],
+        usage: { explanation: 'private /Users/secret' }
+      }],
+      history: [{ date: '2026-12-25T00:20:00Z', reason: 'Accept independently reviewed T-san' }]
+    }]
+  }, { asOf: '2026-12-25T01:00:00Z' });
+  const text = JSON.stringify(sanitized);
+  assert.equal(text.includes('SECRET_PROMPT'), false);
+  assert.equal(text.includes('secret-command'), false);
+  assert.equal(text.includes('/Users/secret'), false);
 }
 
 function main() {
   const { values } = parseArgs({
     options: {
       queue: { type: 'string' },
+      'as-of': { type: 'string' },
+      since: { type: 'string' },
       'self-test': { type: 'boolean' }
     }
   });
@@ -184,8 +455,13 @@ function main() {
     process.exitCode = 1;
     return;
   }
+  if (!values['as-of']) {
+    console.error('Missing --as-of.');
+    process.exitCode = 1;
+    return;
+  }
   const queue = JSON.parse(readFileSync(values.queue, 'utf8'));
-  console.log(JSON.stringify(summarizeQueue(queue), null, 2));
+  console.log(JSON.stringify(summarizeQueue(queue, { asOf: values['as-of'], since: values.since }), null, 2));
 }
 
 const invoked = process.argv[1] && process.argv[1].endsWith('queue-summary.mjs');
