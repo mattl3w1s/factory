@@ -50267,7 +50267,7 @@
         "Keep the other F-088 self-test checks: local minimal recall 1, local focused recall greater than 0, nonlocal minimal recall 1, nonlocal graph recall 0.5 and expansion_needed 1, nonlocal minimal expansion_needed 0, nonempty local and nonlocal tools selections, nonlocal tools recall 1, and at least one incomplete initial coverage. Demonstrate that current main still fails the unchanged local notDeepEqual check when graph and tools select the same relevant local files, and that the revised assertion passes that case without accepting a graph selection that drops a relevant local file. Run the original F-088 self-test and node --test. Independent review required. Do not promote from I.",
         "Leave F-133 blocked until this fixture change is independently reviewed and integrated. Do not overlap claimed F-002 dashboard work, claimed F-134 queue-summary work, or ready F-135 paired-context-pilot work. Do not revive blocked F-123 or F-124."
       ],
-      "status": "promoting",
+      "status": "promoted",
       "attempts": [
         {
           "attempt": 1,
@@ -50572,13 +50572,7 @@
           ]
         }
       ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T13:18:01Z",
-        "heartbeat_at": "2026-12-25T13:18:01Z",
-        "base_sha": "5f7fe371b450bb35fb9b5072f2d5671f3772ed30"
-      },
+      "claim": null,
       "history": [
         {
           "date": "2026-12-25T12:58:54Z",
@@ -50718,8 +50712,111 @@
             "evidence_source": "fresh origin/main 5f7fe371b450bb35fb9b5072f2d5671f3772ed30",
             "uncertainty": null
           }
+        },
+        {
+          "date": "2026-12-25T13:18:54Z",
+          "reason": "Promote F-136 reviewed candidate 4f6c6c8d14f22af8d43ec3c3e34dd395aaf780ec as ce8cf08d071a37ea140d932a469f27eeda40c0ca. C must confirm before complete. Leave F-135 submitted. Leave F-133 blocked. Do not steal F-002.",
+          "reviewed_head": "4f6c6c8d14f22af8d43ec3c3e34dd395aaf780ec",
+          "integrated_sha": "ce8cf08d071a37ea140d932a469f27eeda40c0ca",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-136 promotion record",
+            "evidence_source": "fresh origin/main ce8cf08d071a37ea140d932a469f27eeda40c0ca",
+            "uncertainty": null
+          }
         }
-      ]
+      ],
+      "promotion": {
+        "promoted_at": "2026-12-25T13:18:54Z",
+        "worker_id": "R-laptop-d1a93f6a",
+        "role": "R",
+        "claim": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "claimed_at": "2026-12-25T13:18:01Z",
+          "heartbeat_at": "2026-12-25T13:18:54Z",
+          "base_sha": "5f7fe371b450bb35fb9b5072f2d5671f3772ed30"
+        },
+        "reviewed_head": "4f6c6c8d14f22af8d43ec3c3e34dd395aaf780ec",
+        "reviewed_base": "640e0fed8805039755ec7b3b81033112ca9a5b7e",
+        "integration_base": "97e2f55a3dc4ba4acb21bbde6c5068a70fa121d2",
+        "integrated_sha": "ce8cf08d071a37ea140d932a469f27eeda40c0ca",
+        "paths": [
+          "docs/tools/context-relevance-fixture.mjs"
+        ],
+        "commands": [
+          {
+            "command": "apply reviewed F-136 docs/tools/context-relevance-fixture.mjs from 4f6c6c8 onto fresh main 97e2f55",
+            "expected": "only docs/tools/context-relevance-fixture.mjs; reviewed blob identical",
+            "observed": "ce8cf08; fixture only; blob 0a36723; current main parent blob matched candidate parent f5f43d6"
+          },
+          {
+            "command": "independent F-136 promotion fixture against pre-integration main and integrated fixture",
+            "expected": "local notDeepEqual remains unless both recalls are 1; matching full-recall lists pass; drop-file matching lists fail; nonlocal assertion remains",
+            "observed": "28/28 before push and after push"
+          },
+          {
+            "command": "F-088 self-test on live graph and against F-133 graph e19aa2b; drop-file mutation of matching incomplete local lists",
+            "expected": "live self-test passes; matching full-recall lists fail baseline and pass integration; drop-file matching lists fail",
+            "observed": "live self-test 14/14 before and after. With F-133 graph, local lists match with recall 1; baseline fails original notDeepEqual; integration 14/14. Drop-file mutation failed at revised assertion."
+          },
+          {
+            "command": "mise exec -- node --test",
+            "expected": "baseline",
+            "observed": "26 pass, 0 fail before and after push"
+          },
+          {
+            "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... F-136 integration inspection",
+            "expected": "Claude inspects integration without git network",
+            "observed": "Claude recommended ready after reading staged docs/tools/context-relevance-fixture.mjs; node commands were not run by Claude"
+          },
+          {
+            "command": "git push origin HEAD:main (non-force)",
+            "expected": "fast-forward",
+            "observed": "97e2f55..ce8cf08"
+          }
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "subscription_coverage": null,
+          "explanation": "Claude plan-only inspection used first-party claude.ai. Token usage, cost, and quota coverage were not exposed. F-136 attempt usage remains null; cost and quota remain null. Unknown is null, not zero."
+        },
+        "elapsed_ms": null,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+          "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+          "harness_version": null,
+          "model": "sonnet",
+          "provider": "claude.ai",
+          "model_version": null,
+          "routing": "official Claude Code first-party subscription, plan-only",
+          "effort": null,
+          "contribution": "independent F-136 F-088 local-selection assertion promotion",
+          "evidence_source": "pinned candidate 4f6c6c8, integration ce8cf08, independent fixture, F-133 graph matching-list demonstration, Claude local inspection, and node --test",
+          "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+        },
+        "limitations": [
+          "Fixture candidate; C must confirm before complete.",
+          "Does not release or review F-133.",
+          "Does not review F-135.",
+          "Does not overlap claimed F-002 web work."
+        ]
+      }
     }
   ],
   "decisions": [
