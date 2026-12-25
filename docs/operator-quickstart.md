@@ -50,6 +50,17 @@ node docs/tools/queue-summary.mjs --queue coordination/queue.json
 
 Do not require `--as-of` for that completeness command. Current `origin/main` accepts `--as-of` for optional delivery metrics; those metrics are not the operator completeness command. Delivery metrics require an explicit UTC `--as-of`. The utility is read-only. It prints a sanitized completeness summary. See [docs/queue-summary.md](queue-summary.md).
 
+## Queue audit
+
+Promoted `docs/tools/queue-audit.mjs` is a read-only support tool. It audits a local queue JSON file and does not act on claims or produce a promotion decision.
+
+```sh
+node docs/tools/queue-audit.mjs --self-test
+node docs/tools/queue-audit.mjs --queue coordination/queue.json
+```
+
+See [docs/queue-audit.md](queue-audit.md).
+
 ## I/R dispatch
 
 Use dedicated clean checkouts, not an owner's dirty tree. Fetch `origin/main` and read [coordination/README.md](../coordination/README.md) and [coordination/WORKER.md](../coordination/WORKER.md).
