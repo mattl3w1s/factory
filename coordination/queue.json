@@ -57486,16 +57486,97 @@
         "Do not change src/graph.mjs, src/context.mjs, src/context-cli.mjs, README.md, docs/usage.md, docs/operator-quickstart.md, docs/context-relevance-deck.md, docs/context-relevance-fixture.md, runtime, web, tests or protected paths. Do not overlap claimed F-002 dashboard work. Do not reopen F-123 or F-124.",
         "Verify the documented eligible-node edge rule against current origin/main with a temporary Git fixture covering a regular eligible target and an omitted preferred target with a lower-priority eligible extension. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "claimed",
-      "attempts": [],
+      "status": "submitted",
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T15:23:58Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T15:23:16Z",
+            "heartbeat_at": "2026-12-25T15:23:58Z",
+            "base_sha": "dd8cfab7a657a9488ba97ae25fadb5ba9e0b3029"
+          },
+          "candidate": {
+            "branch": "claude/f-150-eligible-node-docs-8ed0",
+            "base_sha": "dd8cfab7a657a9488ba97ae25fadb5ba9e0b3029",
+            "head_sha": "461f9061369612320facefcaa730cfde95b20662",
+            "changed_paths": [
+              "docs/context.md"
+            ]
+          },
+          "summary": "Updated docs/context.md so the relative-import resolution paragraph keeps first Git-tracked path precedence and the existing extension and directory-index order, and now states that graph nodes omit missing, non-regular, symlink and files larger than 256000 bytes, that a relative-import edge is emitted only when both endpoints are eligible graph nodes, and that an omitted preferred tracked target is not replaced by a lower-priority extension or index. The graph remains a pinned snapshot heuristic, not a semantic call graph or security boundary. Native reads remain available.",
+          "commands": [
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 mise exec -- node coordination/claude-subscription.mjs --check",
+              "expected": "ready, first-party",
+              "observed": "ready true; claude.ai; firstParty; pro; extra usage operator-confirmed disabled, not independently verified"
+            },
+            {
+              "command": "FACTORY_WORKER_BACKEND=claude FACTORY_CLAUDE_PLAN_ONLY=1 mise exec -- node coordination/claude-subscription.mjs -p ... F-150 docs plan",
+              "expected": "plan-only Sonnet recommends a docs/context.md-only update",
+              "observed": "Claude recommended keeping tracked-path order and adding eligible-node omission, no-fallback, snapshot-heuristic, and native-read statements"
+            },
+            {
+              "command": "temporary Git fixture against current src/graph.mjs",
+              "expected": "regular eligible edge kept; omitted preferred target not replaced",
+              "observed": "edge src/importer.mjs -> src/ok.mjs kept; no edge to omitted src/pref.mjs or eligible src/pref.js"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "git diff --check; git diff --name-only base head",
+              "expected": "clean; docs/context.md only",
+              "observed": "clean; docs/context.md only"
+            }
+          ],
+          "missing_evidence": [
+            "Independent R review and fresh integration not yet done.",
+            "Checks did not run in the Docker image from .factory/project.json.",
+            "No vendor integration tests run."
+          ],
+          "usage": {
+            "input_tokens": 6,
+            "output_tokens": 1156,
+            "cache_read_tokens": 85129,
+            "cache_write_tokens": 32364,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Partial: Claude plan-only JSON usage from the pre-implementation planning turn (input 6, output 1156, cache_read_input_tokens 85129 recorded as cache_read_tokens, cache_creation_input_tokens 32364 recorded as cache_write_tokens). Later implementation turns were Cursor Agent and are not included. Cost and quota coverage not exposed; unknown is null. The wrapper JSON listed a list-price costUSD; that is not a subscription charge and is not recorded as reported_cost."
+          },
+          "elapsed_ms": 42000,
+          "elapsed_note": "Claim to queue submission.",
+          "retries": 0,
+          "interventions": 0,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent, with Claude Code plan-only planning",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop; Claude plan-only first-party subscription",
+            "effort": null,
+            "contribution": "F-150 claim, documentation update, deterministic verification, submission",
+            "evidence_source": "pinned claim base dd8cfab7a657a9488ba97ae25fadb5ba9e0b3029, pushed candidate 461f9061369612320facefcaa730cfde95b20662, locally run commands, Claude plan-only JSON usage",
+            "uncertainty": "worker ID reused from earlier sessions as directed; extra usage disabled is operator-confirmed, not independently verified; Cursor implementation usage not exposed"
+          },
+          "limitations": [
+            "Documentation only; no graph behavior change.",
+            "Does not promote from I."
+          ]
+        }
+      ],
       "reviews": [],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T15:23:16Z",
-        "heartbeat_at": "2026-12-25T15:23:16Z",
-        "base_sha": "dd8cfab7a657a9488ba97ae25fadb5ba9e0b3029"
-      },
+      "claim": null,
       "history": [
         {
           "date": "2026-12-25T15:21:30Z",
@@ -57532,6 +57613,25 @@
             "effort": null,
             "contribution": "F-150 claim only; no implementation, review, or promotion in this step",
             "evidence_source": "fresh origin/main at dd8cfab7a657a9488ba97ae25fadb5ba9e0b3029",
+            "uncertainty": null
+          }
+        },
+        {
+          "date": "2026-12-25T15:23:58Z",
+          "reason": "Submit F-150 candidate 461f9061369612320facefcaa730cfde95b20662 documenting eligible-node relative-import edges in docs/context.md. Clear the live F-150 claim. Leave F-149 ready. Do not steal F-002. Do not review or promote.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-150 submit and claim clear",
+            "evidence_source": "fresh origin/main at submit parent, candidate 461f9061369612320facefcaa730cfde95b20662",
             "uncertainty": null
           }
         }
