@@ -27550,8 +27550,87 @@
         "Update docs/queue-summary.md to document the output bound. Do not change queue-audit.mjs, task-packet.mjs, poll.mjs, README.md, docs/usage.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work.",
         "Freeze synthetic checks for bounded output, oversized fail-closed or truncated-with-flag behavior, unchanged completeness labels, and no queue mutation. Run the documented summary commands against current origin/main and node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "claimed",
-      "attempts": [],
+      "status": "submitted",
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T02:51:38Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T02:50:59Z",
+            "heartbeat_at": "2026-12-25T02:51:38Z",
+            "base_sha": "6f733fcb19404bf8a7a81af18733956266652958"
+          },
+          "candidate": {
+            "branch": "cursor/f-090-queue-summary-bound-8ed0",
+            "base_sha": "6f733fcb19404bf8a7a81af18733956266652958",
+            "head_sha": "a86c95d3b72679c7b5aeaeb1cea6a224267247f0",
+            "changed_paths": [
+              "docs/tools/queue-summary.mjs",
+              "docs/queue-summary.md"
+            ]
+          },
+          "summary": "Queue-summary pretty output is now bounded: at most 200 task IDs and 50 claim-age rows, with truncation flags, and fail-closed if pretty output still exceeds 65536 bytes. F-029 completeness and F-051 delivery metrics are preserved. Claude was not retried after the F-089 git-fetch permission block.",
+          "commands": [
+            {
+              "command": "node docs/tools/queue-summary.mjs --self-test",
+              "expected": "F-029 and F-051 self-tests still pass, plus output-bound checks",
+              "observed": "8 completeness checks and 11 delivery checks passed"
+            },
+            {
+              "command": "node docs/tools/queue-summary.mjs --queue <current origin/main queue>",
+              "expected": "bounded completeness summary without --as-of",
+              "observed": "2063 bytes; task_count 90; output_truncated false; queue hash unchanged"
+            },
+            {
+              "command": "node docs/tools/queue-summary.mjs --queue <current origin/main queue> --as-of 2026-12-25T00:00:00Z",
+              "expected": "bounded delivery summary",
+              "observed": "3063 bytes; queue hash unchanged"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Claude was not retried after the F-089 git-fetch permission block.",
+            "Quota not measured."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Cursor worker counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 240000,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+            "effort": null,
+            "contribution": "F-090 queue-summary output bound",
+            "evidence_source": "claim base 6f733fc, candidate a86c95d, self-test, and node --test",
+            "uncertainty": "Claude was not invoked for F-090 after the earlier permission block"
+          },
+          "limitations": [
+            "Summary support tool only.",
+            "Not promoted."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -27610,15 +27689,29 @@
             "evidence_source": "fresh origin/main 6f733fcb19404bf8a7a81af18733956266652958",
             "uncertainty": null
           }
+        },
+        {
+          "date": "2026-12-25T02:51:38Z",
+          "reason": "Submit F-090 at a86c95d3b72679c7b5aeaeb1cea6a224267247f0. Diff limited to docs/tools/queue-summary.mjs and docs/queue-summary.md. Independent review required. No promotion.",
+          "reviewed_head": "a86c95d3b72679c7b5aeaeb1cea6a224267247f0",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+            "effort": null,
+            "contribution": "F-090 submission after laptop implementation",
+            "evidence_source": "fresh origin/main 627d9f209e9f6273743adf118e06520da1be4c6f",
+            "uncertainty": null
+          }
         }
       ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T02:50:59Z",
-        "heartbeat_at": "2026-12-25T02:50:59Z",
-        "base_sha": "6f733fcb19404bf8a7a81af18733956266652958"
-      }
+      "claim": null
     }
   ],
   "decisions": [
