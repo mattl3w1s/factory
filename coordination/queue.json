@@ -48871,7 +48871,7 @@
         "Run direct path and symlink path --summary in isolated fixture and compare output and exit status, verify invalid --case fails nonzero with no JSON via both, import-only does not run CLI, run missing-pin deterministic probe and --self-test, compare frozen deck report ignoring only checkout provenance; demonstrate baseline symlink no-op vs candidate corrected. Run preserved node --test and F-088 self-test; independent R check all required cases before eligible promotion. No model calls."
       ],
       "kind": "code",
-      "status": "reviewing",
+      "status": "reviewed",
       "attempts": [
         {
           "attempt": 1,
@@ -48988,7 +48988,111 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T08:07:21Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T08:06:29Z",
+            "heartbeat_at": "2026-12-25T08:07:21Z",
+            "base_sha": "439f744af4a4ffff563deabb8c5bab1082d1fa1b"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "claude/f-132-deck-symlink-main-8ed0",
+            "base_sha": "5522b54ab5b409d8570690c24f44ddfd45371590",
+            "head_sha": "d1bb82452846902d67e72ce552bf05efb278db4a",
+            "changed_paths": [
+              "docs/tools/context-relevance-deck.mjs"
+            ]
+          },
+          "summary": "Independent review approves F-132. Candidate d1bb824 parent is claim base 5522b54 and changes only docs/tools/context-relevance-deck.mjs. The CLI main guard now compares real paths, so direct, /tmp, directory-symlink, and file-symlink invocations run. Frozen digest remains b7fedc9d278e90a2c5110ab8f0de4d0b1e6254f32080c228a5afba9c286c9285. Protected paths and frozen declarations are unchanged. Independent fixture 26/26: baseline symlink invocation is still a silent no-op; candidate symlink invocations match direct --summary output; invalid --case fails closed with no JSON; import-only does not run the CLI; missing pin fails closed on both a real path and a file symlink. node --test 26/26. F-088 fixture self-test 14/14. F-132 usage remains the partial snapshot; cost and quota remain null. Claude plan-only inspection recommended approve. Implementer fixture was not reused as the review oracle. Not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Diff versus claim base 5522b54ab5b409d8570690c24f44ddfd45371590 changes only docs/tools/context-relevance-deck.mjs. Current main deck blob still matches the baseline 5ff7b4a. Frozen FIXTURE_SPEC and CASES are unchanged. Independent digest matched b7fedc9d278e90a2c5110ab8f0de4d0b1e6254f32080c228a5afba9c286c9285. src/graph.mjs, src/context.mjs, the F-088 fixture, tests, and docs/context-relevance-deck.md are unchanged. F-132 attempt usage remains the recorded partial snapshot; reported_cost and subscription_coverage remain null."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent fixture: candidate direct, /tmp directory-symlink, nested directory-symlink, and file-symlink --summary invocations all ran and matched after ignoring checkout provenance. Baseline /tmp symlink invocation exited 0 with empty stdout. Invalid --case failed closed on direct and symlink paths. Import of the module and of a file symlink produced no CLI output. Missing pin failed with pinned_revision_absent on both a real path and a file symlink."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Empty --case= still runs all cases; that predates this change and is not required by the acceptance criteria. Candidate --self-test does not cover the new guard; independent runtime checks did. Claude could not run node commands. F-062, F-123, and F-124 remain blocked. F-002 claim was not stolen. F-133 was left alone. Not promoted."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status 5522b54..d1bb824",
+              "expected": "only docs/tools/context-relevance-deck.mjs",
+              "observed": "M docs/tools/context-relevance-deck.mjs"
+            },
+            {
+              "command": "independent digest, symlink, import-only, invalid-case, and missing-pin fixture",
+              "expected": "frozen digest unchanged; direct and symlink invocations run; invalid cases and missing pin fail closed; import-only does not run CLI",
+              "observed": "26/26 checks passed; digest b7fedc9d278e90a2c5110ab8f0de4d0b1e6254f32080c228a5afba9c286c9285"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-132 inspection",
+              "expected": "Claude reviews local candidate without git network",
+              "observed": "Claude recommended approve after reading the candidate guard; node commands were not run by Claude"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail on candidate and current main"
+            },
+            {
+              "command": "node docs/tools/context-relevance-fixture.mjs --self-test",
+              "expected": "14 checks passed",
+              "observed": "14 checks passed"
+            }
+          ],
+          "missing_evidence": [
+            "Claude could not run the independent fixture or node --test.",
+            "Quota not measured.",
+            "F-132 attempt usage is a partial snapshot and is not a complete session total.",
+            "Implementer fixture was not reused as the review oracle."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude plan-only inspection used first-party claude.ai. Token usage, cost, and quota coverage were not exposed. F-132 attempt usage remains the recorded partial snapshot; cost and quota remain null. Unknown is null, not zero."
+          },
+          "elapsed_ms": null,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+            "harness_version": null,
+            "model": "sonnet",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, plan-only",
+            "effort": null,
+            "contribution": "independent F-132 deck symlink main-guard review",
+            "evidence_source": "pinned candidate d1bb824, claim base 5522b54, independent symlink fixture, Claude local inspection, and node --test",
+            "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+          },
+          "limitations": [
+            "CLI guard candidate; not promoted.",
+            "Does not review or release F-062, F-123, or F-124.",
+            "Does not overlap claimed F-002 web work.",
+            "Does not claim or review F-133."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-25T07:32:58.638Z",
@@ -49044,15 +49148,29 @@
             "evidence_source": "fresh origin/main 439f744af4a4ffff563deabb8c5bab1082d1fa1b",
             "uncertainty": null
           }
+        },
+        {
+          "date": "2026-12-25T08:07:21Z",
+          "reason": "Independent review approves F-132 candidate d1bb82452846902d67e72ce552bf05efb278db4a. Not promoted. Leave F-062, F-123, and F-124 blocked. Do not steal F-002. Leave F-133 alone.",
+          "reviewed_head": "d1bb82452846902d67e72ce552bf05efb278db4a",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-132 independent review handoff",
+            "evidence_source": "fresh origin/main 97085b399ab54eb0402470a2b02e12557d7104e6",
+            "uncertainty": null
+          }
         }
       ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T08:06:29Z",
-        "heartbeat_at": "2026-12-25T08:06:29Z",
-        "base_sha": "439f744af4a4ffff563deabb8c5bab1082d1fa1b"
-      }
+      "claim": null
     },
     {
       "id": "F-133",
