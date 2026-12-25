@@ -23152,7 +23152,7 @@
         "Do not change docs/operator-quickstart.md, queue-audit.mjs, queue schema, runtime, web, or protected paths. Allowed path is README.md only.",
         "Confirm the linked quickstart path exists on current origin/main. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "reviewing",
+      "status": "reviewed",
       "attempts": [
         {
           "attempt": 1,
@@ -23227,7 +23227,108 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T02:25:58Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T02:25:27Z",
+            "heartbeat_at": "2026-12-25T02:25:58Z",
+            "base_sha": "44b2f3c14b0d6af378dbf43874c565afb047063a"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-077-readme-operator-quickstart-8ed0",
+            "base_sha": "e8d4633aaac70069339051f7849bea4db5c4714f",
+            "head_sha": "767154f0970552fe609d75891582de1cddaec6a8",
+            "changed_paths": [
+              "README.md"
+            ]
+          },
+          "summary": "Independent review approves F-077. Candidate changes only README.md. README now links the operator quickstart at docs/operator-quickstart.md and preserves the promoted queue-audit documentation. The linked quickstart path exists on current origin/main. Claude plan-only backend inspected the local candidate and also recommended approve, but could not run node checks. node --test 26/26. Not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Diff is only the allowed README.md. The new link is [Operator quickstart](docs/operator-quickstart.md). Queue-audit README documentation remains present. docs/operator-quickstart.md and queue-audit.mjs were not changed by the candidate."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Current origin/main contains docs/operator-quickstart.md. Candidate-local operator-quickstart blob is the pre-F-073 content; that does not affect the README link. Claude local inspection confirmed docs-only scope."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "README-only; not promoted. F-062 remains blocked. F-002 claim was not stolen. F-075 and F-076 were not promoted."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status e8d4633..767154f",
+              "expected": "only README.md",
+              "observed": "M README.md"
+            },
+            {
+              "command": "inspect candidate README.md",
+              "expected": "operator quickstart link present; queue-audit docs preserved",
+              "observed": "link present; queue-audit documentation preserved"
+            },
+            {
+              "command": "git cat-file -e origin/main:docs/operator-quickstart.md",
+              "expected": "linked quickstart path exists on current origin/main",
+              "observed": "path present"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-077 inspection",
+              "expected": "Claude reviews local candidate without git network",
+              "observed": "Claude recommended approve from static inspection; node checks not run by Claude"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Claude could not run node --test because that command required approval.",
+            "Quota not measured."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude plan-only preflight reported first-party claude.ai Pro and Sonnet. Token usage and quota coverage were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 31000,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+            "harness_version": null,
+            "model": "sonnet",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, plan-only",
+            "effort": null,
+            "contribution": "independent F-077 README operator-quickstart link review",
+            "evidence_source": "pinned candidate README.md, current origin/main operator-quickstart path, Claude local inspection, and node --test",
+            "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+          },
+          "limitations": [
+            "README-only; not promoted.",
+            "Does not change docs/operator-quickstart.md, queue-audit.mjs, queue schema, runtime, web, or protected paths.",
+            "Does not promote F-075 or F-076."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-25T02:18:05Z",
@@ -23307,14 +23408,7 @@
             "uncertainty": "exact coordinator queue blob 05d15766f483254489313a9230c30595264cf7b4 was unavailable; reconstruction follows the intended status changes and preserves later F-075/F-076 review handoffs"
           }
         }
-      ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T02:25:27Z",
-        "heartbeat_at": "2026-12-25T02:25:27Z",
-        "base_sha": "44b2f3c14b0d6af378dbf43874c565afb047063a"
-      }
+      ]
     },
     {
       "id": "F-078",
