@@ -48,6 +48,14 @@ Minimal leaves context discovery to the native solver. Graph hints supplies matc
 
 The tools profile adds the shared context CLI and optional Pi extension. Select Context tools + focus in the UI or --context tools on a CLI run. The Context activity tab shows only Factory context operations, not all agent reads. See docs/context.md for operations and optional Universal Ctags setup.
 
+The context CLI `read` command accepts an optional `--column N`, a 1-based integer column counted in UTF-16 code units. It applies to every line in the requested range, so read one line when targeting a position in it. On a line longer than 1000 units, `read` then returns a window of at most 1000 units containing that column instead of the first 1000. Inside a tools or projected run, using the context CLI path given in the prompt:
+
+```sh
+node /path/to/context-cli.mjs read src/payment.ts --start 10 --lines 1 --column 3001
+```
+
+See [docs/context.md](context.md) for the full operation list and the returned fields.
+
 For stronger context narrowing, select **Projected workspace** or run with `--context projected --focus-limit 3`. The native agent starts in a separate materialized file view. Use context expand to reveal more and context check to execute configured checks against the synchronized full candidate. See [context](context.md) for limitations. The default remains the unrestricted minimal profile.
 
 ## Optional task packet
