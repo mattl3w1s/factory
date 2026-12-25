@@ -54010,7 +54010,7 @@
         "Do not change docs/tools/context-relevance-deck.mjs, the frozen deck cases, src/graph.mjs, docs/context.md, tests or protected paths. Do not overlap claimed F-002 dashboard work. Do not reopen F-123 or F-124.",
         "Reproduce the documented current numbers with node docs/tools/context-relevance-deck.mjs --summary and --case exact-path on current origin/main. Run the deck self-test and node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "promoted",
+      "status": "complete",
       "claim": null,
       "attempts": [
         {
@@ -54420,6 +54420,27 @@
             "evidence_source": "fresh origin/main a1f5ffa862f8f6f6d8a27ca3d5ad66c421082c8e",
             "uncertainty": null
           }
+        },
+        {
+          "date": "2026-12-25T14:28:21Z",
+          "reason": "Complete F-142 after verified integration a1f5ffa862f8f6f6d8a27ca3d5ad66c421082c8e matching reviewed candidate ce5432e8d98b8dc6dec049f440f042f8a181606a. Current main docs/context-relevance-deck.md blob bd548a034e800acd643c50f899f21a0fbd88d596. Attempt usage remains the partial snapshot; review and promotion usage, cost, and quota remain null. Add ready F-143, F-144, and F-145. Leave F-140 and F-141 complete. Do not merge the F-137 report. No further promotion.",
+          "reviewed_head": "ce5432e8d98b8dc6dec049f440f042f8a181606a",
+          "integrated_sha": "a1f5ffa862f8f6f6d8a27ca3d5ad66c421082c8e",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+            "evidence_source": "fresh origin/main at 42383fbd49f3a049a4888a1d99e7d7012d31b297, coordinator note c-complete-f142-refill-docs.md; did not reuse cloud commit f15abdc10d133beccd5448130b04ec7a94a856aa or previous unpublished commit 733dd3790c8ba762bb3f543c378dbf4597c3799b",
+            "uncertainty": "exact coordinator queue blob 5d6e716179004c00bc28b909eebe36ac6e2a4225 was unavailable; titles and acceptance copied exactly from the full intended records"
+          }
         }
       ],
       "promotion": {
@@ -54513,6 +54534,135 @@
           "Does not overlap claimed F-002 web work."
         ]
       }
+    },
+    {
+      "id": "F-143",
+      "title": "Document promoted token totals and window token totals in docs/usage.md",
+      "kind": "code",
+      "priority": 3,
+      "depends_on": [
+        "F-139",
+        "F-140"
+      ],
+      "allowed_paths": [
+        "docs/usage.md"
+      ],
+      "acceptance": [
+        "Update the Queue summary section of docs/usage.md so it documents promoted --token-totals and --window-token-totals. Keep the existing completeness command without --as-of, the delivery --as-of requirement, the unknown-not-zero rule, the live-queue size note, and the docs/queue-summary.md link. State that --window-token-totals requires both --as-of and --since, that default output and all-time --token-totals stay unchanged without the window flag, and that window snapshots are not whole sessions, billed cost, quota or exact consumption during a wall-clock window.",
+        "Do not change docs/tools/queue-summary.mjs, docs/queue-summary.md, docs/operator-quickstart.md, README.md, runtime, web, tests or protected paths. Do not overlap claimed F-002 dashboard work. Do not reopen F-123 or F-124.",
+        "Verify the documented commands against current origin/main with the promoted queue-summary tool. Run the queue-summary self-test and node --test as baseline observation. Independent review required. Do not promote from I."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-25T14:28:21Z",
+          "reason": "Queue F-143. F-139 and F-140 are complete. docs/usage.md still describes queue-summary as a completeness and delivery tool and does not mention --token-totals or --window-token-totals. This is a genuine usage-evidence documentation gap. F-123 and F-124 stay blocked.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+            "evidence_source": "fresh origin/main at 42383fbd49f3a049a4888a1d99e7d7012d31b297, coordinator note c-complete-f142-refill-docs.md; did not reuse cloud commit f15abdc10d133beccd5448130b04ec7a94a856aa or previous unpublished commit 733dd3790c8ba762bb3f543c378dbf4597c3799b",
+            "uncertainty": "exact coordinator queue blob 5d6e716179004c00bc28b909eebe36ac6e2a4225 was unavailable; titles and acceptance copied exactly from the full intended records"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-144",
+      "title": "Update the graph profile table in docs/context.md for named-path hints",
+      "kind": "code",
+      "priority": 4,
+      "depends_on": [
+        "F-141"
+      ],
+      "allowed_paths": [
+        "docs/context.md"
+      ],
+      "acceptance": [
+        "Update the Profiles table in docs/context.md so the graph row no longer describes graph hints as only lexical path hints. The row must match the promoted named-path behavior already documented in the following paragraph: full tracked paths named in the prompt rank first, and unnamed prompts keep lexical ranking. Keep the existing named-path paragraph, compound-identifier matching description, 12-path graph cap, and focus-plan named-path rule. Do not describe this ranking as a security boundary.",
+        "Do not change src/graph.mjs, src/context.mjs, src/context-cli.mjs, README.md, docs/usage.md, docs/operator-quickstart.md, docs/context-relevance-deck.md, docs/context-relevance-fixture.md, runtime, web, tests or protected paths. Do not overlap claimed F-002 dashboard work. Do not reopen F-123 or F-124.",
+        "Verify the documented graph named-path behavior against current origin/main with a temporary fixture or equivalent deterministic check, including that a named exact path keeps its import neighbor. Run node --test as baseline observation. Independent review required. Do not promote from I."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-25T14:28:21Z",
+          "reason": "Queue F-144. F-141 is complete and the docs/context.md paragraph documents named-path graph hints, but the Profiles table still says graph uses lexical path hints. This is a genuine remaining graph/context documentation gap, not a rewrite of blocked F-123 or F-124.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+            "evidence_source": "fresh origin/main at 42383fbd49f3a049a4888a1d99e7d7012d31b297, coordinator note c-complete-f142-refill-docs.md; did not reuse cloud commit f15abdc10d133beccd5448130b04ec7a94a856aa or previous unpublished commit 733dd3790c8ba762bb3f543c378dbf4597c3799b",
+            "uncertainty": "exact coordinator queue blob 5d6e716179004c00bc28b909eebe36ac6e2a4225 was unavailable; titles and acceptance copied exactly from the full intended records"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-145",
+      "title": "Correct stale F-088 fixture documentation after named-path graph hints",
+      "kind": "code",
+      "priority": 5,
+      "depends_on": [
+        "F-133",
+        "F-136",
+        "F-141"
+      ],
+      "allowed_paths": [
+        "docs/context-relevance-fixture.md"
+      ],
+      "acceptance": [
+        "Update docs/context-relevance-fixture.md so the compared-strategies, self-test, and F-088 attempt 2 notes match current origin/main. Current local graph and tools selections are identical: both select src/local/add.mjs and src/local/util.mjs with recall 1. The current self-test requires local tools and graph selections to differ only when either local recall is not 1, and still requires nonlocal tools and graph selections to differ. Document that graph hints now rank a named tracked path first. Keep the document research-only and not a promotion oracle. Do not claim token, quota, cost or solver-accuracy results. Do not change the frozen fixture tasks or queries.",
+        "Do not change docs/tools/context-relevance-fixture.mjs, src/graph.mjs, docs/context.md, tests or protected paths. Do not overlap claimed F-002 dashboard work. Do not reopen F-123 or F-124.",
+        "Reproduce the documented local selections with node docs/tools/context-relevance-fixture.mjs on current origin/main. Run the fixture self-test and node --test as baseline observation. Independent review required. Do not promote from I."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-25T14:28:21Z",
+          "reason": "Queue F-145. docs/context-relevance-fixture.md still says graph uses lexical path hints and that tools selected files are not identical to graph selected files on either frozen task. Current local graph and tools selections match with recall 1. This is a genuine remaining measurement-documentation gap.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+            "evidence_source": "fresh origin/main at 42383fbd49f3a049a4888a1d99e7d7012d31b297, coordinator note c-complete-f142-refill-docs.md; did not reuse cloud commit f15abdc10d133beccd5448130b04ec7a94a856aa or previous unpublished commit 733dd3790c8ba762bb3f543c378dbf4597c3799b",
+            "uncertainty": "exact coordinator queue blob 5d6e716179004c00bc28b909eebe36ac6e2a4225 was unavailable; titles and acceptance copied exactly from the full intended records"
+          }
+        }
+      ]
     }
   ],
   "decisions": [
@@ -56125,6 +56275,25 @@
         "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
         "evidence_source": "fresh origin/main at 1931c220000b657c8cf08913ffc91b0dff608d7c, coordinator note c-authorize-f133-promotion-ready.md; did not reuse cloud commit 4adf398a884b61c7f24162590d2b8e92268f2ae0",
         "uncertainty": "exact coordinator queue blob 85faae3e19e4b7cfc86dd0ec760facafe67fe4f1 was unavailable; reconstruction follows the coordinator records"
+      }
+    },
+    {
+      "date": "2026-12-25T14:28:21Z",
+      "decision": "Complete F-142 after verified integration a1f5ffa862f8f6f6d8a27ca3d5ad66c421082c8e matching authorized candidate blob bd548a034e800acd643c50f899f21a0fbd88d596. Leave F-140 and F-141 complete. Preserve F-002 claim I-cursor-bc4abf3507. Leave F-062, F-123, and F-124 blocked. Do not merge the F-137 report. Queue genuine documentation refill F-143, F-144, and F-145. Cost and quota remain null. No promotion. Cloud did not push.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at 42383fbd49f3a049a4888a1d99e7d7012d31b297, coordinator note c-complete-f142-refill-docs.md; did not reuse cloud commit f15abdc10d133beccd5448130b04ec7a94a856aa or previous unpublished commit 733dd3790c8ba762bb3f543c378dbf4597c3799b",
+        "uncertainty": "exact coordinator queue blob 5d6e716179004c00bc28b909eebe36ac6e2a4225 was unavailable; titles and acceptance copied exactly from the full intended records"
       }
     }
   ]
