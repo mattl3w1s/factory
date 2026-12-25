@@ -30995,7 +30995,7 @@
         "Do not change queue-audit.mjs, queue-summary.mjs, task-packet.mjs, poll.mjs, docs/usage.md, coordination/WORKER.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work, returned F-087 task-packet work, authorized F-088 fixture work, or review_ready F-091 poll.mjs work or F-092 usage.md work.",
         "Verify the documented audit commands against current origin/main. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "reviewing",
+      "status": "reviewed",
       "attempts": [
         {
           "attempt": 1,
@@ -31074,7 +31074,109 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T03:17:02Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T03:16:21Z",
+            "heartbeat_at": "2026-12-25T03:17:02Z",
+            "base_sha": "bcdcf84866aea6e49fec40c6d59c49d66f9a8789"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-094-readme-queue-audit-timestamps-8ed0",
+            "base_sha": "4af91a624b6e48f29890926ada3c5698c424004f",
+            "head_sha": "b8f2303def44d411d0892d05933e97a19255efd6",
+            "changed_paths": [
+              "README.md"
+            ]
+          },
+          "summary": "Independent review approves F-094. Candidate changes only README.md. It documents that promoted queue-audit reports invalid_claim_timestamp when an active claim has a missing or invalid claimed_at or heartbeat_at. The operator-quickstart link, poll large-queue note, and queue-audit documentation remain. Independent current-main audit commands succeeded: self-test 19/19, live audit 0 errors, queue hash unchanged. Claude plan-only inspection recommended approve after reading the candidate; independent R checks ran the documented commands. node --test 26/26. Not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Diff is limited to README.md from base 4af91a6. Current main README still matches that base blob 62cb51e. Candidate keeps the operator-quickstart link, queue-audit link and commands, and the poll large-queue note, and adds the invalid_claim_timestamp sentence."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent current-main verification: queue-audit self-test 19/19; current queue 1757376 bytes; live audit 0 errors with claim_action and promotion_decision null; queue hash unchanged. node --test 26/26."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Docs candidate only. Promoted queue-audit parseUtc still relies on Date.parse, so some impossible calendar dates may not be reported as invalid_claim_timestamp. That parser behavior predates this README change and is outside F-094 scope. Claude could not run node commands and recommended approve from source inspection. F-062 remains blocked. F-002 claim was not stolen. F-091 was not reviewed."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status 4af91a6..b8f2303",
+              "expected": "only README.md",
+              "observed": "M README.md"
+            },
+            {
+              "command": "node docs/tools/queue-audit.mjs --self-test",
+              "expected": "documented self-test succeeds",
+              "observed": "19 checks passed"
+            },
+            {
+              "command": "node docs/tools/queue-audit.mjs --queue <current-queue>",
+              "expected": "read-only live audit",
+              "observed": "1757376 bytes; 0 errors; claim_action and promotion_decision null; queue hash unchanged"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-094 inspection",
+              "expected": "Claude reviews local candidate without git network",
+              "observed": "Claude recommended approve after reading the candidate; node commands required approval and were not counted as a candidate defect"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Claude could not run the audit commands or node --test because those commands required approval.",
+            "Quota not measured."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude plan-only preflight reported first-party claude.ai Pro and Sonnet. Token usage and quota coverage were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 100000,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+            "harness_version": null,
+            "model": "sonnet",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, plan-only",
+            "effort": null,
+            "contribution": "independent F-094 README queue-audit timestamp documentation review",
+            "evidence_source": "pinned candidate b8f2303, current origin/main audit commands, Claude local inspection, and node --test",
+            "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+          },
+          "limitations": [
+            "Docs candidate; not promoted.",
+            "Does not change queue-audit, poll, usage.md, WORKER.md, runtime, web, or protected paths.",
+            "Does not review or release F-062.",
+            "Does not overlap claimed F-002 web work."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-25T03:06:25Z",
@@ -31174,15 +31276,29 @@
             "evidence_source": "fresh origin/main bcdcf84866aea6e49fec40c6d59c49d66f9a8789",
             "uncertainty": null
           }
+        },
+        {
+          "date": "2026-12-25T03:17:02Z",
+          "reason": "Record F-094 independent review approval at b8f2303def44d411d0892d05933e97a19255efd6. README.md documents queue-audit invalid_claim_timestamp. Leave F-062 blocked. No promotion.",
+          "reviewed_head": "b8f2303def44d411d0892d05933e97a19255efd6",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+            "harness_version": null,
+            "model": "sonnet",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, plan-only",
+            "effort": null,
+            "contribution": "independent F-094 review handoff",
+            "evidence_source": "fresh origin/main 3220a39, pinned candidate b8f2303, current-main audit commands",
+            "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+          }
         }
       ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T03:16:21Z",
-        "heartbeat_at": "2026-12-25T03:16:21Z",
-        "base_sha": "bcdcf84866aea6e49fec40c6d59c49d66f9a8789"
-      }
+      "claim": null
     },
     {
       "id": "F-095",
