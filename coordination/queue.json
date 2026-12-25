@@ -48871,8 +48871,123 @@
         "Run direct path and symlink path --summary in isolated fixture and compare output and exit status, verify invalid --case fails nonzero with no JSON via both, import-only does not run CLI, run missing-pin deterministic probe and --self-test, compare frozen deck report ignoring only checkout provenance; demonstrate baseline symlink no-op vs candidate corrected. Run preserved node --test and F-088 self-test; independent R check all required cases before eligible promotion. No model calls."
       ],
       "kind": "code",
-      "status": "claimed",
-      "attempts": [],
+      "status": "submitted",
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T08:02:15Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T08:01:14Z",
+            "heartbeat_at": "2026-12-25T08:02:15Z",
+            "base_sha": "5522b54ab5b409d8570690c24f44ddfd45371590"
+          },
+          "candidate": {
+            "branch": "claude/f-132-deck-symlink-main-8ed0",
+            "base_sha": "5522b54ab5b409d8570690c24f44ddfd45371590",
+            "head_sha": "d1bb82452846902d67e72ce552bf05efb278db4a",
+            "changed_paths": [
+              "docs/tools/context-relevance-deck.mjs"
+            ]
+          },
+          "summary": "The deck CLI main guard now compares realpathSync of process.argv[1] with realpathSync of the module file, so /tmp, symlinked-directory and symlinked-file invocations run instead of exiting 0 with no output. A missing or unresolvable argv[1] counts as not invoked directly. Frozen declarations, digest, scoring, pinned revision and report contents unchanged.",
+          "commands": [
+            {
+              "command": "local check script (sha256 1075e397d710c2a5dd4818a9a99c53a2962b0d64945926d6fead3098e5c7b330): temporary clones of base and base+candidate file under /tmp; --summary, --case nope, full report and --self-test via real path, /tmp path, directory symlink and file symlink",
+              "expected": "baseline no-op through any symlink; candidate behaves as the real path",
+              "observed": "base: real path rc=0/1/0/0; all three symlink forms rc=0 with empty stdout for all four modes. candidate: all four forms identical: summary rc=0 (same stdout hash), invalid case rc=1 invalid_case with empty stdout, full rc=0, self-test 39 checks passed"
+            },
+            {
+              "command": "same script: compare full report JSON, dropping revisions.current, candidate (4 path forms) vs base real path",
+              "expected": "equal",
+              "observed": "equal for all four; deck_sha256 b7fedc9d278e90a2c5110ab8f0de4d0b1e6254f32080c228a5afba9c286c9285; model_calls 0"
+            },
+            {
+              "command": "same script: missing-pin probe in a depth-1 local file:// clone (pinned object absent), --summary via real, directory symlink and file symlink",
+              "expected": "rc=1 pinned_revision_absent, no JSON",
+              "observed": "as expected for all three"
+            },
+            {
+              "command": "same script: import from another script file and from -e without argv[1], via real, directory symlink and file symlink; separate run in the candidate worktree with a nonexistent argv[1]",
+              "expected": "module imports, CLI does not run",
+              "observed": "rc=0 with empty stdout in each. The script's own nonexistent-argv1 probe was wrong (imported a nonexistent file, rc=1 ERR in resolver); it was rerun separately as stated"
+            },
+            {
+              "command": "same script: count factory-deck-* directories left in the isolated TMPDIR",
+              "expected": "0",
+              "observed": "0"
+            },
+            {
+              "command": "mise exec -- node --test (node v24.11.0, base checkout)",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "mise exec -- node --test (candidate worktree with the edit, before commit)",
+              "expected": "all pass",
+              "observed": "26 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "mise exec -- node docs/tools/context-relevance-fixture.mjs --self-test (F-088, candidate worktree)",
+              "expected": "pass",
+              "observed": "14 checks passed"
+            },
+            {
+              "command": "git diff --check; git diff --name-only base head",
+              "expected": "clean, one allowed path",
+              "observed": "clean; docs/tools/context-relevance-deck.mjs only"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 mise exec -- node coordination/claude-subscription.mjs --check (before claim)",
+              "expected": "ready, first-party",
+              "observed": "ready true; claude.ai; firstParty; pro; extra usage operator-confirmed disabled, not independently verified"
+            }
+          ],
+          "missing_evidence": [
+            "Independent R review and fresh integration not yet done.",
+            "Checks did not run in the Docker image from .factory/project.json.",
+            "No vendor integration tests run.",
+            "Check script is local, not committed; R should reproduce independently.",
+            "--preserve-symlinks-main not exercised.",
+            "No solver-quality, token or quota claim."
+          ],
+          "usage": {
+            "input_tokens": 20,
+            "output_tokens": 6770,
+            "cache_read_tokens": 524564,
+            "cache_write_tokens": 63002,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Partial: summed from the local Claude Code session transcript (10 assistant messages, deduplicated by message id) as flushed before queue submission; later turns, and any not yet flushed, are excluded, so it likely undercounts. Cost and quota coverage not exposed; unknown is null."
+          },
+          "elapsed_ms": 76022,
+          "elapsed_note": "First transcript timestamp to queue submission.",
+          "retries": 0,
+          "interventions": 0,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "8f78a76c-fee3-4d45-ab2c-182b0a38b859",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "claude-sonnet-5-6",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, headless, owner_laptop",
+            "effort": "harness reports 1.5; CLAUDE_EFFORT=medium",
+            "contribution": "F-132 claim, CLI main-guard fix, deterministic verification, submission",
+            "evidence_source": "pinned claim base, pushed candidate head, locally run commands, local session transcript for usage",
+            "uncertainty": "worker ID reused from earlier sessions as directed; extra usage disabled is operator-confirmed, not independently verified"
+          },
+          "limitations": [
+            "Invocation without the .mjs extension remains unrecognised, as before.",
+            "No committed regression test: only the one docs/tools file is an allowed path."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -48891,13 +49006,7 @@
           }
         }
       ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T08:01:14Z",
-        "heartbeat_at": "2026-12-25T08:01:14Z",
-        "base_sha": "5522b54ab5b409d8570690c24f44ddfd45371590"
-      }
+      "claim": null
     },
     {
       "id": "F-133",
