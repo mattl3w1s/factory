@@ -57641,7 +57641,7 @@
         "Do not change src/graph.mjs, src/context.mjs, src/context-cli.mjs, README.md, docs/usage.md, docs/operator-quickstart.md, docs/context-relevance-deck.md, docs/context-relevance-fixture.md, runtime, web, tests or protected paths. Do not overlap claimed F-002 dashboard work. Do not reopen F-123 or F-124.",
         "Verify the documented eligible-node edge rule against current origin/main with a temporary Git fixture covering a regular eligible target and an omitted preferred target with a lower-priority eligible extension. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "promoting",
+      "status": "promoted",
       "attempts": [
         {
           "attempt": 1,
@@ -57829,13 +57829,7 @@
           ]
         }
       ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T15:31:14Z",
-        "heartbeat_at": "2026-12-25T15:31:14Z",
-        "base_sha": "b40da09a678d844f377f9d25cbbd87e557e52785"
-      },
+      "claim": null,
       "history": [
         {
           "date": "2026-12-25T15:21:30Z",
@@ -57993,8 +57987,106 @@
             "evidence_source": "fresh origin/main b40da09a678d844f377f9d25cbbd87e557e52785",
             "uncertainty": null
           }
+        },
+        {
+          "date": "2026-12-25T15:31:50Z",
+          "reason": "Promote F-150 reviewed candidate 461f9061369612320facefcaa730cfde95b20662 as 867c21187795cd719268e87e2e5cd93b7e3afb46. C must confirm before complete. Leave F-149 review_ready. Do not merge the F-148 or F-137 reports. Do not steal F-002.",
+          "reviewed_head": "461f9061369612320facefcaa730cfde95b20662",
+          "integrated_sha": "867c21187795cd719268e87e2e5cd93b7e3afb46",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-150 promotion record",
+            "evidence_source": "fresh origin/main 867c21187795cd719268e87e2e5cd93b7e3afb46",
+            "uncertainty": null
+          }
         }
-      ]
+      ],
+      "promotion": {
+        "promoted_at": "2026-12-25T15:31:50Z",
+        "worker_id": "R-laptop-d1a93f6a",
+        "role": "R",
+        "claim": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "claimed_at": "2026-12-25T15:31:14Z",
+          "heartbeat_at": "2026-12-25T15:31:50Z",
+          "base_sha": "b40da09a678d844f377f9d25cbbd87e557e52785"
+        },
+        "reviewed_head": "461f9061369612320facefcaa730cfde95b20662",
+        "reviewed_base": "dd8cfab7a657a9488ba97ae25fadb5ba9e0b3029",
+        "integration_base": "f7cb7c7465e586c69fcd18c19f0978f8dacd1ff6",
+        "integrated_sha": "867c21187795cd719268e87e2e5cd93b7e3afb46",
+        "paths": [
+          "docs/context.md"
+        ],
+        "commands": [
+          {
+            "command": "apply reviewed F-150 docs/context.md from 461f906 onto fresh main f7cb7c7",
+            "expected": "only docs/context.md; reviewed blob identical",
+            "observed": "867c211; docs/context.md only; blob 600dc252673d1a23419030ab22cf2708b2e1dd9f; parent blob matched 5abf302"
+          },
+          {
+            "command": "independent F-150 docs and graph fixture against pre-integration docs and integrated docs",
+            "expected": "eligible-node omission and no lower-priority fallback; regular eligible edge kept",
+            "observed": "23/23 before push and after push"
+          },
+          {
+            "command": "mise exec -- node --test",
+            "expected": "baseline",
+            "observed": "26 pass, 0 fail before and after push"
+          },
+          {
+            "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... F-150 integration inspection",
+            "expected": "Claude inspects integration without git network",
+            "observed": "Claude recommended ready after reading docs/context.md; node commands were not run by Claude"
+          },
+          {
+            "command": "git push origin HEAD:main (non-force)",
+            "expected": "fast-forward",
+            "observed": "f7cb7c7..867c211"
+          }
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "subscription_coverage": null,
+          "explanation": "Claude plan-only inspection used first-party claude.ai. Token usage, cost, and quota coverage were not exposed. F-150 attempt usage remains the recorded partial snapshot; cost and quota remain null. Unknown is null, not zero."
+        },
+        "elapsed_ms": null,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+          "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+          "harness_version": null,
+          "model": "sonnet",
+          "provider": "claude.ai",
+          "model_version": null,
+          "routing": "official Claude Code first-party subscription, plan-only",
+          "effort": null,
+          "contribution": "independent F-150 eligible-node documentation promotion",
+          "evidence_source": "pinned candidate 461f906, integration 867c211, independent docs and graph fixture, Claude local inspection, and node --test",
+          "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+        },
+        "limitations": [
+          "C must confirm before complete.",
+          "Does not promote F-149.",
+          "Does not merge the F-148 or F-137 reports.",
+          "Does not overlap claimed F-002 web work."
+        ]
+      }
     }
   ],
   "decisions": [
