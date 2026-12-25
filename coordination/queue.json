@@ -52957,7 +52957,7 @@
     },
     {
       "id": "F-140",
-      "title": "Document the promoted opt-in windowed token snapshots in docs/queue-summary.md",
+      "title": "Document the promoted opt-in window token totals in docs/queue-summary.md",
       "kind": "code",
       "priority": 3,
       "depends_on": [
@@ -52967,9 +52967,9 @@
         "docs/queue-summary.md"
       ],
       "acceptance": [
-        "Update docs/queue-summary.md to document the promoted opt-in --window-token-totals report. The flag requires both --as-of and --since and reports recent recorded attempt, review, and promotion token snapshots by the existing role and category groups, using submitted_at, reviewed_at, and promoted_at respectively, with inclusive window boundaries. Current docs still say --as-of and --since filter only delivery metrics and do not mention --window-token-totals. Keep the current default, existing all-time --token-totals, completeness rules, delivery metrics, alias diagnostics, and existing frozen checks. State that missing usage stays unknown rather than zero, that the snapshots are not whole-session usage, billed cost, remaining quota, or exact consumption during a wall-clock window, and that missing or reversed bounds fail closed. Disclose that records with missing or invalid timestamps are excluded from the window without requiring record IDs or paths in the docs.",
-        "Do not change src/graph.mjs, src/context.mjs, src/context-cli.mjs, src/cli.mjs, extensions/context.ts, README.md, docs/tools/queue-summary.mjs, docs/tools/context-relevance-deck.mjs, docs/usage.md, docs/operator-quickstart.md, coordination/WORKER.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work. Do not revive blocked F-123 or F-124 documentation tasks. Do not merge the F-137 report. Do not change docs/context.md or docs/context-relevance-deck.md. Do not overlap ready F-141 docs/context.md work or ready F-142 docs/context-relevance-deck.md work.",
-        "Verify the documented windowed report against current origin/main with the integrated queue-summary tool. Confirm default and all-time --token-totals output stay unchanged without the new flag, and that --window-token-totals requires both bounds. Run node --test and the queue-summary self-test as baseline observation. Independent review required. Do not promote from I."
+        "Update docs/queue-summary.md to document promoted --window-token-totals. The flag requires --as-of and --since, uses submitted_at, reviewed_at and promoted_at with inclusive bounds, reports canonical known/unknown/sum with null when nothing was measured, keeps alias sums separate, and discloses missing or invalid timestamp exclusions without record IDs or paths. State that default output and all-time --token-totals stay unchanged without the new flag, and that snapshots are not whole sessions, billed cost, quota or exact consumption during a wall-clock window. Keep the existing completeness, delivery, --token-totals, cache-alias, queue-audit and output-bound sections.",
+        "Do not change docs/tools/queue-summary.mjs, docs/usage.md, docs/operator-quickstart.md, README.md, runtime, web, tests or protected paths. Do not overlap claimed F-002 dashboard work. Do not reopen F-123 or F-124.",
+        "Verify the documented window behavior against current origin/main with the promoted tool and a temporary fixture or equivalent deterministic check. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
       "status": "ready",
       "claim": null,
@@ -52994,12 +52994,31 @@
             "evidence_source": "fresh origin/main at 997fa81f4966779d684bdbd8f8be7f1874f330e6, coordinator note c-complete-f139-refill-docs.md; did not reuse cloud commit 76faf35c15c5e61ee4e8a4b7943d4dfba2c6a27e",
             "uncertainty": "exact coordinator queue blob 1a76071bf73e5078bed958a8e19e1d21fcf48381 was unavailable; reconstruction follows the coordinator records"
           }
+        },
+        {
+          "date": "2026-12-25T14:00:04Z",
+          "reason": "Correct drifted F-140 title and acceptance to the intended refill while the task remains ready and unclaimed. Published title was 'Document the promoted opt-in windowed token snapshots in docs/queue-summary.md'. Paths, priority, and dependencies already matched. No claim, implementation, review, or promotion.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+            "evidence_source": "fresh origin/main at 948ed931aa62fb976230f856dc0e0e412faddc47, coordinator handoff c-f140-f142-exact-records.md; did not reuse cloud commit ccc010300c91a71eac966c2f4ca0891b295ddb47",
+            "uncertainty": "exact coordinator queue blob a8ffe8b870e3396f1ad375acde3685306b747515 was unavailable; titles and acceptance copied from the handoff file"
+          }
         }
       ]
     },
     {
       "id": "F-141",
-      "title": "Document named-path-first graph hints in docs/context.md",
+      "title": "Document promoted named-path graph hints in docs/context.md",
       "kind": "code",
       "priority": 4,
       "depends_on": [
@@ -53009,9 +53028,9 @@
         "docs/context.md"
       ],
       "acceptance": [
-        "Update docs/context.md to document that current graph hints rank named tracked paths first. Current docs describe full-path-first ordering only for focus plans, while current src/graph.mjs ranks named tracked paths first in graph hints and does not let those paths' directory and extension tokens score other files. Keep the existing whole-word and compound matching notes, the 12-path graph cap, the focus-plan named-path rule, the tools-profile notes, and the context-relevance fixture instruction. Do not claim that unnamed-prompt graph ranking changed.",
-        "Do not change src/graph.mjs, src/context.mjs, src/context-cli.mjs, src/cli.mjs, extensions/context.ts, README.md, docs/tools/queue-summary.mjs, docs/tools/context-relevance-deck.mjs, docs/usage.md, docs/operator-quickstart.md, coordination/WORKER.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work. Do not revive blocked F-123 or F-124 documentation tasks. Do not merge the F-137 report. Do not change docs/queue-summary.md or docs/context-relevance-deck.md. Do not overlap ready F-140 docs/queue-summary.md work or ready F-142 docs/context-relevance-deck.md work.",
-        "Verify named-path graph hint behavior against current origin/main with a temporary fixture or equivalent deterministic check: a prompt that names a tracked path must list that path first among graph hints. Run node --test as baseline observation. Independent review required. Do not promote from I."
+        "Update docs/context.md so graph hints match current src/graph.mjs: full tracked paths named as whole tokens rank first; those path spans are removed before remaining words are scored; one-hop import neighbors of the named files are kept as candidates; prompts with no recognized tracked path keep the previous lexical ranking. Keep the existing compound-identifier matching description, the 12-path graph cap, and the statement that focused/tools/projected seeds take full paths named in the prompt first. Do not describe this ranking as a security boundary.",
+        "Do not change src/graph.mjs, src/context.mjs, src/context-cli.mjs, README.md, docs/usage.md, docs/operator-quickstart.md, docs/context-relevance-deck.md, runtime, web, tests or protected paths. Do not overlap claimed F-002 dashboard work. Do not reopen F-123 or F-124.",
+        "Verify the documented graph named-path behavior against current origin/main with a temporary fixture or equivalent deterministic check, including that a named exact path keeps its import neighbor. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
       "status": "ready",
       "claim": null,
@@ -53036,12 +53055,31 @@
             "evidence_source": "fresh origin/main at 997fa81f4966779d684bdbd8f8be7f1874f330e6, coordinator note c-complete-f139-refill-docs.md; did not reuse cloud commit 76faf35c15c5e61ee4e8a4b7943d4dfba2c6a27e",
             "uncertainty": "exact coordinator queue blob 1a76071bf73e5078bed958a8e19e1d21fcf48381 was unavailable; reconstruction follows the coordinator records"
           }
+        },
+        {
+          "date": "2026-12-25T14:00:04Z",
+          "reason": "Correct drifted F-141 title and acceptance to the intended refill while the task remains ready and unclaimed. Published title was 'Document named-path-first graph hints in docs/context.md'. Paths, priority, and dependencies already matched. No claim, implementation, review, or promotion.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+            "evidence_source": "fresh origin/main at 948ed931aa62fb976230f856dc0e0e412faddc47, coordinator handoff c-f140-f142-exact-records.md; did not reuse cloud commit ccc010300c91a71eac966c2f4ca0891b295ddb47",
+            "uncertainty": "exact coordinator queue blob a8ffe8b870e3396f1ad375acde3685306b747515 was unavailable; titles and acceptance copied from the handoff file"
+          }
         }
       ]
     },
     {
       "id": "F-142",
-      "title": "Update stale F-126 deck observations in docs/context-relevance-deck.md",
+      "title": "Correct stale F-126 deck observations after the F-133 graph promotion",
       "kind": "code",
       "priority": 5,
       "depends_on": [
@@ -53051,9 +53089,9 @@
         "docs/context-relevance-deck.md"
       ],
       "acceptance": [
-        "Update docs/context-relevance-deck.md so the observed-results section matches current main after F-133. Current notes still report graph blob eb62723, graph@current precision 0.693, 17 irrelevant files, and exact-path graph filling 12 slots with 10 irrelevant files. Record the current development-set-only measurements: graph blob 4eaa2348d9a9724ccaee19549124c5cb0005d2f5; graph@current macro recall 0.667 over 10 cases; macro precision 0.785 over 9 defined cases; 7 irrelevant files; 21 files selected; exact-path graph@current recall 1 and precision 1 for src/ingest/parseManifest.mjs and src/ingest/schemaRules.mjs. Keep the frozen cases, deck digest b7fedc9d278e90a2c5110ab8f0de4d0b1e6254f32080c228a5afba9c286c9285, pinned observations, research-only limits, and the statement that these are deck observations rather than a promotion oracle. Do not change the deck cases or the deck utility.",
-        "Do not change src/graph.mjs, src/context.mjs, src/context-cli.mjs, src/cli.mjs, extensions/context.ts, README.md, docs/tools/queue-summary.mjs, docs/tools/context-relevance-deck.mjs, docs/usage.md, docs/operator-quickstart.md, coordination/WORKER.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work. Do not revive blocked F-123 or F-124 documentation tasks. Do not merge the F-137 report. Do not change docs/queue-summary.md or docs/context.md. Do not overlap ready F-140 docs/queue-summary.md work or ready F-141 docs/context.md work.",
-        "Verify the updated observations against current origin/main by rerunning the deck summary and the exact-path case. Run node --test and the deck self-test as baseline observation. Independent review required. Do not promote from I."
+        "Update docs/context-relevance-deck.md so the observed-results table and exact-path note match current origin/main. Current graph blob is 4eaa2348d9a9724ccaee19549124c5cb0005d2f5. Current graph@current summary: macro recall 0.667 over 10 cases, macro precision 0.785 over 9 defined cases, 7 irrelevant files, 21 files selected. Current exact-path graph@current selects src/ingest/parseManifest.mjs and src/ingest/schemaRules.mjs with recall 1 and precision 1. Keep the document research-only and not a promotion oracle. Do not claim token, quota, cost or solver-accuracy results. Leave pinned-revision numbers labeled as pinned.",
+        "Do not change docs/tools/context-relevance-deck.mjs, the frozen deck cases, src/graph.mjs, docs/context.md, tests or protected paths. Do not overlap claimed F-002 dashboard work. Do not reopen F-123 or F-124.",
+        "Reproduce the documented current numbers with node docs/tools/context-relevance-deck.mjs --summary and --case exact-path on current origin/main. Run the deck self-test and node --test as baseline observation. Independent review required. Do not promote from I."
       ],
       "status": "ready",
       "claim": null,
@@ -53077,6 +53115,25 @@
             "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
             "evidence_source": "fresh origin/main at 997fa81f4966779d684bdbd8f8be7f1874f330e6, coordinator note c-complete-f139-refill-docs.md; did not reuse cloud commit 76faf35c15c5e61ee4e8a4b7943d4dfba2c6a27e",
             "uncertainty": "exact coordinator queue blob 1a76071bf73e5078bed958a8e19e1d21fcf48381 was unavailable; reconstruction follows the coordinator records"
+          }
+        },
+        {
+          "date": "2026-12-25T14:00:04Z",
+          "reason": "Correct drifted F-142 title and acceptance to the intended refill while the task remains ready and unclaimed. Published title was 'Update stale F-126 deck observations in docs/context-relevance-deck.md'. Paths, priority, and dependencies already matched. No claim, implementation, review, or promotion.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+            "evidence_source": "fresh origin/main at 948ed931aa62fb976230f856dc0e0e412faddc47, coordinator handoff c-f140-f142-exact-records.md; did not reuse cloud commit ccc010300c91a71eac966c2f4ca0891b295ddb47",
+            "uncertainty": "exact coordinator queue blob a8ffe8b870e3396f1ad375acde3685306b747515 was unavailable; titles and acceptance copied from the handoff file"
           }
         }
       ]
