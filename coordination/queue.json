@@ -29835,7 +29835,7 @@
         "Do not change queue-audit.mjs, queue-summary.mjs, task-packet.mjs, README.md, docs/usage.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work.",
         "Freeze synthetic checks for invalid owned-claim timestamps, valid owned claims, idle selection, and large-queue read. Run node coordination/poll.mjs --self-test and node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "promoting",
+      "status": "promoted",
       "attempts": [
         {
           "attempt": 1,
@@ -30481,14 +30481,108 @@
             "evidence_source": "fresh origin/main 72c9e9eebef60b52126af7a1fa1178674b14d085",
             "uncertainty": null
           }
+        },
+        {
+          "date": "2026-12-25T03:22:45Z",
+          "reason": "Record F-091 promotion of reviewed candidate 29814181aa84f7cec981a9969d8d1922492fd79d as 9d870ca1e2e99caff6f7f9f42eb43164a2971cf5. Leave F-062 blocked. F-002 claim was not stolen.",
+          "reviewed_head": "29814181aa84f7cec981a9969d8d1922492fd79d",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-091 promotion queue record",
+            "evidence_source": "fresh origin/main 9d870ca1e2e99caff6f7f9f42eb43164a2971cf5 with integrated poll blob f8dcca2",
+            "uncertainty": null
+          }
         }
       ],
-      "claim": {
-        "role": "R",
+      "claim": null,
+      "promotion": {
+        "promoted_at": "2026-12-25T03:22:45Z",
         "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T03:22:11Z",
-        "heartbeat_at": "2026-12-25T03:22:11Z",
-        "base_sha": "72c9e9eebef60b52126af7a1fa1178674b14d085"
+        "role": "R",
+        "claim": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "claimed_at": "2026-12-25T03:22:11Z",
+          "heartbeat_at": "2026-12-25T03:22:45Z",
+          "base_sha": "72c9e9eebef60b52126af7a1fa1178674b14d085"
+        },
+        "reviewed_head": "29814181aa84f7cec981a9969d8d1922492fd79d",
+        "reviewed_base": "33ce2e5f603a92f7d4e606095adb82484cddbe09",
+        "integration_base": "d16a63e549f0680aa2cfb5730ad8f95ad721d64f",
+        "integrated_sha": "9d870ca1e2e99caff6f7f9f42eb43164a2971cf5",
+        "paths": [
+          "coordination/poll.mjs"
+        ],
+        "commands": [
+          {
+            "command": "cherry-pick reviewed F-091 commit onto fresh main d16a63e",
+            "expected": "clean apply; reviewed diff identical",
+            "observed": "9d870ca; poll.mjs only; reviewed diff identical; blob f8dcca2"
+          },
+          {
+            "command": "node coordination/poll.mjs --self-test",
+            "expected": "22 checks passed",
+            "observed": "22 checks passed"
+          },
+          {
+            "command": "independent validUtc and eligible() probes for impossible timestamps, leap day, millis, missing timestamps, valid owned claim, R reviewing, idle selection, and host mismatch",
+            "expected": "impossible timestamps fail closed; valid claims resume; idle and host checks preserved",
+            "observed": "impossible dates and hour 24 fail closed; leap day and millis remain valid; valid resume; idle undefined; host mismatch preserved"
+          },
+          {
+            "command": "git show origin/main:coordination/queue.json with 16 MiB buffer",
+            "expected": "large-queue read support preserved",
+            "observed": "1821492 bytes; 97 tasks"
+          },
+          {
+            "command": "mise exec -- node --test",
+            "expected": "baseline",
+            "observed": "26 pass, 0 fail"
+          },
+          {
+            "command": "git push origin HEAD:main (non-force)",
+            "expected": "fast-forward",
+            "observed": "d16a63e..9d870ca"
+          }
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "subscription_coverage": null,
+          "explanation": "No model inference ran for this promotion. Unknown is null, not zero."
+        },
+        "elapsed_ms": 90000,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+          "harness": "Cursor Agent",
+          "harness_version": null,
+          "model": "Composer",
+          "provider": "Cursor",
+          "model_version": null,
+          "routing": "cursor-native-laptop",
+          "effort": null,
+          "contribution": "independent F-091 integration verification and non-force promotion",
+          "evidence_source": "fresh main integration worktree, pinned reviewed candidate, post-push origin/main checks",
+          "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+        },
+        "limitations": [
+          "C must confirm integrated SHA before complete.",
+          "F-062 remains blocked. F-002 claim was not stolen."
+        ]
       }
     },
     {
