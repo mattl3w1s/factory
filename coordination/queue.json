@@ -42120,14 +42120,8 @@
         "Do not change src/context.mjs, src/context-cli.mjs, src/cli.mjs, extensions/context.ts, docs/context.md, coordination/WORKER.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work, review_ready F-113 extensions/context.ts work, or ready F-115 docs/context.md work.",
         "Verify the documented CLI --column behavior against current origin/main with a temporary fixture or equivalent deterministic check. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "promoting",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T05:27:38Z",
-        "heartbeat_at": "2026-12-25T05:27:38Z",
-        "base_sha": "f346c1d97e3f53593c0c7c7d493234c205ac5418"
-      },
+      "status": "promoted",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -42454,8 +42448,111 @@
             "evidence_source": "fresh origin/main f346c1d97e3f53593c0c7c7d493234c205ac5418",
             "uncertainty": null
           }
+        },
+        {
+          "date": "2026-12-25T05:28:51Z",
+          "reason": "Record F-116 promotion of reviewed candidate 2d3ba654a825353f2c7bb71cf3e4767bb516a680 as c2fc9b25f465ff49aa20a8590412c2a943f2a146. Only docs/usage.md was applied. F-116 usage tokens remain null. Leave F-062 blocked. F-002 claim was not stolen. F-117 and F-118 were not claimed or reviewed.",
+          "reviewed_head": "2d3ba654a825353f2c7bb71cf3e4767bb516a680",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-116 promotion queue record",
+            "evidence_source": "fresh origin/main c2fc9b25f465ff49aa20a8590412c2a943f2a146 with integrated docs/usage.md blob 8a891c8",
+            "uncertainty": null
+          }
         }
-      ]
+      ],
+      "promotion": {
+        "promoted_at": "2026-12-25T05:28:51Z",
+        "worker_id": "R-laptop-d1a93f6a",
+        "role": "R",
+        "claim": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "claimed_at": "2026-12-25T05:27:38Z",
+          "heartbeat_at": "2026-12-25T05:28:51Z",
+          "base_sha": "f346c1d97e3f53593c0c7c7d493234c205ac5418"
+        },
+        "reviewed_head": "2d3ba654a825353f2c7bb71cf3e4767bb516a680",
+        "reviewed_base": "3b8a13181f6f247cdcdd021c097ea82544afaf17",
+        "integration_base": "262fba4bc2ad188b18fe3990c830b6c4de1f02d0",
+        "integrated_sha": "c2fc9b25f465ff49aa20a8590412c2a943f2a146",
+        "paths": [
+          "docs/usage.md"
+        ],
+        "commands": [
+          {
+            "command": "apply reviewed F-116 docs/usage.md patch 3b8a131..2d3ba65 onto fresh main 262fba4",
+            "expected": "clean apply; reviewed diff identical; only docs/usage.md",
+            "observed": "c2fc9b2; docs/usage.md only; reviewed diff identical; blob 8a891c8"
+          },
+          {
+            "command": "independent context CLI --column fixture against integrated and post-push origin/main src/context-cli.mjs",
+            "expected": "default first 1000 units; --column window contains late-line marker with documented metadata",
+            "observed": "16/16 checks passed; default omitted TAILMARK; --column 1501 returned textStart 708, textEnd 1708, lineLength 1708, columnOffset 792, units utf16-code-units"
+          },
+          {
+            "command": "node docs/tools/context-relevance-fixture.mjs --self-test",
+            "expected": "14 checks passed",
+            "observed": "14 checks passed"
+          },
+          {
+            "command": "mise exec -- node --test",
+            "expected": "baseline",
+            "observed": "26 pass, 0 fail"
+          },
+          {
+            "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... F-116 integration inspection",
+            "expected": "Claude inspects integration without git network",
+            "observed": "Claude recommended ready after reading staged docs/usage.md; node commands required approval and were not counted as a defect"
+          },
+          {
+            "command": "git push origin HEAD:main (non-force)",
+            "expected": "fast-forward",
+            "observed": "262fba4..c2fc9b2"
+          }
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "subscription_coverage": null,
+          "explanation": "Claude plan-only inspection used first-party claude.ai. Token usage and quota coverage were not exposed. F-116 attempt usage tokens remain null. Unknown is null, not zero."
+        },
+        "elapsed_ms": null,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+          "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+          "harness_version": null,
+          "model": "sonnet",
+          "provider": "claude.ai",
+          "model_version": null,
+          "routing": "official Claude Code first-party subscription, plan-only",
+          "effort": null,
+          "contribution": "independent F-116 integration verification and non-force promotion of docs/usage.md only",
+          "evidence_source": "fresh main integration worktree, pinned reviewed candidate, post-push origin/main checks",
+          "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+        },
+        "limitations": [
+          "Documentation promotion; C must confirm the integrated SHA before complete.",
+          "F-116 attempt usage tokens remain null.",
+          "F-062 remains blocked.",
+          "F-002 claim was not stolen.",
+          "F-117 and F-118 were not claimed or reviewed."
+        ]
+      }
     },
     {
       "id": "F-117",
