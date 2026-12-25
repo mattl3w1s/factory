@@ -47952,14 +47952,8 @@
         "Do not change src/graph.mjs, src/context.mjs, src/context-cli.mjs, src/cli.mjs, extensions/context.ts, README.md, docs/context.md, docs/usage.md, docs/context-relevance-deck.md, docs/tools/context-relevance-deck.mjs, coordination/WORKER.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work, promotion_ready F-128 docs/usage.md work, or review_ready F-129 README.md work. Do not revive blocked F-123 or F-124 documentation tasks.",
         "Verify the documented related-test truncation behavior against current origin/main with a temporary fixture or equivalent deterministic check. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "promoting",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T07:17:17Z",
-        "heartbeat_at": "2026-12-25T07:17:17Z",
-        "base_sha": "25ae44300b0b67a49be390f94f3ee97341d99392"
-      },
+      "status": "promoted",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -48278,8 +48272,113 @@
             "evidence_source": "fresh origin/main 25ae44300b0b67a49be390f94f3ee97341d99392",
             "uncertainty": null
           }
+        },
+        {
+          "date": "2026-12-25T07:18:04Z",
+          "reason": "Independently promoted F-130 candidate afd7b690ec0f2aba11a2b20c3606d89d1589cd44 as 1bd8974b6edee0d5c54850e5de54b444a0e9c634. Path limited to docs/operator-quickstart.md. Partial usage snapshot kept; cost and quota remain null. Leave F-131 for review. Leave F-062, F-123, and F-124 blocked. Do not steal F-002. Leave F-125 through F-129 complete.",
+          "reviewed_head": "afd7b690ec0f2aba11a2b20c3606d89d1589cd44",
+          "integrated_sha": "1bd8974b6edee0d5c54850e5de54b444a0e9c634",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-130 promotion queue record",
+            "evidence_source": "fresh origin/main 1bd8974b6edee0d5c54850e5de54b444a0e9c634",
+            "uncertainty": null
+          }
         }
-      ]
+      ],
+      "promotion": {
+        "promoted_at": "2026-12-25T07:18:04Z",
+        "worker_id": "R-laptop-d1a93f6a",
+        "role": "R",
+        "claim": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "claimed_at": "2026-12-25T07:17:17Z",
+          "heartbeat_at": "2026-12-25T07:18:04Z",
+          "base_sha": "25ae44300b0b67a49be390f94f3ee97341d99392"
+        },
+        "reviewed_head": "afd7b690ec0f2aba11a2b20c3606d89d1589cd44",
+        "reviewed_base": "beca556bec46490c48b1fd49daeb0d391d42cb9e",
+        "integration_base": "0efbd546236d8d4e3965f5cf9f35264a5b65d198",
+        "integrated_sha": "1bd8974b6edee0d5c54850e5de54b444a0e9c634",
+        "paths": [
+          "docs/operator-quickstart.md"
+        ],
+        "commands": [
+          {
+            "command": "apply reviewed F-130 docs/operator-quickstart.md from afd7b69 onto fresh main 0efbd54",
+            "expected": "only docs/operator-quickstart.md; reviewed blob identical",
+            "observed": "1bd8974; docs/operator-quickstart.md only; blob f7b1cd4; current main parent blob matched candidate parent af60f0f"
+          },
+          {
+            "command": "independent related-test promotion fixture against integrated quickstart and current src/context.mjs",
+            "expected": "neighborhoodTruncated and limitTruncated match documented text; no default tests depth",
+            "observed": "28/28 before and after push"
+          },
+          {
+            "command": "node docs/tools/context-relevance-fixture.mjs --self-test",
+            "expected": "14 checks passed",
+            "observed": "14 checks passed"
+          },
+          {
+            "command": "mise exec -- node --test",
+            "expected": "baseline",
+            "observed": "26 pass, 0 fail before and after push"
+          },
+          {
+            "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... F-130 integration inspection",
+            "expected": "Claude inspects integration without git network",
+            "observed": "Claude recommended ready after reading staged docs/operator-quickstart.md; node commands were not run by Claude"
+          },
+          {
+            "command": "git push origin HEAD:main (non-force)",
+            "expected": "fast-forward",
+            "observed": "0efbd54..1bd8974"
+          }
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "subscription_coverage": null,
+          "explanation": "Claude plan-only inspection used first-party claude.ai. Token usage, cost, and quota coverage were not exposed. F-130 attempt usage remains the recorded partial snapshot; cost and quota remain null. Unknown is null, not zero."
+        },
+        "elapsed_ms": null,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+          "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+          "harness_version": null,
+          "model": "sonnet",
+          "provider": "claude.ai",
+          "model_version": null,
+          "routing": "official Claude Code first-party subscription, plan-only",
+          "effort": null,
+          "contribution": "independent F-130 integration verification and non-force promotion of docs/operator-quickstart.md only",
+          "evidence_source": "fresh main integration worktree, pinned reviewed candidate afd7b69, post-push origin/main checks",
+          "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+        },
+        "limitations": [
+          "Code promotion; C must confirm the integrated SHA before complete.",
+          "F-130 attempt usage remains a partial snapshot; cost and quota remain null.",
+          "F-062, F-123, and F-124 remain blocked.",
+          "F-002 claim was not stolen.",
+          "F-125 through F-129 remain complete.",
+          "F-131 was left review_ready for later independent review."
+        ]
+      }
     },
     {
       "id": "F-131",
