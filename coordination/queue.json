@@ -34457,8 +34457,83 @@
       ],
       "priority": 6,
       "kind": "code",
-      "status": "claimed",
-      "attempts": [],
+      "status": "submitted",
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T03:37:52Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T03:37:11Z",
+            "heartbeat_at": "2026-12-25T03:37:52Z",
+            "base_sha": "0999855697bbee6ef3e0a3e7c6e0cbf5bba053e8"
+          },
+          "candidate": {
+            "branch": "cursor/f-103-match-centered-snippets-8ed0",
+            "base_sha": "0999855697bbee6ef3e0a3e7c6e0cbf5bba053e8",
+            "head_sha": "6d39ea6c7eaca182a4da24c1b6f15211243c55ed",
+            "changed_paths": [
+              "src/context.mjs"
+            ]
+          },
+          "summary": "searchFiles now returns a 300-character snippet centered on the first match for long-line hits, with snippet_start, snippet_end, clipped, match_start, match_offset and units utf16-code-units. Short lines keep the full line text. Literal and word matching, case-insensitivity, limits and scan metadata remain. Temporary fixture: baseline late NEEDLE_LATE, punctuation, case and word hits returned the first 300 characters without the query; candidate snippets included the query. Early long-line hit still returned the original first 300 characters. No-hit stayed empty. limit 1 set truncated true. Measured candidate match JSON bytes: late 456, word 624, short 169. node --test 26/26. Claude poll dispatch selected F-103 and could not fetch origin, so it made no claim.",
+          "commands": [
+            {
+              "command": "FACTORY_WORKER_BACKEND=claude FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/poll.mjs I",
+              "expected": "dispatch F-103",
+              "observed": "Claude reported git fetch approval refusal; no claim; poll stopped"
+            },
+            {
+              "command": "temporary synthetic fixture against baseline and candidate searchFiles",
+              "expected": "baseline late-line snippets omit the query; candidate snippets contain the first match within 300 characters and record offsets",
+              "observed": "Baseline late NEEDLE_LATE text was 300 a characters and omitted the query. Candidate late snippet_start 71, match_start 320, match_offset 249, length 300, clipped true, query present. Short line remained \"short needle here\". Early hit text equaled the original first 300 characters. Case-insensitive mixedneedle, punctuation foo.bar(baz), and word needle on the late word line were present in candidate snippets. Word search did not match xxneedleyy. No-hit returned 0 matches. limit 1 truncated true."
+            },
+            {
+              "command": "node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Claude dispatch did not complete the claim or implementation.",
+            "Quota not measured.",
+            "Fixture is temporary and not committed; independent R verification required."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude dispatch ran but counters were not exposed. Cursor worker counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 160000,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+            "effort": null,
+            "contribution": "F-103 implementation, fixture comparison and submission",
+            "evidence_source": "candidate 6d39ea6c7eaca182a4da24c1b6f15211243c55ed on src/context.mjs; temporary fixture; node --test",
+            "uncertainty": "Offsets are JavaScript UTF-16 code units, not Unicode code points or bytes. No token or solver success claim."
+          },
+          "limitations": [
+            "Snippet offsets use JavaScript UTF-16 code units.",
+            "Temporary fixture is not in the repository.",
+            "Do not promote from I."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -34495,13 +34570,33 @@
             "harness_version": null,
             "model_version": null
           }
+        },
+        {
+          "date": "2026-12-25T03:37:52Z",
+          "reason": "Submit F-103 candidate cursor/f-103-match-centered-snippets-8ed0 at 6d39ea6c7eaca182a4da24c1b6f15211243c55ed. Changed src/context.mjs only. Independent review required. Do not promote from I.",
+          "reviewed_head": "6d39ea6c7eaca182a4da24c1b6f15211243c55ed",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+            "effort": null,
+            "contribution": "F-103 implementation, fixture comparison and submission",
+            "evidence_source": "candidate 6d39ea6c7eaca182a4da24c1b6f15211243c55ed on src/context.mjs; temporary fixture; node --test",
+            "uncertainty": "Offsets are JavaScript UTF-16 code units, not Unicode code points or bytes. No token or solver success claim."
+          }
         }
       ],
       "claim": {
         "role": "I",
         "worker_id": "I-laptop-bc7e138b3e",
         "claimed_at": "2026-12-25T03:37:11Z",
-        "heartbeat_at": "2026-12-25T03:37:11Z",
+        "heartbeat_at": "2026-12-25T03:37:52Z",
         "base_sha": "0999855697bbee6ef3e0a3e7c6e0cbf5bba053e8"
       }
     }
