@@ -12,7 +12,7 @@ node docs/tools/queue-summary.mjs --queue coordination/queue.json --as-of 2026-1
 node docs/tools/queue-summary.mjs --queue coordination/queue.json --as-of 2026-12-25T00:00:00Z --since 2026-12-24T00:00:00Z
 ```
 
-The utility reads a local queue JSON file and prints a bounded sanitized summary. It makes no model calls, network calls, or file mutations. The F-029 completeness invocation does not require `--as-of`. Delivery metrics require an explicit UTC `--as-of`. Optional `--since` starts the interval and is valid only with `--as-of`.
+The utility reads a local queue JSON file and prints a bounded sanitized summary. Pretty-printed output stays bounded as `coordination/queue.json` grows past 1 MiB. At most 200 task IDs and 50 claim-age rows are emitted; extra rows set `task_ids_truncated`, `claims_truncated`, and `output_truncated`. If pretty-printed output would still exceed 65536 bytes, the utility fails closed. It makes no model calls, network calls, or file mutations. The F-029 completeness invocation does not require `--as-of`. Delivery metrics require an explicit UTC `--as-of`. Optional `--since` starts the interval and is valid only with `--as-of`. Completeness labels are unchanged: missing usage stays unknown, and numeric zero stays known. Claim age still does not authorize reassignment.
 
 ## Completeness rules
 
@@ -75,6 +75,13 @@ node docs/tools/queue-audit.mjs --queue coordination/queue.json
 ```
 
 See [docs/queue-audit.md](queue-audit.md).
+
+## F-090 output-bound checks
+
+1. A queue with more than 200 tasks keeps `task_count` and truncates `task_ids` with `output_truncated`.
+2. Completeness labels for numeric zero remain known.
+3. Pretty-printed output over 65536 bytes fails closed.
+4. The input queue file is not mutated.
 
 ## Out of scope
 
