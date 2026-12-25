@@ -39814,104 +39814,104 @@
         "Do not change src/context.mjs, src/graph.mjs, docs/usage.md, README.md, docs/operator-quickstart.md, coordination/WORKER.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work, promotion_ready F-107 README.md work, promotion_ready F-108 operator-quickstart work, review_ready F-109 context.mjs work, or ready F-110 WORKER.md work.",
         "Verify the documented search behavior against current origin/main with a temporary fixture or equivalent deterministic check. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "submitted",
+      "status": "review_ready",
       "claim": null,
       "attempts": [
-       {
-        "attempt": 1,
-        "submitted_at": "2026-12-25T04:33:37Z",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "role": "I",
-        "claim": {
-         "role": "I",
-         "worker_id": "I-laptop-bc7e138b3e",
-         "claimed_at": "2026-12-25T04:32:54Z",
-         "heartbeat_at": "2026-12-25T04:33:37Z",
-         "base_sha": "024ecea02ba7439fd5c8ce13d9697b2a10206e67"
-        },
-        "candidate": {
-         "branch": "claude/f-111-context-snippet-docs-8ed0",
-         "base_sha": "e9a172ec6f3a8f217c76782245d4446e9cf5d741",
-         "head_sha": "18b6bcfcfd2d6037324457d95b28ec3c6895c63c",
-         "changed_paths": [
-          "docs/context.md"
-         ]
-        },
-        "summary": "Added one paragraph to docs/context.md on search and refs results: one match per matching line; lines up to 300 UTF-16 code units returned whole; longer lines return a snippet of at most 300 units centered on the first match where line edges allow; surrogate and over-long-match behavior; meaning of matchStart, matchOffset, snippetStart, snippetEnd, clipped and units. Existing text is unchanged.",
-        "commands": [
-         {
-          "command": "mise exec -- node --test (node v24.11.0, base e9a172e, before the edit)",
-          "expected": "all pass",
-          "observed": "26 pass, 0 fail, 0 skipped"
-         },
-         {
-          "command": "mise exec -- node --test (working tree with the edit, then committed as 18b6bcf)",
-          "expected": "all pass",
-          "observed": "26 pass, 0 fail, 0 skipped"
-         },
-         {
-          "command": "temporary uncommitted fixture calling searchFiles from src/context.mjs in the candidate worktree (identical to base): lines of 6, 299 and 300 units; early, middle and end matches on long lines; case-insensitive and word queries; a 350-unit query; surrogate pairs at both edges. Checks text/offset consistency, the 300-unit bound and clipped on every case",
-          "expected": "documented behavior observed",
-          "observed": "10 searches passed"
-         },
-         {
-          "command": "mise exec -- node docs/tools/context-relevance-fixture.mjs --self-test",
-          "expected": "pass",
-          "observed": "14 checks passed"
-         },
-         {
-          "command": "git diff --check",
-          "expected": "clean",
-          "observed": "clean"
-         },
-         {
-          "command": "FACTORY_CLAUDE_PLAN_ONLY=1 mise exec -- node coordination/claude-subscription.mjs --check",
-          "expected": "ready, first-party",
-          "observed": "ready true; claude.ai firstParty; pro; extra usage operator-confirmed disabled, not independently verified"
-         }
-        ],
-        "missing_evidence": [
-         "Independent R review not yet done.",
-         "Checks did not run in the Docker image from .factory/project.json.",
-         "No vendor integration tests run.",
-         "refs was not exercised through the context CLI; it was checked as searchFiles with word=true.",
-         "Subscription quota not measured."
-        ],
-        "usage": {
-         "input_tokens": 18,
-         "output_tokens": 6186,
-         "cache_read_tokens": 465541,
-         "cache_write_tokens": 68328,
-         "reported_cost": null,
-         "subscription_coverage": null,
-         "explanation": "Summed from this worker session transcript over 9 model responses up to just before the queue submission step; later responses are not included. Cost and quota consumption are not exposed."
-        },
-        "elapsed_ms": 43000,
-        "retries": 0,
-        "retry_note": "elapsed_ms is claim to submission.",
-        "intervention_count": 0,
-        "intervention_note": "One automated prompt asked for a short progress update; it did not change the work.",
-        "provenance": {
-         "role": "I",
-         "worker_id": "I-laptop-bc7e138b3e",
-         "session_id": "ee31729d-af92-4cf6-af7d-62ec2ff57952",
-         "harness": "Claude Code",
-         "harness_version": "2.1.358",
-         "model": "claude-sonnet-5-6",
-         "provider": "Anthropic",
-         "model_version": null,
-         "routing": "native Claude Code; plan-only wrapper --check reported first-party claude.ai, pro subscription, ready; this session's launch path was not observed",
-         "effort": "1.5",
-         "contribution": "F-111 claim, docs/context.md change, verification and submission",
-         "evidence_source": "candidate 18b6bcfcfd2d6037324457d95b28ec3c6895c63c on base e9a172ec6f3a8f217c76782245d4446e9cf5d741; command output in this session",
-         "uncertainty": "Harness version is from the installed CLI. Worker ID was assigned at launch and was also used by earlier sessions."
-        },
-        "limitations": [
-         "Docs only; no behavior change.",
-         "Branch uses a claude/ prefix.",
-         "Do not promote from I."
-        ]
-       }
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T04:33:37Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T04:32:54Z",
+            "heartbeat_at": "2026-12-25T04:33:37Z",
+            "base_sha": "024ecea02ba7439fd5c8ce13d9697b2a10206e67"
+          },
+          "candidate": {
+            "branch": "claude/f-111-context-snippet-docs-8ed0",
+            "base_sha": "e9a172ec6f3a8f217c76782245d4446e9cf5d741",
+            "head_sha": "18b6bcfcfd2d6037324457d95b28ec3c6895c63c",
+            "changed_paths": [
+              "docs/context.md"
+            ]
+          },
+          "summary": "Added one paragraph to docs/context.md on search and refs results: one match per matching line; lines up to 300 UTF-16 code units returned whole; longer lines return a snippet of at most 300 units centered on the first match where line edges allow; surrogate and over-long-match behavior; meaning of matchStart, matchOffset, snippetStart, snippetEnd, clipped and units. Existing text is unchanged.",
+          "commands": [
+            {
+              "command": "mise exec -- node --test (node v24.11.0, base e9a172e, before the edit)",
+              "expected": "all pass",
+              "observed": "26 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "mise exec -- node --test (working tree with the edit, then committed as 18b6bcf)",
+              "expected": "all pass",
+              "observed": "26 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "temporary uncommitted fixture calling searchFiles from src/context.mjs in the candidate worktree (identical to base): lines of 6, 299 and 300 units; early, middle and end matches on long lines; case-insensitive and word queries; a 350-unit query; surrogate pairs at both edges. Checks text/offset consistency, the 300-unit bound and clipped on every case",
+              "expected": "documented behavior observed",
+              "observed": "10 searches passed"
+            },
+            {
+              "command": "mise exec -- node docs/tools/context-relevance-fixture.mjs --self-test",
+              "expected": "pass",
+              "observed": "14 checks passed"
+            },
+            {
+              "command": "git diff --check",
+              "expected": "clean",
+              "observed": "clean"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 mise exec -- node coordination/claude-subscription.mjs --check",
+              "expected": "ready, first-party",
+              "observed": "ready true; claude.ai firstParty; pro; extra usage operator-confirmed disabled, not independently verified"
+            }
+          ],
+          "missing_evidence": [
+            "Independent R review not yet done.",
+            "Checks did not run in the Docker image from .factory/project.json.",
+            "No vendor integration tests run.",
+            "refs was not exercised through the context CLI; it was checked as searchFiles with word=true.",
+            "Subscription quota not measured."
+          ],
+          "usage": {
+            "input_tokens": 18,
+            "output_tokens": 6186,
+            "cache_read_tokens": 465541,
+            "cache_write_tokens": 68328,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Summed from this worker session transcript over 9 model responses up to just before the queue submission step; later responses are not included. Cost and quota consumption are not exposed."
+          },
+          "elapsed_ms": 43000,
+          "retries": 0,
+          "retry_note": "elapsed_ms is claim to submission.",
+          "intervention_count": 0,
+          "intervention_note": "One automated prompt asked for a short progress update; it did not change the work.",
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "ee31729d-af92-4cf6-af7d-62ec2ff57952",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "claude-sonnet-5-6",
+            "provider": "Anthropic",
+            "model_version": null,
+            "routing": "native Claude Code; plan-only wrapper --check reported first-party claude.ai, pro subscription, ready; this session's launch path was not observed",
+            "effort": "1.5",
+            "contribution": "F-111 claim, docs/context.md change, verification and submission",
+            "evidence_source": "candidate 18b6bcfcfd2d6037324457d95b28ec3c6895c63c on base e9a172ec6f3a8f217c76782245d4446e9cf5d741; command output in this session",
+            "uncertainty": "Harness version is from the installed CLI. Worker ID was assigned at launch and was also used by earlier sessions."
+          },
+          "limitations": [
+            "Docs only; no behavior change.",
+            "Branch uses a claude/ prefix.",
+            "Do not promote from I."
+          ]
+        }
       ],
       "reviews": [],
       "history": [
@@ -39932,6 +39932,26 @@
             "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
             "evidence_source": "fresh origin/main at 9ed082f59ff2b074c053891ab4c5006f0b63e84b, coordinator note c-complete-f105-f106-authorize-f107-f108-release-f109-refill-f111.md; did not reuse parent 1a2360308c0290489378c68ff91ddaca315684c0, commit e0f094a18d910fbcee0e4e68dc470fc2e49b9b10, or cloud commit a94ce8f3e0c7a27a3c156370fcb19b56c6ed63c5",
             "uncertainty": "exact coordinator queue blob 546e929a21bd22cb9b7d56bd718aeabb24c04697 was unavailable; reconstruction follows the full coordinator records"
+          }
+        },
+        {
+          "date": "2026-12-25T04:35:48Z",
+          "reason": "Release F-111 from submitted to review_ready at 18b6bcfcfd2d6037324457d95b28ec3c6895c63c. Diff limited to docs/context.md. Attempts preserved. Independent review required. No promotion.",
+          "reviewed_head": "18b6bcfcfd2d6037324457d95b28ec3c6895c63c",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+            "evidence_source": "fresh origin/main at 07199f60ef181bd026c8c574ad3fa7f33b5b3713, coordinator note c-release-f111-refill-f113.md; did not reuse cloud commit 7059af1b9848936ea5b57b9183df7f3bc1981853",
+            "uncertainty": "exact coordinator queue blob d87ab0c5ff4d5ec6988882c8a835c52c11fc1ae6 was unavailable; reconstruction follows the full coordinator records and preserves existing F-111 attempt content"
           }
         }
       ]
@@ -39974,6 +39994,48 @@
             "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
             "evidence_source": "fresh origin/main at a72e97a3ed415b3f98cbcd395929eb917ccb868a, coordinator note c-release-f110-refill-f112.md; did not reuse cloud commit 14eec27b6561ce25442dd6f86e55fd1d3bbb7625",
             "uncertainty": "exact coordinator queue blob 5aca40927a05fb4fcca426da5579bb7986719ab5 was unavailable; reconstruction follows the full coordinator records"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-113",
+      "title": "Expose the promoted context readRange column window on the Pi factory_context tool",
+      "kind": "code",
+      "priority": 18,
+      "depends_on": [
+        "F-109"
+      ],
+      "allowed_paths": [
+        "extensions/context.ts"
+      ],
+      "acceptance": [
+        "Update extensions/context.ts so factory_context accepts an optional column argument and passes it through to the promoted readRange column window. Keep default read behavior unchanged when column is omitted. Document column among the named factory_context arguments. Do not add dependencies or model calls.",
+        "Do not change src/context.mjs, src/context-cli.mjs, src/cli.mjs, docs/context.md, coordination/WORKER.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work, review_ready F-111 docs/context.md work, or ready F-112 context-cli.mjs work.",
+        "Verify with a temporary fixture that default read output matches current origin/main, and that column retrieves a bounded window containing a late-line marker that the default prefix omits. Run node --test as baseline observation. Independent review required. Do not promote from I."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-25T04:35:48Z",
+          "reason": "Refill ready I work: expose the promoted context readRange column window on the Pi factory_context tool. Depends on complete F-109. Leave F-062 blocked. Do not claim in this step.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+            "evidence_source": "fresh origin/main at 07199f60ef181bd026c8c574ad3fa7f33b5b3713, coordinator note c-release-f111-refill-f113.md; did not reuse cloud commit 7059af1b9848936ea5b57b9183df7f3bc1981853",
+            "uncertainty": "exact coordinator queue blob d87ab0c5ff4d5ec6988882c8a835c52c11fc1ae6 was unavailable; reconstruction follows the full coordinator records and preserves existing F-111 attempt content"
           }
         }
       ]
