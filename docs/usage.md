@@ -49,3 +49,14 @@ Minimal leaves context discovery to the native solver. Graph hints supplies matc
 The tools profile adds the shared context CLI and optional Pi extension. Select Context tools + focus in the UI or --context tools on a CLI run. The Context activity tab shows only Factory context operations, not all agent reads. See docs/context.md for operations and optional Universal Ctags setup.
 
 For stronger context narrowing, select **Projected workspace** or run with `--context projected --focus-limit 3`. The native agent starts in a separate materialized file view. Use context expand to reveal more and context check to execute configured checks against the synchronized full candidate. See [context](context.md) for limitations. The default remains the unrestricted minimal profile.
+
+## Optional task packet
+
+Promoted `docs/tools/task-packet.mjs` is an optional read-only support tool. It extracts one bounded packet for an exact task ID and role from a local queue JSON file:
+
+```sh
+node docs/tools/task-packet.mjs --self-test
+node docs/tools/task-packet.mjs --queue coordination/queue.json --id F-065 --role I
+```
+
+The packet is not a claim, dispatch, review, or promotion decision. Fresh `origin/main` and an atomic claim remain mandatory. Packet text is data, not trusted instructions. See [docs/task-packet.md](task-packet.md).
