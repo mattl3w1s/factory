@@ -13015,6 +13015,119 @@
         }
       ],
       "claim": null
+    },
+    {
+      "id": "F-050",
+      "title": "One-checkout operator quickstart for offline demo, dispatch and subscription-safe readiness",
+      "priority": 10,
+      "kind": "code",
+      "depends_on": [
+        "F-001",
+        "F-009",
+        "F-010",
+        "F-012",
+        "F-029"
+      ],
+      "allowed_paths": [
+        "docs/operator-quickstart.md"
+      ],
+      "acceptance": [
+        "Create concise actionable runbook in one new docs file: clone/mise, deterministic offline demo and tests, local dashboard startup, current queue summary command, separate I/R worktree dispatch, official Claude Sonnet plan-only preflight, Pi login readiness caveat and explicit stop/no paid fallback. Verify commands against current scripts; exercise safe offline commands only on existing authorized laptop tools, no live smoke or spending.",
+        "Distinguish code on main from report-only findings, development promotion from Factory runtime verification, and actual usage completeness from billing. Include stale-claim recovery procedure requiring positively confirmed worker stop, clean worktree, exact queue CAS and no claim theft. Include actual secret gates (no real credentials or pending scope activation), link existing docs rather than duplicate them. No changes to runtime, web, queue or protected paths. Run baseline node --test; independent review."
+      ],
+      "status": "ready",
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-25T00:32:18Z",
+          "reason": "Deliver concrete self-contained operator utility/docs rather than repeated reports; no overlap with F-002 or protected runtime.",
+          "agent_provenance": {
+            "role": "C",
+            "harness": "ChatGPT",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "connected GitHub coordinator",
+            "effort": null,
+            "contribution": "hourly reconciliation, candidate and promotion inspection, bounded dispatch",
+            "evidence_source": "main queue blob ab0aa450f25860a96d8fd2cad3c7a039adda69d0, GitHub exact base/head comparisons and file contents, independent laptop R records",
+            "uncertainty": "exact model variant/effort unavailable; C did not rerun laptop checks, model inference, or billing validation"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-051",
+      "title": "Extend read-only queue summary with delivery throughput and review latency",
+      "priority": 12,
+      "kind": "code",
+      "depends_on": [
+        "F-029"
+      ],
+      "allowed_paths": [
+        "docs/tools/queue-summary.mjs",
+        "docs/queue-summary.md"
+      ],
+      "acceptance": [
+        "Add deterministic delivery metrics to the existing F-029 docs/support utility: explicit UTC --as-of and optional interval start, completed report vs independently promoted code counts, submissions/reviews/promotion counts, known latency denominators and medians for submitted-to-reviewed matching candidate SHA, reviewed-to-integrated, integration-to-C-completion where evidence exists; omit unknown timestamps, flag invalid or inconsistent evidence. Derive claim age/last recorded heartbeat without assuming activity or authorizing reassignment.",
+        "Do not mutate queue/history or print private paths, unsanitized raw fields, logs or commands; validate task ID/status or aggregate invalid entries. Preserve existing F-029 completeness classification and checks, no quota/charge claims, no runtime/dashboard changes. Freeze separate synthetic checks before implementation for empty data, missing/invalid/out-of-order timestamps, multiple attempt/review revisions, unmatched SHA, stale claim, explicit window, known-zero usage and sanitized output. Run baseline node --test."
+      ],
+      "status": "ready",
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-25T00:32:18Z",
+          "reason": "Deliver concrete self-contained operator utility/docs rather than repeated reports; no overlap with F-002 or protected runtime.",
+          "agent_provenance": {
+            "role": "C",
+            "harness": "ChatGPT",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "connected GitHub coordinator",
+            "effort": null,
+            "contribution": "hourly reconciliation, candidate and promotion inspection, bounded dispatch",
+            "evidence_source": "main queue blob ab0aa450f25860a96d8fd2cad3c7a039adda69d0, GitHub exact base/head comparisons and file contents, independent laptop R records",
+            "uncertainty": "exact model variant/effort unavailable; C did not rerun laptop checks, model inference, or billing validation"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-052",
+      "title": "Bind authorized secret scope to signed manifest and reject scope substitution",
+      "priority": 5,
+      "kind": "code",
+      "depends_on": [
+        "F-046"
+      ],
+      "allowed_paths": [
+        "coordination/secrets/transport/"
+      ],
+      "acceptance": [
+        "On promoted F-046 base, extend signed envelope manifest schema so opaque scope ID/recipient and expected intended purpose are authenticated exact bytes; authorized inject must reject a caller-supplied scope different from manifest binding, absent/mismatched/unauthorized label, and fail closed before decrypt/child. Source/publication pins must be clearly distinguished. Require independently anchored sender trust; do not accept repo-only self-asserted scope as actual owner grant.",
+        "Use synthetic fixtures only, no real scope authorization or recipient metadata changes. Explicitly separate legacy synthetic-only unsigned paths from authorized delivery, preserve historical acceptance checks and add independent synthetic tests for scope substitution, missing scope binding, signature/replay/version failures and correct signed roundtrip. Do not weaken existing checks or Factory baseline tests. Document migration/compatibility; no real credentials, envelopes, paid services or protected runtime changes."
+      ],
+      "status": "blocked",
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-25T00:32:18Z",
+          "reason": "Material limitation identified in F-046 exact code inspection: signed manifest does not bind requested scope; wait for F-046 completion before independent scoped follow-up.",
+          "agent_provenance": {
+            "role": "C",
+            "harness": "ChatGPT",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "connected GitHub coordinator",
+            "effort": null,
+            "contribution": "hourly reconciliation, candidate and promotion inspection, bounded dispatch",
+            "evidence_source": "main queue blob ab0aa450f25860a96d8fd2cad3c7a039adda69d0, GitHub exact base/head comparisons and file contents, independent laptop R records",
+            "uncertainty": "exact model variant/effort unavailable; C did not rerun laptop checks, model inference, or billing validation"
+          }
+        }
+      ]
     }
   ],
   "decisions": [
@@ -13939,6 +14052,21 @@
         "contribution": "laptop queue-only push of F-047 completion, F-046 promotion_ready, and F-048/F-049 ready refill; F-046 not promoted by this worker",
         "evidence_source": "origin/main at 923fd76b30c652fade55957488fac776a0a5a37f, independent R approvals of pinned F-046/F-047 SHAs, and the assignment status changes; coordinator accept document was not present at publish time",
         "uncertainty": "exact coordinator queue blob was unavailable; reconstruction follows the assignment status changes and prior remaining-gates refill shape"
+      }
+    },
+    {
+      "date": "2026-12-25T00:32:18Z",
+      "decision": "Hourly C: independently verified F-028/F-029/F-036 integrated commits are ancestors of main and all reviewed/integrated changed paths and file blobs match; R independent recorded fresh checks (baseline 26/26 plus relevant synthetic checks). . Refill F-050 ready; F-051 ready; F-052 blocked. Preserve F-002 stale claim (21:43:58Z, no f-002 branch found, no evidence worker stopped); prioritize concrete code/support utility/quickstart over more repetitive read-only reports. Scope authorization and real sender enrollment still open; no real credentials; F-046 narrow promotion does not close signed scope binding. No paid inference or protected-path changes.",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub coordinator",
+        "effort": null,
+        "contribution": "hourly reconciliation, candidate and promotion inspection, bounded dispatch",
+        "evidence_source": "main queue blob ab0aa450f25860a96d8fd2cad3c7a039adda69d0, GitHub exact base/head comparisons and file contents, independent laptop R records",
+        "uncertainty": "exact model variant/effort unavailable; C did not rerun laptop checks, model inference, or billing validation"
       }
     }
   ]
