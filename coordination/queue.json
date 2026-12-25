@@ -36973,15 +36973,99 @@
         "Do not change src/graph.mjs, src/context.mjs, docs/usage.md, README.md, docs/operator-quickstart.md, coordination/WORKER.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work, review_ready F-103 context.mjs work, review_ready F-104 evidence work, or ready F-105 usage.md work.",
         "Verify the documented graph behavior against current origin/main with a temporary fixture or equivalent deterministic check. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T03:59:47Z",
-        "heartbeat_at": "2026-12-25T03:59:47Z",
-        "base_sha": "bbb711ee4dd340dc9efd32fd1433d137ccfd53b8"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T04:00:34Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T03:59:47Z",
+            "heartbeat_at": "2026-12-25T04:00:34Z",
+            "base_sha": "bbb711ee4dd340dc9efd32fd1433d137ccfd53b8"
+          },
+          "candidate": {
+            "branch": "claude/f-106-context-graph-resolution-8ed0",
+            "base_sha": "bbb711ee4dd340dc9efd32fd1433d137ccfd53b8",
+            "head_sha": "fffea78774862cf13767267b61598991c1f24cb8",
+            "changed_paths": [
+              "docs/context.md"
+            ]
+          },
+          "summary": "docs/context.md index section gains one paragraph: extensionless relative import resolution order (exact path, then .js/.mjs/.ts/.jsx/.tsx/.cjs/.cts/.mts, then directory indexes tried as index.js, index.ts, index.mjs, index.jsx, index.tsx, index.cjs, index.cts, index.mts), and that it is a regex heuristic, not compiler-accurate module resolution. Two lines added; no existing text changed.",
+          "commands": [
+            {
+              "command": "temporary git fixtures calling indexRepo from src/graph.mjs, identical to origin/main d311ca5 (not committed)",
+              "expected": "documented order, exact-path precedence, untracked/package.json/bare-specifier negatives and edge provenance hold",
+              "observed": "37 checks, 0 failed"
+            },
+            {
+              "command": "same fixture against src/graph.mjs from the parent of 384bcff (pre-F-102 control)",
+              "expected": "newer extensions and indexes not resolved",
+              "observed": "37 checks, 22 failed"
+            },
+            {
+              "command": "git diff --check",
+              "expected": "clean",
+              "observed": "clean"
+            },
+            {
+              "command": "mise exec -- node --test (node v24.11.0, candidate worktree with the edit)",
+              "expected": "all pass",
+              "observed": "26 pass, 0 fail"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 mise exec -- node coordination/claude-subscription.mjs --check",
+              "expected": "ready, first-party",
+              "observed": "ready true; claude.ai firstParty; pro; extra usage operator-confirmed disabled, not independently verified"
+            }
+          ],
+          "missing_evidence": [
+            "Independent R review not yet done.",
+            "node --test was run on the candidate only, not separately on the base; the diff is documentation only.",
+            "Checks did not run in the Docker image from .factory/project.json.",
+            "No vendor integration tests run.",
+            "Subscription quota not measured."
+          ],
+          "usage": {
+            "input_tokens": 18,
+            "output_tokens": 8899,
+            "cache_read_tokens": 459934,
+            "cache_write_tokens": 58818,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Summed from this worker session transcript over 9 model responses, snapshot taken before the submission push; later responses are not included. Cost and quota consumption are not exposed."
+          },
+          "elapsed_ms": 47000,
+          "retries": 0,
+          "retry_note": "elapsed_ms is claim to submission.",
+          "intervention_count": 0,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "6ea586f6-7564-48d8-9528-e2f12e7f9923",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "claude-sonnet-5-6",
+            "provider": "Anthropic",
+            "model_version": null,
+            "routing": "native Claude Code; plan-only wrapper --check reported first-party claude.ai, pro subscription, ready; this session's launch path was not observed",
+            "effort": "1.5",
+            "contribution": "F-106 claim, docs change, verification and submission",
+            "evidence_source": "candidate fffea78774862cf13767267b61598991c1f24cb8 on base bbb711ee4dd340dc9efd32fd1433d137ccfd53b8; command output in this session",
+            "uncertainty": "Worker ID was assigned at launch and was also used by earlier sessions, including a different harness."
+          },
+          "limitations": [
+            "Documentation only.",
+            "Branch uses a claude/ prefix.",
+            "Do not promote from I."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
