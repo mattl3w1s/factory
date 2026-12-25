@@ -18508,7 +18508,7 @@
         "Preserve idle selection without inference: a deterministic queue check that finds no eligible task must still return without invoking a model. Keep poll selector self-test passing.",
         "Independent R review required. Do not promote from I."
       ],
-      "status": "reviewing",
+      "status": "reviewed",
       "attempts": [
         {
           "attempt": 1,
@@ -18588,7 +18588,117 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T01:43:57Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T01:43:20Z",
+            "heartbeat_at": "2026-12-25T01:43:57Z",
+            "base_sha": "afd71b8f72d98fd6e359fc43b7147818d7169102"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-066-poll-queue-read-8ed0",
+            "base_sha": "814cca7a82cf0e63e2eac167b4c3ff59bf57d717",
+            "head_sha": "83dfc7ec6ebd077d4e0312dc6b34e3db943d1aec",
+            "changed_paths": [
+              "coordination/poll.mjs"
+            ]
+          },
+          "summary": "Independent review approves F-066. Candidate changes only coordination/poll.mjs. git() now uses a 16 MiB maxBuffer and fails closed on spawn errors. Candidate poll read current origin/main queue.json of 1075855 bytes and 66 tasks. Main poll.mjs still fails git show with ENOBUFS. Idle I poll on the candidate printed No eligible work; no inference invoked. Selector self-test 7/7. Queue file was not shrunk. node --test 26/26. Not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Diff is only the allowed coordination/poll.mjs. eligible() and idle return are unchanged. Candidate blob 9fec3c1; main blob remains 83352f5."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent checks on current main: default spawnSync git show ENOBUFS; candidate git() parsed 66 tasks including F-066 reviewing and F-062 blocked; candidate poll.mjs I with non-owner worker I-idle-f066r returned without inference. Main poll.mjs I failed closed with Git operation failed: show and did not dispatch."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "16 MiB is a bounded raise. Candidate is not promoted. F-062 remains blocked. Claimed F-002 web work was not overlapped."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status 814cca7..83dfc7e",
+              "expected": "only coordination/poll.mjs",
+              "observed": "M coordination/poll.mjs"
+            },
+            {
+              "command": "spawnSync git show origin/main:coordination/queue.json with default maxBuffer",
+              "expected": "ENOBUFS against current queue",
+              "observed": "ENOBUFS; queue 1075855 bytes"
+            },
+            {
+              "command": "evaluate candidate git() against origin/main queue.json",
+              "expected": "JSON parse succeeds",
+              "observed": "read 1075854 trimmed bytes; 66 tasks; F-066 reviewing; F-062 blocked"
+            },
+            {
+              "command": "FACTORY_WORKER_ID=I-idle-f066r node <candidate> coordination/poll.mjs I",
+              "expected": "candidate reads current queue and returns idle without inference",
+              "observed": "No eligible work; no inference invoked."
+            },
+            {
+              "command": "FACTORY_WORKER_ID=I-idle-f066r node coordination/poll.mjs I on main",
+              "expected": "main poll still fails closed on large queue",
+              "observed": "Git operation failed: show; exit 1; no Dispatching"
+            },
+            {
+              "command": "node coordination/poll.mjs --self-test on candidate",
+              "expected": "7 checks passed",
+              "observed": "7 checks passed"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Live owned R poll was not run because it would dispatch reviewing F-066 and invoke inference."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No model inference ran. Cursor session counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 37000,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "independent F-066 poll.mjs large-queue read review",
+            "evidence_source": "pinned candidate poll.mjs, current origin/main queue.json, default vs raised maxBuffer reads, idle candidate poll, and node --test",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Code candidate; not promoted.",
+            "Does not shrink queue.json.",
+            "Does not review or release F-062."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-25T01:38:02Z",
@@ -18649,14 +18759,7 @@
             "uncertainty": "exact coordinator queue blob 39b87db8186a033bdf71ae96bea0eb1bda5aa538 was unavailable; reconstruction follows the coordinator intended status changes"
           }
         }
-      ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T01:43:20Z",
-        "heartbeat_at": "2026-12-25T01:43:20Z",
-        "base_sha": "afd71b8f72d98fd6e359fc43b7147818d7169102"
-      }
+      ]
     }
   ],
   "decisions": [
