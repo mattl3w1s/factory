@@ -36384,7 +36384,7 @@
       "title": "Owner laptop: verify headless Claude permission bypass and subscription dispatch",
       "kind": "report",
       "requires_host": "owner_laptop",
-      "status": "reviewing",
+      "status": "reviewed",
       "depends_on": [
         "F-010"
       ],
@@ -36485,7 +36485,115 @@
           }
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T03:59:07Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T03:57:55Z",
+            "heartbeat_at": "2026-12-25T03:59:07Z",
+            "base_sha": "63e502330e0ebda7e62f4bb5afb40de062af13f1"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-104-headless-claude-verify-8ed0",
+            "base_sha": "5f2a76b286ec198118a34280c9fe428cd25edf2f",
+            "head_sha": "ed20934c94628aee16cae40255e70f93d2e03caa",
+            "changed_paths": [
+              "docs/agent-evidence/F-104.md"
+            ]
+          },
+          "summary": "Independent review approves F-104 report ed20934. The candidate adds only docs/agent-evidence/F-104.md. Independent owner-laptop checks reproduced poll self-test 24/24, claude-subscription self-test 12/12, sanitized --check ready with first-party claude.ai Pro and requested sonnet, Claude Code 2.1.358, mise Node v24.11.0, git fetch exit 0, and node --test 26/26 with exit 0. Current poll.mjs selects --dangerously-skip-permissions only for owner_laptop, keeps --max-turns 25, and keeps acceptEdits on other hosts. The wrapper rejects fallback models. Queue history shows I-laptop-bc7e138b3e claimed and submitted F-104 under Claude Code provenance. No second live smoke was run. Usage remains null. Not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Pin 5f2a76b is a successor of 4f76c39. poll.mjs blob 79ee335 and claude-subscription.mjs blob 9f83d7b are unchanged from 4f76c39 through current origin/main. Self-test asserts owner_laptop gets --dangerously-skip-permissions and unspecified host gets acceptEdits, both with --max-turns 25. The 4f76c39 diff leaves the Pi spawn line unchanged."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent reruns: poll self-test 24 checks passed; wrapper self-test 12 checks passed; --check ready true, authMethod claude.ai, apiProvider firstParty, subscriptionType pro, requestedModel sonnet, extraUsage operator-confirmed-disabled-not-independently-verified. claude --version 2.1.358. mise node v24.11.0. git fetch exit 0. node --test exit 0, 26 pass. Host is the owner laptop Darwin machine. No credentials were read."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "R did not re-observe the live Claude process arguments; those remain implementer-reported and match launcher source. elapsed_ms is null; the submission records claude process age 71 s, while the report says elapsed time is in the queue submission. Extra-usage account setting, post-session handoff check, turn-cap exhaustion, and live Pi/non-laptop dispatch remain unverified, as the report discloses. One Claude Code safety refusal occurred despite bypass. Claude could not rerun node commands. F-062 remains blocked. F-002 claim was not stolen."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status 5f2a76b..ed20934",
+              "expected": "only docs/agent-evidence/F-104.md",
+              "observed": "A docs/agent-evidence/F-104.md"
+            },
+            {
+              "command": "node coordination/poll.mjs --self-test",
+              "expected": "24 checks passed",
+              "observed": "24 checks passed"
+            },
+            {
+              "command": "node coordination/claude-subscription.mjs --self-test",
+              "expected": "12 checks passed",
+              "observed": "12 checks passed"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs --check",
+              "expected": "ready first-party subscription, requested sonnet",
+              "observed": "ready true; claude.ai; firstParty; pro; sonnet; extra usage operator-confirmed-disabled-not-independently-verified"
+            },
+            {
+              "command": "claude --version; mise exec -- node --version; git fetch --quiet origin main; mise exec -- node --test",
+              "expected": "versions and baseline succeed",
+              "observed": "2.1.358; v24.11.0; fetch exit 0; node --test exit 0, 26 pass"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-104 inspection",
+              "expected": "Claude reviews local report without git network or a new smoke",
+              "observed": "Claude recommended approve; node commands required approval and were not counted as a candidate defect"
+            }
+          ],
+          "missing_evidence": [
+            "R did not re-observe the live Claude process table from the original dispatch.",
+            "Claude could not rerun the self-tests because node commands required approval.",
+            "Quota not measured."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude plan-only preflight reported first-party claude.ai Pro and Sonnet. Token usage and quota coverage were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 140000,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+            "harness_version": null,
+            "model": "sonnet",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, plan-only",
+            "effort": null,
+            "contribution": "independent F-104 owner-laptop headless Claude dispatch evidence review",
+            "evidence_source": "pinned report ed20934, independent self-tests and --check, queue claim/submit commits, Claude local inspection, and node --test",
+            "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured; live process arguments from the original dispatch were not re-observed"
+          },
+          "limitations": [
+            "Report-only candidate; not promoted.",
+            "Does not review or release F-062.",
+            "Does not overlap claimed F-002 web work.",
+            "No second live Claude smoke was run."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-25T03:48:06.796Z",
@@ -36541,15 +36649,29 @@
             "evidence_source": "fresh origin/main 63e502330e0ebda7e62f4bb5afb40de062af13f1",
             "uncertainty": null
           }
+        },
+        {
+          "date": "2026-12-25T03:59:07Z",
+          "reason": "Record F-104 independent review approval of candidate ed20934c94628aee16cae40255e70f93d2e03caa. Leave F-062 blocked. Do not steal F-002.",
+          "reviewed_head": "ed20934c94628aee16cae40255e70f93d2e03caa",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-104 review record",
+            "evidence_source": "fresh origin/main 964aec2dad6cbb417c81a4f418f57dc52dfed1f6",
+            "uncertainty": null
+          }
         }
       ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T03:57:55Z",
-        "heartbeat_at": "2026-12-25T03:57:55Z",
-        "base_sha": "63e502330e0ebda7e62f4bb5afb40de062af13f1"
-      }
+      "claim": null
     },
     {
       "id": "F-105",
