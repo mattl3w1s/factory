@@ -84,7 +84,23 @@ Categories are decided per record:
 
 Attempts and reviews use `candidate.head_sha` and `candidate.changed_paths`. Promotions use `integrated_sha` and `paths`. Paths are never taken from `allowed_paths`.
 
-The totals cover every recorded record, like the completeness counts: `--as-of` and `--since` filter only delivery metrics. They include failed and retried attempts. They are partial recorded snapshots, not complete usage, cost or remaining subscription quota, and categories are not a controlled comparison.
+The totals cover every recorded record, like the completeness counts. `--as-of` and `--since` do not filter all-time `--token-totals`. Those flags still start delivery metrics, and `--window-token-totals` uses them as inclusive window bounds. The totals include failed and retried attempts. They are partial recorded snapshots, not complete usage, cost or remaining subscription quota, and categories are not a controlled comparison.
+
+## Window token totals
+
+`--window-token-totals` adds a `window_token_totals` object. The flag requires both `--as-of` and `--since`. Without the flag, default output and all-time `--token-totals` stay unchanged.
+
+```sh
+node docs/tools/queue-summary.mjs --queue coordination/queue.json --as-of 2026-12-25T00:00:00Z --since 2026-12-24T00:00:00Z --window-token-totals
+```
+
+Both timestamps must be real UTC values. `since` must not be later than `as-of`. Missing either bound, an impossible calendar timestamp, or a reversed interval fails closed.
+
+The window groups records by `attempts`, `reviews` and `promotions`, then by the same delivery categories as `--token-totals`. Attempts use `submitted_at`, reviews use `reviewed_at`, and promotions use `promoted_at`. Both ends of `[since, as-of]` are inclusive. Each canonical token field has `known`, `unknown` and `sum`. A missing, `null`, negative, fractional or non-numeric value is unknown. `sum` is `null` when nothing was measured and `0` only when zero was measured.
+
+Noncanonical cache alias sums stay separate in `window_token_totals.cache_alias_diagnostic` and are never added to the canonical window sums. That diagnostic is omitted when no in-window record has an alias. Per-role `excluded` counts report `outside_window`, `missing_timestamp` and `invalid_timestamp` without record IDs or paths.
+
+Each snapshot is selected by when it was recorded, so its tokens may have been used before the window. These snapshots are not whole sessions, billed cost, quota or exact consumption during a wall-clock window.
 
 ## Frozen F-114 synthetic checks
 
