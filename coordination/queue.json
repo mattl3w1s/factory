@@ -16619,7 +16619,7 @@
       "priority": 52,
       "title": "Document reviewed F-057 service-scope publication rules in the scopes README",
       "kind": "code",
-      "status": "reviewing",
+      "status": "reviewed",
       "depends_on": [
         "F-057"
       ],
@@ -16700,7 +16700,100 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T01:20:15Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T01:19:56Z",
+            "heartbeat_at": "2026-12-25T01:20:15Z",
+            "base_sha": "5911dd478f82f0677ab40e8e5e6b66c8ce5aa8fe"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-058-scopes-readme-8ed0",
+            "base_sha": "7f4315d37ee46d4de3aff0520308a619a0525183",
+            "head_sha": "793efc93b62cb68a43445ad524430c691957e7d1",
+            "changed_paths": [
+              "coordination/secrets/scopes/README.md"
+            ]
+          },
+          "summary": "Independent review approves F-058. Candidate changes only coordination/secrets/scopes/README.md. The README documents reviewed F-057 publication rules: keep pending scope01 unchanged, publish any later authorized label as a new opaque record, and treat binding as not an owner grant. scope01.json blob remains 514f892 pending and synthetic-only. No new label was published. Registry and transport unchanged. node --test 26/26. Not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Diff is only the allowed scopes README. scope01.json blob 514f892 matches origin/main. Scopes directory still contains only README.md and scope01.json."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "README now records F-057 rules: keep scope01 pending synthetic-only; later authorized label is a new opaque record; authorized status requires owner or delegated review; binding is not an owner grant; pending or self-asserted labels remain fail-closed."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Documentation only; not promoted. Pending scope01 was not activated. No new label was published. Recipient trust not approved."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status 7f4315d..793efc9",
+              "expected": "only coordination/secrets/scopes/README.md",
+              "observed": "M coordination/secrets/scopes/README.md"
+            },
+            {
+              "command": "inspect candidate scopes directory and scope01.json",
+              "expected": "scope01 unchanged; no new label",
+              "observed": "scope01 blob 514f892 pending synthetic-only; only README.md and scope01.json"
+            },
+            {
+              "command": "compare README to reviewed F-057 publication rules",
+              "expected": "keep scope01; new opaque label; binding not a grant",
+              "observed": "those rules are documented"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No model inference ran. Cursor session counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 19961,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "independent F-058 scopes README review",
+            "evidence_source": "pinned candidate README, reviewed F-057 design, scope01 blob, and node --test",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Docs-only; not promoted.",
+            "Does not change scope01 or publish a new label.",
+            "Does not approve recipient trust."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-25T01:15:19Z",
@@ -16744,15 +16837,13 @@
         {
           "date": "2026-12-25T01:19:56Z",
           "reason": "R-laptop-d1a93f6a claimed F-058 for independent review of candidate 793efc93b62cb68a43445ad524430c691957e7d1. No promotion. scope01 unchanged."
+        },
+        {
+          "date": "2026-12-25T01:20:15Z",
+          "reason": "R-laptop-d1a93f6a independently reviewed F-058 candidate 793efc93b62cb68a43445ad524430c691957e7d1. Verdict approve. Scopes README documents F-057 rules; scope01 unchanged; no new label; no promotion."
         }
       ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T01:19:56Z",
-        "heartbeat_at": "2026-12-25T01:19:56Z",
-        "base_sha": "5911dd478f82f0677ab40e8e5e6b66c8ce5aa8fe"
-      }
+      "claim": null
     },
     {
       "id": "F-059",
