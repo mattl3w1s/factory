@@ -3,6 +3,8 @@
 Frozen synthetic acceptance for F-065 on claim base `87c21148f70cd4ca8d85fe7aedd556ccd74669f5`.
 This is a documentation/support utility, not the Factory runtime CLI. It does not dispatch, claim, review, or promote.
 
+The promoted task-packet tool remains optional. It is not wired into `poll.mjs`, runtime prompts, or mandatory worker startup. Fresh `origin/main` and an atomic claim remain mandatory.
+
 ## Usage
 
 ```sh
