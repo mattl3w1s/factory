@@ -22,8 +22,23 @@ const STALE_HEARTBEAT_MS = 15 * 60 * 1000;
 
 export function parseUtc(value) {
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z$/.test(value)) return null;
+  const year = Number(value.slice(0, 4));
+  const month = Number(value.slice(5, 7));
+  const day = Number(value.slice(8, 10));
+  const hour = Number(value.slice(11, 13));
+  const minute = Number(value.slice(14, 16));
+  const second = Number(value.slice(17, 19));
+  if (month < 1 || month > 12 || hour > 23 || minute > 59 || second > 59) return null;
   const ms = Date.parse(value);
-  return Number.isFinite(ms) ? ms : null;
+  if (!Number.isFinite(ms)) return null;
+  const parsed = new Date(ms);
+  if (parsed.getUTCFullYear() !== year
+    || parsed.getUTCMonth() + 1 !== month
+    || parsed.getUTCDate() !== day
+    || parsed.getUTCHours() !== hour
+    || parsed.getUTCMinutes() !== minute
+    || parsed.getUTCSeconds() !== second) return null;
+  return ms;
 }
 
 function safeId(value) {
@@ -466,7 +481,32 @@ function selfTest() {
   });
   assert.equal(missingTs.codes.invalid_claim_timestamp, 1);
 
-  console.log('queue-audit self-test: 19 checks passed');
+  const impossible = [
+    '2026-02-30T00:00:00Z',
+    '2026-12-25T24:00:00Z',
+    '2025-02-29T00:00:00Z'
+  ];
+  for (const stamp of impossible) {
+    const rolled = auditQueue({
+      tasks: [fixtureTask({
+        status: 'claimed',
+        claim: { role: 'I', worker_id: 'I-ok', claimed_at: stamp, heartbeat_at: '2026-12-25T00:00:00Z', base_sha: sha }
+      })]
+    });
+    assert.equal(rolled.codes.invalid_claim_timestamp, 1);
+    assert.equal(parseUtc(stamp), null);
+  }
+
+  const leap = auditQueue({
+    tasks: [fixtureTask({
+      status: 'claimed',
+      claim: { role: 'I', worker_id: 'I-ok', claimed_at: '2024-02-29T00:00:00Z', heartbeat_at: '2024-02-29T00:10:00Z', base_sha: sha }
+    })]
+  }, { asOf: '2024-02-29T00:12:00Z' });
+  assert.equal(leap.counts.error, 0);
+  assert.equal(parseUtc('2024-02-29T00:00:00Z') != null, true);
+
+  console.log('queue-audit self-test: 23 checks passed');
 }
 
 function main() {
