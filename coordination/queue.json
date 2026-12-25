@@ -27164,7 +27164,7 @@
         "Create/dispose synthetic data only; do not modify Factory runtime graph/context/kernel, benchmark, tests, policy, existing oracle, queue, web, or coordination files. No dependencies or network. This fixture is research evidence, not a promotion oracle. Freeze task expectations before measurement, preserve minimal control and document limits (file relevance is not verified solver correctness).",
         "Self-test known local/nonlocal relevance and incomplete coverage, malformed input and cleanup; verify reproducible counts, record commands and sanitized evidence, run baseline node --test. Independent review required."
       ],
-      "status": "reviewing",
+      "status": "reviewed",
       "attempts": [
         {
           "attempt": 1,
@@ -27247,7 +27247,130 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T02:51:44Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T02:49:59Z",
+            "heartbeat_at": "2026-12-25T02:51:44Z",
+            "base_sha": "18568c26b009a7f8101d407eef77ac241511110e"
+          },
+          "verdict": "changes_required",
+          "candidate": {
+            "branch": "cursor/f-088-context-relevance-fixture-8ed0",
+            "base_sha": "1b0a38a4e2068302992fe6ebb66ff4a20ebd28dc",
+            "head_sha": "83987a1ce794b2b5e99625a4ca341ecacae9ffcb",
+            "changed_paths": [
+              "docs/tools/context-relevance-fixture.mjs",
+              "docs/context-relevance-fixture.md"
+            ]
+          },
+          "summary": "Independent review requires changes on F-088. Candidate adds only the allowed fixture utility and docs. Independent runs show a temporary synthetic checkout, frozen local and nonlocal tasks, unrestricted minimal listing, separate measurements, deterministic non-time counts, no leftover factory-rel directories, research_only true, model_calls 0, and node --test 26/26. The tools strategy does not measure bounded search on either frozen task: the chosen queries helper and checkout miss fixture file contents, both runs fall back to graph hints, and tools selected files are identical to graph. The self-test nonlocal graph assertion is tautological, and the cleanup check does not verify fixture disposal. Claude plan-only inspection recommended changes_required after reading the candidate; independent R checks reproduced the tools fallback and self-test gaps. Not promoted.",
+          "findings": [
+            {
+              "severity": "defect",
+              "material": true,
+              "detail": "tools discovery is not actually compared on the frozen tasks. The query is the first prompt word longer than three characters: helper for the local task and checkout for the nonlocal task. Independent searchFiles probes found no content hits for either query. The candidate then falls back to contextHint, so tools selected files equal graph selected files on both tasks. Docs describe tools as bounded search then graph-neighbor expansion and do not record the query or the fallback. Acceptance requires comparing tools discovery where supported using the same fixture and a documented query sequence."
+            },
+            {
+              "severity": "defect",
+              "material": true,
+              "detail": "Self-test does not reliably cover the required incomplete-coverage and cleanup cases. The nonlocal graph assertion accepts recall < 1 or expansion_needed >= 0, which is always true. The cleanup check creates and removes a separate empty temp directory and never asserts that runFixture removed its synthetic checkout or projection directories. Independent R runs did observe nonlocal graph recall 0.5 with expansion_needed 1, reproducible non-time counts, and no leftover factory-rel directories, but the candidate self-test would still pass if those cases regressed."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Diff is limited to docs/tools/context-relevance-fixture.mjs and docs/context-relevance-fixture.md from base 1b0a38a. Independent full runs: minimal listing recall 1 on both tasks; local focused/projected recall 1 with decoy.mjs; nonlocal graph recall 0.5 with expansion 1 and later coverage; focused and projected nonlocal recall 1 via the tax import; reported bytes match fixture file sizes 342/326/171/113/155. Malformed --task missing and --strategy nope fail closed. Current main does not yet contain the fixture files. Runtime graph/context/projection files were not modified. node --test 26/26."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "The nonlocal task demonstrates a missed one-hop import, not a nearby misleading file: src/checkout contains only pay.mjs. The local task does include decoy.mjs. --task toString fails as fixture_failed rather than invalid_task; --task '' runs both tasks; an unknown option prints a parseArgs stack. Frozen-task expansion always ended covered, so expansion_needed 0 on an uncovered stall was not observed."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Research fixture only; not a promotion oracle. File relevance is not solver correctness. Wall time is local and includes the expansion walk. Claude could not run node commands. F-062 remains blocked. F-002 claim was not stolen."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status 1b0a38a..83987a1",
+              "expected": "only docs/tools/context-relevance-fixture.mjs and docs/context-relevance-fixture.md",
+              "observed": "A docs/context-relevance-fixture.md; A docs/tools/context-relevance-fixture.mjs"
+            },
+            {
+              "command": "node docs/tools/context-relevance-fixture.mjs --self-test",
+              "expected": "self-test succeeds and actually covers incomplete coverage and cleanup",
+              "observed": "printed 8 checks passed; nonlocal graph assertion is tautological; cleanup check uses a separate temp directory"
+            },
+            {
+              "command": "node docs/tools/context-relevance-fixture.mjs twice",
+              "expected": "deterministic non-time counts; research_only; model_calls 0",
+              "observed": "counts excluding wall time matched; research_only true; promotion_oracle false; model_calls 0; nonlocal graph recall 0.5 expansion 1"
+            },
+            {
+              "command": "independent searchFiles probes for helper and checkout; compare tools and graph selected files",
+              "expected": "tools uses bounded search on the frozen tasks",
+              "observed": "no content hits; tools selected files identical to graph on both tasks"
+            },
+            {
+              "command": "node docs/tools/context-relevance-fixture.mjs --task missing and --strategy nope",
+              "expected": "malformed input fails closed",
+              "observed": "invalid_task and invalid_strategy; exit 1"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-088 inspection",
+              "expected": "Claude reviews local candidate without git network",
+              "observed": "Claude recommended changes_required after reading the candidate; node commands required approval and were not counted as a candidate defect"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Claude could not run the self-test, fixture, or node --test because those commands required approval.",
+            "Quota not measured."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude plan-only preflight reported first-party claude.ai Pro and Sonnet. Token usage and quota coverage were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 180000,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+            "harness_version": null,
+            "model": "sonnet",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, plan-only",
+            "effort": null,
+            "contribution": "independent F-088 context-relevance fixture review",
+            "evidence_source": "pinned candidate 83987a1, independent fixture reruns, searchFiles probes, Claude local inspection, and node --test",
+            "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+          },
+          "limitations": [
+            "Code candidate; not promoted.",
+            "Research fixture only; not a promotion oracle.",
+            "Does not review or release F-062.",
+            "Does not overlap claimed F-002 web work."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-25T02:38:43Z",
@@ -27342,15 +27465,29 @@
             "evidence_source": "fresh origin/main 18568c26b009a7f8101d407eef77ac241511110e",
             "uncertainty": null
           }
+        },
+        {
+          "date": "2026-12-25T02:51:44Z",
+          "reason": "Record F-088 independent review changes_required at 83987a1ce794b2b5e99625a4ca341ecacae9ffcb. Tools strategy falls back to graph hints on both frozen tasks, and the self-test does not reliably lock incomplete coverage or fixture cleanup. Leave F-062 blocked. No promotion.",
+          "reviewed_head": "83987a1ce794b2b5e99625a4ca341ecacae9ffcb",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+            "harness_version": null,
+            "model": "sonnet",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, plan-only",
+            "effort": null,
+            "contribution": "independent F-088 review handoff",
+            "evidence_source": "fresh origin/main after F-089 claim, pinned candidate 83987a1, independent fixture reruns",
+            "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+          }
         }
       ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T02:49:59Z",
-        "heartbeat_at": "2026-12-25T02:49:59Z",
-        "base_sha": "18568c26b009a7f8101d407eef77ac241511110e"
-      }
+      "claim": null
     },
     {
       "id": "F-089",
