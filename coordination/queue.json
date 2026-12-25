@@ -11985,7 +11985,7 @@
       "priority": 41,
       "title": "Offline measurement of poll.mjs selector against the current queue without inference",
       "kind": "report",
-      "status": "claimed",
+      "status": "submitted",
       "depends_on": [
         "F-012"
       ],
@@ -11998,7 +11998,86 @@
         "Run node --test only as baseline observation.",
         "Record sanitized commands, results, missing evidence and provenance in the allowed report path only."
       ],
-      "attempts": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T00:19:29Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T00:18:57Z",
+            "heartbeat_at": "2026-12-25T00:19:29Z",
+            "base_sha": "50b39a3bdb5cd3c4108508d9c85b62f13b4779fc"
+          },
+          "candidate": {
+            "branch": "cursor/f-045-poll-selector-measure-8ed0",
+            "base_sha": "50b39a3bdb5cd3c4108508d9c85b62f13b4779fc",
+            "head_sha": "48c58cfc33e9f1117c4f9471170f8523e1a873d1",
+            "changed_paths": [
+              "docs/agent-evidence/F-045.md"
+            ]
+          },
+          "summary": "Offline poll.mjs selector measurement. On pin 50b39a3, I-role selection returned F-045 ready and R-role selection returned none. After claim, idle I/R one-shot polls reported no eligible work and invoked no inference. Self-test 7/7. Queue and poll were not modified by the checks. No F-002 overlap.",
+          "commands": [
+            {
+              "command": "selector evaluation against pin queue without invoking a backend",
+              "expected": "whether eligible I/R work exists on the pin",
+              "observed": "I selected F-045 ready; R selected none"
+            },
+            {
+              "command": "node coordination/poll.mjs --self-test",
+              "expected": "7 checks",
+              "observed": "7 checks passed; 0.042 s; no inference"
+            },
+            {
+              "command": "one-shot poll.mjs I and R with distinct idle worker ids after claim",
+              "expected": "no eligible work and no inference",
+              "observed": "both printed No eligible work; no inference invoked; I 0.999 s; R 0.943 s"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Full one-shot poll.mjs I against the pin was not run because eligible I work existed.",
+            "Owning-worker idle poll was skipped to avoid dispatch inference.",
+            "No live model usage or quota comparator."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No model inference ran. Cursor worker counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 32546,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-045 offline poll.mjs selector measurement against the current queue without inference",
+            "evidence_source": "pinned queue selector evaluation, poll.mjs self-test, idle I/R one-shot polls, and node --test",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "One pin and one post-claim idle sample.",
+            "Eligible pin work prevented a full I launcher dispatch without inference."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -12021,13 +12100,7 @@
           }
         }
       ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T00:18:57Z",
-        "heartbeat_at": "2026-12-25T00:18:57Z",
-        "base_sha": "50b39a3bdb5cd3c4108508d9c85b62f13b4779fc"
-      }
+      "claim": null
     }
   ],
   "decisions": [
