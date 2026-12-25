@@ -42,7 +42,7 @@ Prompts and relevant file sets were committed before any measurement code existe
 
 ## Observed results
 
-Measured with Node 24.11.0 on current `src/graph.mjs` blob `4eaa2348d9a9724ccaee19549124c5cb0005d2f5` against pinned blob `5b2c1de461ba91e461acd9b5951f43bec8cba6c2`. These are proposed observations about this deck only.
+Measured with Node 24.11.0 on current `src/graph.mjs` blob `624d52b07d0103521c525f00b99a6606c5103ce8` against pinned blob `5b2c1de461ba91e461acd9b5951f43bec8cba6c2`. F-147 did not change these deck metrics. These are proposed observations about this deck only.
 
 | Variant | Macro recall (10 cases) | Macro precision (cases) | Irrelevant files | Files selected | Bytes |
 |---|---|---|---|---|---|
