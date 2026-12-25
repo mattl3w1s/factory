@@ -20825,8 +20825,81 @@
         "Do not change task-packet.mjs, poll.mjs, queue schema, runtime, web, or protected paths. Allowed path is docs/task-packet.md only.",
         "Verify the documented packet command against current origin/main. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "claimed",
-      "attempts": [],
+      "status": "submitted",
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T02:07:51Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T02:07:31Z",
+            "heartbeat_at": "2026-12-25T02:07:51Z",
+            "base_sha": "065dd4d83d2f8b43688b46776bdabbdcc670298a"
+          },
+          "candidate": {
+            "branch": "cursor/f-072-task-packet-optional-8ed0",
+            "base_sha": "065dd4d83d2f8b43688b46776bdabbdcc670298a",
+            "head_sha": "1c3e7f9e27e5344198bbdc48d2c056cfad071f8f",
+            "changed_paths": [
+              "docs/task-packet.md"
+            ]
+          },
+          "summary": "docs/task-packet.md now documents that the promoted task-packet tool remains optional and unwired. Fresh origin/main and an atomic claim remain mandatory. Documented packet command succeeded.",
+          "commands": [
+            {
+              "command": "node docs/tools/task-packet.mjs --self-test",
+              "expected": "documented self-test succeeds",
+              "observed": "12 checks passed"
+            },
+            {
+              "command": "node docs/tools/task-packet.mjs --queue <live-queue> --id F-065 --role I",
+              "expected": "bounded packet from documented command",
+              "observed": "packet 2278 bytes vs queue 1187082 bytes"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Tool remains optional and is not wired into runtime.",
+            "Quota not measured."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No model inference ran for this task. Cursor worker counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 20000,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-072 task-packet optional unwired note",
+            "evidence_source": "claim base 065dd4d, promoted task-packet tool, and documented commands",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Docs only.",
+            "Not promoted."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -20847,15 +20920,29 @@
             "evidence_source": "origin/main at e7b8868355f6f3e180a7c4f8d884af8eac8271f6, coordinator note c-complete-f067-f068-release-f069-f070.md; coordinator commit b580aa7f3963e9596eedfda663febea9a3d893bd was not fetchable",
             "uncertainty": "exact coordinator queue blob a73305448252ef1d5751390c0209e9a1303ac887 was unavailable; reconstruction follows the coordinator intended refill titles and dependencies"
           }
+        },
+        {
+          "date": "2026-12-25T02:07:51Z",
+          "reason": "Submit F-072 task-packet optional unwired note. F-002 left claimed. F-062 left blocked. No review or promotion.",
+          "reviewed_head": "1c3e7f9e27e5344198bbdc48d2c056cfad071f8f",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-072 submission",
+            "evidence_source": "candidate 1c3e7f9e27e5344198bbdc48d2c056cfad071f8f",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          }
         }
       ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T02:07:31Z",
-        "heartbeat_at": "2026-12-25T02:07:31Z",
-        "base_sha": "065dd4d83d2f8b43688b46776bdabbdcc670298a"
-      }
+      "claim": null
     }
   ],
   "decisions": [
