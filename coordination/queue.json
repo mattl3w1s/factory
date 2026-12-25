@@ -48396,14 +48396,8 @@
         "Do not change src/graph.mjs, src/context.mjs, src/cli.mjs, extensions/context.ts, README.md, docs/context.md, docs/usage.md, docs/operator-quickstart.md, docs/context-relevance-deck.md, docs/tools/context-relevance-deck.mjs, coordination/WORKER.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work, promotion_ready F-129 README.md work, or review_ready F-130 docs/operator-quickstart.md work. Do not revive blocked F-123 or F-124 documentation tasks.",
         "Verify omitted-depth behavior against current origin/main with a temporary fixture or equivalent deterministic check: invoking tests without depth must match depth 1, not depth 2. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T07:18:17Z",
-        "heartbeat_at": "2026-12-25T07:18:17Z",
-        "base_sha": "a9f2a693808b17e095e255f7b32460747bc135bc"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -48495,7 +48489,107 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T07:19:21Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T07:18:17Z",
+            "heartbeat_at": "2026-12-25T07:19:21Z",
+            "base_sha": "a9f2a693808b17e095e255f7b32460747bc135bc"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "claude/f-131-context-depth-help-8ed0",
+            "base_sha": "1c4b7bb8b3db5d86ba2d8cffec8afa4cfad396ba",
+            "head_sha": "811bdadc3e11ceb944a6dfb416f7cb020de1b532",
+            "changed_paths": [
+              "src/context-cli.mjs"
+            ]
+          },
+          "summary": "Independent review approves F-131. Candidate 811bdad parent is claim base 1c4b7bb and changes only src/context-cli.mjs. Current main context-cli blob still matches the candidate parent 475945e. Help now shows tests PATH [--depth 1] and neighbors PATH [--depth 1 --direction both], and no longer presents omitted depth as 2. Independent omitted-depth fixture 28/28: omitted tests and neighbors match --depth 1 and differ from --depth 2; supplied --depth 2 still works; read, files, and missing-session failure are unchanged. CLI runtime body after the help string is identical to current main. node --test 26/26. F-131 usage remains the partial snapshot; cost and quota remain null. Claude plan-only inspection recommended approve. Implementer fixture was not reused as the review oracle. Not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Diff versus claim base 1c4b7bb8b3db5d86ba2d8cffec8afa4cfad396ba changes only src/context-cli.mjs. Current main context-cli blob 475945e matches the candidate parent. src/context.mjs remains 274e441, so omitted depth remains 1 for tests and neighbors. F-131 attempt usage remains the recorded partial snapshot; reported_cost and subscription_coverage remain null."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent CLI fixture against a fresh session: candidate help has --depth 1 and no --depth 2; omitted tests and neighbors equal --depth 1 and differ from --depth 2; depth 1 omits the far test and far.mjs while depth 2 includes them; omitted candidate tests match current-main omitted tests; read and files match current main; missing session still fails closed."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "relatedTests itself still defaults depth to 2 when called directly; the CLI always passes contextOperation depth, so omitted tests use 1. Claude could not run node commands. F-130 remains promoted pending C completion. F-062, F-123, and F-124 remain blocked. F-002 claim was not stolen. F-125 through F-129 remain complete. Not promoted."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status 1c4b7bb..811bdad",
+              "expected": "only src/context-cli.mjs",
+              "observed": "M src/context-cli.mjs"
+            },
+            {
+              "command": "independent omitted-depth fixture against current main and candidate context CLI",
+              "expected": "help no longer presents omitted depth as 2; omitted tests and neighbors match depth 1; supplied --depth still works; other CLI behavior unchanged",
+              "observed": "28/28 checks passed"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-131 inspection",
+              "expected": "Claude reviews local candidate without git network",
+              "observed": "Claude recommended approve after reading the candidate help; node commands were not run by Claude"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail on candidate and current main"
+            }
+          ],
+          "missing_evidence": [
+            "Claude could not run the independent fixture or node --test.",
+            "Quota not measured.",
+            "F-131 attempt usage is a partial snapshot and is not a complete session total.",
+            "Implementer fixture was not reused as the review oracle."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude plan-only inspection used first-party claude.ai. Token usage, cost, and quota coverage were not exposed. F-131 attempt usage remains the recorded partial snapshot; cost and quota remain null. Unknown is null, not zero."
+          },
+          "elapsed_ms": null,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+            "harness_version": null,
+            "model": "sonnet",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, plan-only",
+            "effort": null,
+            "contribution": "independent F-131 context CLI omitted-depth help review",
+            "evidence_source": "pinned candidate 811bdad, current main context-cli and context.mjs, independent omitted-depth fixture, Claude local inspection, and node --test",
+            "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+          },
+          "limitations": [
+            "Help-text candidate; not promoted.",
+            "Does not review or release F-062, F-123, or F-124.",
+            "Does not overlap claimed F-002 web work.",
+            "F-125 through F-129 remain complete.",
+            "F-130 remains promoted pending C completion."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-25T07:10:50Z",
@@ -48553,6 +48647,26 @@
             "effort": null,
             "contribution": "F-131 review claim",
             "evidence_source": "fresh origin/main a9f2a693808b17e095e255f7b32460747bc135bc",
+            "uncertainty": null
+          }
+        },
+        {
+          "date": "2026-12-25T07:19:21Z",
+          "reason": "Independent review approves F-131 candidate 811bdadc3e11ceb944a6dfb416f7cb020de1b532. Not promoted. Leave F-062, F-123, and F-124 blocked. Do not steal F-002. Leave F-125 through F-129 complete.",
+          "reviewed_head": "811bdadc3e11ceb944a6dfb416f7cb020de1b532",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-131 independent review handoff",
+            "evidence_source": "fresh origin/main 89f5cbae3c7e9d645292262c1370009adb3db713",
             "uncertainty": null
           }
         }
