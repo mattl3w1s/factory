@@ -56560,7 +56560,7 @@
         "Current indexRepo builds the import resolution set from all tracked paths but omits missing, nonregular/symlink and >256000-byte paths from graph nodes; relative-import edges can target omitted nonnodes and neighbors can return a path that itself is unknown. Ensure emitted graph edges have both endpoints present in the eligible graph snapshot, while keeping first tracked-path resolution precedence (if the preferred target is omitted, do not silently substitute a lower-priority extension or index). This is a graph snapshot consistency fix, not access control. Native reads remain available; preserve eligible ordinary relative import edges, extension ordering, graph hint ranking and focus behavior, no core/test/oracle changes.",
         "Use independent temporary Git fixtures: tracked missing file, oversized file, symlink, regular eligible target and exact omitted target with lower-priority eligible extension; show baseline dangling edges, candidate none, no false alternative resolution, ordinary graph/neighbor/focus unchanged, no broad context loss. Run original F-088 and F-126 deck unchanged, report any metric changes without inference/quality claims, node --test and independent R review. Do not edit the decks, protected tests or existing oracle, no model smoke."
       ],
-      "status": "reviewing",
+      "status": "reviewed",
       "attempts": [
         {
           "attempt": 1,
@@ -56666,14 +56666,116 @@
           ]
         }
       ],
-      "reviews": [],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T15:01:06Z",
-        "heartbeat_at": "2026-12-25T15:01:06Z",
-        "base_sha": "10c471cdff1cbb6a1f7f82d16b0f61968e681898"
-      },
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T15:02:13Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T15:01:06Z",
+            "heartbeat_at": "2026-12-25T15:02:13Z",
+            "base_sha": "10c471cdff1cbb6a1f7f82d16b0f61968e681898"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "claude/f-147-graph-eligible-edges-8ed0",
+            "base_sha": "fefd6cb5b1259e275caaf9fd0bfba67e35bf898d",
+            "head_sha": "662f5ecbcc8247c0b245f813086b9b693d6fdb58",
+            "changed_paths": [
+              "src/graph.mjs"
+            ]
+          },
+          "summary": "Independent review approves F-147. Candidate 662f5ec is based on claim base fefd6cb and changes only src/graph.mjs. Indexed-import neighbor traversal no longer returns omitted non-node targets. Ordinary eligible relative-import edges stay. A lower-priority extension is not substituted when the preferred tracked target is omitted. Independent graph fixture 32/32. F-088 selections and recall unchanged; self-test 14/14. F-126 graph@current and focused@current summaries unchanged; self-test 39/39. node --test 26/26. Claude plan-only inspection recommended approve. F-147 usage remains the partial snapshot; cost and quota remain null. Not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Diff versus claim base fefd6cb5b1259e275caaf9fd0bfba67e35bf898d changes only src/graph.mjs. Candidate blob 624d52b07d0103521c525f00b99a6606c5103ce8. Current main graph blob remains 4eaa2348d9a9724ccaee19549124c5cb0005d2f5. Kernel, adapter, benchmark, context, CLI, tests, F-088 fixture, and F-126 deck blobs are unchanged from current main. src/graph.mjs is not on the self-host deny list."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent temporary Git fixture: claim-base graph emits dangling edges to tracked-missing src/missing.mjs, oversized src/huge.mjs, symlink src/link.mjs, and omitted preferred src/pref. Candidate emits none of those edges, does not substitute eligible src/pref.js, keeps ordinary edges to src/ok.mjs and src/keep.mjs, and keeps first-tracked extension order on an ordinary repo. Neighbor traversal from src/from.mjs returns only eligible nodes. Hint and focus stay inside the snapshot."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "F-088 local graph recall 1 selecting src/local/add.mjs and src/local/util.mjs; nonlocal graph recall 0.5 selecting src/checkout/pay.mjs. Candidate metrics match current main after dropping wall time. F-126 graph@current macro_recall 0.6666666666666666 and focused@current summaries match current main. No metric changes to report."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Claude plan-only inspection read src/graph.mjs only and did not run node commands. Review usage, cost, and quota were not exposed and remain null. This review does not promote F-147."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff fefd6cb5b1259e275caaf9fd0bfba67e35bf898d..662f5ecbcc8247c0b245f813086b9b693d6fdb58",
+              "expected": "only src/graph.mjs",
+              "observed": "M src/graph.mjs; blob 624d52b"
+            },
+            {
+              "command": "independent temporary Git fixture against claim-base and candidate graph",
+              "expected": "baseline dangling omitted targets; candidate none; no lower-priority fallback; ordinary edges and first-tracked order unchanged",
+              "observed": "32/32"
+            },
+            {
+              "command": "node docs/tools/context-relevance-fixture.mjs --self-test and full run on current main and candidate",
+              "expected": "preserved F-088 metrics",
+              "observed": "self-test 14/14; selections and recall unchanged"
+            },
+            {
+              "command": "node docs/tools/context-relevance-deck.mjs --self-test and --summary on current main and candidate",
+              "expected": "preserved F-126 metrics",
+              "observed": "self-test 39/39; graph@current and focused@current summaries unchanged"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline",
+              "observed": "26 pass, 0 fail on candidate and current main"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... F-147 inspection",
+              "expected": "Claude inspects src/graph.mjs without git network",
+              "observed": "Claude recommended approve after reading the candidate graph; node commands were not run by Claude"
+            }
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude plan-only inspection used first-party claude.ai. Token usage, cost, and quota coverage were not exposed. F-147 attempt usage remains the recorded partial snapshot; cost and quota remain null. Unknown is null, not zero."
+          },
+          "elapsed_ms": null,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+            "harness_version": null,
+            "model": "sonnet",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, plan-only",
+            "effort": null,
+            "contribution": "independent F-147 graph snapshot review",
+            "evidence_source": "pinned candidate 662f5ec, independent Git fixture, F-088, F-126, Claude local inspection, and node --test",
+            "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+          },
+          "limitations": [
+            "Review only; F-147 is not promoted.",
+            "Does not merge the F-137 report.",
+            "Does not overlap claimed F-002 web work.",
+            "C must still authorize any later promotion."
+          ]
+        }
+      ],
+      "claim": null,
       "history": [
         {
           "date": "2026-12-25T14:34:38Z",
@@ -56765,6 +56867,26 @@
             "effort": null,
             "contribution": "F-147 independent review claim",
             "evidence_source": "fresh origin/main 10c471cdff1cbb6a1f7f82d16b0f61968e681898",
+            "uncertainty": null
+          }
+        },
+        {
+          "date": "2026-12-25T15:02:13Z",
+          "reason": "Independent review approves F-147 candidate 662f5ecbcc8247c0b245f813086b9b693d6fdb58. Not promoted. Leave F-146 promoted; C must confirm. Do not steal F-002. Do not merge F-137.",
+          "reviewed_head": "662f5ecbcc8247c0b245f813086b9b693d6fdb58",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-147 independent review handoff",
+            "evidence_source": "fresh origin/main before this queue update",
             "uncertainty": null
           }
         }
