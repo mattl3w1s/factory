@@ -52473,7 +52473,7 @@
         "Add an explicitly opt-in windowed usage report (e.g. --window-token-totals requiring --as-of and --since) to show recent recorded attempt/review/promotion token snapshots by existing role/category, using the record's valid submitted_at/reviewed_at/promoted_at respectively, inclusive window boundaries. Keep current default, existing all-time --token-totals, coverage categories and alias diagnostics unchanged; display canonical per-field known/unknown/sum null semantics; show alias sums separately or label their absence from new window explicitly; disclose count of missing/invalid timestamps excluded without dumping record IDs or paths. Do not interpret snapshots as whole sessions, billed cost, quota or exact consumption during a wall-clock window.",
         "Freeze deterministic comparator covering each timestamp field and boundaries, invalid or missing timestamps, reversed interval, token zero/missing/invalid, aliases, mixed categories, retries, bounded large queue output, no mutation; independently recount live-window samples without publishing trace or raw paths. Existing self-tests and node --test, independent R review. No provider calls or protected changes."
       ],
-      "status": "reviewing",
+      "status": "reviewed",
       "attempts": [
         {
           "attempt": 1,
@@ -52571,14 +52571,109 @@
           }
         }
       ],
-      "reviews": [],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T13:49:17Z",
-        "heartbeat_at": "2026-12-25T13:49:17Z",
-        "base_sha": "4a24f355f057ed81d58f88987af917bc22564b7f"
-      },
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T13:50:07Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T13:49:17Z",
+            "heartbeat_at": "2026-12-25T13:50:07Z",
+            "base_sha": "4a24f355f057ed81d58f88987af917bc22564b7f"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "claude/f-139-window-token-totals-8ed0",
+            "base_sha": "cef3ee5c7f43e8af972aca70a15bb34c9d7883b5",
+            "head_sha": "f71fd8b01797b1b7f87977a96addb34b0b2e530b",
+            "changed_paths": [
+              "docs/tools/queue-summary.mjs"
+            ]
+          },
+          "summary": "Independent review approves F-139. Candidate f71fd8b parent is claim base cef3ee5 and changes only docs/tools/queue-summary.mjs. --window-token-totals is opt-in and requires --as-of and --since. Independent fixture 34/34: default output and all-time --token-totals match baseline; live-window recount for [2026-12-25T12:00:00Z, 2026-12-25T14:00:00Z] matched per-role inside and exclusion counts and input sums; reversed, missing, and calendar-impossible bounds fail closed; missing usage stays unknown, not zero; live queue bytes unchanged. Candidate self-test passed, including the new window token self-test. node --test 26/26. F-139 usage remains the partial snapshot; cost and quota remain null. Claude plan-only inspection recommended approve. Not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Diff versus claim base cef3ee5c7f43e8af972aca70a15bb34c9d7883b5 changes only docs/tools/queue-summary.mjs. Current main summary blob still matches baseline b2c43d9. docs/queue-summary.md is unchanged. F-139 attempt usage remains the recorded partial snapshot; reported_cost and subscription_coverage remain null."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent checks: default and --token-totals output match the baseline tool. Window selection used submitted_at, reviewed_at, and promoted_at. Independent live recount matched window records, exclusions, and input sums. Missing usage in a synthetic in-window record stayed unknown with a null sum. Reversed, missing, and calendar-impossible bounds exited nonzero. Queue file bytes were unchanged."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "docs/queue-summary.md was not updated; the task allowed only docs/tools/queue-summary.mjs. Claude could not run node commands. Delivery metrics still use the looser parseUtc. F-138 remains promoted. F-137 remains complete. Not promoted."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status cef3ee5..f71fd8b",
+              "expected": "only docs/tools/queue-summary.mjs",
+              "observed": "M docs/tools/queue-summary.mjs"
+            },
+            {
+              "command": "independent queue-summary fixture against baseline and candidate tools on the live queue and a synthetic missing-usage case",
+              "expected": "opt-in window report; unchanged default and all-time totals; fail-closed bounds; missing usage stays unknown",
+              "observed": "34/34 checks passed"
+            },
+            {
+              "command": "node docs/tools/queue-summary.mjs --self-test",
+              "expected": "preserved self-tests pass",
+              "observed": "baseline and candidate self-tests passed; candidate added window token self-test"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-139 inspection",
+              "expected": "Claude reviews local candidate without git network",
+              "observed": "Claude recommended approve after reading the candidate; node commands were not run by Claude"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail on candidate and current main"
+            }
+          ],
+          "missing_evidence": [
+            "Claude could not run the independent fixture or node --test.",
+            "Quota not measured.",
+            "F-139 attempt usage is a partial snapshot and is not a complete session total."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude plan-only inspection used first-party claude.ai. Token usage, cost, and quota coverage were not exposed. F-139 attempt usage remains the recorded partial snapshot; cost and quota remain null. Unknown is null, not zero."
+          },
+          "elapsed_ms": null,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+            "harness_version": null,
+            "model": "sonnet",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, plan-only",
+            "effort": null,
+            "contribution": "independent F-139 windowed queue-summary token snapshot review",
+            "evidence_source": "pinned candidate f71fd8b, claim base cef3ee5, independent queue-summary fixture, Claude local inspection, and node --test",
+            "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+          },
+          "limitations": [
+            "Queue-summary candidate; not promoted.",
+            "Does not overlap claimed F-002 web work."
+          ]
+        }
+      ],
+      "claim": null,
       "history": [
         {
           "date": "2026-12-25T13:31:46Z",
@@ -52651,6 +52746,26 @@
             "effort": null,
             "contribution": "F-139 review claim",
             "evidence_source": "fresh origin/main 4a24f355f057ed81d58f88987af917bc22564b7f",
+            "uncertainty": null
+          }
+        },
+        {
+          "date": "2026-12-25T13:50:07Z",
+          "reason": "Independent review approves F-139 candidate f71fd8b01797b1b7f87977a96addb34b0b2e530b. Not promoted. Leave F-138 promoted. Leave F-137 complete. Do not steal F-002.",
+          "reviewed_head": "f71fd8b01797b1b7f87977a96addb34b0b2e530b",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-139 independent review handoff",
+            "evidence_source": "fresh origin/main de1ac3fe4930c80751145614decdaa288a2aa539",
             "uncertainty": null
           }
         }
