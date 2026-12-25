@@ -381,10 +381,12 @@ async function selfTest() {
       const suite = JSON.parse(readFileSync(suitePath, 'utf8'));
       suite.repeats = 2;
       const text = json(suite);
+      chmodSync(suitePath, 0o600);
       writeFileSync(suitePath, text);
       const manifestPath = join(copy, 'manifest.json');
       const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
       manifest.suiteSha256 = sha256(text);
+      chmodSync(manifestPath, 0o600);
       writeFileSync(manifestPath, json(manifest));
       preflight({ pilot: copy, out: join(scratch, 'tampered-out') }, { env, docker: dockerPresent, allowSyntheticBin: true });
     }, 'suite_contract');
