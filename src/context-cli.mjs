@@ -10,10 +10,10 @@ if(!action||action==='help'||action==='--help'){
   refs IDENTIFIER [--all]            lexical references (not resolved)
   symbols [NAME] [--all]             declaration locations
   symbol NAME [--path PATH --all]    inspect exact declaration or list ambiguities
-  tests PATH [--depth 2]             candidate related tests (heuristic)
+  tests PATH [--depth 1]             candidate related tests (heuristic)
   read PATH [--start 1 --lines 80]   line-numbered live source
     [--column N]                     window long lines around 1-based column (UTF-16 units)
-  neighbors PATH [--depth 2 --direction both]
+  neighbors PATH [--depth 1 --direction both]
   expand PATH|DIR|* [--depth 1]      broaden working set
   check [ID|*]                       run configured checks on the full candidate
   check-log LOG_ID [--start 1]       retrieve bounded diagnostic output
