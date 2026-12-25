@@ -36108,7 +36108,7 @@
               "src/context.mjs"
             ]
           },
-          "summary": "Independent review returns F-103 for changes. ASCII fixture cases work: late literal, late word, case, and punctuation hits after column 300 now include the query in a 300-unit snippet, short lines stay unchanged, early long-line hits still return the first 300 units, no-hit stays empty, and limit 1 still truncates. The candidate is not yet correct for case-insensitive offsets. firstMatchStart uses line.toLowerCase().indexOf, but İ (U+0130) lowercases to two UTF-16 units. On a long line of 400 İ characters followed by needle, the candidate snippet does not contain needle and reports match_start 800 instead of 400. Short-line metadata is also shifted. Claude plan-only inspection recommended changes_required for the same offset bug; independent R probes reproduced it. node --test 26/26. Not promoted.",
+          "summary": "Independent review returns F-103 for changes. ASCII fixture cases work: late literal, late word, case, and punctuation hits after column 300 now include the query in a 300-unit snippet, short lines stay unchanged, early long-line hits still return the first 300 units, no-hit stays empty, and limit 1 still truncates. The candidate is not yet correct for case-insensitive offsets. firstMatchStart uses line.toLowerCase().indexOf, but \u0130 (U+0130) lowercases to two UTF-16 units. On a long line of 400 \u0130 characters followed by needle, the candidate snippet does not contain needle and reports match_start 800 instead of 400. Short-line metadata is also shifted. Claude plan-only inspection recommended changes_required for the same offset bug; independent R probes reproduced it. node --test 26/26. Not promoted.",
           "findings": [
             {
               "severity": "required",
@@ -36118,7 +36118,7 @@
             {
               "severity": "required",
               "material": true,
-              "detail": "Short-line text remains the full line, but match_start and match_offset are wrong when an earlier character expands under toLowerCase. Independent short fixture with 10 İ characters reports match_start 20 instead of 10. Word-mode offsets use a second toLowerCase search on the regex match and can also shift. Required correction: report match_start and match_offset in original-line UTF-16 units."
+              "detail": "Short-line text remains the full line, but match_start and match_offset are wrong when an earlier character expands under toLowerCase. Independent short fixture with 10 \u0130 characters reports match_start 20 instead of 10. Word-mode offsets use a second toLowerCase search on the regex match and can also shift. Required correction: report match_start and match_offset in original-line UTF-16 units."
             },
             {
               "severity": "observation",
@@ -39814,8 +39814,14 @@
         "Do not change src/context.mjs, src/graph.mjs, docs/usage.md, README.md, docs/operator-quickstart.md, coordination/WORKER.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work, promotion_ready F-107 README.md work, promotion_ready F-108 operator-quickstart work, review_ready F-109 context.mjs work, or ready F-110 WORKER.md work.",
         "Verify the documented search behavior against current origin/main with a temporary fixture or equivalent deterministic check. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "promotion_ready",
-      "claim": null,
+      "status": "promoting",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "claimed_at": "2026-12-25T04:39:30Z",
+        "heartbeat_at": "2026-12-25T04:39:30Z",
+        "base_sha": "a19434e408a504010f322a46743e8c389b445347"
+      },
       "attempts": [
         {
           "attempt": 1,
@@ -40111,6 +40117,26 @@
             "evidence_source": "F-111 pinned GitHub compares (e9a172e..18b6bcf docs-only; 024ecea..18b6bcf also includes queue claim), independent R recorded commands; current queue usage fields; queue-summary source",
             "uncertainty": "No laptop tests rerun; R must apply only exact reviewed docs delta and confirm correct base; partial token counters exclude later responses and are not quota."
           }
+        },
+        {
+          "date": "2026-12-25T04:39:30Z",
+          "reason": "Claim F-111 for independent promotion of reviewed candidate 18b6bcfcfd2d6037324457d95b28ec3c6895c63c. Integration must apply only the exact docs/context.md patch from e9a172ec6f3a8f217c76782245d4446e9cf5d741 to 18b6bcfcfd2d6037324457d95b28ec3c6895c63c. Leave F-062 blocked. Do not steal F-002. Do not claim or review F-112, F-113, or F-114.",
+          "reviewed_head": "18b6bcfcfd2d6037324457d95b28ec3c6895c63c",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "atomic F-111 promotion claim",
+            "evidence_source": "fresh origin/main a19434e408a504010f322a46743e8c389b445347",
+            "uncertainty": null
+          }
         }
       ]
     },
@@ -40221,7 +40247,7 @@
       "history": [
         {
           "date": "2026-12-25T04:38:20.632Z",
-          "reason": "Observed six documentation implementation sessions F-105–108/F-110–111 contain 44,986 output tokens and 2,744,692 cached-read tokens in partial snapshots; reporting aggregate coverage alone obscures cost of repetitive handoffs. Add deterministic measurement for prioritization, no quota inference.",
+          "reason": "Observed six documentation implementation sessions F-105\u2013108/F-110\u2013111 contain 44,986 output tokens and 2,744,692 cached-read tokens in partial snapshots; reporting aggregate coverage alone obscures cost of repetitive handoffs. Add deterministic measurement for prioritization, no quota inference.",
           "agent_provenance": {
             "role": "C",
             "harness": "ChatGPT",
@@ -41623,7 +41649,7 @@
     },
     {
       "date": "2026-12-25T03:35:06.372Z",
-      "decision": "F-099 blocked; F-102 ready; F-103 ready. Independently inspected exact candidate/integration blobs and main ancestry for F-083, F-085, F-087–F-097; prior completions retained (F-091/F-093 coordination-path authorization ambiguity noted, no retroactive gate bypass). Prioritize actual graph/context retrieval improvements. Do not create additional mirrored documentation tasks or repeat unchanged-input checks; F-100/F-101 already ready but lower priority. Stop repeated live Claude permission-blocked dispatch/plan-only rounds; use existing authorized Cursor and deterministic checks, no paid fallback or permission bypass. F-002 stale claim preserved; F-062 service-purpose/sender gate preserved. C did not promote or rerun worker tests.",
+      "decision": "F-099 blocked; F-102 ready; F-103 ready. Independently inspected exact candidate/integration blobs and main ancestry for F-083, F-085, F-087\u2013F-097; prior completions retained (F-091/F-093 coordination-path authorization ambiguity noted, no retroactive gate bypass). Prioritize actual graph/context retrieval improvements. Do not create additional mirrored documentation tasks or repeat unchanged-input checks; F-100/F-101 already ready but lower priority. Stop repeated live Claude permission-blocked dispatch/plan-only rounds; use existing authorized Cursor and deterministic checks, no paid fallback or permission bypass. F-002 stale claim preserved; F-062 service-purpose/sender gate preserved. C did not promote or rerun worker tests.",
       "agent_provenance": {
         "role": "C",
         "harness": "ChatGPT",
@@ -41668,7 +41694,7 @@
     },
     {
       "date": "2026-12-25T04:37:29.747Z",
-      "decision": "Reconciled main evidence since last hourly update: F-098–F-103 and F-105–F-110 integrated commits are ancestors of inspected main; independent R approval and baseline check records present. Ten exact candidate/integration file-blob matches; F-099 and F-109 full blobs differ due to other integrated work, but C independently compared removed/added lines and found identical reviewed changes. F-109 task fixture reports 51/52 due to trailing-newline totalLines expectation also matching baseline; baseline node --test reported 26/26. F-099/F-110 coordination/WORKER.md already integrated despite contract exclusion of coordination candidates outside authorized exceptions; preserve history, do not retroactively authorize or repeat; do not create further coordination-path candidates without explicit scope authorization. F-104 exact report-only SHA ed20934 independently inspected and R approved; actual native Sonnet handoff claim/submission succeeded, no second live smoke; post-session launcher exit check, account extra-usage setting and quota unverified. F-111 exact docs-only diff inspected; preserve current review claim/status. Ready tasks F-112, F-113; prioritize F-112/F-113 context window functionality; no redundant mirrored docs and no additional smoke runs. F-002 stale claim preserved, F-062 service scope blocked. C did not promote or rerun laptop tests.",
+      "decision": "Reconciled main evidence since last hourly update: F-098\u2013F-103 and F-105\u2013F-110 integrated commits are ancestors of inspected main; independent R approval and baseline check records present. Ten exact candidate/integration file-blob matches; F-099 and F-109 full blobs differ due to other integrated work, but C independently compared removed/added lines and found identical reviewed changes. F-109 task fixture reports 51/52 due to trailing-newline totalLines expectation also matching baseline; baseline node --test reported 26/26. F-099/F-110 coordination/WORKER.md already integrated despite contract exclusion of coordination candidates outside authorized exceptions; preserve history, do not retroactively authorize or repeat; do not create further coordination-path candidates without explicit scope authorization. F-104 exact report-only SHA ed20934 independently inspected and R approved; actual native Sonnet handoff claim/submission succeeded, no second live smoke; post-session launcher exit check, account extra-usage setting and quota unverified. F-111 exact docs-only diff inspected; preserve current review claim/status. Ready tasks F-112, F-113; prioritize F-112/F-113 context window functionality; no redundant mirrored docs and no additional smoke runs. F-002 stale claim preserved, F-062 service scope blocked. C did not promote or rerun laptop tests.",
       "agent_provenance": {
         "role": "C",
         "harness": "ChatGPT",
