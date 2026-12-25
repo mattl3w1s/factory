@@ -57097,7 +57097,7 @@
         "Matt reports the Docker daemon has started. On owner laptop only, use fresh pinned clean main and disposable generated F-135 fixture; record exact Factory revision, target base, manifest/config/suite pins, actual `docker info` and local `docker image inspect node:24.11.0-bookworm` result, immutable image ID and architecture. No pulls, image provisioning, billing, or model inference. If daemon or local image is unavailable, record exact sanitized blocker; do not claim Docker verification from host-only results.",
         "Run preserved paired-context-pilot self-test against existing image with pull never; record actual Docker behavioral baseline failure for the expected reason, correct pass and negative failures, separating host-only from container evidence. Do not modify fixture, tests, oracle, policy, runtime or launcher. Independently verify real F-146 launcher dry-run using pinned generated fixture and official plan-only wrapper; record sanitized readiness/route and Docker receipt, fail closed on missing pins/auth and unknowns. No native solver/real paired trials, extra Claude smoke, paid fallback or actual benchmark launch; actual dispatch remains separately gated. Use deterministic checks, record commands/results and unknown usage as null; independent R review required."
       ],
-      "status": "reviewing",
+      "status": "reviewed",
       "attempts": [
         {
           "attempt": 1,
@@ -57198,14 +57198,137 @@
           }
         }
       ],
-      "reviews": [],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T15:17:19Z",
-        "heartbeat_at": "2026-12-25T15:17:19Z",
-        "base_sha": "af8bc4152b0e3b0059e9c79d2f0ee8fdf4b906c8"
-      },
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T15:18:38Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T15:17:19Z",
+            "heartbeat_at": "2026-12-25T15:18:38Z",
+            "base_sha": "af8bc4152b0e3b0059e9c79d2f0ee8fdf4b906c8"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "claude/f-148-docker-pilot-8ed0",
+            "base_sha": "75ea18368ff38addfddb3161c396b3bf030df626",
+            "head_sha": "142f6e7efabefcc8548f4ea021ab48d84e00c35f",
+            "changed_paths": [
+              "docs/agent-evidence/F-148.md"
+            ]
+          },
+          "summary": "Independent review approves F-148 report-only candidate 142f6e7. Candidate parent is claim base 75ea183 and adds only docs/agent-evidence/F-148.md. Independent owner-laptop docker info succeeded with server 24.0.6 linux/aarch64. Local docker image inspect node:24.11.0-bookworm failed with No such image; nothing was pulled. The report records that measured missing-image blocker, labels host-Node results as not Docker evidence, and does not claim a successful Docker oracle run. Independent fixture pins matched. Pilot self-test 8/8 with Docker missing. Launcher self-test 14/14. Wrapper self-test 12/12. Launcher dry-run used the official plan-only wrapper, dispatch not-authorized, Docker missing, usage/cost/quota null. --launch refused. verifyChecks returned passed false with No such image, an infrastructure failure. node --test 26/26. Claude plan-only inspection recommended approve. Report not merged. F-148 usage remains unknown; cost and quota remain null. Not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Diff versus claim base 75ea18368ff38addfddb3161c396b3bf030df626 adds only docs/agent-evidence/F-148.md. Candidate blob b40fa5124b25bc55ca696b9007419a559ab834a9. The report remains absent from origin/main. Pilot, launcher, report tool, wrapper, kernel, and adapter blobs are unchanged."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent laptop measurement, not the owner daemon-start report: docker info exit 0, server 24.0.6, OSType linux, Architecture aarch64. docker image inspect node:24.11.0-bookworm exit 1, No such image. Image ID unknown. No pull. The submitted report records this blocker and states Docker verification was not achieved."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Two claim-base generations matched target base 59f51f6a88a733b0a15d31deacfe4d79fa7ceb96, config digest a6ae42e8, suite digest 70be7e58, and manifest digest ae495447. Host-Node pilot self-test 8/8 labeled local non-Docker. Independent verifyChecks on the unmodified baseline returned passed false with docker No such image output; that is infrastructure failure, not the expected behavioral baseline failure. Launcher dry-run receipt: ok true, dry-run, dispatch not-authorized, Docker missing, usage/cost/quota null, nativeTrust false. --launch, missing plan-only, API override, and wrong pins failed closed."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Missing local image means the Docker behavioral oracle could not run. Launcher dry-run still returns ok true while Docker is missing; consumers must read docker.status. Claude plan-only inspection read the report only and did not run docker or node. Review usage, cost, and quota were not exposed and remain null. This review does not merge or promote F-148."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff 75ea18368ff38addfddb3161c396b3bf030df626..142f6e7efabefcc8548f4ea021ab48d84e00c35f",
+              "expected": "only docs/agent-evidence/F-148.md",
+              "observed": "A docs/agent-evidence/F-148.md; blob b40fa51"
+            },
+            {
+              "command": "docker info",
+              "expected": "independent owner-laptop daemon measurement",
+              "observed": "exit 0; server 24.0.6; linux; aarch64"
+            },
+            {
+              "command": "docker image inspect node:24.11.0-bookworm",
+              "expected": "local inspect only; no pull",
+              "observed": "exit 1; No such image; image still absent after checks"
+            },
+            {
+              "command": "generate F-135 fixture twice from clean claim base 75ea183",
+              "expected": "identical pins matching the report",
+              "observed": "target 59f51f6; config a6ae42e8; suite 70be7e58; manifest ae495447"
+            },
+            {
+              "command": "node docs/tools/paired-context-pilot.mjs --self-test",
+              "expected": "preserved self-test; Docker missing labeled",
+              "observed": "8/8; dockerVerification.status missing; No such image"
+            },
+            {
+              "command": "node docs/tools/paired-context-pilot-launch.mjs --self-test",
+              "expected": "preserved launcher self-test",
+              "observed": "14/14"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node docs/tools/paired-context-pilot-launch.mjs --pilot ... dry-run",
+              "expected": "official wrapper dry-run; no native client; Docker missing labeled; usage null",
+              "observed": "ok true; dispatch not-authorized; route shim; Docker missing; usage/cost/quota null"
+            },
+            {
+              "command": "verifyChecks on generated unmodified baseline with --pull never",
+              "expected": "if image missing, infrastructure failure recorded, not behavioral success",
+              "observed": "passed false; No such image; no leftover factory-check container"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline",
+              "observed": "26 pass, 0 fail on claim base and candidate"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... F-148 report inspection",
+              "expected": "Claude inspects the report without git network",
+              "observed": "Claude recommended approve after reading the report; docker and node were not run by Claude"
+            }
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude plan-only inspection used first-party claude.ai. Token usage, cost, and quota coverage were not exposed. F-148 attempt usage remains unknown; cost and quota remain null. Unknown is null, not zero."
+          },
+          "elapsed_ms": null,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+            "harness_version": null,
+            "model": "sonnet",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, plan-only",
+            "effort": null,
+            "contribution": "independent F-148 owner-laptop Docker report review",
+            "evidence_source": "pinned candidate 142f6e7, independent docker info and image inspect, fixture regeneration, self-tests, launcher dry-run, Claude local inspection, and node --test",
+            "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+          },
+          "limitations": [
+            "Report-only; the report is not merged.",
+            "Missing local image; Docker oracle was not achieved.",
+            "Does not promote F-148.",
+            "Does not merge the F-137 report.",
+            "Does not overlap claimed F-002 web work."
+          ]
+        }
+      ],
+      "claim": null,
       "history": [
         {
           "date": "2026-12-25T15:03:23Z",
@@ -57259,6 +57382,26 @@
             "effort": null,
             "contribution": "F-148 independent review claim",
             "evidence_source": "fresh origin/main af8bc4152b0e3b0059e9c79d2f0ee8fdf4b906c8",
+            "uncertainty": null
+          }
+        },
+        {
+          "date": "2026-12-25T15:18:38Z",
+          "reason": "Independent review approves F-148 candidate 142f6e7efabefcc8548f4ea021ab48d84e00c35f. Report-only; not merged. Missing local image recorded. Not promoted. Do not steal F-002. Do not merge F-137.",
+          "reviewed_head": "142f6e7efabefcc8548f4ea021ab48d84e00c35f",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-148 independent review handoff",
+            "evidence_source": "fresh origin/main e3e0af83db23f6efcfe46e830d3b6c120cd48df0",
             "uncertainty": null
           }
         }
