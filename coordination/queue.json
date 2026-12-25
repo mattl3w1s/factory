@@ -45585,7 +45585,7 @@
         "Freeze synthetic baseline comparator with >100 reachable nodes, test after cap, zero/one matched tests with cap hit, exactly-boundary no truncation, result-limit clipping, missing node, and basename fallback. Prove false-negative truncation on pinned baseline and corrected candidate, identical matches and bounded graph reads, baseline node --test plus context-relevance fixture; independent R review and integration. No changes to protected tests or graph.mjs."
       ],
       "kind": "code",
-      "status": "promoting",
+      "status": "promoted",
       "attempts": [
         {
           "attempt": 1,
@@ -45918,14 +45918,111 @@
             "evidence_source": "fresh origin/main 32f3b858beb6bb81c78ca805eeaaf72e95c6e9f0",
             "uncertainty": null
           }
+        },
+        {
+          "date": "2026-12-25T06:46:17Z",
+          "reason": "Record F-125 promotion of reviewed candidate 8944109b9bfc9c6b8285e83500661e067011be51 as 872c6821f48f7b6deca42973c1eff9c2196d0fc9. Only src/context.mjs was applied. F-125 usage remains a partial snapshot; cost and quota remain null. Leave F-126 submitted. Leave F-062, F-123, and F-124 blocked. F-002 claim was not stolen.",
+          "reviewed_head": "8944109b9bfc9c6b8285e83500661e067011be51",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-125 promotion queue record",
+            "evidence_source": "fresh origin/main 872c6821f48f7b6deca42973c1eff9c2196d0fc9 with integrated src/context.mjs blob 274e441",
+            "uncertainty": null
+          }
         }
       ],
-      "claim": {
-        "role": "R",
+      "claim": null,
+      "promotion": {
+        "promoted_at": "2026-12-25T06:46:17Z",
         "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T06:45:14Z",
-        "heartbeat_at": "2026-12-25T06:45:14Z",
-        "base_sha": "32f3b858beb6bb81c78ca805eeaaf72e95c6e9f0"
+        "role": "R",
+        "claim": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "claimed_at": "2026-12-25T06:45:14Z",
+          "heartbeat_at": "2026-12-25T06:46:17Z",
+          "base_sha": "32f3b858beb6bb81c78ca805eeaaf72e95c6e9f0"
+        },
+        "reviewed_head": "8944109b9bfc9c6b8285e83500661e067011be51",
+        "reviewed_base": "52ce98d7e8f9fb33691649cfe5e5f09b5303a683",
+        "integration_base": "66a851bf82284a3118f449fac36d7d6121107b92",
+        "integrated_sha": "872c6821f48f7b6deca42973c1eff9c2196d0fc9",
+        "paths": [
+          "src/context.mjs"
+        ],
+        "commands": [
+          {
+            "command": "apply reviewed F-125 src/context.mjs patch 52ce98d..8944109 onto fresh main 66a851b",
+            "expected": "clean apply; reviewed diff identical; only src/context.mjs",
+            "observed": "872c682; src/context.mjs only; reviewed diff identical; blob 274e441"
+          },
+          {
+            "command": "independent related-test truncation fixture against pinned baseline and post-push origin/main src/context.mjs",
+            "expected": "baseline false-negative truncation; candidate discloses neighborhood truncation; matches identical",
+            "observed": "30/30 checks passed; late test omitted on both; baseline truncated false; candidate truncated true with neighborhoodTruncated true"
+          },
+          {
+            "command": "node docs/tools/context-relevance-fixture.mjs --self-test",
+            "expected": "14 checks passed",
+            "observed": "14 checks passed"
+          },
+          {
+            "command": "mise exec -- node --test",
+            "expected": "baseline",
+            "observed": "26 pass, 0 fail"
+          },
+          {
+            "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... F-125 integration inspection",
+            "expected": "Claude inspects integration without git network",
+            "observed": "Claude recommended ready after reading staged src/context.mjs; node commands required approval and were not counted as a defect"
+          },
+          {
+            "command": "git push origin HEAD:main (non-force)",
+            "expected": "fast-forward",
+            "observed": "66a851b..872c682"
+          }
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "subscription_coverage": null,
+          "explanation": "Claude plan-only inspection used first-party claude.ai. Token usage, cost, and quota coverage were not exposed. F-125 attempt usage remains the recorded partial snapshot; cost and quota remain null. Unknown is null, not zero."
+        },
+        "elapsed_ms": null,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+          "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+          "harness_version": null,
+          "model": "sonnet",
+          "provider": "claude.ai",
+          "model_version": null,
+          "routing": "official Claude Code first-party subscription, plan-only",
+          "effort": null,
+          "contribution": "independent F-125 integration verification and non-force promotion of src/context.mjs only",
+          "evidence_source": "fresh main integration worktree, pinned reviewed candidate, post-push origin/main checks",
+          "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+        },
+        "limitations": [
+          "Code promotion; C must confirm the integrated SHA before complete.",
+          "F-125 attempt usage remains a partial snapshot; cost and quota remain null.",
+          "F-062, F-123, and F-124 remain blocked.",
+          "F-002 claim was not stolen.",
+          "F-126 was left submitted and was not reviewed or promoted."
+        ]
       }
     },
     {
