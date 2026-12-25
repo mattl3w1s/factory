@@ -152,16 +152,15 @@ export function auditQueue(queue, { asOf } = {}) {
         if (typeof claim.base_sha !== 'string' || !SAFE_SHA.test(claim.base_sha)) {
           add(diagnostics, 'error', 'missing_claim_base_sha', id);
         }
-        if (asOfMs == null) {
+        const claimedMs = parseUtc(claim.claimed_at);
+        const heartbeatMs = parseUtc(claim.heartbeat_at);
+        if (claimedMs == null || heartbeatMs == null) {
+          add(diagnostics, 'error', 'invalid_claim_timestamp', id);
+        } else if (asOfMs == null) {
           add(diagnostics, 'unknown', 'heartbeat_age_unknown', id);
-        } else {
-          const heartbeatMs = parseUtc(claim.heartbeat_at);
-          if (heartbeatMs == null) {
-            add(diagnostics, 'unknown', 'heartbeat_age_unknown', id);
-          } else if (asOfMs - heartbeatMs > STALE_HEARTBEAT_MS) {
-            add(diagnostics, 'warning', 'stale_heartbeat', id);
-            add(diagnostics, 'unknown', 'worker_termination_unproven', id);
-          }
+        } else if (asOfMs - heartbeatMs > STALE_HEARTBEAT_MS) {
+          add(diagnostics, 'warning', 'stale_heartbeat', id);
+          add(diagnostics, 'unknown', 'worker_termination_unproven', id);
         }
       }
     } else if (claim != null) {
@@ -439,7 +438,35 @@ function selfTest() {
   });
   assert.equal(prefixMiss.codes.candidate_scope_mismatch, 1);
 
-  console.log('queue-audit self-test: 16 checks passed');
+  const badClaimedAt = auditQueue({
+    tasks: [fixtureTask({
+      status: 'claimed',
+      claim: { role: 'I', worker_id: 'I-ok', claimed_at: 'yesterday', heartbeat_at: '2026-12-25T00:00:00Z', base_sha: sha }
+    })]
+  });
+  assert.equal(badClaimedAt.codes.invalid_claim_timestamp, 1);
+  assert.equal(badClaimedAt.counts.error, 1);
+  assert.equal(badClaimedAt.claim_action, null);
+
+  const badHeartbeat = auditQueue({
+    tasks: [fixtureTask({
+      status: 'claimed',
+      claim: { role: 'I', worker_id: 'I-ok', claimed_at: '2026-12-25T00:00:00Z', heartbeat_at: 'not-utc', base_sha: sha }
+    })]
+  }, { asOf: '2026-12-25T00:12:00Z' });
+  assert.equal(badHeartbeat.codes.invalid_claim_timestamp, 1);
+  assert.equal(badHeartbeat.codes.stale_heartbeat, undefined);
+  assert.equal(badHeartbeat.promotion_decision, null);
+
+  const missingTs = auditQueue({
+    tasks: [fixtureTask({
+      status: 'claimed',
+      claim: { role: 'I', worker_id: 'I-ok', base_sha: sha }
+    })]
+  });
+  assert.equal(missingTs.codes.invalid_claim_timestamp, 1);
+
+  console.log('queue-audit self-test: 19 checks passed');
 }
 
 function main() {
