@@ -56577,7 +56577,7 @@
         "Current indexRepo builds the import resolution set from all tracked paths but omits missing, nonregular/symlink and >256000-byte paths from graph nodes; relative-import edges can target omitted nonnodes and neighbors can return a path that itself is unknown. Ensure emitted graph edges have both endpoints present in the eligible graph snapshot, while keeping first tracked-path resolution precedence (if the preferred target is omitted, do not silently substitute a lower-priority extension or index). This is a graph snapshot consistency fix, not access control. Native reads remain available; preserve eligible ordinary relative import edges, extension ordering, graph hint ranking and focus behavior, no core/test/oracle changes.",
         "Use independent temporary Git fixtures: tracked missing file, oversized file, symlink, regular eligible target and exact omitted target with lower-priority eligible extension; show baseline dangling edges, candidate none, no false alternative resolution, ordinary graph/neighbor/focus unchanged, no broad context loss. Run original F-088 and F-126 deck unchanged, report any metric changes without inference/quality claims, node --test and independent R review. Do not edit the decks, protected tests or existing oracle, no model smoke."
       ],
-      "status": "promotion_ready",
+      "status": "promoting",
       "attempts": [
         {
           "attempt": 1,
@@ -56792,7 +56792,13 @@
           ]
         }
       ],
-      "claim": null,
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "claimed_at": "2026-12-25T15:06:39Z",
+        "heartbeat_at": "2026-12-25T15:06:39Z",
+        "base_sha": "a6e3f2ce27d77e24f658a9aaa7f91352d1ce601d"
+      },
       "history": [
         {
           "date": "2026-12-25T14:34:38Z",
@@ -56925,6 +56931,26 @@
             "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
             "evidence_source": "fresh origin/main at 4d9f84546f10197c10ac5e5bb609f20c75a8e417, coordinator note c-confirm-f146-authorize-f147.md; did not reuse cloud commit 4a8cb07c4cc615f28e0c90a8fd86564db6ccd82b",
             "uncertainty": "exact coordinator unpublished queue blob 16227ae5f8c159db4df9868b6d22352e28e90b78 was unavailable; reconstruction follows the coordinator records and copies titles and acceptance exactly"
+          }
+        },
+        {
+          "date": "2026-12-25T15:06:39Z",
+          "reason": "Claim F-147 for promotion of reviewed candidate 662f5ecbcc8247c0b245f813086b9b693d6fdb58. Apply src/graph.mjs only. Do not complete F-147. Do not claim F-148. Leave F-146 complete. Do not steal F-002. Do not merge F-137.",
+          "reviewed_head": "662f5ecbcc8247c0b245f813086b9b693d6fdb58",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-147 promotion claim",
+            "evidence_source": "fresh origin/main a6e3f2ce27d77e24f658a9aaa7f91352d1ce601d",
+            "uncertainty": null
           }
         }
       ]
