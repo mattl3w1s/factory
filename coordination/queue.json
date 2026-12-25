@@ -13275,7 +13275,7 @@
       "priority": 45,
       "title": "Read-only remaining sender-enrollment gates",
       "kind": "report",
-      "status": "reviewing",
+      "status": "reviewed",
       "depends_on": [
         "F-047"
       ],
@@ -13363,7 +13363,106 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T00:42:57Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T00:42:29Z",
+            "heartbeat_at": "2026-12-25T00:42:57Z",
+            "base_sha": "4b9fa747699b4723f748af420054043303a5d654"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-049-sender-enrollment-gates-8ed0",
+            "base_sha": "2281f96d3d202e4493ba2a78c9198e88cb60944f",
+            "head_sha": "71b3ad9b90fa0410fa63a9938383924a16e4c88d",
+            "changed_paths": [
+              "docs/agent-evidence/F-049.md"
+            ]
+          },
+          "summary": "Independent review approves the F-049 remaining sender-enrollment gates report. Candidate adds only the allowed report. Pin 2281f96 F-028 is complete. Pin inject blob 691abe19 can require --require-signature, --allowed-signers, and --signer-id. No tracked allowed-signers file, sender enrollment record, or envelopes are present. F-028 self-test 19/19 uses synthetic fixtures only. Reviewed F-046 is not on the pin. Published scope01 remains pending and synthetic-only, not a service grant. No real sender was enrolled. node --test 26/26. No promotion.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Pinned parent is 2281f96d3d202e4493ba2a78c9198e88cb60944f. Diff is only docs/agent-evidence/F-049.md. Independent F-028 self-test: 19 pass. Independent node --test: 26 pass, 0 fail."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Pin checks: F-028 complete. Inject 691abe19 requires allowed-signers and signer-id when --require-signature is set. F-046 candidate 6997b65 is not an ancestor. No tracked allowed-signers, sender, or envelopes paths. scope01 pending synthetic-only."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Report-only and pin-accurate. After this review, origin/main contains F-046 inject a438c59. Real sender enrollment remains open. Synthetic F-028 fixtures are not enrollment. Pending scope is not a service grant."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status 2281f96..71b3ad9",
+              "expected": "only docs/agent-evidence/F-049.md",
+              "observed": "A docs/agent-evidence/F-049.md"
+            },
+            {
+              "command": "inspect pin transport, tracked sender/allowed-signers files, envelopes, and F-046 ancestry",
+              "expected": "signature mechanism present; no real sender enrolled; F-046 not on pin",
+              "observed": "inject 691abe19; require-signature opt-in; no allowed-signers/sender/envelopes; F-046 not ancestor"
+            },
+            {
+              "command": "node coordination/secrets/transport/self-test-f028.mjs",
+              "expected": "synthetic signature fixtures only",
+              "observed": "19 pass"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "No real sender enrollment.",
+            "No published envelope.",
+            "F-046 is not on the pin.",
+            "No operator allowed-signers file was inspected."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No model inference ran. Cursor session counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 28279,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "independent F-049 sender-enrollment gates review",
+            "evidence_source": "pinned candidate report, pin 2281f96 transport and secrets tree, F-028 self-test, and node --test",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Report-only.",
+            "Does not enroll a real sender.",
+            "Does not treat pending scope01 as a service grant.",
+            "Does not approve recipient trust."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-25T00:31:53Z",
@@ -13406,15 +13505,13 @@
         {
           "date": "2026-12-25T00:42:29Z",
           "reason": "R-laptop-d1a93f6a claimed F-049 for independent review of candidate 71b3ad9b90fa0410fa63a9938383924a16e4c88d. No promotion. Pending scope not a service grant. No sender enrollment."
+        },
+        {
+          "date": "2026-12-25T00:42:57Z",
+          "reason": "R-laptop-d1a93f6a independently reviewed F-049 candidate 71b3ad9b90fa0410fa63a9938383924a16e4c88d. Verdict approve. Report-only sender-enrollment gates; no sender enrolled; pending scope not a service grant; no promotion."
         }
       ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T00:42:29Z",
-        "heartbeat_at": "2026-12-25T00:42:29Z",
-        "base_sha": "4b9fa747699b4723f748af420054043303a5d654"
-      }
+      "claim": null
     },
     {
       "id": "F-050",
