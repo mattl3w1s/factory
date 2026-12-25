@@ -63,6 +63,63 @@ function addRecord(bucket, kind, rec) {
   if (evidencePresent(kind, rec)) bucket.evidence_present++;
 }
 
+const TOKEN_KEYS = ['input_tokens', 'output_tokens', 'cache_read_tokens', 'cache_write_tokens'];
+const ROLES = ['attempts', 'reviews', 'promotions'];
+const CATEGORIES = ['docs_only', 'code_tool', 'report', 'unknown_mixed'];
+
+function pathCategory(path) {
+  if (typeof path !== 'string' || !/^[A-Za-z0-9._\/-]+$/.test(path)) return null;
+  if (path.startsWith('/') || path.split('/').some(part => part === '' || part === '.' || part === '..')) return null;
+  if (/\.(mjs|cjs|js|jsx|ts|tsx|sh|py)$/.test(path)) return 'code_tool';
+  if (path === 'README.md' || (path.startsWith('docs/') && path.endsWith('.md'))) return 'docs_only';
+  if (/^(src|web|extensions|tests|docs\/tools)\//.test(path) && !path.endsWith('.md')) return 'code_tool';
+  return null;
+}
+
+export function deliveryCategory(task, role, rec) {
+  if (task?.kind === 'report') return 'report';
+  if (task?.kind !== 'code') return 'unknown_mixed';
+  const promotion = role === 'promotions';
+  const sha = promotion ? rec?.integrated_sha : rec?.candidate?.head_sha;
+  const paths = promotion ? rec?.paths : rec?.candidate?.changed_paths;
+  if (typeof sha !== 'string' || !/^[0-9a-f]{7,40}$/i.test(sha)) return 'unknown_mixed';
+  if (!Array.isArray(paths) || !paths.length) return 'unknown_mixed';
+  const first = pathCategory(paths[0]);
+  return first && paths.every(path => pathCategory(path) === first) ? first : 'unknown_mixed';
+}
+
+function emptyTokenTotals() {
+  const cell = () => ({
+    records: 0,
+    ...Object.fromEntries(TOKEN_KEYS.map(key => [key, { known: 0, unknown: 0, sum: null }]))
+  });
+  return {
+    scope: 'all recorded records; --as-of and --since do not filter token totals',
+    ...Object.fromEntries(ROLES.map(role => [role, Object.fromEntries(CATEGORIES.map(c => [c, cell()]))])),
+    notes: [
+      'sums cover recorded usage snapshots only, including failed and retried attempts',
+      'sum is null when nothing was measured; unknown records are not zero',
+      'cache read and cache write are separate from input tokens',
+      'totals are not complete usage, cost or remaining subscription quota'
+    ]
+  };
+}
+
+function addTokens(totals, role, task, rec) {
+  const cell = totals[role][deliveryCategory(task, role, rec)];
+  cell.records++;
+  for (const key of TOKEN_KEYS) {
+    const value = rec?.usage?.[key];
+    const field = cell[key];
+    if (!Number.isSafeInteger(value) || value < 0) {
+      field.unknown++;
+      continue;
+    }
+    field.known++;
+    field.sum = (field.sum ?? 0) + value;
+  }
+}
+
 const VALID_STATUS = new Set([
   'blocked', 'ready', 'claimed', 'submitted', 'review_ready', 'reviewing',
   'reviewed', 'promotion_ready', 'promoting', 'promoted', 'complete', 'awaiting_approval'
@@ -231,15 +288,25 @@ export function summarizeQueue(queue, options = {}) {
   const attempts = emptyBucket();
   const reviews = emptyBucket();
   const promotions = emptyBucket();
+  const tokens = options.tokenTotals ? emptyTokenTotals() : null;
   for (const task of tasks) {
     if (!task || typeof task !== 'object') continue;
     const id = typeof task.id === 'string' ? task.id : null;
     const status = typeof task.status === 'string' ? task.status : 'unknown';
     status_counts[status] = (status_counts[status] || 0) + 1;
     if (id) task_ids.push(id);
-    for (const rec of task.attempts || []) addRecord(attempts, 'attempt', rec);
-    for (const rec of task.reviews || []) addRecord(reviews, 'review', rec);
-    if (task.promotion) addRecord(promotions, 'promotion', task.promotion);
+    for (const rec of task.attempts || []) {
+      addRecord(attempts, 'attempt', rec);
+      if (tokens) addTokens(tokens, 'attempts', task, rec);
+    }
+    for (const rec of task.reviews || []) {
+      addRecord(reviews, 'review', rec);
+      if (tokens) addTokens(tokens, 'reviews', task, rec);
+    }
+    if (task.promotion) {
+      addRecord(promotions, 'promotion', task.promotion);
+      if (tokens) addTokens(tokens, 'promotions', task, task.promotion);
+    }
   }
   const summary = {
     task_count: task_ids.length,
@@ -256,6 +323,7 @@ export function summarizeQueue(queue, options = {}) {
     ]
   };
   if (options.asOf) summary.delivery = summarizeDelivery(queue, options);
+  if (tokens) summary.token_totals = tokens;
   return boundSummary(summary);
 }
 
@@ -368,6 +436,85 @@ function selfTest() {
   deliverySelfTest();
   console.log('queue-summary self-test: 8 checks passed');
   console.log('queue-summary delivery self-test: 11 checks passed');
+  tokenSelfTest();
+  console.log('queue-summary token self-test: 10 checks passed');
+}
+
+function tokenSelfTest() {
+  const usage = (input_tokens, output_tokens, cache_read_tokens, cache_write_tokens) =>
+    ({ input_tokens, output_tokens, cache_read_tokens, cache_write_tokens, explanation: 'private /Users/secret' });
+  const rec = (paths, u) => ({
+    worker_id: 'SECRET_WORKER', prompt: 'SECRET_PROMPT',
+    candidate: { head_sha: 'abcdef1', changed_paths: paths }, usage: u
+  });
+  const queue = {
+    tasks: [
+      {
+        id: 'T-docs', kind: 'code', status: 'complete',
+        attempts: [rec(['docs/a.md', 'README.md'], usage(1, 2, 3, 4)), rec(['docs/a.md'], usage(10, 20, null, 0))],
+        reviews: [rec(['docs/a.md'], usage(0, 0, 0, 0))],
+        promotion: { integrated_sha: 'abcdef2', paths: ['docs/a.md'], usage: usage(5, 6, 7, 8) }
+      },
+      {
+        id: 'T-tool', kind: 'code', status: 'reviewed',
+        attempts: [rec(['docs/tools/x.mjs'], usage(100, -1, 1.5, '7')), rec(['src/a.mjs', 'web/a.css'], null)]
+      },
+      { id: 'T-rep', kind: 'report', status: 'reviewed', attempts: [rec(['docs/r.md'], usage(7, 7, 7, 7))] },
+      {
+        id: 'T-mix', kind: 'code', status: 'reviewed',
+        attempts: [
+          rec(['docs/a.md', 'docs/tools/x.mjs'], usage(1, 1, 1, 1)),
+          rec(undefined, usage(1, 1, 1, 1)),
+          rec([], usage(1, 1, 1, 1)),
+          rec(['coordination/WORKER.md'], usage(1, 1, 1, 1)),
+          rec(['docs/../src/a.md'], usage(1, 1, 1, 1)),
+          { candidate: { changed_paths: ['docs/a.md'] }, usage: usage(1, 1, 1, 1) },
+          null
+        ]
+      }
+    ]
+  };
+  const before = JSON.stringify(queue);
+  const out = summarizeQueue(queue, { tokenTotals: true });
+  const t = out.token_totals;
+  const field = (known, unknown, sum) => ({ known, unknown, sum });
+
+  // docs-only retries sum, with null kept apart from measured zero and cache fields separate
+  assert.deepEqual(t.attempts.docs_only, {
+    records: 2, input_tokens: field(2, 0, 11), output_tokens: field(2, 0, 22),
+    cache_read_tokens: field(1, 1, 3), cache_write_tokens: field(2, 0, 4)
+  });
+  // measured zero is a known zero
+  assert.deepEqual(t.reviews.docs_only.input_tokens, field(1, 0, 0));
+  // promotion records use pinned promotion paths
+  assert.deepEqual(t.promotions.docs_only.cache_write_tokens, field(1, 0, 8));
+  // tools and code, including invalid and missing usage
+  assert.equal(t.attempts.code_tool.records, 2);
+  assert.deepEqual(t.attempts.code_tool.input_tokens, field(1, 1, 100));
+  assert.deepEqual(t.attempts.code_tool.output_tokens, field(0, 2, null));
+  assert.deepEqual(t.attempts.code_tool.cache_read_tokens, field(0, 2, null));
+  assert.deepEqual(t.attempts.code_tool.cache_write_tokens, field(0, 2, null));
+  // reports stay reports even with docs paths
+  assert.deepEqual(t.attempts.report.input_tokens, field(1, 0, 7));
+  // mixed, missing, empty, other, unsafe, unpinned and null records
+  assert.equal(t.attempts.unknown_mixed.records, 7);
+  assert.deepEqual(t.attempts.unknown_mixed.input_tokens, field(6, 1, 6));
+  // empty cells are null, not zero, and per-role counts match the completeness buckets
+  assert.deepEqual(t.reviews.report.input_tokens, field(0, 0, null));
+  for (const role of ROLES) {
+    assert.equal(CATEGORIES.reduce((n, c) => n + t[role][c].records, 0), out[role].records);
+  }
+  // no mutation, and default output is unchanged apart from the opt-in key
+  assert.equal(JSON.stringify(queue), before);
+  const { token_totals, ...rest } = out;
+  assert.equal(JSON.stringify(rest), JSON.stringify(summarizeQueue(queue)));
+  // no raw explanations, prompts, identities or paths
+  assert.doesNotMatch(JSON.stringify(token_totals), /SECRET|private|\/Users|docs\/|src\/|abcdef/);
+  // bounded on large queues
+  const large = { tasks: Array.from({ length: 5000 }, (_, i) => ({ ...queue.tasks[0], id: 'T-' + i })) };
+  const bounded = summarizeQueue(large, { asOf: '2026-12-25T00:00:00Z', tokenTotals: true });
+  assert.equal(bounded.token_totals.attempts.docs_only.input_tokens.sum, 55000);
+  assert.ok(Buffer.byteLength(emitSummary(bounded) + '\n') <= MAX_OUTPUT_BYTES);
 }
 
 function deliverySelfTest() {
@@ -506,6 +653,7 @@ function main() {
       queue: { type: 'string' },
       'as-of': { type: 'string' },
       since: { type: 'string' },
+      'token-totals': { type: 'boolean' },
       'self-test': { type: 'boolean' }
     }
   });
@@ -523,6 +671,7 @@ function main() {
   const before = statSync(values.queue);
   const queue = JSON.parse(readFileSync(values.queue, 'utf8'));
   const options = values['as-of'] ? { asOf: values['as-of'], since: values.since } : {};
+  if (values['token-totals']) options.tokenTotals = true;
   let pretty;
   try {
     pretty = emitSummary(summarizeQueue(queue, options));
