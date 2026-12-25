@@ -55538,14 +55538,8 @@
         "Do not change docs/tools/context-relevance-fixture.mjs, src/graph.mjs, docs/context.md, tests or protected paths. Do not overlap claimed F-002 dashboard work. Do not reopen F-123 or F-124.",
         "Reproduce the documented local selections with node docs/tools/context-relevance-fixture.mjs on current origin/main. Run the fixture self-test and node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "promoting",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T14:44:53Z",
-        "heartbeat_at": "2026-12-25T14:44:53Z",
-        "base_sha": "f6f288cfb8b0c7f281ef633fae3632946fbb0014"
-      },
+      "status": "promoted",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -55901,8 +55895,116 @@
             "evidence_source": "fresh origin/main f6f288cfb8b0c7f281ef633fae3632946fbb0014",
             "uncertainty": null
           }
+        },
+        {
+          "date": "2026-12-25T14:45:43Z",
+          "reason": "Promote F-145 reviewed candidate bd1213733dc584d34942f567422502c347f1c66e as 068462e4234f19cfa4d91ca168989fd0e3938dd1. C must confirm before complete. Do not claim F-146 or F-147. Leave F-143 and F-144 complete. Do not merge F-137. Do not steal F-002.",
+          "reviewed_head": "bd1213733dc584d34942f567422502c347f1c66e",
+          "integrated_sha": "068462e4234f19cfa4d91ca168989fd0e3938dd1",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-145 promotion record",
+            "evidence_source": "fresh origin/main 068462e4234f19cfa4d91ca168989fd0e3938dd1",
+            "uncertainty": null
+          }
         }
-      ]
+      ],
+      "promotion": {
+        "promoted_at": "2026-12-25T14:45:43Z",
+        "worker_id": "R-laptop-d1a93f6a",
+        "role": "R",
+        "claim": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "claimed_at": "2026-12-25T14:44:53Z",
+          "heartbeat_at": "2026-12-25T14:45:43Z",
+          "base_sha": "f6f288cfb8b0c7f281ef633fae3632946fbb0014"
+        },
+        "reviewed_head": "bd1213733dc584d34942f567422502c347f1c66e",
+        "reviewed_base": "6c7aa05b0e9ba9ab17ecee49b58521efa9410598",
+        "integration_base": "04c4d8f33176462db11b56f44fe26d0e6d8d3d83",
+        "integrated_sha": "068462e4234f19cfa4d91ca168989fd0e3938dd1",
+        "paths": [
+          "docs/context-relevance-fixture.md"
+        ],
+        "commands": [
+          {
+            "command": "apply reviewed F-145 docs/context-relevance-fixture.md from bd12137 onto fresh main 04c4d8f",
+            "expected": "only docs/context-relevance-fixture.md; reviewed blob identical",
+            "observed": "068462e; fixture.md only; blob de3a212; current main parent blob matched candidate parent be329e4"
+          },
+          {
+            "command": "node docs/tools/context-relevance-fixture.mjs",
+            "expected": "local graph and tools both select src/local/add.mjs and src/local/util.mjs with recall 1",
+            "observed": "matched before push and after push"
+          },
+          {
+            "command": "independent F-145 promotion fixture against pre-integration docs and integrated docs",
+            "expected": "stale F-088 notes corrected; documented local selections match current fixture",
+            "observed": "28/28 before push and after push"
+          },
+          {
+            "command": "node docs/tools/context-relevance-fixture.mjs --self-test",
+            "expected": "preserved self-test pass",
+            "observed": "14 checks passed"
+          },
+          {
+            "command": "mise exec -- node --test",
+            "expected": "baseline",
+            "observed": "26 pass, 0 fail before and after push"
+          },
+          {
+            "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... F-145 integration inspection",
+            "expected": "Claude inspects integration without git network",
+            "observed": "Claude recommended ready after reading the fixture docs and tool; node commands were not run by Claude"
+          },
+          {
+            "command": "git push origin HEAD:main (non-force)",
+            "expected": "fast-forward",
+            "observed": "04c4d8f..068462e"
+          }
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "subscription_coverage": null,
+          "explanation": "Claude plan-only inspection used first-party claude.ai. Token usage, cost, and quota coverage were not exposed. F-145 attempt usage remains the recorded partial snapshot; cost and quota remain null. Unknown is null, not zero."
+        },
+        "elapsed_ms": null,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+          "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+          "harness_version": null,
+          "model": "sonnet",
+          "provider": "claude.ai",
+          "model_version": null,
+          "routing": "official Claude Code first-party subscription, plan-only",
+          "effort": null,
+          "contribution": "independent F-145 fixture documentation promotion",
+          "evidence_source": "pinned candidate bd12137, integration 068462e, independent fixture reproduction, Claude local inspection, and node --test",
+          "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+        },
+        "limitations": [
+          "Documentation candidate; C must confirm before complete.",
+          "Does not claim F-146 or F-147.",
+          "Does not merge the F-137 report.",
+          "Does not overlap claimed F-002 web work."
+        ]
+      }
     },
     {
       "id": "F-146",
