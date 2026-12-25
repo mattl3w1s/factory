@@ -50122,16 +50122,117 @@
         "Demonstrate deterministic target content and digest reproduction, pinned baseline fails and a separately constructed correct patch passes the unchanged behavior checks, intentionally defective negative patch fails, protected path cannot be admitted, config and task/variant shapes match loadProject/benchmark contract. If preexisting local check image is absent report Docker verification as missing and do not fetch it; run equivalent local assertions only as explicitly non-Docker evidence, and record any limitation for R. Verify no native benchmark executed (mock adapter is demo-only, do not misrepresent it as real pilot). Keep real trial dispatch deferred until the native plan-only route and bounded budget are independently evidenced. Original node --test and relevant preserved fixture checks; independent R review."
       ],
       "kind": "code",
-      "status": "claimed",
-      "attempts": [],
+      "status": "submitted",
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T13:15:58Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T13:14:11Z",
+            "heartbeat_at": "2026-12-25T13:15:58Z",
+            "base_sha": "1dfef4ebce65bceae68e8034e1f0d2e6661f6e1a"
+          },
+          "candidate": {
+            "branch": "claude/f-135-paired-context-pilot-8ed0",
+            "base_sha": "1dfef4ebce65bceae68e8034e1f0d2e6661f6e1a",
+            "head_sha": "b2f85cea38c2e6c366b9cf89378eb975eff7ee62",
+            "changed_paths": [
+              "docs/tools/paired-context-pilot.mjs"
+            ]
+          },
+          "summary": "Standalone generator for one paired pilot: synthetic invoice repair whose defect is two import hops from the named entry file, with irrelevant files; reproducible target commit; external project.json (allow src; deny test and package.json; one docker check holding the assertions) and suite.json (minimal vs focused, claude, claude-sonnet-5-6, one repeat); manifest with Factory revision, target base, digests and a retention rule fixed before any trial. focused was chosen over tools so the treatment does not depend on headless shell permission for the context CLI. Dispatch is recorded as deferred.",
+          "recorded_values": {
+            "factory_revision": "b2f85cea38c2e6c366b9cf89378eb975eff7ee62",
+            "target_base": "59f51f6a88a733b0a15d31deacfe4d79fa7ceb96",
+            "config_sha256": "a6ae42e8cbe83924d8f53934459f791fb3a9188fa2d8bb92a14c66f32189af26",
+            "suite_sha256": "70be7e58fb59a994bf253fdaca56f54c0eb3b10f547dfec7bbf0ca4cc0778fcb"
+          },
+          "commands": [
+            {
+              "command": "mise exec -- node docs/tools/paired-context-pilot.mjs --self-test (Node v24.11.0, committed candidate)",
+              "expected": "pass",
+              "observed": "8 checks passed: identical base/files/digests across two generations; loadProject and validateSpec shapes; output refusals; protected and out-of-scope paths rejected by checkScope; local non-Docker baseline fails, correct patch passes, Math.ceil and process.exit(0) patches fail; CLI accepts the files, both trials failed with empty usage, sentinel client never launched"
+            },
+            {
+              "command": "mise exec -- node --test (committed candidate)",
+              "expected": "pass",
+              "observed": "26 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "mise exec -- node docs/tools/context-relevance-fixture.mjs --self-test",
+              "expected": "pass",
+              "observed": "14 checks passed"
+            },
+            {
+              "command": "mise exec -- node docs/tools/context-relevance-deck.mjs --self-test",
+              "expected": "pass",
+              "observed": "39 checks passed"
+            },
+            {
+              "command": "mise exec -- node docs/tools/paired-context-pilot.mjs (temp output)",
+              "expected": "manifest with clean Factory revision",
+              "observed": "dirty false; values as in recorded_values"
+            },
+            {
+              "command": "git diff --numstat / --check base head",
+              "expected": "one new allowed file, clean",
+              "observed": "282 insertions, 0 deletions; clean"
+            },
+            {
+              "command": "docker image inspect node:24.11.0-bookworm",
+              "expected": "image id",
+              "observed": "daemon not reachable; image presence unknown; daemon not started and nothing pulled"
+            }
+          ],
+          "missing_evidence": [
+            "Docker verification missing: the pinned check argv was never run in node:24.11.0-bookworm, neither for the pilot oracle nor for the project.json baseline. Behavior evidence is host Node only.",
+            "No native benchmark or model trial was run.",
+            "Independent review not yet done.",
+            "Token counters and subscription quota not exposed to the worker."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Counters not exposed inside the session. Unknown is null, not zero."
+          },
+          "elapsed_ms": 107000,
+          "retries": 1,
+          "interventions": 0,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "7eb4a3f9-9758-48a8-906d-dcf062c34992",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "claude-sonnet-5-6",
+            "provider": "Anthropic",
+            "model_version": null,
+            "routing": "claude-native-laptop (FACTORY_WORKER_BACKEND=claude, FACTORY_EXECUTION_HOST=owner_laptop, FACTORY_CLAUDE_PLAN_ONLY=1)",
+            "effort": "1.5",
+            "contribution": "F-135 generator implementation and checks",
+            "evidence_source": "claim base 1dfef4e, candidate b2f85ce, host runs",
+            "uncertainty": "harness_version is from claude --version on the host; effort is the session reasoning_effort value; billing coverage not observed by the worker. elapsed_ms runs from claim to submission. retries counts the one rejected claim push."
+          },
+          "limitations": [
+            "Factory's claude adapter does not call coordination/claude-subscription.mjs, so running the suite through the CLI does not itself perform the plan-only preflight. That must be established before dispatch.",
+            "With FACTORY_TRUST_NATIVE=1 set, the documented CLI command would launch the real client; the generator does not run it outside the self-test, which removes that variable.",
+            "The oracle imports candidate code into its own process; it rejects early process exit but is not hardened against deliberate tampering with assert.",
+            "One synthetic task and one repeat: pilot only, fixed variant order, no efficiency claim.",
+            "Native file reads are not observed, so context bytes are not total context.",
+            "Not promoted."
+          ]
+        }
+      ],
       "reviews": [],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T13:14:11Z",
-        "heartbeat_at": "2026-12-25T13:14:11Z",
-        "base_sha": "1dfef4ebce65bceae68e8034e1f0d2e6661f6e1a"
-      },
+      "claim": null,
       "history": [
         {
           "date": "2026-12-25T08:38:46Z",
