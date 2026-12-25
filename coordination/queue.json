@@ -31523,8 +31523,85 @@
         "Do not change context-relevance-fixture.mjs, queue-summary.mjs, queue-audit.mjs, task-packet.mjs, poll.mjs, README.md, docs/context.md, docs/operator-quickstart.md, coordination/WORKER.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work, promotion_ready F-087 task-packet work, reviewing F-093 WORKER.md work, review_ready F-094 README.md work, F-091 poll.mjs work, or F-095 operator-quickstart work.",
         "Verify the documented fixture commands against current origin/main. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "claimed",
-      "attempts": [],
+      "status": "submitted",
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T03:18:06Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T03:17:41Z",
+            "heartbeat_at": "2026-12-25T03:18:06Z",
+            "base_sha": "088fdb9dc7db04cb5de27e94670b9544c3688394"
+          },
+          "candidate": {
+            "branch": "cursor/f-096-usage-context-fixture-8ed0",
+            "base_sha": "088fdb9dc7db04cb5de27e94670b9544c3688394",
+            "head_sha": "03fded7ed51d049707e7b57d4a5d49c15599abf8",
+            "changed_paths": [
+              "docs/usage.md"
+            ]
+          },
+          "summary": "docs/usage.md now documents the promoted context-relevance fixture self-test and run commands, including that the fixture is research-only, makes no model calls, and is not a promotion oracle. Existing task-packet, queue-audit, queue-summary, and poll notes remain. Documented fixture commands succeeded. Claude poll dispatch could not fetch origin and made no claim.",
+          "commands": [
+            {
+              "command": "FACTORY_WORKER_BACKEND=claude FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/poll.mjs I",
+              "expected": "dispatch F-096",
+              "observed": "Claude reported git fetch approval refusal; no claim; poll stopped"
+            },
+            {
+              "command": "node docs/tools/context-relevance-fixture.mjs --self-test",
+              "expected": "fixture self-test succeeds",
+              "observed": "14 checks passed"
+            },
+            {
+              "command": "node docs/tools/context-relevance-fixture.mjs",
+              "expected": "research-only run with no model calls and not a promotion oracle",
+              "observed": "research_only true; model_calls 0; promotion_oracle false; local and nonlocal tasks"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Claude dispatch did not complete the claim or implementation.",
+            "Quota not measured."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude dispatch ran but counters were not exposed. Cursor worker counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 90000,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+            "effort": null,
+            "contribution": "F-096 usage.md context-relevance fixture documentation",
+            "evidence_source": "claim base 088fdb9, candidate 03fded7, fixture commands, and node --test",
+            "uncertainty": "Claude dispatch token usage not exposed"
+          },
+          "limitations": [
+            "Documentation only; not promoted."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -31565,15 +31642,29 @@
             "evidence_source": "fresh origin/main 088fdb9dc7db04cb5de27e94670b9544c3688394",
             "uncertainty": null
           }
+        },
+        {
+          "date": "2026-12-25T03:18:06Z",
+          "reason": "Submit F-096 at 03fded7ed51d049707e7b57d4a5d49c15599abf8. Diff limited to docs/usage.md. Independent review required. No promotion.",
+          "reviewed_head": "03fded7ed51d049707e7b57d4a5d49c15599abf8",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+            "effort": null,
+            "contribution": "F-096 submission after laptop implementation",
+            "evidence_source": "fresh origin/main 736d3d924899ec4a6fc5c1fd2ca7200ff759ae8e",
+            "uncertainty": null
+          }
         }
       ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T03:17:41Z",
-        "heartbeat_at": "2026-12-25T03:17:41Z",
-        "base_sha": "088fdb9dc7db04cb5de27e94670b9544c3688394"
-      }
+      "claim": null
     },
     {
       "id": "F-097",
