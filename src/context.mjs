@@ -202,7 +202,8 @@ const isTest=p=>/(?:^|\/)(?:tests?|specs?|__tests__)(?:\/|$)|(?:[._-](?:test|spe
 const stem=p=>p.split('/').at(-1).replace(/\.[^.]+$/,'').replace(/(?:[._-](?:test|spec))$|^test_/g,'');
 export function relatedTests(graph,paths,path,{limit=30,depth=2}={}){
   const ranks=new Map();
-  for(const edge of neighbors(graph,path,{depth,limit:100}).matches){
+  const neighborhood=neighbors(graph,path,{depth,limit:100});
+  for(const edge of neighborhood.matches){
     if(isTest(edge.path)&&paths.includes(edge.path))ranks.set(edge.path,{path:edge.path,reason:'import-neighborhood',distance:edge.distance,score:100-edge.distance,provenance:'snapshot-import-heuristic'});
   }
   for(const p of paths){
@@ -210,7 +211,9 @@ export function relatedTests(graph,paths,path,{limit=30,depth=2}={}){
     if(stem(p)===stem(path))ranks.set(p,{path:p,reason:'matching-basename',score:50,provenance:'filename-heuristic'});
   }
   const matches=[...ranks.values()].sort((a,b)=>b.score-a.score||order(a.path,b.path));
-  return {matches:matches.slice(0,limit),truncated:matches.length>limit,note:'Candidates only; not a coverage map or replacement for required checks.'};
+  // Tests past the traversal cap are never ranked, so a capped neighborhood is truncation too.
+  const neighborhoodTruncated=neighborhood.truncated,limitTruncated=matches.length>limit;
+  return {matches:matches.slice(0,limit),truncated:neighborhoodTruncated||limitTruncated,neighborhoodTruncated,limitTruncated,note:'Candidates only; not a coverage map or replacement for required checks.'};
 }
 const evidenceKinds=['finding','decision','invariant','constraint','observation'];
 const relations=['supports','contradicts','supersedes','depends_on','related_to'];
