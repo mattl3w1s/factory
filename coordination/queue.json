@@ -54887,14 +54887,8 @@
         "Do not change src/graph.mjs, src/context.mjs, src/context-cli.mjs, README.md, docs/usage.md, docs/operator-quickstart.md, docs/context-relevance-deck.md, docs/context-relevance-fixture.md, runtime, web, tests or protected paths. Do not overlap claimed F-002 dashboard work. Do not reopen F-123 or F-124.",
         "Verify the documented graph named-path behavior against current origin/main with a temporary fixture or equivalent deterministic check, including that a named exact path keeps its import neighbor. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T14:35:43Z",
-        "heartbeat_at": "2026-12-25T14:35:43Z",
-        "base_sha": "0e5197263a2b859e8280465d4753e71d1e43b606"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -54984,7 +54978,105 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T14:36:31Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T14:35:43Z",
+            "heartbeat_at": "2026-12-25T14:36:31Z",
+            "base_sha": "0e5197263a2b859e8280465d4753e71d1e43b606"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "claude/f-144-graph-profile-table-8ed0",
+            "base_sha": "f8dd311a9cb8a9a3dc6dcdeedc1269473dfc0e06",
+            "head_sha": "419d262968d77dd6adf97f9be5a9dbbd1cecb634",
+            "changed_paths": [
+              "docs/context.md"
+            ]
+          },
+          "summary": "Independent review approves F-144. Candidate 419d262 parent is claim base f8dd311 and changes only docs/context.md. The Profiles table graph row no longer describes graph hints as only lexical path hints. It matches the following named-path paragraph: full tracked paths named in the prompt rank first, keeping their one-hop import neighbors as candidates, and prompts with no recognized tracked path keep lexical ranking. The named-path paragraph, compound-identifier matching description, 12-path graph cap, and focus-plan named-path rule remain. Ranking is not described as a security boundary. Independent fixture 19/19 against candidate docs and current origin/main src/graph.mjs, including that a named exact path keeps its import neighbor. node --test 26/26. F-144 usage remains the partial snapshot; cost and quota remain null. Claude plan-only inspection recommended approve. Not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Diff versus claim base f8dd311a9cb8a9a3dc6dcdeedc1269473dfc0e06 changes only docs/context.md. Current main context blob still matches baseline e266944. Graph blob remains 4eaa234. src/graph.mjs, src/context.mjs, src/context-cli.mjs, README.md, docs/usage.md, deck docs, fixture docs, tests, and protected paths are unchanged. F-144 attempt usage remains the recorded partial snapshot; reported_cost and subscription_coverage remain null."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent checks against current origin/main graph: a named exact path ranks first and keeps its import neighbor; a named local path keeps src/local/util.mjs; unnamed prompts still return lexical hits; focus plan still puts a named full path first; live named src/graph.mjs keeps a one-hop neighbor within the 12-path cap."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Claude could not run node commands. Neighbor wording says kept as candidates and does not promise every importer is listed within the 12-path cap. F-145 was not reviewed. F-137 report was not merged. Not promoted."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status f8dd311..419d262",
+              "expected": "only docs/context.md",
+              "observed": "M docs/context.md"
+            },
+            {
+              "command": "independent graph-table and named-path fixture",
+              "expected": "graph row matches named-path behavior; named exact path keeps import neighbor",
+              "observed": "19/19 checks passed against candidate docs and current origin/main src/graph.mjs"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-144 inspection",
+              "expected": "Claude reviews local candidate without git network",
+              "observed": "Claude recommended approve after reading candidate docs/context.md and src/graph.mjs; node commands were not run by Claude"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail on candidate and current main"
+            }
+          ],
+          "missing_evidence": [
+            "Claude could not run the independent fixture or node --test.",
+            "Quota not measured.",
+            "F-144 attempt usage is a partial snapshot and is not a complete session total."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude plan-only inspection used first-party claude.ai. Token usage, cost, and quota coverage were not exposed. F-144 attempt usage remains the recorded partial snapshot; cost and quota remain null. Unknown is null, not zero."
+          },
+          "elapsed_ms": null,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+            "harness_version": null,
+            "model": "sonnet",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, plan-only",
+            "effort": null,
+            "contribution": "independent F-144 graph profile table documentation review",
+            "evidence_source": "pinned candidate 419d262, claim base f8dd311, independent graph-table fixture, Claude local inspection, and node --test",
+            "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+          },
+          "limitations": [
+            "Documentation candidate; not promoted.",
+            "Does not review F-145.",
+            "Does not merge the F-137 report.",
+            "Does not overlap claimed F-002 web work."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-25T14:28:21Z",
@@ -55080,6 +55172,26 @@
             "effort": null,
             "contribution": "F-144 independent review claim",
             "evidence_source": "fresh origin/main 0e5197263a2b859e8280465d4753e71d1e43b606",
+            "uncertainty": null
+          }
+        },
+        {
+          "date": "2026-12-25T14:36:31Z",
+          "reason": "Independent review approves F-144 candidate 419d262968d77dd6adf97f9be5a9dbbd1cecb634. Not promoted. Leave F-143 reviewed. Do not review F-145. Do not steal F-002. Do not merge F-137.",
+          "reviewed_head": "419d262968d77dd6adf97f9be5a9dbbd1cecb634",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-144 independent review handoff",
+            "evidence_source": "fresh origin/main bc76edd24bb7920e97c07f4e981e766482a991a3",
             "uncertainty": null
           }
         }
