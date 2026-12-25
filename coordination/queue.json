@@ -55215,14 +55215,8 @@
         "Do not change docs/tools/context-relevance-fixture.mjs, src/graph.mjs, docs/context.md, tests or protected paths. Do not overlap claimed F-002 dashboard work. Do not reopen F-123 or F-124.",
         "Reproduce the documented local selections with node docs/tools/context-relevance-fixture.mjs on current origin/main. Run the fixture self-test and node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T14:37:22Z",
-        "heartbeat_at": "2026-12-25T14:37:22Z",
-        "base_sha": "244946324dd80797c104b93b82d0b1e6b2ae0b1b"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -55316,7 +55310,115 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T14:38:12Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T14:37:22Z",
+            "heartbeat_at": "2026-12-25T14:38:12Z",
+            "base_sha": "244946324dd80797c104b93b82d0b1e6b2ae0b1b"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "claude/f-145-fixture-docs-8ed0",
+            "base_sha": "6c7aa05b0e9ba9ab17ecee49b58521efa9410598",
+            "head_sha": "bd1213733dc584d34942f567422502c347f1c66e",
+            "changed_paths": [
+              "docs/context-relevance-fixture.md"
+            ]
+          },
+          "summary": "Independent review approves F-145. Candidate bd12137 parent is claim base 6c7aa05 and changes only docs/context-relevance-fixture.md. The stale F-088 fixture documentation is corrected after named-path graph hints. Current local graph and tools selections are identical: both select src/local/add.mjs and src/local/util.mjs with recall 1. The self-test notes now require local tools and graph selections to differ only when either local recall is not 1, and still require nonlocal tools and graph selections to differ. Graph hints now rank a named tracked path first. Frozen tasks and queries, the research-only intro, and the no token/quota/cost claims remain. Independent fixture reproduction matched the documented selections. Fixture self-test 14/14. node --test 26/26. F-145 usage remains the partial snapshot; cost and quota remain null. Claude plan-only inspection recommended approve. Not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Diff versus claim base 6c7aa05b0e9ba9ab17ecee49b58521efa9410598 changes only docs/context-relevance-fixture.md. Current main fixture docs blob still matches baseline be329e4. Fixture tool blob remains 0a36723. Graph blob remains 4eaa234. docs/context.md, tests, and protected paths are unchanged. F-145 attempt usage remains the recorded partial snapshot; reported_cost and subscription_coverage remain null."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent current-main fixture: local graph ranks src/local/add.mjs first and selects src/local/add.mjs and src/local/util.mjs with recall 1; local tools selects the same two files with recall 1; nonlocal graph selects only src/checkout/pay.mjs with recall 0.5 and expansion 1; nonlocal tools selects lib/tax.mjs and src/checkout/pay.mjs. Frozen prompts and queries are unchanged."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Claude could not run node commands and could not read src/graph.mjs. Independent fixture execution supplied that missing observation. F-143 and F-144 were not promoted. F-146 and F-147 were not claimed. F-137 report was not merged. Not promoted."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status 6c7aa05..bd12137",
+              "expected": "only docs/context-relevance-fixture.md",
+              "observed": "M docs/context-relevance-fixture.md"
+            },
+            {
+              "command": "node docs/tools/context-relevance-fixture.mjs",
+              "expected": "local graph and tools both select add.mjs and util.mjs with recall 1; named path ranks first",
+              "observed": "matched; nonlocal graph pay.mjs recall 0.5 expansion 1; nonlocal tools tax.mjs and pay.mjs"
+            },
+            {
+              "command": "independent docs and fixture check",
+              "expected": "stale F-088 notes corrected; documented local selections match current fixture",
+              "observed": "28/28 checks passed"
+            },
+            {
+              "command": "node docs/tools/context-relevance-fixture.mjs --self-test",
+              "expected": "preserved self-test pass",
+              "observed": "14 checks passed"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-145 inspection",
+              "expected": "Claude reviews local candidate without git network",
+              "observed": "Claude recommended approve after reading candidate docs and the fixture tool; node commands were not run by Claude"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail on candidate and current main"
+            }
+          ],
+          "missing_evidence": [
+            "Claude could not run the fixture or node --test.",
+            "Quota not measured.",
+            "F-145 attempt usage is a partial snapshot and is not a complete session total."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude plan-only inspection used first-party claude.ai. Token usage, cost, and quota coverage were not exposed. F-145 attempt usage remains the recorded partial snapshot; cost and quota remain null. Unknown is null, not zero."
+          },
+          "elapsed_ms": null,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+            "harness_version": null,
+            "model": "sonnet",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, plan-only",
+            "effort": null,
+            "contribution": "independent F-145 fixture documentation review",
+            "evidence_source": "pinned candidate bd12137, claim base 6c7aa05, independent fixture reproduction, Claude local inspection, and node --test",
+            "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+          },
+          "limitations": [
+            "Documentation candidate; not promoted.",
+            "Does not claim F-146 or F-147.",
+            "Does not merge the F-137 report.",
+            "Does not overlap claimed F-002 web work."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-25T14:28:21Z",
@@ -55408,6 +55510,26 @@
             "effort": null,
             "contribution": "F-145 independent review claim",
             "evidence_source": "fresh origin/main 244946324dd80797c104b93b82d0b1e6b2ae0b1b",
+            "uncertainty": null
+          }
+        },
+        {
+          "date": "2026-12-25T14:38:12Z",
+          "reason": "Independent review approves F-145 candidate bd1213733dc584d34942f567422502c347f1c66e. Not promoted. Do not promote F-143 or F-144. Do not claim F-146 or F-147. Do not steal F-002. Do not merge F-137.",
+          "reviewed_head": "bd1213733dc584d34942f567422502c347f1c66e",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-145 independent review handoff",
+            "evidence_source": "fresh origin/main f9b36fc234cfef55ec31265bbd453e55a8d72366",
             "uncertainty": null
           }
         }
