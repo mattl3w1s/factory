@@ -18258,8 +18258,86 @@
         "Preserve idle selection without inference: a deterministic queue check that finds no eligible task must still return without invoking a model. Keep poll selector self-test passing.",
         "Independent R review required. Do not promote from I."
       ],
-      "status": "claimed",
-      "attempts": [],
+      "status": "submitted",
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T01:39:10Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T01:38:43Z",
+            "heartbeat_at": "2026-12-25T01:39:10Z",
+            "base_sha": "814cca7a82cf0e63e2eac167b4c3ff59bf57d717"
+          },
+          "candidate": {
+            "branch": "cursor/f-066-poll-queue-read-8ed0",
+            "base_sha": "814cca7a82cf0e63e2eac167b4c3ff59bf57d717",
+            "head_sha": "83dfc7ec6ebd077d4e0312dc6b34e3db943d1aec",
+            "changed_paths": [
+              "coordination/poll.mjs"
+            ]
+          },
+          "summary": "poll.mjs git() now uses a 16 MiB maxBuffer and fails closed on spawn errors, so origin/main queue.json larger than 1 MiB can be read. Queue file was not shrunk. Idle path and selector self-test preserved. No live poll while eligible work existed.",
+          "commands": [
+            {
+              "command": "spawnSync git show origin/main:coordination/queue.json with default maxBuffer",
+              "expected": "ENOBUFS against current queue",
+              "observed": "ENOBUFS; stdout length 1058166"
+            },
+            {
+              "command": "evaluate candidate git() against origin/main queue.json",
+              "expected": "JSON parse succeeds",
+              "observed": "read 1058165 trimmed bytes; 66 tasks; F-066 claimed"
+            },
+            {
+              "command": "node coordination/poll.mjs --self-test",
+              "expected": "7 checks passed",
+              "observed": "7 checks passed"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Live poll was not run because eligible work existed and would dispatch inference.",
+            "Quota not measured."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No model inference ran. Cursor worker counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 27000,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-066 poll.mjs queue read buffer fix",
+            "evidence_source": "claim base 814cca7, ENOBUFS reproduction, candidate git() read, self-test, and node --test",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "16 MiB is a bounded raise, not an unbounded read.",
+            "Not promoted."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -18280,15 +18358,29 @@
             "evidence_source": "origin/main at 25c7d9ef18354d3379a13ed005551ab0042b6e1d, coordinator note c-accept-f063-queue-poll-enobufs.md; coordinator commit b0c43412b7304cd4ba6edc6dd4c612af4335c561 was not fetchable",
             "uncertainty": "exact coordinator queue blob bf84f809ba368595e9bddcf5e7a6408d46c4b4dc was unavailable; reconstruction follows the coordinator intended F-066 fields"
           }
+        },
+        {
+          "date": "2026-12-25T01:39:10Z",
+          "reason": "Submit F-066 poll.mjs queue-read fix. Queue file not shrunk. Idle selection preserved. F-002 left claimed. F-062 left blocked.",
+          "reviewed_head": "83dfc7ec6ebd077d4e0312dc6b34e3db943d1aec",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-066 submission",
+            "evidence_source": "candidate 83dfc7ec6ebd077d4e0312dc6b34e3db943d1aec",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          }
         }
       ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T01:38:43Z",
-        "heartbeat_at": "2026-12-25T01:38:43Z",
-        "base_sha": "814cca7a82cf0e63e2eac167b4c3ff59bf57d717"
-      }
+      "claim": null
     }
   ],
   "decisions": [
