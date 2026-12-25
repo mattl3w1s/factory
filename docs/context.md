@@ -73,6 +73,15 @@ For delegation, start children with the objective, relevant interfaces and invar
 
 Evaluate on local and nonlocal tasks: held-out verified success rate, total cost per correct outcome, observed unique and repeated file reads, retrieved bytes/tokens (actual tokens when available), scope expansions, unnecessary context, and latency. Include misleading seeds and dependencies outside the initial scope. Report missing native telemetry as unknown. Adopt stronger narrowing only if it improves efficiency without a meaningful correctness regression; relax or retire it when a model or task class performs better unrestricted.
 
+Promoted `docs/tools/context-relevance-fixture.mjs` is a research-only support utility. It makes no model calls and is not a promotion oracle.
+
+```sh
+node docs/tools/context-relevance-fixture.mjs --self-test
+node docs/tools/context-relevance-fixture.mjs
+```
+
+See [docs/context-relevance-fixture.md](context-relevance-fixture.md).
+
 ## Running the experiment
 
 Choose **Projected workspace** in the dashboard or pass `--context projected --focus-limit 3` to the run CLI. Benchmark variants accept `focusLimit` (1–100; default 8). Use the context toolkit to expand, run configured checks, and retrieve bounded diagnostic output. Full emitted check output is stored locally and can be retrieved by log ID. Final acceptance independently reapplies and verifies the candidate patch in a fresh full checkout. `expand '*'` reveals all supported regular files, not Git metadata or ignored dependencies. Concurrent projection operations may require a retry; interrupted workspaces are not automatically resumed.
