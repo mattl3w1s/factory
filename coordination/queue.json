@@ -22680,8 +22680,81 @@
         "Do not change docs/operator-quickstart.md, queue-audit.mjs, queue schema, runtime, web, or protected paths. Allowed path is README.md only.",
         "Confirm the linked quickstart path exists on current origin/main. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "claimed",
-      "attempts": [],
+      "status": "submitted",
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T02:20:12Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T02:19:45Z",
+            "heartbeat_at": "2026-12-25T02:20:12Z",
+            "base_sha": "e8d4633aaac70069339051f7849bea4db5c4714f"
+          },
+          "candidate": {
+            "branch": "cursor/f-077-readme-operator-quickstart-8ed0",
+            "base_sha": "e8d4633aaac70069339051f7849bea4db5c4714f",
+            "head_sha": "767154f0970552fe609d75891582de1cddaec6a8",
+            "changed_paths": [
+              "README.md"
+            ]
+          },
+          "summary": "README.md now links the operator quickstart at docs/operator-quickstart.md and preserves the promoted queue-audit documentation. Claude poll dispatch could not claim because git fetch required approval; implementation completed on the laptop I worker after that failed handoff.",
+          "commands": [
+            {
+              "command": "FACTORY_WORKER_BACKEND=claude FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/poll.mjs I",
+              "expected": "dispatch F-077",
+              "observed": "Claude reported git fetch approval refusal; no claim; poll stopped"
+            },
+            {
+              "command": "git cat-file -e e8d4633aaac70069339051f7849bea4db5c4714f:docs/operator-quickstart.md",
+              "expected": "linked quickstart path exists on claim base",
+              "observed": "blob present"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Claude dispatch did not complete the claim or implementation.",
+            "Quota not measured."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude dispatch ran but counters were not exposed. Cursor worker counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 180000,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+            "effort": null,
+            "contribution": "F-077 README operator quickstart link",
+            "evidence_source": "claim base e8d4633, candidate 767154f, and node --test",
+            "uncertainty": "Claude dispatch token usage not exposed"
+          },
+          "limitations": [
+            "README link only.",
+            "Not promoted."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -22721,15 +22794,29 @@
             "evidence_source": "fresh origin/main e8d4633aaac70069339051f7849bea4db5c4714f",
             "uncertainty": null
           }
+        },
+        {
+          "date": "2026-12-25T02:20:12Z",
+          "reason": "Submit F-077 at 767154f0970552fe609d75891582de1cddaec6a8. Diff limited to README.md. Independent review required. No promotion.",
+          "reviewed_head": "767154f0970552fe609d75891582de1cddaec6a8",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+            "effort": null,
+            "contribution": "F-077 submission after laptop implementation",
+            "evidence_source": "fresh origin/main c98ba52c92c26d26f8fa69fb70ca98c8f3ccf8d1",
+            "uncertainty": null
+          }
         }
       ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T02:19:45Z",
-        "heartbeat_at": "2026-12-25T02:19:45Z",
-        "base_sha": "e8d4633aaac70069339051f7849bea4db5c4714f"
-      }
+      "claim": null
     },
     {
       "id": "F-078",
