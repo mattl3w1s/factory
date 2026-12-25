@@ -36059,7 +36059,7 @@
       "title": "Owner laptop: verify headless Claude permission bypass and subscription dispatch",
       "kind": "report",
       "requires_host": "owner_laptop",
-      "status": "claimed",
+      "status": "submitted",
       "depends_on": [
         "F-010"
       ],
@@ -36071,7 +36071,95 @@
         "Prefer evidence from one ordinary real Claude dispatch handoff using updated launcher; if no such handoff exists, owner authorizes exactly one bounded headless smoke in a disposable clean checkout using native wrapper -p --dangerously-skip-permissions --max-turns 4 -- with a prompt to run only git fetch --quiet origin main and node --version then report success. No source edits, pushes, production operations or credentials in this smoke; no more attempts on quota, error, or blocked permissions. Never claim successful git fetch/node calls from mock tests. Use sanitized output, not raw traces.",
         "Record actual CLI version, preflight readiness, selected alias, command results, user interventions, elapsed/usage counters as exposed and remaining limitations. Verify normal non-Claude paths are unaffected; run preserved node --test if locally available; disclose failures. Independent R review; report-only, no implementation/promotion. Do not run on cloud; keep unrelated tasks moving."
       ],
-      "attempts": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T03:52:18Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T03:51:23Z",
+            "heartbeat_at": "2026-12-25T03:52:18Z",
+            "base_sha": "5f2a76b286ec198118a34280c9fe428cd25edf2f"
+          },
+          "candidate": {
+            "branch": "cursor/f-104-headless-claude-verify-8ed0",
+            "base_sha": "5f2a76b286ec198118a34280c9fe428cd25edf2f",
+            "head_sha": "ed20934c94628aee16cae40255e70f93d2e03caa",
+            "changed_paths": [
+              "docs/agent-evidence/F-104.md"
+            ]
+          },
+          "summary": "One ordinary owner-laptop Claude dispatch through the updated launcher reached claim, evidence and submission. Observed --model sonnet, --dangerously-skip-permissions and --max-turns 25; self-tests and wrapper --check passed. No separate smoke run. Report only.",
+          "commands": [
+            {
+              "command": "node coordination/poll.mjs --self-test",
+              "expected": "pass",
+              "observed": "exit 0, 24 checks"
+            },
+            {
+              "command": "node coordination/claude-subscription.mjs --self-test",
+              "expected": "pass",
+              "observed": "exit 0, 12 checks"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs --check",
+              "expected": "ready",
+              "observed": "exit 0, ready true, first-party subscription, requested sonnet"
+            },
+            {
+              "command": "claude --version; node --version; git fetch --quiet origin main",
+              "expected": "success",
+              "observed": "2.1.358; v24.11.0 via mise; fetch exit 0"
+            },
+            {
+              "command": "node --test",
+              "expected": "pass",
+              "observed": "26 pass, 0 fail, 0 skipped; own exit status not captured because output was piped"
+            }
+          ],
+          "missing_evidence": [
+            "Post-session launcher handoff check not observed",
+            "25-turn cap not exercised",
+            "No live non-owner-host or Pi dispatch",
+            "Extra-usage account setting not inspected",
+            "Quota and tokens not exposed",
+            "One check refused by a Claude Code safety prompt despite bypass; override-variable presence check not run"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Counters not exposed to the session. Unknown is null, not zero."
+          },
+          "elapsed_ms": null,
+          "elapsed_note": "claude process age was 71 s when the candidate branch was published",
+          "retries": {
+            "rejected_claim_pushes": 2
+          },
+          "intervention_count": 0,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": null,
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "claude-sonnet-5-6",
+            "provider": "Anthropic",
+            "model_version": null,
+            "routing": "official native client headless dispatch, subscription preflight, requested alias sonnet",
+            "effort": null,
+            "contribution": "F-104 claim, verification, evidence report and submission",
+            "evidence_source": "candidate branch docs/agent-evidence/F-104.md; local process arguments and command output",
+            "uncertainty": "Single run; R review pending; account billing settings not independently verified."
+          }
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -36090,13 +36178,7 @@
           }
         }
       ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T03:51:23Z",
-        "heartbeat_at": "2026-12-25T03:51:23Z",
-        "base_sha": "5f2a76b286ec198118a34280c9fe428cd25edf2f"
-      }
+      "claim": null
     }
   ],
   "decisions": [
