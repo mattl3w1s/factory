@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "program": "Factory development",
-  "owner_direction": "Maximize verified output per subscription usage and make delivery/usage evidence inspectable. Self-verification and independently gated autonomous promotion of ordinary scoped changes; protect the oracle. Enable unattended, secure age-based secret delivery without plaintext in Git or model transcripts. Use official native Claude Code for Claude plan work with fail-closed subscription preflight and verified billing settings; Pi remains preferred for approved subscription providers. Explicit Sonnet default for native Claude plan-only. Owner delegates first laptop recipient trust verification to independent local R and C, no routine manual fingerprint approval; synthetic work proceeds independently of real-secret gates. Owner explicitly prefers self-contained Factory: encrypted age envelopes and opaque metadata under coordination/secrets/envelopes/ in the same repository, no separate secrets repo or gratuitous auxiliary repos/services; plaintext and identities stay outside Git. Real-secret scope and independently verified authenticated delivery still required.",
+  "owner_direction": "Maximize verified output per subscription usage and make delivery/usage evidence inspectable. Self-verification and independently gated autonomous promotion of ordinary scoped changes; protect the oracle. Enable unattended, secure age-based secret delivery without plaintext in Git or model transcripts. Use official native Claude Code for Claude plan work with fail-closed subscription preflight and verified billing settings; Pi remains preferred for approved subscription providers. Explicit Sonnet default for native Claude plan-only. Owner delegates first laptop recipient trust verification to independent local R and C, no routine manual fingerprint approval; synthetic work proceeds independently of real-secret gates. Owner explicitly prefers self-contained Factory: encrypted age envelopes and opaque metadata under coordination/secrets/envelopes/ in the same repository, no separate secrets repo or gratuitous auxiliary repos/services; plaintext and identities stay outside Git. Real-secret scope and independently verified authenticated delivery still required. Immediate product priority (2026-12-25): get a usable Factory runtime job executed via the owner's official Claude subscription with chat-to-GitHub-to-laptop work queue and sanitized results; do not make optional benchmarking or new UI a prerequisite. Existing active claims and independent verification remain in force.",
   "ready_target": {
     "min": 2,
     "max": 4
@@ -59078,7 +59078,7 @@
     {
       "id": "F-156",
       "title": "Design remote Factory task submission and status without exposing the local dashboard",
-      "priority": 5,
+      "priority": 0,
       "kind": "report",
       "depends_on": [],
       "allowed_paths": [
@@ -59086,7 +59086,8 @@
       ],
       "acceptance": [
         "Inspect existing CLI/dashboard localhost guards, development dispatch queue, secret transport and project registration. Produce a compact concrete proposal distinguishing public GitHub development queue from private arbitrary project prompts; remote coordinator/phone submission, signed/authenticated private command transport or operator-approved SSH, local task worker, status and verified artifacts, and stop/cancel semantics. Preserve local credentials and private logs, no unauthenticated dashboard proxy or port forwarding, no plaintext private prompts in public GitHub, no new paid service or third-party provider fallback. Explain minimal MVP using existing tools and next bounded implementation tasks, failure modes, stable job IDs/idempotency and no sleep/host liveness assumption.",
-        "Report only; no service, tunnel, permission, code/runtime modifications, laptop action or credential changes. Separate existing behavior from proposed design. Independent R review."
+        "Report only; no service, tunnel, permission, code/runtime modifications, laptop action or credential changes. Separate existing behavior from proposed design. Independent R review.",
+        "Owner explicitly prefers the same chat -> GitHub queue -> laptop worker -> evidence flow used for Factory development. Treat this as the immediate deployment MVP, not a new UI/service. Choose GitHub as transport, reuse existing authenticated poll and official Claude Code plan-only route as much as possible; use an explicit local project registry and sanitized public-safe job descriptors in the existing Factory repo. Private prompts/artifacts must not enter the public queue. Distinguish separate runtime job envelope/queue from C/I/R candidate promotion. Identify the fewest executable components and fastest path to one real verified job; include exact existing CLI invocation and how to return stable sanitized status and local patch pointers. Do not gate initial functional MVP on context-efficiency research or new UI."
       ],
       "status": "ready",
       "attempts": [],
@@ -59105,6 +59106,94 @@
             "contribution": "Scope two non-laptop tasks supporting owner-requested unattended operation",
             "evidence_source": "Read current poll.mjs, WORKER.md, operator-quickstart, providers, usage, README and project policy; queue blob 0dfe72662a590482a07dc26a367cd0ccfee58388",
             "uncertainty": "No owner-laptop launchd, provider billing or runtime checks observed."
+          }
+        },
+        {
+          "date": "2026-12-25T18:58:55Z",
+          "reason": "Owner elevates functional Factory use and Claude subscription to highest product priority; chat/GitHub queue is sufficient MVP. Reprioritize unclaimed design.",
+          "agent_provenance": {
+            "role": "C",
+            "harness": "ChatGPT",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "connected GitHub coordinator",
+            "contribution": "Prioritize a usable GitHub/chat-to-Factory MVP with official Claude plan runtime, preserve independent verification",
+            "evidence_source": "fresh main queue blob c46a042ebe37914b20d08f5155925fd3e1b0bab0; current docs/providers.md, docs/usage.md, docs/architecture.md, coordination/COORDINATOR.md, .factory/project.json, mise.toml, src/cli.mjs",
+            "uncertainty": "No current owner-laptop login, remaining allowance, process liveness or native Factory runtime validation observed."
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-157",
+      "title": "Implement minimal GitHub-dispatched single Factory runtime job bridge",
+      "kind": "code",
+      "priority": 0,
+      "depends_on": [
+        "F-156"
+      ],
+      "allowed_paths": [
+        "docs/tools/runtime-job-bridge.mjs",
+        "docs/runtime-job-bridge.md"
+      ],
+      "acceptance": [
+        "After reviewed F-156 design, implement the smallest standalone, non-protected bridge around existing src/cli.mjs run, not a second kernel or solver. Use one bounded public-safe JSON job descriptor with stable ID, registered local project alias, explicit pinned target commit, approved task prompt, allowed context, timeout, and explicit adapter; actual repo/config/data root resolved from private local registry, never arbitrary shell/path from queue. Refuse stale/mismatched refs, unregistered projects, malformed or duplicate IDs, unapproved adapter, unexpected execution context, missing approved local config, and invalid timeouts. Persist idempotent private job state/receipt; deterministic mock dispatch, no inference while idle. Allow only sanitized job ID/status/result category and verified patch digest/opaque locator in public receipt, not prompts for private projects, private paths, logs, credentials, or source. No dashboard, tunnel, new service, automatic commit/push of target patches, changes to protected runtime/config/tests/oracle or paid API fallback.",
+        "Use official Claude Code with plan-only wrapper and Sonnet on actual owner laptop; cloud implementation tests use a synthetic local driver/mock, no paid calls. Keep explicit native trust, stop on errors/quota/failed checks, do not rerun ambiguous interrupted jobs. Validate input/negative cases and mock end-to-end receipt with original Factory verification where feasible; node --test and independent R review required. If F-156 identifies a smaller compliant design, C may adjust unclaimed scope before claim."
+      ],
+      "status": "blocked",
+      "attempts": [],
+      "reviews": [],
+      "claim": null,
+      "history": [
+        {
+          "date": "2026-12-25T18:58:55Z",
+          "reason": "Concrete implementation of chat/GitHub queue MVP; split runtime bridge from development C/I/R workflow; prioritize usable functionality over optional research.",
+          "agent_provenance": {
+            "role": "C",
+            "harness": "ChatGPT",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "connected GitHub coordinator",
+            "contribution": "Prioritize a usable GitHub/chat-to-Factory MVP with official Claude plan runtime, preserve independent verification",
+            "evidence_source": "fresh main queue blob c46a042ebe37914b20d08f5155925fd3e1b0bab0; current docs/providers.md, docs/usage.md, docs/architecture.md, coordination/COORDINATOR.md, .factory/project.json, mise.toml, src/cli.mjs",
+            "uncertainty": "No current owner-laptop login, remaining allowance, process liveness or native Factory runtime validation observed."
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-158",
+      "title": "Owner laptop: first useful GitHub-to-Factory job using Claude subscription",
+      "kind": "report",
+      "priority": 0,
+      "requires_host": "owner_laptop",
+      "depends_on": [
+        "F-157"
+      ],
+      "allowed_paths": [
+        "docs/agent-evidence/F-158.md"
+      ],
+      "acceptance": [
+        "Use exact independently promoted runtime-bridge revision and one already-authorized meaningful public-safe engineering task on an explicitly approved registered project, nominated by owner in chat and pinned by C before launch. No arbitrary private task text or artifacts on public GitHub. If no concrete target/job authorized, request it before dispatch, do not invent a task.",
+        "Use official Claude Code authenticated to personal subscription; confirm paid extra usage disabled, FACTORY_CLAUDE_PLAN_ONLY=1, explicit Sonnet, max 25 turns, bounded timeout, no retries/fallback or new paid usage. Run one real job via Factory runtime (not merely direct Claude developer worker); preserve deterministic independent verification and frozen trusted checks. Return sanitized run ID/status, actual adapter/model as observed, patch digest and local-only artifact pointer, actual check evidence, elapsed time and usage coverage/unknowns. Stop on quota, preflight, image, pin or verification failure; retain partial evidence privately. Owner laptop R independently verifies record; no auto-apply/push of candidate or protected code. No paired context pilot dependency."
+      ],
+      "status": "blocked",
+      "attempts": [],
+      "reviews": [],
+      "claim": null,
+      "history": [
+        {
+          "date": "2026-12-25T18:58:55Z",
+          "reason": "Owner wants to begin using Factory for actual engineering work via Claude subscription immediately following minimal transport, not await research completion.",
+          "agent_provenance": {
+            "role": "C",
+            "harness": "ChatGPT",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "connected GitHub coordinator",
+            "contribution": "Prioritize a usable GitHub/chat-to-Factory MVP with official Claude plan runtime, preserve independent verification",
+            "evidence_source": "fresh main queue blob c46a042ebe37914b20d08f5155925fd3e1b0bab0; current docs/providers.md, docs/usage.md, docs/architecture.md, coordination/COORDINATOR.md, .factory/project.json, mise.toml, src/cli.mjs",
+            "uncertainty": "No current owner-laptop login, remaining allowance, process liveness or native Factory runtime validation observed."
           }
         }
       ]
@@ -60858,6 +60947,20 @@
         "contribution": "Scope two non-laptop tasks supporting owner-requested unattended operation",
         "evidence_source": "Read current poll.mjs, WORKER.md, operator-quickstart, providers, usage, README and project policy; queue blob 0dfe72662a590482a07dc26a367cd0ccfee58388",
         "uncertainty": "No owner-laptop launchd, provider billing or runtime checks observed."
+      }
+    },
+    {
+      "date": "2026-12-25T18:58:55Z",
+      "decision": "Prioritize functional chat/GitHub-to-Factory MVP now: F-156 highest ready design, F-157 standalone runtime bridge, F-158 first useful owner-laptop Claude subscription Factory runtime job. Continue active tasks without interruption; optional paired context research is parallel rather than a gate.",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub coordinator",
+        "contribution": "Prioritize a usable GitHub/chat-to-Factory MVP with official Claude plan runtime, preserve independent verification",
+        "evidence_source": "fresh main queue blob c46a042ebe37914b20d08f5155925fd3e1b0bab0; current docs/providers.md, docs/usage.md, docs/architecture.md, coordination/COORDINATOR.md, .factory/project.json, mise.toml, src/cli.mjs",
+        "uncertainty": "No current owner-laptop login, remaining allowance, process liveness or native Factory runtime validation observed."
       }
     }
   ]
