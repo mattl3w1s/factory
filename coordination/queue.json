@@ -58776,6 +58776,76 @@
           }
         }
       ]
+    },
+    {
+      "id": "F-155",
+      "title": "Document unattended macOS I/R worker supervision and operator recovery",
+      "priority": 4,
+      "kind": "code",
+      "depends_on": [
+        "F-104"
+      ],
+      "allowed_paths": [
+        "docs/unattended-laptop.md"
+      ],
+      "acceptance": [
+        "Create a concrete standalone runbook for two user LaunchAgents (or an explicit lightweight foreground alternative) in separate dedicated clean checkout paths, stable worker IDs, absolute mise path and working directories, explicit Claude/Pi selection, plan-only/no paid overflow, owner laptop host flag, and start/stop/status commands. Show sample plists or scripts only, not installation on any host. Explain awake/power/network/login prerequisites, sleep/offline behavior, logs privacy, auth preflight, owner-controlled updates, no blanket restart loops on quota/error/incomplete handoff; preserve poll.mjs fail-stop semantics and never steal claims. Distinguish continuous deterministic polling from model inference and development queue from runtime dashboard.",
+        "Verify examples against current poll/worker contracts; validate any plist/XML examples with a local parser and run baseline node --test if exact checkout available. No new service provisioning, paid API, laptop login, credentials, direct dashboard exposure, or changes to protected runtime/coordination files. Report host-specific install verification as not run. Independent R review and eligible integration."
+      ],
+      "status": "ready",
+      "attempts": [],
+      "reviews": [],
+      "claim": null,
+      "history": [
+        {
+          "date": "2026-12-25T18:54:47.939Z",
+          "reason": "Owner requests unattended Mac operation while away. Make onboarding, start/stop and quota-safe recovery repeatable without laptop access.",
+          "agent_provenance": {
+            "role": "C",
+            "harness": "ChatGPT",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "connected GitHub coordinator",
+            "contribution": "Scope two non-laptop tasks supporting owner-requested unattended operation",
+            "evidence_source": "Read current poll.mjs, WORKER.md, operator-quickstart, providers, usage, README and project policy; queue blob 0dfe72662a590482a07dc26a367cd0ccfee58388",
+            "uncertainty": "No owner-laptop launchd, provider billing or runtime checks observed."
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-156",
+      "title": "Design remote Factory task submission and status without exposing the local dashboard",
+      "priority": 5,
+      "kind": "report",
+      "depends_on": [],
+      "allowed_paths": [
+        "docs/agent-evidence/F-156.md"
+      ],
+      "acceptance": [
+        "Inspect existing CLI/dashboard localhost guards, development dispatch queue, secret transport and project registration. Produce a compact concrete proposal distinguishing public GitHub development queue from private arbitrary project prompts; remote coordinator/phone submission, signed/authenticated private command transport or operator-approved SSH, local task worker, status and verified artifacts, and stop/cancel semantics. Preserve local credentials and private logs, no unauthenticated dashboard proxy or port forwarding, no plaintext private prompts in public GitHub, no new paid service or third-party provider fallback. Explain minimal MVP using existing tools and next bounded implementation tasks, failure modes, stable job IDs/idempotency and no sleep/host liveness assumption.",
+        "Report only; no service, tunnel, permission, code/runtime modifications, laptop action or credential changes. Separate existing behavior from proposed design. Independent R review."
+      ],
+      "status": "ready",
+      "attempts": [],
+      "reviews": [],
+      "claim": null,
+      "history": [
+        {
+          "date": "2026-12-25T18:54:47.939Z",
+          "reason": "Owner wants to direct Factory remotely, including ordinary target projects, not just Factory development. Design minimal private authenticated control path first.",
+          "agent_provenance": {
+            "role": "C",
+            "harness": "ChatGPT",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "connected GitHub coordinator",
+            "contribution": "Scope two non-laptop tasks supporting owner-requested unattended operation",
+            "evidence_source": "Read current poll.mjs, WORKER.md, operator-quickstart, providers, usage, README and project policy; queue blob 0dfe72662a590482a07dc26a367cd0ccfee58388",
+            "uncertainty": "No owner-laptop launchd, provider billing or runtime checks observed."
+          }
+        }
+      ]
     }
   ],
   "decisions": [
@@ -60512,6 +60582,20 @@
         "contribution": "Fresh idle reconciliation, verify exact pending report diff and queue integrity, preserve claims and identify owner-laptop worker liveness as operational bottleneck",
         "evidence_source": "Main 2d0726173e0827ea0d0b56f41c3e0badb37a96d1, queue blob 287cd601122fa1688756be22d0fe12ce27944019; required docs inspected at exact revision with unchanged blobs; F-152 report candidate ccc3a3b7cf60b9411c87ff9779167bf29127f2a0 vs e61726bcbcdee13f55ee8604c5e553c71b613058 is report-only blob 7614d7c6ab73754012deadbd49ec87776aa28078; no new attempts/reviews/promotions since 17:31:52 UTC; distinct claims/scopes and acyclic dependencies.",
         "uncertainty": "Remote idle evidence does not prove worker stoppage or quota exhaustion. No laptop tests run or native model calls by C. F-152 implementation measurements not independently R checked; actual plan quota and cost remain unknown."
+      }
+    },
+    {
+      "date": "2026-12-25T18:54:47.939Z",
+      "decision": "Owner explicitly requests cloud I/R continuation, unattended laptop operation and ongoing non-laptop scoping. Preserve F-151/F-002 claims and owner-host F-152 review gate. Added F-155/F-156 with distinct unprotected paths; F-154 remains ready. No new laptop execution or spend.",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub coordinator",
+        "contribution": "Scope two non-laptop tasks supporting owner-requested unattended operation",
+        "evidence_source": "Read current poll.mjs, WORKER.md, operator-quickstart, providers, usage, README and project policy; queue blob 0dfe72662a590482a07dc26a367cd0ccfee58388",
+        "uncertainty": "No owner-laptop launchd, provider billing or runtime checks observed."
       }
     }
   ]
