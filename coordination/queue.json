@@ -13572,7 +13572,7 @@
         "Create concise actionable runbook in one new docs file: clone/mise, deterministic offline demo and tests, local dashboard startup, current queue summary command, separate I/R worktree dispatch, official Claude Sonnet plan-only preflight, Pi login readiness caveat and explicit stop/no paid fallback. Verify commands against current scripts; exercise safe offline commands only on existing authorized laptop tools, no live smoke or spending.",
         "Distinguish code on main from report-only findings, development promotion from Factory runtime verification, and actual usage completeness from billing. Include stale-claim recovery procedure requiring positively confirmed worker stop, clean worktree, exact queue CAS and no claim theft. Include actual secret gates (no real credentials or pending scope activation), link existing docs rather than duplicate them. No changes to runtime, web, queue or protected paths. Run baseline node --test; independent review."
       ],
-      "status": "promotion_ready",
+      "status": "ready",
       "attempts": [
         {
           "attempt": 1,
@@ -13832,6 +13832,31 @@
             "evidence_source": "origin/main at 923cd72f74ce8f7d66fb0e0c60a3809d07d3a9ee, independent R approvals of pinned F-048/F-049/F-050/F-051 SHAs, and the assignment status changes; coordinator accept document was not present at publish time",
             "uncertainty": "exact coordinator queue blob was unavailable; reconstruction follows the assignment status changes and prior remaining-gates refill shape"
           }
+        },
+        {
+          "date": "2026-12-25T00:47:11Z",
+          "reason": "Return F-050 from promotion_ready to ready for bounded correction. Integrating reviewed F-050 candidate 8df28382a9d7bc83ff529c78286d45b3a1ca0695 with reviewed F-051 candidate adf75f441591f4b3bfa38f160914eaf70eb290ef would publish a mismatched operator command: F-050 documents queue-summary without --as-of, and F-051 requires --as-of. Preserve attempts, reviews and history. Do not promote.",
+          "reviewed_head": "8df28382a9d7bc83ff529c78286d45b3a1ca0695",
+          "required_changes": [
+            "Update docs/operator-quickstart.md so the documented queue-summary command succeeds against current origin/main and against the corrected F-051 CLI.",
+            "Do not document a command that fails on current main or after the F-051 correction.",
+            "Preserve prior attempts, reviews and frozen acceptance."
+          ],
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "laptop queue-only push returning F-050 and F-051 from promotion_ready to ready; no promotion performed",
+            "evidence_source": "origin/main after F-052 submit, coordinator return note c-return-f050-f051-ready.md, and R promotion blocker r-laptop-promote-f050-f051-blocker.md; coordinator local commit 1679e07 was unfetchable",
+            "uncertainty": "exact coordinator queue blob was unavailable; reconstruction follows the coordinator return note and assignment. Parent is the F-052 submit commit rather than expected 1587389 because F-052 was finished first."
+          }
         }
       ],
       "claim": null
@@ -13852,7 +13877,7 @@
         "Add deterministic delivery metrics to the existing F-029 docs/support utility: explicit UTC --as-of and optional interval start, completed report vs independently promoted code counts, submissions/reviews/promotion counts, known latency denominators and medians for submitted-to-reviewed matching candidate SHA, reviewed-to-integrated, integration-to-C-completion where evidence exists; omit unknown timestamps, flag invalid or inconsistent evidence. Derive claim age/last recorded heartbeat without assuming activity or authorizing reassignment.",
         "Do not mutate queue/history or print private paths, unsanitized raw fields, logs or commands; validate task ID/status or aggregate invalid entries. Preserve existing F-029 completeness classification and checks, no quota/charge claims, no runtime/dashboard changes. Freeze separate synthetic checks before implementation for empty data, missing/invalid/out-of-order timestamps, multiple attempt/review revisions, unmatched SHA, stale claim, explicit window, known-zero usage and sanitized output. Run baseline node --test."
       ],
-      "status": "promotion_ready",
+      "status": "ready",
       "attempts": [
         {
           "attempt": 1,
@@ -14091,6 +14116,31 @@
             "contribution": "laptop queue-only push of F-048/F-049 completion, F-050/F-051 promotion_ready, F-052 ready release, and F-053 ready refill; no promotion performed",
             "evidence_source": "origin/main at 923cd72f74ce8f7d66fb0e0c60a3809d07d3a9ee, independent R approvals of pinned F-048/F-049/F-050/F-051 SHAs, and the assignment status changes; coordinator accept document was not present at publish time",
             "uncertainty": "exact coordinator queue blob was unavailable; reconstruction follows the assignment status changes and prior remaining-gates refill shape"
+          }
+        },
+        {
+          "date": "2026-12-25T00:47:11Z",
+          "reason": "Return F-051 from promotion_ready to ready for bounded correction. The reviewed F-051 CLI requires --as-of and exits 1 for the F-029 invocation that current main and F-050 still use. Preserve attempts, reviews and history. Do not promote.",
+          "reviewed_head": "adf75f441591f4b3bfa38f160914eaf70eb290ef",
+          "required_changes": [
+            "Keep the existing F-029 invocation without --as-of working.",
+            "Require explicit UTC --as-of for delivery metrics without breaking the F-029 completeness command.",
+            "Preserve F-029 checks, prior attempts, reviews and frozen acceptance."
+          ],
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "laptop queue-only push returning F-050 and F-051 from promotion_ready to ready; no promotion performed",
+            "evidence_source": "origin/main after F-052 submit, coordinator return note c-return-f050-f051-ready.md, and R promotion blocker r-laptop-promote-f050-f051-blocker.md; coordinator local commit 1679e07 was unfetchable",
+            "uncertainty": "exact coordinator queue blob was unavailable; reconstruction follows the coordinator return note and assignment. Parent is the F-052 submit commit rather than expected 1587389 because F-052 was finished first."
           }
         }
       ],
