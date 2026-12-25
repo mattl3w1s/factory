@@ -51709,7 +51709,7 @@
         "Owner laptop only; pin clean main, generate F-135 fixture into disposable local output, record Factory revision, target base and config/suite digests, verify existing local Docker daemon/image and exact image ID only if available. Run the preserved pilot self-test with the existing image, showing actual Docker baseline failure, fixed pass and negative failures; do not pull images or provision anything; if daemon/image unavailable report missing and stop those checks. Host evidence is not Docker evidence.",
         "Without starting any solver or model smoke, independently inspect the real benchmark caller's CLI invocation versus official Claude subscription wrapper, sanitized first-party Sonnet preflight only if extra usage is operator-confirmed disabled, native trust gate, cap and no paid fallback. Identify actual configuration required for two bounded one-repeat trials and trustworthy stop conditions, including any permission mismatch; do not run the real pilot, change wrapper, inspect credentials or estimate remaining quota. Record readiness, unknowns and exact sanitized commands; independent R review of report. No protected or runtime changes."
       ],
-      "status": "reviewing",
+      "status": "reviewed",
       "attempts": [
         {
           "attempt": 1,
@@ -51813,14 +51813,107 @@
           }
         }
       ],
-      "reviews": [],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T13:40:30Z",
-        "heartbeat_at": "2026-12-25T13:40:30Z",
-        "base_sha": "cf0c06fc9a8f7dd1f4053ffba607e942aa02be66"
-      },
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T13:41:13Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T13:40:30Z",
+            "heartbeat_at": "2026-12-25T13:41:13Z",
+            "base_sha": "cf0c06fc9a8f7dd1f4053ffba607e942aa02be66"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "claude/f-137-pilot-readiness-8ed0",
+            "base_sha": "ec122699681411c760d576af92ebaf15c712cf79",
+            "head_sha": "3ffd0de6dd8310f03a0e66332cad5c92f4614d02",
+            "changed_paths": [
+              "docs/agent-evidence/F-137.md"
+            ]
+          },
+          "summary": "Independent review approves F-137. Candidate 3ffd0de parent is claim base ec12269 and adds only docs/agent-evidence/F-137.md. Independent generation reproduced target base 59f51f6a88a733b0a15d31deacfe4d79fa7ceb96, config digest a6ae42e8cbe83924d8f53934459f791fb3a9188fa2d8bb92a14c66f32189af26, and suite digest 70be7e58fb59a994bf253fdaca56f54c0eb3b10f547dfec7bbf0ca4cc0778fcb. Docker CLI is present, the daemon is unavailable, image ID is unknown, and no image was pulled. Docker verification is reported missing. Pilot self-test 8/8 labeled host-Node results local non-Docker. Host-Node results are not labeled Docker evidence. Plan-only preflight reported first-party pro and Sonnet; extra usage remains operator-confirmed. Runtime Claude adapter would call claude with acceptEdits and would not use the plan-only wrapper. Real pilot was not run. node --test 26/26. Attempt usage remains null; cost and quota remain null. Claude plan-only inspection recommended approve. Report not merged.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Diff versus claim base ec122699681411c760d576af92ebaf15c712cf79 adds only docs/agent-evidence/F-137.md. Kernel, CLI, adapters, wrapper, and the F-135 generator are unchanged versus the claim base. Attempt usage remains null; reported_cost and subscription_coverage remain null."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent checks: two generations matched the recorded target base and digests. docker info and image inspect exited 1 because the daemon was not running. No pull was attempted. Self-test reported dockerVerification missing and labeled behavioral cases local non-Docker. Preflight returned ready true, first-party claude.ai, pro, Sonnet, extra usage operator-confirmed-disabled-not-independently-verified. commandFor for the generated suite would invoke claude with --permission-mode acceptEdits and --max-turns 25. Native trust is disabled. The report records those findings and does not treat Docker as verified."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Claude could not run node commands. Docker image ID remains unknown while the daemon is down. Extra-usage disablement is not independently verified. Remaining quota is unknown. Real pilot remains deferred. Report not merged. F-138 left submitted. Not promoted."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status ec12269..3ffd0de",
+              "expected": "only docs/agent-evidence/F-137.md",
+              "observed": "A docs/agent-evidence/F-137.md"
+            },
+            {
+              "command": "independent fixture generation, Docker inspect without pull, pilot self-test, plan-only preflight, adapter commandFor inspection, and doctor",
+              "expected": "digests match report; Docker missing rather than verified; host-Node not labeled Docker; preflight recorded; no solver launched",
+              "observed": "target base 59f51f6 and recorded digests matched; docker info and inspect exit 1; self-test 8/8 with local non-Docker labels and dockerVerification missing; preflight first-party pro Sonnet; adapter would use acceptEdits; native trust disabled"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-137 inspection",
+              "expected": "Claude reviews local report without git network",
+              "observed": "Claude recommended approve after reading the report; node commands were not run by Claude"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail on candidate"
+            }
+          ],
+          "missing_evidence": [
+            "Docker image ID unknown because the daemon was not running. No image was pulled.",
+            "Claude could not run the independent checks.",
+            "Quota not measured.",
+            "F-137 attempt usage remains null because no inference was invoked; unknown is null, not zero."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude plan-only inspection used first-party claude.ai. Token usage, cost, and quota coverage were not exposed. F-137 attempt usage remains null; cost and quota remain null. Unknown is null, not zero."
+          },
+          "elapsed_ms": null,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+            "harness_version": null,
+            "model": "sonnet",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, plan-only",
+            "effort": null,
+            "contribution": "independent F-137 pilot-readiness report review",
+            "evidence_source": "pinned candidate 3ffd0de, claim base ec12269, independent fixture generation, Docker inspect, preflight, adapter inspection, Claude local inspection, and node --test",
+            "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+          },
+          "limitations": [
+            "Report-only candidate; not merged.",
+            "Docker verification missing; host-Node results are not Docker evidence.",
+            "Real pilot not run.",
+            "Does not overlap claimed F-002 web work."
+          ]
+        }
+      ],
+      "claim": null,
       "history": [
         {
           "date": "2026-12-25T13:31:46Z",
@@ -51874,6 +51967,26 @@
             "effort": null,
             "contribution": "F-137 review claim",
             "evidence_source": "fresh origin/main cf0c06fc9a8f7dd1f4053ffba607e942aa02be66",
+            "uncertainty": null
+          }
+        },
+        {
+          "date": "2026-12-25T13:41:13Z",
+          "reason": "Independent review approves F-137 candidate 3ffd0de6dd8310f03a0e66332cad5c92f4614d02. Report not merged. Leave F-138 submitted. Leave F-139 ready unless claimed. Do not steal F-002.",
+          "reviewed_head": "3ffd0de6dd8310f03a0e66332cad5c92f4614d02",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-137 independent review handoff",
+            "evidence_source": "fresh origin/main 0b570f1e34b3f60b6adf7feb285ca8b87278d22d",
             "uncertainty": null
           }
         }
