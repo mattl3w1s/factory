@@ -59266,16 +59266,75 @@
         "Report only; no service, tunnel, permission, code/runtime modifications, laptop action or credential changes. Separate existing behavior from proposed design. Independent R review.",
         "Owner explicitly prefers the same chat -> GitHub queue -> laptop worker -> evidence flow used for Factory development. Treat this as the immediate deployment MVP, not a new UI/service. Choose GitHub as transport, reuse existing authenticated poll and official Claude Code plan-only route as much as possible; use an explicit local project registry and sanitized public-safe job descriptors in the existing Factory repo. Private prompts/artifacts must not enter the public queue. Distinguish separate runtime job envelope/queue from C/I/R candidate promotion. Identify the fewest executable components and fastest path to one real verified job; include exact existing CLI invocation and how to return stable sanitized status and local patch pointers. Do not gate initial functional MVP on context-efficiency research or new UI."
       ],
-      "status": "claimed",
-      "attempts": [],
+      "status": "submitted",
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T19:33:02.740Z",
+          "worker_id": "I-cloud-codex-f156-193053335",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-cloud-codex-f156-193053335",
+            "claimed_at": "2026-12-25T19:30:54.884Z",
+            "heartbeat_at": "2026-12-25T19:30:54.884Z",
+            "base_sha": "8eb48256016bfb81e4de8a6629f90064edf7cf9d"
+          },
+          "candidate": {
+            "branch": "cloud/f-156-runtime-dispatch-193053335",
+            "base_sha": "8eb48256016bfb81e4de8a6629f90064edf7cf9d",
+            "head_sha": "627a4cacac4fc6da76d5886e2b41e53595702797",
+            "changed_paths": [
+              "docs/agent-evidence/F-156.md"
+            ]
+          },
+          "summary": "Design report for a separate GitHub runtime inbox, authenticated bounded public-safe descriptors, local recipe registry, private artifacts, one-shot CLI, deduplication and stop/recovery semantics. Proposes F-157 synthetic implementation and F-158 single owner-laptop verified run.",
+          "commands": [
+            {
+              "command": "git diff --cached --check && git diff --cached --name-only; GitHub compare pinned base..candidate",
+              "expected": "Clean report-only diff",
+              "observed": "Pass; only docs/agent-evidence/F-156.md; GitHub blob matches cloud file."
+            },
+            {
+              "command": "node --test on detached base and report-only candidate worktrees",
+              "expected": "Preserved baseline; all tests if cloud dependencies available",
+              "observed": "Both exit 1, 25/26 pass. Existing coordination/secrets/transport/self-test.mjs fails: age-keygen failed. age and age-keygen absent; Docker unavailable. No full suite pass."
+            }
+          ],
+          "missing_evidence": [
+            "Independent R review",
+            "Full baseline suite green (cloud age tooling absent)",
+            "No owner-laptop or live runtime/subscription execution"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Cloud harness usage/quota was not exposed; no provider smoke or runtime inference was launched."
+          },
+          "elapsed_ms": 127856,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-cloud-codex-f156-193053335",
+            "harness": "Codex cloud agent",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "cloud agent with connected GitHub and detached public repository checkout",
+            "contribution": "Design, local diff and test checks, evidence-branch publication and submission",
+            "evidence_source": "Exact base 8eb48256016bfb81e4de8a6629f90064edf7cf9d and candidate 627a4cacac4fc6da76d5886e2b41e53595702797; report blob 92143690d4c9a84b863a071ee72076dd379eac05; cloud Node v24.24.0",
+            "uncertainty": "No laptop or Claude-subscription checks. Token and cost telemetry unavailable."
+          },
+          "limitations": [
+            "Report only; no source, verifier or deployment changes.",
+            "Cloud Node version differs from pinned mise Node."
+          ]
+        }
+      ],
       "reviews": [],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-cloud-codex-f156-193053335",
-        "claimed_at": "2026-12-25T19:30:54.884Z",
-        "heartbeat_at": "2026-12-25T19:30:54.884Z",
-        "base_sha": "8eb48256016bfb81e4de8a6629f90064edf7cf9d"
-      },
+      "claim": null,
       "history": [
         {
           "date": "2026-12-25T18:54:47.939Z",
@@ -59318,6 +59377,21 @@
             "contribution": "Atomic claim",
             "evidence_source": "8eb48256016bfb81e4de8a6629f90064edf7cf9d",
             "uncertainty": "No worker tests or local host evidence at claim."
+          }
+        },
+        {
+          "date": "2026-12-25T19:33:02.740Z",
+          "reason": "Submit cloud design report 627a4cacac4fc6da76d5886e2b41e53595702797; report only, baseline environment limitation recorded.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-cloud-codex-f156-193053335",
+            "harness": "Codex cloud agent",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "cloud agent with connected GitHub and detached public repository checkout",
+            "contribution": "Design, local diff and test checks, evidence-branch publication and submission",
+            "evidence_source": "Exact base 8eb48256016bfb81e4de8a6629f90064edf7cf9d and candidate 627a4cacac4fc6da76d5886e2b41e53595702797; report blob 92143690d4c9a84b863a071ee72076dd379eac05; cloud Node v24.24.0",
+            "uncertainty": "No laptop or Claude-subscription checks. Token and cost telemetry unavailable."
           }
         }
       ]
