@@ -26841,8 +26841,89 @@
         "Create/dispose synthetic data only; do not modify Factory runtime graph/context/kernel, benchmark, tests, policy, existing oracle, queue, web, or coordination files. No dependencies or network. This fixture is research evidence, not a promotion oracle. Freeze task expectations before measurement, preserve minimal control and document limits (file relevance is not verified solver correctness).",
         "Self-test known local/nonlocal relevance and incomplete coverage, malformed input and cleanup; verify reproducible counts, record commands and sanitized evidence, run baseline node --test. Independent review required."
       ],
-      "status": "claimed",
-      "attempts": [],
+      "status": "submitted",
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T02:43:50Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T02:43:00Z",
+            "heartbeat_at": "2026-12-25T02:43:50Z",
+            "base_sha": "1b0a38a4e2068302992fe6ebb66ff4a20ebd28dc"
+          },
+          "candidate": {
+            "branch": "cursor/f-088-context-relevance-fixture-8ed0",
+            "base_sha": "1b0a38a4e2068302992fe6ebb66ff4a20ebd28dc",
+            "head_sha": "83987a1ce794b2b5e99625a4ca341ecacae9ffcb",
+            "changed_paths": [
+              "docs/tools/context-relevance-fixture.mjs",
+              "docs/context-relevance-fixture.md"
+            ]
+          },
+          "summary": "Added an opt-in offline context-retrieval relevance fixture with frozen local and nonlocal tasks, unrestricted listing baseline, and separate materialization, recall, irrelevant-file, expansion, bytes, and wall-time measurements. Self-test 8/8. No model calls. Claude was not retried after the F-087 git-fetch permission block.",
+          "commands": [
+            {
+              "command": "node docs/tools/context-relevance-fixture.mjs --self-test",
+              "expected": "fixture self-test succeeds",
+              "observed": "8 checks passed"
+            },
+            {
+              "command": "node docs/tools/context-relevance-fixture.mjs",
+              "expected": "deterministic counts for frozen tasks",
+              "observed": "minimal listing recall 1; nonlocal graph initial recall 0.5 with expansion 1; research_only true; model_calls 0"
+            },
+            {
+              "command": "node docs/tools/context-relevance-fixture.mjs --task missing",
+              "expected": "malformed task fails closed",
+              "observed": "invalid_task"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Claude was not retried after the F-087 git-fetch permission block.",
+            "Quota not measured.",
+            "Wall time is measured locally and is not a quality claim."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Cursor worker counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 300000,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+            "effort": null,
+            "contribution": "F-088 offline context-retrieval relevance fixture",
+            "evidence_source": "claim base 1b0a38a, candidate 83987a1, self-test, and node --test",
+            "uncertainty": "Claude was not invoked for F-088 after the earlier permission block"
+          },
+          "limitations": [
+            "Research fixture only; not a promotion oracle.",
+            "File relevance is not solver correctness.",
+            "Not promoted."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -26878,15 +26959,29 @@
             "evidence_source": "fresh origin/main 1b0a38a4e2068302992fe6ebb66ff4a20ebd28dc",
             "uncertainty": null
           }
+        },
+        {
+          "date": "2026-12-25T02:43:50Z",
+          "reason": "Submit F-088 at 83987a1ce794b2b5e99625a4ca341ecacae9ffcb. Diff limited to docs/tools/context-relevance-fixture.mjs and docs/context-relevance-fixture.md. Independent review required. No promotion.",
+          "reviewed_head": "83987a1ce794b2b5e99625a4ca341ecacae9ffcb",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+            "effort": null,
+            "contribution": "F-088 submission after laptop implementation",
+            "evidence_source": "fresh origin/main 3ac03c25db18ce51e3a0cb0089550acd2464294d",
+            "uncertainty": null
+          }
         }
       ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T02:43:00Z",
-        "heartbeat_at": "2026-12-25T02:43:00Z",
-        "base_sha": "1b0a38a4e2068302992fe6ebb66ff4a20ebd28dc"
-      }
+      "claim": null
     }
   ],
   "decisions": [
