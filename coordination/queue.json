@@ -40267,7 +40267,7 @@
         "Do not change src/context.mjs, src/cli.mjs, extensions/context.ts, docs/context.md, coordination/WORKER.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work, review_ready F-110 WORKER.md work, or ready F-111 docs/context.md work.",
         "Verify with a temporary fixture that default CLI read output matches current origin/main, and that --column retrieves a bounded window containing a late-line marker that the default prefix omits. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "submitted",
+      "status": "review_ready",
       "claim": null,
       "attempts": [
         {
@@ -40391,6 +40391,26 @@
             "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
             "evidence_source": "fresh origin/main at a72e97a3ed415b3f98cbcd395929eb917ccb868a, coordinator note c-release-f110-refill-f112.md; did not reuse cloud commit 14eec27b6561ce25442dd6f86e55fd1d3bbb7625",
             "uncertainty": "exact coordinator queue blob 5aca40927a05fb4fcca426da5579bb7986719ab5 was unavailable; reconstruction follows the full coordinator records"
+          }
+        },
+        {
+          "date": "2026-12-25T04:53:41Z",
+          "reason": "Release F-112 from submitted to review_ready at abbaf58321c7c317f41690fe7027c8be6ecc8363. Diff limited to src/context-cli.mjs. Attempts preserved. Independent review required. No promotion.",
+          "reviewed_head": "abbaf58321c7c317f41690fe7027c8be6ecc8363",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+            "evidence_source": "fresh origin/main at 8512fb7bcc9c76f1df0293647d1d53897ed8f4ea, coordinator note c-release-f112-refill-f115.md; did not reuse cloud commit 50e1f66c159e181150a3eae8bf953b80439f254a",
+            "uncertainty": "exact coordinator queue blob d04942cb46dc8ed6e392edd9b8c2e731ef56f8c6 was unavailable; reconstruction follows the full coordinator records"
           }
         }
       ]
@@ -40912,6 +40932,49 @@
           "F-112 and F-113 were not claimed or reviewed."
         ]
       }
+    },
+    {
+      "id": "F-115",
+      "title": "Document the promoted context readRange column window in docs/context.md",
+      "kind": "code",
+      "priority": 19,
+      "depends_on": [
+        "F-109",
+        "F-111"
+      ],
+      "allowed_paths": [
+        "docs/context.md"
+      ],
+      "acceptance": [
+        "Update docs/context.md to document that promoted readRange accepts an optional 1-based column and, for lines over 1000 UTF-16 units, returns a bounded window containing that column with textStart, textEnd, lineLength, columnOffset, and utf16-code-units metadata. Keep default read output documented as the first 1000 UTF-16 units when column is omitted. Keep the existing context-profile notes, graph resolution notes, match-centered snippet notes, context-relevance fixture commands, and the local and nonlocal evaluation instruction.",
+        "Do not change src/context.mjs, src/context-cli.mjs, src/cli.mjs, extensions/context.ts, coordination/WORKER.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work, review_ready F-112 context-cli.mjs work, or ready F-113 extensions/context.ts work.",
+        "Verify the documented readRange column behavior against current origin/main with a temporary fixture or equivalent deterministic check. Run node --test as baseline observation. Independent review required. Do not promote from I."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-25T04:53:41Z",
+          "reason": "Refill ready I work: document the promoted context readRange column window in docs/context.md. Depends on complete F-109 and F-111. Leave F-062 blocked. Do not claim in this step.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+            "evidence_source": "fresh origin/main at 8512fb7bcc9c76f1df0293647d1d53897ed8f4ea, coordinator note c-release-f112-refill-f115.md; did not reuse cloud commit 50e1f66c159e181150a3eae8bf953b80439f254a",
+            "uncertainty": "exact coordinator queue blob d04942cb46dc8ed6e392edd9b8c2e731ef56f8c6 was unavailable; reconstruction follows the full coordinator records"
+          }
+        }
+      ]
     }
   ],
   "decisions": [
