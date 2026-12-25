@@ -11344,7 +11344,7 @@
       "priority": 38,
       "title": "Read-only check whether promoted inject consults pending scope01 or still requires a detached signature",
       "kind": "report",
-      "status": "reviewing",
+      "status": "reviewed",
       "depends_on": [
         "F-040"
       ],
@@ -11438,7 +11438,105 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T00:16:00Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T00:15:35Z",
+            "heartbeat_at": "2026-12-25T00:16:00Z",
+            "base_sha": "4798563f87db823d0e7219710f37066c877cd80b"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-042-inject-scope-check-8ed0",
+            "base_sha": "bdae87e0a2d5ee7bb283095ebb1ca45a9c4e0b48",
+            "head_sha": "04cbf63bd1e49bc3b58249c88f8fb27b89ca8be4",
+            "changed_paths": [
+              "docs/agent-evidence/F-042.md"
+            ]
+          },
+          "summary": "Independent review approves the F-042 inject versus pending-scope report. Candidate adds only the allowed report. Pin bdae87e transport sources contain no scope01, secrets/scopes, or scope_id reference and do not read recipient.scope. Inject loads verified recipient metadata only. Published scope01 remains pending and synthetic-only. F-028 self-test 19/19 and F-015 15/15. node --test 26/26. Authorized inject still requires a detached signature when --require-signature is used; unsigned synthetic inject remains available if the flag is omitted. Pending scope is not a service grant.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Pinned parent is bdae87e0a2d5ee7bb283095ebb1ca45a9c4e0b48. Diff is only docs/agent-evidence/F-042.md. Inject blob 691abe19 matches the report. Independent node --test: 26 pass, 0 fail."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent source check: no scope01, secrets/scopes, scope_id, or recipient.scope reference in transport. Inject reads coordination/secrets/recipients/<id>.json and requires status verified. Published scope01 remains pending synthetic-only. Registry blob eb10a2d. Envelopes absent. Pin transport blobs match reviewed F-028 candidate."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Signature remains opt-in via --require-signature. Unsigned fixture path is not authorized real delivery. No live inject against the published laptop recipient. Pending scope is not a service grant. Recipient trust not approved."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status bdae87e..04cbf63",
+              "expected": "only docs/agent-evidence/F-042.md",
+              "observed": "A docs/agent-evidence/F-042.md"
+            },
+            {
+              "command": "inspect pin inject.mjs encrypt.mjs and lib.mjs for scope consultation",
+              "expected": "whether authorized inject reads pending scope01",
+              "observed": "no scope01, secrets/scopes, scope_id, or recipient.scope reference"
+            },
+            {
+              "command": "node coordination/secrets/transport/self-test-f028.mjs and self-test-f015.mjs",
+              "expected": "synthetic signature and same-repo checks",
+              "observed": "19 pass; 15 pass"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "No authorized service-scope record.",
+            "No real sender enrollment.",
+            "No published envelope on the pin.",
+            "No live inject against the published laptop recipient."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Cursor session counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 25338,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "independent F-042 inject pending-scope review",
+            "evidence_source": "pinned candidate report, transport sources, published scope01, and synthetic self-tests",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Report-only.",
+            "Does not approve recipient trust or treat pending scope as a service grant.",
+            "Does not authorize real secrets."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-25T00:12:43Z",
@@ -11477,15 +11575,13 @@
             "evidence_source": "origin/main at 268ba4d458d1ca1d4d05f8d93315af083bcf9046, submitted F-042/F-043 candidate SHAs, report-only diffs, and coordinator intended queue change; coordinator commit 1f0c8ab was not fetchable",
             "uncertainty": "exact coordinator queue blob ad128ff was unavailable; reconstruction follows the coordinator intended status changes"
           }
+        },
+        {
+          "date": "2026-12-25T00:16:00Z",
+          "reason": "R-laptop-d1a93f6a independently reviewed F-042 candidate 04cbf63bd1e49bc3b58249c88f8fb27b89ca8be4. Verdict approve. Report-only inject pending-scope check; pending scope not a service grant; no promotion."
         }
       ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T00:15:35Z",
-        "heartbeat_at": "2026-12-25T00:15:35Z",
-        "base_sha": "4798563f87db823d0e7219710f37066c877cd80b"
-      }
+      "claim": null
     },
     {
       "id": "F-043",
