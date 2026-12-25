@@ -21940,7 +21940,7 @@
         "Do not change queue-audit.mjs, task-packet.mjs, queue schema, runtime, web, or protected paths. Allowed path is docs/usage.md only.",
         "Verify any documented audit command against current origin/main. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "reviewing",
+      "status": "reviewed",
       "attempts": [
         {
           "attempt": 1,
@@ -22014,7 +22014,112 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T02:18:26Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T02:17:28Z",
+            "heartbeat_at": "2026-12-25T02:18:26Z",
+            "base_sha": "e8f96f5fd1756d671b1820bd31e24f908028d563"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-074-usage-queue-audit-8ed0",
+            "base_sha": "d5c80b39ade1d972d31006c89a141d4fc4afd34b",
+            "head_sha": "f3819063f6c0a4ea95e5cca56b9868bd726c4427",
+            "changed_paths": [
+              "docs/usage.md"
+            ]
+          },
+          "summary": "Independent review approves F-074. Candidate changes only docs/usage.md. The docs document promoted docs/tools/queue-audit.mjs as a read-only support tool that does not act on claims or produce a promotion decision, and they preserve the existing optional task-packet note. Documented audit commands succeeded against current origin/main. Claude plan-only backend inspected the local candidate and also recommended approve, but could not run node checks. node --test 26/26. Not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Diff is only the allowed docs/usage.md. queue-audit.mjs and task-packet.mjs blobs match current origin/main. The optional task-packet note remains present."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent checks: queue-audit --self-test 16 checks; live audit of current queue 0 errors; read_only true; claim_action and promotion_decision null; queue hash unchanged. Claude local inspection confirmed docs-only scope. Omitting optional --as-of from the usage example is non-blocking because the linked audit doc covers it."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Docs-only; not promoted. F-062 remains blocked. F-002 claim was not stolen."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status d5c80b3..f381906",
+              "expected": "only docs/usage.md",
+              "observed": "M docs/usage.md"
+            },
+            {
+              "command": "inspect candidate docs/usage.md",
+              "expected": "read-only queue-audit docs; preserve optional task-packet note",
+              "observed": "those statements are present"
+            },
+            {
+              "command": "node docs/tools/queue-audit.mjs --self-test",
+              "expected": "documented self-test succeeds",
+              "observed": "16 checks passed"
+            },
+            {
+              "command": "node docs/tools/queue-audit.mjs --queue <current-queue>",
+              "expected": "read-only audit of current origin/main queue",
+              "observed": "0 errors; read_only true; claim_action and promotion_decision null; queue hash unchanged"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-074 inspection",
+              "expected": "Claude reviews local candidate without git network",
+              "observed": "Claude recommended approve from static inspection; node checks not run by Claude"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Claude could not run the audit command or node --test because those commands required approval.",
+            "Quota not measured."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude plan-only preflight reported first-party claude.ai Pro and Sonnet. Token usage and quota coverage were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 58000,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+            "harness_version": null,
+            "model": "sonnet",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, plan-only",
+            "effort": null,
+            "contribution": "independent F-074 usage queue-audit documentation review",
+            "evidence_source": "pinned candidate usage.md, current origin/main audit tool and queue.json, Claude local inspection, and node --test",
+            "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+          },
+          "limitations": [
+            "Docs-only; not promoted.",
+            "Does not change queue-audit.mjs, task-packet.mjs, queue schema, runtime, web, or protected paths."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-25T02:10:13Z",
@@ -22075,14 +22180,7 @@
             "uncertainty": "exact coordinator queue blob ceaa83d78729407bd6502403682f0f82a9c851f4 was unavailable; reconstruction follows the coordinator intended status changes"
           }
         }
-      ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T02:17:28Z",
-        "heartbeat_at": "2026-12-25T02:17:28Z",
-        "base_sha": "e8f96f5fd1756d671b1820bd31e24f908028d563"
-      }
+      ]
     },
     {
       "id": "F-075",
