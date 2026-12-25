@@ -27177,10 +27177,9 @@
         "docs/queue-audit.md"
       ],
       "acceptance": [
-        "Make the promoted queue-audit tool fail closed or report a fixed diagnostic when a claim claimed_at or heartbeat_at timestamp is missing, malformed, or not a UTC Z timestamp. Do not treat invalid timestamps as a valid fresh heartbeat.",
-        "Preserve existing read-only audit behavior, sanitized output, and directory-prefix path checks. Do not act on claims or produce a promotion decision.",
-        "Do not change queue schema, poll.mjs, runtime, web, or protected paths. Allowed paths are docs/tools/queue-audit.mjs and docs/queue-audit.md only.",
-        "Freeze synthetic checks for invalid, missing, and valid timestamps. Preserve existing self-test intent and run node --test as baseline observation. Independent review required. Do not promote from I."
+        "Update docs/tools/queue-audit.mjs so an active claim with a missing or invalid claimed_at or heartbeat_at is an error, not an unknown or silent accept. Keep stale-heartbeat as a warning that does not authorize reassignment. Preserve read-only behavior, claim_action null, and promotion_decision null.",
+        "Update docs/queue-audit.md to document the fail-closed timestamp rule. Do not change queue-summary.mjs, task-packet.mjs, poll.mjs, README.md, docs/usage.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work.",
+        "Freeze synthetic checks for invalid claimed_at, invalid heartbeat_at, valid timestamps, and no queue mutation. Run the documented audit commands against current origin/main and node --test as baseline observation. Independent review required. Do not promote from I."
       ],
       "status": "ready",
       "attempts": [],
@@ -27204,26 +27203,46 @@
             "evidence_source": "fresh origin/main at 6d15eac83a984222a1124fb0a7a7b679ae28b792, verified F-083 integration and candidate diffs, coordinator note c-complete-f083-f086-release-f087-f088.md; coordinator commit 63f24a930bd3b44046f267c9eb3d84f63f01cfb2 was not fetchable",
             "uncertainty": "exact coordinator queue blob 276a5baee3ed7ec04aa31c9b200637a5eb3aaf3b was unavailable; reconstruction follows the intended status changes and preserves later claims and review handoffs"
           }
+        },
+        {
+          "date": "2026-12-25T02:48:04Z",
+          "reason": "Correct F-089 acceptance to the intended fail-closed timestamp record. Leave the task ready and unclaimed.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "laptop queue-only correction of F-089 and F-090 records; no implementation, claim, review, or promotion in this step",
+            "evidence_source": "fresh origin/main at 7d8f947076bd9e8f954f1724e16c4ca944f51889, coordinator note c-correct-f089-f090-records.md; coordinator commit 6e73913bbed82eda33ee95d63b34ee89e925bd9d was not fetchable",
+            "uncertainty": "exact coordinator queue blob d9de79224983988438a8fc737d6e5fbd375fc9d0 was unavailable; correction uses the intended fields from the coordinator note and preserves later claims and handoffs"
+          }
         }
-      ]
+      ],
+      "claim": null
     },
     {
       "id": "F-090",
       "title": "Bound queue-summary output as the live queue grows past 1 MiB",
       "kind": "code",
-      "priority": 13,
+      "priority": 14,
       "depends_on": [
-        "F-029"
+        "F-029",
+        "F-051"
       ],
       "allowed_paths": [
         "docs/tools/queue-summary.mjs",
         "docs/queue-summary.md"
       ],
       "acceptance": [
-        "Bound queue-summary output so the live queue larger than 1 MiB can still be summarized without emitting unbounded task-level detail. Keep the F-029 completeness invocation working without --as-of.",
-        "Preserve unknown-versus-zero usage rules, sanitized output, and read-only behavior. Do not shrink coordination/queue.json.",
-        "Do not change queue schema, poll.mjs, runtime, web, or protected paths. Allowed paths are docs/tools/queue-summary.mjs and docs/queue-summary.md only.",
-        "Confirm documented self-test and live summary commands succeed on the current large queue. Run node --test as baseline observation. Independent review required. Do not promote from I."
+        "Update docs/tools/queue-summary.mjs so pretty-printed summary output stays bounded as coordination/queue.json grows past 1 MiB. Preserve F-029 completeness rules, including that missing usage stays unknown and numeric zero stays known. Preserve F-051 delivery metrics and the rule that claim age does not authorize reassignment.",
+        "Update docs/queue-summary.md to document the output bound. Do not change queue-audit.mjs, task-packet.mjs, poll.mjs, README.md, docs/usage.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work.",
+        "Freeze synthetic checks for bounded output, oversized fail-closed or truncated-with-flag behavior, unchanged completeness labels, and no queue mutation. Run the documented summary commands against current origin/main and node --test as baseline observation. Independent review required. Do not promote from I."
       ],
       "status": "ready",
       "attempts": [],
@@ -27247,8 +27266,28 @@
             "evidence_source": "fresh origin/main at 6d15eac83a984222a1124fb0a7a7b679ae28b792, verified F-083 integration and candidate diffs, coordinator note c-complete-f083-f086-release-f087-f088.md; coordinator commit 63f24a930bd3b44046f267c9eb3d84f63f01cfb2 was not fetchable",
             "uncertainty": "exact coordinator queue blob 276a5baee3ed7ec04aa31c9b200637a5eb3aaf3b was unavailable; reconstruction follows the intended status changes and preserves later claims and review handoffs"
           }
+        },
+        {
+          "date": "2026-12-25T02:48:04Z",
+          "reason": "Correct F-090 priority, dependencies, and acceptance to the intended bounded-summary record. Leave the task ready and unclaimed.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "laptop queue-only correction of F-089 and F-090 records; no implementation, claim, review, or promotion in this step",
+            "evidence_source": "fresh origin/main at 7d8f947076bd9e8f954f1724e16c4ca944f51889, coordinator note c-correct-f089-f090-records.md; coordinator commit 6e73913bbed82eda33ee95d63b34ee89e925bd9d was not fetchable",
+            "uncertainty": "exact coordinator queue blob d9de79224983988438a8fc737d6e5fbd375fc9d0 was unavailable; correction uses the intended fields from the coordinator note and preserves later claims and handoffs"
+          }
         }
-      ]
+      ],
+      "claim": null
     }
   ],
   "decisions": [
