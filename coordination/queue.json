@@ -42586,15 +42586,101 @@
         "Do not change src/context.mjs, src/context-cli.mjs, src/cli.mjs, extensions/context.ts, docs/context.md, docs/usage.md, coordination/WORKER.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work, review_ready F-115 docs/context.md work, or ready F-116 docs/usage.md work.",
         "Verify the documented factory_context column behavior against current origin/main with a temporary fixture or equivalent deterministic check. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T05:58:20Z",
-        "heartbeat_at": "2026-12-25T05:58:20Z",
-        "base_sha": "daedee097a44c28c01a536280d6283525d9bb3a6"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T05:59:05Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T05:58:20Z",
+            "heartbeat_at": "2026-12-25T05:59:05Z",
+            "base_sha": "daedee097a44c28c01a536280d6283525d9bb3a6"
+          },
+          "candidate": {
+            "branch": "claude/f-117-readme-column-docs-8ed0",
+            "base_sha": "daedee097a44c28c01a536280d6283525d9bb3a6",
+            "head_sha": "50abf2335a8e4553c048546cf3fd71385f8aa34c",
+            "changed_paths": [
+              "README.md"
+            ]
+          },
+          "summary": "README.md now states that the read action of the Pi factory_context tool accepts an optional column (1-based UTF-16 column) and returns a bounded window around it on long lines. One sentence added to the existing context-tools paragraph; the note and docs/context.md link are kept. Documentation only.",
+          "commands": [
+            {
+              "command": "mise exec -- node --test (node v24.11.0, base daedee0, before the edit)",
+              "expected": "all pass",
+              "observed": "26 pass, 0 fail"
+            },
+            {
+              "command": "mise exec -- node --test (node v24.11.0, committed head 50abf23)",
+              "expected": "all pass",
+              "observed": "26 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "temporary script outside the repo (sha256 1b54b6e0b7f4b0e3834503124d2f031cd3b55084ae146083fc40aada1662e09e): load extensions/context.ts with a stub registerTool and typebox 1.3.27 bundled with Pi 1.8.0, call execute on a temp Git repo and context session: default prefix, column middle/first/last, short line, surrogate pairs, invalid column, optional integer schema",
+              "expected": "behavior matches the README sentence",
+              "observed": "11 checks passed (an earlier run failed resolving typebox in the script itself; fixed in the script)"
+            },
+            {
+              "command": "git diff --quiet 50abf23 origin/main -- src extensions docs",
+              "expected": "verified code identical to origin/main",
+              "observed": "identical"
+            },
+            {
+              "command": "git diff --check and --name-only, base to head",
+              "expected": "clean, README.md only",
+              "observed": "clean, README.md only"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 mise exec -- node coordination/claude-subscription.mjs --check (before claim)",
+              "expected": "ready, first-party",
+              "observed": "ready true; claude.ai; firstParty; pro; extra usage operator-confirmed disabled, not independently verified"
+            }
+          ],
+          "missing_evidence": [
+            "Independent R review not yet done.",
+            "Checks did not run in the Docker image from .factory/project.json.",
+            "The extension was called through a stub host, not inside a running Pi session; no model or vendor integration tests run.",
+            "The verification script is not committed; R should reproduce independently."
+          ],
+          "limitations": [
+            "The sentence covers the Pi tool only; line limits and returned metadata are left to docs/context.md."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "note": "Token usage is not exposed to this session; unknown, not zero.",
+            "wall_time_seconds": 45,
+            "wall_time_scope": "claim to submission only",
+            "retries": 0,
+            "interventions": 0,
+            "subscription_coverage": "preflight reports first-party claude.ai pro; no quota measurement"
+          },
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "882ffaae-63ea-4e6c-abcb-7207b99fd6b0",
+            "harness": "Claude Code (Claude Agent SDK)",
+            "harness_version": "2.1.358",
+            "model": "claude-sonnet-5-6",
+            "provider": "Anthropic",
+            "model_version": null,
+            "routing": "claude-native-laptop",
+            "effort": null,
+            "contribution": "claim, documentation edit, verification and submission; no review or promotion",
+            "evidence_source": "observed commands in this session",
+            "uncertainty": "harness_version is from claude --version on the host; model is as reported by the session; effort not recorded"
+          }
+        }
+      ],
       "reviews": [],
       "history": [
         {
