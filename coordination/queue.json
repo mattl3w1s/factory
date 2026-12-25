@@ -13572,7 +13572,7 @@
         "Create concise actionable runbook in one new docs file: clone/mise, deterministic offline demo and tests, local dashboard startup, current queue summary command, separate I/R worktree dispatch, official Claude Sonnet plan-only preflight, Pi login readiness caveat and explicit stop/no paid fallback. Verify commands against current scripts; exercise safe offline commands only on existing authorized laptop tools, no live smoke or spending.",
         "Distinguish code on main from report-only findings, development promotion from Factory runtime verification, and actual usage completeness from billing. Include stale-claim recovery procedure requiring positively confirmed worker stop, clean worktree, exact queue CAS and no claim theft. Include actual secret gates (no real credentials or pending scope activation), link existing docs rather than duplicate them. No changes to runtime, web, queue or protected paths. Run baseline node --test; independent review."
       ],
-      "status": "claimed",
+      "status": "submitted",
       "attempts": [
         {
           "attempt": 1,
@@ -13655,6 +13655,88 @@
           "limitations": [
             "Runbook only; runtime, web, queue, and protected paths unchanged.",
             "No live inference or paid fallback."
+          ]
+        },
+        {
+          "attempt": 2,
+          "submitted_at": "2026-12-25T00:49:40Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T00:49:14Z",
+            "heartbeat_at": "2026-12-25T00:49:40Z",
+            "base_sha": "f1e47406a771224ccf390f2627962acf7ca7e7f9"
+          },
+          "candidate": {
+            "branch": "cursor/f-050-queue-summary-command-8ed0",
+            "base_sha": "f1e47406a771224ccf390f2627962acf7ca7e7f9",
+            "head_sha": "c41b81c37af330c6977220c197d279fc19921fd2",
+            "changed_paths": [
+              "docs/operator-quickstart.md"
+            ]
+          },
+          "summary": "Corrected the operator quickstart so the documented queue-summary command is the F-029 completeness invocation without --as-of. That command succeeded on current origin/main. The runbook does not require --as-of, which current main rejects. Delivery metrics remain optional and are not the operator command. Prior attempt and review preserved.",
+          "commands": [
+            {
+              "command": "node docs/tools/queue-summary.mjs --queue coordination/queue.json",
+              "expected": "F-029 completeness summary on current main",
+              "observed": "exit 0; task_count present; no delivery object"
+            },
+            {
+              "command": "node docs/tools/queue-summary.mjs --self-test",
+              "expected": "8 checks",
+              "observed": "8 checks passed"
+            },
+            {
+              "command": "mise run test",
+              "expected": "baseline tests",
+              "observed": "26 pass, 0 fail"
+            },
+            {
+              "command": "mise run demo",
+              "expected": "offline demo verification",
+              "observed": "exit 0; demo check passed"
+            },
+            {
+              "command": "node coordination/poll.mjs --self-test",
+              "expected": "7 checks",
+              "observed": "7 checks passed"
+            }
+          ],
+          "missing_evidence": [
+            "Corrected F-051 CLI is not yet submitted; F-050 command compatibility with that CLI will be rechecked after the F-051 correction.",
+            "Independent review of attempt 2 has not run."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No model inference ran. Cursor worker counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 26000,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-050 bounded correction of the documented queue-summary operator command",
+            "evidence_source": "candidate c41b81c37af330c6977220c197d279fc19921fd2, current main queue-summary CLI, and claim-pin offline checks",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Candidate is not promoted.",
+            "Current main still rejects --as-of; the runbook therefore documents only the F-029 invocation."
           ]
         }
       ],
@@ -13859,13 +13941,7 @@
           }
         }
       ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T00:49:14Z",
-        "heartbeat_at": "2026-12-25T00:49:14Z",
-        "base_sha": "f1e47406a771224ccf390f2627962acf7ca7e7f9"
-      }
+      "claim": null
     },
     {
       "id": "F-051",
