@@ -10812,7 +10812,7 @@
       "priority": 36,
       "title": "Read-only remaining real-secret gates after promoted F-036 pending scope label",
       "kind": "report",
-      "status": "claimed",
+      "status": "submitted",
       "depends_on": [
         "F-036",
         "F-038"
@@ -10826,7 +10826,82 @@
         "Propose the smallest later synthetic or documentation follow-up that does not require real secrets. Run node --test only as baseline observation.",
         "Record sanitized findings, missing evidence and provenance in the allowed report path only."
       ],
-      "attempts": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T00:08:47Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T00:08:16Z",
+            "heartbeat_at": "2026-12-25T00:08:47Z",
+            "base_sha": "50aa2e40bca8561e10a355f839a18905193bf9c2"
+          },
+          "candidate": {
+            "branch": "cursor/f-040-promoted-scope-gates-8ed0",
+            "base_sha": "50aa2e40bca8561e10a355f839a18905193bf9c2",
+            "head_sha": "73326ebb84c0d46ce3c1447ce170fe5a74c82bcc",
+            "changed_paths": [
+              "docs/agent-evidence/F-040.md"
+            ]
+          },
+          "summary": "Read-only remaining real-secret gates after promoted F-036. On pin 50aa2e4, F-036 is complete and scopes blobs match reviewed candidate 88fd706. Published scope01 remains pending and synthetic-only, not a service grant. Recipient remains verified metadata only. Authorized service scope and real sender enrollment remain open. No envelopes published.",
+          "commands": [
+            {
+              "command": "compare promoted scopes blobs on pin 50aa2e4 with reviewed F-036 candidate 88fd706",
+              "expected": "README and scope01 blobs identical",
+              "observed": "README 31145f01 and scope01 514f8921 match; reviewed commit is not an ancestor of the pin; integrated e9033ca is on the pin"
+            },
+            {
+              "command": "inspect pin registry, envelopes, sender enrollment, and pending scope01",
+              "expected": "record remaining gates without treating pending scope as a grant",
+              "observed": "registry blob eb10a2d status verified; envelopes absent; no sender enrollment; scope01 pending synthetic-only"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "No authorized service-scope record.",
+            "No real sender enrollment.",
+            "No published envelope.",
+            "Recipient possession was not re-derived."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No model inference ran. Cursor worker counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 31467,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-040 read-only remaining real-secret gates after promoted F-036 pending scope label",
+            "evidence_source": "pinned origin/main 50aa2e40, promoted F-036 blobs, published registry and scope metadata, and node --test",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed; published verified recipient status was not re-derived"
+          },
+          "limitations": [
+            "Pending scope is not a service grant.",
+            "This worker did not approve recipient trust or authorize real secrets."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -10849,13 +10924,7 @@
           }
         }
       ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T00:08:16Z",
-        "heartbeat_at": "2026-12-25T00:08:16Z",
-        "base_sha": "50aa2e40bca8561e10a355f839a18905193bf9c2"
-      }
+      "claim": null
     },
     {
       "id": "F-041",
