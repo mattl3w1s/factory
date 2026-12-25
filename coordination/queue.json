@@ -38363,14 +38363,8 @@
         "Do not change queue-audit.mjs, docs/queue-audit.md, poll.mjs, queue-summary.mjs, task-packet.mjs, README.md, docs/usage.md, docs/context.md, coordination/WORKER.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work, promotion_ready F-103 context.mjs work, review_ready F-105 usage.md work, review_ready F-106 context.md work, or ready F-107 README.md work.",
         "Verify the documented audit commands against current origin/main. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "promoting",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T04:17:06Z",
-        "heartbeat_at": "2026-12-25T04:17:06Z",
-        "base_sha": "e9ef43d4e2f299da5779a428c991e8af611d25b4"
-      },
+      "status": "promoted",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -38698,8 +38692,110 @@
             "evidence_source": "fresh origin/main e9ef43d4e2f299da5779a428c991e8af611d25b4",
             "uncertainty": null
           }
+        },
+        {
+          "date": "2026-12-25T04:17:32Z",
+          "reason": "Record F-108 promotion of reviewed candidate d5fad24c3bbad6dea8dbaa3221d9d1958dac8875 as 4efcb6aad0bb8bef72158ee7162c1b3abc4f270b. Only the reviewed docs/operator-quickstart.md hunk was applied. Leave F-062 blocked. F-002 claim was not stolen.",
+          "reviewed_head": "d5fad24c3bbad6dea8dbaa3221d9d1958dac8875",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-108 promotion queue record",
+            "evidence_source": "fresh origin/main 4efcb6aad0bb8bef72158ee7162c1b3abc4f270b with integrated operator-quickstart.md blob 5b002f6",
+            "uncertainty": null
+          }
         }
-      ]
+      ],
+      "promotion": {
+        "promoted_at": "2026-12-25T04:17:32Z",
+        "worker_id": "R-laptop-d1a93f6a",
+        "role": "R",
+        "claim": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "claimed_at": "2026-12-25T04:17:06Z",
+          "heartbeat_at": "2026-12-25T04:17:32Z",
+          "base_sha": "e9ef43d4e2f299da5779a428c991e8af611d25b4"
+        },
+        "reviewed_head": "d5fad24c3bbad6dea8dbaa3221d9d1958dac8875",
+        "reviewed_base": "9df3f838fdb30a92642809a27a59383e4432d672",
+        "integration_base": "2d68ee4cc4e1e34997118ba11f1217b28e7830ba",
+        "integrated_sha": "4efcb6aad0bb8bef72158ee7162c1b3abc4f270b",
+        "paths": [
+          "docs/operator-quickstart.md"
+        ],
+        "commands": [
+          {
+            "command": "cherry-pick reviewed F-108 commit onto fresh main 2d68ee4",
+            "expected": "clean apply; reviewed hunk identical; only docs/operator-quickstart.md",
+            "observed": "4efcb6a; quickstart only; reviewed diff identical; blob 5b002f6; README/usage/context preserved"
+          },
+          {
+            "command": "node docs/tools/queue-audit.mjs --self-test",
+            "expected": "23 checks passed",
+            "observed": "23 checks passed"
+          },
+          {
+            "command": "node docs/tools/queue-audit.mjs --queue <integrated queue>",
+            "expected": "read-only live audit",
+            "observed": "2189258 bytes; 0 errors; exit 0; queue hash unchanged"
+          },
+          {
+            "command": "independent calendar-impossible timestamp fixtures",
+            "expected": "invalid_claim_timestamp; leap day remains valid; exit 0",
+            "observed": "feb30, hour 24, and nonleap reported invalid_claim_timestamp with exit 0; leap day valid"
+          },
+          {
+            "command": "mise exec -- node --test",
+            "expected": "baseline",
+            "observed": "26 pass, 0 fail"
+          },
+          {
+            "command": "git push origin HEAD:main (non-force)",
+            "expected": "fast-forward",
+            "observed": "2d68ee4..4efcb6a"
+          }
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "subscription_coverage": null,
+          "explanation": "No model inference ran for this promotion. Unknown is null, not zero."
+        },
+        "elapsed_ms": null,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+          "harness": "Cursor Agent",
+          "harness_version": null,
+          "model": "Composer",
+          "provider": "Cursor",
+          "model_version": null,
+          "routing": "cursor-native-laptop",
+          "effort": null,
+          "contribution": "independent F-108 integration verification and non-force promotion of the reviewed quickstart hunk only",
+          "evidence_source": "fresh main integration worktree, pinned reviewed candidate, post-push origin/main checks",
+          "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+        },
+        "limitations": [
+          "Documentation promotion; C must confirm the integrated SHA before complete.",
+          "Candidate tree was behind main; only the reviewed quickstart hunk was applied.",
+          "F-062 remains blocked.",
+          "F-002 claim was not stolen."
+        ]
+      }
     },
     {
       "id": "F-109",
