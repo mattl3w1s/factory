@@ -16850,7 +16850,7 @@
       "priority": 53,
       "title": "Read-only check that published scope labels still match the reviewed F-057 design",
       "kind": "report",
-      "status": "reviewing",
+      "status": "reviewed",
       "depends_on": [
         "F-057"
       ],
@@ -16933,7 +16933,100 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T01:20:43Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T01:20:21Z",
+            "heartbeat_at": "2026-12-25T01:20:43Z",
+            "base_sha": "3f4050639107e80d41fd5f24dd8aff33f743e146"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-059-published-label-check-8ed0",
+            "base_sha": "d2d6329a18f31d14f3b5e3e1a7a38ae3282bc268",
+            "head_sha": "3eacb7c28d4431058c7c8c25f48874822789bd20",
+            "changed_paths": [
+              "docs/agent-evidence/F-059.md"
+            ]
+          },
+          "summary": "Independent review approves the F-059 published-label check. Candidate adds only the allowed report. Pin d2d6329 publishes only README.md and scope01.json. scope01 remains pending and synthetic-only with F-035 fields. Reviewed F-057 candidate 5fe380d is not an ancestor of the pin. No unauthorized new label is treated as a grant. Transport README states binding is not an owner grant. F-058 README is not on the pin. node --test 26/26. Labels were not changed. No promotion.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Pinned parent is d2d6329a18f31d14f3b5e3e1a7a38ae3282bc268. Diff is only docs/agent-evidence/F-059.md. Candidate does not change scopes. Independent node --test: 26 pass, 0 fail."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Pin checks: F-057 complete as report-only; reviewed F-057 SHA 5fe380d is not an ancestor and F-057.md is not on the pin. Scopes dir is README.md and scope01.json only. scope01 blob 514f892 pending synthetic-only. F-058 submitted and not an ancestor. Inject 275c820. Registry eb10a2d verified. Envelopes absent. No authorized label."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Report-only and pin-accurate. Current main still has the pre-F-058 scopes README because F-058 is reviewed and not promoted. Pending scope01 was not changed. Recipient possession proof was not re-run."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status d2d6329..3eacb7c",
+              "expected": "only docs/agent-evidence/F-059.md",
+              "observed": "A docs/agent-evidence/F-059.md"
+            },
+            {
+              "command": "inspect pin scopes, F-057 candidate, transport README, registry, envelopes",
+              "expected": "scope01 pending synthetic-only; no new label treated as grant",
+              "observed": "only README.md and scope01.json; scope01 pending synthetic-only; F-057 not ancestor; binding is not an owner grant"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "No authorized service-scope label.",
+            "F-058 README documentation is not on the pin.",
+            "F-057 report file is not on origin/main.",
+            "Recipient possession proof was not re-run."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No model inference ran. Cursor session counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 22339,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "independent F-059 published scope-label check review",
+            "evidence_source": "pinned candidate report, pin d2d6329 scopes, reviewed F-057 SHA, transport README, and node --test",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed; published verified recipient status was not re-derived"
+          },
+          "limitations": [
+            "Report-only.",
+            "Does not change scope01 or publish a new label.",
+            "Does not approve recipient trust."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-25T01:15:19Z",
@@ -16977,15 +17070,13 @@
         {
           "date": "2026-12-25T01:20:21Z",
           "reason": "R-laptop-d1a93f6a claimed F-059 for independent review of candidate 3eacb7c28d4431058c7c8c25f48874822789bd20. No promotion. scope01 unchanged."
+        },
+        {
+          "date": "2026-12-25T01:20:43Z",
+          "reason": "R-laptop-d1a93f6a independently reviewed F-059 candidate 3eacb7c28d4431058c7c8c25f48874822789bd20. Verdict approve. Report-only published-label check; scope01 unchanged; no promotion."
         }
       ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T01:20:21Z",
-        "heartbeat_at": "2026-12-25T01:20:21Z",
-        "base_sha": "3f4050639107e80d41fd5f24dd8aff33f743e146"
-      }
+      "claim": null
     }
   ],
   "decisions": [
