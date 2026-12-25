@@ -15994,7 +15994,7 @@
       "priority": 49,
       "title": "Correct operator quickstart --as-of claim after promoted F-051",
       "kind": "code",
-      "status": "reviewing",
+      "status": "reviewed",
       "depends_on": [
         "F-050",
         "F-051"
@@ -16085,7 +16085,104 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T01:13:57Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T01:13:38Z",
+            "heartbeat_at": "2026-12-25T01:13:57Z",
+            "base_sha": "85c4e8aa98fd25f8de4870f8ec88df8f6b47bcdd"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-056-quickstart-as-of-8ed0",
+            "base_sha": "d7426a851e38bd2b94e324c69f7bc913b84e409b",
+            "head_sha": "3c51b5a992c6cd12cc505a88393b136109eef125",
+            "changed_paths": [
+              "docs/operator-quickstart.md"
+            ]
+          },
+          "summary": "Independent review approves F-056. Candidate changes only docs/operator-quickstart.md. The runbook no longer claims that current origin/main rejects --as-of. The documented completeness command remains node docs/tools/queue-summary.mjs --queue coordination/queue.json without --as-of. That command succeeded on current main with no delivery object. Current main accepts --as-of and returns delivery metrics. Self-test 8+11. node --test 26/26. Queue-summary code unchanged. Not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Diff is only the allowed docs/operator-quickstart.md. The leftover claim that origin/main rejects --as-of is gone. Completeness command without --as-of is still documented."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent confirmation on current main: completeness command exit 0 with no delivery object; --as-of exit 0 with delivery object; self-test 8 F-029 checks and 11 delivery checks. Candidate does not change queue-summary code."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Docs-only; not promoted. Pending scope is not a service grant."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status d7426a8..3c51b5a",
+              "expected": "only docs/operator-quickstart.md",
+              "observed": "M docs/operator-quickstart.md"
+            },
+            {
+              "command": "inspect candidate quickstart for reject claim and completeness command",
+              "expected": "no reject claim; completeness command without --as-of",
+              "observed": "no rejects wording; documented command remains without --as-of"
+            },
+            {
+              "command": "node docs/tools/queue-summary.mjs --queue coordination/queue.json on current main",
+              "expected": "completeness summary",
+              "observed": "exit 0; no delivery object"
+            },
+            {
+              "command": "node docs/tools/queue-summary.mjs --queue coordination/queue.json --as-of 2026-12-25T01:14:00Z",
+              "expected": "current main accepts --as-of",
+              "observed": "exit 0; delivery object present"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No model inference ran. Cursor session counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 19153,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "independent F-056 operator quickstart as-of correction review",
+            "evidence_source": "pinned candidate quickstart, current main queue-summary CLI, and node --test",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Docs-only; not promoted.",
+            "Does not treat pending scope01 as a service grant."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-25T01:10:00Z",
@@ -16129,15 +16226,13 @@
         {
           "date": "2026-12-25T01:13:38Z",
           "reason": "R-laptop-d1a93f6a claimed F-056 for independent review of candidate 3c51b5a992c6cd12cc505a88393b136109eef125. No promotion."
+        },
+        {
+          "date": "2026-12-25T01:13:57Z",
+          "reason": "R-laptop-d1a93f6a independently reviewed F-056 candidate 3c51b5a992c6cd12cc505a88393b136109eef125. Verdict approve. Quickstart no longer claims --as-of is rejected; completeness command without --as-of preserved; no promotion."
         }
       ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T01:13:38Z",
-        "heartbeat_at": "2026-12-25T01:13:38Z",
-        "base_sha": "85c4e8aa98fd25f8de4870f8ec88df8f6b47bcdd"
-      }
+      "claim": null
     },
     {
       "id": "F-057",
