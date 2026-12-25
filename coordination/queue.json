@@ -11467,7 +11467,7 @@
       "priority": 39,
       "title": "Offline measurement of native read versus context-cli read for graph-omitted queue.json",
       "kind": "report",
-      "status": "claimed",
+      "status": "submitted",
       "depends_on": [
         "F-041"
       ],
@@ -11480,7 +11480,95 @@
         "Keep unrestricted file listing as the control. Run node --test only as baseline observation.",
         "Record sanitized commands, results, missing evidence and provenance in the allowed report path only."
       ],
-      "attempts": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T00:14:14Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T00:13:47Z",
+            "heartbeat_at": "2026-12-25T00:14:14Z",
+            "base_sha": "35f19fed8d4ce47e227f01225c64db0187100c9b"
+          },
+          "candidate": {
+            "branch": "cursor/f-043-native-read-measure-8ed0",
+            "base_sha": "35f19fed8d4ce47e227f01225c64db0187100c9b",
+            "head_sha": "4ae70923904afb074f51f0928f88c07e689467f3",
+            "changed_paths": [
+              "docs/agent-evidence/F-043.md"
+            ]
+          },
+          "summary": "Offline native read versus context-cli read on pin 35f19fe. Control listing 59 files including coordination/queue.json at 651753 bytes. indexRepo 58, omits that path. files --all still lists it. context-cli read of queue.json fails as over 512 KiB. Unrestricted native open and git show return the full blob. No inference. No quality or quota claim. Queue contents omitted from the public report.",
+          "commands": [
+            {
+              "command": "git ls-files on pin clone",
+              "expected": "unrestricted listing control",
+              "observed": "59 files; includes coordination/queue.json; median 0.006 s; 651753 bytes"
+            },
+            {
+              "command": "indexRepo on the same pin clone",
+              "expected": "graph coverage comparator",
+              "observed": "58 indexed files; omits coordination/queue.json"
+            },
+            {
+              "command": "context-cli files --all and files queue.json --all",
+              "expected": "whether listing still observes graph-omitted queue.json",
+              "observed": "files --all total 59 returned 30 truncated and includes queue.json; files queue.json --all returns the path"
+            },
+            {
+              "command": "context-cli read coordination/queue.json and read with --lines 1",
+              "expected": "whether context-cli read can open graph-omitted queue.json",
+              "observed": "exit 1; file over 512 KiB; no lines returned"
+            },
+            {
+              "command": "native open and git show of coordination/queue.json",
+              "expected": "whether unrestricted native read can open the omitted file",
+              "observed": "opened; 651753 bytes; 12320 lines; contains F-043; git show digest matches; median native open 0.001 s"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "No live model usage or quality comparator.",
+            "No pin where queue.json is above 256000 bytes but at or below 512 KiB."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No model inference ran. Cursor worker counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 27726,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-043 offline native read versus context-cli read measurement for graph-omitted queue.json",
+            "evidence_source": "pinned clone, git ls-files, indexRepo, native file open, git show, and context-cli files/read operations",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "One pin; not a quality or quota finding.",
+            "Context-cli read skip follows the existing 512 KiB live-file limit."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -11503,13 +11591,7 @@
           }
         }
       ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T00:13:47Z",
-        "heartbeat_at": "2026-12-25T00:13:47Z",
-        "base_sha": "35f19fed8d4ce47e227f01225c64db0187100c9b"
-      }
+      "claim": null
     }
   ],
   "decisions": [
