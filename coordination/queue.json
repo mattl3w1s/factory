@@ -42720,15 +42720,96 @@
         "Do not change src/context.mjs, src/context-cli.mjs, src/cli.mjs, extensions/context.ts, docs/context.md, docs/usage.md, README.md, coordination/WORKER.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work, review_ready F-116 docs/usage.md work, or ready F-117 README.md work.",
         "Verify the documented CLI --column behavior against current origin/main with a temporary fixture or equivalent deterministic check. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T06:01:10Z",
-        "heartbeat_at": "2026-12-25T06:01:10Z",
-        "base_sha": "2e966454a03b5daa203275024160edf31692445c"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T06:01:58Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T06:01:10Z",
+            "heartbeat_at": "2026-12-25T06:01:58Z",
+            "base_sha": "2e966454a03b5daa203275024160edf31692445c"
+          },
+          "candidate": {
+            "branch": "claude/f-118-quickstart-column-8ed0",
+            "base_sha": "2e966454a03b5daa203275024160edf31692445c",
+            "head_sha": "201328a7c0cd1c270fa00266db2e6c0abda0fcf5",
+            "changed_paths": [
+              "docs/operator-quickstart.md"
+            ]
+          },
+          "summary": "docs/operator-quickstart.md gains a short \"Context CLI long lines\" section: read accepts an optional --column (1-based UTF-16 column) and returns a window of at most 1000 units containing it on longer lines; one example; links to docs/context.md and docs/usage.md. Existing sections unchanged. Documentation only.",
+          "commands": [
+            {
+              "command": "mise exec -- node --test (node v24.11.0, base 2e96645, before the edit)",
+              "expected": "all pass",
+              "observed": "26 pass, 0 fail"
+            },
+            {
+              "command": "mise exec -- node --test (node v24.11.0, committed head 201328a)",
+              "expected": "all pass",
+              "observed": "26 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "temporary script outside the repo (sha256 83a4061c9ccfe24b19d604c229e7b2e099a989812846606003c8773b61d666a5): initializeContext on a temp Git repo, then run src/context-cli.mjs read with a session: documented command, default prefix, columns 1/1001/6000, multi-line range, short line, invalid columns 0/1.5/x, missing session. Script ran on the edited worktree; no code differs from base",
+              "expected": "behavior matches the new section",
+              "observed": "11 checks passed"
+            },
+            {
+              "command": "git diff --check and --name-only, base to head; --name-only base to origin/main",
+              "expected": "clean; candidate changes one file; main differs from base only in queue",
+              "observed": "clean; docs/operator-quickstart.md only; main differs in coordination/queue.json only"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 mise exec -- node coordination/claude-subscription.mjs --check (before claim)",
+              "expected": "ready, first-party",
+              "observed": "ready true; claude.ai; firstParty; pro; extra usage operator-confirmed disabled, not independently verified"
+            }
+          ],
+          "missing_evidence": [
+            "Independent R review not yet done.",
+            "Checks did not run in the Docker image from .factory/project.json.",
+            "No Factory run or vendor integration tests; the CLI was driven against a fixture session.",
+            "The verification script is not committed; R should reproduce independently."
+          ],
+          "limitations": [
+            "The section covers the CLI only; returned offset metadata and surrogate-pair handling are left to docs/context.md."
+          ],
+          "usage": {
+            "input_tokens": 22,
+            "output_tokens": 7815,
+            "cache_read_tokens": 783886,
+            "cache_write_tokens": 99481,
+            "reported_cost": null,
+            "note": "Partial snapshot summed from per-response usage counters in this session transcript (11 responses), taken before submission; excludes later responses and anything not recorded there. Not quota or billing.",
+            "wall_time_seconds": 48,
+            "wall_time_scope": "claim to submission only",
+            "retries": 0,
+            "interventions": 0,
+            "subscription_coverage": "preflight reports first-party claude.ai pro; no quota measurement"
+          },
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "523ba992-e284-439e-941c-939171be08e5",
+            "harness": "Claude Code (Claude Agent SDK)",
+            "harness_version": "2.1.358",
+            "model": "claude-sonnet-5-6",
+            "provider": "Anthropic",
+            "model_version": null,
+            "routing": "claude-native-laptop",
+            "effort": null,
+            "contribution": "claim, documentation edit, verification and submission; no review or promotion",
+            "evidence_source": "commands observed in this session",
+            "uncertainty": "CLI version from claude --version; effort not recorded; usage partial"
+          }
+        }
+      ],
       "reviews": [],
       "history": [
         {
