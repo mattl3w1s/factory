@@ -43148,8 +43148,124 @@
         "Freeze a temporary synthetic graph with preregistered relevant and irrelevant files for camelCase, PascalCase, snake_case and existing exact-file prompts, ambiguous/negative queries and nonlocal dependency expansion. Compare pinned baseline vs candidate relevant recall, irrelevant files and bounded paths; preserve old exact and lexical priority and no regression on existing fixture expectations. No changes to existing F-088 fixture or protected tests; run preserved node --test and context relevance fixture, independent R review and integration required."
       ],
       "kind": "code",
-      "status": "claimed",
-      "attempts": [],
+      "status": "submitted",
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T05:46:52Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": null,
+          "candidate": {
+            "branch": "claude/f-120-compound-hints-8ed0",
+            "base_sha": "cccd305f1be132d6815b043ddae0094153295451",
+            "head_sha": "9dfc1f0d95901e2670ad1c70b8921503a00fccd6",
+            "changed_paths": [
+              "src/graph.mjs"
+            ]
+          },
+          "summary": "contextHint now also matches camel/Pascal/acronym/underscore parts of paths and prompts, only for paths with no original whole-word match; originals keep their order, so old hints are a prefix of new ones. contextHint gains an optional {compound} flag; focusPlan turns it off when the prompt names an explicit path, so those plans are unchanged. No dependencies or model calls.",
+          "commands": [
+            {
+              "command": "mise exec -- node --test (node v24.11.0, claim base cccd305, before the edit)",
+              "expected": "all pass",
+              "observed": "26 pass, 0 fail"
+            },
+            {
+              "command": "mise exec -- node --test (node v24.11.0, committed head 9dfc1f0)",
+              "expected": "all pass",
+              "observed": "26 pass, 0 fail"
+            },
+            {
+              "command": "temporary comparator outside the repo (sha256 ce825ece6e726a8a83b88ef3f1be37e48e69838db97d8a6a3aacda9eb980053a): src/graph.mjs from cccd305 vs candidate; 12 cases with relevant files declared before the run, plus 3000 seeded graphs",
+              "expected": "old hints remain a prefix; bounds hold; node order irrelevant; explicit-path focus plans identical; negative queries empty",
+              "observed": "passed"
+            },
+            {
+              "command": "same comparator, hint relevant recall baseline -> candidate (irrelevant files in candidate)",
+              "expected": "higher recall on compound prompts, no loss elsewhere",
+              "observed": "payment retry 0/3->3/3 (1); paymentRetry and payment_retry prompts 1/2->2/2 (2); retry banner 0/1->1/1 (3); http policy 0/1->1/1 (0); user profile 0/1->1/1 (0); single word retry 0/4->4/4 (0); nonlocal hint 0/2->1/2 (3); exact-file cases unchanged; negatives empty"
+            },
+            {
+              "command": "same comparator, focusPlan relevant recall baseline -> candidate (irrelevant files in candidate)",
+              "expected": "bounded at 8 files, nonlocal dependency reachable",
+              "observed": "payment retry 0/3->3/3 (1); single word retry 0/4->3/4 (1, three-seed bound); nonlocal dependency 0/2->2/2 (2); user profile 0/1->1/1 (1)"
+            },
+            {
+              "command": "node docs/tools/context-relevance-fixture.mjs --self-test",
+              "expected": "pass",
+              "observed": "14 checks passed"
+            },
+            {
+              "command": "node docs/tools/context-relevance-fixture.mjs, baseline vs candidate, ignoring wall_time_ms",
+              "expected": "no regression",
+              "observed": "identical output"
+            },
+            {
+              "command": "node docs/tools/queue-audit.mjs --self-test",
+              "expected": "pass",
+              "observed": "23 checks passed"
+            },
+            {
+              "command": "node docs/tools/queue-summary.mjs --self-test",
+              "expected": "pass",
+              "observed": "8, 11 delivery and 10 token checks passed"
+            },
+            {
+              "command": "git diff --check",
+              "expected": "clean",
+              "observed": "clean"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 mise exec -- node coordination/claude-subscription.mjs --check (before claim)",
+              "expected": "ready, first-party",
+              "observed": "ready true; claude.ai; firstParty; pro; extra usage operator-confirmed disabled, not independently verified"
+            }
+          ],
+          "missing_evidence": [
+            "Independent R review and fresh integration not yet done.",
+            "Checks did not run in the Docker image from .factory/project.json.",
+            "No vendor integration tests run.",
+            "The comparator is not committed (only src/graph.mjs is in scope); R should reproduce independently.",
+            "Synthetic cases only; no measurement on real repositories and no token, quota or solver-quality claim."
+          ],
+          "limitations": [
+            "Compound matching adds irrelevant files where one part is shared (for example any *Retry* file for 'retry'), as whole-word matching already does for hyphenated names.",
+            "Compound prompt words such as GitHub are also split.",
+            "Paths that already have any whole-word match (for example a src token) are not boosted by compound parts.",
+            "Parts under 3 characters are ignored and matching stays ASCII only.",
+            "The focusPlan strategy label remains lexical-seeds-one-hop-v1; benchmark comparisons should record the revision.",
+            "graph context mode (contextHint) can add compound matches even when a path is named explicitly; only focusPlan suppresses them."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_tokens": null,
+            "note": "Token usage is not exposed to this session; unknown, not zero.",
+            "wall_time_seconds": 75,
+            "wall_time_scope": "claim to submission only",
+            "retries": 0,
+            "interventions": 1,
+            "intervention_note": "One mid-task status request from the session; no change to the work.",
+            "subscription_coverage": "preflight reports first-party claude.ai pro; no quota measurement"
+          },
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "a19d9a99-ca92-445a-bd67-43fa7f9f9f2b",
+            "harness": "Claude Code (Claude Agent SDK)",
+            "harness_version": "2.1.358",
+            "model": "claude-sonnet-5-6",
+            "provider": "Anthropic",
+            "model_version": null,
+            "routing": "claude-native-laptop",
+            "effort": null,
+            "contribution": "claim, implementation, verification and submission; no review or promotion",
+            "evidence_source": "observed commands in this session",
+            "uncertainty": "harness_version is from claude --version on the host; session_id is taken from the local session directory name; model is as reported by the session; effort not recorded"
+          }
+        }
+      ],
       "reviews": [],
       "history": [
         {
