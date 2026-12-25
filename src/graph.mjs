@@ -29,9 +29,20 @@ export function indexRepo(repo) {
   }
   return {nodes,edges};
 }
-export function contextHint(graph,prompt,max=12) {
+// camelCase, PascalCase, acronym and underscore parts; other punctuation also separates.
+function compoundTokens(text) {
+  return new Set(text.replace(/([a-z0-9])([A-Z])/g,'$1 $2').replace(/([A-Z])([A-Z][a-z])/g,'$1 $2').toLowerCase().match(/[a-z0-9]{3,}/g)||[]);
+}
+
+// Whole-word path matches always rank first. Compound-part matches only fill remaining slots.
+export function contextHint(graph,prompt,max=12,{compound=true}={}) {
   const words=new Set(prompt.toLowerCase().match(/[a-z0-9_]{3,}/g)||[]);
-  const ranked=graph.nodes.map(n=>({path:n.path,score:n.path.toLowerCase().split(/[^a-z0-9_]+/).filter(w=>words.has(w)).length})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.path.localeCompare(b.path)).slice(0,max);
+  const parts=compound?compoundTokens(prompt):new Set();
+  const ranked=graph.nodes.map(n=>{
+    const score=n.path.toLowerCase().split(/[^a-z0-9_]+/).filter(w=>words.has(w)).length;
+    const secondary=score?0:[...compoundTokens(n.path)].filter(w=>parts.has(w)).length;
+    return {path:n.path,score,secondary};
+  }).filter(x=>x.score>0||x.secondary>0).sort((a,b)=>b.score-a.score||b.secondary-a.secondary||a.path.localeCompare(b.path)).slice(0,max);
   return ranked.map(n=>n.path);
 }
 
@@ -42,7 +53,8 @@ export function focusPlan(graph,prompt,{maxFiles=8,maxSeeds=3}={}) {
   const paths=new Set(graph.nodes.map(n=>n.path));
   const query=prompt.toLowerCase();
   const explicit=[...paths].filter(p=>query.includes(p.toLowerCase())).sort((a,b)=>b.length-a.length||a.localeCompare(b));
-  const seeds=[...new Set([...explicit,...contextHint(graph,prompt,maxSeeds)])].slice(0,Math.min(maxSeeds,maxFiles));
+  // An explicitly named path keeps its original seed set.
+  const seeds=[...new Set([...explicit,...contextHint(graph,prompt,maxSeeds,{compound:!explicit.length})])].slice(0,Math.min(maxSeeds,maxFiles));
   const selected=new Map(seeds.map(path=>[path,{path,reason:'task-match'}]));
   for(const seed of seeds){
     const neighbors=new Set();
