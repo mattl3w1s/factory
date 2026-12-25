@@ -54552,15 +54552,101 @@
         "Do not change docs/tools/queue-summary.mjs, docs/queue-summary.md, docs/operator-quickstart.md, README.md, runtime, web, tests or protected paths. Do not overlap claimed F-002 dashboard work. Do not reopen F-123 or F-124.",
         "Verify the documented commands against current origin/main with the promoted queue-summary tool. Run the queue-summary self-test and node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T14:30:01Z",
-        "heartbeat_at": "2026-12-25T14:30:01Z",
-        "base_sha": "2bf5bac954ba83b45c1f62b88ea22048dc6c8e6c"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T14:30:45Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T14:30:01Z",
+            "heartbeat_at": "2026-12-25T14:30:45Z",
+            "base_sha": "2bf5bac954ba83b45c1f62b88ea22048dc6c8e6c"
+          },
+          "candidate": {
+            "branch": "claude/f-143-usage-token-totals-8ed0",
+            "base_sha": "2bf5bac954ba83b45c1f62b88ea22048dc6c8e6c",
+            "head_sha": "daa9643093336f1e21c09eb517334d0aecab7481",
+            "changed_paths": [
+              "docs/usage.md"
+            ]
+          },
+          "summary": "Updated the Queue summary section of docs/usage.md to document promoted --token-totals and --window-token-totals. Kept the completeness command without --as-of, the delivery --as-of requirement, the unknown-not-zero rule, the live-queue size note, and the docs/queue-summary.md link. Stated that --window-token-totals requires both --as-of and --since, that default output and all-time --token-totals stay unchanged without the window flag, and that window snapshots are not whole sessions, billed cost, quota or exact consumption during a wall-clock window.",
+          "commands": [
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 mise exec -- node coordination/claude-subscription.mjs --check",
+              "expected": "ready, first-party",
+              "observed": "ready true; claude.ai; firstParty; pro; extra usage operator-confirmed disabled, not independently verified"
+            },
+            {
+              "command": "FACTORY_WORKER_BACKEND=claude FACTORY_CLAUDE_PLAN_ONLY=1 mise exec -- node coordination/claude-subscription.mjs -p ... F-143 docs plan",
+              "expected": "plan-only Sonnet recommends a docs/usage.md-only Queue summary update",
+              "observed": "Claude recommended adding --token-totals and --window-token-totals commands and keeping the existing completeness, delivery, unknown-not-zero, live-queue, and queue-summary.md notes"
+            },
+            {
+              "command": "promoted queue-summary documented commands against a disposable copy of the live queue",
+              "expected": "completeness, --as-of, --token-totals, and --window-token-totals succeed; window flag without --since fails closed; queue copy unchanged",
+              "observed": "default omitted token and window objects; --token-totals added token_totals; window command added window_token_totals; missing --since exited 1 with window_requires_since_and_as_of; queue copy bytes unchanged"
+            },
+            {
+              "command": "node docs/tools/queue-summary.mjs --self-test",
+              "expected": "pass",
+              "observed": "8 completeness, 11 delivery, 10 token, cache alias, and window token self-tests passed"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "git diff --check; git diff --name-only base head",
+              "expected": "clean; docs/usage.md only",
+              "observed": "clean; docs/usage.md only"
+            }
+          ],
+          "missing_evidence": [
+            "Independent R review and fresh integration not yet done.",
+            "Checks did not run in the Docker image from .factory/project.json.",
+            "No vendor integration tests run."
+          ],
+          "usage": {
+            "input_tokens": 8,
+            "output_tokens": 1667,
+            "cache_read_tokens": 108893,
+            "cache_write_tokens": 47123,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Partial: Claude plan-only JSON usage from the pre-implementation planning turn (input 8, output 1667, cache_read_input_tokens 108893 recorded as cache_read_tokens, cache_creation_input_tokens 47123 recorded as cache_write_tokens). Later implementation turns were Cursor Agent and are not included. Cost and quota coverage not exposed; unknown is null. The wrapper JSON listed a list-price costUSD; that is not a subscription charge and is not recorded as reported_cost."
+          },
+          "elapsed_ms": 44000,
+          "elapsed_note": "Claim to queue submission.",
+          "retries": 0,
+          "interventions": 0,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent, with Claude Code plan-only planning",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop; Claude plan-only first-party subscription",
+            "effort": null,
+            "contribution": "F-143 claim, documentation update, deterministic verification, submission",
+            "evidence_source": "pinned claim base 2bf5bac954ba83b45c1f62b88ea22048dc6c8e6c, pushed candidate daa9643093336f1e21c09eb517334d0aecab7481, locally run commands, Claude plan-only JSON usage",
+            "uncertainty": "worker ID reused from earlier sessions as directed; extra usage disabled is operator-confirmed, not independently verified; Cursor implementation usage not exposed"
+          },
+          "limitations": [
+            "Documentation only; no queue-summary tool behavior change.",
+            "Does not promote from I."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -54598,6 +54684,25 @@
             "effort": null,
             "contribution": "F-143 claim only; no implementation, review, or promotion in this step",
             "evidence_source": "fresh origin/main at 2bf5bac954ba83b45c1f62b88ea22048dc6c8e6c",
+            "uncertainty": null
+          }
+        },
+        {
+          "date": "2026-12-25T14:30:45Z",
+          "reason": "Submit F-143 candidate daa9643093336f1e21c09eb517334d0aecab7481 documenting --token-totals and --window-token-totals in docs/usage.md. Clear the live F-143 claim. Leave F-144 and F-145 ready. Do not steal F-002. Do not promote.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-143 submit and claim clear",
+            "evidence_source": "fresh origin/main at submit parent, candidate daa9643093336f1e21c09eb517334d0aecab7481",
             "uncertainty": null
           }
         }
