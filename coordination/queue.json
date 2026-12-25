@@ -22623,7 +22623,7 @@
         "Run node --test only as baseline observation. Poll selector self-test may be used as a deterministic check.",
         "Record sanitized findings, missing evidence and provenance in the allowed report path only."
       ],
-      "status": "reviewing",
+      "status": "reviewed",
       "attempts": [
         {
           "attempt": 1,
@@ -22704,7 +22704,124 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T02:22:19Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T02:21:00Z",
+            "heartbeat_at": "2026-12-25T02:22:19Z",
+            "base_sha": "127c951f4a13f543a1ef0a67847e00ebac911812"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-076-poll-large-queue-recheck-8ed0",
+            "base_sha": "9a8f07c8b960354e24b45912413cec595791aa68",
+            "head_sha": "d23e7305728636ef1c7fbc0e112bb187de5c92ab",
+            "changed_paths": [
+              "docs/agent-evidence/F-076.md"
+            ]
+          },
+          "summary": "Independent review approves F-076. Candidate adds only docs/agent-evidence/F-076.md. Independent recheck on current origin/main confirms promoted poll.mjs blob 9fec3c1 still reads queue.json larger than 1 MiB, default Node spawnSync git show still hits ENOBUFS, poll selector self-test 7/7, and the idle return occurs before prompt construction. No live model smoke was run. The report byte count 1244847 matches a later queue than the recorded pin 9a8f07c, whose blob is 1244597 bytes; both sizes remain larger than 1 MiB, so the finding stands. Claude plan-only backend inspected the local report and poll source and also recommended approve, but could not run node checks. node --test 26/26. Report only; not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Diff is only the allowed docs/agent-evidence/F-076.md. poll.mjs blob matches current origin/main and the recorded pin. F-002 web/ work was not overlapped."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent current-main recheck: queue 1301338 bytes and 78 tasks; default spawnSync ENOBUFS; 16 MiB read parsed; self-test 7 checks passed; idle return precedes prompt construction. Live idle poll was not run because eligible work existed and a live model smoke is forbidden."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Report records pin 9a8f07c with queue size 1244847 bytes. The 9a8f07c queue blob is 1244597 bytes. 1244847 matches later commits 5772818 and 9ddbcbb. This does not change the larger-than-1-MiB finding."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Report only. F-062 remains blocked. F-002 claim was not stolen. F-073 and F-074 were not promoted."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status 9a8f07c..d23e730",
+              "expected": "only docs/agent-evidence/F-076.md",
+              "observed": "A docs/agent-evidence/F-076.md"
+            },
+            {
+              "command": "node coordination/poll.mjs --self-test",
+              "expected": "7 checks passed",
+              "observed": "7 checks passed"
+            },
+            {
+              "command": "default spawnSync git show origin/main:coordination/queue.json",
+              "expected": "ENOBUFS against current large queue",
+              "observed": "ENOBUFS"
+            },
+            {
+              "command": "16 MiB spawnSync git show origin/main:coordination/queue.json",
+              "expected": "JSON parse succeeds for queue larger than 1 MiB",
+              "observed": "1301338 bytes; 78 tasks"
+            },
+            {
+              "command": "inspect coordination/poll.mjs idle return order",
+              "expected": "no-eligible return before prompt construction",
+              "observed": "idle return occurs before prompt construction; maxBuffer 16 MiB present"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-076 inspection",
+              "expected": "Claude reviews local report without git network",
+              "observed": "Claude recommended approve from static inspection; node checks not run by Claude"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "No live idle poll, because eligible work existed and a live model smoke is forbidden.",
+            "Claude could not run node checks because those commands required approval.",
+            "Quota not measured."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude plan-only preflight reported first-party claude.ai Pro and Sonnet. Token usage and quota coverage were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 79000,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+            "harness_version": null,
+            "model": "sonnet",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, plan-only",
+            "effort": null,
+            "contribution": "independent F-076 poll large-queue report review",
+            "evidence_source": "pinned candidate F-076.md, current origin/main poll.mjs and queue.json, Claude local inspection, and node --test",
+            "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+          },
+          "limitations": [
+            "Report only; reports need not be merged.",
+            "Does not change poll.mjs, runtime, web, queue schema, or protected paths.",
+            "Does not promote F-073 or F-074."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-25T02:14:09Z",
@@ -22765,14 +22882,7 @@
             "uncertainty": "exact coordinator queue blob 56edd28d3a50d76f56e014b76a33b8a501ee5fe2 was unavailable; reconstruction follows the coordinator intended status changes"
           }
         }
-      ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T02:21:00Z",
-        "heartbeat_at": "2026-12-25T02:21:00Z",
-        "base_sha": "127c951f4a13f543a1ef0a67847e00ebac911812"
-      }
+      ]
     },
     {
       "id": "F-077",
