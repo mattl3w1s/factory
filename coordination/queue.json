@@ -26113,7 +26113,7 @@
         "Do not change poll.mjs, usage docs, queue schema, runtime, web, or protected paths. Allowed path is README.md only.",
         "Confirm poll self-test succeeds and the current queue remains larger than 1 MiB. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "reviewing",
+      "status": "reviewed",
       "attempts": [
         {
           "attempt": 1,
@@ -26194,7 +26194,112 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T02:42:19Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T02:41:43Z",
+            "heartbeat_at": "2026-12-25T02:42:19Z",
+            "base_sha": "08c11c012d3ca282ceab0aa4bd4921de81676d9c"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-085-readme-poll-large-queue-8ed0",
+            "base_sha": "0f75ddc9a58c13d3527c5d4c0c20bafe3cc3dfc5",
+            "head_sha": "3e08ce2efb3fbed9ffdd7ef3e9f5184eac9c872a",
+            "changed_paths": [
+              "README.md"
+            ]
+          },
+          "summary": "Independent review approves F-085. Candidate changes only README.md. README now states that promoted coordination/poll.mjs can read coordination/queue.json when that file is larger than 1 MiB, and it preserves the operator quickstart link and queue-audit documentation. Poll self-test succeeded and the current queue remains larger than 1 MiB. Claude plan-only backend inspected the local candidate and also recommended approve, but could not run node checks. node --test 26/26. Not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Diff is only the allowed README.md. poll.mjs blob matches current origin/main. Operator quickstart link and queue-audit documentation remain present. Candidate-local usage.md is pre-F-083; the candidate did not change usage docs."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent checks: poll --self-test 7 checks passed; current origin/main queue is 1491461 bytes. poll.mjs still uses a 16 MiB maxBuffer. Claude local inspection confirmed docs-only scope. Optional notes about the shrink-queue sentence and 16 MiB ceiling are non-blocking."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Docs-only; not promoted. F-062 remains blocked. F-002 claim was not stolen."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status 0f75ddc..3e08ce2",
+              "expected": "only README.md",
+              "observed": "M README.md"
+            },
+            {
+              "command": "inspect candidate README.md",
+              "expected": "poll large-queue docs; preserve quickstart link and queue-audit documentation",
+              "observed": "those statements are present"
+            },
+            {
+              "command": "node coordination/poll.mjs --self-test",
+              "expected": "poll self-test succeeds",
+              "observed": "7 checks passed"
+            },
+            {
+              "command": "git cat-file -s origin/main:coordination/queue.json",
+              "expected": "current queue remains larger than 1 MiB",
+              "observed": "1491461 bytes"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-085 inspection",
+              "expected": "Claude reviews local candidate without git network",
+              "observed": "Claude recommended approve from static inspection; node checks not run by Claude"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Claude could not run poll self-test or node --test because those commands required approval.",
+            "Quota not measured."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude plan-only preflight reported first-party claude.ai Pro and Sonnet. Token usage and quota coverage were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 36000,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+            "harness_version": null,
+            "model": "sonnet",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, plan-only",
+            "effort": null,
+            "contribution": "independent F-085 README poll large-queue documentation review",
+            "evidence_source": "pinned candidate README.md, current origin/main poll.mjs and queue.json, Claude local inspection, and node --test",
+            "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+          },
+          "limitations": [
+            "Docs-only; not promoted.",
+            "Does not change poll.mjs, usage docs, queue schema, runtime, web, or protected paths."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-25T02:36:11Z",
@@ -26270,14 +26375,7 @@
             "uncertainty": "exact model variant/effort unavailable; did not rerun laptop tests, model calls or billing checks"
           }
         }
-      ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T02:41:43Z",
-        "heartbeat_at": "2026-12-25T02:41:43Z",
-        "base_sha": "08c11c012d3ca282ceab0aa4bd4921de81676d9c"
-      }
+      ]
     },
     {
       "id": "F-086",
