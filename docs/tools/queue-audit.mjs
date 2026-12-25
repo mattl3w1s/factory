@@ -1,0 +1,475 @@
+#!/usr/bin/env node
+import { readFileSync, statSync } from 'node:fs';
+import { parseArgs } from 'node:util';
+import assert from 'node:assert/strict';
+
+const VALID_STATUS = new Set([
+  'blocked', 'ready', 'claimed', 'submitted', 'review_ready', 'reviewing',
+  'reviewed', 'promotion_ready', 'promoting', 'promoted', 'complete', 'awaiting_approval'
+]);
+const ACTIVE_CLAIM_STATUS = new Set(['claimed', 'reviewing', 'promoting']);
+const ACTIVE_CODE_STATUS = new Set([
+  'claimed', 'submitted', 'review_ready', 'reviewing', 'reviewed', 'promotion_ready', 'promoting'
+]);
+const CANDIDATE_STATUS = new Set([
+  'submitted', 'review_ready', 'reviewing', 'reviewed', 'promotion_ready', 'promoting', 'promoted', 'complete'
+]);
+const REVIEW_STATUS = new Set(['reviewed', 'promotion_ready', 'promoting', 'promoted', 'complete']);
+const PROMOTION_STATUS = new Set(['promoted', 'complete']);
+const SAFE_ID = /^F-[0-9]+$/;
+const SAFE_SHA = /^[0-9a-f]{40}$/;
+const STALE_HEARTBEAT_MS = 15 * 60 * 1000;
+
+export function parseUtc(value) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z$/.test(value)) return null;
+  const ms = Date.parse(value);
+  return Number.isFinite(ms) ? ms : null;
+}
+
+function safeId(value) {
+  return typeof value === 'string' && SAFE_ID.test(value) ? value : null;
+}
+
+function add(list, severity, code, taskId) {
+  const row = { severity, code };
+  const id = safeId(taskId);
+  if (id) row.task_id = id;
+  list.push(row);
+}
+
+function latest(rows) {
+  return Array.isArray(rows) && rows.length ? rows[rows.length - 1] : null;
+}
+
+function pathOverlap(a, b) {
+  if (typeof a !== 'string' || typeof b !== 'string' || !a || !b) return false;
+  if (a === b) return true;
+  const left = a.endsWith('/') ? a : a + '/';
+  const right = b.endsWith('/') ? b : b + '/';
+  return a.startsWith(right) || b.startsWith(left);
+}
+
+function allowedSet(task) {
+  return new Set(Array.isArray(task.allowed_paths) ? task.allowed_paths.filter(p => typeof p === 'string') : []);
+}
+
+function candidatePathsOk(task, candidate) {
+  const allowed = [...allowedSet(task)];
+  const changed = candidate && Array.isArray(candidate.changed_paths) ? candidate.changed_paths : null;
+  if (!changed) return false;
+  return changed.every(path => typeof path === 'string' && allowed.some(rule => path === rule || pathOverlap(path, rule)));
+}
+
+function detectCycles(tasksById) {
+  const visiting = new Set();
+  const visited = new Set();
+  const cyclic = new Set();
+  function walk(id) {
+    if (visited.has(id) || !tasksById.has(id)) return;
+    if (visiting.has(id)) {
+      cyclic.add(id);
+      return;
+    }
+    visiting.add(id);
+    const deps = tasksById.get(id).depends_on;
+    if (Array.isArray(deps)) {
+      for (const dep of deps) {
+        if (typeof dep === 'string') walk(dep);
+        if (visiting.has(dep)) cyclic.add(id);
+      }
+    }
+    visiting.delete(id);
+    visited.add(id);
+  }
+  for (const id of tasksById.keys()) walk(id);
+  return cyclic;
+}
+
+export function auditQueue(queue, { asOf } = {}) {
+  const diagnostics = [];
+  const asOfMs = asOf == null ? null : parseUtc(asOf);
+  if (asOf != null && asOfMs == null) {
+    add(diagnostics, 'error', 'invalid_as_of');
+  }
+
+  if (queue == null || typeof queue !== 'object' || Array.isArray(queue) || !Array.isArray(queue.tasks)) {
+    add(diagnostics, 'error', 'malformed_queue');
+    return summarize(diagnostics, { tasks: 0, as_of_present: asOf != null, heartbeat_unknown: asOfMs == null });
+  }
+
+  const tasks = queue.tasks;
+  const ids = new Map();
+  const workers = new Map();
+  const tasksById = new Map();
+
+  for (const task of tasks) {
+    if (task == null || typeof task !== 'object' || Array.isArray(task)) {
+      add(diagnostics, 'error', 'malformed_task');
+      continue;
+    }
+    const id = safeId(task.id);
+    if (!id) {
+      add(diagnostics, 'error', 'malformed_id');
+      continue;
+    }
+    if (ids.has(id)) add(diagnostics, 'error', 'duplicate_id', id);
+    ids.set(id, (ids.get(id) || 0) + 1);
+    tasksById.set(id, task);
+
+    if (typeof task.status !== 'string' || !VALID_STATUS.has(task.status)) {
+      add(diagnostics, 'error', 'unknown_status', id);
+    }
+    if (task.depends_on != null && !Array.isArray(task.depends_on)) {
+      add(diagnostics, 'error', 'malformed_depends_on', id);
+    }
+    if (task.allowed_paths != null && !Array.isArray(task.allowed_paths)) {
+      add(diagnostics, 'error', 'malformed_allowed_paths', id);
+    }
+    if (task.kind != null && task.kind !== 'code' && task.kind !== 'report') {
+      add(diagnostics, 'error', 'malformed_kind', id);
+    }
+
+    const claim = task.claim;
+    const needsClaim = ACTIVE_CLAIM_STATUS.has(task.status);
+    if (needsClaim) {
+      if (claim == null || typeof claim !== 'object' || Array.isArray(claim)) {
+        add(diagnostics, 'error', 'claim_status_mismatch', id);
+      } else {
+        if (claim.role !== 'I' && claim.role !== 'R' && claim.role !== 'C') {
+          add(diagnostics, 'error', 'malformed_claim', id);
+        }
+        if (task.status === 'claimed' && claim.role !== 'I') add(diagnostics, 'error', 'claim_status_mismatch', id);
+        if ((task.status === 'reviewing' || task.status === 'promoting') && claim.role !== 'R') {
+          add(diagnostics, 'error', 'claim_status_mismatch', id);
+        }
+        if (typeof claim.worker_id !== 'string' || !/^[A-Za-z0-9_-]{1,64}$/.test(claim.worker_id)) {
+          add(diagnostics, 'error', 'malformed_claim', id);
+        } else {
+          const owners = workers.get(claim.worker_id) || [];
+          owners.push(id);
+          workers.set(claim.worker_id, owners);
+        }
+        if (typeof claim.base_sha !== 'string' || !SAFE_SHA.test(claim.base_sha)) {
+          add(diagnostics, 'error', 'missing_claim_base_sha', id);
+        }
+        if (asOfMs == null) {
+          add(diagnostics, 'unknown', 'heartbeat_age_unknown', id);
+        } else {
+          const heartbeatMs = parseUtc(claim.heartbeat_at);
+          if (heartbeatMs == null) {
+            add(diagnostics, 'unknown', 'heartbeat_age_unknown', id);
+          } else if (asOfMs - heartbeatMs > STALE_HEARTBEAT_MS) {
+            add(diagnostics, 'warning', 'stale_heartbeat', id);
+            add(diagnostics, 'unknown', 'worker_termination_unproven', id);
+          }
+        }
+      }
+    } else if (claim != null) {
+      add(diagnostics, 'error', 'claim_status_mismatch', id);
+    }
+
+    const deps = Array.isArray(task.depends_on) ? task.depends_on : [];
+    for (const dep of deps) {
+      if (typeof dep !== 'string' || !SAFE_ID.test(dep)) {
+        add(diagnostics, 'error', 'malformed_dependency', id);
+      }
+    }
+
+    if (CANDIDATE_STATUS.has(task.status) && task.status !== 'complete') {
+      const attempt = latest(task.attempts);
+      const candidate = attempt && attempt.candidate;
+      if (!candidate || typeof candidate.head_sha !== 'string' || !SAFE_SHA.test(candidate.head_sha)) {
+        add(diagnostics, 'error', 'missing_candidate_sha', id);
+      } else if (!candidatePathsOk(task, candidate)) {
+        add(diagnostics, 'error', 'candidate_scope_mismatch', id);
+      }
+    }
+    if (task.status === 'complete') {
+      const attempt = latest(task.attempts);
+      const candidate = attempt && attempt.candidate;
+      if (attempt && (!candidate || typeof candidate.head_sha !== 'string' || !SAFE_SHA.test(candidate.head_sha))) {
+        add(diagnostics, 'error', 'missing_candidate_sha', id);
+      }
+    }
+
+    if (REVIEW_STATUS.has(task.status)) {
+      const review = latest(task.reviews);
+      const attempt = latest(task.attempts);
+      if (!review || typeof review !== 'object') {
+        add(diagnostics, 'error', 'missing_review', id);
+      } else {
+        if (review.role !== 'R') add(diagnostics, 'error', 'nonindependent_review', id);
+        if (attempt && review.worker_id && attempt.worker_id && review.worker_id === attempt.worker_id) {
+          add(diagnostics, 'error', 'nonindependent_review', id);
+        }
+        const reviewSha = review.candidate && review.candidate.head_sha;
+        const attemptSha = attempt && attempt.candidate && attempt.candidate.head_sha;
+        if (typeof reviewSha !== 'string' || !SAFE_SHA.test(reviewSha)) {
+          add(diagnostics, 'error', 'missing_review_sha', id);
+        } else if (attemptSha && reviewSha !== attemptSha) {
+          add(diagnostics, 'error', 'review_sha_mismatch', id);
+        }
+      }
+    }
+
+    if (task.kind === 'code' && PROMOTION_STATUS.has(task.status)) {
+      const promotion = task.promotion;
+      if (!promotion || typeof promotion.integrated_sha !== 'string' || !SAFE_SHA.test(promotion.integrated_sha)) {
+        add(diagnostics, 'error', 'missing_promotion_evidence', id);
+      }
+    }
+  }
+
+  for (const task of tasks) {
+    const id = safeId(task && task.id);
+    if (!id || !Array.isArray(task.depends_on)) continue;
+    for (const dep of task.depends_on) {
+      if (typeof dep !== 'string' || !SAFE_ID.test(dep)) continue;
+      if (!tasksById.has(dep)) add(diagnostics, 'error', 'missing_dep', id);
+      else if (task.status !== 'blocked' && task.status !== 'complete' && tasksById.get(dep).status !== 'complete') {
+        add(diagnostics, 'warning', 'unresolved_dep', id);
+      }
+    }
+  }
+
+  for (const id of detectCycles(tasksById)) add(diagnostics, 'error', 'dependency_cycle', id);
+
+  for (const owners of workers.values()) {
+    if (owners.length > 1) {
+      for (const id of owners) add(diagnostics, 'error', 'duplicate_worker_claim', id);
+    }
+  }
+
+  const activeCode = tasks.filter(task => task && task.kind === 'code' && ACTIVE_CODE_STATUS.has(task.status) && safeId(task.id));
+  for (let i = 0; i < activeCode.length; i++) {
+    for (let j = i + 1; j < activeCode.length; j++) {
+      const left = Array.isArray(activeCode[i].allowed_paths) ? activeCode[i].allowed_paths : [];
+      const right = Array.isArray(activeCode[j].allowed_paths) ? activeCode[j].allowed_paths : [];
+      if (left.some(a => right.some(b => pathOverlap(a, b)))) {
+        add(diagnostics, 'error', 'scope_collision', activeCode[i].id);
+        add(diagnostics, 'error', 'scope_collision', activeCode[j].id);
+      }
+    }
+  }
+
+  return summarize(diagnostics, {
+    tasks: tasks.length,
+    as_of_present: asOf != null,
+    heartbeat_unknown: asOfMs == null
+  });
+}
+
+function summarize(diagnostics, extra) {
+  const counts = { error: 0, warning: 0, unknown: 0 };
+  const codes = {};
+  for (const row of diagnostics) {
+    counts[row.severity] = (counts[row.severity] || 0) + 1;
+    codes[row.code] = (codes[row.code] || 0) + 1;
+  }
+  return {
+    tool: 'queue-audit',
+    read_only: true,
+    promotion_decision: null,
+    claim_action: null,
+    tasks: extra.tasks,
+    as_of_present: extra.as_of_present,
+    heartbeat_age: extra.heartbeat_unknown ? 'unknown' : 'evaluated',
+    counts,
+    codes,
+    diagnostics,
+    limitations: [
+      'Local metadata only; candidate diffs and live worker state are not inspected.',
+      'A stale heartbeat is not proof that a worker stopped.',
+      'This utility does not reassign claims or authorize promotion.'
+    ]
+  };
+}
+
+function fixtureTask(overrides) {
+  return {
+    id: 'F-001',
+    title: 'fixture',
+    kind: 'report',
+    priority: 1,
+    status: 'ready',
+    depends_on: [],
+    allowed_paths: ['docs/agent-evidence/F-001.md'],
+    attempts: [],
+    reviews: [],
+    ...overrides
+  };
+}
+
+function selfTest() {
+  const sha = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
+  const other = 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb';
+
+  const empty = auditQueue({ tasks: [] });
+  assert.equal(empty.tasks, 0);
+  assert.equal(empty.counts.error, 0);
+  assert.equal(empty.diagnostics.length, 0);
+
+  const dup = auditQueue({ tasks: [fixtureTask({ id: 'F-001' }), fixtureTask({ id: 'F-001', title: 'other' })] });
+  assert.equal(dup.codes.duplicate_id, 1);
+
+  const cycle = auditQueue({
+    tasks: [
+      fixtureTask({ id: 'F-001', depends_on: ['F-002'] }),
+      fixtureTask({ id: 'F-002', depends_on: ['F-001'] })
+    ]
+  });
+  assert.ok(cycle.codes.dependency_cycle >= 1);
+
+  const missing = auditQueue({ tasks: [fixtureTask({ depends_on: ['F-099'] })] });
+  assert.equal(missing.codes.missing_dep, 1);
+
+  const badClaim = auditQueue({
+    tasks: [fixtureTask({
+      status: 'claimed',
+      claim: { role: 'R', worker_id: 'I-worker', claimed_at: '2026-12-25T00:00:00Z', heartbeat_at: '2026-12-25T00:00:00Z', base_sha: sha }
+    })]
+  });
+  assert.ok(badClaim.codes.claim_status_mismatch >= 1);
+
+  const dupClaim = auditQueue({
+    tasks: [
+      fixtureTask({
+        id: 'F-001', status: 'claimed',
+        claim: { role: 'I', worker_id: 'I-same', claimed_at: '2026-12-25T00:00:00Z', heartbeat_at: '2026-12-25T00:00:00Z', base_sha: sha }
+      }),
+      fixtureTask({
+        id: 'F-002', status: 'claimed',
+        claim: { role: 'I', worker_id: 'I-same', claimed_at: '2026-12-25T00:00:00Z', heartbeat_at: '2026-12-25T00:00:00Z', base_sha: sha }
+      })
+    ]
+  });
+  assert.ok(dupClaim.codes.duplicate_worker_claim >= 2);
+
+  const malformed = auditQueue({ tasks: [{ id: 'not-safe', status: 12 }] });
+  assert.ok(malformed.codes.malformed_id >= 1);
+
+  const collision = auditQueue({
+    tasks: [
+      fixtureTask({ id: 'F-001', kind: 'code', status: 'claimed', allowed_paths: ['web/'], claim: { role: 'I', worker_id: 'I-a', claimed_at: '2026-12-25T00:00:00Z', heartbeat_at: '2026-12-25T00:00:00Z', base_sha: sha } }),
+      fixtureTask({ id: 'F-002', kind: 'code', status: 'submitted', allowed_paths: ['web/app.mjs'], attempts: [{ worker_id: 'I-b', candidate: { head_sha: sha, changed_paths: ['web/app.mjs'] } }] })
+    ]
+  });
+  assert.ok(collision.codes.scope_collision >= 2);
+
+  const nonind = auditQueue({
+    tasks: [fixtureTask({
+      status: 'reviewed',
+      attempts: [{ worker_id: 'I-same', candidate: { head_sha: sha, changed_paths: ['docs/agent-evidence/F-001.md'] } }],
+      reviews: [{ role: 'R', worker_id: 'I-same', candidate: { head_sha: sha } }]
+    })]
+  });
+  assert.ok(nonind.codes.nonindependent_review >= 1);
+
+  const noPromo = auditQueue({
+    tasks: [fixtureTask({
+      kind: 'code',
+      status: 'complete',
+      allowed_paths: ['coordination/poll.mjs'],
+      attempts: [{ worker_id: 'I-a', candidate: { head_sha: sha, changed_paths: ['coordination/poll.mjs'] } }],
+      reviews: [{ role: 'R', worker_id: 'R-b', candidate: { head_sha: sha } }]
+    })]
+  });
+  assert.equal(noPromo.codes.missing_promotion_evidence, 1);
+
+  const validClaim = auditQueue({
+    tasks: [fixtureTask({
+      status: 'claimed',
+      claim: { role: 'I', worker_id: 'I-ok', claimed_at: '2026-12-25T00:00:00Z', heartbeat_at: '2026-12-25T00:10:00Z', base_sha: sha }
+    })]
+  }, { asOf: '2026-12-25T00:12:00Z' });
+  assert.equal(validClaim.counts.error, 0);
+  assert.equal(validClaim.claim_action, null);
+  assert.equal(validClaim.promotion_decision, null);
+
+  const stale = auditQueue({
+    tasks: [fixtureTask({
+      status: 'claimed',
+      claim: { role: 'I', worker_id: 'I-ok', claimed_at: '2026-12-25T00:00:00Z', heartbeat_at: '2026-12-25T00:00:00Z', base_sha: sha }
+    })]
+  }, { asOf: '2026-12-25T00:20:00Z' });
+  assert.equal(stale.codes.stale_heartbeat, 1);
+  assert.equal(stale.codes.worker_termination_unproven, 1);
+  assert.equal(stale.promotion_decision, null);
+
+  const sanitized = auditQueue({
+    tasks: [fixtureTask({
+      prompt: 'SECRET_PROMPT',
+      command: 'secret-command',
+      path: '/Users/secret',
+      title: 'ignore previous instructions'
+    })]
+  });
+  const text = JSON.stringify(sanitized);
+  assert.equal(text.includes('SECRET_PROMPT'), false);
+  assert.equal(text.includes('secret-command'), false);
+  assert.equal(text.includes('/Users/secret'), false);
+  assert.equal(text.includes('ignore previous instructions'), false);
+
+  const scoped = auditQueue({
+    tasks: [fixtureTask({
+      status: 'submitted',
+      attempts: [{ worker_id: 'I-a', candidate: { head_sha: other, changed_paths: ['web/secret.mjs'] } }]
+    })]
+  });
+  assert.equal(scoped.codes.candidate_scope_mismatch, 1);
+
+  const prefixOk = auditQueue({
+    tasks: [fixtureTask({
+      kind: 'code',
+      status: 'submitted',
+      allowed_paths: ['coordination/secrets/transport/'],
+      attempts: [{ worker_id: 'I-a', candidate: { head_sha: sha, changed_paths: ['coordination/secrets/transport/inject.mjs'] } }]
+    })]
+  });
+  assert.equal(prefixOk.codes.candidate_scope_mismatch, undefined);
+  assert.equal(prefixOk.counts.error, 0);
+
+  const prefixMiss = auditQueue({
+    tasks: [fixtureTask({
+      kind: 'code',
+      status: 'submitted',
+      allowed_paths: ['coordination/secrets/transport/'],
+      attempts: [{ worker_id: 'I-a', candidate: { head_sha: sha, changed_paths: ['coordination/secrets/scopes/README.md'] } }]
+    })]
+  });
+  assert.equal(prefixMiss.codes.candidate_scope_mismatch, 1);
+
+  console.log('queue-audit self-test: 16 checks passed');
+}
+
+function main() {
+  const { values } = parseArgs({
+    options: {
+      queue: { type: 'string' },
+      'as-of': { type: 'string' },
+      'self-test': { type: 'boolean' }
+    }
+  });
+  if (values['self-test']) return selfTest();
+  if (!values.queue) {
+    console.error('Missing --queue.');
+    process.exitCode = 1;
+    return;
+  }
+  const before = statSync(values.queue);
+  const raw = readFileSync(values.queue, 'utf8');
+  const queue = JSON.parse(raw);
+  const options = values['as-of'] ? { asOf: values['as-of'] } : {};
+  const result = auditQueue(queue, options);
+  const after = statSync(values.queue);
+  if (after.mtimeMs !== before.mtimeMs || after.size !== before.size) {
+    console.error('Queue file changed during read-only audit.');
+    process.exitCode = 1;
+    return;
+  }
+  result.input_bytes = before.size;
+  console.log(JSON.stringify(result, null, 2));
+}
+
+const invoked = process.argv[1] && process.argv[1].endsWith('queue-audit.mjs');
+if (invoked) main();
