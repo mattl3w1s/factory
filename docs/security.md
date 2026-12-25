@@ -6,7 +6,7 @@ Factory is a personal local tool; hostile-agent containment is not a development
 
 Default demo has no model calls. FACTORY_TRUST_NATIVE=1 explicitly allows official CLIs to execute as your host account. They inherit host environment and can potentially access home files, credentials, network, source repositories and Factory data. A separate clone and a restricted prompt are NOT a sandbox. The write policy rejects inadmissible candidate diffs; it cannot undo side effects outside the clone. Do not enable for adversarial repos, agents, extensions or sensitive environments.
 
-Native clients use their own permission features; Factory does not pass blanket bypass flags. Run in a separate user/VM or an appropriately isolated environment if necessary. Do not store live secrets in managed source, prompts or logs. Do not point native agents at this repository unless you accept that host trust model.
+Factory runtime native clients use their own permission features and do not pass blanket bypass flags. The separate external development dispatcher has one owner-authorized exception: official Claude Code headless I/R workers on the actual owner laptop use `--dangerously-skip-permissions` to avoid interactive tool approvals. This flag does not change billing routing or acceptance policy; it grants ordinary host-account authority to the native worker. Run in a separate user/VM or an appropriately isolated environment if necessary. Do not store live secrets in managed source, prompts or logs. Do not point native agents at this repository unless you accept that host trust model.
 
 ## Verification
 

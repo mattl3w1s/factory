@@ -60,6 +60,14 @@ function readQueue() {
   git('fetch','--quiet','origin','main');
   return JSON.parse(git('show','origin/main:coordination/queue.json'));
 }
+// Owner-authorized exception for unattended Claude work on the actual owner laptop.
+function claudeDispatchArgs(host, prompt) {
+  const permissions = host === 'owner_laptop'
+    ? ['--dangerously-skip-permissions']
+    : ['--permission-mode','acceptEdits'];
+  return [fileURLToPath(new URL('./claude-subscription.mjs',import.meta.url)),
+    '-p',...permissions,'--max-turns','25','--',prompt];
+}
 function selfTest() {
   const sha='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
   const ts='2026-12-25T00:00:00Z';
@@ -120,7 +128,11 @@ function selfTest() {
     rmSync(dir,{recursive:true,force:true});
   }
 
-  console.log('poll selector self-test: 22 checks passed');
+  const localArgs=claudeDispatchArgs('owner_laptop','fixture prompt');
+  assert.deepEqual(localArgs.slice(1), ['-p','--dangerously-skip-permissions','--max-turns','25','--','fixture prompt']);
+  assert.deepEqual(claudeDispatchArgs('unspecified','fixture prompt').slice(1),
+    ['-p','--permission-mode','acceptEdits','--max-turns','25','--','fixture prompt']);
+  console.log('poll selector self-test: 24 checks passed');
 }
 async function main() {
   if(process.argv.includes('--self-test')) return selfTest();
@@ -144,7 +156,7 @@ async function main() {
       ' if still eligible, using the atomic claim or existing owned claim. No work if eligibility changed. Follow strict scope, independent verification, usage/provenance and promotion rules. Never put secrets in prompts or logs. Stop when that one task is submitted, reviewed, promoted, or blocked. Use a separate candidate worktree.';
     console.log('Dispatching '+role+' '+task.id+' ('+task.status+')');
     const r=backend==='claude'
-      ? spawnSync(process.execPath,[fileURLToPath(new URL('./claude-subscription.mjs',import.meta.url)),'-p','--permission-mode','acceptEdits','--max-turns','25','--',prompt],{stdio:'inherit'})
+      ? spawnSync(process.execPath,claudeDispatchArgs(host,prompt),{stdio:'inherit'})
       : spawnSync('mise',['exec','--','pi','--print',prompt],{stdio:'inherit'});
     if(r.status!==0) throw Error('Selected backend exited unsuccessfully; stopped to avoid burning quota. No fallback.');
     const after=readQueue().tasks.find(t=>t.id===task.id);
