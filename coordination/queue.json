@@ -46596,15 +46596,97 @@
         "Do not change src/graph.mjs, src/context.mjs, src/context-cli.mjs, src/cli.mjs, extensions/context.ts, README.md, docs/context.md, docs/operator-quickstart.md, docs/context-relevance-deck.md, docs/tools/context-relevance-deck.mjs, coordination/WORKER.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work, promotion_ready F-126 deck work, or review_ready F-127 docs/context.md work. Do not revive blocked F-123 or F-124 documentation tasks.",
         "Verify the documented related-test truncation behavior against current origin/main with a temporary fixture or equivalent deterministic check. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T06:55:24Z",
-        "heartbeat_at": "2026-12-25T06:55:24Z",
-        "base_sha": "4c421894a0367f675b447be23ac61be7ac477f95"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T06:56:19Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T06:55:24Z",
+            "heartbeat_at": "2026-12-25T06:56:19Z",
+            "base_sha": "4c421894a0367f675b447be23ac61be7ac477f95"
+          },
+          "candidate": {
+            "branch": "claude/f-128-related-tests-truncation-usage-8ed0",
+            "base_sha": "4c421894a0367f675b447be23ac61be7ac477f95",
+            "head_sha": "3a48bac857f1351983a96a767c908192607574e9",
+            "changed_paths": [
+              "docs/usage.md"
+            ]
+          },
+          "summary": "Added one paragraph to docs/usage.md (2 added lines, none removed): related-test discovery reports truncated when the import neighborhood is incomplete (neighborhoodTruncated, 100 neighboring files within the requested depth) or the ranked list is clipped to --limit (limitTruncated), points to docs/context.md, and states no default depth. Existing notes and fixture commands unchanged.",
+          "commands": [
+            {
+              "command": "temporary-fixture script (kept locally, not committed) running src/context-cli.mjs tests on throwaway git repos with indexRepo/initializeContext; src and extensions identical to base",
+              "expected": "flags match the documented behavior, including negative cases",
+              "observed": "8 checks passed: all-false complete case; limit-only; raised limit clears it; exactly 100 neighbors not truncated; 101 neighbors sets neighborhoodTruncated and omits the capped test; --limit 100 does not lift the cap; both flags; test beyond requested depth not flagged. A first run of the script failed on a wrong import name in the script itself and was fixed."
+            },
+            {
+              "command": "mise exec -- node --test (node v24.11.0), candidate working tree before commit",
+              "expected": "all pass",
+              "observed": "26 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "node docs/tools/context-relevance-fixture.mjs --self-test",
+              "expected": "pass",
+              "observed": "14 checks passed"
+            },
+            {
+              "command": "git diff --check; git diff --name-only base head",
+              "expected": "clean; docs/usage.md only",
+              "observed": "clean; docs/usage.md only"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 mise exec -- node coordination/claude-subscription.mjs --check (before claim)",
+              "expected": "ready, first-party",
+              "observed": "ready true; claude.ai; firstParty; pro; extra usage operator-confirmed disabled, not independently verified"
+            }
+          ],
+          "missing_evidence": [
+            "Independent R review and fresh integration not yet done.",
+            "Checks did not run in the Docker image from .factory/project.json.",
+            "No vendor integration tests or live provider runs beyond this worker session."
+          ],
+          "usage": {
+            "input_tokens": 24,
+            "output_tokens": 9358,
+            "cache_read_tokens": 568911,
+            "cache_write_tokens": 50453,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Partial: summed from the local Claude Code session transcript (12 assistant messages, deduplicated by message id) before queue submission; excludes the submission and final report turns. Cost and quota coverage not exposed; unknown is null."
+          },
+          "elapsed_ms": 73424,
+          "elapsed_note": "First transcript timestamp to queue submission.",
+          "retries": 0,
+          "interventions": 2,
+          "interventions_note": "Two automated requests for a brief progress update; no change in direction.",
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "974f70e8-d08a-4953-97f8-ae3335443c19",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "claude-sonnet-5-6",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, owner laptop",
+            "effort": "harness reports 1.5; CLAUDE_EFFORT=medium",
+            "contribution": "F-128 claim, documentation paragraph, deterministic verification, submission",
+            "evidence_source": "pinned claim base, pushed candidate head, locally run commands, local session transcript for usage",
+            "uncertainty": "worker ID reused from earlier sessions as directed; extra usage disabled is operator-confirmed, not independently verified"
+          },
+          "limitations": [
+            "Documentation only; no behavior change.",
+            "The fixture covers JavaScript relative imports only."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
