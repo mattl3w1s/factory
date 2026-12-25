@@ -65,6 +65,40 @@ Unknown timestamps are omitted from latency. Invalid or out-of-order timestamps 
 10. Output omits raw prompts, commands, private paths, and raw usage explanations.
 11. Existing F-029 self-test checks still pass.
 
+## Token totals
+
+`--token-totals` adds a `token_totals` object. Without the flag the output is unchanged.
+
+```sh
+node docs/tools/queue-summary.mjs --queue coordination/queue.json --token-totals
+```
+
+It is grouped by `attempts`, `reviews` and `promotions`, then by delivery category. Each cell has `records` and, for `input_tokens`, `output_tokens`, `cache_read_tokens` and `cache_write_tokens`, a `known` count, an `unknown` count and a `sum`. A missing, `null`, negative, fractional or non-numeric value is unknown. `sum` is `null` when nothing was measured and `0` only when zero was measured.
+
+Categories are decided per record:
+
+- `report`: the task kind is `report`, whatever the paths
+- `docs_only`: a `code` task where every pinned changed path is `README.md` or a `.md` file under `docs/`
+- `code_tool`: a `code` task where every pinned changed path is a script (`.mjs`, `.cjs`, `.js`, `.jsx`, `.ts`, `.tsx`, `.sh`, `.py`) or a non-Markdown file under `src/`, `web/`, `extensions/`, `tests/` or `docs/tools/`
+- `unknown_mixed`: everything else, including a tool change that also edits its docs, other paths such as `coordination/WORKER.md`, missing, empty or unsafe paths, no pinned SHA, and other task kinds
+
+Attempts and reviews use `candidate.head_sha` and `candidate.changed_paths`. Promotions use `integrated_sha` and `paths`. Paths are never taken from `allowed_paths`.
+
+The totals cover every recorded record, like the completeness counts: `--as-of` and `--since` filter only delivery metrics. They include failed and retried attempts. They are partial recorded snapshots, not complete usage, cost or remaining subscription quota, and categories are not a controlled comparison.
+
+## Frozen F-114 synthetic checks
+
+1. Docs-only retries are summed; `null` stays apart from measured zero; cache read and write are separate.
+2. Measured zero is a known zero.
+3. Promotion records are categorized from promotion paths.
+4. Tool and code paths, with invalid and missing usage.
+5. Report tasks stay `report`.
+6. Mixed, missing, empty, other, unsafe, unpinned and `null` records are `unknown_mixed`.
+7. Cells with no measurement have a `null` sum, and per-role record counts match the completeness counts.
+8. Input is not mutated and default output is unchanged.
+9. Token totals contain no explanations, prompts, identities or paths.
+10. Output stays bounded on a 5000-task queue.
+
 ## Related queue audit
 
 Promoted `docs/tools/queue-audit.mjs` is a separate read-only support tool. It audits a local queue JSON file and does not act on claims or produce a promotion decision. It does not change the completeness or delivery rules above.
