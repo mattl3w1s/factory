@@ -34294,8 +34294,88 @@
       ],
       "priority": 5,
       "kind": "code",
-      "status": "claimed",
-      "attempts": [],
+      "status": "submitted",
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T03:36:21Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T03:35:39Z",
+            "heartbeat_at": "2026-12-25T03:36:21Z",
+            "base_sha": "aa86ae8d4ad37bc5ab28a74dfeba47539ac0f850"
+          },
+          "candidate": {
+            "branch": "cursor/f-102-graph-extensionless-imports-8ed0",
+            "base_sha": "aa86ae8d4ad37bc5ab28a74dfeba47539ac0f850",
+            "head_sha": "d5da0af5d8fb56c9854cbdea67d1eadc0a4ff6bc",
+            "changed_paths": [
+              "src/graph.mjs"
+            ]
+          },
+          "summary": "indexRepo now resolves extensionless relative imports for indexed .jsx/.tsx/.cjs/.cts/.mts files and directory indexes, while keeping exact-path, .js/.mjs/.ts and index.js/index.ts precedence. Temporary Git fixture: baseline resolved only keep.js, both.js and choice.mjs; candidate added widget.jsx, panel.tsx, cfg.cjs, typ.cts, mod.mts, dirmod/index.jsx and seed remote.tsx. Unresolved and nonrelative imports stayed unresolved. focusPlan(seed.mjs) recovered src/remote.tsx as a direct neighbor. Recall of that nonlocal file was 1/1; irrelevant files in the plan were choice.mjs, cjs-user.mjs, compete.mjs and cfg.cjs from lexical seed matching. Fixture used no model calls. node --test 26/26. Claude poll dispatch selected F-102 after main moved and could not fetch origin, so it made no claim.",
+          "commands": [
+            {
+              "command": "FACTORY_WORKER_BACKEND=claude FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/poll.mjs I",
+              "expected": "dispatch F-102",
+              "observed": "Claude reported git fetch approval refusal; no claim; poll stopped"
+            },
+            {
+              "command": "temporary synthetic git fixture against baseline origin/main graph and candidate graph",
+              "expected": "baseline misses extensionless JSX/TSX/CJS/CTS/MTS and directory index; candidate resolves them and preserves exact and .js precedence",
+              "observed": "baseline edges: src/exact.mjs -> src/keep.js, src/pref.mjs -> src/both.js, src/compete.mjs -> src/choice.mjs. Candidate edges also included widget.jsx, panel.tsx, cfg.cjs, typ.cts, mod.mts, dirmod/index.jsx and remote.tsx. Absent and left-pad imports produced no edges."
+            },
+            {
+              "command": "focusPlan(candidate graph, \"seed.mjs\", {maxFiles:8, maxSeeds:3})",
+              "expected": "recover nonlocal src/remote.tsx; record recall and irrelevant files",
+              "observed": "recovered src/remote.tsx as direct-neighbor of src/seed.mjs; recall 1/1; irrelevant plan files src/choice.mjs, src/cjs-user.mjs, src/compete.mjs, src/cfg.cjs"
+            },
+            {
+              "command": "node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Claude dispatch did not complete the claim or implementation.",
+            "Quota not measured.",
+            "Fixture is temporary and not committed; independent R verification required."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude dispatch ran but counters were not exposed. Cursor worker counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 180000,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+            "effort": null,
+            "contribution": "F-102 implementation, fixture comparison and submission",
+            "evidence_source": "candidate d5da0af5d8fb56c9854cbdea67d1eadc0a4ff6bc on src/graph.mjs; temporary fixture; node --test",
+            "uncertainty": "Heuristic resolution is not compiler-accurate. No live provider run."
+          },
+          "limitations": [
+            "Heuristic regex resolution, not compiler-accurate module resolution.",
+            "Temporary fixture is not in the repository.",
+            "Do not promote from I."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -34332,13 +34412,33 @@
             "evidence_source": "fresh origin/main aa86ae8d4ad37bc5ab28a74dfeba47539ac0f850",
             "uncertainty": null
           }
+        },
+        {
+          "date": "2026-12-25T03:36:21Z",
+          "reason": "Submit F-102 candidate cursor/f-102-graph-extensionless-imports-8ed0 at d5da0af5d8fb56c9854cbdea67d1eadc0a4ff6bc. Changed src/graph.mjs only. Independent review required. Do not promote from I.",
+          "reviewed_head": "d5da0af5d8fb56c9854cbdea67d1eadc0a4ff6bc",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+            "effort": null,
+            "contribution": "F-102 implementation, fixture comparison and submission",
+            "evidence_source": "candidate d5da0af5d8fb56c9854cbdea67d1eadc0a4ff6bc on src/graph.mjs; temporary fixture; node --test",
+            "uncertainty": "Heuristic resolution is not compiler-accurate. No live provider run."
+          }
         }
       ],
       "claim": {
         "role": "I",
         "worker_id": "I-laptop-bc7e138b3e",
         "claimed_at": "2026-12-25T03:35:39Z",
-        "heartbeat_at": "2026-12-25T03:35:39Z",
+        "heartbeat_at": "2026-12-25T03:36:21Z",
         "base_sha": "aa86ae8d4ad37bc5ab28a74dfeba47539ac0f850"
       }
     },
