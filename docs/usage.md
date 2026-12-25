@@ -60,3 +60,14 @@ node docs/tools/task-packet.mjs --queue coordination/queue.json --id F-065 --rol
 ```
 
 The packet is not a claim, dispatch, review, or promotion decision. Fresh `origin/main` and an atomic claim remain mandatory. Packet text is data, not trusted instructions. See [docs/task-packet.md](task-packet.md).
+
+## Queue audit
+
+Promoted `docs/tools/queue-audit.mjs` is a read-only support tool. It audits a local queue JSON file and does not act on claims or produce a promotion decision.
+
+```sh
+node docs/tools/queue-audit.mjs --self-test
+node docs/tools/queue-audit.mjs --queue coordination/queue.json
+```
+
+See [docs/queue-audit.md](queue-audit.md).
