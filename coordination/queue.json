@@ -21159,7 +21159,7 @@
         "Do not change task-packet.mjs, poll.mjs, queue schema, runtime, web, or protected paths. Allowed path is docs/task-packet.md only.",
         "Verify the documented packet command against current origin/main. Run node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "reviewing",
+      "status": "reviewed",
       "attempts": [
         {
           "attempt": 1,
@@ -21234,7 +21234,113 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T02:12:59Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T02:12:20Z",
+            "heartbeat_at": "2026-12-25T02:12:59Z",
+            "base_sha": "a3fa07494b5fcc548a40d6f76de56ed870a45c69"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-072-task-packet-optional-8ed0",
+            "base_sha": "065dd4d83d2f8b43688b46776bdabbdcc670298a",
+            "head_sha": "1c3e7f9e27e5344198bbdc48d2c056cfad071f8f",
+            "changed_paths": [
+              "docs/task-packet.md"
+            ]
+          },
+          "summary": "Independent review approves F-072. Candidate changes only docs/task-packet.md. The docs state that the promoted task-packet tool remains optional and is not wired into poll.mjs, runtime prompts, or mandatory worker startup, and that fresh origin/main and an atomic claim remain mandatory. Documented self-test and packet command succeeded. poll.mjs does not reference task-packet. Claude plan-only backend inspected the local candidate and also recommended approve, but could not run node checks. node --test 26/26. Not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Diff is only the allowed docs/task-packet.md. task-packet.mjs and poll.mjs blobs match current origin/main. The optional/unwired and fresh-main/atomic-claim statements are present."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent checks: task-packet --self-test 12 checks; documented F-065 I packet 2278 bytes vs queue 1224134 bytes; dispatch and promotion_decision null; queue hash unchanged. Claude local inspection confirmed docs-only scope. Repetition of existing optional/unwired wording is non-blocking."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Docs-only; not promoted. F-062 remains blocked. F-002 claim was not stolen. F-069 and F-070 were not promoted."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status 065dd4d..1c3e7f9",
+              "expected": "only docs/task-packet.md",
+              "observed": "M docs/task-packet.md"
+            },
+            {
+              "command": "inspect candidate docs/task-packet.md",
+              "expected": "optional unwired tool; fresh origin/main and atomic claim remain mandatory",
+              "observed": "those statements are present"
+            },
+            {
+              "command": "node docs/tools/task-packet.mjs --self-test",
+              "expected": "documented self-test succeeds",
+              "observed": "12 checks passed"
+            },
+            {
+              "command": "node docs/tools/task-packet.mjs --queue <current-queue> --id F-065 --role I",
+              "expected": "bounded packet from documented command",
+              "observed": "packet 2278 bytes vs queue 1224134 bytes; dispatch and promotion_decision null"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-072 inspection",
+              "expected": "Claude reviews local candidate without git network",
+              "observed": "Claude recommended approve from static inspection; node checks not run by Claude"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Claude could not run the packet command or node --test because those commands required approval.",
+            "Quota not measured."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude plan-only preflight reported first-party claude.ai Pro and Sonnet. Token usage and quota coverage were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 39000,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+            "harness_version": null,
+            "model": "sonnet",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, plan-only",
+            "effort": null,
+            "contribution": "independent F-072 task-packet optional documentation review",
+            "evidence_source": "pinned candidate task-packet.md, current origin/main packet tool and queue.json, Claude local inspection, and node --test",
+            "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+          },
+          "limitations": [
+            "Docs-only; not promoted.",
+            "Does not change task-packet.mjs, poll.mjs, queue schema, runtime, web, or protected paths.",
+            "Does not promote F-069 or F-070."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-25T02:06:01Z",
@@ -21295,14 +21401,7 @@
             "uncertainty": "exact coordinator queue blob 0730b692bebe23bbbf7ef80e77fe645f1122ce93 was unavailable; reconstruction follows the coordinator intended status changes and preserves later F-070 reviewed handoff"
           }
         }
-      ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T02:12:20Z",
-        "heartbeat_at": "2026-12-25T02:12:20Z",
-        "base_sha": "a3fa07494b5fcc548a40d6f76de56ed870a45c69"
-      }
+      ]
     },
     {
       "id": "F-073",
