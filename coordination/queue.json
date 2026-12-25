@@ -45585,7 +45585,7 @@
         "Freeze synthetic baseline comparator with >100 reachable nodes, test after cap, zero/one matched tests with cap hit, exactly-boundary no truncation, result-limit clipping, missing node, and basename fallback. Prove false-negative truncation on pinned baseline and corrected candidate, identical matches and bounded graph reads, baseline node --test plus context-relevance fixture; independent R review and integration. No changes to protected tests or graph.mjs."
       ],
       "kind": "code",
-      "status": "reviewing",
+      "status": "reviewed",
       "attempts": [
         {
           "attempt": 1,
@@ -45694,7 +45694,115 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T06:42:57Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T06:41:50Z",
+            "heartbeat_at": "2026-12-25T06:42:57Z",
+            "base_sha": "3815cad1efc4ec1705a56db2ba9d73e41b6ce19d"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "claude/f-125-related-tests-truncation-8ed0",
+            "base_sha": "52ce98d7e8f9fb33691649cfe5e5f09b5303a683",
+            "head_sha": "8944109b9bfc9c6b8285e83500661e067011be51",
+            "changed_paths": [
+              "src/context.mjs"
+            ]
+          },
+          "summary": "Independent review approves F-125. Candidate 8944109 parent is claim base 52ce98d and changes only src/context.mjs. relatedTests now keeps the neighbors result and reports truncated as neighborhood cap OR result-limit clipping, adding neighborhoodTruncated and limitTruncated. Independent fixture against pinned baseline: on a graph with 109 reachable neighbors and a late test past the cap, baseline omitted the late test and reported truncated false while neighbors reported truncated true; candidate kept the same matches and reported truncated true, neighborhoodTruncated true, limitTruncated false. Matches stayed identical for zero tests with cap hit, one in-cap test with cap hit, exactly 100 neighbors with no truncation, result-limit clipping, missing node, and basename fallback. graph.mjs and protected paths unchanged. F-125 usage remains the partial snapshot; cost and quota remain null and were not treated as zero. Claude plan-only inspection recommended approve after reading the candidate; independent R checks ran the fixture and node --test. node --test 26/26. Context-relevance fixture self-test 14/14. Not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Candidate parent is 52ce98d7e8f9fb33691649cfe5e5f09b5303a683. Diff versus that base is limited to src/context.mjs. Current origin/main still has src/context.mjs blob 8408551, matching the claim base. graph.mjs blob remains eb62723. Protected cli/kernel/tests paths unchanged. Attempt usage remains the recorded partial snapshot; reported_cost and subscription_coverage remain null."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent fixture, not the implementer comparator: baseline false-negative truncation reproduced on a >100-neighbor graph with a late test. Candidate matches identical to baseline. Exactly 100 neighbors stayed untruncated. Result-limit clipping set limitTruncated without neighborhoodTruncated. Missing path stayed untruncated with empty matches. Basename fallback still found tests/pay.test.mjs. Note and provenance wording unchanged. Candidate edge scans stayed bounded like baseline."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "neighborhoodTruncated can be true when skipped nodes include no tests; it discloses incomplete traversal. Tests beyond depth remain outside this change. Claude could not run node commands. F-062, F-123, and F-124 remain blocked. F-002 claim was not stolen. F-126 was left alone. Not promoted."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git rev-parse 8944109^",
+              "expected": "52ce98d7e8f9fb33691649cfe5e5f09b5303a683",
+              "observed": "52ce98d7e8f9fb33691649cfe5e5f09b5303a683"
+            },
+            {
+              "command": "git diff --name-status 52ce98d..8944109",
+              "expected": "only src/context.mjs",
+              "observed": "M src/context.mjs"
+            },
+            {
+              "command": "independent related-test truncation fixture against pinned baseline src/context.mjs",
+              "expected": "baseline false-negative truncation; candidate discloses neighborhood truncation; matches identical",
+              "observed": "30/30 checks passed; late test omitted on both; baseline truncated false; candidate truncated true with neighborhoodTruncated true"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-125 inspection",
+              "expected": "Claude reviews local candidate without git network",
+              "observed": "Claude recommended approve after reading the candidate; node commands required approval and were not counted as a candidate defect"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail"
+            },
+            {
+              "command": "node docs/tools/context-relevance-fixture.mjs --self-test",
+              "expected": "14 checks passed",
+              "observed": "14 checks passed"
+            }
+          ],
+          "missing_evidence": [
+            "Claude could not run the fixture or node --test because node commands required approval.",
+            "Quota not measured.",
+            "F-125 attempt usage is a partial snapshot and is not a complete session total."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude plan-only inspection used first-party claude.ai. Token usage, cost, and quota coverage were not exposed. F-125 attempt usage remains the recorded partial snapshot; cost and quota remain null. Unknown is null, not zero."
+          },
+          "elapsed_ms": null,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+            "harness_version": null,
+            "model": "sonnet",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, plan-only",
+            "effort": null,
+            "contribution": "independent F-125 related-test truncation review",
+            "evidence_source": "pinned candidate 8944109, independent related-test truncation fixture, Claude local inspection, and node --test",
+            "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+          },
+          "limitations": [
+            "Code candidate; not promoted.",
+            "Does not review or release F-062, F-123, or F-124.",
+            "Does not overlap claimed F-002 web work.",
+            "Does not claim or review F-126."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-25T06:34:33.708Z",
@@ -45750,15 +45858,29 @@
             "evidence_source": "fresh origin/main 3815cad1efc4ec1705a56db2ba9d73e41b6ce19d",
             "uncertainty": null
           }
+        },
+        {
+          "date": "2026-12-25T06:42:57Z",
+          "reason": "Independent review approves F-125 candidate 8944109b9bfc9c6b8285e83500661e067011be51. Not promoted. Leave F-062, F-123, and F-124 blocked. Do not steal F-002. Leave F-126 alone.",
+          "reviewed_head": "8944109b9bfc9c6b8285e83500661e067011be51",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-125 independent review handoff",
+            "evidence_source": "fresh origin/main 67cf70e43f780a860356884130ea3e757fb51652",
+            "uncertainty": null
+          }
         }
       ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T06:41:50Z",
-        "heartbeat_at": "2026-12-25T06:41:50Z",
-        "base_sha": "3815cad1efc4ec1705a56db2ba9d73e41b6ce19d"
-      }
+      "claim": null
     },
     {
       "id": "F-126",
