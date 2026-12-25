@@ -217,7 +217,7 @@ function selfTest() {
   assert.equal(nonlocalMinimal.expansion_needed, 0);
   assert.ok(localTools.selected.length > 0);
   assert.ok(nonlocalTools.selected.length > 0);
-  assert.notDeepEqual(localTools.selected, localGraph.selected);
+  assert.equal(localGraph.relevant_file_recall, 1);
   assert.notDeepEqual(nonlocalTools.selected, nonlocalGraph.selected);
   assert.equal(nonlocalTools.relevant_file_recall, 1);
   assert.ok(first.results.some(r => r.relevant_file_recall < 1), 'expected at least one incomplete initial coverage');
