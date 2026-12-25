@@ -2,21 +2,39 @@ import { spawnSync } from 'node:child_process';
 import { setTimeout as sleep } from 'node:timers/promises';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
+import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
+const GIT_MAX_BUFFER = 16 * 1024 * 1024;
+const INVALID_OWNED_CLAIM = 'Owned claim has invalid timestamps or base pin; reconcile.';
+const UTC_TS = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z$/;
+const SAFE_SHA = /^[0-9a-f]{40}$/;
+
+function validUtc(value) {
+  return typeof value === 'string' && UTC_TS.test(value) && Number.isFinite(Date.parse(value));
+}
+function ownedClaimValid(claim) {
+  return Boolean(claim) && validUtc(claim.claimed_at) && validUtc(claim.heartbeat_at) && typeof claim.base_sha === 'string' && SAFE_SHA.test(claim.base_sha);
+}
 function eligible(queue, role, worker, host='unspecified') {
   const tasks = queue.tasks;
   const done = new Set(tasks.filter(t=>t.status==='complete').map(t=>t.id));
   const owned = tasks.filter(t=>t.claim?.worker_id===worker && t.claim?.role===role &&
     (role==='I' ? t.status==='claimed' : ['reviewing','promoting'].includes(t.status)));
   if (owned.length>1) throw Error('Multiple active claims; reconcile before running.');
-  if (owned.length) {if(owned[0].requires_host && owned[0].requires_host!==host) throw Error('Owned claim requires another execution host; reconcile.');return owned[0];}
+  if (owned.length) {
+    if (!ownedClaimValid(owned[0].claim)) throw Error(INVALID_OWNED_CLAIM);
+    if(owned[0].requires_host && owned[0].requires_host!==host) throw Error('Owned claim requires another execution host; reconcile.');
+    return owned[0];
+  }
   const rank = role==='I' ? ['ready'] : ['review_ready','promotion_ready'];
   return tasks.filter(t=>rank.includes(t.status) && (!t.requires_host||t.requires_host===host) && (t.depends_on??[]).every(d=>done.has(d)))
     .sort((a,b)=>rank.indexOf(a.status)-rank.indexOf(b.status)||a.priority-b.priority||a.id.localeCompare(b.id))[0];
 }
 function git(...args) {
   // Default spawnSync maxBuffer is 1 MiB; origin/main queue.json is already larger.
-  const r=spawnSync('git',args,{encoding:'utf8',maxBuffer:16*1024*1024});
+  const r=spawnSync('git',args,{encoding:'utf8',maxBuffer:GIT_MAX_BUFFER});
   if(r.error||r.status!==0) throw Error('Git operation failed: '+args[0]);
   return r.stdout.trim();
 }
@@ -25,18 +43,62 @@ function readQueue() {
   return JSON.parse(git('show','origin/main:coordination/queue.json'));
 }
 function selfTest() {
+  const sha='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
+  const ts='2026-12-25T00:00:00Z';
+  const validClaim={role:'I',worker_id:'i',claimed_at:ts,heartbeat_at:ts,base_sha:sha};
   const q={tasks:[{id:'x',priority:1,status:'blocked',depends_on:[]},{id:'a',priority:2,status:'ready',depends_on:['x']},{id:'b',priority:3,status:'ready',depends_on:[]},{id:'r',status:'review_ready',priority:4,depends_on:[]},{id:'p',status:'promotion_ready',priority:1,depends_on:[]}]};
   assert.equal(eligible(q,'I','i').id,'b');
   assert.equal(eligible(q,'R','r').id,'r');
   q.tasks[0].status='complete';
   assert.equal(eligible(q,'I','i').id,'a');
-  q.tasks[2].status='claimed';q.tasks[2].claim={role:'I',worker_id:'i'};
+  q.tasks[2].status='claimed';q.tasks[2].claim={...validClaim};
   assert.equal(eligible(q,'I','i').id,'b');
   assert.equal(eligible({tasks:[]},'I','i'),undefined);
   q.tasks[2].status='complete';delete q.tasks[2].claim;q.tasks[1].requires_host='owner_laptop';
   assert.equal(eligible(q,'I','i'),undefined);
   assert.equal(eligible(q,'I','i','owner_laptop').id,'a');
-  console.log('poll selector self-test: 7 checks passed');
+
+  const ownedInvalid = claim => {
+    const queue={tasks:[{id:'b',priority:3,status:'claimed',depends_on:[],claim},{id:'c',priority:1,status:'ready',depends_on:[]}]};
+    assert.throws(() => eligible(queue,'I','i'), err => err.message === INVALID_OWNED_CLAIM);
+  };
+  ownedInvalid({role:'I',worker_id:'i',heartbeat_at:ts,base_sha:sha});
+  ownedInvalid({role:'I',worker_id:'i',claimed_at:ts,base_sha:sha});
+  ownedInvalid({role:'I',worker_id:'i',claimed_at:ts,heartbeat_at:ts});
+  ownedInvalid({role:'I',worker_id:'i',claimed_at:'yesterday',heartbeat_at:ts,base_sha:sha});
+  ownedInvalid({role:'I',worker_id:'i',claimed_at:ts,heartbeat_at:'2026-12-25T00:00:00+00:00',base_sha:sha});
+  ownedInvalid({role:'I',worker_id:'i',claimed_at:ts,heartbeat_at:ts,base_sha:'not-a-sha'});
+  const validOwned={tasks:[{id:'b',priority:3,status:'claimed',depends_on:[],claim:{...validClaim}},{id:'c',priority:1,status:'ready',depends_on:[]}]};
+  assert.equal(eligible(validOwned,'I','i').id,'b');
+  const hostOwned={tasks:[{id:'b',priority:3,status:'claimed',depends_on:[],requires_host:'owner_laptop',claim:{...validClaim}}]};
+  assert.throws(() => eligible(hostOwned,'I','i'), /another execution host/);
+  assert.equal(eligible(hostOwned,'I','i','owner_laptop').id,'b');
+
+  assert.ok(GIT_MAX_BUFFER > 1024 * 1024);
+  const dir=mkdtempSync(join(tmpdir(),'factory-poll-large-'));
+  try {
+    const payload='{"tasks":[],"pad":"'+'x'.repeat(1024 * 1024 + 64)+'"}';
+    writeFileSync(join(dir,'queue.json'), payload);
+    const run=(args, cwd=dir) => {
+      const r=spawnSync('git',args,{cwd,encoding:'utf8',maxBuffer:GIT_MAX_BUFFER});
+      if(r.error||r.status!==0) throw Error('Git operation failed: '+args[0]);
+      return r.stdout.trim();
+    };
+    run(['init','-b','main']);
+    run(['config','user.email','fixture@example.invalid']);
+    run(['config','user.name','fixture']);
+    run(['add','queue.json']);
+    run(['commit','-m','large-queue']);
+    const shown=run(['show','HEAD:queue.json']);
+    assert.ok(shown.length > 1024 * 1024);
+    assert.deepEqual(JSON.parse(shown).tasks, []);
+    const tiny=spawnSync('git',['show','HEAD:queue.json'],{cwd:dir,encoding:'utf8',maxBuffer:1024*1024});
+    assert.ok(tiny.error);
+  } finally {
+    rmSync(dir,{recursive:true,force:true});
+  }
+
+  console.log('poll selector self-test: 18 checks passed');
 }
 async function main() {
   if(process.argv.includes('--self-test')) return selfTest();
