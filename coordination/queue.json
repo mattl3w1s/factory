@@ -35393,7 +35393,7 @@
               "src/context.mjs"
             ]
           },
-          "summary": "Independent review returns F-103 for changes. ASCII fixture cases work: late literal, late word, case, and punctuation hits after column 300 now include the query in a 300-unit snippet, short lines stay unchanged, early long-line hits still return the first 300 units, no-hit stays empty, and limit 1 still truncates. The candidate is not yet correct for case-insensitive offsets. firstMatchStart uses line.toLowerCase().indexOf, but \u0130 (U+0130) lowercases to two UTF-16 units. On a long line of 400 \u0130 characters followed by needle, the candidate snippet does not contain needle and reports match_start 800 instead of 400. Short-line metadata is also shifted. Claude plan-only inspection recommended changes_required for the same offset bug; independent R probes reproduced it. node --test 26/26. Not promoted.",
+          "summary": "Independent review returns F-103 for changes. ASCII fixture cases work: late literal, late word, case, and punctuation hits after column 300 now include the query in a 300-unit snippet, short lines stay unchanged, early long-line hits still return the first 300 units, no-hit stays empty, and limit 1 still truncates. The candidate is not yet correct for case-insensitive offsets. firstMatchStart uses line.toLowerCase().indexOf, but İ (U+0130) lowercases to two UTF-16 units. On a long line of 400 İ characters followed by needle, the candidate snippet does not contain needle and reports match_start 800 instead of 400. Short-line metadata is also shifted. Claude plan-only inspection recommended changes_required for the same offset bug; independent R probes reproduced it. node --test 26/26. Not promoted.",
           "findings": [
             {
               "severity": "required",
@@ -35403,7 +35403,7 @@
             {
               "severity": "required",
               "material": true,
-              "detail": "Short-line text remains the full line, but match_start and match_offset are wrong when an earlier character expands under toLowerCase. Independent short fixture with 10 \u0130 characters reports match_start 20 instead of 10. Word-mode offsets use a second toLowerCase search on the regex match and can also shift. Required correction: report match_start and match_offset in original-line UTF-16 units."
+              "detail": "Short-line text remains the full line, but match_start and match_offset are wrong when an earlier character expands under toLowerCase. Independent short fixture with 10 İ characters reports match_start 20 instead of 10. Word-mode offsets use a second toLowerCase search on the regex match and can also shift. Required correction: report match_start and match_offset in original-line UTF-16 units."
             },
             {
               "severity": "observation",
@@ -35598,6 +35598,45 @@
             "contribution": "F-103 review record",
             "evidence_source": "fresh origin/main 0e607057a4e217435613fce9c5ef770868c15b8b",
             "uncertainty": null
+          }
+        }
+      ],
+      "claim": null
+    },
+    {
+      "id": "F-104",
+      "priority": 0,
+      "title": "Owner laptop: verify headless Claude permission bypass and subscription dispatch",
+      "kind": "report",
+      "requires_host": "owner_laptop",
+      "status": "ready",
+      "depends_on": [
+        "F-010"
+      ],
+      "allowed_paths": [
+        "docs/agent-evidence/F-104.md"
+      ],
+      "acceptance": [
+        "Actual owner laptop only. Pull or use fresh dedicated clean checkout at 4f76c396e22ceb61a4a59511bad37e94615436f6 or successor. Verify poll --self-test and claude-subscription --self-test, then sanitized wrapper --check with FACTORY_CLAUDE_PLAN_ONLY=1 only if paid extra usage is disabled. Use official native client and Sonnet; never read credentials. Verify newer launcher selects --dangerously-skip-permissions only on owner_laptop, preserves 25-turn cap and no fallback.",
+        "Prefer evidence from one ordinary real Claude dispatch handoff using updated launcher; if no such handoff exists, owner authorizes exactly one bounded headless smoke in a disposable clean checkout using native wrapper -p --dangerously-skip-permissions --max-turns 4 -- with a prompt to run only git fetch --quiet origin main and node --version then report success. No source edits, pushes, production operations or credentials in this smoke; no more attempts on quota, error, or blocked permissions. Never claim successful git fetch/node calls from mock tests. Use sanitized output, not raw traces.",
+        "Record actual CLI version, preflight readiness, selected alias, command results, user interventions, elapsed/usage counters as exposed and remaining limitations. Verify normal non-Claude paths are unaffected; run preserved node --test if locally available; disclose failures. Independent R review; report-only, no implementation/promotion. Do not run on cloud; keep unrelated tasks moving."
+      ],
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-25T03:48:06.796Z",
+          "reason": "Owner explicitly authorized headless permission bypass; cloud mock verified routing; one actual owner-laptop validation remains.",
+          "agent_provenance": {
+            "role": "C",
+            "harness": "ChatGPT",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "connected GitHub direct owner request",
+            "effort": null,
+            "contribution": "Owner-authorized laptop-only headless dispatch configuration, deterministic checks and validation dispatch",
+            "evidence_source": "Owner chat authorization; direct main commit 4f76c396e22ceb61a4a59511bad37e94615436f6; pinned source snapshot and local CLI mock tests",
+            "uncertainty": "No live Claude inference in cloud; no measured laptop success or quota. Full suite baseline and candidate both 25/26 because age-keygen is absent."
           }
         }
       ],
@@ -36989,7 +37028,7 @@
     },
     {
       "date": "2026-12-25T03:35:06.372Z",
-      "decision": "F-099 blocked; F-102 ready; F-103 ready. Independently inspected exact candidate/integration blobs and main ancestry for F-083, F-085, F-087\u2013F-097; prior completions retained (F-091/F-093 coordination-path authorization ambiguity noted, no retroactive gate bypass). Prioritize actual graph/context retrieval improvements. Do not create additional mirrored documentation tasks or repeat unchanged-input checks; F-100/F-101 already ready but lower priority. Stop repeated live Claude permission-blocked dispatch/plan-only rounds; use existing authorized Cursor and deterministic checks, no paid fallback or permission bypass. F-002 stale claim preserved; F-062 service-purpose/sender gate preserved. C did not promote or rerun worker tests.",
+      "decision": "F-099 blocked; F-102 ready; F-103 ready. Independently inspected exact candidate/integration blobs and main ancestry for F-083, F-085, F-087–F-097; prior completions retained (F-091/F-093 coordination-path authorization ambiguity noted, no retroactive gate bypass). Prioritize actual graph/context retrieval improvements. Do not create additional mirrored documentation tasks or repeat unchanged-input checks; F-100/F-101 already ready but lower priority. Stop repeated live Claude permission-blocked dispatch/plan-only rounds; use existing authorized Cursor and deterministic checks, no paid fallback or permission bypass. F-002 stale claim preserved; F-062 service-purpose/sender gate preserved. C did not promote or rerun worker tests.",
       "agent_provenance": {
         "role": "C",
         "harness": "ChatGPT",
@@ -37015,6 +37054,21 @@
         "contribution": "Reconcile concurrent independent review and candidate submission",
         "evidence_source": "pinned GitHub candidate base/head and exact changed paths, R explicit independent probes",
         "uncertainty": "C did not run laptop tests, no quota measurements"
+      }
+    },
+    {
+      "date": "2026-12-25T03:48:06.796Z",
+      "decision": "Direct owner request: native Claude Code laptop dispatch now uses --dangerously-skip-permissions at 4f76c396e22ceb61a4a59511bad37e94615436f6. F-104 ready owner-laptop-only for one bounded actual headless check (prefer ordinary task handoff). Supersedes no permission bypass and unchanged-permission-failure retry stop only for this specific resolved launcher change; no paid fallback, credentials access, or protected acceptance changes. Preserve existing worker claims and history. 24 poll + 12 wrapper checks and both host mock paths passed; baseline/candidate node --test 25/26 same missing age-keygen dependency; live verification pending.",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub direct owner request",
+        "effort": null,
+        "contribution": "Owner-authorized laptop-only headless dispatch configuration, deterministic checks and validation dispatch",
+        "evidence_source": "Owner chat authorization; direct main commit 4f76c396e22ceb61a4a59511bad37e94615436f6; pinned source snapshot and local CLI mock tests",
+        "uncertainty": "No live Claude inference in cloud; no measured laptop success or quota. Full suite baseline and candidate both 25/26 because age-keygen is absent."
       }
     }
   ]
