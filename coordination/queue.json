@@ -12386,7 +12386,7 @@
       "priority": 42,
       "title": "Implement fail-closed authorized inject against authorized service-scope labels",
       "kind": "code",
-      "status": "reviewing",
+      "status": "reviewed",
       "depends_on": [
         "F-044"
       ],
@@ -12483,7 +12483,129 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T00:29:34Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T00:28:26Z",
+            "heartbeat_at": "2026-12-25T00:29:34Z",
+            "base_sha": "3efd83164f15f6d80862a42581ecb352804c04ef"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-046-fail-closed-inject-8ed0",
+            "base_sha": "22243d764056fc317bc9c72f9031fb64240bd00c",
+            "head_sha": "6997b65474fec5bbba6a12261040c9740131fc02",
+            "changed_paths": [
+              "coordination/secrets/transport/F-046-ACCEPTANCE.md",
+              "coordination/secrets/transport/README.md",
+              "coordination/secrets/transport/inject.mjs",
+              "coordination/secrets/transport/self-test-f028.mjs",
+              "coordination/secrets/transport/self-test-f046.mjs"
+            ]
+          },
+          "summary": "Independent review approves F-046 fail-closed authorized inject. Candidate implements the reviewed F-044 gate on the authorized inject path only. --require-signature now also requires --scope-id naming a pinned authorized label with matching recipient_id and a non-synthetic-only purpose. Pending, synthetic-only, missing, mismatched, parse-error, and symlink labels fail closed before the child. Unsigned synthetic inject remains fixture-only. Published pending scope01 is unchanged and is not a service grant. F-015 and F-028 acceptance retained with a fixture authorized scope on the F-028 authorized path. Candidate self-tests and independent probes passed. node --test 26/26. Not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Diff is limited to allowed coordination/secrets/transport/ files. queue.json, recipient registry, published scope01, and Factory tests are unmodified. Candidate inject blob a438c59. origin/main inject remains 691abe19."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent baseline: pinned-base inject with --require-signature and no --scope-id still delivered a synthetic payload. Candidate rejected the same command before the child. Independent probes also rejected a published-like pending synthetic-only label, unknown status, missing purpose, parse error, missing label, symlink scope, path-traversal scope id, and scope-id without --require-signature. Pin load ignored worktree mutations. Untrusted signer with 0600 allowed-signers was rejected as Manifest signature rejected."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "F-028 self-test now supplies fixture authorized scope f028scope on authorized injects. Negative outcomes remain reject-before-child. Frozen F-028 acceptance file is unchanged."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Purpose gate rejects only synthetic-only; the authorized real-delivery purpose set is still not enumerated, matching the reviewed F-044 design. No authorized label is published. Candidate is not on main. Recipient trust not approved. Pending scope01 is not a service grant."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status 22243d7..6997b65",
+              "expected": "allowed transport paths only",
+              "observed": "A F-046-ACCEPTANCE.md; M README.md, inject.mjs, self-test-f028.mjs; A self-test-f046.mjs"
+            },
+            {
+              "command": "node coordination/secrets/transport/self-test-f046.mjs",
+              "expected": "15 pass",
+              "observed": "15 pass"
+            },
+            {
+              "command": "node coordination/secrets/transport/self-test-f028.mjs",
+              "expected": "19 pass",
+              "observed": "19 pass"
+            },
+            {
+              "command": "node coordination/secrets/transport/self-test-f015.mjs",
+              "expected": "15 pass",
+              "observed": "15 pass"
+            },
+            {
+              "command": "node coordination/secrets/transport/self-test.mjs",
+              "expected": "19 pass",
+              "observed": "19 pass"
+            },
+            {
+              "command": "independent synthetic inject probes against base and candidate",
+              "expected": "base authorized inject without scope succeeds; candidate fail-closed negatives and authorized roundtrip",
+              "observed": "19 of 19 independent probes passed"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "No authorized service-scope label is published on main.",
+            "No real sender enrollment or published envelope.",
+            "Gated promotion has not run."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No model inference ran. Cursor session counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 68236,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "independent F-046 fail-closed authorized inject review",
+            "evidence_source": "pinned candidate 6997b65, frozen F-046 acceptance, candidate self-tests, independent baseline/fail-closed probes, and node --test",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Does not promote F-046.",
+            "Does not treat pending scope01 as a service grant.",
+            "Does not approve recipient trust or authorize real secrets.",
+            "Unsigned synthetic inject remains fixture-only."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-25T00:24:27Z",
@@ -12526,15 +12648,13 @@
         {
           "date": "2026-12-25T00:28:26Z",
           "reason": "R-laptop-d1a93f6a claimed F-046 for independent review of candidate 6997b65474fec5bbba6a12261040c9740131fc02. No promotion. Pending scope not a service grant."
+        },
+        {
+          "date": "2026-12-25T00:29:34Z",
+          "reason": "R-laptop-d1a93f6a independently reviewed F-046 candidate 6997b65474fec5bbba6a12261040c9740131fc02. Verdict approve. Fail-closed authorized inject; pending scope not a service grant; no promotion."
         }
       ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T00:28:26Z",
-        "heartbeat_at": "2026-12-25T00:28:26Z",
-        "base_sha": "3efd83164f15f6d80862a42581ecb352804c04ef"
-      }
+      "claim": null
     },
     {
       "id": "F-047",
