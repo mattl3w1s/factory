@@ -15482,7 +15482,7 @@
       "priority": 47,
       "title": "Read-only remaining real-secret gates after reviewed F-052 signed scope binding",
       "kind": "report",
-      "status": "reviewing",
+      "status": "reviewed",
       "depends_on": [
         "F-053"
       ],
@@ -15566,7 +15566,101 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T01:08:42Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T01:08:21Z",
+            "heartbeat_at": "2026-12-25T01:08:42Z",
+            "base_sha": "b9a9475c3086072a6ab9e30624f65dd007c5db16"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-054-remaining-gates-8ed0",
+            "base_sha": "22a58eac46a8b5f5509fd5419bcad6269516b6aa",
+            "head_sha": "b73df7aad3b8d3556c537b75d8cdbca6edc565e8",
+            "changed_paths": [
+              "docs/agent-evidence/F-054.md"
+            ]
+          },
+          "summary": "Independent review approves the F-054 remaining real-secret gates report. Candidate adds only the allowed report. Pin 22a58ea F-052 is promotion_ready and the reviewed candidate is not an ancestor. Pin inject blob a438c59 is the F-046 schema-2 path. Reviewed F-052 inject blob 275c820 requires schema-3 binding and rejects caller scope substitution. Published scope01 remains pending and synthetic-only, not a service grant. Registry eb10a2d is verified, which is not a service grant. Envelopes absent. Authorized service scope remains open on that pin. node --test 26/26. Later origin/main contains completed F-052, but pending scope01 is still not a service grant. No promotion.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Pinned parent is 22a58eac46a8b5f5509fd5419bcad6269516b6aa. Diff is only docs/agent-evidence/F-054.md. Independent node --test: 26 pass, 0 fail."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Pin checks: F-046 and F-053 complete. F-052 promotion_ready. Reviewed F-052 candidate 455b99d is not an ancestor. Pin inject a438c59 requires schema 2 and caller --scope-id. Candidate-only files F-052-ACCEPTANCE.md and self-test-f052.mjs. Candidate inject 275c820. scope01 pending synthetic-only. Registry eb10a2d verified. Envelopes absent. No authorized label."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Report-only and pin-accurate. After this review, origin/main contains completed F-052 inject 275c820. That promotion still does not authorize pending scope01. Recipient possession proof was not re-run."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status 22a58ea..b73df7a",
+              "expected": "only docs/agent-evidence/F-054.md",
+              "observed": "A docs/agent-evidence/F-054.md"
+            },
+            {
+              "command": "inspect pin 22a58ea transport, F-052 ancestry, scopes, registry, envelopes",
+              "expected": "pin inject F-046; F-052 not on pin; pending scope not a grant",
+              "observed": "inject a438c59 schema 2; F-052 not ancestor; F-052 promotion_ready; scope01 pending synthetic-only; registry verified; envelopes absent"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "F-052 was not on the pin.",
+            "No authorized service-scope label.",
+            "No real sender enrollment.",
+            "No published envelope.",
+            "Recipient possession proof was not re-run."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No model inference ran. Cursor session counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 21291,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "independent F-054 remaining real-secret gates review",
+            "evidence_source": "pinned candidate report, pin 22a58ea queue and transport, reviewed F-052 SHA, published scope and registry metadata, and node --test",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed; published verified recipient status was not re-derived"
+          },
+          "limitations": [
+            "Report-only.",
+            "Does not treat pending scope01 as a service grant.",
+            "Does not approve recipient trust or enroll a sender."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-25T00:57:08Z",
@@ -15610,15 +15704,13 @@
         {
           "date": "2026-12-25T01:08:21Z",
           "reason": "R-laptop-d1a93f6a claimed F-054 for independent review of candidate b73df7aad3b8d3556c537b75d8cdbca6edc565e8. No promotion. Pending scope not a service grant."
+        },
+        {
+          "date": "2026-12-25T01:08:42Z",
+          "reason": "R-laptop-d1a93f6a independently reviewed F-054 candidate b73df7aad3b8d3556c537b75d8cdbca6edc565e8. Verdict approve. Report-only remaining real-secret gates; pending scope not a service grant; no promotion."
         }
       ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T01:08:21Z",
-        "heartbeat_at": "2026-12-25T01:08:21Z",
-        "base_sha": "b9a9475c3086072a6ab9e30624f65dd007c5db16"
-      }
+      "claim": null
     },
     {
       "id": "F-055",
