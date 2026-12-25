@@ -15,8 +15,9 @@ function eligible(queue, role, worker, host='unspecified') {
     .sort((a,b)=>rank.indexOf(a.status)-rank.indexOf(b.status)||a.priority-b.priority||a.id.localeCompare(b.id))[0];
 }
 function git(...args) {
-  const r=spawnSync('git',args,{encoding:'utf8'});
-  if(r.status!==0) throw Error('Git operation failed: '+args[0]);
+  // Default spawnSync maxBuffer is 1 MiB; origin/main queue.json is already larger.
+  const r=spawnSync('git',args,{encoding:'utf8',maxBuffer:16*1024*1024});
+  if(r.error||r.status!==0) throw Error('Git operation failed: '+args[0]);
   return r.stdout.trim();
 }
 function readQueue() {
