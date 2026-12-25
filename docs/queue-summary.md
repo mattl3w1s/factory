@@ -65,6 +65,17 @@ Unknown timestamps are omitted from latency. Invalid or out-of-order timestamps 
 10. Output omits raw prompts, commands, private paths, and raw usage explanations.
 11. Existing F-029 self-test checks still pass.
 
+## Related queue audit
+
+Promoted `docs/tools/queue-audit.mjs` is a separate read-only support tool. It audits a local queue JSON file and does not act on claims or produce a promotion decision. It does not change the completeness or delivery rules above.
+
+```sh
+node docs/tools/queue-audit.mjs --self-test
+node docs/tools/queue-audit.mjs --queue coordination/queue.json
+```
+
+See [docs/queue-audit.md](queue-audit.md).
+
 ## Out of scope
 
 Dashboard/`web/` changes, queue rewrites, runtime CLI, adapters, store, policy, and new dependencies.
