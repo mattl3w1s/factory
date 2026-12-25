@@ -52,6 +52,14 @@ See [self-hosting and autoresearch](docs/autoresearch.md). Use a stable referenc
 - [Execution assumptions and verification boundaries](docs/security.md)
 - [Autoresearch and self-hosting](docs/autoresearch.md)
 - [Agent instructions](AGENTS.md)
+- [Queue contract audit](docs/queue-audit.md)
+
+Promoted `docs/tools/queue-audit.mjs` is a read-only support tool. It audits a local queue JSON file and does not act on claims or produce a promotion decision.
+
+```sh
+node docs/tools/queue-audit.mjs --self-test
+node docs/tools/queue-audit.mjs --queue coordination/queue.json
+```
 
 ## Current status
 
