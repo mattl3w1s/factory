@@ -57097,16 +57097,109 @@
         "Matt reports the Docker daemon has started. On owner laptop only, use fresh pinned clean main and disposable generated F-135 fixture; record exact Factory revision, target base, manifest/config/suite pins, actual `docker info` and local `docker image inspect node:24.11.0-bookworm` result, immutable image ID and architecture. No pulls, image provisioning, billing, or model inference. If daemon or local image is unavailable, record exact sanitized blocker; do not claim Docker verification from host-only results.",
         "Run preserved paired-context-pilot self-test against existing image with pull never; record actual Docker behavioral baseline failure for the expected reason, correct pass and negative failures, separating host-only from container evidence. Do not modify fixture, tests, oracle, policy, runtime or launcher. Independently verify real F-146 launcher dry-run using pinned generated fixture and official plan-only wrapper; record sanitized readiness/route and Docker receipt, fail closed on missing pins/auth and unknowns. No native solver/real paired trials, extra Claude smoke, paid fallback or actual benchmark launch; actual dispatch remains separately gated. Use deterministic checks, record commands/results and unknown usage as null; independent R review required."
       ],
-      "status": "claimed",
-      "attempts": [],
+      "status": "submitted",
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T15:12:45Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T15:11:10Z",
+            "heartbeat_at": "2026-12-25T15:11:10Z",
+            "base_sha": "75ea18368ff38addfddb3161c396b3bf030df626"
+          },
+          "candidate": {
+            "branch": "claude/f-148-docker-pilot-8ed0",
+            "base_sha": "75ea18368ff38addfddb3161c396b3bf030df626",
+            "head_sha": "142f6e7efabefcc8548f4ea021ab48d84e00c35f",
+            "changed_paths": [
+              "docs/agent-evidence/F-148.md"
+            ]
+          },
+          "summary": "BLOCKED EVIDENCE: Docker verification not achieved. Daemon 24.0.6 (linux/aarch64) runs, but local image node:24.11.0-bookworm does not exist; image ID unknown; nothing pulled. Host-Node self-test and the F-146 dry run with the real plan-only wrapper passed and pins were recorded. To unblock, the owner provides or authorizes pulling the image, then C re-dispatches the Docker checks.",
+          "commands": [
+            {
+              "command": "docker info; docker image inspect node:24.11.0-bookworm; docker images node",
+              "expected": "daemon and local image; no pull",
+              "observed": "daemon exit 0, server 24.0.6 linux/aarch64; inspect exit 1 No such image; no local node images"
+            },
+            {
+              "command": "paired-context-pilot.mjs --out <empty-dir>, twice",
+              "expected": "identical manifests",
+              "observed": "identical; target base 59f51f6a88a733b0a15d31deacfe4d79fa7ceb96; manifest ae495447bd24b56b5850144c6cf80756c1d35e140fd73d612ca119172dda74fa"
+            },
+            {
+              "command": "paired-context-pilot.mjs --self-test",
+              "expected": "Docker oracle runs if image exists",
+              "observed": "exit 0, 8 passed, Docker missing; host-Node baseline fail, correct pass, defective fail"
+            },
+            {
+              "command": "verifyChecks on generated baseline, --pull never",
+              "expected": "behavioral baseline failure",
+              "observed": "passed=false for the WRONG reason: No such image; no error field; infrastructure failure, not baseline evidence"
+            },
+            {
+              "command": "paired-context-pilot-launch.mjs dry run with all pins",
+              "expected": "sanitized receipt",
+              "observed": "exit 0 ok, dry-run, not-authorized, first-party pro, Sonnet, shim route, Docker missing"
+            },
+            {
+              "command": "launcher refusal cases: 5 wrong pins, no manifest, --launch, plan-only unset, API auth, native trust, unauthenticated config",
+              "expected": "fail closed",
+              "observed": "all 11 exit 1 with specific errors"
+            },
+            {
+              "command": "launcher --self-test; claude-subscription.mjs --self-test; node --test",
+              "expected": "pass",
+              "observed": "14 passed; 12 passed; 26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Image ID and architecture unknown: image absent.",
+            "Docker baseline behavioral failure, correct pass and negative failures not obtained.",
+            "Extra-usage disablement not independently verified.",
+            "Remaining quota unknown.",
+            "Independent R review not yet done."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "This native Claude Code worker session used subscription inference; token counts, cost and quota were not exposed to the worker. Checks invoked no nested model inference. Unknown, not zero."
+          },
+          "elapsed_ms": 95000,
+          "retries": 0,
+          "intervention_count": 0,
+          "limitations": [
+            "Real pilot not run.",
+            "Launcher dry run returns ok=true with Docker missing and when caller pins are omitted.",
+            "verifyChecks reports a missing image only as passed=false plus output lines.",
+            "No protected or runtime path changed."
+          ],
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "harness": "Claude Code (Claude Agent SDK), headless",
+            "harness_version": "2.1.358 as reported by installed CLI",
+            "model": "claude-sonnet-5-6",
+            "provider": "Anthropic",
+            "model_version": null,
+            "routing": "native Claude Code backend, personal subscription",
+            "effort": null,
+            "contribution": "claim, owner-laptop Docker and dry-run checks, evidence report, candidate publication, submission",
+            "evidence_source": "observed local command output on owner laptop",
+            "uncertainty": "Extra-usage disablement operator-confirmed only; effort not independently established."
+          }
+        }
+      ],
       "reviews": [],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T15:11:10Z",
-        "heartbeat_at": "2026-12-25T15:11:10Z",
-        "base_sha": "75ea18368ff38addfddb3161c396b3bf030df626"
-      },
+      "claim": null,
       "history": [
         {
           "date": "2026-12-25T15:03:23Z",
