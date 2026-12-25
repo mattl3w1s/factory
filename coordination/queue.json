@@ -9696,7 +9696,7 @@
       "priority": 32,
       "title": "Add pending synthetic-only opaque service-scope label",
       "kind": "code",
-      "status": "promoting",
+      "status": "promoted",
       "depends_on": [
         "F-035"
       ],
@@ -9944,14 +9944,84 @@
             "evidence_source": "origin/main queue, pinned reviewed F-036/F-037 SHAs, independent laptop R reviews, and coordinator intended queue change; coordinator commit f6be20f was not fetchable",
             "uncertainty": "exact coordinator queue blob 58f2b05 was unavailable; reconstruction follows the coordinator intended status changes, refill titles, dependencies, and acceptance"
           }
+        },
+        {
+          "date": "2026-12-25T00:03:08Z",
+          "reason": "R-laptop-d1a93f6a promoted reviewed F-036 candidate 88fd7069e79d8650a95786d2638d25955aa87874 as e9033ca5784dd5e841276c7ebf4fe982a1e9a6fa. Integration from fresh main 350373a after a queue-only F-038 claim. Reviewed diff identical; scope remains pending synthetic-only; node --test 26/26. Queue record reconstructed after origin/main moved with F-038 submission. Pending scope not treated as a service grant. Recipient trust not approved.",
+          "integrated_sha": "e9033ca5784dd5e841276c7ebf4fe982a1e9a6fa"
         }
       ],
-      "claim": {
-        "role": "R",
+      "claim": null,
+      "promotion": {
+        "promoted_at": "2026-12-25T00:03:08Z",
         "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T00:02:15Z",
-        "heartbeat_at": "2026-12-25T00:02:15Z",
-        "base_sha": "898159790264dae020b22784640614ec65f3a4e5"
+        "role": "R",
+        "reviewed_head": "88fd7069e79d8650a95786d2638d25955aa87874",
+        "reviewed_base": "01c6c9dc1f5c6d0fba40933a8b5e43c71d680846",
+        "integration_base": "350373a715c9e54fbabfafd62618f45114a9e5d7",
+        "integrated_sha": "e9033ca5784dd5e841276c7ebf4fe982a1e9a6fa",
+        "paths": [
+          "coordination/secrets/scopes/README.md",
+          "coordination/secrets/scopes/scope01.json"
+        ],
+        "commands": [
+          {
+            "command": "cherry-pick reviewed F-036 commit onto 350373a",
+            "expected": "clean apply; reviewed paths and blobs match",
+            "observed": "e9033ca; two scopes files; blobs match candidate; diffs identical"
+          },
+          {
+            "command": "validate integrated scope01.json",
+            "expected": "status pending; purpose synthetic-only",
+            "observed": "pending; synthetic-only"
+          },
+          {
+            "command": "confirm registry blob and envelopes unchanged",
+            "expected": "no registry or envelope change",
+            "observed": "registry blob eb10a2d384f4b35af1423e8b639404344005a6d2; envelopes absent"
+          },
+          {
+            "command": "mise exec -- node --test on integration",
+            "expected": "preserved oracle",
+            "observed": "26 pass, 0 fail"
+          },
+          {
+            "command": "git push origin HEAD:main (non-force)",
+            "expected": "fast-forward",
+            "observed": "350373a..e9033ca"
+          }
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "subscription_coverage": null,
+          "explanation": "Cursor session counters were not exposed. Promotion used deterministic local checks. Unknown is null, not zero."
+        },
+        "elapsed_ms": 53311,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+          "harness": "Cursor Agent",
+          "harness_version": null,
+          "model": "Composer",
+          "provider": "Cursor",
+          "model_version": null,
+          "routing": "cursor-native-laptop",
+          "effort": null,
+          "contribution": "independent F-036 integration verification and non-force promotion",
+          "evidence_source": "fresh main integration worktree and pinned reviewed candidate",
+          "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+        },
+        "limitations": [
+          "Pending scope is not a service grant.",
+          "Recipient registry unchanged; recipient trust not approved.",
+          "No real secrets.",
+          "C must confirm integrated SHA before complete."
+        ]
       }
     },
     {
