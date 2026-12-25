@@ -13572,7 +13572,7 @@
         "Create concise actionable runbook in one new docs file: clone/mise, deterministic offline demo and tests, local dashboard startup, current queue summary command, separate I/R worktree dispatch, official Claude Sonnet plan-only preflight, Pi login readiness caveat and explicit stop/no paid fallback. Verify commands against current scripts; exercise safe offline commands only on existing authorized laptop tools, no live smoke or spending.",
         "Distinguish code on main from report-only findings, development promotion from Factory runtime verification, and actual usage completeness from billing. Include stale-claim recovery procedure requiring positively confirmed worker stop, clean worktree, exact queue CAS and no claim theft. Include actual secret gates (no real credentials or pending scope activation), link existing docs rather than duplicate them. No changes to runtime, web, queue or protected paths. Run baseline node --test; independent review."
       ],
-      "status": "reviewing",
+      "status": "reviewed",
       "attempts": [
         {
           "attempt": 1,
@@ -13850,6 +13850,99 @@
             "Does not treat pending scope01 as a service grant.",
             "No live inference or paid fallback."
           ]
+        },
+        {
+          "reviewed_at": "2026-12-25T00:55:08Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T00:54:47Z",
+            "heartbeat_at": "2026-12-25T00:55:08Z",
+            "base_sha": "4d9032577f7c580a80003510eca56b2d5ef6c7af"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cursor/f-050-queue-summary-command-8ed0",
+            "base_sha": "f1e47406a771224ccf390f2627962acf7ca7e7f9",
+            "head_sha": "c41b81c37af330c6977220c197d279fc19921fd2",
+            "changed_paths": [
+              "docs/operator-quickstart.md"
+            ]
+          },
+          "summary": "Independent review approves corrected F-050. Candidate adds only docs/operator-quickstart.md. Documented operator command remains node docs/tools/queue-summary.mjs --queue coordination/queue.json without --as-of. That command succeeded on current origin/main and on the corrected F-051 CLI 65ec5bfa731ced9d376602ba20c5c02c79923620, printing a completeness summary with no delivery object. Current main rejects --as-of as an unknown option. mise run test 26/26, demo verified, queue-summary 8 checks, poll 7 checks. Pending labels are not a service grant. Not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Diff vs attempt-2 base is only docs/operator-quickstart.md. The correction keeps the F-029 completeness invocation and states that --as-of is not required for that operator command."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent confirmation: current main completeness command exit 0 with no delivery object; current main --as-of exit 1 unknown option; corrected F-051 CLI without --as-of exit 0 with no delivery object; corrected F-051 CLI with --as-of includes delivery."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Docs-only. Corrected F-051 is not on main. No live smoke. Pending scope is not a service grant."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status f1e4740..c41b81c",
+              "expected": "only docs/operator-quickstart.md",
+              "observed": "A docs/operator-quickstart.md"
+            },
+            {
+              "command": "node docs/tools/queue-summary.mjs --queue coordination/queue.json on current main",
+              "expected": "F-029 completeness summary",
+              "observed": "exit 0; task_count present; no delivery object"
+            },
+            {
+              "command": "same F-050 command against corrected F-051 CLI 65ec5bf",
+              "expected": "completeness summary without --as-of",
+              "observed": "exit 0; no delivery object"
+            },
+            {
+              "command": "mise run test / demo / queue-summary --self-test / poll --self-test",
+              "expected": "offline checks",
+              "observed": "26 pass; demo verified; 8 checks; 7 checks"
+            }
+          ],
+          "missing_evidence": [
+            "No live model smoke."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No model inference ran. Cursor session counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 21538,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "independent corrected F-050 operator quickstart review",
+            "evidence_source": "pinned candidate runbook, current main queue-summary CLI, corrected F-051 CLI, and offline command results",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Docs-only; not promoted.",
+            "Does not treat pending scope01 as a service grant."
+          ]
         }
       ],
       "history": [
@@ -13963,15 +14056,13 @@
         {
           "date": "2026-12-25T00:54:47Z",
           "reason": "R-laptop-d1a93f6a claimed F-050 attempt 2 for independent review of candidate c41b81c37af330c6977220c197d279fc19921fd2. No promotion."
+        },
+        {
+          "date": "2026-12-25T00:55:08Z",
+          "reason": "R-laptop-d1a93f6a independently reviewed F-050 candidate c41b81c37af330c6977220c197d279fc19921fd2. Verdict approve. Corrected queue-summary command without --as-of works on current main and corrected F-051 CLI; no promotion."
         }
       ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T00:54:47Z",
-        "heartbeat_at": "2026-12-25T00:54:47Z",
-        "base_sha": "4d9032577f7c580a80003510eca56b2d5ef6c7af"
-      }
+      "claim": null
     },
     {
       "id": "F-051",
