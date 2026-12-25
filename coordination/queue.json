@@ -18180,7 +18180,7 @@
         "Bound output to safe task identifiers, counts and fixed diagnostic codes; never print raw traces, commands, prompts, secret fields or arbitrary untrusted strings. Use existing 1 MB queue as a read-only test input; report summary and limitations, not full content. Preserve existing queue-summary tool; avoid automatic gate or policy modifications.",
         "Freeze new task-specific synthetic checks before implementation, exercise duplicates, cycles, missing dep, inconsistent/duplicate claims, malformed fields, scope collisions, nonindependent review, missing promotion evidence, valid and stale claim, empty queue, sanitized output and no mutation. Run existing node --test. Document read-only use; independent R review required."
       ],
-      "status": "claimed",
+      "status": "submitted",
       "attempts": [
         {
           "attempt": 1,
@@ -18258,6 +18258,89 @@
             "effort": null,
             "contribution": "F-064 read-only queue contract audit",
             "evidence_source": "claim base 60d5f60, frozen synthetic checks, live queue audit, and node --test",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Local metadata only.",
+            "Not promoted."
+          ]
+        },
+        {
+          "attempt": 2,
+          "submitted_at": "2026-12-25T01:48:27Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T01:47:50Z",
+            "heartbeat_at": "2026-12-25T01:48:27Z",
+            "base_sha": "17cbfac9bf64309fd0abc7cf9061597ebb4e0d8d"
+          },
+          "candidate": {
+            "branch": "cursor/f-064-queue-audit-prefix-8ed0",
+            "base_sha": "17cbfac9bf64309fd0abc7cf9061597ebb4e0d8d",
+            "head_sha": "64d31d1c48b4c00617c2c2df04a131d3ec374f8b",
+            "changed_paths": [
+              "docs/tools/queue-audit.mjs",
+              "docs/queue-audit.md"
+            ]
+          },
+          "summary": "Corrected F-064 candidate scope so a changed path inside a directory-prefix allowed path is accepted. Path-prefix collisions still fail. Self-test 16/16. Live queue audit 0 errors.",
+          "commands": [
+            {
+              "command": "node docs/tools/queue-audit.mjs --self-test",
+              "expected": "prefix acceptance and remaining checks pass",
+              "observed": "16 checks passed"
+            },
+            {
+              "command": "submitted fixture allowed coordination/secrets/transport/ changed inject.mjs",
+              "expected": "no candidate_scope_mismatch",
+              "observed": "0 errors"
+            },
+            {
+              "command": "collision fixture web/ vs web/app.mjs",
+              "expected": "scope_collision remains",
+              "observed": "scope_collision still reported"
+            },
+            {
+              "command": "node docs/tools/queue-audit.mjs --queue <live-queue>",
+              "expected": "read-only audit of current >1MB queue",
+              "observed": "1097167 bytes; 66 tasks; 0 errors"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Candidate diffs were not inspected; audit is local metadata only.",
+            "Quota not measured."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No model inference ran. Cursor worker counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 37000,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-064 attempt 2 directory-prefix candidate scope correction",
+            "evidence_source": "claim base 17cbfac, review finding, corrected self-test, and live queue audit",
             "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
           },
           "limitations": [
@@ -18453,15 +18536,29 @@
             "evidence_source": "origin/main at 44c90913fbc6d3f66e333ce334a1554c981d2247, independent R verdicts, coordinator note c-return-f064-promote-f065-f066.md; coordinator commit d8c25d9b599866676e387cfa4b90a8c8437c0c0b was not fetchable",
             "uncertainty": "exact coordinator queue blob 5d6388d24739a34d27355e12201af0d33d01fdbd was unavailable; reconstruction follows the coordinator intended status changes"
           }
+        },
+        {
+          "date": "2026-12-25T01:48:27Z",
+          "reason": "Submit F-064 attempt 2. Directory-prefix allowed paths are accepted for candidate scope. Collisions still fail. F-002 left claimed. F-062 left blocked. No promotion.",
+          "reviewed_head": "64d31d1c48b4c00617c2c2df04a131d3ec374f8b",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-064 attempt 2 submission",
+            "evidence_source": "candidate 64d31d1c48b4c00617c2c2df04a131d3ec374f8b",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          }
         }
       ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T01:47:50Z",
-        "heartbeat_at": "2026-12-25T01:47:50Z",
-        "base_sha": "17cbfac9bf64309fd0abc7cf9061597ebb4e0d8d"
-      }
+      "claim": null
     },
     {
       "id": "F-065",
