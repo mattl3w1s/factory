@@ -57444,7 +57444,7 @@
         "Do not change docs/tools/context-relevance-deck.mjs, the frozen deck cases, src/graph.mjs, docs/context.md, tests or protected paths. Do not overlap claimed F-002 dashboard work. Do not reopen F-123 or F-124.",
         "Reproduce the documented current numbers with node docs/tools/context-relevance-deck.mjs --summary and --case exact-path on current origin/main. Run the deck self-test and node --test as baseline observation. Independent review required. Do not promote from I."
       ],
-      "status": "reviewing",
+      "status": "reviewed",
       "attempts": [
         {
           "attempt": 1,
@@ -57543,14 +57543,111 @@
           ]
         }
       ],
-      "reviews": [],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-25T15:32:04Z",
-        "heartbeat_at": "2026-12-25T15:32:04Z",
-        "base_sha": "1be56520638cf04e813e040a12e44c628d203647"
-      },
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-25T15:32:54Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-25T15:32:04Z",
+            "heartbeat_at": "2026-12-25T15:32:54Z",
+            "base_sha": "1be56520638cf04e813e040a12e44c628d203647"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "claude/f-149-deck-observations-8ed0",
+            "base_sha": "90547335036771b8e2a51a191f5654bc0c64b894",
+            "head_sha": "4a88ed559f060f12f9a40600b8148e2dc6cada3a",
+            "changed_paths": [
+              "docs/context-relevance-deck.md"
+            ]
+          },
+          "summary": "Independent review approves F-149. Candidate 4a88ed5 is based on claim base 9054733 and changes only docs/context-relevance-deck.md. The observed-results note names current graph blob 624d52b and states that F-147 did not change these deck metrics. Independent reproduction on current origin/main: graph@current macro recall 0.667 over 10 cases, macro precision 0.785 over 9 defined cases, 7 irrelevant files, 21 files selected; exact-path graph@current selects src/ingest/parseManifest.mjs and src/ingest/schemaRules.mjs with recall 1 and precision 1. Deck self-test 39/39. node --test 26/26. Claude plan-only inspection recommended approve. F-149 usage remains the partial snapshot; cost and quota remain null. Not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Diff versus claim base 90547335036771b8e2a51a191f5654bc0c64b894 changes only docs/context-relevance-deck.md. Candidate blob 64181361ba2d4066d1c0119e7c2dac6544f89f1d. Current main deck blob remains pre-candidate bd548a034e800acd643c50f899f21a0fbd88d596. Deck tool blob remains 82cf42d3c270496062dfe6158f02f76f28647cbb. Graph blob remains 624d52b07d0103521c525f00b99a6606c5103ce8. The candidate replaces stale blob 4eaa2348 and adds that F-147 did not change these deck metrics. Table, exact-path note, pinned labels, research-only intro, and limits are unchanged."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Independent --summary on current main and candidate: current graph blob 624d52b; graph@current macro recall 0.6666666666666666 over 10 cases, macro precision 0.7851851851851852 over 9 defined cases, 7 irrelevant files, 21 files selected, 947 bytes. --case exact-path graph@current materialized src/ingest/parseManifest.mjs and src/ingest/schemaRules.mjs with recall 1 and precision 1. research_only true, promotion_oracle false, model_calls 0."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Claude plan-only inspection read docs/context-relevance-deck.md only and did not run node commands. Review usage, cost, and quota were not exposed and remain null. This review does not promote F-149."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff 90547335036771b8e2a51a191f5654bc0c64b894..4a88ed559f060f12f9a40600b8148e2dc6cada3a",
+              "expected": "only docs/context-relevance-deck.md",
+              "observed": "M docs/context-relevance-deck.md; blob 6418136"
+            },
+            {
+              "command": "node docs/tools/context-relevance-deck.mjs --summary on current main and candidate",
+              "expected": "documented current graph blob and graph@current numbers",
+              "observed": "624d52b; recall 0.667 over 10; precision 0.785 over 9; 7 irrelevant; 21 selected"
+            },
+            {
+              "command": "node docs/tools/context-relevance-deck.mjs --case exact-path on current main and candidate",
+              "expected": "graph@current selects parseManifest and schemaRules with recall 1 and precision 1",
+              "observed": "matched on current main and candidate"
+            },
+            {
+              "command": "node docs/tools/context-relevance-deck.mjs --self-test",
+              "expected": "preserved self-test pass",
+              "observed": "39 checks passed on current main and candidate"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline",
+              "observed": "26 pass, 0 fail on current main and candidate"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... F-149 inspection",
+              "expected": "Claude inspects docs/context-relevance-deck.md without git network",
+              "observed": "Claude recommended approve after reading the candidate document; node commands were not run by Claude"
+            }
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Claude plan-only inspection used first-party claude.ai. Token usage, cost, and quota coverage were not exposed. F-149 attempt usage remains the recorded partial snapshot; cost and quota remain null. Unknown is null, not zero."
+          },
+          "elapsed_ms": null,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+            "harness_version": null,
+            "model": "sonnet",
+            "provider": "claude.ai",
+            "model_version": null,
+            "routing": "official Claude Code first-party subscription, plan-only",
+            "effort": null,
+            "contribution": "independent F-149 deck observation review",
+            "evidence_source": "pinned candidate 4a88ed5, independent deck summary and exact-path reproduction, Claude local inspection, and node --test",
+            "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+          },
+          "limitations": [
+            "Review only; F-149 is not promoted.",
+            "Does not merge the F-148 or F-137 reports.",
+            "Does not overlap claimed F-002 web work.",
+            "C must still authorize any later promotion."
+          ]
+        }
+      ],
+      "claim": null,
       "history": [
         {
           "date": "2026-12-25T15:21:30Z",
@@ -57646,6 +57743,26 @@
             "effort": null,
             "contribution": "F-149 independent review claim",
             "evidence_source": "fresh origin/main 1be56520638cf04e813e040a12e44c628d203647",
+            "uncertainty": null
+          }
+        },
+        {
+          "date": "2026-12-25T15:32:54Z",
+          "reason": "Independent review approves F-149 candidate 4a88ed559f060f12f9a40600b8148e2dc6cada3a. Not promoted. Leave F-150 promoted; C must confirm. Do not steal F-002. Do not merge the F-148 or F-137 reports.",
+          "reviewed_head": "4a88ed559f060f12f9a40600b8148e2dc6cada3a",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-149 independent review handoff",
+            "evidence_source": "fresh origin/main dbd79fdc83e9062c13518c6121fa8079ea47b1c3",
             "uncertainty": null
           }
         }
