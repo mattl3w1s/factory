@@ -26026,8 +26026,87 @@
         "Run node --test only as baseline observation.",
         "Record sanitized findings, missing evidence and provenance in the allowed report path only."
       ],
-      "status": "claimed",
-      "attempts": [],
+      "status": "submitted",
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T02:38:14Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T02:37:46Z",
+            "heartbeat_at": "2026-12-25T02:38:14Z",
+            "base_sha": "06b612a371e2b9895bbe62999ba3dd3233dfa663"
+          },
+          "candidate": {
+            "branch": "cursor/f-086-queue-audit-agree-8ed0",
+            "base_sha": "06b612a371e2b9895bbe62999ba3dd3233dfa663",
+            "head_sha": "bf34a9fe55597bc36230e949f5cbc5d3a258a17f",
+            "changed_paths": [
+              "docs/agent-evidence/F-086.md"
+            ]
+          },
+          "summary": "Pinned origin/main 06b612a after completed F-079. Promoted queue-audit docs and CLI still agree: documented self-test and live audit succeeded, and the live audit remained read-only. Diff limited to docs/agent-evidence/F-086.md.",
+          "commands": [
+            {
+              "command": "node docs/tools/queue-audit.mjs --self-test",
+              "expected": "documented self-test succeeds",
+              "observed": "16 checks passed"
+            },
+            {
+              "command": "node docs/tools/queue-audit.mjs --queue coordination/queue.json",
+              "expected": "read-only live audit",
+              "observed": "1454779 bytes; 0 errors; claim_action and promotion_decision null; queue hash unchanged"
+            },
+            {
+              "command": "node docs/tools/queue-audit.mjs --queue coordination/queue.json --as-of 2026-12-25T00:00:00Z",
+              "expected": "documented as-of audit remains read-only",
+              "observed": "0 errors; stale_heartbeat warning; queue hash unchanged"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Claude was not retried after the F-085 git-fetch permission block.",
+            "Quota not measured.",
+            "Audit tool does not inspect candidate diffs or live worker process state."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Cursor worker counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 120000,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+            "effort": null,
+            "contribution": "F-086 read-only queue-audit agreement report",
+            "evidence_source": "claim base 06b612a and documented queue-audit commands",
+            "uncertainty": "Claude was not invoked for F-086 after the earlier permission block"
+          },
+          "limitations": [
+            "Report only.",
+            "Not a promotion decision."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -26067,15 +26146,29 @@
             "evidence_source": "fresh origin/main 06b612a371e2b9895bbe62999ba3dd3233dfa663",
             "uncertainty": null
           }
+        },
+        {
+          "date": "2026-12-25T02:38:14Z",
+          "reason": "Submit F-086 at bf34a9fe55597bc36230e949f5cbc5d3a258a17f. Diff limited to docs/agent-evidence/F-086.md. Independent review required.",
+          "reviewed_head": "bf34a9fe55597bc36230e949f5cbc5d3a258a17f",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+            "effort": null,
+            "contribution": "F-086 submission after laptop report",
+            "evidence_source": "fresh origin/main fe554ad9a93d5c34b456e2d1b2f47fbd57e899bd",
+            "uncertainty": null
+          }
         }
       ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T02:37:46Z",
-        "heartbeat_at": "2026-12-25T02:37:46Z",
-        "base_sha": "06b612a371e2b9895bbe62999ba3dd3233dfa663"
-      }
+      "claim": null
     }
   ],
   "decisions": [
