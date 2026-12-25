@@ -14463,7 +14463,7 @@
       "priority": 46,
       "title": "Read-only remaining real-secret gates after completed F-046 fail-closed authorized inject",
       "kind": "report",
-      "status": "claimed",
+      "status": "submitted",
       "depends_on": [
         "F-046"
       ],
@@ -14476,7 +14476,76 @@
         "Run node --test only as baseline observation.",
         "Record sanitized findings, missing evidence and provenance in the allowed report path only."
       ],
-      "attempts": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T00:50:49Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T00:50:21Z",
+            "heartbeat_at": "2026-12-25T00:50:49Z",
+            "base_sha": "6e40d29b32e48c0a84a3b574cea3caf5e8d298a2"
+          },
+          "candidate": {
+            "branch": "cursor/f-053-remaining-gates-8ed0",
+            "base_sha": "6e40d29b32e48c0a84a3b574cea3caf5e8d298a2",
+            "head_sha": "b3683d39d484b91460fa70f794b7fcb8b2d0ca8b",
+            "changed_paths": [
+              "docs/agent-evidence/F-053.md"
+            ]
+          },
+          "summary": "Pinned origin/main and confirmed completed F-046 integration 19418d37c41ae8000eb474b2d8dce8dd2c853025 with transport blobs matching reviewed candidate 6997b65474fec5bbba6a12261040c9740131fc02. Remaining real-secret delivery is blocked on authorized service scope. Pending scope01 remains public metadata, not a grant. No secrets, registry, transport, or sender changes.",
+          "commands": [
+            {
+              "command": "git blob compare origin/main transport vs 6997b65474fec5bbba6a12261040c9740131fc02",
+              "expected": "all transport blobs match reviewed F-046 candidate",
+              "observed": "12/12 match; inject a438c59dc16a28a954d0a62376b856aea3128398"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "No authorized service-scope label.",
+            "No real sender enrollment or published envelope.",
+            "Recipient possession was not re-derived in this report."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No model inference ran. Cursor worker counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 28000,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-053 read-only remaining real-secret gates report after completed F-046",
+            "evidence_source": "pin 6e40d29, F-046 integration 19418d3, reviewed candidate 6997b65, and node --test",
+            "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+          },
+          "limitations": [
+            "Pending scope01 was not authorized or modified.",
+            "Report-only candidate is not promoted runtime code."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -14499,13 +14568,7 @@
           }
         }
       ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T00:50:21Z",
-        "heartbeat_at": "2026-12-25T00:50:21Z",
-        "base_sha": "6e40d29b32e48c0a84a3b574cea3caf5e8d298a2"
-      }
+      "claim": null
     }
   ],
   "decisions": [
