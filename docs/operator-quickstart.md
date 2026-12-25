@@ -41,14 +41,14 @@ Open `http://127.0.0.1:7310`. A server without `--repo` registers the isolated d
 
 ## Queue summary
 
-The operator command is the F-029 completeness invocation. It succeeds on current `origin/main` and remains the command that the corrected F-051 CLI must keep working without `--as-of`:
+The operator command is the F-029 completeness invocation. It succeeds on current `origin/main` without `--as-of`:
 
 ```sh
 node docs/tools/queue-summary.mjs --self-test
 node docs/tools/queue-summary.mjs --queue coordination/queue.json
 ```
 
-Do not require `--as-of` for that completeness command. Current `origin/main` rejects `--as-of` as an unknown option. Delivery metrics, when a later queue-summary CLI supports them, need an explicit UTC `--as-of` and are optional. They are not the operator command in this runbook. The utility is read-only. It prints a sanitized completeness summary. See [docs/queue-summary.md](queue-summary.md).
+Do not require `--as-of` for that completeness command. Current `origin/main` accepts `--as-of` for optional delivery metrics; those metrics are not the operator completeness command. Delivery metrics require an explicit UTC `--as-of`. The utility is read-only. It prints a sanitized completeness summary. See [docs/queue-summary.md](queue-summary.md).
 
 ## I/R dispatch
 
@@ -102,4 +102,4 @@ Real secret delivery still requires verified recipient metadata, independently v
 
 ## Safe checks used for this runbook
 
-On the claim pin, these offline commands succeeded: `mise run test` (26 pass), `mise run demo`, `node docs/tools/queue-summary.mjs --self-test` (8 checks), `node docs/tools/queue-summary.mjs --queue coordination/queue.json`, `node coordination/poll.mjs --self-test` (7 checks), and Claude plan-only `--check`. The documented queue-summary command does not pass `--as-of`. No live model smoke was run.
+On the claim pin, these offline commands succeeded: `mise run test` (26 pass), `mise run demo`, `node docs/tools/queue-summary.mjs --self-test` (8 F-029 checks and 11 delivery checks), `node docs/tools/queue-summary.mjs --queue coordination/queue.json`, `node coordination/poll.mjs --self-test` (7 checks), and Claude plan-only `--check`. The documented queue-summary command does not pass `--as-of`. Current `origin/main` accepts `--as-of` for optional delivery metrics. No live model smoke was run.
