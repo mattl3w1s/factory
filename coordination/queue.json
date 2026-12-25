@@ -55089,6 +55089,85 @@
           }
         }
       ]
+    },
+    {
+      "id": "F-146",
+      "title": "Prepare guarded local paired pilot launcher using the verified Claude subscription wrapper",
+      "priority": 2,
+      "kind": "code",
+      "allowed_paths": [
+        "docs/tools/paired-context-pilot-launch.mjs"
+      ],
+      "depends_on": [
+        "F-135",
+        "F-137",
+        "F-138",
+        "F-104"
+      ],
+      "acceptance": [
+        "Create standalone local, dry-run-by-default launcher/preflight for exactly the existing F-135 generated paired pilot, without changing the kernel, adapter, benchmark, wrapper, frozen fixture, oracle or tests. Verify clean pinned Factory and target revision, external manifest/config/suite SHA-256 pins, target and one-repeat minimal/focused suite contract (same Sonnet model, 25-turn adapter cap, timeout, no fallback), private output, current local Docker daemon/image ID when available (no pull/start/provision), and operator-confirmed plan-only setting plus sanitized official first-party wrapper preflight. Use explicit FACTORY_CLAUDE_BIN route to executable official coordination/claude-subscription.mjs (or a local no-extra-privileges exec shim when needed), not direct claude or API fallback; do not rewrite adapter/protected routing. Refuse missing prerequisite, unexpected override, dirty/mismatched pins or arbitrary suite. Record bounded sanitized readiness/route/receipt data, not credentials or raw paths or prompts.",
+        "No real inference, native pilot, billing or external provisioning in implementation/review; demonstrate existing CLI-to-wrapper invocation with synthetic fake/sentinel executable and synthetic auth status, safe environment routing, no native trust by default, exact args and refusal of invalid auth/override/fixture/missing Docker. If exposing a launch mode, require explicit later owner-authorized dispatch and fail closed by default (no automatic run). Handle process failure, timeout and unknown usage conservatively; never claim quota. Use independent no-inference fixture, preserved node --test and relevant pilot/report self-tests; Docker absence labeled; R review. Avoid repeating actual Claude smoke."
+      ],
+      "status": "ready",
+      "attempts": [],
+      "reviews": [],
+      "claim": null,
+      "history": [
+        {
+          "date": "2026-12-25T14:34:38Z",
+          "reason": "F-137 confirms unwrapped default runtime route and unavailable Docker. Existing adapter supports FACTORY_CLAUDE_BIN; prepare a dry-run guarded standalone route without altering protected adapter or spending inference.",
+          "agent_provenance": {
+            "role": "C",
+            "harness": "ChatGPT",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "connected GitHub coordinator",
+            "effort": null,
+            "contribution": "Independent integration reconciliation, exact submitted documentation diff inspection, and bounded evidence-driven pilot/graph dispatch",
+            "evidence_source": "Pinned main 6c7aa05b0e9ba9ab17ecee49b58521efa9410598 and fresh queue blob f490850c7469fc3943ce9bf35566b64520522ea9; exact F-133 and F-138–F-142 candidate/integration paths, blobs and ancestry; pinned F-137 report and approval; F-143/F-144 candidate/base/main blobs and diffs; current adapter/official wrapper, graph and context neighbors source",
+            "uncertainty": "C did not rerun worker tests, Docker, or model calls. F-137 report establishes missing Docker and explicit wrapper wiring, not native trial readiness. F-133 owner clearance is recorded by laptop handoff; C checked the integration and independent review. Actual quota and complete token usage unknown."
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-147",
+      "title": "Prevent indexed-import neighbor traversal from returning omitted non-node targets",
+      "priority": 4,
+      "kind": "code",
+      "allowed_paths": [
+        "src/graph.mjs"
+      ],
+      "depends_on": [
+        "F-102",
+        "F-119",
+        "F-133"
+      ],
+      "acceptance": [
+        "Current indexRepo builds the import resolution set from all tracked paths but omits missing, nonregular/symlink and >256000-byte paths from graph nodes; relative-import edges can target omitted nonnodes and neighbors can return a path that itself is unknown. Ensure emitted graph edges have both endpoints present in the eligible graph snapshot, while keeping first tracked-path resolution precedence (if the preferred target is omitted, do not silently substitute a lower-priority extension or index). This is a graph snapshot consistency fix, not access control. Native reads remain available; preserve eligible ordinary relative import edges, extension ordering, graph hint ranking and focus behavior, no core/test/oracle changes.",
+        "Use independent temporary Git fixtures: tracked missing file, oversized file, symlink, regular eligible target and exact omitted target with lower-priority eligible extension; show baseline dangling edges, candidate none, no false alternative resolution, ordinary graph/neighbor/focus unchanged, no broad context loss. Run original F-088 and F-126 deck unchanged, report any metric changes without inference/quality claims, node --test and independent R review. Do not edit the decks, protected tests or existing oracle, no model smoke."
+      ],
+      "status": "ready",
+      "attempts": [],
+      "reviews": [],
+      "claim": null,
+      "history": [
+        {
+          "date": "2026-12-25T14:34:38Z",
+          "reason": "C observed concrete index/neighbor snapshot inconsistency in current main; bounded deterministic graph fix independent of pilot and docs.",
+          "agent_provenance": {
+            "role": "C",
+            "harness": "ChatGPT",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "connected GitHub coordinator",
+            "effort": null,
+            "contribution": "Independent integration reconciliation, exact submitted documentation diff inspection, and bounded evidence-driven pilot/graph dispatch",
+            "evidence_source": "Pinned main 6c7aa05b0e9ba9ab17ecee49b58521efa9410598 and fresh queue blob f490850c7469fc3943ce9bf35566b64520522ea9; exact F-133 and F-138–F-142 candidate/integration paths, blobs and ancestry; pinned F-137 report and approval; F-143/F-144 candidate/base/main blobs and diffs; current adapter/official wrapper, graph and context neighbors source",
+            "uncertainty": "C did not rerun worker tests, Docker, or model calls. F-137 report establishes missing Docker and explicit wrapper wiring, not native trial readiness. F-133 owner clearance is recorded by laptop handoff; C checked the integration and independent review. Actual quota and complete token usage unknown."
+          }
+        }
+      ]
     }
   ],
   "decisions": [
@@ -56720,6 +56799,21 @@
         "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
         "evidence_source": "fresh origin/main at 42383fbd49f3a049a4888a1d99e7d7012d31b297, coordinator note c-complete-f142-refill-docs.md; did not reuse cloud commit f15abdc10d133beccd5448130b04ec7a94a856aa or previous unpublished commit 733dd3790c8ba762bb3f543c378dbf4597c3799b",
         "uncertainty": "exact coordinator queue blob 5d6e716179004c00bc28b909eebe36ac6e2a4225 was unavailable; titles and acceptance copied exactly from the full intended records"
+      }
+    },
+    {
+      "date": "2026-12-25T14:34:38Z",
+      "decision": "C independently confirms F-133 (owner-clearance record followed by exact reviewed integration c3d3583f0e4d2bc99ce2813f31167948f9210cfe), F-138 668ae2ae7f17a9347a1e4c280d4df86eefaf95cf (R 172/172), F-139 9a7311856d2be24cfea49bf26090694858eff8c3 (R 34/34), F-140 9134aee3730a1dbbed1ffb040b0a715a6fda7ade, F-141 f76456a02e02bd7399c4e508b853272c4fbff445, F-142 a1f5ffa862f8f6f6d8a27ca3d5ad66c421082c8e exact candidate/integration single-path blobs current on inspected main, R approvals distinct from I and baseline reported 26/26. F-137 independently reviewed report confirmed exact branch; Docker daemon unavailable and default native route bypasses plan-only wrapper; no real trial. Report not merged; keep future evidence sanitized. F-142 research-only deck now graph precision 0.785, recall 0.667, exact-path 2/2 relevant, no solver-quality or quota claim. F-143/F-144 exact submitted documentation scopes verified; released none (already moved); preserve other states and claims. F-146/F-147 ready as useful implementation work; do not add further mirrored docs, prioritize pilot/usage evidence. F-002 stale claim and F-062/F-123/F-124 blockers preserved. C performed no worker tests, promotions or provider calls.",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub coordinator",
+        "effort": null,
+        "contribution": "Independent integration reconciliation, exact submitted documentation diff inspection, and bounded evidence-driven pilot/graph dispatch",
+        "evidence_source": "Pinned main 6c7aa05b0e9ba9ab17ecee49b58521efa9410598 and fresh queue blob f490850c7469fc3943ce9bf35566b64520522ea9; exact F-133 and F-138–F-142 candidate/integration paths, blobs and ancestry; pinned F-137 report and approval; F-143/F-144 candidate/base/main blobs and diffs; current adapter/official wrapper, graph and context neighbors source",
+        "uncertainty": "C did not rerun worker tests, Docker, or model calls. F-137 report establishes missing Docker and explicit wrapper wiring, not native trial readiness. F-133 owner clearance is recorded by laptop handoff; C checked the integration and independent review. Actual quota and complete token usage unknown."
       }
     }
   ]
