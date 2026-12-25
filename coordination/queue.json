@@ -25211,8 +25211,81 @@
         "Run node --test only as baseline observation.",
         "Record sanitized findings, missing evidence and provenance in the allowed report path only."
       ],
-      "status": "claimed",
-      "attempts": [],
+      "status": "submitted",
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-25T02:34:06Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T02:33:39Z",
+            "heartbeat_at": "2026-12-25T02:34:06Z",
+            "base_sha": "f08b5c967cb0ca70c867314c6eb1cbbd8036471a"
+          },
+          "candidate": {
+            "branch": "cursor/f-084-task-packet-agree-8ed0",
+            "base_sha": "f08b5c967cb0ca70c867314c6eb1cbbd8036471a",
+            "head_sha": "08f3075b4920329d9489969132c42a961f583fe6",
+            "changed_paths": [
+              "docs/agent-evidence/F-084.md"
+            ]
+          },
+          "summary": "Pinned origin/main f08b5c9 after later queue growth. Promoted task-packet docs and CLI still agree: documented self-test and packet commands succeeded, and packet generation remained read-only. Diff limited to docs/agent-evidence/F-084.md.",
+          "commands": [
+            {
+              "command": "node docs/tools/task-packet.mjs --self-test",
+              "expected": "documented self-test succeeds",
+              "observed": "12 checks passed"
+            },
+            {
+              "command": "node docs/tools/task-packet.mjs --queue coordination/queue.json --id F-065 --role I",
+              "expected": "bounded read-only packet",
+              "observed": "2278 packet bytes vs 1413729 queue bytes; dispatch and promotion_decision null; queue hash unchanged"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline observation",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "Claude was not retried after the F-083 git-fetch permission block.",
+            "Quota not measured."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Cursor worker counters were not exposed. Unknown is null, not zero."
+          },
+          "elapsed_ms": 120000,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+            "effort": null,
+            "contribution": "F-084 read-only task-packet agreement report",
+            "evidence_source": "claim base f08b5c9 and documented task-packet commands",
+            "uncertainty": "Claude was not invoked for F-084 after the earlier permission block"
+          },
+          "limitations": [
+            "Report only.",
+            "Not a promotion decision."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -25252,15 +25325,29 @@
             "evidence_source": "fresh origin/main f08b5c967cb0ca70c867314c6eb1cbbd8036471a",
             "uncertainty": null
           }
+        },
+        {
+          "date": "2026-12-25T02:34:06Z",
+          "reason": "Submit F-084 at 08f3075b4920329d9489969132c42a961f583fe6. Diff limited to docs/agent-evidence/F-084.md. Independent review required.",
+          "reviewed_head": "08f3075b4920329d9489969132c42a961f583fe6",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+            "effort": null,
+            "contribution": "F-084 submission after laptop report",
+            "evidence_source": "fresh origin/main 69c14cfdb612af0a8656ce7ca44d0f62558602d3",
+            "uncertainty": null
+          }
         }
       ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T02:33:39Z",
-        "heartbeat_at": "2026-12-25T02:33:39Z",
-        "base_sha": "f08b5c967cb0ca70c867314c6eb1cbbd8036471a"
-      }
+      "claim": null
     }
   ],
   "decisions": [
