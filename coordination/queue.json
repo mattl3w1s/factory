@@ -49649,7 +49649,7 @@
         "Use synthetic cases for valid alias-only, canonical-only, both equal, both conflicting, absent, negative/fractional/nonfinite/string values and mixed categories; independent comparator confirms existing summary fields unchanged and records with aliases are visible without raw paths, IDs or explanations. Reproduce F-133 omission on pinned baseline and bounded diagnostic after; original self-test, node --test and independent R verification, no native model smoke/provider calls."
       ],
       "kind": "code",
-      "status": "reviewed",
+      "status": "promotion_ready",
       "attempts": [
         {
           "attempt": 1,
@@ -49938,6 +49938,26 @@
             "evidence_source": "fresh origin/main dbc3674c3c95018b2d375d09f7c23fd7cd9a42bc",
             "uncertainty": null
           }
+        },
+        {
+          "date": "2026-12-25T13:07:05Z",
+          "reason": "Authorize F-134 promotion_ready at c8037be107026c244974d920429d1c63598bef3d after independent review approval. Diff limited to docs/tools/queue-summary.mjs. Partial usage snapshot remains; cost and quota remain null. Leave F-136 ready. Leave F-135 ready. Leave F-133 blocked. R alone may integrate. C does not promote.",
+          "reviewed_head": "c8037be107026c244974d920429d1c63598bef3d",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+            "evidence_source": "fresh origin/main at c85e752f82404e372f6e512fd4dbfa43b4cc7c04, coordinator note c-authorize-f134-return-f136.md; did not reuse cloud commit f1222cd84b8a3a1e9a057072a5fcd487505f7feb",
+            "uncertainty": "exact coordinator queue blob ea9439b036a25826d74d1fb25dd9a81034574c2a was unavailable; reconstruction follows the coordinator records"
+          }
         }
       ]
     },
@@ -49996,7 +50016,7 @@
         "Keep the other F-088 self-test checks: local minimal recall 1, local focused recall greater than 0, nonlocal minimal recall 1, nonlocal graph recall 0.5 and expansion_needed 1, nonlocal minimal expansion_needed 0, nonempty local and nonlocal tools selections, nonlocal tools recall 1, and at least one incomplete initial coverage. Demonstrate that current main still fails the unchanged local notDeepEqual check when graph and tools select the same relevant local files, and that the revised assertion passes that case without accepting a graph selection that drops a relevant local file. Run the original F-088 self-test and node --test. Independent review required. Do not promote from I.",
         "Leave F-133 blocked until this fixture change is independently reviewed and integrated. Do not overlap claimed F-002 dashboard work, claimed F-134 queue-summary work, or ready F-135 paired-context-pilot work. Do not revive blocked F-123 or F-124."
       ],
-      "status": "submitted",
+      "status": "ready",
       "attempts": [
         {
           "attempt": 1,
@@ -50115,6 +50135,26 @@
             "contribution": "laptop queue-only publish of coordinator F-136 ready task; cloud commit fd23314d and stale commit 77eca9be not reused",
             "evidence_source": "fresh origin/main d1138d24082d75ec76c19136ef3816eb2188c299, coordinator note c-queue-f136-f088-local-selection.md",
             "uncertainty": null
+          }
+        },
+        {
+          "date": "2026-12-25T13:07:05Z",
+          "reason": "Return F-136 from submitted to ready. Candidate 770ccc0b98d007b2c67c65ff1a8b82d58642032a replaced assert.notDeepEqual(localTools.selected, localGraph.selected) with assert.equal(localGraph.relevant_file_recall, 1). Written acceptance authorizes changing the local comparison only so a graph result that selects the same relevant local files as tools can pass. Attempts preserved, including null usage with cost and quota null. Not released to review_ready. Acceptance was not revised. A later attempt can revise the same local assertion so matching relevant local lists pass, without substituting a different check.",
+          "reviewed_head": "770ccc0b98d007b2c67c65ff1a8b82d58642032a",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+            "evidence_source": "fresh origin/main at c85e752f82404e372f6e512fd4dbfa43b4cc7c04, coordinator note c-authorize-f134-return-f136.md; did not reuse cloud commit f1222cd84b8a3a1e9a057072a5fcd487505f7feb",
+            "uncertainty": "exact coordinator queue blob ea9439b036a25826d74d1fb25dd9a81034574c2a was unavailable; reconstruction follows the coordinator records"
           }
         }
       ]
