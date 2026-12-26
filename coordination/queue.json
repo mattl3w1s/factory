@@ -60170,7 +60170,7 @@
         "After reviewed F-156 design, implement the smallest standalone, non-protected bridge around existing src/cli.mjs run, not a second kernel or solver. Use one bounded public-safe JSON job descriptor with stable ID, registered local project alias, explicit pinned target commit, approved task prompt, allowed context, timeout, and explicit adapter; actual repo/config/data root resolved from private local registry, never arbitrary shell/path from queue. Refuse stale/mismatched refs, unregistered projects, malformed or duplicate IDs, unapproved adapter, unexpected execution context, missing approved local config, and invalid timeouts. Persist idempotent private job state/receipt; deterministic mock dispatch, no inference while idle. Allow only sanitized job ID/status/result category and verified patch digest/opaque locator in public receipt, not prompts for private projects, private paths, logs, credentials, or source. No dashboard, tunnel, new service, automatic commit/push of target patches, changes to protected runtime/config/tests/oracle or paid API fallback.",
         "Use official Claude Code with plan-only wrapper and Sonnet on actual owner laptop; cloud implementation tests use a synthetic local driver/mock, no paid calls. Keep explicit native trust, stop on errors/quota/failed checks, do not rerun ambiguous interrupted jobs. Validate input/negative cases and mock end-to-end receipt with original Factory verification where feasible; node --test and independent R review required. If F-156 identifies a smaller compliant design, C may adjust unclaimed scope before claim."
       ],
-      "status": "reviewing",
+      "status": "reviewed",
       "attempts": [
         {
           "attempt": 1,
@@ -60417,15 +60417,100 @@
             "evidence_source": "Actual pinned base/candidate detached worktrees; independently executed fixtures and pinned wrapper self-test",
             "uncertainty": "Owner Mac native execution and subscription unknown; session usage not exposed."
           }
+        },
+        {
+          "reviewed_at": "2026-12-26T14:48:08.442Z",
+          "role": "R",
+          "worker_id": "R-cloud-f157-corrected-1798296370545",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-cloud-f157-corrected-1798296370545",
+            "claimed_at": "2026-12-26T14:46:16.159Z",
+            "heartbeat_at": "2026-12-26T14:48:08.442Z",
+            "base_sha": "2d94f7159b7a837c8ad3faa7e95b496a0a980eb4"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cloud/f-157-registry-guard-2f20f72",
+            "base_sha": "2f20f72f1240c51f20254b58bbc5aea2e2f186e3",
+            "head_sha": "156e82a62f8c23ec8ddf15ea3c2513be36f567dd",
+            "changed_paths": [
+              "docs/tools/runtime-job-bridge.mjs",
+              "docs/runtime-job-bridge.md"
+            ]
+          },
+          "summary": "Exact corrected two-file candidate addresses independently reproduced registry-in-Factory finding: both canonical roots now reject registry/state within them; docs unchanged from prior reviewed candidate. Full preserved baseline 26/26 on each exact clean Git revision using pinned Node and real age/age-keygen, 19 independently constructed bridge cases and 12 wrapper self-tests passed. No material finding; C exact authorization and fresh integration checks still required. No live Claude or Docker/Mac claims.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Registry in Factory, target, or either symlinked parent rejected before job reservation; state directory inside Factory or target including canonical symlinked Factory parent refused. Outside both verified using actual synthetic Factory demo; digest matched private artifact and receipt. Prior material finding resolved."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Mock is synthetic demo only, not proof of real target behavior, provider route or actual subscription usage. Solver timeout is not end-to-end wall time. Native and Docker behavior untested here."
+            }
+          ],
+          "commands": [
+            {
+              "command": "Git verified TLS clone using existing trusted CA, detached exact base and candidate, git diff --name-status and --check; inspect prior corrected diff",
+              "expected": "Exact two allowed files, no protected changes; prior single guard correction and unchanged docs",
+              "observed": "Exact base 2f20f72f1240c51f20254b58bbc5aea2e2f186e3; candidate 156e82a62f8c23ec8ddf15ea3c2513be36f567dd; only docs/runtime-job-bridge.md and docs/tools/runtime-job-bridge.mjs added; whitespace clear. Prior candidate diff shows only canonical roots check change; docs unchanged. Bridge blob 6229801d9098ee2874de05b0cf24b74bcc02366f."
+            },
+            {
+              "command": "Pinned Node 24.11.0, age and age-keygen 1.4.0 node --test on both clean exact Git worktrees",
+              "expected": "All preserved tests pass",
+              "observed": "26/26 pass, 0 fail/skipped/cancelled on each; clean worktrees before/after."
+            },
+            {
+              "command": "Independent Python fixture executing candidate bridge via actual mock demo; canonical negative path cases",
+              "expected": "Outside-both positive, receipt/digest match, unchanged target; refuse both checkout registries including aliased parents, reject state inside checkout, duplicate/interrupted/unauthorized/expiry/config/target/adapter/native/timeout and cancellation behavior",
+              "observed": "19/19 cases passed including 4 registry path negatives and 3 state path negatives; all path negatives before job reservation. Outside-both patch digest matched actual private artifact, receipt matched stdout, and clean mock target and candidate afterward. No native provider invoked."
+            },
+            {
+              "command": "node coordination/claude-subscription.mjs --self-test",
+              "expected": "Preserved wrapper guard checks",
+              "observed": "12/12 passed."
+            }
+          ],
+          "missing_evidence": [
+            "Fresh exact integration after C's promotion authorization.",
+            "Actual owner laptop native runtime and Docker evidence remain out of scope."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Cloud session counters unavailable; deterministic checks invoked no live provider."
+          },
+          "elapsed_ms": 112283,
+          "retries": 1,
+          "interventions": 0,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-cloud-f157-corrected-1798296370545",
+            "session_id": "r157-corrected-independent",
+            "harness": "ChatGPT",
+            "harness_version": null,
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "model_version": null,
+            "routing": "connected GitHub, verified TLS Git checkout and independent cloud Linux Node/Python shell",
+            "effort": null,
+            "contribution": "Independent exact corrected-candidate review and executable scope, preserved baseline and synthetic regression checks",
+            "evidence_source": "Actual pinned clean Git worktrees 2f20f72f1240c51f20254b58bbc5aea2e2f186e3 and 156e82a62f8c23ec8ddf15ea3c2513be36f567dd; corrected blob 6229801d9098ee2874de05b0cf24b74bcc02366f; prior candidate 64da7813c11f705f8198d9673472aa295a0a071f diff; independent Python-generated synthetic fixture and actual test results",
+            "uncertainty": "No real owner-laptop native execution, Docker runtime, actual target patch or subscription data; cloud usage not exposed."
+          },
+          "limitations": [
+            "Cloud native node baseline, not Docker; no actual Mac/provider or credentials used."
+          ]
         }
       ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-cloud-f157-corrected-1798296370545",
-        "claimed_at": "2026-12-26T14:46:16.159Z",
-        "heartbeat_at": "2026-12-26T14:46:16.159Z",
-        "base_sha": "2d94f7159b7a837c8ad3faa7e95b496a0a980eb4"
-      },
+      "claim": null,
       "history": [
         {
           "date": "2026-12-25T18:58:55Z",
@@ -60573,6 +60658,26 @@
             "contribution": "Claim review",
             "evidence_source": "main 2d94f7159b7a837c8ad3faa7e95b496a0a980eb4, queue 99c401b77a6a4c3f505e21bb1effb3f3e3ff7910",
             "uncertainty": "Checks not yet executed."
+          }
+        },
+        {
+          "date": "2026-12-26T14:48:08.442Z",
+          "reason": "Approve exact corrected F-157 candidate after independent regression and full preserved baseline; material registry guard finding resolved. Await C exact promotion authorization.",
+          "reviewed_head": "156e82a62f8c23ec8ddf15ea3c2513be36f567dd",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-cloud-f157-corrected-1798296370545",
+            "session_id": "r157-corrected-independent",
+            "harness": "ChatGPT",
+            "harness_version": null,
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "model_version": null,
+            "routing": "connected GitHub, verified TLS Git checkout and independent cloud Linux Node/Python shell",
+            "effort": null,
+            "contribution": "Independent exact corrected-candidate review and executable scope, preserved baseline and synthetic regression checks",
+            "evidence_source": "Actual pinned clean Git worktrees 2f20f72f1240c51f20254b58bbc5aea2e2f186e3 and 156e82a62f8c23ec8ddf15ea3c2513be36f567dd; corrected blob 6229801d9098ee2874de05b0cf24b74bcc02366f; prior candidate 64da7813c11f705f8198d9673472aa295a0a071f diff; independent Python-generated synthetic fixture and actual test results",
+            "uncertainty": "No real owner-laptop native execution, Docker runtime, actual target patch or subscription data; cloud usage not exposed."
           }
         }
       ]
