@@ -62327,15 +62327,84 @@
         "F-157 bridge keeps private receipt and leaves GitHub publication separate. Implement minimal read-only offline validator/projection consuming a bounded local terminal receipt and explicit public-approved job ID and artifact-publication flag. Enforce known status/category pairs, exact ID, strict fields, digest and opaque artifact locator (omit digest/locator when not explicitly approved public); refuse unexpected/raw fields, paths, logs, prompts, invalid status, invalid ID, unknown digest, malformed or interrupted receipt without leaking input. Idempotent deterministic output for retry publication; incomplete/interrupted remains unknown or rejected, not verified. Never read actual private artifact, report inferred usage or change state/push to GitHub. No native inference, credentials, protected changes, new services or actual public receipt; preserve bridge and verifier.",
         "Synthetic positive/negative deterministic fixtures for terminal success/failure/cancel, incomplete, unknown, extra secret-shaped field, malformed digest/locator, ID mismatch, replay and public publication denied. Full baseline node --test. Independent R review."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-cloud-f163-1798299123103",
-        "claimed_at": "2026-12-26T15:32:04.601Z",
-        "heartbeat_at": "2026-12-26T15:32:04.601Z",
-        "base_sha": "7f4632dee9a647ea7bef0e3861d97fa4e4ce8b8c"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-26T20:32:53.650Z",
+          "worker_id": "I-cloud-f163-1798299123103",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-cloud-f163-1798299123103",
+            "claimed_at": "2026-12-26T15:32:04.601Z",
+            "heartbeat_at": "2026-12-26T20:32:53.650Z",
+            "base_sha": "7f4632dee9a647ea7bef0e3861d97fa4e4ce8b8c"
+          },
+          "candidate": {
+            "branch": "cloud/f-163-public-receipt-1798299123103",
+            "base_sha": "7f4632dee9a647ea7bef0e3861d97fa4e4ce8b8c",
+            "head_sha": "4a8d1c73e24d7017981bc5426de75de3aeb9d4db",
+            "changed_paths": [
+              "docs/tools/runtime-receipt-public.mjs"
+            ]
+          },
+          "summary": "Adds offline read-only bridge receipt projection: exact approved lower-case job ID, explicit boolean artifact authorization, known terminal status/category pairs, bounded UTF-8 JSON and unique/strict fields, lowercase nonplaceholder digest and exact opaque locator. Status-only output omits artifact and digest; malformed, incomplete, interrupted, unapproved or extra fields fail closed without echo. No reading actual artifact, network or state mutations.",
+          "commands": [
+            {
+              "command": "Verified TLS Git clone, detached exact claim base, pinned node/age versions; node --test on clean base and committed candidate",
+              "expected": "Unmodified preserved suite passes each exact tree",
+              "observed": "Node v24.11.0, age and age-keygen v1.4.0, both base/candidate 26/26 passed with zero failures/skips/cancelled; clean Git before/after."
+            },
+            {
+              "command": "node --check docs/tools/runtime-receipt-public.mjs; node docs/tools/runtime-receipt-public.mjs --self-test",
+              "expected": "Deterministic synthetic terminal and invalid receipt checks, safe status-only output and CLI denial",
+              "observed": "Syntax passed; 42/42 fixture assertions including verified/mock, both failure categories, cancellation, replay, no artifact approval, extra fields, bad digest/locator/ID/status, invalid/duplicate/oversize JSON, invalid UTF-8, missing approval, symlink/directory refusal and sanitized CLI denial."
+            },
+            {
+              "command": "git diff --cached --check; GitHub scoped tree/blob creation, exact compare and remote file/parent/tree verification",
+              "expected": "Only allowed file and remote tree equals local tested tree",
+              "observed": "Whitespace clean; compare adds only docs/tools/runtime-receipt-public.mjs; remote tree and blob exact; parent matches claim base."
+            }
+          ],
+          "missing_evidence": [
+            "Independent R exact candidate review and fresh integration verification.",
+            "No actual owner laptop/runtime receipt or GitHub publication performed."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Cloud usage unavailable. Test commands used no native provider."
+          },
+          "elapsed_ms": null,
+          "retries": 0,
+          "interventions": 0,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-cloud-f163-1798299123103",
+            "session_id": "i163_receipt",
+            "harness": "ChatGPT",
+            "harness_version": null,
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "model_version": null,
+            "routing": "connected GitHub and verified TLS Linux cloud shell",
+            "effort": null,
+            "contribution": "Resumed original claim; implemented offline strict projection, deterministic fixture tests, pinned preserved baseline, exact scoped publication",
+            "evidence_source": "Actual detached Git base 7f4632dee9a647ea7bef0e3861d97fa4e4ce8b8c, local tested commit 4cc0bbe8fd80f24dccf9dc287bfb3d02f50f64d4 with tree 6c02708683415c094152979f3748640362e5762a; remote candidate 4a8d1c73e24d7017981bc5426de75de3aeb9d4db with identical tree and file blob d278b6e1179fb309b41e8aee541318460a03a839; Node 24.11.0 and age/keygen 1.4.0, real test processes.",
+            "uncertainty": "Cloud model usage and quota unavailable; no actual owner Mac, Docker, native provider or actual receipt publication."
+          },
+          "limitations": [
+            "Offline terminal projection only; does not reverify oracle or actual artifact, authorize a live runtime, or publish status.",
+            "Resume interval includes prior inactive period; active elapsed not measured."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -62353,6 +62422,26 @@
             "contribution": "Claim exact F-163 scope",
             "evidence_source": "main 7f4632dee9a647ea7bef0e3861d97fa4e4ce8b8c, queue 826295c23f1a040022ff8f09bb94685f6b164686",
             "uncertainty": "tests not yet run, cloud usage unknown"
+          }
+        },
+        {
+          "date": "2026-12-26T20:32:53.650Z",
+          "reason": "Submit exact F-163 candidate after preserved base/candidate suite and 42 synthetic checks; independent R still required.",
+          "reviewed_head": "4a8d1c73e24d7017981bc5426de75de3aeb9d4db",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-cloud-f163-1798299123103",
+            "session_id": "i163_receipt",
+            "harness": "ChatGPT",
+            "harness_version": null,
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "model_version": null,
+            "routing": "connected GitHub and verified TLS Linux cloud shell",
+            "effort": null,
+            "contribution": "Resumed original claim; implemented offline strict projection, deterministic fixture tests, pinned preserved baseline, exact scoped publication",
+            "evidence_source": "Actual detached Git base 7f4632dee9a647ea7bef0e3861d97fa4e4ce8b8c, local tested commit 4cc0bbe8fd80f24dccf9dc287bfb3d02f50f64d4 with tree 6c02708683415c094152979f3748640362e5762a; remote candidate 4a8d1c73e24d7017981bc5426de75de3aeb9d4db with identical tree and file blob d278b6e1179fb309b41e8aee541318460a03a839; Node 24.11.0 and age/keygen 1.4.0, real test processes.",
+            "uncertainty": "Cloud model usage and quota unavailable; no actual owner Mac, Docker, native provider or actual receipt publication."
           }
         }
       ]
