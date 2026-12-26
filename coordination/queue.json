@@ -59763,7 +59763,7 @@
       "title": "Add offline cloud reviewer prerequisite check for Factory baseline",
       "priority": 3,
       "kind": "code",
-      "status": "claimed",
+      "status": "submitted",
       "depends_on": [],
       "allowed_paths": [
         "docs/tools/reviewer-preflight.mjs"
@@ -59772,15 +59772,88 @@
         "Provide an optional read-only CLI that checks exact repository Node pin, Git, age and age-keygen presence and bounded version probes for ordinary cloud baseline verification. Report structured bounded statuses and distinct missing, mismatch and execution failures. This check is advisory, never evidence of passing the baseline, promotion, host liveness or quota. No environment dumps, absolute local paths, secrets, network, installs, provider calls or modifications to worker/baseline/oracle.",
         "Use synthetic injection or fixtures for all ready, wrong Node, absent age-keygen and failed probe plus actual environment observation if available. Preserve existing tests and report the full baseline result honestly. Keep this standalone and unwired. Independent R required."
       ],
-      "attempts": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-26T00:32:48.691Z",
+          "worker_id": "I-cloud-codex-f159-1798245055995",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-cloud-codex-f159-1798245055995",
+            "claimed_at": "2026-12-26T00:30:57.439Z",
+            "heartbeat_at": "2026-12-26T00:32:48.691Z",
+            "base_sha": "7ac48f18181f922f174af472d27b3c8866ab259e"
+          },
+          "candidate": {
+            "branch": "cloud/f-159-reviewer-preflight-003057",
+            "base_sha": "7ac48f18181f922f174af472d27b3c8866ab259e",
+            "head_sha": "406f1bc604f1c95cbcf46f7bc5ff2e00ad34fd4b",
+            "changed_paths": [
+              "docs/tools/reviewer-preflight.mjs"
+            ]
+          },
+          "summary": "Adds a read-only optional reviewer prerequisite CLI with bounded version probes, stable sanitized JSON and distinct readiness failures. It checks the repository Node pin, Git and both age tools without attempting the baseline or changing worker eligibility.",
+          "commands": [
+            {
+              "command": "node --check docs/tools/reviewer-preflight.mjs; synthetic node --input-type=module assertions against inspectPrerequisites and parseNodePin",
+              "expected": "Validate syntax, all ready, Node mismatch, missing age-keygen, timeout/nonzero, malformed and redacted output, invalid pins.",
+              "observed": "Syntax passed; 10 assertions passed."
+            },
+            {
+              "command": "node docs/tools/reviewer-preflight.mjs",
+              "expected": "Report actual cloud tool status without raw output or paths.",
+              "observed": "Exit 1 blocked; Node 24.24.0 mismatches pin 24.11.0; Git 2.56.1 ready; age and age-keygen missing."
+            },
+            {
+              "command": "node --test in baseline and candidate worktrees",
+              "expected": "Preserved tests pass if toolchain complete.",
+              "observed": "Both exit 1 with 25/26 pass; unchanged coordination/secrets/transport/self-test.mjs fails age-keygen. No skipped tests."
+            },
+            {
+              "command": "git diff --cached --check; GitHub compare pinned base..head and git hash-object",
+              "expected": "One allowed file and identical tested blob.",
+              "observed": "Clean scope; efbacb4407a9528ff140c5cb25f5171ea8acc4b1 matched."
+            }
+          ],
+          "missing_evidence": [
+            "Full baseline pass on pinned Node with age tools.",
+            "Independent R verification."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Cloud session telemetry and remaining allowance unavailable. No provider calls made by checks."
+          },
+          "elapsed_ms": 111252,
+          "retries": 0,
+          "interventions": 0,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-cloud-codex-f159-1798245055995",
+            "session_id": "I-cloud-codex-f159-1798245055995",
+            "harness": "Codex",
+            "harness_version": null,
+            "provider": "OpenAI",
+            "model": "GPT-6.2 Sol",
+            "model_version": null,
+            "routing": "cloud checkout and connected GitHub",
+            "effort": null,
+            "contribution": "Implement, test and publish standalone advisory CLI only",
+            "evidence_source": "Pinned clean Git base 7ac48f18181f922f174af472d27b3c8866ab259e; candidate 406f1bc604f1c95cbcf46f7bc5ff2e00ad34fd4b; local and GitHub blob efbacb4407a9528ff140c5cb25f5171ea8acc4b1; synthetic assertions and cloud Node test observations.",
+            "uncertainty": "No independent R review yet; this cloud host lacks age tools and the pinned Node, full preserved baseline remains blocked; no authoritative usage data."
+          },
+          "limitations": [
+            "Advisory tool only; no promotion, baseline claim, or laptop work."
+          ]
+        }
+      ],
       "reviews": [],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-cloud-codex-f159-1798245055995",
-        "claimed_at": "2026-12-26T00:30:57.439Z",
-        "heartbeat_at": "2026-12-26T00:30:57.439Z",
-        "base_sha": "7ac48f18181f922f174af472d27b3c8866ab259e"
-      },
+      "claim": null,
       "history": [
         {
           "date": "2026-12-26T00:30:33.672Z",
@@ -59811,6 +59884,25 @@
             "contribution": "Atomic implementation claim",
             "evidence_source": "Main 7ac48f18181f922f174af472d27b3c8866ab259e, queue blob 8216a599b8256d225b3ca4c08354eda66f0c12cf",
             "uncertainty": "Executable prerequisites not checked at claim."
+          }
+        },
+        {
+          "date": "2026-12-26T00:32:48.691Z",
+          "reason": "Publish scoped pinned F-159 candidate and hand off with actual offline and baseline results.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-cloud-codex-f159-1798245055995",
+            "session_id": "I-cloud-codex-f159-1798245055995",
+            "harness": "Codex",
+            "harness_version": null,
+            "provider": "OpenAI",
+            "model": "GPT-6.2 Sol",
+            "model_version": null,
+            "routing": "cloud checkout and connected GitHub",
+            "effort": null,
+            "contribution": "Implement, test and publish standalone advisory CLI only",
+            "evidence_source": "Pinned clean Git base 7ac48f18181f922f174af472d27b3c8866ab259e; candidate 406f1bc604f1c95cbcf46f7bc5ff2e00ad34fd4b; local and GitHub blob efbacb4407a9528ff140c5cb25f5171ea8acc4b1; synthetic assertions and cloud Node test observations.",
+            "uncertainty": "No independent R review yet; this cloud host lacks age tools and the pinned Node, full preserved baseline remains blocked; no authoritative usage data."
           }
         }
       ]
