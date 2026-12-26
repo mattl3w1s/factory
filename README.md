@@ -21,7 +21,7 @@ Without mise: use Node 24 and run `npm test`, `npm run demo`, `npm start`. No np
 
 ## Use real agents
 
-Pi is the default harness for all real tasks. Run `mise install`, then `mise exec -- pi` to configure authentication with `/login` and choose a model with `/model`. Use `mise run models` to list models. See [provider guide](docs/providers.md) for Cursor subscription bridges and optional direct CLI comparison adapters. Factory never extracts or stores subscription credentials.
+Pi is the preferred harness for providers with confirmed included subscription usage. Claude personal-plan workloads use official native Claude Code instead, with plan-only preflight and no paid API fallback. For Pi workloads, run `mise install`, then `mise exec -- pi` to configure authentication with `/login` and choose a model with `/model`. Use `mise run models` to list models. See [provider guide](docs/providers.md) for Cursor subscription bridges and optional direct CLI comparison adapters. Factory never extracts or stores subscription credentials.
 
 For a trusted repo with an approved `.factory/project.json` configuration:
 
@@ -31,7 +31,7 @@ FACTORY_TRUST_NATIVE=1 node src/cli.mjs serve --repo "$PWD"
 
 Select Pi (the default) in the dashboard and enter a provider/model ID or leave the model blank to use Pi's configured default. For Claude subscription workloads, select the official native Claude Code adapter with the [plan-only preflight wrapper](docs/providers.md#claude-plan-only-setup-owner-laptop); Pi remains preferred for providers with confirmed included plan usage. Cursor remains optional. Native clients run as your local account; the opt-in acknowledges that this is not security containment. The focus is productive engineering rather than hard sandboxing. Choose Minimal, Graph hints, Focused working set, or Context tools + focus. All allow the solver to explore the repository freely. Context tools are available through a shared CLI and optional Pi extension; no inference is used for retrieval. The Pi `factory_context` tool's `read` action accepts an optional `column` (1-based UTF-16 column) and returns a bounded window around that column on long lines. Related-test discovery (the `tests` action) reports `truncated: true` when its bounded import neighborhood is incomplete because the traversal cap was reached, or when the result list is clipped to the requested limit; the result distinguishes the two as `neighborhoodTruncated` and `limitTruncated`, and both can be true. Neither flags tests that lie beyond the requested depth, so `truncated: false` does not mean every relevant test was found. See [context and focus](docs/context.md) and [execution assumptions](docs/security.md).
 
-Factory pins the repository HEAD when it starts and uses independent local clones. Commit the baseline before starting. Dirty/untracked source files are not included. Changes are never automatically merged or pushed. Inspect the patch and apply manually from the intended base with `git apply --check /path/to/candidate.patch` then `git apply /path/to/candidate.patch`.
+Factory pins the repository HEAD when it starts and uses independent local clones. Commit the baseline before starting. Dirty/untracked source files are not included. Runtime candidates are never automatically merged or pushed. Inspect the patch and apply manually from the intended base with `git apply --check /path/to/candidate.patch` then `git apply /path/to/candidate.patch`.
 
 ## Self-improvement
 
@@ -54,6 +54,9 @@ See [self-hosting and autoresearch](docs/autoresearch.md). Use a stable referenc
 - [Autoresearch and self-hosting](docs/autoresearch.md)
 - [Agent instructions](AGENTS.md)
 - [Queue contract audit](docs/queue-audit.md)
+- [Unattended development workers on macOS](docs/unattended-laptop.md)
+- [One-shot runtime job bridge](docs/runtime-job-bridge.md)
+- [Cloud reviewer toolchain recovery (Linux x86_64)](docs/cloud-review-toolchain.md)
 
 Promoted `docs/tools/queue-audit.mjs` is a read-only support tool. It audits a local queue JSON file and does not act on claims or produce a promotion decision. An active claim with a missing or invalid `claimed_at` or `heartbeat_at` is reported as `invalid_claim_timestamp`, including calendar-impossible ISO timestamps such as `2026-02-30T00:00:00Z`, `2026-12-25T24:00:00Z`, and `2025-02-29T00:00:00Z`.
 
@@ -73,3 +76,5 @@ Choose **Projected workspace** in the dashboard to start a solver with a physica
 ## Asynchronous development of Factory
 
 See [coordination contract](coordination/README.md), [current dispatch queue](coordination/queue.json), [laptop worker launch instructions](coordination/WORKER.md), and [secret delivery](coordination/secrets/README.md). The owner-authorized external workflow uses independent review and verification before routine candidate promotion; this is distinct from Factory v0.1's runtime candidate admission and does not automatically promote protected verifier/policy changes. The poll launcher checks Git without inference when idle. Promoted `coordination/poll.mjs` can read `coordination/queue.json` when that file is larger than 1 MiB. Do not shrink the queue to make poll work. Promoted `coordination/poll.mjs` fails closed when an owned claim has a missing or invalid `claimed_at`, `heartbeat_at`, or `base_sha`, including calendar-impossible ISO timestamps such as `2026-02-30T00:00:00Z` and `2026-12-25T24:00:00Z`. Use separate clean laptop checkouts for I and R.
+
+The [one-shot runtime job bridge](docs/runtime-job-bridge.md) is separate from that development workflow: it invokes Factory’s existing CLI for one explicitly approved local recipe and returns a receipt; it does not poll GitHub, publish receipts, or promote patches. The built-in mock path is synthetically verified; actual native Claude bridge execution still requires the owner Mac, confirmed plan-only settings, official subscription preflight, and a live local runtime check. The unattended-worker and cloud reviewer runbooks above document setup and recovery procedures, not currently running workers or native readiness.
