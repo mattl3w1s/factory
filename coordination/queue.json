@@ -60050,7 +60050,7 @@
         "After reviewed F-156 design, implement the smallest standalone, non-protected bridge around existing src/cli.mjs run, not a second kernel or solver. Use one bounded public-safe JSON job descriptor with stable ID, registered local project alias, explicit pinned target commit, approved task prompt, allowed context, timeout, and explicit adapter; actual repo/config/data root resolved from private local registry, never arbitrary shell/path from queue. Refuse stale/mismatched refs, unregistered projects, malformed or duplicate IDs, unapproved adapter, unexpected execution context, missing approved local config, and invalid timeouts. Persist idempotent private job state/receipt; deterministic mock dispatch, no inference while idle. Allow only sanitized job ID/status/result category and verified patch digest/opaque locator in public receipt, not prompts for private projects, private paths, logs, credentials, or source. No dashboard, tunnel, new service, automatic commit/push of target patches, changes to protected runtime/config/tests/oracle or paid API fallback.",
         "Use official Claude Code with plan-only wrapper and Sonnet on actual owner laptop; cloud implementation tests use a synthetic local driver/mock, no paid calls. Keep explicit native trust, stop on errors/quota/failed checks, do not rerun ambiguous interrupted jobs. Validate input/negative cases and mock end-to-end receipt with original Factory verification where feasible; node --test and independent R review required. If F-156 identifies a smaller compliant design, C may adjust unclaimed scope before claim."
       ],
-      "status": "reviewing",
+      "status": "reviewed",
       "attempts": [
         {
           "attempt": 1,
@@ -60132,14 +60132,102 @@
           ]
         }
       ],
-      "reviews": [],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-cloud-codex-f157-fresh-1226",
-        "claimed_at": "2026-12-26T12:45:57.831Z",
-        "heartbeat_at": "2026-12-26T12:45:57.831Z",
-        "base_sha": "b7aa19b1c1c01fc7c9e88735485f89e3f2dd8def"
-      },
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-26T14:42:02.250Z",
+          "role": "R",
+          "worker_id": "R-cloud-codex-f157-fresh-1226",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-cloud-codex-f157-fresh-1226",
+            "claimed_at": "2026-12-26T12:45:57.831Z",
+            "heartbeat_at": "2026-12-26T14:42:02.250Z",
+            "base_sha": "b7aa19b1c1c01fc7c9e88735485f89e3f2dd8def"
+          },
+          "verdict": "changes_required",
+          "candidate": {
+            "branch": "cloud/f-157-runtime-bridge-203709186",
+            "base_sha": "b0a1f1003581df3559471b74a091e1c57c5618c6",
+            "head_sha": "64da7813c11f705f8198d9673472aa295a0a071f",
+            "changed_paths": [
+              "docs/tools/runtime-job-bridge.mjs",
+              "docs/runtime-job-bridge.md"
+            ]
+          },
+          "summary": "Exact two-file scoped candidate and unmodified baseline verified; independent mock bridge 17 cases, 12 wrapper self-tests and 26/26 test suite on both clean base and candidate passed. One reproducible private-registry path guard omission must be corrected: the bridge accepts a registry containing local-only recipe text in the public Factory checkout if registered target differs, contrary to documented private paths. No native Claude run or promotion.",
+          "findings": [
+            {
+              "severity": "material",
+              "material": true,
+              "detail": "docs/runtime-job-bridge.md requires registry outside Factory and target checkout. runtime-job-bridge.mjs guards state against both but registry only against target. Independent fixture put a mode-0600 synthetic registry inside Factory checkout (separate target), and bridge returned verified_mock_patch. Reject canonical registry path inside Factory as well, before execution; add independent regression for this case plus positive outside both. Synthetic fixture removed, candidate checkout clean."
+            },
+            {
+              "severity": "limitation",
+              "material": false,
+              "detail": "Descriptor timeout is solver-specific (ms conversion in CLI), not full wall time including cloning or checks. Mock is builtin demo only, not real target or native timeout proof. Document interpretation if useful. Actual owner Mac subscription, real target patch and plan-only route not run."
+            }
+          ],
+          "commands": [
+            {
+              "command": "Verified TLS pinned Git fetch; detached base and candidate worktrees; git diff --check and --name-status",
+              "expected": "Exact SHAs and only two allowed added files, clean checkouts",
+              "observed": "b0a1f1003581df3559471b74a091e1c57c5618c6 and 64da7813c11f705f8198d9673472aa295a0a071f; docs/runtime-job-bridge.md and docs/tools/runtime-job-bridge.mjs only; whitespace clear and clean worktrees."
+            },
+            {
+              "command": "Node 24.11.0 and age/age-keygen 1.4.0 node --test in both exact worktrees",
+              "expected": "Preserved 26 tests pass with actual dependencies",
+              "observed": "Base: 26 passed, 0 failed, 0 skipped; candidate: 26 passed, 0 failed, 0 skipped."
+            },
+            {
+              "command": "Independent synthetic Python harness invoking exact bridge CLI and original Factory mock demo",
+              "expected": "Mock verified receipt digest, private file modes, no target change; rejects duplicate/interrupted/digest/pin/config/context/timeout/adapter/expiry/id/dirty and handles cancellation",
+              "observed": "17/17 cases passed; patch digest matched actual artifact, receipt matched public-safe stdout, target unchanged; Linux native refused even with native trust/plan flags."
+            },
+            {
+              "command": "node coordination/claude-subscription.mjs --self-test and source inspection of CLI/adapters/kernel/wrapper",
+              "expected": "Official wrapper selects Sonnet and no fallback; route and requested solver timeout preserved",
+              "observed": "12/12 wrapper self-tests; source sets preflight plan flags, invokes private executable wrapper, routes Sonnet with 25 turns and passed timeout to kernel. Native invocation not attempted."
+            },
+            {
+              "command": "Independent negative probe: mock descriptor with distinct target and registry in Factory checkout",
+              "expected": "Refuse unsafe public-checkout private registry before target execution",
+              "observed": "Unexpectedly verified_mock_patch; material correction requested. Synthetic registry deleted; candidate git status clean."
+            }
+          ],
+          "missing_evidence": [
+            "Correction and regression for registry in Factory checkout.",
+            "Fresh integration tests after corrected reviewed candidate.",
+            "Actual owner-laptop native runtime and plan/quota evidence; not in cloud scope."
+          ],
+          "limitations": [
+            "No owner Mac, Docker behavior, paid inference, real credentials, provider usage or promotion. Mock demo is explicitly synthetic."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Cloud session counters unavailable; no model calls by test commands."
+          },
+          "elapsed_ms": 6964419,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-cloud-codex-f157-fresh-1226",
+            "harness": "ChatGPT",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "model_version": null,
+            "effort": null,
+            "routing": "connected GitHub, verified TLS Git clone/fetch and Linux Node/Python shell",
+            "contribution": "Independent exact-candidate scope, preserved tests, mock and negative review",
+            "evidence_source": "Actual pinned base/candidate detached worktrees; independently executed fixtures and pinned wrapper self-test",
+            "uncertainty": "Owner Mac native execution and subscription unknown; session usage not exposed."
+          }
+        }
+      ],
+      "claim": null,
       "history": [
         {
           "date": "2026-12-25T18:58:55Z",
