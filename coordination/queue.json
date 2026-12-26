@@ -62431,8 +62431,14 @@
         "F-157 bridge keeps private receipt and leaves GitHub publication separate. Implement minimal read-only offline validator/projection consuming a bounded local terminal receipt and explicit public-approved job ID and artifact-publication flag. Enforce known status/category pairs, exact ID, strict fields, digest and opaque artifact locator (omit digest/locator when not explicitly approved public); refuse unexpected/raw fields, paths, logs, prompts, invalid status, invalid ID, unknown digest, malformed or interrupted receipt without leaking input. Idempotent deterministic output for retry publication; incomplete/interrupted remains unknown or rejected, not verified. Never read actual private artifact, report inferred usage or change state/push to GitHub. No native inference, credentials, protected changes, new services or actual public receipt; preserve bridge and verifier.",
         "Synthetic positive/negative deterministic fixtures for terminal success/failure/cancel, incomplete, unknown, extra secret-shaped field, malformed digest/locator, ID mismatch, replay and public publication denied. Full baseline node --test. Independent R review."
       ],
-      "status": "review_ready",
-      "claim": null,
+      "status": "reviewing",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-cloud-f163-1798317232491",
+        "claimed_at": "2026-12-26T20:33:57.788Z",
+        "heartbeat_at": "2026-12-26T20:33:57.788Z",
+        "base_sha": "2e4d567c02fd5208ba14d4bfdc4d755e3dfd6648"
+      },
       "attempts": [
         {
           "attempt": 1,
@@ -62562,6 +62568,26 @@
             "contribution": "Reconcile exact F-163 candidate and release independent review",
             "evidence_source": "Compare 7f4632dee9a647ea7bef0e3861d97fa4e4ce8b8c...4a8d1c73e24d7017981bc5426de75de3aeb9d4db and I submission; fresh queue 280991b9dc26ee2d4922a9146630ca29a6e0a762",
             "uncertainty": "I reported complete baseline and synthetic checks; independent R must reproduce. No real receipt publication, native inference or usage evidence."
+          }
+        },
+        {
+          "date": "2026-12-26T20:33:57.788Z",
+          "reason": "Fresh independent R claims exact F-163 candidate for review.",
+          "reviewed_head": "4a8d1c73e24d7017981bc5426de75de3aeb9d4db",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-cloud-f163-1798317232491",
+            "session_id": "r163_fresh",
+            "harness": "ChatGPT",
+            "harness_version": null,
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "model_version": null,
+            "routing": "connected GitHub and cloud Linux",
+            "effort": null,
+            "contribution": "Atomic claim independent F-163 review pinned candidate",
+            "evidence_source": "main 2e4d567c02fd5208ba14d4bfdc4d755e3dfd6648, queue blob aa0b672a9f4fd6e0b3112222a6c06223add561c6",
+            "uncertainty": "Test results and cloud telemetry not yet observed."
           }
         }
       ]
