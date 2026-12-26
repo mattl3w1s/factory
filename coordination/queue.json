@@ -62280,14 +62280,8 @@
         "F-157 one-shot bridge intentionally does not poll or select remote inbox files; implement a small offline deterministic selector over an explicitly pinned clean local Factory Git tree and a designated public-safe runtime inbox (do not create/publish real jobs). Read bounded candidate descriptor blobs only from pinned tree; strict schema/version/ID/expiry, local private approval ID+exact SHA-256 digest, no arbitrary commands/paths/credentials or unapproved descriptors. Select at most one eligible immutable job with deterministic ordering; skip already reserved/completed IDs, fail closed on duplicate conflicting IDs and stale/malformed descriptors, no inference on idle. Return only bounded selection/status metadata and exact pin/digest, no private recipe, path or raw logs. No network, native execution, bridge modification, remote trust grants, automatic dispatch/promotion or new service; this is a local predispatch helper for existing operator workflow.",
         "Independent synthetic Git fixtures covering valid approved descriptor, stale/mismatched pin, unapproved, duplicate, expired, reserved, malformed, idle. No real jobs or live provider calls. Full baseline node --test; independent R review required."
       ],
-      "status": "promoting",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-cloud-f162-corrected-1798317814099",
-        "claimed_at": "2026-12-26T20:46:22.410Z",
-        "heartbeat_at": "2026-12-26T20:46:22.410Z",
-        "base_sha": "501f503ef66f06c2e0658a2f11b49de7cc5689c7"
-      },
+      "status": "promoted",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -62843,8 +62837,105 @@
             "evidence_source": "Fresh main 501f503ef66f06c2e0658a2f11b49de7cc5689c7, queue eada6180aa1aa98f8a706fe67d4399349f5f77af; exact candidate de91ce57c5cf4a2cc830b2c3f1a91b3c85a1c933",
             "uncertainty": "Fresh integration pending; cloud usage unknown."
           }
+        },
+        {
+          "date": "2026-12-26T20:47:31.407Z",
+          "reason": "Independent R promoted exact authorized F-162 after fresh full baseline and independent task checks; non-force expected-SHA update confirmed tested tree and exact reviewed sole blob. Await C final confirmation.",
+          "reviewed_head": "de91ce57c5cf4a2cc830b2c3f1a91b3c85a1c933",
+          "integrated_sha": "e61ab22778faa84cecfe19f42deb498364e39992",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-cloud-f162-corrected-1798317814099",
+            "session_id": "r162_corrected",
+            "harness": "ChatGPT",
+            "harness_version": null,
+            "provider": "OpenAI",
+            "model": "GPT-6.2",
+            "model_version": null,
+            "routing": "connected GitHub non-force expected-ref update and independent Linux cloud Git checkout",
+            "effort": null,
+            "contribution": "Fresh independently verified exact authorized F-162 integration and evidence publication",
+            "evidence_source": "Exact fresh main f708ba54bcaf0f81c59ed50a88cf955ad3fe0bfe, reviewed de91ce57c5cf4a2cc830b2c3f1a91b3c85a1c933, tested local commit dbae23dfb8555e12de75478dba50121310600f66 tree 71a7ee7cb34ec951c89ec17d16a7889ed7cb0fbf, remote integrated e61ab22778faa84cecfe19f42deb498364e39992, identical sole blob f6651c75f917f22829df123067af474fe4b8f74d; remote parent and one-path delta confirmed; queue 01554559fdcdb569fda00ea67cd3d5b694bb7edf",
+            "uncertainty": "No owner Mac, Docker, live job or native provider. Cloud token/cost/remaining quota not exposed."
+          }
         }
-      ]
+      ],
+      "promotion": {
+        "promoted_at": "2026-12-26T20:47:31.407Z",
+        "role": "R",
+        "worker_id": "R-cloud-f162-corrected-1798317814099",
+        "claim": {
+          "role": "R",
+          "worker_id": "R-cloud-f162-corrected-1798317814099",
+          "claimed_at": "2026-12-26T20:46:22.410Z",
+          "heartbeat_at": "2026-12-26T20:47:31.407Z",
+          "base_sha": "501f503ef66f06c2e0658a2f11b49de7cc5689c7"
+        },
+        "candidate": {
+          "branch": "cloud/f-162-inbox-correction-1798317564",
+          "base_sha": "df9ea1e8940c00d2b6c21f5db2594a9e95c8acc9",
+          "head_sha": "de91ce57c5cf4a2cc830b2c3f1a91b3c85a1c933",
+          "changed_paths": [
+            "docs/tools/runtime-inbox-select.mjs"
+          ]
+        },
+        "reviewed_head_sha": "de91ce57c5cf4a2cc830b2c3f1a91b3c85a1c933",
+        "integration_base_sha": "f708ba54bcaf0f81c59ed50a88cf955ad3fe0bfe",
+        "integrated_sha": "e61ab22778faa84cecfe19f42deb498364e39992",
+        "integrated_commit_sha": "e61ab22778faa84cecfe19f42deb498364e39992",
+        "summary": "Fresh exact-main clean isolated integration of sole approved file via non-force expected SHA; actual full preserved 26/26 baseline and 29/29 independent synthetic fixture groups passed; remote integrated commit has identical tested tree and reviewed blob, correct parent and only allowed path. C confirmation pending.",
+        "commands": [
+          {
+            "command": "TLS clone latest main; fetch corrected branch; cherry-pick --no-commit exact reviewed SHA; git diff --cached --name-status/--check, git hash-object file; local integration commit; clean worktree verification",
+            "expected": "Fresh main and only exact approved selector delta; preserved oracle",
+            "observed": "Fresh main f708ba54bcaf0f81c59ed50a88cf955ad3fe0bfe; one added allowed file; clean diff; exact reviewed blob f6651c75f917f22829df123067af474fe4b8f74d; proposed local commit dbae23dfb8555e12de75478dba50121310600f66 tree 71a7ee7cb34ec951c89ec17d16a7889ed7cb0fbf."
+          },
+          {
+            "command": "Pinned Node 24.11.0 and age/keygen 1.4.0; node --test, node --check, rerun all independent temporary synthetic fixtures against exact integrated selector",
+            "expected": "Preserved 26/26 baseline and independent 29 fixture groups pass on exact candidate integration; clean before/after",
+            "observed": "26/26 passed with zero failures, skips or cancellations; syntax pass; 29/29 independent fixtures including duplicate approval cancellation/digest, escaped/nested keys, no external filter marker, gitlinks rejected, pinned digest/metadata and clean/dirty guards. Clean before/after."
+          },
+          {
+            "command": "Compare connected main to exact integration parent; create tree with existing reviewed blob; create commit with exact tested tree and parent; update_ref expected_sha, force:false; re-fetch main and commit",
+            "expected": "Normal fast-forward only, exact tree and sole path matches tested integration, current main unchanged at publication",
+            "observed": "Main e61ab22778faa84cecfe19f42deb498364e39992, parent f708ba54bcaf0f81c59ed50a88cf955ad3fe0bfe, tree 71a7ee7cb34ec951c89ec17d16a7889ed7cb0fbf, sole blob f6651c75f917f22829df123067af474fe4b8f74d; expected-SHA non-force update succeeded. Local tested commit and remote commit metadata differ, tree identical."
+          }
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "subscription_coverage": null,
+          "explanation": "Cloud telemetry not exposed; no provider calls in deterministic fixture tests."
+        },
+        "elapsed_ms": 68997,
+        "retries": 0,
+        "interventions": 0,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-cloud-f162-corrected-1798317814099",
+          "session_id": "r162_corrected",
+          "harness": "ChatGPT",
+          "harness_version": null,
+          "provider": "OpenAI",
+          "model": "GPT-6.2",
+          "model_version": null,
+          "routing": "connected GitHub non-force expected-ref update and independent Linux cloud Git checkout",
+          "effort": null,
+          "contribution": "Fresh independently verified exact authorized F-162 integration and evidence publication",
+          "evidence_source": "Exact fresh main f708ba54bcaf0f81c59ed50a88cf955ad3fe0bfe, reviewed de91ce57c5cf4a2cc830b2c3f1a91b3c85a1c933, tested local commit dbae23dfb8555e12de75478dba50121310600f66 tree 71a7ee7cb34ec951c89ec17d16a7889ed7cb0fbf, remote integrated e61ab22778faa84cecfe19f42deb498364e39992, identical sole blob f6651c75f917f22829df123067af474fe4b8f74d; remote parent and one-path delta confirmed; queue 01554559fdcdb569fda00ea67cd3d5b694bb7edf",
+          "uncertainty": "No owner Mac, Docker, live job or native provider. Cloud token/cost/remaining quota not exposed."
+        },
+        "missing_evidence": [
+          "C final remote confirmation.",
+          "No real approved inbox, actual native dispatch, owner Mac or Docker evidence."
+        ],
+        "limitations": [
+          "Offline synthetic Linux integration only; no actual job execution, publication or credentials."
+        ]
+      }
     },
     {
       "id": "F-163",
