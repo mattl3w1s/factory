@@ -59763,7 +59763,7 @@
       "title": "Add offline cloud reviewer prerequisite check for Factory baseline",
       "priority": 3,
       "kind": "code",
-      "status": "reviewing",
+      "status": "reviewed",
       "depends_on": [],
       "allowed_paths": [
         "docs/tools/reviewer-preflight.mjs"
@@ -59852,14 +59852,92 @@
           ]
         }
       ],
-      "reviews": [],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-cloud-codex-f159-0034",
-        "claimed_at": "2026-12-26T00:33:30.723Z",
-        "heartbeat_at": "2026-12-26T00:33:30.723Z",
-        "base_sha": "69cc2c3d48abf6ea5d3b3bfc7c1ec85b150d20d9"
-      },
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-26T00:34:52.732Z",
+          "role": "R",
+          "worker_id": "R-cloud-codex-f159-0034",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-cloud-codex-f159-0034",
+            "claimed_at": "2026-12-26T00:33:30.723Z",
+            "heartbeat_at": "2026-12-26T00:33:30.723Z",
+            "base_sha": "69cc2c3d48abf6ea5d3b3bfc7c1ec85b150d20d9"
+          },
+          "verdict": "block",
+          "candidate": {
+            "branch": "cloud/f-159-reviewer-preflight-003057",
+            "base_sha": "7ac48f18181f922f174af472d27b3c8866ab259e",
+            "head_sha": "406f1bc604f1c95cbcf46f7bc5ff2e00ad34fd4b",
+            "changed_paths": [
+              "docs/tools/reviewer-preflight.mjs"
+            ]
+          },
+          "summary": "Exact standalone scope verified. Eleven independent synthetic cases passed. Live CLI produced bounded advisory JSON and exit 1 for Node mismatch and missing age tooling. Both exact revisions passed 25/26 tests on cloud; missing age-keygen causes unchanged transport test failure. Hold promotion pending full preserved baseline.",
+          "findings": [
+            {
+              "severity": "blocker",
+              "material": true,
+              "detail": "The complete preserved baseline cannot run successfully on this cloud host: Node 24.11.0 is not the active Node version and age-keygen is absent. Only the unchanged transport test failed on both revisions."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Tool is standalone and unwired, and spawns only bounded Git and age version probes. Advisory exit/status and sanitized outputs matched the scoped contract."
+            }
+          ],
+          "commands": [
+            {
+              "command": "GitHub compare plus trusted-CA independent git clone, exact head blob hash and git diff --check",
+              "expected": "Only allowed tool path added and exact bytes verified",
+              "observed": "Only docs/tools/reviewer-preflight.mjs, blob efbacb4407a9528ff140c5cb25f5171ea8acc4b1, scope and whitespace checks passed."
+            },
+            {
+              "command": "Independent synthetic Node assertions importing exact candidate helper",
+              "expected": "Pin parsing, ready/mismatch/missing/failure states, bounded version-only output",
+              "observed": "11 cases passed."
+            },
+            {
+              "command": "node docs/tools/reviewer-preflight.mjs",
+              "expected": "Actual bounded advisory result and exit 1 on unsuitable cloud environment",
+              "observed": "Exit 1; Node 24.24.0 versus 24.11.0 pin, Git 2.56.1, age and age-keygen absent."
+            },
+            {
+              "command": "node --test on exact base and candidate worktrees",
+              "expected": "Record preserved baseline for both",
+              "observed": "Both exit 1: 25 pass, 1 fail, 0 skip. Unchanged transport self-test fails for missing age-keygen."
+            }
+          ],
+          "missing_evidence": [
+            "Full successful preserved baseline with required toolchain.",
+            "Fresh integration verification."
+          ],
+          "limitations": [
+            "No owner Mac, provider or promotion work."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Independent cloud review session counters unavailable; no external provider calls."
+          },
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-cloud-codex-f159-0034",
+            "harness": "ChatGPT",
+            "model": "GPT-6.2 Sol",
+            "provider": "OpenAI",
+            "routing": "connected GitHub and independent cloud shell",
+            "contribution": "Independent exact diff review, executable synthetic and real checks, and baseline reproduction.",
+            "evidence_source": "GitHub compare and independently cloned exact Git base/head using trusted CA; actual cloud process exit and output.",
+            "uncertainty": "Cloud Node 24.24.0 differs from repository pin, age binaries unavailable, no independent complete baseline or integration verification. Usage unknown."
+          }
+        }
+      ],
+      "claim": null,
       "history": [
         {
           "date": "2026-12-26T00:30:33.672Z",
@@ -59939,6 +60017,22 @@
             "routing": "cloud",
             "evidence_source": "GitHub main 69cc2c3d48abf6ea5d3b3bfc7c1ec85b150d20d9, queue blob de0ff5560bedcb82c82a62434e32b58292d75b0b",
             "uncertainty": "Review and executable checks pending."
+          }
+        },
+        {
+          "date": "2026-12-26T00:34:52.732Z",
+          "reason": "Independent cloud review reproduced task behavior; block pending a successful preserved baseline on an eligible host.",
+          "reviewed_head": "406f1bc604f1c95cbcf46f7bc5ff2e00ad34fd4b",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-cloud-codex-f159-0034",
+            "harness": "ChatGPT",
+            "model": "GPT-6.2 Sol",
+            "provider": "OpenAI",
+            "routing": "connected GitHub and independent cloud shell",
+            "contribution": "Independent exact diff review, executable synthetic and real checks, and baseline reproduction.",
+            "evidence_source": "GitHub compare and independently cloned exact Git base/head using trusted CA; actual cloud process exit and output.",
+            "uncertainty": "Cloud Node 24.24.0 differs from repository pin, age binaries unavailable, no independent complete baseline or integration verification. Usage unknown."
           }
         }
       ]
