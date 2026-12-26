@@ -154,6 +154,29 @@ function gate(control, treatment) {
     : { decision: 'not_retained', reasons: ['treatment_total_not_lower'] };
 }
 
+// Reported retention arithmetic is not independently verified pilot evidence. Even a
+// caller-supplied matching manifest digest binds bytes, not the actual execution.
+function evidenceEligibility(manifestPinned, factoryDirty) {
+  return {
+    status: 'diagnostic_only',
+    independentlyVerified: false,
+    repeatAuthorized: false,
+    promotionAuthorized: false,
+    manifestPinMatched: manifestPinned ? true : null,
+    oracleExecutionObserved: null,
+    reasons: [
+      ...(!manifestPinned ? ['external_manifest_pin_missing'] : []),
+      ...(factoryDirty ? ['factory_declared_dirty'] : []),
+      'actual_adapter_unobserved',
+      'actual_model_unobserved',
+      'actual_route_unobserved',
+      'actual_factory_revision_unobserved',
+      'oracle_execution_unobserved',
+      'report_not_authenticated'
+    ]
+  };
+}
+
 export function summarize(paths) {
   const manifest = read(paths.manifest, 'manifest');
   const manifestSha256 = sha256(manifest.bytes);
@@ -184,11 +207,12 @@ export function summarize(paths) {
       requestedBySuite: { adapter, model },
       declaredByManifest: { factoryRevision: manifest.data.factory.commit, factoryDirty: manifest.data.factory.dirty }
     },
+    evidenceEligibility: evidenceEligibility(paths.manifestSha256 !== undefined, manifest.data.factory.dirty),
     variants: rows,
     retention: { control: CONTROL, treatment: TREATMENT, ...gate(...rows) },
     remainingQuota: null,
     limitations: [
-      'One repeat in a fixed order: no savings, efficiency or quota claim. A repeat candidate only warrants more trials.',
+      'One repeat in a fixed order: no savings, efficiency or quota claim. A repeat candidate is diagnostic only and does not authorize more trials.',
       'Context bytes are descriptive: native client file reads are not observed and the treatment prompt is longer by construction.',
       'Verified status is as reported; this tool does not rerun checks or authenticate the report.'
     ]
@@ -334,6 +358,49 @@ async function selfTest() {
     const pinned = cli({ report: file(good()), 'manifest-sha256': sha256(original.manifest) });
     assert.equal(pinned.json.pins.manifestPinned, true);
     results.push('manifest pin accepted');
+
+    // Evidence eligibility is separate from arithmetic and fails closed even with matching bytes.
+    const assertDiagnostic = (json, pinMatched, dirty) => {
+      assert.deepEqual(json.evidenceEligibility, {
+        status: 'diagnostic_only',
+        independentlyVerified: false,
+        repeatAuthorized: false,
+        promotionAuthorized: false,
+        manifestPinMatched: pinMatched,
+        oracleExecutionObserved: null,
+        reasons: [
+          ...(pinMatched === null ? ['external_manifest_pin_missing'] : []),
+          ...(dirty ? ['factory_declared_dirty'] : []),
+          'actual_adapter_unobserved', 'actual_model_unobserved', 'actual_route_unobserved',
+          'actual_factory_revision_unobserved', 'oracle_execution_unobserved', 'report_not_authenticated'
+        ]
+      });
+      assert.deepEqual(json.provenance.observedInReport, { adapter: null, model: null, route: null, factoryRevision: null });
+    };
+    const missingPin = cli({ report: file(good()) });
+    assert.equal(missingPin.json.retention.decision, 'repeat_candidate');
+    assertDiagnostic(missingPin.json, null, JSON.parse(original.manifest).factory.dirty);
+    results.push('lower treatment without external pin is diagnostic only');
+    const dirtyManifest = manifestWith(m => { m.factory.dirty = true; });
+    const dirty = cli({ report: file(good()), ...dirtyManifest, 'manifest-sha256': sha256(readFileSync(dirtyManifest.manifest)) });
+    assert.equal(dirty.json.retention.decision, 'repeat_candidate');
+    assertDiagnostic(dirty.json, true, true);
+    results.push('dirty declaration with matching external pin is diagnostic only');
+    const cleanManifest = manifestWith(m => { m.factory.dirty = false; });
+    const clean = cli({ report: file(good()), ...cleanManifest, 'manifest-sha256': sha256(readFileSync(cleanManifest.manifest)) });
+    assert.equal(clean.json.retention.decision, 'repeat_candidate');
+    assertDiagnostic(clean.json, true, false);
+    results.push('clean declaration with matching pin still has unobserved execution');
+    for (const report of [
+      both(tokens(100), tokens(50), 'verified', 'failed'),
+      both(tokens(100), { input: 1 }),
+      both(tokens(100), tokens(0, 0, 0, 0))
+    ]) {
+      const result = cli({ report: file(report) });
+      assert.equal(result.json.retention.decision, 'no_conclusion');
+      assertDiagnostic(result.json, null, JSON.parse(original.manifest).factory.dirty);
+    }
+    results.push('failed, partial and all-zero trials remain inconclusive and diagnostic');
 
     // A real report from the existing CLI with native trust off: no inference happens.
     const real = join(scratch, 'real-report.json');
