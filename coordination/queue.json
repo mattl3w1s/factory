@@ -62280,14 +62280,8 @@
         "F-157 one-shot bridge intentionally does not poll or select remote inbox files; implement a small offline deterministic selector over an explicitly pinned clean local Factory Git tree and a designated public-safe runtime inbox (do not create/publish real jobs). Read bounded candidate descriptor blobs only from pinned tree; strict schema/version/ID/expiry, local private approval ID+exact SHA-256 digest, no arbitrary commands/paths/credentials or unapproved descriptors. Select at most one eligible immutable job with deterministic ordering; skip already reserved/completed IDs, fail closed on duplicate conflicting IDs and stale/malformed descriptors, no inference on idle. Return only bounded selection/status metadata and exact pin/digest, no private recipe, path or raw logs. No network, native execution, bridge modification, remote trust grants, automatic dispatch/promotion or new service; this is a local predispatch helper for existing operator workflow.",
         "Independent synthetic Git fixtures covering valid approved descriptor, stale/mismatched pin, unapproved, duplicate, expired, reserved, malformed, idle. No real jobs or live provider calls. Full baseline node --test; independent R review required."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-cloud-f162-1798299125296",
-        "claimed_at": "2026-12-26T20:39:24.420Z",
-        "heartbeat_at": "2026-12-26T20:39:24.420Z",
-        "base_sha": "df9ea1e8940c00d2b6c21f5db2594a9e95c8acc9"
-      },
+      "status": "submitted",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -62361,6 +62355,80 @@
           "limitations": [
             "Offline advisory selection is not a reservation or authorization to execute; bridge must separately validate local project, recipe and native subscription.",
             "No actual inbox files created/published, no native or paid calls; fixtures transient."
+          ]
+        },
+        {
+          "attempt": 2,
+          "submitted_at": "2026-12-26T20:41:33.111Z",
+          "worker_id": "I-cloud-f162-1798299125296",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-cloud-f162-1798299125296",
+            "claimed_at": "2026-12-26T20:39:24.420Z",
+            "heartbeat_at": "2026-12-26T20:41:33.111Z",
+            "base_sha": "df9ea1e8940c00d2b6c21f5db2594a9e95c8acc9"
+          },
+          "candidate": {
+            "branch": "cloud/f-162-inbox-correction-1798317564",
+            "base_sha": "df9ea1e8940c00d2b6c21f5db2594a9e95c8acc9",
+            "head_sha": "de91ce57c5cf4a2cc830b2c3f1a91b3c85a1c933",
+            "changed_paths": [
+              "docs/tools/runtime-inbox-select.mjs"
+            ]
+          },
+          "summary": "Preserves prior one-file inbox selector and corrects both independent R findings: reject repeated decoded object member names at all registry object levels, including escaped ID/cancellation/digest keys; before calling Git status reject configured filter mechanisms by names-only lookup and reject gitlinks in pinned tree or index, retaining clean pinned HEAD and status checks. Operator must use a dedicated checkout without configured filters or submodules. Synthetic tests confirm prior arbitrary local marker command no longer runs and ambiguous approvals fail closed.",
+          "commands": [
+            {
+              "command": "Verified TLS Git fetch using existing environment CA, detach exact fresh base, pinned Node and age/keygen; node --test on base and locally committed corrected candidate",
+              "expected": "Preserved full baseline on actual clean Git revisions",
+              "observed": "Node 24.11.0 and age/keygen 1.4.0. Both base and corrected candidate 26/26 passed, zero failed/skipped/cancelled; clean checkout before/after."
+            },
+            {
+              "command": "node --check; prior synthetic Git fixture suite plus correction-specific adversarial cases",
+              "expected": "Prior 20 groups preserved; conflicting/escaped duplicate registry keys denied; external clean/process marker does not run; pinned/staged submodules refused; normal clean/dirty behavior preserved",
+              "observed": "29/29 groups passed: prior 20 plus duplicate cancellation, escaped duplicate IDs and cancellation keys, conflicting digest, duplicate nested key, clean/process marker absent, staged and pinned gitlink refusal. No actual jobs or provider calls."
+            },
+            {
+              "command": "git diff --no-index prior candidate and corrected helper; git diff --cached --check; exact GitHub compare base...head and tree/blob verification",
+              "expected": "Only bounded correction relative to previous selector and allowed file in fresh candidate; tested tree/blob match remote",
+              "observed": "33 added lines net; prior selector behavior preserved except bounded registry/preflight safeguards. One permitted file added at fresh parent df9ea1e8940c00d2b6c21f5db2594a9e95c8acc9; remote tree 44794b0c7b1b53a0e094db7f5869ce0ba3d78eff and blob f6651c75f917f22829df123067af474fe4b8f74d equal tested local tree and file."
+            }
+          ],
+          "missing_evidence": [
+            "Fresh independent R review of corrected SHA and integration checks.",
+            "No actual owner-laptop runtime, approved job, native inference or Docker."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Cloud usage counters not exposed; recorded deterministic tests invoke no native provider."
+          },
+          "elapsed_ms": 128691,
+          "retries": 0,
+          "interventions": 0,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-cloud-f162-1798299125296",
+            "session_id": "i162-inbox",
+            "harness": "ChatGPT",
+            "harness_version": null,
+            "provider": "OpenAI",
+            "model": "GPT-6.2",
+            "model_version": null,
+            "routing": "connected GitHub and verified TLS Linux cloud Git checkout",
+            "effort": null,
+            "contribution": "Bounded correction of both independent R findings, executable synthetic regression and scoped candidate publication",
+            "evidence_source": "Fresh actual clean base df9ea1e8940c00d2b6c21f5db2594a9e95c8acc9, local tested corrected candidate tree 44794b0c7b1b53a0e094db7f5869ce0ba3d78eff, remote SHA de91ce57c5cf4a2cc830b2c3f1a91b3c85a1c933 and blob f6651c75f917f22829df123067af474fe4b8f74d; genuine pinned Node 24.11.0 and age/keygen 1.4.0",
+            "uncertainty": "No live jobs, native, Mac or Docker; token/cost/quota counters unavailable."
+          },
+          "limitations": [
+            "Conservative check rejects all configured filter settings and tracked/staged submodules, rather than invoking them; dedicated clean checkout required.",
+            "Offline selector is advisory only; no reservation, actual job or dispatch."
           ]
         }
       ],
@@ -62584,6 +62652,25 @@
             "contribution": "Claim bounded independent-review correction",
             "evidence_source": "Fresh main df9ea1e8940c00d2b6c21f5db2594a9e95c8acc9 queue blob 68c127ca91cef5c6a76660d6d9265ec0088c4683",
             "uncertainty": "Correction and executable tests pending; cloud usage unknown"
+          }
+        },
+        {
+          "date": "2026-12-26T20:41:33.111Z",
+          "reason": "Correct both independent review findings within original one-file scope; exact tested corrected candidate submitted for new review; no promotion.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-cloud-f162-1798299125296",
+            "session_id": "i162-inbox",
+            "harness": "ChatGPT",
+            "harness_version": null,
+            "provider": "OpenAI",
+            "model": "GPT-6.2",
+            "model_version": null,
+            "routing": "connected GitHub and verified TLS Linux cloud Git checkout",
+            "effort": null,
+            "contribution": "Bounded correction of both independent R findings, executable synthetic regression and scoped candidate publication",
+            "evidence_source": "Fresh actual clean base df9ea1e8940c00d2b6c21f5db2594a9e95c8acc9, local tested corrected candidate tree 44794b0c7b1b53a0e094db7f5869ce0ba3d78eff, remote SHA de91ce57c5cf4a2cc830b2c3f1a91b3c85a1c933 and blob f6651c75f917f22829df123067af474fe4b8f74d; genuine pinned Node 24.11.0 and age/keygen 1.4.0",
+            "uncertainty": "No live jobs, native, Mac or Docker; token/cost/quota counters unavailable."
           }
         }
       ]
