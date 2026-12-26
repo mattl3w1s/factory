@@ -62280,14 +62280,8 @@
         "F-157 one-shot bridge intentionally does not poll or select remote inbox files; implement a small offline deterministic selector over an explicitly pinned clean local Factory Git tree and a designated public-safe runtime inbox (do not create/publish real jobs). Read bounded candidate descriptor blobs only from pinned tree; strict schema/version/ID/expiry, local private approval ID+exact SHA-256 digest, no arbitrary commands/paths/credentials or unapproved descriptors. Select at most one eligible immutable job with deterministic ordering; skip already reserved/completed IDs, fail closed on duplicate conflicting IDs and stale/malformed descriptors, no inference on idle. Return only bounded selection/status metadata and exact pin/digest, no private recipe, path or raw logs. No network, native execution, bridge modification, remote trust grants, automatic dispatch/promotion or new service; this is a local predispatch helper for existing operator workflow.",
         "Independent synthetic Git fixtures covering valid approved descriptor, stale/mismatched pin, unapproved, duplicate, expired, reserved, malformed, idle. No real jobs or live provider calls. Full baseline node --test; independent R review required."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-cloud-f162-fresh-1798317259398",
-        "claimed_at": "2026-12-26T20:34:20.850Z",
-        "heartbeat_at": "2026-12-26T20:34:20.850Z",
-        "base_sha": "61da7279265d29c953cdb117d3b8fbc20c675a8b"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -62364,7 +62358,98 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-26T20:37:37.610Z",
+          "role": "R",
+          "worker_id": "R-cloud-f162-fresh-1798317259398",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-cloud-f162-fresh-1798317259398",
+            "claimed_at": "2026-12-26T20:34:20.850Z",
+            "heartbeat_at": "2026-12-26T20:37:37.610Z",
+            "base_sha": "61da7279265d29c953cdb117d3b8fbc20c675a8b"
+          },
+          "verdict": "changes_required",
+          "candidate": {
+            "branch": "cloud/f-162-inbox-1798299125296",
+            "base_sha": "741bf22be4e52044201537c8cb42d97c06193bc4",
+            "head_sha": "331449b28a8516822ec9858f5d11bafce4de1f83",
+            "changed_paths": [
+              "docs/tools/runtime-inbox-select.mjs"
+            ]
+          },
+          "summary": "Exact one-file candidate; both pinned preserved baseline suites passed 26/26, independent 24/24 positive/negative acceptance fixture groups passed. Additional synthetic probes show conflicting private approval IDs last-wins selection and configured Git external clean-filter command execution during preflight. Material fail-closed/no-execution gaps require correction before promotion.",
+          "findings": [
+            {
+              "severity": "high",
+              "material": true,
+              "detail": "A private registry containing two conflicting jobs.alpha approval members (cancelled:true then cancelled:false, same exact digest) selects alpha. JSON.parse on the registry silently accepts duplicate keys; cancellation and ambiguous ID authority should fail closed. Reject duplicate object keys in private registry (at minimum jobs IDs and approval fields incl. escaped equivalents); add synthetic conflicting cancellation/digest negatives."
+            },
+            {
+              "severity": "high",
+              "material": true,
+              "detail": "Selector's git status can invoke a configured external clean filter during preflight before rejection, despite protocol deny and fsmonitor disable. In synthetic repo, tracked README with filter attribute and local clean filter writing a harmless marker, equal-size dirty content, produced marker and checkout_not_clean_at_pin. No network was invoked or tested; the local command side effect is observed and could be arbitrary. Enforce nonexecuting local clean preflight or explicitly reject active external filter/submodule mechanisms before status, preserving pin/dirty checks; prove no external marker and no network/native execution. Do not weaken oracle."
+            }
+          ],
+          "commands": [
+            {
+              "command": "Verified TLS clone candidate branch; exact detached base/candidate; git diff --name-status/--check; candidate blob inspection",
+              "expected": "Only allowed selector path changed; no protected changes",
+              "observed": "Only docs/tools/runtime-inbox-select.mjs added, blob 800b67241fb3148a5c7c93787014ae93e1b910f9; exact clean pins, whitespace clean."
+            },
+            {
+              "command": "Pinned Node 24.11.0 and age 1.4.0; node --test in both actual exact clean revisions and git status before/after",
+              "expected": "Unmodified preserved baseline passes without skips",
+              "observed": "Both exact revisions 26/26 passed, 0 failed/skipped/cancelled; clean before and after."
+            },
+            {
+              "command": "Independent temporary Node fixture importing exact candidate, creating only disposable synthetic Git repos/registry/state",
+              "expected": "Approved exact blob/digest/status, ordering, pin and dirty guards, idle, local digest mismatch, cancelled/reserved/completed skip, conflict and malformed/expired/unsupported schema, private mode and bounded/symlink rejection",
+              "observed": "24/24 fixture groups passed. No real descriptors published or dispatched."
+            },
+            {
+              "command": "Two independent adversarial synthetic fixture probes: duplicate private registry approval key conflicting cancellation; tracked equal-size edit with local external clean filter that writes a temporary marker",
+              "expected": "Ambiguous private approval fails closed; clean check does not execute arbitrary local command",
+              "observed": "Both desired safety properties failed: duplicate registry returned selected, and marker was created during selector invocation before rejection checkout_not_clean_at_pin. No network or native calls."
+            }
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Cloud usage counters unavailable; deterministic test processes invoked no actual provider."
+          },
+          "elapsed_ms": 196760,
+          "retries": 1,
+          "interventions": 0,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-cloud-f162-fresh-1798317259398",
+            "session_id": "r162_fresh",
+            "harness": "ChatGPT",
+            "harness_version": null,
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "model_version": null,
+            "routing": "connected GitHub and independent verified TLS Linux cloud Git checkout",
+            "effort": null,
+            "contribution": "Independent exact candidate scope, preserved baseline, synthetic selector validation and fail-closed negative probes",
+            "evidence_source": "Actual clean Git base 741bf22be4e52044201537c8cb42d97c06193bc4, candidate 331449b28a8516822ec9858f5d11bafce4de1f83, sole blob 800b67241fb3148a5c7c93787014ae93e1b910f9; Node v24.11.0 and age v1.4.0; independent temporary Git fixture process outputs; fresh queue c17299c6c6140b3d44ad2681bc9bfaac5eb7a7db",
+            "uncertainty": "Cloud token/cost/allowance counters unavailable; no owner Mac, Docker or actual runtime/native inference."
+          },
+          "missing_evidence": [
+            "Corrected exact candidate and fresh independent review required.",
+            "Fresh integration verification not authorized."
+          ],
+          "limitations": [
+            "Offline synthetic Linux fixtures only; owner laptop/runtime/native/Docker not observed. Actual network not invoked; external local marker command execution reproduced."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-26T15:32:10.030Z",
@@ -62438,6 +62523,26 @@
             "contribution": "Claim exact independent F-162 review",
             "evidence_source": "Fresh main 61da7279265d29c953cdb117d3b8fbc20c675a8b, queue e4e9b46f46d99819e12ab8320f182cc85d6f0ed4",
             "uncertainty": "Executable checks pending; usage unknown."
+          }
+        },
+        {
+          "date": "2026-12-26T20:37:37.610Z",
+          "reason": "Independent R requests corrections: ambiguous duplicate private approval can override cancellation; Git cleanliness preflight can run external clean filter. Exact baseline and 24 normal synthetic cases passed; two material adversarial probes failed safety expectations. No promotion.",
+          "reviewed_head": "331449b28a8516822ec9858f5d11bafce4de1f83",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-cloud-f162-fresh-1798317259398",
+            "session_id": "r162_fresh",
+            "harness": "ChatGPT",
+            "harness_version": null,
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "model_version": null,
+            "routing": "connected GitHub and independent verified TLS Linux cloud Git checkout",
+            "effort": null,
+            "contribution": "Independent exact candidate scope, preserved baseline, synthetic selector validation and fail-closed negative probes",
+            "evidence_source": "Actual clean Git base 741bf22be4e52044201537c8cb42d97c06193bc4, candidate 331449b28a8516822ec9858f5d11bafce4de1f83, sole blob 800b67241fb3148a5c7c93787014ae93e1b910f9; Node v24.11.0 and age v1.4.0; independent temporary Git fixture process outputs; fresh queue c17299c6c6140b3d44ad2681bc9bfaac5eb7a7db",
+            "uncertainty": "Cloud token/cost/allowance counters unavailable; no owner Mac, Docker or actual runtime/native inference."
           }
         }
       ]
