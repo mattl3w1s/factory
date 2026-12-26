@@ -59757,6 +59757,41 @@
           }
         }
       ]
+    },
+    {
+      "id": "F-159",
+      "title": "Add offline cloud reviewer prerequisite check for Factory baseline",
+      "priority": 3,
+      "kind": "code",
+      "status": "ready",
+      "depends_on": [],
+      "allowed_paths": [
+        "docs/tools/reviewer-preflight.mjs"
+      ],
+      "acceptance": [
+        "Provide an optional read-only CLI that checks exact repository Node pin, Git, age and age-keygen presence and bounded version probes for ordinary cloud baseline verification. Report structured bounded statuses and distinct missing, mismatch and execution failures. This check is advisory, never evidence of passing the baseline, promotion, host liveness or quota. No environment dumps, absolute local paths, secrets, network, installs, provider calls or modifications to worker/baseline/oracle.",
+        "Use synthetic injection or fixtures for all ready, wrong Node, absent age-keygen and failed probe plus actual environment observation if available. Preserve existing tests and report the full baseline result honestly. Keep this standalone and unwired. Independent R required."
+      ],
+      "attempts": [],
+      "reviews": [],
+      "claim": null,
+      "history": [
+        {
+          "date": "2026-12-26T00:30:33.672Z",
+          "reason": "Repeated missing age-keygen and Node pin delayed F-154/F-155. A cheap deterministic preflight can identify eligible review hosts before spending agent turns; avoid duplicate runtime bridge or pilot work.",
+          "agent_provenance": {
+            "role": "C",
+            "harness": "ChatGPT",
+            "provider": "OpenAI",
+            "model": "GPT-6.2 Sol",
+            "routing": "connected GitHub",
+            "effort": null,
+            "contribution": "Reconcile unchanged worker states and scope independent deterministic prerequisites check",
+            "evidence_source": "Pinned main ea0d98fa7c77b9de023eec1e407b00dfc3919744; fresh queue blob 639db703897762da4066ddd8ef56ec402539df9f; required repository docs; published refs; prior cloud capability and independent F-154/F-155 records.",
+            "uncertainty": "No new worker tests, live host evidence or quota measurements. Existing cloud environment limits were last observed in the prior iteration."
+          }
+        }
+      ]
     }
   ],
   "decisions": [
@@ -61581,6 +61616,21 @@
         "contribution": "Reconcile queue and exact report branch without taking ownership; verify ordinary review gates and probe executable cloud prerequisites",
         "evidence_source": "Pinned main f3f8d8dae4b60884ff71a26f2685df210c056d3c and queue blob 56ef6094085511d5762efe32527ef504f132d418; required repo docs; GitHub comparisons for F-152, F-153 branch, F-154 and F-155; separate cloud probe reported trusted Git ls-remote and tool presence.",
         "uncertainty": "Branch publication does not establish complete submission or current worker status. No baseline, laptop checks or native models executed in this iteration. Agent usage and remaining quotas unknown."
+      }
+    },
+    {
+      "date": "2026-12-26T00:30:33.672Z",
+      "decision": "No new submissions, reviews or integrations on main. Preserve four claims, F-152 owner-host gate, and F-154/F-155 baseline gate. Release F-159 standalone offline cloud reviewer preflight to reduce wasted review dispatch; no other independent ready scope justified. F-153 published report still awaits worker handoff.",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "provider": "OpenAI",
+        "model": "GPT-6.2 Sol",
+        "routing": "connected GitHub",
+        "effort": null,
+        "contribution": "Reconcile unchanged worker states and scope independent deterministic prerequisites check",
+        "evidence_source": "Pinned main ea0d98fa7c77b9de023eec1e407b00dfc3919744; fresh queue blob 639db703897762da4066ddd8ef56ec402539df9f; required repository docs; published refs; prior cloud capability and independent F-154/F-155 records.",
+        "uncertainty": "No new worker tests, live host evidence or quota measurements. Existing cloud environment limits were last observed in the prior iteration."
       }
     }
   ]
