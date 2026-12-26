@@ -60580,7 +60580,7 @@
       "title": "Add offline cloud reviewer prerequisite check for Factory baseline",
       "priority": 3,
       "kind": "code",
-      "status": "reviewing",
+      "status": "reviewed",
       "depends_on": [],
       "allowed_paths": [
         "docs/tools/reviewer-preflight.mjs"
@@ -60752,15 +60752,93 @@
             "evidence_source": "GitHub compare and independently cloned exact Git base/head using trusted CA; actual cloud process exit and output.",
             "uncertainty": "Cloud Node 24.24.0 differs from repository pin, age binaries unavailable, no independent complete baseline or integration verification. Usage unknown."
           }
+        },
+        {
+          "reviewed_at": "2026-12-26T14:45:21.405Z",
+          "role": "R",
+          "worker_id": "R-cloud-f159-recovered-1798296223644",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-cloud-f159-recovered-1798296223644",
+            "claimed_at": "2026-12-26T14:43:45.383Z",
+            "heartbeat_at": "2026-12-26T14:45:21.405Z",
+            "base_sha": "854f3242dbafb570f161f1402be74e4aa8cf06a5"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cloud/f-159-reviewer-preflight-003057",
+            "base_sha": "7ac48f18181f922f174af472d27b3c8866ab259e",
+            "head_sha": "406f1bc604f1c95cbcf46f7bc5ff2e00ad34fd4b",
+            "changed_paths": [
+              "docs/tools/reviewer-preflight.mjs"
+            ]
+          },
+          "summary": "Fresh independent review approves exact standalone advisory candidate. Complete preserved test suite passes in both exact clean revisions using recovered official pinned Node 24.11.0 and real age and age-keygen 1.4.0. Actual CLI reports ready and 13 independently generated cases verify bounded advisory behavior and fail-closed output. No protected paths. Fresh postauthorization integration still required.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Actual prerequisite preflight now ready on this cloud shell; this is not host-liveness, quota, or baseline evidence by itself. Baseline pass recorded separately."
+            }
+          ],
+          "commands": [
+            {
+              "command": "Trusted-CA Git clone submitted branch; detached exact base/candidate; git diff --check and --name-status; exact blob hash",
+              "expected": "Only allowed added docs/tools/reviewer-preflight.mjs; no protected files and exact bytes",
+              "observed": "Exact base 7ac48f1 and candidate 406f1bc; one permitted file and blob efbacb4407a9528ff140c5cb25f5171ea8acc4b1; diff whitespace clean."
+            },
+            {
+              "command": "node --version; age --version; age-keygen --version; git --version; node --test in both pinned clean detached worktrees",
+              "expected": "Pin and full unmodified test suite pass",
+              "observed": "Node v24.11.0; age and age-keygen v1.4.0; Git 2.56.1. Base 26/26, candidate 26/26, zero failed/skipped/cancelled; clean status before and after."
+            },
+            {
+              "command": "node --check docs/tools/reviewer-preflight.mjs; node docs/tools/reviewer-preflight.mjs; CLI invalid argument",
+              "expected": "Syntax pass, actual toolchain advisory ready, invalid usage rejected",
+              "observed": "Syntax pass; actual bounded JSON schema 1 advisory true status ready: exact Node and all three programs ready with numeric versions; CLI exit 0; extra argument exit 2."
+            },
+            {
+              "command": "Independent node --input-type=module synthetic 13-case assertions against exact candidate helper",
+              "expected": "All ready, version mismatch, absent age-keygen, timeout/nonzero, malformed/oversize/redacted outputs, invalid or ambiguous Node pin, combined failures; only bounded --version probes and status",
+              "observed": "13/13 passed; every injected program call used --version, 2000ms timeout and 4096 maximum buffer. Numeric-only sanitized output; no raw diagnostic strings."
+            }
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Cloud model usage and remaining quota not exposed. Deterministic tests invoked no native providers."
+          },
+          "elapsed_ms": 96022,
+          "retries": 0,
+          "interventions": 0,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-cloud-f159-recovered-1798296223644",
+            "session_id": "r159-recovered",
+            "harness": "ChatGPT",
+            "harness_version": null,
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "model_version": null,
+            "effort": null,
+            "routing": "connected GitHub and isolated Linux cloud shell with trusted CA",
+            "contribution": "Independent exact Git checkout, scope, complete preserved baseline and new task-specific checks",
+            "evidence_source": "Verified TLS Git clone of submitted branch, exact base 7ac48f18181f922f174af472d27b3c8866ab259e and candidate 406f1bc604f1c95cbcf46f7bc5ff2e00ad34fd4b, exact blob efbacb4407a9528ff140c5cb25f5171ea8acc4b1, actual clean worktree processes, recovered checksum-verified Node 24.11.0 and age/age-keygen 1.4.0; fresh queue 9e744b97ddad3118a028836d9194ce426e3eaacb",
+            "uncertainty": "Cloud session token/cost/quota not exposed; no Docker/native/laptop test or promotion."
+          },
+          "missing_evidence": [
+            "Fresh full integration and exact reviewed delta check after C promotion authorization; no Docker/native provider or owner-laptop tests required by standalone scope."
+          ],
+          "limitations": [
+            "Native node --test, not Docker. No real native inference, owner credentials, paid provisioning, or promotion. Advisory result does not certify oracle execution."
+          ]
         }
       ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-cloud-f159-recovered-1798296223644",
-        "claimed_at": "2026-12-26T14:43:45.383Z",
-        "heartbeat_at": "2026-12-26T14:43:45.383Z",
-        "base_sha": "854f3242dbafb570f161f1402be74e4aa8cf06a5"
-      },
+      "claim": null,
       "history": [
         {
           "date": "2026-12-26T00:30:33.672Z",
@@ -60876,6 +60954,26 @@
             "contribution": "independent F-159 claim",
             "evidence_source": "fresh pinned main 854f3242dbafb570f161f1402be74e4aa8cf06a5 queue blob 6dca7484b0b5ab056b0e4ed67acdcbdd566a58d9",
             "uncertainty": "candidate checks pending; usage not exposed"
+          }
+        },
+        {
+          "date": "2026-12-26T14:45:21.405Z",
+          "reason": "Fresh independent F-159 review approves exact SHA after restored toolchain; preserve prior block review. Full baseline and 13 standalone checks passed. R promotion requires C authorization and fresh integration.",
+          "reviewed_head": "406f1bc604f1c95cbcf46f7bc5ff2e00ad34fd4b",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-cloud-f159-recovered-1798296223644",
+            "session_id": "r159-recovered",
+            "harness": "ChatGPT",
+            "harness_version": null,
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "model_version": null,
+            "effort": null,
+            "routing": "connected GitHub and isolated Linux cloud shell with trusted CA",
+            "contribution": "Independent exact Git checkout, scope, complete preserved baseline and new task-specific checks",
+            "evidence_source": "Verified TLS Git clone of submitted branch, exact base 7ac48f18181f922f174af472d27b3c8866ab259e and candidate 406f1bc604f1c95cbcf46f7bc5ff2e00ad34fd4b, exact blob efbacb4407a9528ff140c5cb25f5171ea8acc4b1, actual clean worktree processes, recovered checksum-verified Node 24.11.0 and age/age-keygen 1.4.0; fresh queue 9e744b97ddad3118a028836d9194ce426e3eaacb",
+            "uncertainty": "Cloud session token/cost/quota not exposed; no Docker/native/laptop test or promotion."
           }
         }
       ]
