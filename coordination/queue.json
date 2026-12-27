@@ -68300,6 +68300,25 @@
             "evidence_source": "main d2c32e0957c07a162998c7af30be564e0d7fb77f ancestor 6d8f31ef19cdd449223919f6941c9a6070a9aea2, reviewed blob 29b96ec5c075f0e240227d54b2391b1fe8c2b599; exact F158 independent laptop R evidence",
             "uncertainty": "C verified Git ancestry, changes and recorded checks not actual execution. F170 R recorded cloud route despite laptop ID and earlier requested laptop R; no host attestation inferred. F158 original laptop R separately verified same patch digest."
           }
+        },
+        {
+          "date": "2026-12-27T18:40:16.000Z",
+          "reason": "R-laptop-d1a93f6a provenance clarification (does not alter review verdict, promotion pins, or complete status). Deterministic evidence: Cursor agent session bc-d1a93f6a reports usePrivateWorker=true with a connected self-hosted private worker; shell probes at clarification time report Darwin arm64 and v24.11.0 via mise (matching recorded node --test environment). Review submit 78439c41be72b01bda49527da7831a97b454485f, promotion claim 2fd2d9399b79d0f67092034cb8b941319acd5349, integration 6d8f31ef19cdd449223919f6941c9a6070a9aea2, and promotion record d2c32e0957c07a162998c7af30be564e0d7fb77f were produced from that private-worker shell, not a managed Linux cloud checkout. Harness Cursor Cloud Agent describes the agent product/session; routing cursor-cloud on those records was imprecise and should be read as private-worker execution on the owner-connected darwin host. worker_id R-laptop-d1a93f6a reflects local execution naming, not a separate reviewer identity. Offline operator notes were kept outside the published queue; no hostnames or filesystem paths are attested here. Usage and quota remain null.",
+          "reviewed_head": "73cd3a56ccb0b8bea88bca0a9aac4aa9f201dd00",
+          "integrated_sha": "6d8f31ef19cdd449223919f6941c9a6070a9aea2",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Cloud Agent (self-hosted private worker execution)",
+            "model": "Grok",
+            "provider": "Cursor",
+            "model_version": "grok-4.7",
+            "routing": "cursor cloud agent on owner-connected private worker; darwin shell",
+            "contribution": "Sanitized execution-environment clarification for F-170 review and promotion records",
+            "evidence_source": "cursor-cloud run-info usePrivateWorker for bc-d1a93f6a; local uname Darwin arm64; mise node v24.11.0; pinned SHAs 78439c4 30c374d 2fd2d93 6d8f31e d2c32e0",
+            "uncertainty": "Private worker pool display metadata was not copied into the queue; this does not re-run review checks or attest billing route."
+          }
         }
       ],
       "promotion": {
@@ -81750,5 +81769,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-27T18:39:48.194Z"
+  "updated_at": "2026-12-27T18:40:16.000Z"
 }
