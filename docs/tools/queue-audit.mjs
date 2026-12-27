@@ -16,6 +16,7 @@ const CANDIDATE_STATUS = new Set([
 ]);
 const REVIEW_STATUS = new Set(['reviewed', 'promotion_ready', 'promoting', 'promoted', 'complete']);
 const PROMOTION_STATUS = new Set(['promoted', 'complete']);
+const APPROVAL_STATUS = new Set(['promotion_ready', 'promoting', 'promoted', 'complete']);
 const SAFE_ID = /^F-[0-9]+$/;
 const SAFE_SHA = /^[0-9a-f]{40}$/;
 const STALE_HEARTBEAT_MS = 15 * 60 * 1000;
@@ -41,6 +42,10 @@ export function parseUtc(value) {
   return ms;
 }
 
+function validWorkerId(value) {
+  return typeof value === 'string' && /^[A-Za-z0-9_-]{1,64}$/.test(value);
+}
+
 function safeId(value) {
   return typeof value === 'string' && SAFE_ID.test(value) ? value : null;
 }
@@ -64,15 +69,28 @@ function pathOverlap(a, b) {
   return a.startsWith(right) || b.startsWith(left);
 }
 
-function allowedSet(task) {
-  return new Set(Array.isArray(task.allowed_paths) ? task.allowed_paths.filter(p => typeof p === 'string') : []);
+// Metadata paths must be well-formed relative Git paths, not normalized or
+// resolved against the audit host. Only a trailing slash in an allowed rule
+// denotes a directory. Symmetric overlap remains for active-scope collisions.
+function reservedGitSegment(part) {
+  return typeof part === 'string' && /^(?:\.git)(?:\s|$)/i.test(part);
+}
+
+export function validPath(path, allowDirectory = false) {
+  if (typeof path !== 'string' || !path || /[\\\x00-\x1f\x7f]/.test(path)
+      || /^[A-Za-z]:/.test(path)) return false;
+  const value = allowDirectory && path.endsWith('/') ? path.slice(0, -1) : path;
+  return value.split('/').every(part => part && part !== '.' && part !== '..'
+    && !reservedGitSegment(part));
 }
 
 function candidatePathsOk(task, candidate) {
-  const allowed = [...allowedSet(task)];
-  const changed = candidate && Array.isArray(candidate.changed_paths) ? candidate.changed_paths : null;
-  if (!changed) return false;
-  return changed.every(path => typeof path === 'string' && allowed.some(rule => path === rule || pathOverlap(path, rule)));
+  const allowed = task.allowed_paths;
+  const changed = candidate && candidate.changed_paths;
+  if (!Array.isArray(allowed) || !allowed.length || !allowed.every(rule => validPath(rule, true))
+      || !Array.isArray(changed) || !changed.length) return false;
+  return changed.every(path => validPath(path) && allowed.some(rule => rule.endsWith('/')
+    ? path.startsWith(rule) : path === rule));
 }
 
 function detectCycles(tasksById) {
@@ -157,7 +175,7 @@ export function auditQueue(queue, { asOf } = {}) {
         if ((task.status === 'reviewing' || task.status === 'promoting') && claim.role !== 'R') {
           add(diagnostics, 'error', 'claim_status_mismatch', id);
         }
-        if (typeof claim.worker_id !== 'string' || !/^[A-Za-z0-9_-]{1,64}$/.test(claim.worker_id)) {
+        if (!validWorkerId(claim.worker_id)) {
           add(diagnostics, 'error', 'malformed_claim', id);
         } else {
           const owners = workers.get(claim.worker_id) || [];
@@ -189,7 +207,7 @@ export function auditQueue(queue, { asOf } = {}) {
       }
     }
 
-    if (CANDIDATE_STATUS.has(task.status) && task.status !== 'complete') {
+    if (CANDIDATE_STATUS.has(task.status) && (task.status !== 'complete' || task.kind === 'code')) {
       const attempt = latest(task.attempts);
       const candidate = attempt && attempt.candidate;
       if (!candidate || typeof candidate.head_sha !== 'string' || !SAFE_SHA.test(candidate.head_sha)) {
@@ -198,7 +216,7 @@ export function auditQueue(queue, { asOf } = {}) {
         add(diagnostics, 'error', 'candidate_scope_mismatch', id);
       }
     }
-    if (task.status === 'complete') {
+    if (task.status === 'complete' && task.kind !== 'code') {
       const attempt = latest(task.attempts);
       const candidate = attempt && attempt.candidate;
       if (attempt && (!candidate || typeof candidate.head_sha !== 'string' || !SAFE_SHA.test(candidate.head_sha))) {
@@ -209,11 +227,14 @@ export function auditQueue(queue, { asOf } = {}) {
     if (REVIEW_STATUS.has(task.status)) {
       const review = latest(task.reviews);
       const attempt = latest(task.attempts);
+      const requiresApproval = task.kind === 'code' && APPROVAL_STATUS.has(task.status);
       if (!review || typeof review !== 'object') {
         add(diagnostics, 'error', 'missing_review', id);
       } else {
         if (review.role !== 'R') add(diagnostics, 'error', 'nonindependent_review', id);
         if (attempt && review.worker_id && attempt.worker_id && review.worker_id === attempt.worker_id) {
+          add(diagnostics, 'error', 'nonindependent_review', id);
+        } else if (requiresApproval && (!validWorkerId(attempt?.worker_id) || !validWorkerId(review.worker_id))) {
           add(diagnostics, 'error', 'nonindependent_review', id);
         }
         const reviewSha = review.candidate && review.candidate.head_sha;
@@ -223,6 +244,9 @@ export function auditQueue(queue, { asOf } = {}) {
         } else if (attemptSha && reviewSha !== attemptSha) {
           add(diagnostics, 'error', 'review_sha_mismatch', id);
         }
+      }
+      if (requiresApproval && review?.verdict !== 'approve') {
+        add(diagnostics, 'error', 'missing_approval', id);
       }
     }
 
@@ -507,6 +531,77 @@ function selfTest() {
   assert.equal(parseUtc('2024-02-29T00:00:00Z') != null, true);
 
   console.log('queue-audit self-test: 23 checks passed');
+
+  let scopedChecks = 0;
+  const check = (task, code, wanted) => {
+    const result = auditQueue({ tasks: [fixtureTask(task)] });
+    assert.equal(Boolean(result.codes[code]), wanted);
+    assert.equal(result.claim_action, null);
+    assert.equal(result.promotion_decision, null);
+    scopedChecks++;
+  };
+  const scope = (allowed, changed, status = 'submitted') => ({
+    kind: 'code', status, allowed_paths: allowed,
+    attempts: [{ worker_id: 'I-a', candidate: { head_sha: sha, changed_paths: changed } }]
+  });
+  for (const [allowed, changed, wanted] of [
+    [['web/app.mjs'], ['web/app.mjs'], false],
+    [['web/'], ['web/sub/app.mjs'], false],
+    [['web/app.mjs'], ['web'], true],
+    [['web/app.mjs'], ['web/app.mjs/child'], true],
+    [['web'], ['web/app.mjs'], true],
+    [['web/'], ['web'], true],
+    [['web/'], ['web/'], true],
+    [['web/'], ['web-old/app.mjs'], true],
+    [['web/'], ['web/../outside.mjs'], true],
+    [['web/'], ['web/./app.mjs'], true],
+    [['web/'], ['web//app.mjs'], true],
+    [['web/'], ['web\\app.mjs'], true],
+    [['web/'], ['/web/app.mjs'], true],
+    [['C:/web/'], ['C:/web/app.mjs'], true],
+    [['web/'], ['web/\x00app.mjs'], true],
+    [['web/'], [], true],
+    [['web/'], null, true],
+    [['web/'], [null], true],
+    [[], ['web/app.mjs'], true],
+    [['web/', null], ['web/app.mjs'], true],
+    [['web/', '../unsafe/'], ['web/app.mjs'], true],
+    [['docs/'], ['docs/.git/config'], true],
+    [['docs/'], ['docs/.GIT/config'], true],
+    [['docs/'], ['docs/.git '], true],
+    [['docs/'], ['docs/.gitfile'], false]
+  ]) check(scope(allowed, changed), 'candidate_scope_mismatch', wanted);
+
+  check(scope(['web/app.mjs'], ['web'], 'complete'), 'candidate_scope_mismatch', true);
+  check(scope(['web/app.mjs'], ['web/app.mjs'], 'complete'), 'candidate_scope_mismatch', false);
+  check({ kind: 'code', status: 'complete' }, 'missing_candidate_sha', true);
+  check({ kind: 'report', status: 'complete', allowed_paths: ['report.md'],
+    attempts: [{ candidate: { head_sha: sha } }],
+    reviews: [{ role: 'R', candidate: { head_sha: sha } }] }, 'candidate_scope_mismatch', false);
+
+  const reviewed = (status, review) => ({
+    ...scope(['web/app.mjs'], ['web/app.mjs'], status),
+    reviews: review == null ? [] : [review],
+    ...(status === 'promoting' ? { claim: { role: 'R', worker_id: 'R-b', claimed_at: '2026-12-25T00:00:00Z', heartbeat_at: '2026-12-25T00:00:00Z', base_sha: sha } } : {}),
+    promotion: { integrated_sha: other }
+  });
+  const approval = { role: 'R', worker_id: 'R-b', candidate: { head_sha: sha }, verdict: 'approve' };
+  for (const status of APPROVAL_STATUS) {
+    check(reviewed(status, approval), 'missing_approval', false);
+    assert.equal(auditQueue({ tasks: [fixtureTask(reviewed(status, approval))] }).counts.error, 0);
+    check(reviewed(status, { ...approval, verdict: 'changes_required' }), 'missing_approval', true);
+    check(reviewed(status, { ...approval, verdict: undefined }), 'missing_approval', true);
+    check(reviewed(status, null), 'missing_approval', true);
+    check(reviewed(status, { ...approval, worker_id: 'I-a' }), 'nonindependent_review', true);
+    check(reviewed(status, { ...approval, worker_id: undefined }), 'nonindependent_review', true);
+    check(reviewed(status, { ...approval, role: 'I' }), 'nonindependent_review', true);
+    check(reviewed(status, { ...approval, candidate: { head_sha: other } }), 'review_sha_mismatch', true);
+  }
+  check(reviewed('reviewed', { ...approval, verdict: 'changes_required' }), 'missing_approval', false);
+  assert.equal(auditQueue({ tasks: [fixtureTask(reviewed('reviewed', { ...approval, verdict: 'changes_required' }))] }).counts.error, 0);
+  check({ ...reviewed('complete', { ...approval, verdict: 'changes_required' }), kind: 'report' },
+    'missing_approval', false);
+  console.log(`queue-audit scope/approval self-test: ${scopedChecks} checks passed`);
 }
 
 function main() {
