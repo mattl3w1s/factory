@@ -80293,7 +80293,7 @@
         "Address the three non-blocking F-002 R findings only: cross-run coverage must not claim more than /api/runs shows (e.g. \"Reported by all runs\"); a failed first /api/runs load must not leave the coverage table on Loading; at 375px the selected-run coverage column must not split words.",
         "Existing API only, escaped text, missing telemetry never zero. Verify each in a real browser before and after; run node --test."
       ],
-      "status": "submitted",
+      "status": "review_ready",
       "claim": null,
       "attempts": [
         {
@@ -80476,6 +80476,22 @@
             "evidence_source": "claim base b28b7889015ebeb7a3857025cd5dcc81e88b48de; candidate 68b46651ad65d30e964f7b12d20521920dc023fc",
             "uncertainty": "Effort and billing not observed."
           }
+        },
+        {
+          "date": "2026-12-27T20:16:05.612Z",
+          "reason": "Candidate 68b46651ad65d30e964f7b12d20521920dc023fc changes web/ only; release for independent R.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-claude-owner-session",
+            "harness": "Claude Code cloud",
+            "model": "Claude Sonnet",
+            "provider": "Anthropic",
+            "routing": "owner-directed session",
+            "effort": null,
+            "contribution": "queue-only coordinator transitions",
+            "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
+            "uncertainty": "token usage not exposed"
+          }
         }
       ]
     },
@@ -80491,7 +80507,7 @@
       "acceptance": [
         "Worker submissions report usage as null. Using official Claude Code headless output and this repo's coordination/poll.mjs and claude-subscription.mjs, state exactly what usage is observable per dispatch, how to capture it without logging prompts, credentials or account data, which files would change and which need owner authorization. No implementation, no new inference, unknown stays null."
       ],
-      "status": "reviewed",
+      "status": "complete",
       "claim": null,
       "attempts": [
         {
@@ -80805,6 +80821,33 @@
             "contribution": "Independent review of F-199 attempt 1; no candidate changes",
             "evidence_source": "base 2afbe2799aeeda12e09f7560facbe61fd3e250a4; candidate 581558900771722c6b7265db8d1eb43088ce2b5b; integration tree on c4f64aee941e3a5e6001ba5ac8694cfc25114ca5; official docs fetched with curl",
             "uncertainty": "effort and billing not observed"
+          }
+        },
+        {
+          "date": "2026-12-27T20:16:05.612Z",
+          "reason": "Accept independently reviewed F-199 report (R-laptop-01 approve; findings preserved in reviews[]). Not merged. No usage capture is authorized or enabled; needs separate owner approval.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-claude-owner-session",
+            "harness": "Claude Code cloud",
+            "model": "Claude Sonnet",
+            "provider": "Anthropic",
+            "routing": "owner-directed session",
+            "effort": null,
+            "contribution": "queue-only coordinator transitions",
+            "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
+            "uncertainty": "token usage not exposed"
+          },
+          "reviewed_head": "581558900771722c6b7265db8d1eb43088ce2b5b",
+          "evidence_branch": "claude/f-199-dispatch-usage-design",
+          "terminal_evidence": {
+            "schema": 1,
+            "actor_role": "C",
+            "event": "task_complete",
+            "verification_outcome": "passed",
+            "pins": {
+              "report_reviewed_head_sha": "581558900771722c6b7265db8d1eb43088ce2b5b"
+            }
           }
         }
       ]
@@ -84666,6 +84709,22 @@
     {
       "date": "2026-12-27T20:13:21.222Z",
       "decision": "F-002 complete: C confirmed 4081117b6683b16f50a5d31557337a47abcbac12 is on main, web/ matches reviewed head cb6ce9f, node --test 26/26. | F-198 ready: F-002 complete; release the follow-up fixes.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "queue-only coordinator transitions",
+        "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
+        "uncertainty": "token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-27T20:16:05.612Z",
+      "decision": "F-199 complete: Accept independently reviewed F-199 report (R-laptop-01 approve; findings preserved in reviews[]). Not merged. No usage capture is authorized or enabled; needs separate owner approval. | F-198 review_ready: Candidate 68b46651ad65d30e964f7b12d20521920dc023fc changes web/ only; release for independent R.",
       "agent_provenance": {
         "role": "C",
         "worker_id": "C-claude-owner-session",
