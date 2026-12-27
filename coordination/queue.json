@@ -3644,8 +3644,14 @@
         "Per completed F-197 mapping, add docs/tools/runtime-usage-queue.mjs that reads a bounded local Factory cli-result.json (or parsed object in self-test) and outputs a queue-attempt usage object: canonical input_tokens, output_tokens, cache_read_tokens, cache_write_tokens, reported_cost; subscription_coverage and actual_charges remain null unless authoritatively present (default null); include F-029 completeness label and short explanation string. Reject or omit prompts, absolute paths, patch bodies, credentials and any field outside the allowlist. Fail closed on oversize input, malformed JSON, negative or non-integer token fields.",
         "Deterministic --self-test including F-158 trial03 numbers (14/3707/300823/50467/0.2690483 → partial). Add a brief operator note to docs/runtime-job-bridge.md showing example invocation after a verified run (opaque job locator only in public text). No coordination/, protected, or kernel changes. node --test unchanged pass; independent R review. No live inference required to implement."
       ],
-      "status": "review_ready",
-      "claim": null,
+      "status": "reviewing",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "claimed_at": "2026-12-27T21:05:03.000Z",
+        "heartbeat_at": "2026-12-27T21:05:03.000Z",
+        "base_sha": "97bd1016a9881381ea3f9f1ded006ca889a1b23f"
+      },
       "attempts": [
         {
           "attempt": 1,
@@ -3777,6 +3783,23 @@
             "contribution": "Release F-201 submitted candidate to review_ready",
             "evidence_source": "submit eb681a02c463edf38342c89946d003eb3590fd88; candidate 46bcdc055dbfb9c455af58284fdb3d2a2502c06b sole allowed paths; self-test trial03 partial; cloud node --test 27/27; remote branch head matches",
             "uncertainty": "C did not run mise exec node --test; subscription_coverage validator permits any non-negative number if present in cli-result"
+          }
+        },
+        {
+          "date": "2026-12-27T21:05:03.000Z",
+          "reason": "R claims F-201 attempt 1 independent review of candidate 46bcdc055dbfb9c455af58284fdb3d2a2502c06b.",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Cloud Agent (self-hosted private worker execution)",
+            "model": "Grok",
+            "provider": "Cursor",
+            "model_version": "grok-4.7",
+            "routing": "cursor cloud agent on owner-connected private worker; darwin shell",
+            "contribution": "F-201 review claim only",
+            "evidence_source": "origin/main 97bd1016a9881381ea3f9f1ded006ca889a1b23f",
+            "uncertainty": null
           }
         }
       ]
@@ -7566,5 +7589,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-27T21:03:47Z"
+  "updated_at": "2026-12-27T21:05:03.000Z"
 }
