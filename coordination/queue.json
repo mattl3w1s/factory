@@ -61102,16 +61102,91 @@
         "Use official Claude Code authenticated to personal subscription; confirm paid extra usage disabled, FACTORY_CLAUDE_PLAN_ONLY=1, explicit Sonnet, max 25 turns, bounded timeout, no retries/fallback or new paid usage. Run one real job via Factory runtime (not merely direct Claude developer worker); preserve deterministic independent verification and frozen trusted checks. Return sanitized run ID/status, actual adapter/model as observed, patch digest and local-only artifact pointer, actual check evidence, elapsed time and usage coverage/unknowns. Stop on quota, preflight, image, pin or verification failure; retain partial evidence privately. Owner laptop R independently verifies record; no auto-apply/push of candidate or protected code. No paired context pilot dependency.",
         "Owner-approved target: mattl3w1s/factory F-170, reserved for F-158. Pin exact clean revision and verify approved local registry before launch."
       ],
-      "status": "claimed",
-      "attempts": [],
+      "status": "submitted",
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-27T05:47:51Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-27T05:45:36Z",
+            "heartbeat_at": "2026-12-27T05:47:51Z",
+            "base_sha": "cc71ce646a2c65164dd8ead574da219f81ad32cf"
+          },
+          "candidate": {
+            "branch": "claude/f-158-runtime-trial-8ed0",
+            "base_sha": "cc71ce646a2c65164dd8ead574da219f81ad32cf",
+            "head_sha": "47d82a0593e6531b0720b6bf65628ec98b598d43",
+            "changed_paths": [
+              "docs/agent-evidence/F-158.md"
+            ]
+          },
+          "summary": "Owner-laptop F-158 trial against C pins at c7a888a for reserved F-170. Private registry and descriptor prepared outside published trees. Operator shell wrapper preflight ready; one runtime-bridge invocation rejected plan_preflight_failed because pinned bridge gitEnv omits USER for wrapper --check. No cli.mjs run, no inference, no patch. Docker image present; not pulled.",
+          "commands": [
+            {
+              "command": "verify coordinator pins at detached c7a888a (bridge/wrapper/config blobs)",
+              "expected": "match c-prepare-f158.md",
+              "observed": "bridge 6229801d; wrapper 9f83d7b; config sha 6eb73adc…"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 wrapper --check (operator shell)",
+              "expected": "ready first-party",
+              "observed": "ready true; pro; sonnet"
+            },
+            {
+              "command": "docker image inspect node:24.11.0-bookworm",
+              "expected": "local image id if present",
+              "observed": "sha256:aa66f8f7 present; not pulled"
+            },
+            {
+              "command": "runtime-job-bridge.mjs descriptor registry state (one job)",
+              "expected": "verified patch or explicit failure",
+              "observed": "{\"status\":\"rejected\",\"category\":\"plan_preflight_failed\"}"
+            },
+            {
+              "command": "reproduce wrapper --check under bridge gitEnv without USER",
+              "expected": "documents blocker",
+              "observed": "exit 1; with USER exit 0"
+            },
+            {
+              "command": "git diff --name-only base head",
+              "expected": "report only",
+              "observed": "docs/agent-evidence/F-158.md only"
+            }
+          ],
+          "missing_evidence": [
+            "No successful Factory runtime job or F-170 doc change (blocked at bridge preflight).",
+            "Independent laptop R review not done.",
+            "Report not merged to main.",
+            "Private registry bytes remain off GitHub."
+          ],
+          "usage": null,
+          "cost": null,
+          "quota": null,
+          "elapsed_s": null,
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Grok 4.7",
+            "provider": "Cursor",
+            "model_version": "cursor-grok-4.6",
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-158 bounded runtime trial submission; bridge preflight blocked real job",
+            "evidence_source": "candidate 47d82a0593e6531b0720b6bf65628ec98b598d43 parent cc71ce646a2c65164dd8ead574da219f81ad32cf; report docs/agent-evidence/F-158.md; private bundle job:local:f158f170trial01-private-bundle",
+            "uncertainty": "No Claude inference; Cursor usage null; bridge gitEnv missing USER at pinned c7a888a bridge blob"
+          },
+          "local_artifact": "job:local:f158f170trial01-private-bundle"
+        }
+      ],
       "reviews": [],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-27T05:45:36Z",
-        "heartbeat_at": "2026-12-27T05:45:36Z",
-        "base_sha": "cc71ce646a2c65164dd8ead574da219f81ad32cf"
-      },
+      "claim": null,
       "history": [
         {
           "date": "2026-12-25T18:58:55Z",
@@ -61171,6 +61246,25 @@
             "contribution": "F-158 claim only",
             "evidence_source": "origin/main cc71ce646a2c65164dd8ead574da219f81ad32cf; c-prepare-f158.md pins",
             "uncertainty": null
+          }
+        },
+        {
+          "date": "2026-12-27T05:47:51Z",
+          "reason": "Submit F-158 runtime trial evidence report. Clear live claim. One bridge attempt only; stopped on preflight. Do not claim F-170. Preserve other claims.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Grok 4.7",
+            "provider": "Cursor",
+            "model_version": "cursor-grok-4.6",
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-158 bounded runtime trial submission; bridge preflight blocked real job",
+            "evidence_source": "candidate 47d82a0593e6531b0720b6bf65628ec98b598d43 parent cc71ce646a2c65164dd8ead574da219f81ad32cf; report docs/agent-evidence/F-158.md; private bundle job:local:f158f170trial01-private-bundle",
+            "uncertainty": "No Claude inference; Cursor usage null; bridge gitEnv missing USER at pinned c7a888a bridge blob"
           }
         }
       ]
