@@ -72196,14 +72196,8 @@
         "Current delivery latency recognizes only history reasons starting Accept or Complete; actual pinned queue contains 30/172 completed tasks without such a prefix, including independently confirmed 'C confirmed/C confirms' and 'C accepts' entries. Add conservative structured matching for explicitly completed tasks: C provenance (actual role), exact integrated SHA for code or reviewed head and evidence branch for report, explicit completion reason/terminal confirmation, valid UTC date; never count a mere review release, promotion authorization, blocked/reserved item, worker assertion, missing/mismatched pins or malformed time. Preserve legacy Accept/Complete recognition for existing valid historical entries and previous non-delivery outputs; missing remains unknown, no invented time or inferred promotion. Explain coverage/limitations only in bounded latency result/notes if needed.",
         "Independent synthetic positives for actual recent code/report history forms and legacy, negatives for false C assertions/authorization/timestamp/pin mismatch, inclusive window/out-of-order, actual pinned queue comparator showing newly recognized exact evidence vs unknown, all prior self-tests/full node --test. No protected or native work. Do not claim actual elapsed compute or quota."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-cloud-f182-1798375411964",
-        "claimed_at": "2026-12-27T12:43:31.964Z",
-        "heartbeat_at": "2026-12-27T12:43:31.964Z",
-        "base_sha": "ce031a9473d3096c578507d01a6976c05496723c"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -72278,7 +72272,92 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-27T12:46:05.141Z",
+          "worker_id": "R-cloud-f182-1798375411964",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-cloud-f182-1798375411964",
+            "claimed_at": "2026-12-27T12:43:31.964Z",
+            "heartbeat_at": "2026-12-27T12:46:05.141Z",
+            "base_sha": "ce031a9473d3096c578507d01a6976c05496723c"
+          },
+          "verdict": "changes_required",
+          "candidate": {
+            "branch": "cloud/f-182-completion-latency-1798375059902",
+            "base_sha": "933d2f92d642db965d485dc513d0bd7e4f92b54f",
+            "head_sha": "1ae6b0d94b51ed9eda5b7648aa190a64b8f7d894",
+            "changed_paths": [
+              "docs/tools/queue-summary.mjs"
+            ]
+          },
+          "summary": "Exact ordinary path and base/candidate preserved tests and comparator passed; three acceptance-critical negative fixtures failed. No approval or promotion.",
+          "findings": [
+            {
+              "severity": "material",
+              "path": "docs/tools/queue-summary.mjs",
+              "description": "CompletionEvidence rejects negative wording only in first statement. For complete task with exact integrated/reviewed pins and C provenance, reason 'C confirmed integrated commit <exact SHA> on main; do not mark complete, pending independent integration verification.' is incorrectly known=1 (expected 0). Reason 'C confirmed integrated commit <exact SHA> on main; independent R integration checks not yet performed.' likewise returns 1. Explicit incomplete or pending verification must not be counted just because the status is now complete.",
+              "requested_change": "Reject explicit non-completion or integration-verification-pending wording later in structured reasons; narrow matching to avoid rejecting valid report notes about not merging or unrelated native work; keep legitimate direct terminal confirmations and pinned coverage."
+            },
+            {
+              "severity": "material",
+              "path": "docs/tools/queue-summary.mjs",
+              "description": "Legacy completion start uses parseUtc rather than strict parseWindowUtc. A calendar-impossible promoted_at 2026-11-31T11:00:00Z and legacy 'Complete task' with valid completion date incorrectly yields known=1 (expected 0).",
+              "requested_change": "Validate legacy start timestamp as strictly as structured and completion date, preserving valid legacy history and known values."
+            }
+          ],
+          "commands": [
+            {
+              "command": "TLS clone; fetch candidate branch; git rev-parse HEAD HEAD^ HEAD^{tree} HEAD:docs/tools/queue-summary.mjs; git diff --check and --stat pinned base..candidate; inspect project allow/deny",
+              "expected": "Exact unmodified one-file ordinary scope",
+              "observed": "Fetched exact candidate 1ae6b0d94b51ed9eda5b7648aa190a64b8f7d894; base 933d2f92d642db965d485dc513d0bd7e4f92b54f; tree 035785185323bdd2583e1fef0c95538c1c4b7ed5, blob 2be38a6561579799fe11db60a3e6ffe42a05e967, sole allowed docs/tools/queue-summary.mjs; no whitespace or protected changes."
+            },
+            {
+              "command": "sha256sum cached Node/age archives; versions; node --test and node docs/tools/queue-summary.mjs --self-test at each clean detached exact base/candidate",
+              "expected": "Baseline preserved and self-tests pass",
+              "observed": "Node v24.11.0, age/keygen v1.4.0 with archive hashes 46da9a098973ab7ba4fca76945581ecb2eaf468de347173897044382f10e0a0a and 63d2f666efd5456eff86c956449ecb322f2b6eb6c5a5af4714ebb318650867cd; 26/26 both, 9 existing self-test groups both."
+            },
+            {
+              "command": "Independent ephemeral Node assert suite over exact candidate: 30 synthetic code/report, pins, status, role, UTC/window, explicit incomplete/verification pending, review rejection/branch and legacy cases.",
+              "expected": "All 30 pass; known 0 for malformed dates and explicitly incomplete/pending verification.",
+              "observed": "27 pass, 3 fail (later explicit non-completion, later explicit missing independent integration checks, invalid legacy start); actual known=1 each expected 0. Fixture separate from I, not published."
+            },
+            {
+              "command": "Pinned base queue independent old/new summarizeDelivery per task and summarizeQueue equality at 2026-12-27T13:00:00Z.",
+              "expected": "No loss of valid legacy results; no unrelated output changes; count evidence-based only.",
+              "observed": "175 complete, known 142→164, medians 130500→111000 ms, 22 gained, zero legacy losses. Deep equality non-completion metrics and summarizeQueue default; six new out_of_order_complete flags. Comparator passes but does not erase synthetic failures."
+            }
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Cloud usage counters unavailable; no native/provider paid invocation."
+          },
+          "elapsed_ms": 153177,
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-cloud-f182-1798375411964",
+            "harness": "ChatGPT cloud agent",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "connected GitHub and independent TLS checkout",
+            "effort": null,
+            "contribution": "Independent scoped F-182 review and adversarial test",
+            "evidence_source": "Exact base 933d2f92d642db965d485dc513d0bd7e4f92b54f and candidate 1ae6b0d94b51ed9eda5b7648aa190a64b8f7d894, tree 035785185323bdd2583e1fef0c95538c1c4b7ed5, blob 2be38a6561579799fe11db60a3e6ffe42a05e967; independent 30 case fixture and pinned real comparator; no I fixture reuse",
+            "uncertainty": "Usage counters unavailable; no native, Docker-on-owner-host, or protected work. No integration performed."
+          },
+          "limitations": [
+            "No promotion; corrected candidate must receive fresh independent review.",
+            "No actual quota counters or owner-laptop evidence. Cloud host tests not Docker-on-owner-Mac; no protected changes."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-27T09:30:02.960Z",
@@ -72373,6 +72452,23 @@
             "contribution": "Independent F-182 review claim",
             "evidence_source": "Current main ce031a9473d3096c578507d01a6976c05496723c, candidate 1ae6b0d94b51ed9eda5b7648aa190a64b8f7d894",
             "uncertainty": "Review/checks not yet performed; usage counters unavailable."
+          }
+        },
+        {
+          "date": "2026-12-27T12:46:05.141Z",
+          "reason": "R requests bounded F-182 corrections: explicit later noncompletion/pending independent checks were counted, and invalid legacy start calendar was normalized. Baseline and real comparator pass, adverse fixtures do not; no promotion.",
+          "reviewed_head": "1ae6b0d94b51ed9eda5b7648aa190a64b8f7d894",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-cloud-f182-1798375411964",
+            "harness": "ChatGPT cloud agent",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "connected GitHub and independent TLS checkout",
+            "effort": null,
+            "contribution": "Independent scoped F-182 review and adversarial test",
+            "evidence_source": "Exact base 933d2f92d642db965d485dc513d0bd7e4f92b54f and candidate 1ae6b0d94b51ed9eda5b7648aa190a64b8f7d894, tree 035785185323bdd2583e1fef0c95538c1c4b7ed5, blob 2be38a6561579799fe11db60a3e6ffe42a05e967; independent 30 case fixture and pinned real comparator; no I fixture reuse",
+            "uncertainty": "Usage counters unavailable; no native, Docker-on-owner-host, or protected work. No integration performed."
           }
         }
       ]
