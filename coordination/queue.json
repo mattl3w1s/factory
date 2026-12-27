@@ -73920,14 +73920,8 @@
         "Bounded repository-only evidence report, not implementation. Inspect exact F-182 candidates and both independent R rejections; compare pinned historical completion records against exact promotion/review evidence and C history. Propose smallest deterministic terminal evidence contract for future records (explicit completion event, exact delivery pins, successful required checks), identify what older records can safely recover without guessing, and when to leave unknown. Preserve valid legacy compatibility or explicitly quantify proposed behavior change; no generalized regex arms race, no invented elapsed time, no changes to queue-summary or protected files.",
         "Give reproducible sanitized adversarial fixtures including all five prior failed cases, valid code/report positives, malformed/calendar-invalid timestamps, conflicting terminal rows, latest review pin mismatch and missing check evidence; actual pinned comparator counts with uncertainty and recommendation for C whether F-182 should be replaced or remain blocked. No actual owner-host, native subscription, paid or secret work. Independent R review of report; no auto-unblock or promotion of either rejected F-182 candidate."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-27T13:10:00Z",
-        "heartbeat_at": "2026-12-27T13:10:00Z",
-        "base_sha": "746d20cb24cd57d582ec21381497396c7c1932b7"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -73991,7 +73985,80 @@
           }
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-27T13:11:00Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-27T13:10:00Z",
+            "heartbeat_at": "2026-12-27T13:11:00Z",
+            "base_sha": "d89cf5e5dc931e00a8850dbfa6a0628401ab3f76"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "claude/f-186-completion-evidence-diagnosis-8ed0",
+            "base_sha": "d82490b90c57ccf2d649edff4e074d587b4950c9",
+            "head_sha": "0c7c1196a2bc22d541e8cad21e54dc35a153e610",
+            "changed_paths": [
+              "docs/agent-evidence/F-186.md"
+            ]
+          },
+          "summary": "Independent laptop R approves read-only F-186 report 0c7c119. Sole path docs/agent-evidence/F-186.md vs claim base d82490b. Covers F-182 both R rejections, five sanitized adversarial fixtures, terminal_evidence schema proposal, keep F-182 blocked / no auto-unblock. Recomputed summarizeDelivery on current main at 2026-12-27T13:00:00Z: 177 complete, integrated_to_complete.known 142 median 130500 ms matches report table. node --test 26/26. Report not merged; F-182 remains blocked.",
+          "findings": [],
+          "commands": [
+            {
+              "command": "git diff --name-only d82490b90c57ccf2d649edff4e074d587b4950c9 0c7c1196a2bc22d541e8cad21e54dc35a153e610",
+              "expected": "F-186.md only",
+              "observed": "docs/agent-evidence/F-186.md"
+            },
+            {
+              "command": "summarizeDelivery main asOf 2026-12-27T13:00:00Z",
+              "expected": "142 known / 177 complete per report",
+              "observed": "142 known median 130500; 177 complete"
+            },
+            {
+              "command": "node --test",
+              "expected": "26/26",
+              "observed": "26 pass"
+            },
+            {
+              "command": "F-182 queue status after review commits",
+              "expected": "blocked unchanged",
+              "observed": "blocked"
+            }
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No inference. Null not zero."
+          },
+          "elapsed_ms": null,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "model": null,
+            "provider": "Cursor",
+            "routing": "cursor-native-laptop",
+            "contribution": "F-186 terminal evidence diagnosis report review",
+            "evidence_source": "candidate 0c7c1196a2bc22d541e8cad21e54dc35a153e610 docs/agent-evidence/F-186.md; summarizeDelivery on main asOf 2026-12-27T13:00:00Z 177 complete 142 known; F-182 blocked unchanged; report not merged",
+            "uncertainty": "Did not re-run F-182 adversarial node fixtures; counts on current main queue not claim-base snapshot"
+          },
+          "limitations": [
+            "Report not merged to main.",
+            "Did not promote or complete F-186.",
+            "Did not unblock F-182."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-27T13:00:37.205Z",
@@ -74075,6 +74142,23 @@
             "contribution": "F-186 evidence report review claim",
             "evidence_source": "origin/main 746d20cb24cd57d582ec21381497396c7c1932b7",
             "uncertainty": "usage null"
+          }
+        },
+        {
+          "date": "2026-12-27T13:11:00Z",
+          "reason": "Review approve F-186 report 0c7c1196a2bc22d541e8cad21e54dc35a153e610.",
+          "reviewed_head": "0c7c1196a2bc22d541e8cad21e54dc35a153e610",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "model": null,
+            "provider": "Cursor",
+            "routing": "cursor-native-laptop",
+            "contribution": "F-186 terminal evidence diagnosis report review",
+            "evidence_source": "candidate 0c7c1196a2bc22d541e8cad21e54dc35a153e610 docs/agent-evidence/F-186.md; summarizeDelivery on main asOf 2026-12-27T13:00:00Z 177 complete 142 known; F-182 blocked unchanged; report not merged",
+            "uncertainty": "Did not re-run F-182 adversarial node fixtures; counts on current main queue not claim-base snapshot"
           }
         }
       ]
