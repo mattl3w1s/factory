@@ -75775,6 +75775,85 @@
           "C confirms before complete."
         ]
       }
+    },
+    {
+      "id": "F-191",
+      "title": "Expose optional structured versus legacy completion-latency evidence coverage",
+      "kind": "code",
+      "priority": 5,
+      "depends_on": [
+        "F-187",
+        "F-189"
+      ],
+      "allowed_paths": [
+        "docs/tools/queue-summary.mjs",
+        "docs/usage.md"
+      ],
+      "acceptance": [
+        "Add opt-in --completion-evidence-coverage (with explicit --as-of, optional --since) and matching programmatic option. Do not change eligibility/precedence/time calculation from F-187. Return bounded counts for the known integrated_to_complete interval samples in the same inclusive window, split structured vs legacy; sum exactly existing known. Separately show counts of considered complete task records in the current snapshot: valid structured interval (including out-of-window), valid legacy interval, unknown structured (latest structured row present but invalid/missing metadata/time/out-of-order), unknown legacy (no structured key and no valid legacy interval). Snapshot counts are not window counts; unknown not assigned to a time window, no invented timestamps, no history migration, no claim/evidence authority. Exclude invalid task entries consistently with delivery existing filter. Without flag exact existing output including options and error behavior unchanged; flag without as-of sanitized nonzero. Add concise guide invocation/semantics.",
+        "Independent fixtures for valid structured and legacy, malformed latest/no fallback, invalid/negative timestamps, out-of-window/inclusive boundaries, empty, invalid task, all five prior F-182 failures, combined options and default byte/deep equality. Actual pinned queue comparator and original node --test and all summary self-tests. Only listed paths."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-27T14:36:31.136Z",
+          "reason": "Concrete promoted operator utility gap, scoped deterministic ordinary work, no native/protected action.",
+          "agent_provenance": {
+            "role": "C",
+            "harness": "ChatGPT",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "connected GitHub coordinator",
+            "effort": null,
+            "contribution": "Verify recently integrated guides and stage two small observability and sanitized operator-input improvements",
+            "evidence_source": "Pinned main 8be5e1653b5caffdfca378026d581200ef9079dc; F-189 integration ancestor 56c862c893dea40619298c24f8619e6b569a6f0f sole matching blob 3e6af6a630a8fa067a368e5125aa5288b533de34; F-190 integration ancestor 6f6a057b00ff1fe6ca6c9cc872dc7bdf89972f31 sole matching blob 87f15646730abb2370d32a2bdc15dc4c91b18105. Source queue-summary combines structured/legacy known silently; queue-audit CLI currently uncaught parseArgs/stat/read/JSON errors expose raw diagnostics.",
+            "uncertainty": "C independently inspected exact remote diffs, ancestry, code and reported evidence, not executed tests. Actual host/usage unknown."
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-192",
+      "title": "Fail closed with fixed sanitized queue-audit CLI input errors",
+      "kind": "code",
+      "priority": 6,
+      "depends_on": [
+        "F-188",
+        "F-190",
+        "F-180"
+      ],
+      "allowed_paths": [
+        "docs/tools/queue-audit.mjs",
+        "docs/queue-audit.md"
+      ],
+      "acceptance": [
+        "Audit CLI currently throws raw parseArgs/stat/read/JSON/invalid as-of exceptions; add single fixed category stderr, nonzero, no stdout or paths/raw text/stack for invalid args, missing queue, unreadable/nonfile/changed queue, malformed JSON, invalid as-of, unexpected audit/serialization failure and self-test failure. Preserve valid output including input_bytes, audit diagnostic semantics for malformed individual records (do not suppress intended metadata diagnostics), route opt-in, null decisions and read-only/no-mutation. Distinguish tool input rejection from audit findings; keep API behavior unchanged except CLI. Clearly specify minimal top-level shape acceptance compatible with current audit intended malformed-record behavior; reject invalid top-level shape without raw values. Document fixed categories in same scoped guide.",
+        "Actual CLI subprocess negatives including sentinel private argv/path/JSON text not echoed, missing/malformed/empty as-of, nonfile, invalid top-level, malformed record still diagnostics, default/route option and pinned actual queue equality byte/deep except input_bytes if fixture length differs. Preserve all original audit self-tests and node --test; no raw traces, no native/protected work."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-27T14:36:31.136Z",
+          "reason": "Concrete promoted operator utility gap, scoped deterministic ordinary work, no native/protected action.",
+          "agent_provenance": {
+            "role": "C",
+            "harness": "ChatGPT",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "connected GitHub coordinator",
+            "effort": null,
+            "contribution": "Verify recently integrated guides and stage two small observability and sanitized operator-input improvements",
+            "evidence_source": "Pinned main 8be5e1653b5caffdfca378026d581200ef9079dc; F-189 integration ancestor 56c862c893dea40619298c24f8619e6b569a6f0f sole matching blob 3e6af6a630a8fa067a368e5125aa5288b533de34; F-190 integration ancestor 6f6a057b00ff1fe6ca6c9cc872dc7bdf89972f31 sole matching blob 87f15646730abb2370d32a2bdc15dc4c91b18105. Source queue-summary combines structured/legacy known silently; queue-audit CLI currently uncaught parseArgs/stat/read/JSON errors expose raw diagnostics.",
+            "uncertainty": "C independently inspected exact remote diffs, ancestry, code and reported evidence, not executed tests. Actual host/usage unknown."
+          }
+        }
+      ]
     }
   ],
   "decisions": [
