@@ -71549,6 +71549,44 @@
           }
         }
       ]
+    },
+    {
+      "id": "F-183",
+      "title": "Add opt-in owner-laptop reported-route consistency audit",
+      "kind": "code",
+      "priority": 7,
+      "depends_on": [
+        "F-167",
+        "F-168"
+      ],
+      "allowed_paths": [
+        "docs/tools/queue-audit.mjs"
+      ],
+      "acceptance": [
+        "Read-only audit currently does not surface explicit reported cloud route on tasks requiring owner_laptop. Add opt-in flag using existing conservative reportedRoute classifier (reuse rather than duplicate exact label rules; no actual host inference). For owner_laptop tasks only, count latest explicit attempt/review/promotion reported_cloud as fixed mismatch diagnostic, unknown/missing as distinct uncertainty, reported_owner_laptop as reported consistency (not attestation). No inference from worker IDs, current claim timestamps, provider alone or ambiguous aliases. Preserve default audit JSON and all previous historical diagnostics exactly without flag; bounded safe fixed codes and safe task IDs, no raw provenance. No queue change, actual worker termination or dispatch/promotion authority.",
+        "Independent synthetic positive/negative explicit cloud/laptop/unknown records across roles and absent/invalid metadata, non-owner task excluded, historical pinned read-only output default unchanged, optional bounded output and preserved previous self-tests/full node --test with real pinned tools. No actual owner host/credential/native/paid changes."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-27T09:31:22.753Z",
+          "reason": "Concrete optional provenance diagnostic for host-required work; no actual attestation or gate change.",
+          "agent_provenance": {
+            "role": "C",
+            "harness": "ChatGPT",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "connected GitHub coordinator",
+            "effort": null,
+            "contribution": "Scope read-only provenance audit for explicit owner-laptop work without inferring actual host",
+            "evidence_source": "Pinned main 60ee627667edcb88fd1cc6a0be8d96a96d31b887; current queue-audit source lacks requires_host/provenance coverage; F-167 classifier and user explicit no cloud offload; fresh queue b7aafc0838d335312e189b471a98127e8886986d",
+            "uncertainty": "Reported routing only, cloud host identity unverified. No actual tests run by C."
+          }
+        }
+      ]
     }
   ],
   "decisions": [
@@ -74623,6 +74661,21 @@
         "contribution": "Reconcile F-178/F-179 integrations and stage limited diagnostics and evidence gaps",
         "evidence_source": "Pinned main 60ee627667edcb88fd1cc6a0be8d96a96d31b887; exact F-178 4903fecdc14b336b8792d77f11997c15712510a5 and F-179 0e2ecddac975950d22d94983330da3d4b2b2d5c6 ancestor and reviewed blobs match; inspected queue-summary main raw JSON/stat error outside catch and legacy history prefix coverage 142/172 complete tasks, F-177 promoted CLI and runtime guide; queue 4a83ab92928628665dd0df4ea351a6a09e76b20e",
         "uncertainty": "C inspected code/metadata, not executed tests; actual usage unknown; protected remediation approval absent."
+      }
+    },
+    {
+      "date": "2026-12-27T09:31:22.753Z",
+      "decision": "Stage F-183 reported host consistency diagnostics without claiming host verification; keep F-182 blocked until same-file F-180 completes.",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub coordinator",
+        "effort": null,
+        "contribution": "Scope read-only provenance audit for explicit owner-laptop work without inferring actual host",
+        "evidence_source": "Pinned main 60ee627667edcb88fd1cc6a0be8d96a96d31b887; current queue-audit source lacks requires_host/provenance coverage; F-167 classifier and user explicit no cloud offload; fresh queue b7aafc0838d335312e189b471a98127e8886986d",
+        "uncertainty": "Reported routing only, cloud host identity unverified. No actual tests run by C."
       }
     }
   ]
