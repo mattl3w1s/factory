@@ -3669,15 +3669,94 @@
         "Add docs/tools/run-efficiency.mjs --data DIR [--run ID]: read the Store SQLite read-only and print per run: status, adapter, context, turns, tool calls by tool name, distinct files read, the four token counts and cache-read share. Count only what provider events actually report and say what is not observable (for example files read through shell commands). Never print prompts, tool output or file contents.",
         "--self-test builds a synthetic data directory and covers a missing result event and a non-Claude run. No protected path changes, no live solver trials, no new dependencies, missing telemetry is null and never zero. Run node --test."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-01",
-        "claimed_at": "2026-12-27T23:07:05.618Z",
-        "heartbeat_at": "2026-12-27T23:07:05.618Z",
-        "base_sha": "3a52ebeae6bbe7384053a6faa398d1282299573f"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-27T23:08:44.346Z",
+          "worker_id": "I-laptop-01",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "claimed_at": "2026-12-27T23:07:05.618Z",
+            "heartbeat_at": "2026-12-27T23:08:44.346Z",
+            "base_sha": "3a52ebeae6bbe7384053a6faa398d1282299573f"
+          },
+          "candidate": {
+            "branch": "claude/f-203-run-efficiency-laptop01",
+            "base_sha": "3a52ebeae6bbe7384053a6faa398d1282299573f",
+            "head_sha": "9c9c2442d99ac612dd8707a19f0b5242050f2908",
+            "changed_paths": [
+              "docs/tools/run-efficiency.mjs",
+              "docs/usage.md"
+            ]
+          },
+          "summary": "Adds a read-only offline report over the Store SQLite: per run status, adapter, context, turns, tool calls by name, distinct files read by the provider read tool, four token counts, cache-read share and completeness flags. Unreported values are null. Output carries only counts and sanitized names. Documented in docs/usage.md.",
+          "commands": [
+            {
+              "command": "node docs/tools/run-efficiency.mjs --self-test (node 24.11.0, host, candidate head)",
+              "expected": "pass",
+              "observed": "self-test passed. Synthetic data covers missing result event, Claude, Pi, Cursor, mock, content canary, unchanged store bytes, unknown run and missing store"
+            },
+            {
+              "command": "node --test (node 24.11.0, host, candidate head)",
+              "expected": "all pass",
+              "observed": "28 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "node docs/tools/run-efficiency.mjs --data <local Factory data directory>",
+              "expected": "report without content",
+              "observed": "9 runs: 5 mock with null telemetry, 3 Claude with complete streams and tokens, 1 Pi with incomplete stream and null telemetry. Values not independently cross-checked"
+            },
+            {
+              "command": "git diff --check base head; git diff --name-only base head",
+              "expected": "clean, allowed paths only",
+              "observed": "clean; the two allowed paths"
+            }
+          ],
+          "missing_evidence": [
+            "Pi and Cursor tool parsing tested with synthetic events only; the one stored Pi run has a session header and no tool events. Pi shapes follow the installed Pi 1.8.0 JSON docs; Cursor shapes are unverified",
+            "Container check (factory-verify image) not run",
+            "No baseline fail-to-pass comparison: new tool"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Session counters and quota not exposed to the worker."
+          },
+          "elapsed_ms": 98728,
+          "retries": 0,
+          "interventions": 0,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "6b85b77f-b0cb-4ce3-a881-e14576ea7165",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "Sonnet 5.6",
+            "provider": "Anthropic",
+            "model_version": "claude-sonnet-5-6",
+            "routing": "native Claude Code on owner laptop",
+            "effort": "medium",
+            "contribution": "F-203 implementation",
+            "evidence_source": "candidate 9c9c2442d99ac612dd8707a19f0b5242050f2908",
+            "uncertainty": "Billing and token counters not observed. elapsed_ms covers claim to submission only."
+          },
+          "limitations": [
+            "Files read through shell or search tools are not observable",
+            "Claude token totals may or may not include subagent calls",
+            "Cursor turns and cache-read share are null",
+            "No subagents, live solver trials or new dependencies"
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -7870,5 +7949,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-27T23:07:05.618Z"
+  "updated_at": "2026-12-27T23:08:44.346Z"
 }
