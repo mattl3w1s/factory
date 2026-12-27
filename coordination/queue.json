@@ -71405,14 +71405,8 @@
         "Current main calls parseArgs/statSync/readFileSync/JSON.parse outside its fixed-error catch, so malformed JSON or missing/unreadable path can emit raw stack/file paths/input snippets; malformed task record collections may throw or silently iterate strings. Make CLI input failures bounded fixed categories (no raw error/code, arg, path, content or stack) and nonzero exit without partial summary. Reject malformed queue top-level/tasks and non-array non-null attempts/reviews/history and invalid promotion record shapes rather than treating malformed records as zero/iterable strings; preserve actual legacy valid missing/null collections and all valid pinned queue output/flags byte-identically. No change to usage, delivery or route semantics, no queue edits.",
         "Independent child-process positive/negative fixture tests for malformed JSON containing marker, missing/unreadable file, invalid args, malformed collection/top-level and valid queue all flags; no marker/path/stack output, nonzero and bounded errors; compare valid pinned before/after, full preserved node --test and existing self-tests with real pinned tools. No protected/native/paid changes."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-27T10:05:00Z",
-        "heartbeat_at": "2026-12-27T10:05:00Z",
-        "base_sha": "9ed499d6d22d1860cd05c360ef8d8f51a59447dd"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -71487,7 +71481,74 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-27T10:06:00Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-27T10:05:00Z",
+            "heartbeat_at": "2026-12-27T10:06:00Z",
+            "base_sha": "dfb88f487e9e05c33035ccc2f3531d48ad55de50"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cloud/f-180-summary-errors-1798363987094",
+            "base_sha": "0f8451a4d697f84190cd5ac4b41fc638c162c544",
+            "head_sha": "b3c05946d98b117edbc2f93a497d56fa99681a1e",
+            "changed_paths": [
+              "docs/tools/queue-summary.mjs"
+            ]
+          },
+          "summary": "Independent laptop R approves cloud candidate b3c05946. Sole change docs/tools/queue-summary.mjs vs attempt base 0f8451a. Bounded CLI error categories, fail-closed queue shape validation, cliInputSelfTest added. node --test 26/26 and queue-summary --self-test (incl CLI input sanitization) on candidate file checked out from remote tip. Not laptop claude/f-180-summary-cli-guard-8ed0. Not promoted.",
+          "findings": [],
+          "commands": [
+            {
+              "command": "git diff --name-only 0f8451a4d697f84190cd5ac4b41fc638c162c544..b3c05946d98b117edbc2f93a497d56fa99681a1e",
+              "expected": "queue-summary.mjs only",
+              "observed": "docs/tools/queue-summary.mjs"
+            },
+            {
+              "command": "node --test with candidate queue-summary.mjs",
+              "expected": "26/26",
+              "observed": "26 pass 0 fail"
+            },
+            {
+              "command": "node docs/tools/queue-summary.mjs --self-test",
+              "expected": "all suites incl CLI input",
+              "observed": "nine self-test lines passed incl CLI input sanitization"
+            }
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No inference. Null not zero."
+          },
+          "elapsed_ms": null,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "model": null,
+            "provider": "Cursor",
+            "routing": "cursor-native-laptop",
+            "contribution": "F-180 independent review cloud queue-summary CLI errors",
+            "evidence_source": "candidate b3c05946d98b117edbc2f93a497d56fa99681a1e from origin cloud/f-180-summary-errors-1798363987094; not laptop d3be2c68; git diff 0f8451a4d697f84190cd5ac4b41fc638c162c544..b3c05946d98b117edbc2f93a497d56fa99681a1e sole path; node --test 26/26; queue-summary --self-test incl CLI input",
+            "uncertainty": "Did not rerun cloud 20/20 byte-identical CLI matrix; usage null"
+          },
+          "limitations": [
+            "Not promoted.",
+            "Did not duplicate cloud 36-case child-process matrix or 20/20 byte-identical CLI combo rerun."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-27T09:30:02.960Z",
@@ -71576,6 +71637,23 @@
             "contribution": "F-180 independent cloud candidate review claim",
             "evidence_source": "origin/main 9ed499d6d22d1860cd05c360ef8d8f51a59447dd; candidate b3c05946d98b117edbc2f93a497d56fa99681a1e cloud branch only",
             "uncertainty": "usage null"
+          }
+        },
+        {
+          "date": "2026-12-27T10:06:00Z",
+          "reason": "Review approve cloud F-180 b3c05946d98b117edbc2f93a497d56fa99681a1e.",
+          "reviewed_head": "b3c05946d98b117edbc2f93a497d56fa99681a1e",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "model": null,
+            "provider": "Cursor",
+            "routing": "cursor-native-laptop",
+            "contribution": "F-180 independent review cloud queue-summary CLI errors",
+            "evidence_source": "candidate b3c05946d98b117edbc2f93a497d56fa99681a1e from origin cloud/f-180-summary-errors-1798363987094; not laptop d3be2c68; git diff 0f8451a4d697f84190cd5ac4b41fc638c162c544..b3c05946d98b117edbc2f93a497d56fa99681a1e sole path; node --test 26/26; queue-summary --self-test incl CLI input",
+            "uncertainty": "Did not rerun cloud 20/20 byte-identical CLI matrix; usage null"
           }
         }
       ]
