@@ -294,7 +294,7 @@
       "priority": 20,
       "title": "Dashboard: visible usage coverage and verified delivery summary",
       "kind": "code",
-      "status": "claimed",
+      "status": "submitted",
       "depends_on": [],
       "allowed_paths": [
         "web/"
@@ -305,7 +305,106 @@
         "Keep UI local-only, escaped text, clear empty and loading states; check demo and fixture cases (all unknown, partial, known zero, verified and failed), node --test, and report independent task-check commands and before/after evidence.",
         "Scope a small coherent patch; no invented usage/quota fields."
       ],
-      "attempts": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-27T19:58:07.607Z",
+          "worker_id": "I-laptop-01",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "claimed_at": "2026-12-27T19:55:41.523Z",
+            "heartbeat_at": "2026-12-27T19:58:07.607Z",
+            "base_sha": "dbffdc6906ee1997523b5ea866a6c631a2373fb9"
+          },
+          "candidate": {
+            "branch": "claude/f-002-dashboard-coverage-laptop01",
+            "base_sha": "dbffdc6906ee1997523b5ea866a6c631a2373fb9",
+            "head_sha": "cb6ce9f3b4445250c602f4d40d08d2e9e1a3e52d",
+            "changed_paths": [
+              "web/app.js",
+              "web/index.html",
+              "web/style.css"
+            ]
+          },
+          "summary": "Dashboard shows Known/Partial/Unknown coverage separately for input, output, cache read, cache write and reported cost, across recent runs and for the selected run (flags usage reports missing a field). Adds Failed and In progress counts, status, solver route, requested and provider-reported model, verification and candidate availability, and empty/loading/load-failure states. Existing API only; web/ only.",
+          "commands": [
+            {
+              "command": "node --test (node 24.11.0, host, on candidate head)",
+              "expected": "26/26",
+              "observed": "26 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "node --check web/app.js; git diff --check",
+              "expected": "clean",
+              "observed": "clean"
+            },
+            {
+              "command": "worker-local check.mjs CANDIDATE (real server.mjs and Store, seeded fixtures: empty, all unknown, known zero, partial, verified, failed, running, untrusted model string; headless Chrome); sha256 d60d243e159ad12f4bdee31aa906130707a06397033f6e651d3265b147eed070",
+              "expected": "all pass",
+              "observed": "18 passed, 0 failed"
+            },
+            {
+              "command": "same check.mjs against web/ and src/ from base dbffdc6",
+              "expected": "fails on base",
+              "observed": "2 passed, 16 failed; the passes are no HTML injection and no page exceptions"
+            },
+            {
+              "command": "worker-local demo.mjs CANDIDATE (real Kernel demo mock run viewed in headless Chrome); sha256 c845ef309eb446929b13960d5fe51a955f0041dae4a2a78aac6ec459a358eb07",
+              "expected": "verified, usage unknown not zero",
+              "observed": "3 passed, 0 failed"
+            },
+            {
+              "command": "visual inspection of one full-page screenshot at 1300px width",
+              "expected": "readable",
+              "observed": "readable"
+            }
+          ],
+          "missing_evidence": [
+            "Independent R review",
+            "Not promoted",
+            "No native provider run: reported-model extraction is tested only with synthetic events",
+            "Narrow/mobile widths not visually checked",
+            "The load-failure state and the >500-event paging path were not exercised",
+            "Check scripts are worker-local and not published; R should check independently"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Session counters and quota not exposed to the worker."
+          },
+          "elapsed_ms": 146084,
+          "retries": 0,
+          "interventions": 0,
+          "limitations": [
+            "Cross-run coverage counts runs that reported a value and cannot see gaps inside a run",
+            "A provider message with no usage report at all is undetectable from usage events",
+            "Reported model reads system/init model or assistant message_end provider/model when present; otherwise Not reported",
+            "Full-repository baseline not separately measured"
+          ],
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "db41afb9-db03-46f7-8466-b2b02e0db9c0",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "Sonnet 5.6",
+            "provider": "Anthropic",
+            "model_version": "claude-sonnet-5-6",
+            "routing": "native Claude Code on owner laptop",
+            "effort": null,
+            "contribution": "F-002 implementation, task checks and submission",
+            "evidence_source": "claim base dbffdc6906ee1997523b5ea866a6c631a2373fb9; candidate cb6ce9f3b4445250c602f4d40d08d2e9e1a3e52d",
+            "uncertainty": "Effort and billing not observed."
+          }
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -332,13 +431,7 @@
           }
         }
       ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-01",
-        "claimed_at": "2026-12-27T19:55:41.523Z",
-        "heartbeat_at": "2026-12-27T19:55:41.523Z",
-        "base_sha": "dbffdc6906ee1997523b5ea866a6c631a2373fb9"
-      }
+      "claim": null
     },
     {
       "id": "F-003",
@@ -83228,5 +83321,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-27T19:57:48.325Z"
+  "updated_at": "2026-12-27T19:58:07.607Z"
 }
