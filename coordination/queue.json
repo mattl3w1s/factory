@@ -3658,15 +3658,65 @@
         "Add docs/tools/dispatch-usage-queue.mjs that reads a bounded local FACTORY_USAGE_LEDGER JSONL file (promoted claude-usage-shim.mjs record lines). Require explicit --task and --role filters and inclusive UTC --since plus --until dispatch/attempt bounds. Include every record whose task_id and role match and whose ended_at (else started_at) lies in the window; fail closed if required flags are missing or timestamps invalid. Aggregate matching records into one queue-attempt usage object: per-field sums only when every included record has a valid non-negative integer for that token field, otherwise that field is null; reported_cost is the sum of estimated_cost_usd only when every included record has a valid non-negative finite value, otherwise null; subscription_coverage and actual_charges are always null in output. Apply queue-summary classifyUsage to the aggregate. Stdout is allowlisted only: usage, completeness, explanation, indicative:true, and bounded scope metadata (task, role, since, until, record_count)—no prompts, paths, or secrets.",
         "Deterministic --self-test with multiple ledger lines: same task/role in-window records aggregate (multi-invocation), out-of-window and wrong-task lines excluded, all-zero lines yield unknown nulls not numeric zero, negative token fails closed. Document in docs/usage.md that the ledger is indicative telemetry not authoritative evidence, that operators must set the window to cover the full dispatch/attempt, and point to runtime-usage-queue.mjs for Factory cli-result. No coordination/, protected, or kernel changes. node --test unchanged pass; independent R review."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-27T22:03:33Z",
-        "heartbeat_at": "2026-12-27T22:03:33Z",
-        "base_sha": "f54e70c877a410cbf1604ad6e722a7b7a67da249"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-27T22:04:14Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-27T22:03:33Z",
+            "heartbeat_at": "2026-12-27T22:03:33Z",
+            "base_sha": "f54e70c877a410cbf1604ad6e722a7b7a67da249"
+          },
+          "candidate": {
+            "branch": "claude/f-202-dispatch-usage-queue-8ed0",
+            "base_sha": "d2ffdc035dc8b69a06441b326cd6b7c705262ba8",
+            "head_sha": "0c37540a4bd225b21db9e3a7f6bec1bb162223ff",
+            "changed_paths": [
+              "docs/tools/dispatch-usage-queue.mjs",
+              "docs/usage.md"
+            ]
+          },
+          "summary": "dispatch-usage-queue.mjs: required task/role/window filters, multi-record sum, indicative stdout, billing fields null; docs/usage.md ledger vs runtime-usage-queue.",
+          "commands": [
+            {
+              "command": "node docs/tools/dispatch-usage-queue.mjs --self-test",
+              "expected": "multi-record aggregate",
+              "observed": "pass"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "26/26",
+              "observed": "26 pass"
+            }
+          ],
+          "missing_evidence": [
+            "Independent R review"
+          ],
+          "usage": null,
+          "cost": null,
+          "quota": null,
+          "elapsed_s": null,
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "model": "Grok 4.7",
+            "provider": "Cursor",
+            "model_version": "cursor-grok-4.6",
+            "routing": "cursor-native-laptop",
+            "contribution": "F-202 dispatch ledger aggregator",
+            "evidence_source": "claim d2ffdc035dc8b69a06441b326cd6b7c705262ba8; candidate 0c37540a4bd225b21db9e3a7f6bec1bb162223ff",
+            "uncertainty": null
+          }
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -3700,6 +3750,23 @@
             "routing": "cursor-native-laptop",
             "contribution": "F-202 claim",
             "evidence_source": "origin/main f54e70c877a410cbf1604ad6e722a7b7a67da249",
+            "uncertainty": null
+          }
+        },
+        {
+          "date": "2026-12-27T22:04:14Z",
+          "reason": "Submit F-202 attempt 1.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "model": "Grok 4.7",
+            "provider": "Cursor",
+            "model_version": "cursor-grok-4.6",
+            "routing": "cursor-native-laptop",
+            "contribution": "F-202 dispatch ledger aggregator",
+            "evidence_source": "claim d2ffdc035dc8b69a06441b326cd6b7c705262ba8; candidate 0c37540a4bd225b21db9e3a7f6bec1bb162223ff",
             "uncertainty": null
           }
         }
