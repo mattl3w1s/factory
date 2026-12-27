@@ -12,7 +12,7 @@ import { tmpdir } from 'node:os';
 import { isAbsolute, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const IMAGE = 'node:24.11.0-bookworm';
+const IMAGE = 'factory-verify:node24.11.0-age1.2.1';
 const ID = 'baseline-tests';
 const HASH = /^[a-f0-9]{64}$/;
 const COMMIT = /^[a-f0-9]{40}$/;
@@ -369,7 +369,7 @@ async function selfTest() {
   await expect('config_mismatch', { configSha256: '5'.repeat(64) });
   await expect('config_mismatch', {}, { target: { configPinned: false } });
   await expect('kernel_mismatch', {}, { target: { kernelPinned: false } });
-  const bad = Buffer.from(data.toString().replace('node:24.11.0-bookworm', '--host'));
+  const bad = Buffer.from(data.toString().replace('factory-verify:node24.11.0-age1.2.1', '--host'));
   await expect('unexpected_check', { configSha256: sha256(bad) }, { target: { config: bad } });
   const extra = Buffer.from(data.toString().replace('"timeoutMs":120000', '"timeoutMs":120000,"extra":true'));
   await expect('unexpected_check', { configSha256: sha256(extra) }, { target: { config: extra } });

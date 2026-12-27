@@ -6,6 +6,9 @@ node = "24.11.0"
 run = "node src/cli.mjs serve"
 [tasks.demo]
 run = "node src/cli.mjs demo"
+[tasks.verify-image]
+description = "Build the local image used by the baseline-tests check"
+run = "docker build -t factory-verify:node24.11.0-age1.2.1 -f .factory/verify.Dockerfile .factory"
 [tasks.test]
 run = "node --test"
 [tasks.doctor]
