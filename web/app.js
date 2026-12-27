@@ -22,8 +22,10 @@ function aggregateCoverage([key,label,format]){
   if(!runs.length)return [label,'—','No runs'];
   if(!reported.length)return [label,'Unknown','Unknown · 0 of '+runs.length+' runs reported'];
   const running=reported.filter(active).length;
-  const state=reported.length===runs.length&&!running?'Known':'Partial';
-  return [label,format(reported.reduce((s,r)=>s+r.usage[key],0)),state+' · '+reported.length+' of '+runs.length+' runs reported'+(running?', '+running+' still in progress':'')];
+  const count=reported.length+' of '+runs.length;
+  // A run total cannot show gaps inside the run, so never call cross-run coverage complete.
+  const state=reported.length===runs.length&&!running?'Reported by all runs ('+count+')':'Partial · '+count+' runs reported'+(running?', '+running+' still in progress':'');
+  return [label,format(reported.reduce((s,r)=>s+r.usage[key],0)),state];
 }
 function runCoverage(r,[key,label,format]){
   const value=r.usage[key];
@@ -58,6 +60,10 @@ function candidate(r){
   }
   if(active(r))return 'Not produced yet';
   return caughtUp||r.status==='no_change'?'No patch recorded':'Checking events…';
+}
+function loadFailed(){
+  $('runs').textContent='Could not load runs.';
+  $('coverage').replaceChildren(row(['Usage','Unknown','Could not load']));
 }
 function renderRuns(){
   text('metric-runs',runs.length);
@@ -152,7 +158,7 @@ async function refresh(){
     runs=await api('/api/runs');renderRuns();
     if(!selected&&runs.length)await select(runs[0].id);
     else {renderSummary();await refreshEvents();}
-  }catch(e){text('notice',e.message);if(!runs.length)$('runs').textContent='Could not load runs.';}finally{loading=false;}
+  }catch(e){text('notice',e.message);if(!runs.length)loadFailed();}finally{loading=false;}
 }
 $('task').addEventListener('submit',async e=>{
   e.preventDefault();text('notice','Submitting…');
@@ -173,6 +179,6 @@ async function init(){
     $('adapter').value=project.native?'pi':'mock';
     if(project.demo)$('prompt').value='Change answer.txt to contain 42 followed by a newline.';
     await refresh();setInterval(refresh,1500);
-  }catch(e){text('notice',e.message);$('runs').textContent='Could not load runs.';$('coverage').replaceChildren(row(['Usage','Unknown','Could not load']));}
+  }catch(e){text('notice',e.message);loadFailed();}
 }
 init();
