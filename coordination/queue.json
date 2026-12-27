@@ -66345,8 +66345,14 @@
         "Read-only queue-audit currently uses symmetric pathOverlap for candidate membership (parent path can match a narrower allowed file) and checks R role/SHA but not approving verdict for promotion states. Tighten candidate scope checks directionally: exact file or descendant of explicitly allowed directory; reject parent paths, invalid paths and empty/malformed candidates in applicable states, preserving intended directory scopes. For promotion_ready/promoting/promoted/complete ordinary code, report a bounded diagnostic if latest independent review lacks actual approval; reviewed with changes_required remains valid and reversible, report-only completion treatment unchanged. Inspect current historical schema variants and preserve existing accurate records; no inferred approvals, queue edits, gate changes, or actual promotion decisions. This remains optional metadata diagnostic, not authority or oracle.",
         "Independent synthetic positive and negative cases for exact/descendant/parent/malformed scopes, approved vs changes-required/missing/nonindependent promotion metadata; preserve 23 existing self-test checks and full node --test, no protected changes. Review independently, report bounded diagnostic output and limitations."
       ],
-      "status": "promotion_ready",
-      "claim": null,
+      "status": "promoting",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "claimed_at": "2026-12-27T06:13:05Z",
+        "heartbeat_at": "2026-12-27T06:13:05Z",
+        "base_sha": "c8afff8be313a8f955562d60163ac7a5b351fcd0"
+      },
       "attempts": [
         {
           "attempt": 1,
@@ -66905,6 +66911,23 @@
             "contribution": "Authorize F-168 promotion after R approve on attempt 2",
             "evidence_source": "origin/main df6df3d00186dc140cd91690ee4c07945b3fe2c9 R review; candidate 724e287; cloud audit self-test 23+63; node --test 26/26",
             "uncertainty": "Historical audit cmp not rerun this turn; R not promoted; C does not promote."
+          }
+        },
+        {
+          "date": "2026-12-27T06:13:05Z",
+          "reason": "Claim F-168 promotion of reviewed candidate 724e287d83e5beac7b145c56907f836887239a46. Apply queue-audit.mjs only. C confirms before complete.",
+          "reviewed_head": "724e287d83e5beac7b145c56907f836887239a46",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "model": null,
+            "provider": "Cursor",
+            "routing": "cursor-native-laptop",
+            "contribution": "F-168 promotion claim",
+            "evidence_source": "origin/main c8afff8be313a8f955562d60163ac7a5b351fcd0",
+            "uncertainty": "usage null"
           }
         }
       ]
