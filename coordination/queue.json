@@ -70598,8 +70598,14 @@
         "Current summarizeQueue copies arbitrary string task IDs and arbitrary status keys into output despite bounded sanitized contract; delivery uses only permissive pattern. Restrict displayed IDs to actual F- plus digits (bounded length; handle invalid IDs consistently in output and delivery), map unrecognized status to fixed unknown without arbitrary object keys, preserve task/record denominator semantics and accurately represent omission of malformed IDs without emitting raw markers. Prevent special keys such as __proto__, constructor and unexpected status strings. Inspect existing historical schema and preserve byte-identical ordinary valid F-ID output/old flags, including routing/window and usage semantics. No queue edits or policy/promotion changes.",
         "Independent positive/negative synthetic tests with valid IDs, invalid/raw marker IDs/status keys, special object keys, oversized values and all optional flags; update synthetic fixtures to valid IDs as needed without weakening expected behavior. Bounded actual pinned queue output and preserved full node --test with real tools; independent R; no native calls."
       ],
-      "status": "ready",
-      "claim": null,
+      "status": "claimed",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "claimed_at": "2026-12-27T09:01:32Z",
+        "heartbeat_at": "2026-12-27T09:01:32Z",
+        "base_sha": "b8b4809eb6368f5c3567344bc3163035392121d3"
+      },
       "attempts": [],
       "reviews": [],
       "history": [
@@ -70616,6 +70622,23 @@
             "contribution": "Reconcile actual owner-laptop baseline evidence and scope ordinary preflight/usage observability",
             "evidence_source": "Pinned main 7bbd6b05d1799e305a525d2c91930ae7fd25b0f7; F-176 report b3f2fb2e87a7242cd579503e0de3f0ba4e82d7c6 independently reviewed bb399f2bd4627fd6f2b152750c8a5db6846cdb08; F-174 exact integration 01977c14750e3e1b49f9558f42f07af1d95a8712; pinned verifyChecks, queue-summary source and usage docs; owner issue #1 lacks protected remediation approval; queue 1d38e800c41535dfba7718f64ad96fcc9d965da1",
             "uncertainty": "C inspected source and worker evidence, did not run Docker or tests. Reproduced cached container failure confirmed on owner laptop; original trial image ID unavailable. Cloud and owner quota unknown."
+          }
+        },
+        {
+          "date": "2026-12-27T09:01:32Z",
+          "reason": "Claim F-178 queue-summary ID/status sanitization.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "model": "Grok 4.7",
+            "provider": "Cursor",
+            "model_version": "cursor-grok-4.6",
+            "routing": "cursor-native-laptop",
+            "contribution": "F-178 claim",
+            "evidence_source": "origin/main b8b4809eb6368f5c3567344bc3163035392121d3",
+            "uncertainty": null
           }
         }
       ]
