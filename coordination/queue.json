@@ -79948,6 +79948,114 @@
           }
         }
       ]
+    },
+    {
+      "id": "F-198",
+      "title": "Fix dashboard coverage wording, load-failure state and narrow-width table",
+      "kind": "code",
+      "priority": 10,
+      "depends_on": [
+        "F-002"
+      ],
+      "allowed_paths": [
+        "web/"
+      ],
+      "acceptance": [
+        "Address the three non-blocking F-002 R findings only: cross-run coverage must not claim more than /api/runs shows (e.g. \"Reported by all runs\"); a failed first /api/runs load must not leave the coverage table on Loading; at 375px the selected-run coverage column must not split words.",
+        "Existing API only, escaped text, missing telemetry never zero. Verify each in a real browser before and after; run node --test."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-27T20:02:47.590Z",
+          "reason": "Follow-up to F-002 review findings.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-claude-owner-session",
+            "harness": "Claude Code cloud",
+            "model": "Claude Sonnet",
+            "provider": "Anthropic",
+            "routing": "owner-directed session",
+            "effort": null,
+            "contribution": "queue refill",
+            "evidence_source": "F-002 R findings; null usage in recent submissions; queue file size 4.8 MB",
+            "uncertainty": "token usage not exposed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-199",
+      "title": "Read-only design: record measured token usage for each I/R dispatch",
+      "kind": "report",
+      "priority": 3,
+      "depends_on": [],
+      "allowed_paths": [
+        "docs/agent-evidence/F-199.md"
+      ],
+      "acceptance": [
+        "Worker submissions report usage as null. Using official Claude Code headless output and this repo's coordination/poll.mjs and claude-subscription.mjs, state exactly what usage is observable per dispatch, how to capture it without logging prompts, credentials or account data, which files would change and which need owner authorization. No implementation, no new inference, unknown stays null."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-27T20:02:47.590Z",
+          "reason": "Owner priority is verified results per subscription quota; usage is currently unmeasured.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-claude-owner-session",
+            "harness": "Claude Code cloud",
+            "model": "Claude Sonnet",
+            "provider": "Anthropic",
+            "routing": "owner-directed session",
+            "effort": null,
+            "contribution": "queue refill",
+            "evidence_source": "F-002 R findings; null usage in recent submissions; queue file size 4.8 MB",
+            "uncertainty": "token usage not exposed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-200",
+      "title": "Read-only design: keep the dispatch queue small without losing evidence",
+      "kind": "report",
+      "priority": 4,
+      "depends_on": [],
+      "allowed_paths": [
+        "docs/agent-evidence/F-200.md"
+      ],
+      "acceptance": [
+        "Measure coordination/queue.json size by section without loading it into model context (use scripts). Propose archiving completed tasks that preserves dependency resolution in coordination/poll.mjs, history, unique IDs and the audit/summary tools, plus a deterministic way for workers to read only their task. Give migration and rollback steps and required approvals. Do not modify the queue."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-27T20:02:47.590Z",
+          "reason": "Workers are told to read a queue file of about 4.8 MB; poll buffer limit is 16 MB.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-claude-owner-session",
+            "harness": "Claude Code cloud",
+            "model": "Claude Sonnet",
+            "provider": "Anthropic",
+            "routing": "owner-directed session",
+            "effort": null,
+            "contribution": "queue refill",
+            "evidence_source": "F-002 R findings; null usage in recent submissions; queue file size 4.8 MB",
+            "uncertainty": "token usage not exposed"
+          }
+        }
+      ]
     }
   ],
   "decisions": [
@@ -83520,6 +83628,22 @@
         "effort": null,
         "contribution": "queue-only coordinator transitions",
         "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
+        "uncertainty": "token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-27T20:02:47.590Z",
+      "decision": "Refill: added F-198, F-199, F-200.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "queue refill",
+        "evidence_source": "F-002 R findings; null usage in recent submissions; queue file size 4.8 MB",
         "uncertainty": "token usage not exposed"
       }
     }
