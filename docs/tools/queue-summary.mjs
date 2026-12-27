@@ -335,6 +335,47 @@ function addWindowRecord(window, role, task, rec) {
   }
 }
 
+function emptyWindowRouting({ since, asOf }) {
+  if (since == null || asOf == null) throw windowError('window_requires_since_and_as_of');
+  const sinceMs = parseWindowUtc(since);
+  const asOfMs = parseWindowUtc(asOf);
+  if (sinceMs == null || asOfMs == null) throw windowError('invalid_window_timestamp');
+  if (sinceMs > asOfMs) throw windowError('reversed_window');
+  return {
+    sinceMs,
+    asOfMs,
+    coverage: {
+      ...emptyRoutingCoverage(),
+      scope: 'records whose own timestamp is inside [since, as_of], both ends inclusive',
+      since,
+      as_of: asOf,
+      timestamp_fields: WINDOW_TIMESTAMPS,
+      excluded: Object.fromEntries(ROLES.map(role =>
+        [role, { outside_window: 0, missing_timestamp: 0, invalid_timestamp: 0 }])),
+      notes: [
+        'same inclusive per-role timestamp selection as --window-token-totals',
+        'reported provenance labels only; same classification as --reported-routing-coverage',
+        'missing, conflicting, uncertain or unrecognized host labels are unknown_ambiguous',
+        'counts only; canonical token fields including measured zero are known; aliases excluded',
+        'recorded window timestamps are not actual usage-time, quota, billing or verified execution route'
+      ]
+    }
+  };
+}
+
+function addWindowRoutingRecord(windowRouting, role, task, rec) {
+  const value = rec?.[WINDOW_TIMESTAMPS[role]];
+  const excluded = windowRouting.coverage.excluded[role];
+  if (value == null) {
+    excluded.missing_timestamp++;
+    return;
+  }
+  const ms = parseWindowUtc(value);
+  if (ms == null) excluded.invalid_timestamp++;
+  else if (!inWindow(ms, windowRouting.sinceMs, windowRouting.asOfMs)) excluded.outside_window++;
+  else addRoutingCoverage(windowRouting.coverage, role, rec);
+}
+
 const hasAliasCells = diagnostic => ROLES.some(role => Object.keys(diagnostic[role]).length);
 
 const VALID_STATUS = new Set([
@@ -509,6 +550,7 @@ export function summarizeQueue(queue, options = {}) {
   const aliases = tokens ? emptyAliasDiagnostic() : null;
   const window = options.windowTokenTotals ? emptyWindow(options) : null;
   const routing = options.reportedRoutingCoverage ? emptyRoutingCoverage() : null;
+  const windowRouting = options.windowReportedRoutingCoverage ? emptyWindowRouting(options) : null;
   const addUsage = (role, task, rec) => {
     if (routing) addRoutingCoverage(routing, role, rec);
     if (tokens) {
@@ -516,6 +558,7 @@ export function summarizeQueue(queue, options = {}) {
       addCacheAliases(aliases, role, task, rec);
     }
     if (window) addWindowRecord(window, role, task, rec);
+    if (windowRouting) addWindowRoutingRecord(windowRouting, role, task, rec);
   };
   for (const task of tasks) {
     if (!task || typeof task !== 'object') continue;
@@ -558,6 +601,7 @@ export function summarizeQueue(queue, options = {}) {
     if (hasAliasCells(window.aliases)) window.totals.cache_alias_diagnostic = window.aliases;
     summary.window_token_totals = window.totals;
   }
+  if (windowRouting) summary.window_reported_routing_coverage = windowRouting.coverage;
   return boundSummary(summary);
 }
 
@@ -678,6 +722,8 @@ function selfTest() {
   console.log('queue-summary window token self-test passed');
   routingCoverageSelfTest();
   console.log('queue-summary reported routing coverage self-test passed');
+  windowRoutingCoverageSelfTest();
+  console.log('queue-summary window reported routing coverage self-test passed');
 }
 
 // Frozen F-139 comparator: since = 01:00, as-of = 02:00.
@@ -1125,6 +1171,79 @@ function routingCoverageSelfTest() {
   assert.ok(Buffer.byteLength(emitSummary(bounded) + '\n') <= MAX_OUTPUT_BYTES);
 }
 
+function windowRoutingCoverageSelfTest() {
+  const since = '2026-12-25T01:00:00Z';
+  const asOf = '2026-12-25T02:00:00Z';
+  const win = { asOf, since };
+  const options = { ...win, windowReportedRoutingCoverage: true };
+  const record = (routing, field, time, usage = {}) => ({
+    [field]: time,
+    provenance: { routing, provider: 'PRIVATE' },
+    candidate: { head_sha: 'abcdef1', changed_paths: ['docs/a.md'] },
+    usage
+  });
+  const inside = ['2026-12-25T01:00:00Z', '2026-12-25T01:30:00.500Z', '2026-12-25T02:00:00Z'];
+  const outside = ['2026-12-25T00:59:59.999Z', '2026-12-25T02:00:00.001Z'];
+  const invalid = ['yesterday', '2026-12-24T24:00:00Z'];
+  const rows = field => [
+    record('cursor-cloud', field, inside[0], { input_tokens: 1 }),
+    record('owner laptop', field, inside[1], { output_tokens: 2 }),
+    record('cloud or laptop', field, inside[2], {}),
+    ...outside.map(time => record('cursor-cloud', field, time, { input_tokens: 9 })),
+    ...invalid.map(time => record('cursor-cloud', field, time, { input_tokens: 9 })),
+    record('cursor-cloud', field, null, { input_tokens: 9 }),
+    null
+  ];
+  const queue = {
+    tasks: [{
+      id: 'T-wr', kind: 'report', status: 'complete',
+      attempts: rows('submitted_at'),
+      reviews: rows('reviewed_at'),
+      promotion: { promoted_at: inside[0], integrated_sha: 'abcdef2', paths: ['docs/a.md'],
+        provenance: { routing: 'connected GitHub and verified TLS Linux cloud Git checkout' },
+        usage: { input_tokens: 0 } }
+    }]
+  };
+  const before = JSON.stringify(queue);
+  const out = summarizeQueue(queue, options);
+  const w = out.window_reported_routing_coverage;
+  for (const role of ['attempts', 'reviews']) {
+    assert.equal(w[role].reported_cloud.records, 1);
+    assert.equal(w[role].reported_owner_laptop.records, 1);
+    assert.equal(w[role].unknown_ambiguous.records, 1);
+    assert.deepEqual(w.excluded[role], { outside_window: 2, missing_timestamp: 2, invalid_timestamp: 2 });
+    const counted = ROUTES.reduce((n, route) => n + w[role][route].records, 0);
+    assert.equal(counted + Object.values(w.excluded[role]).reduce((a, b) => a + b, 0), out[role].records);
+  }
+  assert.equal(w.promotions.reported_cloud.records, 1);
+  assert.deepEqual(w.excluded.promotions, { outside_window: 0, missing_timestamp: 0, invalid_timestamp: 0 });
+  const wrong = summarizeQueue({ tasks: [{ id: 'T-w', attempts: [{ reviewed_at: since }],
+    reviews: [{ submitted_at: since }], promotion: { reviewed_at: since } }] }, options).window_reported_routing_coverage;
+  for (const role of ROLES) assert.equal(wrong.excluded[role].missing_timestamp, 1);
+  const bad = (change, code) =>
+    assert.throws(() => summarizeQueue(queue, { ...options, ...change }), { code });
+  bad({ since: asOf, asOf: since }, 'reversed_window');
+  bad({ since: undefined }, 'window_requires_since_and_as_of');
+  const all = { ...win, tokenTotals: true, reportedRoutingCoverage: true, windowTokenTotals: true };
+  const { window_reported_routing_coverage, ...rest } = summarizeQueue(queue, { ...all, windowReportedRoutingCoverage: true });
+  assert.equal('window_reported_routing_coverage' in summarizeQueue(queue, all), false);
+  assert.deepEqual(rest, summarizeQueue(queue, all));
+  assert.deepEqual(window_reported_routing_coverage, w);
+  assert.equal(JSON.stringify(queue), before);
+  assert.doesNotMatch(JSON.stringify(w), /PRIVATE|T-wr|abcdef/);
+  const many = { tasks: Array.from({ length: 5000 }, () => queue.tasks[0]) };
+  const bounded = summarizeQueue(many, { ...options, ...all, windowReportedRoutingCoverage: true });
+  assert.equal(bounded.window_reported_routing_coverage.attempts.reported_cloud.records, 5000);
+  assert.ok(Buffer.byteLength(emitSummary(bounded) + '\n') <= MAX_OUTPUT_BYTES);
+  const pinnedQueue = JSON.parse(readFileSync(new URL('../../coordination/queue.json', import.meta.url)));
+  const pinned = summarizeQueue(pinnedQueue,
+    { ...win, windowTokenTotals: true, reportedRoutingCoverage: true });
+  const pinnedWith = summarizeQueue(pinnedQueue,
+    { ...win, windowTokenTotals: true, reportedRoutingCoverage: true, windowReportedRoutingCoverage: true });
+  const { window_reported_routing_coverage: drop, ...pinnedRest } = pinnedWith;
+  assert.deepEqual(pinnedRest, pinned);
+}
+
 function main() {
   const { values } = parseArgs({
     options: {
@@ -1134,6 +1253,7 @@ function main() {
       'token-totals': { type: 'boolean' },
       'window-token-totals': { type: 'boolean' },
       'reported-routing-coverage': { type: 'boolean' },
+      'window-reported-routing-coverage': { type: 'boolean' },
       'self-test': { type: 'boolean' }
     }
   });
@@ -1154,6 +1274,7 @@ function main() {
   if (values['token-totals']) options.tokenTotals = true;
   if (values['window-token-totals']) options.windowTokenTotals = true;
   if (values['reported-routing-coverage']) options.reportedRoutingCoverage = true;
+  if (values['window-reported-routing-coverage']) options.windowReportedRoutingCoverage = true;
   let pretty;
   try {
     pretty = emitSummary(summarizeQueue(queue, options));
