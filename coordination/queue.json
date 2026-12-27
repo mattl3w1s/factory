@@ -58436,7 +58436,7 @@
         "F-148 observed ok:true with Docker missing and with external pins omitted. Preserve the diagnostic dry-run and existing self-test semantics (ok means receipt produced, not readiness), but add explicit bounded machine-readable prerequisite status: whether all five externally supplied Factory/target/manifest/config/suite pins are present and verified, local Docker image ID availability, and separate dispatch authorization always false. Missing pins or image must never be described as pilot-ready; even all dry-run prerequisites present is not Docker behavioral-oracle proof or dispatch authorization. Report clear reason codes. Do not authorize or enable --launch, actual native trust, billing or fallback; do not change kernel/adapter/benchmark/oracle/fixture/wrapper/report tool or existing acceptance assertions.",
         "Use independent synthetic positive/negative fixture for complete and absent/partial external pins, missing Docker, mismatches and auth refusals; preserve existing launcher self-test and node --test; no native client or real inference, no image pull in this implementation. No new repeated model smoke; R independently verifies exact candidate."
       ],
-      "status": "promoting",
+      "status": "promoted",
       "attempts": [
         {
           "attempt": 1,
@@ -58630,13 +58630,7 @@
           ]
         }
       ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-27T05:52:02Z",
-        "heartbeat_at": "2026-12-27T05:52:02Z",
-        "base_sha": "39a24d7c51253022dab9f5d325305c7d0832a519"
-      },
+      "claim": null,
       "history": [
         {
           "date": "2026-12-25T15:35:12Z",
@@ -58790,8 +58784,103 @@
             "evidence_source": "origin/main 39a24d7c51253022dab9f5d325305c7d0832a519",
             "uncertainty": "model slug not exposed; null"
           }
+        },
+        {
+          "date": "2026-12-27T05:53:09Z",
+          "reason": "Promote F-151 reviewed candidate f8161f0686f9a19875bb99cabd8018d61bc2ce7a as cb6dff94a113bfbfb4dcea1aa6de34803b94c3c7. Path limited to docs/tools/paired-context-pilot-launch.mjs. C must confirm before complete. Leave F-158 blocked. Do not steal F-002.",
+          "reviewed_head": "f8161f0686f9a19875bb99cabd8018d61bc2ce7a",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent independent promotion on owner laptop",
+            "harness_version": null,
+            "model": null,
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-151 integration promotion",
+            "evidence_source": "fresh main through 3bd80db then push cb6dff9",
+            "uncertainty": "model slug not exposed"
+          }
         }
-      ]
+      ],
+      "promotion": {
+        "promoted_at": "2026-12-27T05:53:09Z",
+        "worker_id": "R-laptop-d1a93f6a",
+        "role": "R",
+        "claim": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "claimed_at": "2026-12-27T05:52:02Z",
+          "heartbeat_at": "2026-12-27T05:53:09Z",
+          "base_sha": "39a24d7c51253022dab9f5d325305c7d0832a519"
+        },
+        "reviewed_head": "f8161f0686f9a19875bb99cabd8018d61bc2ce7a",
+        "reviewed_base": "f9033ba7b8f34be754d0294fc5b96fc142cefa61",
+        "integration_base": "3bd80dbb36654cc875e1b711c9f776c49e34f485",
+        "integrated_sha": "cb6dff94a113bfbfb4dcea1aa6de34803b94c3c7",
+        "paths": [
+          "docs/tools/paired-context-pilot-launch.mjs"
+        ],
+        "commands": [
+          {
+            "command": "apply reviewed launcher from f8161f0 onto integration base 3bd80db",
+            "expected": "blob identical to reviewed head; only launcher path",
+            "observed": "cb6dff9; launcher blob matches f8161f0"
+          },
+          {
+            "command": "node docs/tools/paired-context-pilot-launch.mjs --self-test on integrated checkout",
+            "expected": "17 synthetic prerequisite checks",
+            "observed": "17/17"
+          },
+          {
+            "command": "node docs/tools/paired-context-pilot.mjs --self-test",
+            "expected": "preserved pilot generator",
+            "observed": "8/8"
+          },
+          {
+            "command": "node docs/tools/paired-context-pilot-report.mjs --self-test",
+            "expected": "preserved report tool on integrated main",
+            "observed": "53 checks passed (main report tool revision)"
+          },
+          {
+            "command": "mise exec -- node --test",
+            "expected": "baseline",
+            "observed": "26 pass, 0 fail"
+          }
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "subscription_coverage": null,
+          "explanation": "No Claude inference. Usage null, not zero."
+        },
+        "elapsed_ms": null,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+          "harness": "Cursor Agent independent promotion on owner laptop",
+          "harness_version": null,
+          "model": null,
+          "provider": "Cursor",
+          "model_version": null,
+          "routing": "cursor-native-laptop",
+          "effort": null,
+          "contribution": "F-151 integration promotion",
+          "evidence_source": "fresh main through 3bd80db then push cb6dff9",
+          "uncertainty": "model slug not exposed"
+        },
+        "limitations": [
+          "C must confirm before complete.",
+          "No native inference or docker pull."
+        ]
+      }
     },
     {
       "id": "F-152",
