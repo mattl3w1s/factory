@@ -70598,15 +70598,76 @@
         "Current summarizeQueue copies arbitrary string task IDs and arbitrary status keys into output despite bounded sanitized contract; delivery uses only permissive pattern. Restrict displayed IDs to actual F- plus digits (bounded length; handle invalid IDs consistently in output and delivery), map unrecognized status to fixed unknown without arbitrary object keys, preserve task/record denominator semantics and accurately represent omission of malformed IDs without emitting raw markers. Prevent special keys such as __proto__, constructor and unexpected status strings. Inspect existing historical schema and preserve byte-identical ordinary valid F-ID output/old flags, including routing/window and usage semantics. No queue edits or policy/promotion changes.",
         "Independent positive/negative synthetic tests with valid IDs, invalid/raw marker IDs/status keys, special object keys, oversized values and all optional flags; update synthetic fixtures to valid IDs as needed without weakening expected behavior. Bounded actual pinned queue output and preserved full node --test with real tools; independent R; no native calls."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-27T09:01:32Z",
-        "heartbeat_at": "2026-12-27T09:01:32Z",
-        "base_sha": "b8b4809eb6368f5c3567344bc3163035392121d3"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-27T09:03:13Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-27T09:01:32Z",
+            "heartbeat_at": "2026-12-27T09:01:32Z",
+            "base_sha": "b8b4809eb6368f5c3567344bc3163035392121d3"
+          },
+          "candidate": {
+            "branch": "claude/f-178-summary-sanitize-8ed0",
+            "base_sha": "ba757e5b1f993d21fcdf25746906002c62e21ee9",
+            "head_sha": "a7300500b6fe69bcec3766ca32c62f3625a9c487",
+            "changed_paths": [
+              "docs/tools/queue-summary.mjs"
+            ]
+          },
+          "summary": "Restrict queue-summary displayed task IDs to F- plus digits; map unknown statuses to fixed unknown key; Object.create(null) status_counts; delivery flags/claims omit unsafe IDs. Synthetic and pinned-queue self-tests; prior combined-flag output unchanged on real queue.",
+          "commands": [
+            {
+              "command": "mise exec -- node --test",
+              "expected": "26/26",
+              "observed": "26 pass"
+            },
+            {
+              "command": "mise exec -- node docs/tools/queue-summary.mjs --self-test",
+              "expected": "all suites",
+              "observed": "including id/status sanitization"
+            },
+            {
+              "command": "sha256 pinned queue with --token-totals --reported-routing-coverage and window flags",
+              "expected": "match pre-change script",
+              "observed": "match on token/routing/window flag combinations"
+            }
+          ],
+          "missing_evidence": [
+            "Independent R review"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Deterministic local tests; no Factory or metered Claude dispatch."
+          },
+          "elapsed_ms": 900000,
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "model": "Grok 4.7",
+            "provider": "Cursor",
+            "model_version": "cursor-grok-4.6",
+            "routing": "cursor-native-laptop",
+            "contribution": "F-178 queue-summary ID/status sanitization",
+            "evidence_source": "claim ba757e5; candidate a730050 on claude/f-178-summary-sanitize-8ed0",
+            "uncertainty": null
+          }
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -70638,6 +70699,23 @@
             "routing": "cursor-native-laptop",
             "contribution": "F-178 claim",
             "evidence_source": "origin/main b8b4809eb6368f5c3567344bc3163035392121d3",
+            "uncertainty": null
+          }
+        },
+        {
+          "date": "2026-12-27T09:03:13Z",
+          "reason": "Submit F-178 attempt 1 for independent review.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "model": "Grok 4.7",
+            "provider": "Cursor",
+            "model_version": "cursor-grok-4.6",
+            "routing": "cursor-native-laptop",
+            "contribution": "F-178 queue-summary ID/status sanitization",
+            "evidence_source": "claim ba757e5; candidate a730050 on claude/f-178-summary-sanitize-8ed0",
             "uncertainty": null
           }
         }
