@@ -68754,15 +68754,81 @@
         "Document independently promoted directional candidate membership (exact allowed file or descendant of explicit allowed directory; reject ancestor and malformed/reserved paths) and latest independent approval metadata diagnostic with report-only and changes_required distinctions. Use actual pinned audit source and exact diagnostic names; never imply actual authorization, worker termination or promotion. Preserve prior frozen checks and examples, add concise description only to this file.",
         "Run node docs/tools/queue-audit.mjs --self-test and node --test using real pinned tools; run read-only actual pinned queue audit and report bounded counts/limitations. Independent R review. No protected or native changes."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-27T08:02:46Z",
-        "heartbeat_at": "2026-12-27T08:02:46Z",
-        "base_sha": "2eb7405d7a2136b9750e57211b73c2e032f11689"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-27T08:03:20Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-27T08:02:46Z",
+            "heartbeat_at": "2026-12-27T08:03:20Z",
+            "base_sha": "2eb7405d7a2136b9750e57211b73c2e032f11689"
+          },
+          "candidate": {
+            "branch": "claude/f-174-queue-audit-docs-8ed0",
+            "base_sha": "15bc3906ac40ae8bc665ae733e455e4250a69024",
+            "head_sha": "722f1096516abf209971e887c9146bc7b0fbd620",
+            "changed_paths": [
+              "docs/queue-audit.md"
+            ]
+          },
+          "summary": "Document promoted F-168 directional candidate_scope_mismatch rules (exact file or directory descendant; reject ancestors, malformed and reserved .git segments) and missing_approval for ordinary code in promotion states, with reviewed/changes_required and report-only exceptions. Preserved frozen checks; node --test 26/26; queue-audit self-test 23+63; read-only queue audit at 2026-12-27T08:00:00Z: 0 errors, 2 stale_heartbeat warnings.",
+          "commands": [
+            {
+              "command": "mise exec -- node --test",
+              "expected": "26/26",
+              "observed": "26 pass"
+            },
+            {
+              "command": "node docs/tools/queue-audit.mjs --self-test",
+              "expected": "preserved + F-168 cases",
+              "observed": "23 + 63 passed"
+            },
+            {
+              "command": "node docs/tools/queue-audit.mjs --queue coordination/queue.json --as-of 2026-12-27T08:00:00Z",
+              "expected": "bounded read-only summary",
+              "observed": "176 tasks; 0 errors; codes stale_heartbeat:2, worker_termination_unproven:2"
+            },
+            {
+              "command": "git diff --name-only",
+              "expected": "docs/queue-audit.md only",
+              "observed": "docs/queue-audit.md only"
+            }
+          ],
+          "missing_evidence": [
+            "Independent R review"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Deterministic local tests only."
+          },
+          "elapsed_ms": 360000,
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "model": "Grok 4.7",
+            "provider": "Cursor",
+            "model_version": "cursor-grok-4.6",
+            "routing": "cursor-native-laptop",
+            "contribution": "F-174 queue-audit operator documentation",
+            "evidence_source": "parent 15bc3906ac40ae8bc665ae733e455e4250a69024; candidate 722f1096516abf209971e887c9146bc7b0fbd620",
+            "uncertainty": null
+          }
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -68794,6 +68860,23 @@
             "routing": "cursor-native-laptop",
             "contribution": "F-174 claim",
             "evidence_source": "origin/main 2eb7405d7a2136b9750e57211b73c2e032f11689",
+            "uncertainty": null
+          }
+        },
+        {
+          "date": "2026-12-27T08:03:20Z",
+          "reason": "Submit F-174 documentation; claim cleared.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "model": "Grok 4.7",
+            "provider": "Cursor",
+            "model_version": "cursor-grok-4.6",
+            "routing": "cursor-native-laptop",
+            "contribution": "F-174 queue-audit operator documentation",
+            "evidence_source": "parent 15bc3906ac40ae8bc665ae733e455e4250a69024; candidate 722f1096516abf209971e887c9146bc7b0fbd620",
             "uncertainty": null
           }
         }
