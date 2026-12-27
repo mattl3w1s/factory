@@ -71856,14 +71856,8 @@
         "Read-only audit currently does not surface explicit reported cloud route on tasks requiring owner_laptop. Add opt-in flag using existing conservative reportedRoute classifier (reuse rather than duplicate exact label rules; no actual host inference). For owner_laptop tasks only, count latest explicit attempt/review/promotion reported_cloud as fixed mismatch diagnostic, unknown/missing as distinct uncertainty, reported_owner_laptop as reported consistency (not attestation). No inference from worker IDs, current claim timestamps, provider alone or ambiguous aliases. Preserve default audit JSON and all previous historical diagnostics exactly without flag; bounded safe fixed codes and safe task IDs, no raw provenance. No queue change, actual worker termination or dispatch/promotion authority.",
         "Independent synthetic positive/negative explicit cloud/laptop/unknown records across roles and absent/invalid metadata, non-owner task excluded, historical pinned read-only output default unchanged, optional bounded output and preserved previous self-tests/full node --test with real pinned tools. No actual owner host/credential/native/paid changes."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-27T09:39:30Z",
-        "heartbeat_at": "2026-12-27T09:39:30Z",
-        "base_sha": "c774a271de28c450e213f93dbf6ad7e23e8f0f5c"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -71932,7 +71926,85 @@
           }
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-27T09:40:15Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-27T09:39:30Z",
+            "heartbeat_at": "2026-12-27T09:40:15Z",
+            "base_sha": "0998e1255948d3373052d9a9752f29bbc71192c3"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "claude/f-183-owner-laptop-route-audit-8ed0",
+            "base_sha": "545bafa8bb185dd70f59bedecce23b2be7f1245d",
+            "head_sha": "61f09664178b3b5dbdc75866b8e7be8340064436",
+            "changed_paths": [
+              "docs/tools/queue-audit.mjs"
+            ]
+          },
+          "summary": "Independent review approves F-183 candidate 61f0966. Sole path queue-audit.mjs; opt-in --owner-laptop-reported-route-audit with 6-case route self-test (23+63+6 total). Default audit JSON unchanged without flag; flag emits bounded owner_laptop_route_audit. node --test 26/26. Not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Reuses reportedRoute classifier; owner_laptop requires_host tasks only per self-test."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-only 545bafa..61f0966",
+              "expected": "queue-audit only",
+              "observed": "docs/tools/queue-audit.mjs"
+            },
+            {
+              "command": "queue-audit.mjs --self-test",
+              "expected": "23+63+6 route",
+              "observed": "passed"
+            },
+            {
+              "command": "default vs --owner-laptop-reported-route-audit",
+              "expected": "no section vs bounded audit",
+              "observed": "match"
+            },
+            {
+              "command": "node --test candidate",
+              "expected": "26/26",
+              "observed": "26 pass"
+            }
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No inference; null not zero."
+          },
+          "elapsed_ms": null,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "model": null,
+            "provider": "Cursor",
+            "routing": "cursor-native-laptop",
+            "contribution": "F-183 owner-laptop route audit review",
+            "evidence_source": "candidate 61f09664178b3b5dbdc75866b8e7be8340064436",
+            "uncertainty": "usage null"
+          },
+          "limitations": [
+            "Not promoted.",
+            "F-180/F-181 untouched."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-27T09:31:22.753Z",
@@ -72015,6 +72087,23 @@
             "routing": "cursor-native-laptop",
             "contribution": "F-183 review claim",
             "evidence_source": "origin/main c774a271de28c450e213f93dbf6ad7e23e8f0f5c",
+            "uncertainty": "usage null"
+          }
+        },
+        {
+          "date": "2026-12-27T09:40:15Z",
+          "reason": "Review F-183 61f09664178b3b5dbdc75866b8e7be8340064436: approve. Not promoted.",
+          "reviewed_head": "61f09664178b3b5dbdc75866b8e7be8340064436",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "model": null,
+            "provider": "Cursor",
+            "routing": "cursor-native-laptop",
+            "contribution": "F-183 owner-laptop route audit review",
+            "evidence_source": "candidate 61f09664178b3b5dbdc75866b8e7be8340064436",
             "uncertainty": "usage null"
           }
         }
