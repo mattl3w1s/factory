@@ -68754,14 +68754,8 @@
         "Document independently promoted directional candidate membership (exact allowed file or descendant of explicit allowed directory; reject ancestor and malformed/reserved paths) and latest independent approval metadata diagnostic with report-only and changes_required distinctions. Use actual pinned audit source and exact diagnostic names; never imply actual authorization, worker termination or promotion. Preserve prior frozen checks and examples, add concise description only to this file.",
         "Run node docs/tools/queue-audit.mjs --self-test and node --test using real pinned tools; run read-only actual pinned queue audit and report bounded counts/limitations. Independent R review. No protected or native changes."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-27T08:07:30Z",
-        "heartbeat_at": "2026-12-27T08:07:30Z",
-        "base_sha": "af661c667b44dd5b788e8f9d75459853243c3fba"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -68835,7 +68829,85 @@
           }
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-27T08:08:00Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-27T08:07:30Z",
+            "heartbeat_at": "2026-12-27T08:08:00Z",
+            "base_sha": "5ff5f484ac5531700e32d5a4ba59b996fb2e2196"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "claude/f-174-queue-audit-docs-8ed0",
+            "base_sha": "15bc3906ac40ae8bc665ae733e455e4250a69024",
+            "head_sha": "722f1096516abf209971e887c9146bc7b0fbd620",
+            "changed_paths": [
+              "docs/queue-audit.md"
+            ]
+          },
+          "summary": "Independent review approves F-174 docs candidate 722f109. Diff limited to docs/queue-audit.md. Documents F-168 directional candidate_scope_mismatch and missing_approval semantics; spot-check aligns with queue-audit.mjs self-test block. queue-audit --self-test 23+63; read-only audit --as-of 2026-12-27T08:00:00Z 0 errors; node --test 26/26 on claim base. Not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Doc lists added checks 24–31; frozen checks 1–23 preserved per diff read."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-only 15bc390..722f109",
+              "expected": "queue-audit.md only",
+              "observed": "docs/queue-audit.md"
+            },
+            {
+              "command": "queue-audit.mjs --self-test",
+              "expected": "23+63",
+              "observed": "23+63 passed"
+            },
+            {
+              "command": "queue-audit read-only --as-of 2026-12-27T08:00:00Z",
+              "expected": "0 errors",
+              "observed": "0 errors"
+            },
+            {
+              "command": "node --test",
+              "expected": "26/26",
+              "observed": "26 pass"
+            }
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No inference; null not zero."
+          },
+          "elapsed_ms": null,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "model": null,
+            "provider": "Cursor",
+            "routing": "cursor-native-laptop",
+            "contribution": "F-174 queue-audit documentation review",
+            "evidence_source": "candidate 722f1096516abf209971e887c9146bc7b0fbd620; tool on origin/main at review",
+            "uncertainty": "usage null; not line-by-line audit of all 31 checks"
+          },
+          "limitations": [
+            "Not promoted.",
+            "Docs not merged to main in this step."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-27T07:32:50.939Z",
@@ -68919,6 +68991,23 @@
             "contribution": "F-174 doc review claim",
             "evidence_source": "origin/main af661c667b44dd5b788e8f9d75459853243c3fba",
             "uncertainty": "usage null"
+          }
+        },
+        {
+          "date": "2026-12-27T08:08:00Z",
+          "reason": "Review F-174 docs 722f1096516abf209971e887c9146bc7b0fbd620: approve. Not promoted.",
+          "reviewed_head": "722f1096516abf209971e887c9146bc7b0fbd620",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "model": null,
+            "provider": "Cursor",
+            "routing": "cursor-native-laptop",
+            "contribution": "F-174 queue-audit documentation review",
+            "evidence_source": "candidate 722f1096516abf209971e887c9146bc7b0fbd620; tool on origin/main at review",
+            "uncertainty": "usage null; not line-by-line audit of all 31 checks"
           }
         }
       ]
