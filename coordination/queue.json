@@ -3644,14 +3644,8 @@
         "Per completed F-197 mapping, add docs/tools/runtime-usage-queue.mjs that reads a bounded local Factory cli-result.json (or parsed object in self-test) and outputs a queue-attempt usage object: canonical input_tokens, output_tokens, cache_read_tokens, cache_write_tokens, reported_cost; subscription_coverage and actual_charges remain null unless authoritatively present (default null); include F-029 completeness label and short explanation string. Reject or omit prompts, absolute paths, patch bodies, credentials and any field outside the allowlist. Fail closed on oversize input, malformed JSON, negative or non-integer token fields.",
         "Deterministic --self-test including F-158 trial03 numbers (14/3707/300823/50467/0.2690483 → partial). Add a brief operator note to docs/runtime-job-bridge.md showing example invocation after a verified run (opaque job locator only in public text). No coordination/, protected, or kernel changes. node --test unchanged pass; independent R review. No live inference required to implement."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-27T21:05:03.000Z",
-        "heartbeat_at": "2026-12-27T21:05:03.000Z",
-        "base_sha": "97bd1016a9881381ea3f9f1ded006ca889a1b23f"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -3714,7 +3708,105 @@
           }
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-27T21:05:41.000Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-27T21:05:03.000Z",
+            "heartbeat_at": "2026-12-27T21:05:41.000Z",
+            "base_sha": "97bd1016a9881381ea3f9f1ded006ca889a1b23f"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "claude/f-201-runtime-usage-queue-8ed0",
+            "base_sha": "5c487f337e1ed9f459935af2457c5344e8103a3a",
+            "head_sha": "46bcdc055dbfb9c455af58284fdb3d2a2502c06b",
+            "changed_paths": [
+              "docs/tools/runtime-usage-queue.mjs",
+              "docs/runtime-job-bridge.md"
+            ]
+          },
+          "summary": "Independent review approves F-201 attempt 1. Sole diff allowed paths: runtime-usage-queue mapper plus runtime-job-bridge operator note. Bounded read (64 KiB), fail-closed invalid JSON/tokens/cost; stdout usage+completeness+explanation only. Trial03 partial mapping matches F-197 numbers; live private cli-result reproduces 14/3707/300823/50467/0.2690483. subscription_coverage accepts any non-negative finite number when present; billing fields default null. Base and candidate node --test 27/27; tests/ unchanged. Not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "subscription_coverage validator is numeric >=0 only (not quota attestation); self-test uses 1; non-integer 0.75 accepted per C note."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Private cli-result still contains prompt/patch paths; mapper correctly omits them from stdout JSON."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-only 5c487f3..46bcdc0",
+              "expected": "two allowed docs paths only",
+              "observed": "docs/tools/runtime-usage-queue.mjs, docs/runtime-job-bridge.md"
+            },
+            {
+              "command": "mise exec -- node --test on attempt base 5c487f3",
+              "expected": "oracle pass",
+              "observed": "27 pass, 0 fail"
+            },
+            {
+              "command": "mise exec -- node --test on candidate 46bcdc0",
+              "expected": "oracle pass",
+              "observed": "27 pass, 0 fail"
+            },
+            {
+              "command": "node docs/tools/runtime-usage-queue.mjs --self-test",
+              "expected": "trial03 partial + negatives",
+              "observed": "passed"
+            },
+            {
+              "command": "CLI on bounded trial03 cli-result + oversize/invalid inputs",
+              "expected": "partial JSON stdout; fail-closed errors",
+              "observed": "partial mapping; input_too_large on 70KiB file"
+            },
+            {
+              "command": "subscription_coverage 0.75 and -1 probe",
+              "expected": "non-negative accepted; negative rejected",
+              "observed": "complete with 0.75; invalid_subscription_coverage on -1"
+            }
+          ],
+          "missing_evidence": [
+            "Did not independently audit subscription billing authority.",
+            "Hydrated queue audit used for pre-push gate; stub queue.json alone reports archive stub diagnostics."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Deterministic review; no inference; reviewer counters null."
+          },
+          "elapsed_ms": 540000,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Cloud Agent (self-hosted private worker execution)",
+            "model": "Grok",
+            "provider": "Cursor",
+            "model_version": "grok-4.7",
+            "routing": "cursor cloud agent on owner-connected private worker; darwin shell",
+            "contribution": "F-201 attempt 1 independent mapper review",
+            "evidence_source": "candidate 46bcdc055dbfb9c455af58284fdb3d2a2502c06b; detached worktrees; private trial03 cli-result local read",
+            "uncertainty": "Live cli-result path not published; coverage number is syntactic not authoritative quota."
+          },
+          "limitations": [
+            "Not promoted."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-27T21:01:16Z",
@@ -3800,6 +3892,24 @@
             "contribution": "F-201 review claim only",
             "evidence_source": "origin/main 97bd1016a9881381ea3f9f1ded006ca889a1b23f",
             "uncertainty": null
+          }
+        },
+        {
+          "date": "2026-12-27T21:05:41.000Z",
+          "reason": "Independent review approves F-201 attempt 1 candidate 46bcdc055dbfb9c455af58284fdb3d2a2502c06b. Not promoted.",
+          "reviewed_head": "46bcdc055dbfb9c455af58284fdb3d2a2502c06b",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Cloud Agent (self-hosted private worker execution)",
+            "model": "Grok",
+            "provider": "Cursor",
+            "model_version": "grok-4.7",
+            "routing": "cursor cloud agent on owner-connected private worker; darwin shell",
+            "contribution": "F-201 attempt 1 independent mapper review",
+            "evidence_source": "candidate 46bcdc055dbfb9c455af58284fdb3d2a2502c06b; detached worktrees; private trial03 cli-result local read",
+            "uncertainty": "Live cli-result path not published; coverage number is syntactic not authoritative quota."
           }
         }
       ]
@@ -7589,5 +7699,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-27T21:05:03.000Z"
+  "updated_at": "2026-12-27T21:05:41.000Z"
 }
