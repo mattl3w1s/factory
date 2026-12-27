@@ -285,6 +285,25 @@ export function auditQueue(queue, { asOf, ownerLaptopRouteAudit = false } = {}) 
       if (!promotion || typeof promotion.integrated_sha !== 'string' || !SAFE_SHA.test(promotion.integrated_sha)) {
         add(diagnostics, 'error', 'missing_promotion_evidence', id);
       }
+      // Only compare against a valid latest approved R review. The separate
+      // review diagnostics already identify absent, non-approving or bad pins.
+      const review = latest(task.reviews);
+      const attempt = latest(task.attempts);
+      const reviewedHead = promotion?.reviewed_head;
+      const reviewSha = review?.candidate?.head_sha;
+      if (typeof reviewedHead !== 'string' || !SAFE_SHA.test(reviewedHead)) {
+        add(diagnostics, 'error', 'missing_promotion_reviewed_head', id);
+      } else if (review?.role === 'R' && review.verdict === 'approve'
+          && typeof reviewSha === 'string' && SAFE_SHA.test(reviewSha) && reviewedHead !== reviewSha) {
+        add(diagnostics, 'error', 'promotion_reviewed_head_mismatch', id);
+      }
+      if (promotion?.role !== 'R' || !validWorkerId(promotion?.worker_id)) {
+        add(diagnostics, 'error', 'invalid_promotion_worker', id);
+      }
+      if (validWorkerId(attempt?.worker_id) && validWorkerId(promotion?.worker_id)
+          && attempt.worker_id === promotion.worker_id) {
+        add(diagnostics, 'error', 'nonindependent_promotion', id);
+      }
     }
   }
 
@@ -627,7 +646,7 @@ function selfTest() {
     ...scope(['web/app.mjs'], ['web/app.mjs'], status),
     reviews: review == null ? [] : [review],
     ...(status === 'promoting' ? { claim: { role: 'R', worker_id: 'R-b', claimed_at: '2026-12-25T00:00:00Z', heartbeat_at: '2026-12-25T00:00:00Z', base_sha: sha } } : {}),
-    promotion: { integrated_sha: other }
+    promotion: { integrated_sha: other, reviewed_head: sha, role: 'R', worker_id: 'R-promoter' }
   });
   const approval = { role: 'R', worker_id: 'R-b', candidate: { head_sha: sha }, verdict: 'approve' };
   for (const status of APPROVAL_STATUS) {
@@ -646,7 +665,51 @@ function selfTest() {
   check({ ...reviewed('complete', { ...approval, verdict: 'changes_required' }), kind: 'report' },
     'missing_approval', false);
   console.log(`queue-audit scope/approval self-test: ${scopedChecks} checks passed`);
+  promotionMetadataSelfTest(sha, other);
   ownerLaptopRouteAuditSelfTest(sha);
+}
+
+function promotionMetadataSelfTest(sha, other) {
+  const promotion = { integrated_sha: other, reviewed_head: sha, role: 'R', worker_id: 'R-promoter' };
+  const task = fixtureTask({
+    kind: 'code', status: 'complete', allowed_paths: ['docs/a.md'],
+    attempts: [{ worker_id: 'I-a', candidate: { head_sha: sha, changed_paths: ['docs/a.md'] } }],
+    reviews: [{ worker_id: 'R-review', role: 'R', verdict: 'approve', candidate: { head_sha: sha } }],
+    promotion
+  });
+  const codes = ['missing_promotion_reviewed_head', 'promotion_reviewed_head_mismatch',
+    'invalid_promotion_worker', 'nonindependent_promotion'];
+  const cases = [
+    [task, []],
+    [{ ...task, status: 'promoted' }, []],
+    [{ ...task, promotion: { ...promotion, worker_id: 'R-review' } }, []],
+    [{ ...task, promotion: { ...promotion, reviewed_head: null } }, [codes[0]]],
+    [{ ...task, promotion: { ...promotion, reviewed_head: sha.toUpperCase() } }, [codes[0]]],
+    [{ ...task, promotion: { ...promotion, reviewed_head: other } }, [codes[1]]],
+    [{ ...task, promotion: { ...promotion, role: 'I' } }, [codes[2]]],
+    [{ ...task, promotion: { ...promotion, worker_id: 'bad/worker' } }, [codes[2]]],
+    [{ ...task, promotion: { ...promotion, worker_id: 'I-a' } }, [codes[3]]],
+    [{ ...task, promotion: { ...promotion, role: undefined, worker_id: undefined } }, [codes[2]]],
+    [{ ...task, promotion: null }, [codes[0], codes[2]]],
+    [{ ...task, reviews: [], promotion: { ...promotion, reviewed_head: other } }, []],
+    [{ ...task, reviews: [{ ...task.reviews[0], candidate: { head_sha: null } }],
+      promotion: { ...promotion, reviewed_head: other } }, []],
+    [{ ...task, reviews: [{ ...task.reviews[0], verdict: 'changes_required' }],
+      promotion: { ...promotion, reviewed_head: other } }, []],
+    [{ ...task, reviews: [{ ...task.reviews[0], role: 'I' }],
+      promotion: { ...promotion, reviewed_head: other } }, []],
+    [{ ...task, status: 'reviewed', promotion: null }, []],
+    [{ ...task, status: 'promotion_ready', promotion: null }, []],
+    [{ ...task, kind: 'report', promotion: null }, []]
+  ];
+  for (const [input, expected] of cases) {
+    const result = auditQueue({ tasks: [input] });
+    assert.deepEqual(codes.filter(code => result.codes[code]), expected);
+    assert.equal(result.promotion_decision, null);
+    assert.equal(result.claim_action, null);
+    assert.equal(JSON.stringify(result).includes('bad/worker'), false);
+  }
+  console.log(`queue-audit promotion metadata self-test: ${cases.length} checks passed`);
 }
 
 function ownerLaptopRouteAuditSelfTest(sha) {
