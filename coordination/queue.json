@@ -67397,14 +67397,8 @@
         "Existing --reported-routing-coverage is all-time; --window-token-totals has time bounds but cannot show cloud/laptop/unknown provenance coverage for a specific coordination period. Provide a distinct opt-in window routing coverage flag that requires explicit valid --since and --as-of, selects by record timestamp using same inclusive per-role semantics as F-139, reuses F-167 exact conservative classification and coverage count logic; report bounded excluded counts for missing/invalid/outside timestamps. Default, all-time routing and previous window/token/delivery outputs remain byte-identical absent new flag, no duplicate sums or aliases, no raw provenance or inferred consumption/quota/host. Use known zero versus missing, role denominators; recorded window timestamps not actual usage-time or billed consumption.",
         "Independent synthetic inclusive boundary, outside/missing/invalid timestamp, cloud/laptop/unknown, dual provenance and zero/null cases; demonstrate old outputs unchanged and bounded combined flags on 5000-task synthetic and actual pinned queue. Full preserved node --test and previous self-tests; independent R. No native paid, protected or dashboard changes."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-27T06:15:10Z",
-        "heartbeat_at": "2026-12-27T06:15:10Z",
-        "base_sha": "c1868bb03eabef90ae429303aac98048392d64c7"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -67473,7 +67467,90 @@
           }
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-27T06:15:45Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-27T06:15:10Z",
+            "heartbeat_at": "2026-12-27T06:15:45Z",
+            "base_sha": "39582297dbe0ea4b4c20b208d1e0f528975dcffd"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "claude/f-171-window-routing-8ed0",
+            "base_sha": "a2c0102df5f5d4a95d6e5355d7b57be5b566f8f1",
+            "head_sha": "2815692e71f01c0f279927470ca8f25a3f741065",
+            "changed_paths": [
+              "docs/tools/queue-summary.mjs"
+            ]
+          },
+          "summary": "Independent review approves F-171 candidate 2815692. Diff limited to docs/tools/queue-summary.mjs. Opt-in --window-reported-routing-coverage requires --since and --as-of; negatives window_requires_since_and_as_of and reversed_window; unknown_ambiguous and null routing exercised in self-test. Prior combined fields unchanged without flag per self-test deepEqual. Not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Self-test asserts unknown_ambiguous counts, null/missing routing, dual provenance conflicts, and excluded outside_window/missing_timestamp/invalid_timestamp per role."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Attempt usage fields remain null on submission; not treated as zero."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-only a2c0102..2815692",
+              "expected": "queue-summary only",
+              "observed": "docs/tools/queue-summary.mjs"
+            },
+            {
+              "command": "queue-summary.mjs --self-test",
+              "expected": "all suites incl window reported routing",
+              "observed": "8+11+10 suites passed incl window reported routing coverage self-test"
+            },
+            {
+              "command": "CLI negatives window-reported-routing-coverage",
+              "expected": "window_requires_since_and_as_of; reversed_window",
+              "observed": "errors as expected"
+            },
+            {
+              "command": "node --test on candidate",
+              "expected": "26/26",
+              "observed": "26 pass"
+            }
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No inference; null not zero."
+          },
+          "elapsed_ms": null,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "model": null,
+            "provider": "Cursor",
+            "routing": "cursor-native-laptop",
+            "contribution": "F-171 attempt 1 review",
+            "evidence_source": "candidate 2815692e71f01c0f279927470ca8f25a3f741065",
+            "uncertainty": "usage null; did not separately rerun 5000-task synthetic bound outside self-test"
+          },
+          "limitations": [
+            "Not promoted.",
+            "Default delivery output without new flag not manually diffed on live queue beyond self-test equality."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-27T02:37:49.393Z",
@@ -67557,6 +67634,23 @@
             "contribution": "F-171 independent review claim",
             "evidence_source": "origin/main c1868bb03eabef90ae429303aac98048392d64c7",
             "uncertainty": "usage null"
+          }
+        },
+        {
+          "date": "2026-12-27T06:15:45Z",
+          "reason": "Review F-171 candidate 2815692e71f01c0f279927470ca8f25a3f741065: approve. Window routing coverage opt-in; negatives and unknown telemetry covered in self-test. Not promoted.",
+          "reviewed_head": "2815692e71f01c0f279927470ca8f25a3f741065",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "model": null,
+            "provider": "Cursor",
+            "routing": "cursor-native-laptop",
+            "contribution": "F-171 attempt 1 review",
+            "evidence_source": "candidate 2815692e71f01c0f279927470ca8f25a3f741065",
+            "uncertainty": "usage null; did not separately rerun 5000-task synthetic bound outside self-test"
           }
         }
       ]
