@@ -66924,7 +66924,7 @@
         "F-158 attempt 1 stopped with plan_preflight_failed before cli.mjs run because docs/tools/runtime-job-bridge.mjs reuses gitEnv() (PATH, HOME, TMPDIR, LANG only) for coordination/claude-subscription.mjs --check, omitting USER and breaking official claude auth status. Use a separate minimal subprocess environment for Claude wrapper and Factory cli spawns distinct from git subprocess environment. Include only non-credential identity/locale variables required by the official wrapper (at minimum USER when present in the operator process); never pass ANTHROPIC_*, CLAUDE_CODE_* override keys or weaken FACTORY_CLAUDE_PLAN_ONLY fail-closed checks.",
         "Add deterministic regression coverage: synthetic mock claude binary proves wrapper --check fails without USER and passes with USER under bridge-selected env; preserve existing runtime-bridge-smoke.mjs mock end-to-end path; negative cases still reject missing plan-only flag and credential overrides. Run node --test. Independent R review required. No paid API fallback."
       ],
-      "status": "promoting",
+      "status": "promoted",
       "reviews": [
         {
           "reviewed_at": "2026-12-27T05:56:54Z",
@@ -67160,15 +67160,26 @@
             "evidence_source": "origin/main 40f43dc9883aa2a4e82f004df4bbea9640e0a0ff",
             "uncertainty": "usage null"
           }
+        },
+        {
+          "date": "2026-12-27T05:58:35Z",
+          "reason": "Promote F-172 reviewed candidate bbb897627eee2655a31a8ae662c6ecfe6417f158 as 7835dc6390426b6e1092bc89b051200e1f75dc93. Bridge paths only. C must confirm before complete. F-158 remains blocked.",
+          "reviewed_head": "bbb897627eee2655a31a8ae662c6ecfe6417f158",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent promotion on owner laptop",
+            "model": null,
+            "provider": "Cursor",
+            "routing": "cursor-native-laptop",
+            "contribution": "F-172 bridge integration promotion",
+            "evidence_source": "integration 7835dc6390426b6e1092bc89b051200e1f75dc93; claim queue 1c04e9e8b7c7ecc9dd3cc72a853623e008c102d2",
+            "uncertainty": "usage null"
+          }
         }
       ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-27T05:58:15Z",
-        "heartbeat_at": "2026-12-27T05:58:15Z",
-        "base_sha": "40f43dc9883aa2a4e82f004df4bbea9640e0a0ff"
-      },
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -67239,7 +67250,76 @@
             "uncertainty": "No real Claude inference; Cursor usage null"
           }
         }
-      ]
+      ],
+      "promotion": {
+        "promoted_at": "2026-12-27T05:58:35Z",
+        "worker_id": "R-laptop-d1a93f6a",
+        "role": "R",
+        "claim": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "claimed_at": "2026-12-27T05:58:15Z",
+          "heartbeat_at": "2026-12-27T05:58:35Z",
+          "base_sha": "40f43dc9883aa2a4e82f004df4bbea9640e0a0ff"
+        },
+        "reviewed_head": "bbb897627eee2655a31a8ae662c6ecfe6417f158",
+        "reviewed_base": "9ef0a65c6e52fc2bee8a3727da9e2db0ab07f0ba",
+        "integration_base": "1c04e9e8b7c7ecc9dd3cc72a853623e008c102d2",
+        "integrated_sha": "7835dc6390426b6e1092bc89b051200e1f75dc93",
+        "paths": [
+          "docs/tools/runtime-job-bridge.mjs",
+          "docs/runtime-job-bridge.md"
+        ],
+        "commands": [
+          {
+            "command": "apply reviewed bridge files from bbb8976 onto 1c04e9e",
+            "expected": "blobs match reviewed; two paths only",
+            "observed": "7835dc6; both blobs match bbb8976"
+          },
+          {
+            "command": "runtime-job-bridge.mjs --self-test",
+            "expected": "5/5 mock env regression",
+            "observed": "5/5"
+          },
+          {
+            "command": "runtime-bridge-smoke.mjs",
+            "expected": "synthetic mock composition",
+            "observed": "passed; 15 checks"
+          },
+          {
+            "command": "mise exec -- node --test",
+            "expected": "baseline",
+            "observed": "26 pass, 0 fail"
+          }
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "subscription_coverage": null,
+          "explanation": "No inference. Null not zero."
+        },
+        "elapsed_ms": null,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+          "harness": "Cursor Agent promotion on owner laptop",
+          "model": null,
+          "provider": "Cursor",
+          "routing": "cursor-native-laptop",
+          "contribution": "F-172 bridge integration promotion",
+          "evidence_source": "integration 7835dc6390426b6e1092bc89b051200e1f75dc93; claim queue 1c04e9e8b7c7ecc9dd3cc72a853623e008c102d2",
+          "uncertainty": "usage null"
+        },
+        "limitations": [
+          "C must confirm before complete.",
+          "F-158 remains blocked.",
+          "No live Claude or F-158 run."
+        ]
+      }
     }
   ],
   "decisions": [
