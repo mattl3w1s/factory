@@ -66345,14 +66345,8 @@
         "Read-only queue-audit currently uses symmetric pathOverlap for candidate membership (parent path can match a narrower allowed file) and checks R role/SHA but not approving verdict for promotion states. Tighten candidate scope checks directionally: exact file or descendant of explicitly allowed directory; reject parent paths, invalid paths and empty/malformed candidates in applicable states, preserving intended directory scopes. For promotion_ready/promoting/promoted/complete ordinary code, report a bounded diagnostic if latest independent review lacks actual approval; reviewed with changes_required remains valid and reversible, report-only completion treatment unchanged. Inspect current historical schema variants and preserve existing accurate records; no inferred approvals, queue edits, gate changes, or actual promotion decisions. This remains optional metadata diagnostic, not authority or oracle.",
         "Independent synthetic positive and negative cases for exact/descendant/parent/malformed scopes, approved vs changes-required/missing/nonindependent promotion metadata; preserve 23 existing self-test checks and full node --test, no protected changes. Review independently, report bounded diagnostic output and limitations."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-27T06:10:21Z",
-        "heartbeat_at": "2026-12-27T06:10:21Z",
-        "base_sha": "b467668c22200dd0befbaa089b181a8dd6680a98"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -66601,6 +66595,88 @@
           "limitations": [
             "Optional metadata only; no actual promotion decision, no inference of worker termination or provider usage. Historical compatibility observed at exact pinned base."
           ]
+        },
+        {
+          "reviewed_at": "2026-12-27T06:10:24Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-27T06:10:21Z",
+            "heartbeat_at": "2026-12-27T06:10:24Z",
+            "base_sha": "b467668c22200dd0befbaa089b181a8dd6680a98"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "claude/f-168-audit-8ed0",
+            "base_sha": "eddc045e87c24c4b88548fb7b25d69a1997adfb4",
+            "head_sha": "724e287d83e5beac7b145c56907f836887239a46",
+            "changed_paths": [
+              "docs/tools/queue-audit.mjs"
+            ]
+          },
+          "summary": "Independent review approves F-168 attempt 2 candidate 724e287. Diff limited to docs/tools/queue-audit.mjs. Fixes prior changes_required on reserved .git path segments; docs/.gitfile remains valid. queue-audit self-test 23+63; node --test 26/26; historical audit byte-identical on b7aba645 queue at --as-of 2026-12-27T06:00:00Z. Not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "reservedGitSegment rejects docs/.git/config and docs/.git alias cases; self-test asserts docs/.gitfile still allowed."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Historical audit output matches pre-change tool at pin b7aba645 (1250 bytes)."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-only eddc045e87c24c4b88548fb7b25d69a1997adfb4..724e287d83e5beac7b145c56907f836887239a46",
+              "expected": "queue-audit only",
+              "observed": "docs/tools/queue-audit.mjs"
+            },
+            {
+              "command": "queue-audit --self-test",
+              "expected": "23+63",
+              "observed": "23+63 passed"
+            },
+            {
+              "command": "node --test",
+              "expected": "26/26",
+              "observed": "26 pass"
+            },
+            {
+              "command": "historical audit b7aba645 --as-of",
+              "expected": "byte-identical",
+              "observed": "match"
+            }
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No inference; null not zero."
+          },
+          "elapsed_ms": null,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "model": null,
+            "provider": "Cursor",
+            "routing": "cursor-native-laptop",
+            "contribution": "F-168 attempt 2 review",
+            "evidence_source": "candidate 724e287d83e5beac7b145c56907f836887239a46",
+            "uncertainty": "usage null"
+          },
+          "limitations": [
+            "Not promoted.",
+            "Deterministic tests only."
+          ]
         }
       ],
       "history": [
@@ -66793,6 +66869,23 @@
             "routing": "cursor-native-laptop",
             "contribution": "F-168 review claim",
             "evidence_source": "origin/main b467668c22200dd0befbaa089b181a8dd6680a98",
+            "uncertainty": "usage null"
+          }
+        },
+        {
+          "date": "2026-12-27T06:10:24Z",
+          "reason": "Independent review approves 724e287d83e5beac7b145c56907f836887239a46. Claim cleared. Not promoted.",
+          "reviewed_head": "724e287d83e5beac7b145c56907f836887239a46",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "model": null,
+            "provider": "Cursor",
+            "routing": "cursor-native-laptop",
+            "contribution": "F-168 attempt 2 review",
+            "evidence_source": "candidate 724e287d83e5beac7b145c56907f836887239a46",
             "uncertainty": "usage null"
           }
         }
