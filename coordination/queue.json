@@ -3658,7 +3658,7 @@
         "Add docs/tools/dispatch-usage-queue.mjs that reads a bounded local FACTORY_USAGE_LEDGER JSONL file (promoted claude-usage-shim.mjs record lines). Require explicit --task and --role filters and inclusive UTC --since plus --until dispatch/attempt bounds. Include every record whose task_id and role match and whose ended_at (else started_at) lies in the window; fail closed if required flags are missing or timestamps invalid. Aggregate matching records into one queue-attempt usage object: per-field sums only when every included record has a valid non-negative integer for that token field, otherwise that field is null; reported_cost is the sum of estimated_cost_usd only when every included record has a valid non-negative finite value, otherwise null; subscription_coverage and actual_charges are always null in output. Apply queue-summary classifyUsage to the aggregate. Stdout is allowlisted only: usage, completeness, explanation, indicative:true, and bounded scope metadata (task, role, since, until, record_count)—no prompts, paths, or secrets.",
         "Deterministic --self-test with multiple ledger lines: same task/role in-window records aggregate (multi-invocation), out-of-window and wrong-task lines excluded, all-zero lines yield unknown nulls not numeric zero, negative token fails closed. Document in docs/usage.md that the ledger is indicative telemetry not authoritative evidence, that operators must set the window to cover the full dispatch/attempt, and point to runtime-usage-queue.mjs for Factory cli-result. No coordination/, protected, or kernel changes. node --test unchanged pass; independent R review."
       ],
-      "status": "reviewed",
+      "status": "promotion_ready",
       "claim": null,
       "attempts": [
         {
@@ -4018,6 +4018,25 @@
             "contribution": "F-202 attempt 2 independent dispatch-ledger review",
             "evidence_source": "candidate e09eeea2ec2a72766cf6447f16e2cfd3e920b724; detached worktrees /tmp/f202-base-wt and /tmp/f202-cand-wt; local temp JSONL fixtures",
             "uncertainty": null
+          }
+        },
+        {
+          "date": "2026-12-27T22:11:57Z",
+          "reason": "Authorize promotion_ready for independently approved F-202 attempt 2 candidate e09eeea2ec2a72766cf6447f16e2cfd3e920b724 after R review at 6a566f926bb0df7eafdd09b88f9b26e4222ab8a5. Sole docs/tools/dispatch-usage-queue.mjs and docs/usage.md; required filters, multi-record aggregation, indicative output, billing fields always null; attempt 1 not in review scope. R integrates; C does not promote.",
+          "reviewed_head": "e09eeea2ec2a72766cf6447f16e2cfd3e920b724",
+          "review_attempt": 2,
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-cursor-bc1e9a7534",
+            "session_id": "bc-1e9a7534-1c09-5696-96f7-3056d502c8cc",
+            "harness": "Cursor Cloud Agent",
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": "composer-2.5",
+            "routing": "cursor-cloud",
+            "contribution": "Authorize F-202 attempt 2 promotion_ready after independent R approve",
+            "evidence_source": "R review 6a566f926bb0df7eafdd09b88f9b26e4222ab8a5; head e09eeea; sole allowed paths; distinct I-laptop-bc7e138b3e vs R-laptop-d1a93f6a; R attempt 2 only; cloud node --test 27/27 and self-test",
+            "uncertainty": "C did not rerun R CLI fixtures or live ledger; billing fields always null per acceptance"
           }
         }
       ]
@@ -7890,7 +7909,24 @@
         "evidence_source": "submit a1ae4a24fc3e5dd23708c7ef20ec3158827a43b7; attempt 1 restored 798affb head 0c37540 on archive branch; attempt 2 head e09eeea matches candidate branch; cloud node --test 27/27 and self-test",
         "uncertainty": "C did not run mise exec node --test; R must not review attempt 1 head"
       }
+    },
+    {
+      "date": "2026-12-27T22:11:57Z",
+      "decision": "F-202 attempt 2 reviewed to promotion_ready for e09eeea2ec2a72766cf6447f16e2cfd3e920b724. No other tasks changed. No push by C.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-cursor-bc1e9a7534",
+        "session_id": "bc-1e9a7534-1c09-5696-96f7-3056d502c8cc",
+        "harness": "Cursor Cloud Agent",
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": "composer-2.5",
+        "routing": "cursor-cloud",
+        "contribution": "Authorize F-202 attempt 2 promotion_ready after independent R approve",
+        "evidence_source": "R review 6a566f926bb0df7eafdd09b88f9b26e4222ab8a5; head e09eeea; sole allowed paths; distinct I-laptop-bc7e138b3e vs R-laptop-d1a93f6a; R attempt 2 only; cloud node --test 27/27 and self-test",
+        "uncertainty": "C did not rerun R CLI fixtures or live ledger; billing fields always null per acceptance"
+      }
     }
   ],
-  "updated_at": "2026-12-27T22:11:39.000Z"
+  "updated_at": "2026-12-27T22:11:57Z"
 }
