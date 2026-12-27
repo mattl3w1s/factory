@@ -80181,15 +80181,83 @@
       "acceptance": [
         "Worker submissions report usage as null. Using official Claude Code headless output and this repo's coordination/poll.mjs and claude-subscription.mjs, state exactly what usage is observable per dispatch, how to capture it without logging prompts, credentials or account data, which files would change and which need owner authorization. No implementation, no new inference, unknown stays null."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-01",
-        "claimed_at": "2026-12-27T20:03:43Z",
-        "heartbeat_at": "2026-12-27T20:03:43Z",
-        "base_sha": "2afbe2799aeeda12e09f7560facbe61fd3e250a4"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-27T20:06:07Z",
+          "worker_id": "I-laptop-01",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "claimed_at": "2026-12-27T20:03:43Z",
+            "heartbeat_at": "2026-12-27T20:03:43Z",
+            "base_sha": "2afbe2799aeeda12e09f7560facbe61fd3e250a4"
+          },
+          "candidate": {
+            "branch": "claude/f-199-dispatch-usage-design",
+            "base_sha": "2afbe2799aeeda12e09f7560facbe61fd3e250a4",
+            "head_sha": "581558900771722c6b7265db8d1eb43088ce2b5b",
+            "changed_paths": [
+              "docs/agent-evidence/F-199.md"
+            ]
+          },
+          "summary": "Report only. Dispatch runs in text mode, so no usage is captured, and a worker cannot report its own total before exit. Official JSON result exposes per-model tokens (modelUsage, includes subagents; usage does not), turns, duration and a client-side cost estimate; quota and charges stay unknown. Proposes a docs/tools shim set via the existing FACTORY_CLAUDE_REAL_BIN hook (no coordination edits) writing an allowlisted local ledger; owner must authorize enabling it because it sits in the subscription preflight path.",
+          "commands": [
+            {
+              "command": "mise exec -- node --test",
+              "expected": "26 pass, 0 fail",
+              "observed": "26 pass, 0 fail"
+            },
+            {
+              "command": "mise exec -- node coordination/claude-subscription.mjs --self-test",
+              "expected": "pass",
+              "observed": "12 checks passed"
+            },
+            {
+              "command": "mise exec -- node coordination/poll.mjs --self-test",
+              "expected": "pass",
+              "observed": "24 checks passed"
+            },
+            {
+              "command": "git diff --name-only 2afbe2799aeeda12e09f7560facbe61fd3e250a4 581558900771722c6b7265db8d1eb43088ce2b5b",
+              "expected": "report only",
+              "observed": "docs/agent-evidence/F-199.md only"
+            }
+          ],
+          "missing_evidence": [
+            "No live dispatch observed: documented result fields not confirmed on 2.1.358 with subscription login",
+            "rate_limit_event shape known only from a docs summary",
+            "Pi backend usage not assessed",
+            "Docker baseline-tests check not run",
+            "Independent R review"
+          ],
+          "usage": null,
+          "usage_note": "Own dispatch total not observable from inside the session. Helper agent reported 52987 subagent_tokens for its first of two turns; no input/output split; second turn unreported.",
+          "cost": null,
+          "quota": null,
+          "elapsed_s": 144,
+          "retries": 0,
+          "claim_push_retries": 1,
+          "interventions": 0,
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "750c25cd-c5c9-4df4-8538-ce0d8739f4cb",
+            "harness": "Claude Code 2.1.358 (headless, sdk-cli)",
+            "model": "claude-sonnet-5-6",
+            "provider": "Anthropic",
+            "model_version": "claude-sonnet-5-6",
+            "routing": "claude-native-laptop",
+            "effort": "medium",
+            "contribution": "F-199 read-only usage-capture design; one web-fetch helper agent read and summarized official docs",
+            "evidence_source": "claim base 2afbe2799aeeda12e09f7560facbe61fd3e250a4; candidate 581558900771722c6b7265db8d1eb43088ce2b5b",
+            "uncertainty": "Model as harness-reported; helper agent model unknown; subscription coverage and billing not verified"
+          }
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -80224,6 +80292,24 @@
             "contribution": "F-199 claim",
             "evidence_source": "origin/main 2afbe2799aeeda12e09f7560facbe61fd3e250a4",
             "uncertainty": "Model as harness-reported; subscription coverage not independently verified"
+          }
+        },
+        {
+          "date": "2026-12-27T20:06:07Z",
+          "reason": "Submit F-199 attempt 1 usage-capture design report.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "750c25cd-c5c9-4df4-8538-ce0d8739f4cb",
+            "harness": "Claude Code 2.1.358 (headless, sdk-cli)",
+            "model": "claude-sonnet-5-6",
+            "provider": "Anthropic",
+            "model_version": "claude-sonnet-5-6",
+            "routing": "claude-native-laptop",
+            "effort": "medium",
+            "contribution": "F-199 read-only usage-capture design; one web-fetch helper agent read and summarized official docs",
+            "evidence_source": "claim base 2afbe2799aeeda12e09f7560facbe61fd3e250a4; candidate 581558900771722c6b7265db8d1eb43088ce2b5b",
+            "uncertainty": "Model as harness-reported; helper agent model unknown; subscription coverage and billing not verified"
           }
         }
       ]
@@ -83902,5 +83988,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-27T20:04:26.581Z"
+  "updated_at": "2026-12-27T20:06:07.000Z"
 }
