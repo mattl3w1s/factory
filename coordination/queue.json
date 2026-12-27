@@ -66345,14 +66345,8 @@
         "Read-only queue-audit currently uses symmetric pathOverlap for candidate membership (parent path can match a narrower allowed file) and checks R role/SHA but not approving verdict for promotion states. Tighten candidate scope checks directionally: exact file or descendant of explicitly allowed directory; reject parent paths, invalid paths and empty/malformed candidates in applicable states, preserving intended directory scopes. For promotion_ready/promoting/promoted/complete ordinary code, report a bounded diagnostic if latest independent review lacks actual approval; reviewed with changes_required remains valid and reversible, report-only completion treatment unchanged. Inspect current historical schema variants and preserve existing accurate records; no inferred approvals, queue edits, gate changes, or actual promotion decisions. This remains optional metadata diagnostic, not authority or oracle.",
         "Independent synthetic positive and negative cases for exact/descendant/parent/malformed scopes, approved vs changes-required/missing/nonindependent promotion metadata; preserve 23 existing self-test checks and full node --test, no protected changes. Review independently, report bounded diagnostic output and limitations."
       ],
-      "status": "promoting",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-27T06:13:05Z",
-        "heartbeat_at": "2026-12-27T06:13:05Z",
-        "base_sha": "c8afff8be313a8f955562d60163ac7a5b351fcd0"
-      },
+      "status": "promoted",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -66929,8 +66923,88 @@
             "evidence_source": "origin/main c8afff8be313a8f955562d60163ac7a5b351fcd0",
             "uncertainty": "usage null"
           }
+        },
+        {
+          "date": "2026-12-27T06:13:45Z",
+          "reason": "Promote F-168 reviewed candidate 724e287d83e5beac7b145c56907f836887239a46 as a301df486e470d1ddb5c467d49b2d6023afec41c. queue-audit.mjs only. C must confirm before complete. F-158 remains blocked.",
+          "reviewed_head": "724e287d83e5beac7b145c56907f836887239a46",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent promotion on owner laptop",
+            "model": null,
+            "provider": "Cursor",
+            "routing": "cursor-native-laptop",
+            "contribution": "F-168 queue-audit integration promotion",
+            "evidence_source": "integration a301df486e470d1ddb5c467d49b2d6023afec41c; claim queue 457a917bad6454eda7b3b6c1e461228c5ad5ea3a",
+            "uncertainty": "usage null"
+          }
         }
-      ]
+      ],
+      "promotion": {
+        "promoted_at": "2026-12-27T06:13:45Z",
+        "worker_id": "R-laptop-d1a93f6a",
+        "role": "R",
+        "claim": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "claimed_at": "2026-12-27T06:13:05Z",
+          "heartbeat_at": "2026-12-27T06:13:45Z",
+          "base_sha": "c8afff8be313a8f955562d60163ac7a5b351fcd0"
+        },
+        "reviewed_head": "724e287d83e5beac7b145c56907f836887239a46",
+        "reviewed_base": "eddc045e87c24c4b88548fb7b25d69a1997adfb4",
+        "integration_base": "457a917bad6454eda7b3b6c1e461228c5ad5ea3a",
+        "integrated_sha": "a301df486e470d1ddb5c467d49b2d6023afec41c",
+        "paths": [
+          "docs/tools/queue-audit.mjs"
+        ],
+        "commands": [
+          {
+            "command": "apply queue-audit.mjs from 724e287 onto claim queue",
+            "expected": "blob match reviewed; single path",
+            "observed": "a301df486e470d1ddb5c467d49b2d6023afec41c; blob matches 724e287"
+          },
+          {
+            "command": "queue-audit.mjs --self-test",
+            "expected": "23+63",
+            "observed": "23+63 passed"
+          },
+          {
+            "command": "mise exec -- node --test",
+            "expected": "baseline",
+            "observed": "26 pass, 0 fail"
+          }
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "subscription_coverage": null,
+          "explanation": "No inference. Null not zero."
+        },
+        "elapsed_ms": null,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+          "harness": "Cursor Agent promotion on owner laptop",
+          "model": null,
+          "provider": "Cursor",
+          "routing": "cursor-native-laptop",
+          "contribution": "F-168 queue-audit integration promotion",
+          "evidence_source": "integration a301df486e470d1ddb5c467d49b2d6023afec41c; claim queue 457a917bad6454eda7b3b6c1e461228c5ad5ea3a",
+          "uncertainty": "usage null"
+        },
+        "limitations": [
+          "C must confirm before complete.",
+          "F-158 remains blocked.",
+          "Historical audit cmp from prior review; not rerun this turn."
+        ]
+      }
     },
     {
       "id": "F-169",
