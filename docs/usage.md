@@ -118,6 +118,30 @@ Displayed `task_ids` and delivery claim IDs are limited to `F-` plus digits only
 
 The live queue may be larger than 1 MiB. Do not shrink it to make the summary work. Field-by-field summary semantics and the reserved human-readable guide live in [docs/queue-summary.md](queue-summary.md) (F-170); this section documents operator CLI behavior only.
 
+### Structured completion evidence and legacy coverage (F-187)
+
+Delivery metrics with `--as-of` include `integrated_to_complete` latency only for `complete` tasks when a **valid completion interval** can be derived. Missing or rejected evidence stays **unknown** (not zero, not quota, and not proof that no work happened).
+
+**Precedence:** if any `history` row **owns** the key `terminal_evidence` (including `null` or malformed values), the tool uses **only** the latest such row by array order. It does not search older rows and does not fall back to legacy `Accept`/`Complete` reason prefixes for that task.
+
+**Optional structured terminal row** (on a C `history` entry with strict calendar-valid `date` matching window parsing):
+
+```json
+"terminal_evidence": {
+  "schema": 1,
+  "actor_role": "C",
+  "event": "task_complete",
+  "verification_outcome": "passed",
+  "pins": { "code_integrated_sha": "<40 hex>" }
+}
+```
+
+For **code** tasks, `pins` must contain exactly `code_integrated_sha`, matching `promotion.integrated_sha` and `promotion.reviewed_head` equal to the latest approved independent R review head, with promotion and review `commands` arrays present and non-empty strings in `command`, `expected`, and `observed`. The completion start timestamp is `promotion.promoted_at`. For **report** tasks, `pins` must contain exactly `report_reviewed_head_sha` matching the latest approved review head and there must be **no** `promotion` object; the start timestamp is `review.reviewed_at`.
+
+Structured metadata is **not** independent proof of execution, billing, or host. It records what the queue JSON claims under the fixed validator in `queue-summary.mjs`.
+
+**Legacy coverage:** when no `terminal_evidence` key appears on any `history` row, the tool keeps the historical rule: latest `history.reason` starting with `Accept` or `Complete`, with start `promotion.promoted_at` or the last review `reviewed_at`. Existing queues without structured rows behave as before; **no historical backfill** is performed from coordinator prose alone.
+
 ## Context-relevance fixture
 
 Promoted `docs/tools/context-relevance-fixture.mjs` is a research-only support utility. It makes no model calls and is not a promotion oracle.
