@@ -4478,15 +4478,110 @@
       "acceptance": [
         "Read src/kernel.mjs and .factory/project.json. Propose the smallest increments for baseline fail-to-pass checks, pinning the check image by digest, flaky-check handling and verifier integrity tests, ordered by value, each with exact files, tests and compatibility notes. Protected files need owner-directed implementation; do not change them."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-01",
-        "claimed_at": "2026-12-27T23:20:16.258Z",
-        "heartbeat_at": "2026-12-27T23:20:16.258Z",
-        "base_sha": "8d4c6b58fef046c4e18dfecf496c24bbc5825403"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-27T23:23:34.378Z",
+          "worker_id": "I-laptop-01",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "claimed_at": "2026-12-27T23:20:16.258Z",
+            "heartbeat_at": "2026-12-27T23:23:34.378Z",
+            "base_sha": "8d4c6b58fef046c4e18dfecf496c24bbc5825403"
+          },
+          "candidate": {
+            "branch": "claude/f-208-acceptance-hardening-laptop01",
+            "base_sha": "8d4c6b58fef046c4e18dfecf496c24bbc5825403",
+            "head_sha": "d025985b540387adac43919b6124ecb8f0cedc44",
+            "changed_paths": [
+              "docs/agent-evidence/F-208.md"
+            ]
+          },
+          "summary": "Design report with five increments ordered by value. Finding: under the self-host policy a candidate that breaks src/context.mjs and calls process.exit(0) in test files passes baseline-tests (passed=true, 7 of 28 tests reported). Proposes a base-run test-name inventory first, then fail-to-pass checks, verifier integrity tests, image ID pinning, and infrastructure/flake classification. All require owner-directed changes to protected paths.",
+          "commands": [
+            {
+              "command": "verifyChecks from base src/kernel.mjs with the .factory/project.json check on throwaway clones: base, broken module, broken module with early exit",
+              "expected": "observe whether exit status detects lost tests",
+              "observed": "base true 28/28; broken false; early exit for context.test.mjs only false; early exit for any test file true with 7 tests"
+            },
+            {
+              "command": "same harness: missing image; timeoutMs 1000",
+              "expected": "observe failure shape",
+              "observed": "missing image passed=false with no error; timeout passed=false error Timeout"
+            },
+            {
+              "command": "node --test --test-reporter=tap in the check container, base vs early-exit tree, compare ok names",
+              "expected": "missing base names on the bad tree",
+              "observed": "28 base names, 7 candidate names, 25 base names missing"
+            },
+            {
+              "command": "docker run of the check image: exec a script from /tmp",
+              "expected": "observe tmpfs exec",
+              "observed": "Permission denied (noexec)"
+            },
+            {
+              "command": "node --test on candidate content (host node 24.11.0)",
+              "expected": "all pass",
+              "observed": "28 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "node --test on candidate head in factory-verify:node24.11.0-age1.2.1, no network, read-only",
+              "expected": "all pass",
+              "observed": "28 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "git diff --cached --check; git diff --name-only base head",
+              "expected": "clean, allowed path only",
+              "observed": "clean; docs/agent-evidence/F-208.md"
+            }
+          ],
+          "missing_evidence": [
+            "No increment implemented",
+            "Early-exit case not run through a full Kernel run or native solver",
+            "Deliberate reporter forging not probed",
+            "loadProject option-like image case read from code, not probed",
+            "amd64/Linux hosts not checked; verify.Dockerfile not rebuilt",
+            "Probe scripts not published"
+          ],
+          "limitations": [
+            "Proposed design only; increments touch protected paths and need the human-reviewed external-oracle workflow",
+            "Name inventory is a tripwire, not proof against code running in the test process",
+            "No follow-up tasks added to the queue"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Session counters and quota not exposed to the worker."
+          },
+          "elapsed_ms": 198120,
+          "retries": 0,
+          "interventions": 0,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "9e0aa786-e291-44da-a300-d829b2098904",
+            "harness": "Claude Code (Claude Agent SDK)",
+            "harness_version": "2.1.358",
+            "model": "Sonnet 5.6",
+            "provider": "Anthropic",
+            "model_version": "claude-sonnet-5-6",
+            "routing": "native Claude Code on owner laptop",
+            "effort": null,
+            "contribution": "F-208 report",
+            "evidence_source": "candidate d025985b540387adac43919b6124ecb8f0cedc44",
+            "uncertainty": "Billing, token counters and effort setting not verified. harness_version is from claude --version on the host and may differ from the running session. elapsed_ms covers claim to submission only. interventions counts no owner corrections; a progress-update prompt from the harness is not counted."
+          }
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -8529,5 +8624,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-27T23:20:16.258Z"
+  "updated_at": "2026-12-27T23:23:34.378Z"
 }
