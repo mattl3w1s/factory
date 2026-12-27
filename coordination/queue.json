@@ -64547,14 +64547,8 @@
         "Queue-summary currently groups usage by delivery category but does not distinguish reported cloud vs owner-laptop provenance, although current queue contains mixed sources and missing native launch evidence. Add opt-in bounded reported-routing coverage flag; default output and existing token/window/completeness metrics unchanged. For attempts, reviews, promotions separately count records and known/unknown canonical measured token snapshots by reported cloud, explicitly reported owner-laptop, and unknown/ambiguous. Conservative documented recognition of actual existing explicit routing spellings (e.g. cursor-native-laptop, claude-native-laptop, explicit owner laptop/owner_laptop, explicit cloud); conflicting, missing, uncertain or solely native/subscription wording not proof of owner host; don't classify by worker ID or provider alone. No raw routing/worker/content strings in output; never infer actual route, quota, billing, speed or performance from counts. Known zero distinct from unknown; no duplicate sums or aliases.",
         "Synthetic fixtures for explicit cloud and laptop, conflicting/ambiguous/missing, native subscription without host, cloud/laptop same provider, zero/null and role denominators; preserve existing self-test, output size bound and node --test. Fresh independent R review. No dashboard/protected changes or actual inference."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-cloud-f167-fresh-1798335500193",
-        "claimed_at": "2026-12-27T01:38:21.514Z",
-        "heartbeat_at": "2026-12-27T01:38:21.514Z",
-        "base_sha": "84ed6bc1585d2c24979579e03911626655a70028"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -64636,7 +64630,98 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-27T01:39:45.307Z",
+          "role": "R",
+          "worker_id": "R-cloud-f167-fresh-1798335500193",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-cloud-f167-fresh-1798335500193",
+            "claimed_at": "2026-12-27T01:38:21.514Z",
+            "heartbeat_at": "2026-12-27T01:39:45.307Z",
+            "base_sha": "84ed6bc1585d2c24979579e03911626655a70028"
+          },
+          "verdict": "changes_required",
+          "candidate": {
+            "branch": "cloud/f-167-routing-1798335402988",
+            "base_sha": "caf50a056ce65602dad6ba4b0abc9f53db90df02",
+            "head_sha": "5f43aa70fb5b9ed8df25e3dfe1b8e29ea327afeb",
+            "changed_paths": [
+              "docs/tools/queue-summary.mjs"
+            ]
+          },
+          "summary": "Exact allowed one-file scope, prior and new self-tests and clean full 26/26 both pins pass; default/all old flags byte-identical and all normal independent synthetic count checks pass. However six explicit adverse routing strings contradict or make the claimed host uncertain but are incorrectly counted under cloud/laptop, rather than unknown. This is material for requested conservative routing coverage.",
+          "findings": [
+            {
+              "severity": "high",
+              "material": true,
+              "detail": "routeLabel uses presence of standalone cloud or owner-laptop substrings with finite uncertainty-word deny list. Six independent synthetic inputs were misclassified: cloud unavailable; local workstation execution -> reported_cloud; owner laptop unavailable; remote worker execution -> reported_owner_laptop; cloud evidence only; local checkout execution -> reported_cloud; owner laptop preflight failed; execution host unspecified -> reported_owner_laptop; cloud-compatible native subscription -> reported_cloud; cloud support docs; execution route redacted -> reported_cloud. These are mentions/failed prerequisites or missing route, not affirmative explicit host reporting. Preserve known actual route spellings but require conservative affirmative recognition (e.g. narrow observed patterns or explicit labels with bounded qualifiers); do not merely infer host from a word appearing in arbitrary text. Add negative fixtures and ensure counts/compatibility unchanged."
+            }
+          ],
+          "commands": [
+            {
+              "command": "Verified TLS clone exact branch; git checkout --detach base and candidate; git rev-parse HEAD/tree/blob; git diff --name-status/--check; inspect candidate and repo contract",
+              "expected": "Exact one permitted script, no protected changes",
+              "observed": "Exact candidate 5f43aa70fb5b9ed8df25e3dfe1b8e29ea327afeb, sole modified docs/tools/queue-summary.mjs blob 06d279e1c9b65bda409f91bc095344651b4cb9ee; exact tree 880edb4cc8fdf8d6506d15c3294bda7559519731; clean."
+            },
+            {
+              "command": "SHA256 pinned archives and node/age/keygen --version; full node --test and queue-summary --self-test on both exact clean pins",
+              "expected": "Preserved suite and old/new self-tests",
+              "observed": "Documented archive hashes match (Node 46da9a098973ab7ba4fca76945581ecb2eaf468de347173897044382f10e0a0a; age 63d2f666efd5456eff86c956449ecb322f2b6eb6c5a5af4714ebb318650867cd); Node v24.11.0, age and keygen v1.4.0; each pin 26/26 passed zero failures/skips/cancelled. All old and new sections pass; clean before/after."
+            },
+            {
+              "command": "Old vs new CLI default and combined token/window/delivery flags on same pinned exact queue; cmp and JSON comparison with optional coverage removed; independent role denominator assertions",
+              "expected": "Byte-identical default and existing flags; opt-in additive bounded diagnostics",
+              "observed": "Both comparisons byte-identical. Optional coverage removed gives same prior JSON; role and per-field/record known/unknown denominators reconcile. Combined output 23674 bytes (less than 65536). No raw marker output."
+            },
+            {
+              "command": "Independent synthetic routeLabel and summarizeQueue checks with explicit actual spellings, absent/legacy/both conflicting/qualified provenance, same provider, known zero/null/invalid/alias and no raw content",
+              "expected": "Conservative positive and negative recognition, counts reconcile",
+              "observed": "16 normal label assertions pass, plus independent role/zero/null/no-leak/additive/denominator assertions. No provider calls."
+            },
+            {
+              "command": "Independent six adverse synthetic inputs mentioning host with unavailability, alternative execution route, redaction or capability only",
+              "expected": "Unknown/ambiguous for all six, not affirmative reported host",
+              "observed": "0/6 desired adverse classifications: four incorrect reported_cloud and two incorrect reported_owner_laptop. All six observations and exact synthetic strings described in finding. No credential, native or provider execution."
+            }
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Cloud telemetry unavailable; deterministic checks no native provider calls"
+          },
+          "elapsed_ms": 83793,
+          "retries": 0,
+          "interventions": 0,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-cloud-f167-fresh-1798335500193",
+            "session_id": "r167_fresh",
+            "harness": "ChatGPT",
+            "harness_version": null,
+            "provider": "OpenAI",
+            "model": "GPT-6.2",
+            "model_version": null,
+            "routing": "connected GitHub and independent verified TLS Linux cloud Git checkout",
+            "effort": null,
+            "contribution": "Independent exact scoped review, baseline, compatibility and adverse reported-routing ambiguity checks",
+            "evidence_source": "Clean base caf50a056ce65602dad6ba4b0abc9f53db90df02 and candidate 5f43aa70fb5b9ed8df25e3dfe1b8e29ea327afeb, exact tree 880edb4cc8fdf8d6506d15c3294bda7559519731 and sole blob 06d279e1c9b65bda409f91bc095344651b4cb9ee; real pinned Node v24.11.0/age v1.4.0, independent process outputs; fresh queue 54f1c4f195d22aed29e904a415d1421eab91f4d1",
+            "uncertainty": "Free-form routing is unverified; cloud usage and allowance counters unavailable. No native, real provider, Mac or Docker."
+          },
+          "missing_evidence": [
+            "Corrected exact candidate and fresh independent R review/verification",
+            "Actual native owner Mac, real execution route, usage/billing and quota unknown"
+          ],
+          "limitations": [
+            "Reported metadata only; no actual host attestation or paid/native/Mac/Docker evidence. Independent adverse test failures are synthetic and not actual misattributed worker evidence."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-26T21:37:23.983Z",
@@ -64724,6 +64809,26 @@
             "contribution": "Claim exact reported-routing review",
             "evidence_source": "Fresh main 84ed6bc1585d2c24979579e03911626655a70028, queue 86019ceb73153338fa962636a44b23dd9b13c80b",
             "uncertainty": "Checks pending; cloud usage unknown."
+          }
+        },
+        {
+          "date": "2026-12-27T01:39:45.307Z",
+          "reason": "Independent R requests bounded correction of reported-routing ambiguity: six synthetic nonaffirmative/uncertain route mentions classified as explicit hosts; preserved baseline and normal/compatibility checks pass. No promotion.",
+          "reviewed_head": "5f43aa70fb5b9ed8df25e3dfe1b8e29ea327afeb",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-cloud-f167-fresh-1798335500193",
+            "session_id": "r167_fresh",
+            "harness": "ChatGPT",
+            "harness_version": null,
+            "provider": "OpenAI",
+            "model": "GPT-6.2",
+            "model_version": null,
+            "routing": "connected GitHub and independent verified TLS Linux cloud Git checkout",
+            "effort": null,
+            "contribution": "Independent exact scoped review, baseline, compatibility and adverse reported-routing ambiguity checks",
+            "evidence_source": "Clean base caf50a056ce65602dad6ba4b0abc9f53db90df02 and candidate 5f43aa70fb5b9ed8df25e3dfe1b8e29ea327afeb, exact tree 880edb4cc8fdf8d6506d15c3294bda7559519731 and sole blob 06d279e1c9b65bda409f91bc095344651b4cb9ee; real pinned Node v24.11.0/age v1.4.0, independent process outputs; fresh queue 54f1c4f195d22aed29e904a415d1421eab91f4d1",
+            "uncertainty": "Free-form routing is unverified; cloud usage and allowance counters unavailable. No native, real provider, Mac or Docker."
           }
         }
       ]
