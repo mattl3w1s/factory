@@ -128,6 +128,57 @@ const CACHE_ALIASES = [
 
 const isTokenCount = value => Number.isSafeInteger(value) && value >= 0;
 
+// Reported route only: use explicit host wording in recorded provenance, never
+// worker ID, provider, subscription, or generic native/Linux wording.
+// Reject qualified/negative language and conflicting host labels conservatively.
+const ROUTES = ['reported_cloud', 'reported_owner_laptop', 'unknown_ambiguous'];
+
+function routeLabel(value) {
+  if (typeof value !== 'string' || value.length > 1024 ||
+      /\b(?:unknown|uncertain|unverified|ambiguous|maybe|possibly|possible|likely|assumed|not|no|never|non|without|fallback|unobserved|unconfirmed|planned|intended|pending|may|might|could|would|if|or)\b|\?/i.test(value)) return 'unknown_ambiguous';
+  const cloud = /(?:^|[^a-z0-9])cloud(?:$|[^a-z0-9])/i.test(value);
+  const laptop = /(?:^|[^a-z0-9])(?:cursor-native-laptop|claude-native-laptop|owner[ _-]laptop)(?:$|[^a-z0-9])/i.test(value);
+  if (cloud && /\blaptop\b/i.test(value)) return 'unknown_ambiguous';
+  return cloud === laptop ? 'unknown_ambiguous' : cloud ? 'reported_cloud' : 'reported_owner_laptop';
+}
+
+export function reportedRoute(rec) {
+  // Both provenance spellings occur in historical records. Do not prefer one
+  // over a conflicting or ambiguous second reported route.
+  const routes = [rec?.provenance?.routing, rec?.agent_provenance?.routing]
+    .filter(value => value != null).map(routeLabel);
+  return routes.length && routes.every(route => route === routes[0]) ? routes[0] : 'unknown_ambiguous';
+}
+
+function emptyRoutingCoverage() {
+  const cell = () => ({
+    records: 0, records_with_any_known_token: 0, records_without_known_tokens: 0,
+    ...Object.fromEntries(TOKEN_KEYS.map(key => [key, { known: 0, unknown: 0 }]))
+  });
+  return {
+    scope: 'all recorded records; --as-of and --since do not filter routing coverage',
+    ...Object.fromEntries(ROLES.map(role => [role, Object.fromEntries(ROUTES.map(route => [route, cell()]))])),
+    notes: [
+      'reported provenance labels only; explicit cloud, cursor-native-laptop, claude-native-laptop or owner laptop/owner_laptop/owner-laptop wording',
+      'missing, conflicting or uncertain host labels are unknown; native subscription alone does not identify host',
+      'counts only; canonical nonnegative safe-integer token fields including zero are known; aliases excluded',
+      'not verified execution route, usage totals, quota, billing or performance'
+    ]
+  };
+}
+
+function addRoutingCoverage(coverage, role, rec) {
+  const cell = coverage[role][reportedRoute(rec)];
+  cell.records++;
+  let anyKnown = false;
+  for (const key of TOKEN_KEYS) {
+    const known = isTokenCount(rec?.usage?.[key]);
+    cell[key][known ? 'known' : 'unknown']++;
+    anyKnown ||= known;
+  }
+  cell[anyKnown ? 'records_with_any_known_token' : 'records_without_known_tokens']++;
+}
+
 function emptyAliasCell() {
   return {
     records_with_alias: 0,
@@ -403,7 +454,9 @@ export function summarizeQueue(queue, options = {}) {
   const tokens = options.tokenTotals ? emptyTokenTotals() : null;
   const aliases = tokens ? emptyAliasDiagnostic() : null;
   const window = options.windowTokenTotals ? emptyWindow(options) : null;
+  const routing = options.reportedRoutingCoverage ? emptyRoutingCoverage() : null;
   const addUsage = (role, task, rec) => {
+    if (routing) addRoutingCoverage(routing, role, rec);
     if (tokens) {
       addTokens(tokens, role, task, rec);
       addCacheAliases(aliases, role, task, rec);
@@ -445,6 +498,7 @@ export function summarizeQueue(queue, options = {}) {
   };
   if (options.asOf) summary.delivery = summarizeDelivery(queue, options);
   if (tokens) summary.token_totals = tokens;
+  if (routing) summary.reported_routing_coverage = routing;
   if (aliases && hasAliasCells(aliases)) summary.cache_alias_diagnostic = aliases;
   if (window) {
     if (hasAliasCells(window.aliases)) window.totals.cache_alias_diagnostic = window.aliases;
@@ -568,6 +622,8 @@ function selfTest() {
   console.log('queue-summary cache alias self-test passed');
   windowSelfTest();
   console.log('queue-summary window token self-test passed');
+  routingCoverageSelfTest();
+  console.log('queue-summary reported routing coverage self-test passed');
 }
 
 // Frozen F-139 comparator: since = 01:00, as-of = 02:00.
@@ -943,6 +999,70 @@ function deliverySelfTest() {
   assert.throws(() => emitSummary({ reminder: 'X'.repeat(70000) }), /summary_too_large/);
 }
 
+function routingCoverageSelfTest() {
+  const record = (routing, usage = {}, provider = 'shared') => ({
+    provenance: { routing, provider, worker_id: 'PRIVATE_WORKER' }, usage
+  });
+  for (const route of ['cursor-cloud', 'connected GitHub and verified TLS Linux cloud Git checkout']) {
+    assert.equal(reportedRoute(record(route)), 'reported_cloud');
+  }
+  for (const route of ['cursor-native-laptop-after-claude-dispatch-permission-block',
+    'claude-native-laptop', 'official Claude Code first-party subscription, owner laptop',
+    'native Claude Code on owner_laptop']) {
+    assert.equal(reportedRoute(record(route)), 'reported_owner_laptop');
+  }
+  for (const route of [null, '', 7, 'official Claude Code first-party subscription, plan-only',
+    'connected GitHub and Linux shell', 'cloud on owner laptop', 'possibly cloud',
+    'not cloud', 'non-cloud', 'owner laptop?', 'cloud route unknown', 'cloud or laptop', 'cloud and laptop', 'planned cloud', 'could be cloud', 'x'.repeat(1025)]) {
+    assert.equal(reportedRoute(record(route)), 'unknown_ambiguous');
+  }
+  const legacy = { agent_provenance: { routing: 'claude-native-laptop' } };
+  assert.equal(reportedRoute(legacy), 'reported_owner_laptop');
+  assert.equal(reportedRoute({ ...legacy, provenance: { routing: 'cloud' } }), 'unknown_ambiguous');
+  assert.equal(reportedRoute({ ...legacy, provenance: { routing: 'owner laptop' } }), 'reported_owner_laptop');
+  assert.equal(reportedRoute({ ...legacy, provenance: { routing: 'unknown' } }), 'unknown_ambiguous');
+  assert.equal(reportedRoute({ worker_id: 'cursor-native-laptop', provider: 'cloud' }), 'unknown_ambiguous');
+
+  const q = { tasks: [{ id: 'T-route', kind: 'report', status: 'complete',
+    attempts: [record('cloud', { input_tokens: 0, output_tokens: null, cache_read_input_tokens: 99 }),
+      record('owner laptop', { input_tokens: 20, cache_read_tokens: 0 }),
+      record('cloud or owner laptop', { output_tokens: 2 }), record(null)],
+    reviews: [record('cloud', { input_tokens: -1, output_tokens: '0' }),
+      { ...legacy, usage: { cache_write_tokens: 0 } }],
+    promotion: record('official native subscription', { input_tokens: 1 })
+  }] };
+  const opts = { tokenTotals: true, asOf: '2026-12-26T00:00:00Z', since: '2026-12-25T00:00:00Z',
+    windowTokenTotals: true };
+  const before = summarizeQueue(q, opts);
+  const { reported_routing_coverage: c, ...rest } = summarizeQueue(q, { ...opts, reportedRoutingCoverage: true });
+  assert.equal('reported_routing_coverage' in before, false);
+  assert.deepEqual(rest, before);
+  assert.equal(c.attempts.reported_cloud.records, 1);
+  assert.deepEqual(c.attempts.reported_cloud.input_tokens, { known: 1, unknown: 0 });
+  assert.deepEqual(c.attempts.reported_cloud.output_tokens, { known: 0, unknown: 1 });
+  assert.deepEqual(c.attempts.reported_cloud.cache_read_tokens, { known: 0, unknown: 1 });
+  assert.equal(c.attempts.reported_owner_laptop.records, 1);
+  assert.equal(c.attempts.unknown_ambiguous.records, 2);
+  assert.equal(c.attempts.unknown_ambiguous.records_with_any_known_token, 1);
+  assert.equal(c.attempts.unknown_ambiguous.records_without_known_tokens, 1);
+  assert.equal(c.reviews.reported_cloud.records_without_known_tokens, 1);
+  assert.equal(c.reviews.reported_owner_laptop.cache_write_tokens.known, 1);
+  assert.equal(c.promotions.unknown_ambiguous.input_tokens.known, 1);
+  for (const role of ROLES) {
+    const cells = Object.values(c[role]);
+    assert.equal(cells.reduce((sum, cell) => sum + cell.records, 0), before[role].records);
+    for (const cell of cells) {
+      assert.equal(cell.records_with_any_known_token + cell.records_without_known_tokens, cell.records);
+      for (const key of TOKEN_KEYS) assert.equal(cell[key].known + cell[key].unknown, cell.records);
+    }
+  }
+  assert.doesNotMatch(JSON.stringify(c), /PRIVATE_WORKER|shared|T-route|cache_read_input_tokens|"sum"/);
+  const many = { tasks: Array.from({ length: 5000 }, () => q.tasks[0]) };
+  const bounded = summarizeQueue(many, { ...opts, reportedRoutingCoverage: true });
+  assert.equal(bounded.reported_routing_coverage.attempts.reported_cloud.records, 5000);
+  assert.ok(Buffer.byteLength(emitSummary(bounded) + '\n') <= MAX_OUTPUT_BYTES);
+}
+
 function main() {
   const { values } = parseArgs({
     options: {
@@ -951,6 +1071,7 @@ function main() {
       since: { type: 'string' },
       'token-totals': { type: 'boolean' },
       'window-token-totals': { type: 'boolean' },
+      'reported-routing-coverage': { type: 'boolean' },
       'self-test': { type: 'boolean' }
     }
   });
@@ -970,6 +1091,7 @@ function main() {
   const options = values['as-of'] ? { asOf: values['as-of'], since: values.since } : {};
   if (values['token-totals']) options.tokenTotals = true;
   if (values['window-token-totals']) options.windowTokenTotals = true;
+  if (values['reported-routing-coverage']) options.reportedRoutingCoverage = true;
   let pretty;
   try {
     pretty = emitSummary(summarizeQueue(queue, options));
