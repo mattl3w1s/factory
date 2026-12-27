@@ -73531,14 +73531,8 @@
       "acceptance": [
         "Current operator usage guide lacks promoted F-180 input failure contract. Add concise description of fixed nonzero error categories on invalid args, unreadable file, malformed JSON or queue containers, changed queue, no partial summary or raw error/paths; allow legacy null/missing record collections and existing unknown telemetry. Explain F-178 safe F-numeric display IDs, unrecognized status mapped unknown, omitted malformed IDs not actual missing work. Preserve prior valid routing/token/documented commands; do not change reserved F-170 queue-summary guide. Verify actual current CLI negative and positive bounded fixture and preserved node --test with real pinned tools; independent R. Only docs/usage.md, no actual native/paid/secret work."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-27T13:05:00Z",
-        "heartbeat_at": "2026-12-27T13:05:00Z",
-        "base_sha": "a52ea190acd069f36db7e551d60ed60505a9f1cf"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -73607,7 +73601,79 @@
           }
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-27T13:06:00Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-27T13:05:00Z",
+            "heartbeat_at": "2026-12-27T13:06:00Z",
+            "base_sha": "c41154abb56f10e72bfbb2803148d64c71b8e6ac"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "claude/f-185-summary-cli-usage-8ed0",
+            "base_sha": "58fd2eded9241565e2cbb3f15daff9faabdd1738",
+            "head_sha": "2dd940891b07351de9719a5fed14cd6368fb96e3",
+            "changed_paths": [
+              "docs/usage.md"
+            ]
+          },
+          "summary": "Independent laptop R approves F-185 usage guide 2dd9408. Sole +8-line section documents F-180 fail-closed CLI categories and F-178 ID/status sanitization; defers F-170 field guide to queue-summary.md; prior routing/token block preserved in diff read. node --test 26/26; queue-summary --self-test passed; bounded non-JSON queue file yields stderr queue_invalid_json only exit 1. Not promoted.",
+          "findings": [],
+          "commands": [
+            {
+              "command": "git diff --name-only 58fd2eded9241565e2cbb3f15daff9faabdd1738..2dd940891b07351de9719a5fed14cd6368fb96e3",
+              "expected": "docs/usage.md only",
+              "observed": "docs/usage.md"
+            },
+            {
+              "command": "node --test on origin/main",
+              "expected": "26/26",
+              "observed": "26 pass 0 fail"
+            },
+            {
+              "command": "queue-summary.mjs --self-test",
+              "expected": "all suites",
+              "observed": "passed incl CLI input"
+            },
+            {
+              "command": "queue-summary --queue malformed JSON temp file",
+              "expected": "queue_invalid_json stderr only exit 1",
+              "observed": "queue_invalid_json only"
+            }
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No inference. Null not zero."
+          },
+          "elapsed_ms": null,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "model": null,
+            "provider": "Cursor",
+            "routing": "cursor-native-laptop",
+            "contribution": "F-185 docs/usage.md CLI failure guide review",
+            "evidence_source": "candidate 2dd940891b07351de9719a5fed14cd6368fb96e3 branch claude/f-185-summary-cli-usage-8ed0; diff sole docs/usage.md vs 58fd2eded9241565e2cbb3f15daff9faabdd1738; node --test 26/26; queue-summary --self-test; malformed JSON smoke queue_invalid_json only",
+            "uncertainty": "Did not rerun full I negative matrix or byte-compare all prior usage paragraphs"
+          },
+          "limitations": [
+            "Not promoted.",
+            "Docs not merged to main in this step."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-27T12:36:42.955Z",
@@ -73691,6 +73757,23 @@
             "contribution": "F-185 usage guide review claim",
             "evidence_source": "origin/main a52ea190acd069f36db7e551d60ed60505a9f1cf; candidate 2dd940891b07351de9719a5fed14cd6368fb96e3",
             "uncertainty": "usage null"
+          }
+        },
+        {
+          "date": "2026-12-27T13:06:00Z",
+          "reason": "Review approve F-185 2dd940891b07351de9719a5fed14cd6368fb96e3.",
+          "reviewed_head": "2dd940891b07351de9719a5fed14cd6368fb96e3",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "model": null,
+            "provider": "Cursor",
+            "routing": "cursor-native-laptop",
+            "contribution": "F-185 docs/usage.md CLI failure guide review",
+            "evidence_source": "candidate 2dd940891b07351de9719a5fed14cd6368fb96e3 branch claude/f-185-summary-cli-usage-8ed0; diff sole docs/usage.md vs 58fd2eded9241565e2cbb3f15daff9faabdd1738; node --test 26/26; queue-summary --self-test; malformed JSON smoke queue_invalid_json only",
+            "uncertainty": "Did not rerun full I negative matrix or byte-compare all prior usage paragraphs"
           }
         }
       ]
