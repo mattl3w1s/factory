@@ -65436,14 +65436,8 @@
         "Read-only queue-audit currently uses symmetric pathOverlap for candidate membership (parent path can match a narrower allowed file) and checks R role/SHA but not approving verdict for promotion states. Tighten candidate scope checks directionally: exact file or descendant of explicitly allowed directory; reject parent paths, invalid paths and empty/malformed candidates in applicable states, preserving intended directory scopes. For promotion_ready/promoting/promoted/complete ordinary code, report a bounded diagnostic if latest independent review lacks actual approval; reviewed with changes_required remains valid and reversible, report-only completion treatment unchanged. Inspect current historical schema variants and preserve existing accurate records; no inferred approvals, queue edits, gate changes, or actual promotion decisions. This remains optional metadata diagnostic, not authority or oracle.",
         "Independent synthetic positive and negative cases for exact/descendant/parent/malformed scopes, approved vs changes-required/missing/nonindependent promotion metadata; preserve 23 existing self-test checks and full node --test, no protected changes. Review independently, report bounded diagnostic output and limitations."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-cloud-f168-1798339277465",
-        "claimed_at": "2026-12-27T02:41:18.960Z",
-        "heartbeat_at": "2026-12-27T02:41:18.960Z",
-        "base_sha": "586678485e60e6370a1167ee1d04e99c708ca464"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -65530,7 +65524,98 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-27T02:43:48.644Z",
+          "role": "R",
+          "worker_id": "R-cloud-f168-1798339277465",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-cloud-f168-1798339277465",
+            "claimed_at": "2026-12-27T02:41:18.960Z",
+            "heartbeat_at": "2026-12-27T02:43:48.644Z",
+            "base_sha": "586678485e60e6370a1167ee1d04e99c708ca464"
+          },
+          "verdict": "changes_required",
+          "candidate": {
+            "branch": "cloud/f-168-audit-1798339038938",
+            "base_sha": "b319d47ae3769c99e8de70b9a7a7073f15d43fd2",
+            "head_sha": "d3c6c684ebdedf8d09a08693cef86c26be6a8a43",
+            "changed_paths": [
+              "docs/tools/queue-audit.mjs"
+            ]
+          },
+          "summary": "Exact one-file candidate meets ordinary policy scope, preserved baseline and historical compatibility; independent invalid Git path probes identify three false negatives. Changes required before any promotion.",
+          "findings": [
+            {
+              "severity": "material",
+              "description": "validPath accepts reserved .git (including mixed case and trailing-space alias) segments under a slash-terminated allowed directory, e.g. docs/.git/config, docs/.GIT/config and docs/.git followed by space. Independent actual Git update-index rejects all three as invalid path (exit 128), while audit emits no candidate_scope_mismatch. This violates explicit invalid paths acceptance and the function's well-formed relative Git path guarantee.",
+              "action": "Reject reserved Git administrative path components and aliases conservatively without host-dependent normalization; add negative synthetic tests for changed and allowed paths, retain ordinary dotfiles and intended directories, rerun exact baseline and historical compatibility."
+            }
+          ],
+          "commands": [
+            {
+              "command": "Verified TLS independent clone and exact detached base/candidate; inspect full diff against project deny list and git diff --check; rev-parse parent/tree/blob",
+              "expected": "Exactly one scoped script, no protected changes",
+              "observed": "Only docs/tools/queue-audit.mjs modified; exact pinned candidate parent b319d47ae3769c99e8de70b9a7a7073f15d43fd2, tree 2bfceb77af1c0fdccfe0d5b8deec89483f2d0c0e; diff check passed and clean checkout."
+            },
+            {
+              "command": "Verify cached archives by SHA256, Node/age/age-keygen version; node --test and queue-audit --self-test on clean exact base and candidate",
+              "expected": "Preserved baseline with real pinned tools",
+              "observed": "Node archive 46da9a098973ab7ba4fca76945581ecb2eaf468de347173897044382f10e0a0a; age archive 63d2f666efd5456eff86c956449ecb322f2b6eb6c5a5af4714ebb318650867cd; Node 24.11.0 and age/keygen 1.4.0. Both 26/26, no failures/cancelled/skipped; base 23 self-tests and candidate original 23 plus 59 passed."
+            },
+            {
+              "command": "Run base and candidate CLI audit on identical exact historical base queue at fixed as-of 2026-12-27T02:37:20Z; cmp",
+              "expected": "Historical accurate records unchanged",
+              "observed": "Byte-identical; 169 tasks, 100 complete code records and I/R roles verified, 0 error/3 stale warnings/3 termination unknown."
+            },
+            {
+              "command": "Independent temporary Node import fixture matrix across eight candidate states; four promotion states and latest verdict/ID/role/SHA, reversible reviewed/report completion; safe output checks; extra Git reserved path probes",
+              "expected": "All 185 cases pass and bounded no-leak diagnostics",
+              "observed": "182 pass; three FAIL: docs/.git/config, docs/.GIT/config, docs/.git followed by space accepted under directory rule. Diagnostic has only safe fields, raw malformed marker absent, single adverse output 533 bytes, null decision/action."
+            },
+            {
+              "command": "Fresh temporary Git index, empty blob; git update-index --add --cacheinfo on reserved path variants and ordinary dotfile control",
+              "expected": "Git confirms actual path validity",
+              "observed": "All three reserved variants rejected as Invalid path exit 128; docs/.gitfile accepted exit 0. Confirms real Git invalidity, not a speculative platform restriction."
+            }
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Cloud usage telemetry unavailable; deterministic checks did not call paid or native providers."
+          },
+          "elapsed_ms": 149684,
+          "retries": 0,
+          "interventions": 0,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-cloud-f168-1798339277465",
+            "session_id": "r168_fresh",
+            "harness": "ChatGPT",
+            "harness_version": null,
+            "provider": "OpenAI",
+            "model": "GPT-6.2",
+            "model_version": null,
+            "routing": "connected GitHub and independent verified TLS Linux cloud Git checkout",
+            "effort": null,
+            "contribution": "Independently verify F-168 candidate exact scope, baseline, historical compatibility and invalid Git path adversarial tests",
+            "evidence_source": "Clean pinned b319d47ae3769c99e8de70b9a7a7073f15d43fd2 and d3c6c684ebdedf8d09a08693cef86c26be6a8a43, tree 2bfceb77af1c0fdccfe0d5b8deec89483f2d0c0e, sole file docs/tools/queue-audit.mjs blob 47cdf34a7feaddfcd356800a4abcaa693b09f757; real pinned tools and independent synthetic assertions plus actual Git index path validation; fresh queue 6b4cc72a4e8ce0e329559a48fbd02e1f6abfe58a",
+            "uncertainty": "Cloud usage counters unavailable; no owner laptop, native provider, or Docker tests."
+          },
+          "missing_evidence": [
+            "Corrected candidate and new independent R review; C authorization and fresh integration checks after all acceptance passes.",
+            "Actual owner-host, native, Docker and subscription allowance unavailable."
+          ],
+          "limitations": [
+            "Optional metadata only; no actual promotion decision, no inference of worker termination or provider usage. Historical compatibility observed at exact pinned base."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-27T01:35:38.050Z",
@@ -65617,6 +65702,26 @@
             "contribution": "Claim exact F-168 independent review",
             "evidence_source": "Fresh main 586678485e60e6370a1167ee1d04e99c708ca464; queue 9ff2b9d30a0f02d943a593457fc6f5a32afe9cc1; candidate d3c6c684ebdedf8d09a08693cef86c26be6a8a43",
             "uncertainty": "Executable checks pending; usage unknown."
+          }
+        },
+        {
+          "date": "2026-12-27T02:43:48.644Z",
+          "reason": "Independent R changes_required: real Git rejects three reserved administrative path variants accepted by audit. Baseline, existing/new self-tests and historical audit passed; no promotion authorized.",
+          "reviewed_head": "d3c6c684ebdedf8d09a08693cef86c26be6a8a43",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-cloud-f168-1798339277465",
+            "session_id": "r168_fresh",
+            "harness": "ChatGPT",
+            "harness_version": null,
+            "provider": "OpenAI",
+            "model": "GPT-6.2",
+            "model_version": null,
+            "routing": "connected GitHub and independent verified TLS Linux cloud Git checkout",
+            "effort": null,
+            "contribution": "Independently verify F-168 candidate exact scope, baseline, historical compatibility and invalid Git path adversarial tests",
+            "evidence_source": "Clean pinned b319d47ae3769c99e8de70b9a7a7073f15d43fd2 and d3c6c684ebdedf8d09a08693cef86c26be6a8a43, tree 2bfceb77af1c0fdccfe0d5b8deec89483f2d0c0e, sole file docs/tools/queue-audit.mjs blob 47cdf34a7feaddfcd356800a4abcaa693b09f757; real pinned tools and independent synthetic assertions plus actual Git index path validation; fresh queue 6b4cc72a4e8ce0e329559a48fbd02e1f6abfe58a",
+            "uncertainty": "Cloud usage counters unavailable; no owner laptop, native provider, or Docker tests."
           }
         }
       ]
