@@ -71856,14 +71856,8 @@
         "Read-only audit currently does not surface explicit reported cloud route on tasks requiring owner_laptop. Add opt-in flag using existing conservative reportedRoute classifier (reuse rather than duplicate exact label rules; no actual host inference). For owner_laptop tasks only, count latest explicit attempt/review/promotion reported_cloud as fixed mismatch diagnostic, unknown/missing as distinct uncertainty, reported_owner_laptop as reported consistency (not attestation). No inference from worker IDs, current claim timestamps, provider alone or ambiguous aliases. Preserve default audit JSON and all previous historical diagnostics exactly without flag; bounded safe fixed codes and safe task IDs, no raw provenance. No queue change, actual worker termination or dispatch/promotion authority.",
         "Independent synthetic positive/negative explicit cloud/laptop/unknown records across roles and absent/invalid metadata, non-owner task excluded, historical pinned read-only output default unchanged, optional bounded output and preserved previous self-tests/full node --test with real pinned tools. No actual owner host/credential/native/paid changes."
       ],
-      "status": "promoting",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-27T09:42:00Z",
-        "heartbeat_at": "2026-12-27T09:42:00Z",
-        "base_sha": "90e2449ce313bda33f79cd50dd0c2c549829032a"
-      },
+      "status": "promoted",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -72147,8 +72141,87 @@
             "evidence_source": "origin/main 90e2449ce313bda33f79cd50dd0c2c549829032a",
             "uncertainty": "usage null"
           }
+        },
+        {
+          "date": "2026-12-27T09:42:45Z",
+          "reason": "Promote F-183 61f09664178b3b5dbdc75866b8e7be8340064436 as 006d3671c9405e359d978607d3e645fa43efa2c4.",
+          "reviewed_head": "61f09664178b3b5dbdc75866b8e7be8340064436",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent promotion on owner laptop",
+            "model": null,
+            "provider": "Cursor",
+            "routing": "cursor-native-laptop",
+            "contribution": "F-183 queue-audit route audit integration promotion",
+            "evidence_source": "integration 006d3671c9405e359d978607d3e645fa43efa2c4; claim 145f46aadb253bd165b9aff077698038db951eb2",
+            "uncertainty": "usage null"
+          }
         }
-      ]
+      ],
+      "promotion": {
+        "promoted_at": "2026-12-27T09:42:45Z",
+        "worker_id": "R-laptop-d1a93f6a",
+        "role": "R",
+        "claim": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "claimed_at": "2026-12-27T09:42:00Z",
+          "heartbeat_at": "2026-12-27T09:42:45Z",
+          "base_sha": "90e2449ce313bda33f79cd50dd0c2c549829032a"
+        },
+        "reviewed_head": "61f09664178b3b5dbdc75866b8e7be8340064436",
+        "reviewed_base": "545bafa8bb185dd70f59bedecce23b2be7f1245d",
+        "integration_base": "145f46aadb253bd165b9aff077698038db951eb2",
+        "integrated_sha": "006d3671c9405e359d978607d3e645fa43efa2c4",
+        "paths": [
+          "docs/tools/queue-audit.mjs"
+        ],
+        "commands": [
+          {
+            "command": "apply queue-audit.mjs from 61f0966",
+            "expected": "single path blob match",
+            "observed": "006d3671c9405e359d978607d3e645fa43efa2c4"
+          },
+          {
+            "command": "queue-audit --self-test",
+            "expected": "23+63+6",
+            "observed": "passed"
+          },
+          {
+            "command": "node --test",
+            "expected": "26/26",
+            "observed": "26 pass"
+          }
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "subscription_coverage": null,
+          "explanation": "No inference. Null not zero."
+        },
+        "elapsed_ms": null,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+          "harness": "Cursor Agent promotion on owner laptop",
+          "model": null,
+          "provider": "Cursor",
+          "routing": "cursor-native-laptop",
+          "contribution": "F-183 queue-audit route audit integration promotion",
+          "evidence_source": "integration 006d3671c9405e359d978607d3e645fa43efa2c4; claim 145f46aadb253bd165b9aff077698038db951eb2",
+          "uncertainty": "usage null"
+        },
+        "limitations": [
+          "C confirms before complete.",
+          "F-158 blocked."
+        ]
+      }
     }
   ],
   "decisions": [
