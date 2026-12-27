@@ -15,6 +15,28 @@ node docs/tools/queue-audit.mjs --queue coordination/queue.json --as-of 2026-12-
 
 The utility reads a local queue JSON file and prints a bounded sanitized summary. It makes no model calls, network calls, GitHub calls, or file mutations. Optional `--as-of` must be an explicit UTC timestamp. Without `--as-of`, claim heartbeat age is unknown.
 
+### CLI input rejection
+
+On input or internal failure, the CLI exits nonzero, writes exactly one fixed
+category line to stderr and emits no stdout. It does not echo supplied
+arguments, file paths, JSON text or exception details. Categories:
+
+- `invalid_arguments`: invalid option syntax or unknown options.
+- `missing_queue`: no queue path supplied.
+- `invalid_as_of`: supplied timestamp is not strict calendar-valid UTC (including an empty timestamp).
+- `queue_unreadable`: missing, unreadable or initially non-regular queue file.
+- `queue_invalid_json`: unreadable JSON syntax.
+- `queue_invalid_shape`: the parsed input must be a non-array object with a `tasks` array.
+- `queue_changed`: file identity, size, modification time or regular-file status changed during the read-only audit.
+- `audit_failed`: unexpected audit or serialization failure.
+- `self_test_failed`: self-test failure; no partial success output.
+
+The envelope check does not validate the individual tasks: malformed entries
+within `tasks` still produce ordinary audit diagnostics in the JSON result.
+A valid envelope with metadata findings is not a CLI input failure; successful
+output includes `input_bytes`, with decision/action fields still null. The
+imported `auditQueue` API retains its existing diagnostic behavior.
+
 The existing `docs/tools/queue-summary.mjs` tool is unchanged.
 
 ## Audit rules

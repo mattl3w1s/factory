@@ -401,7 +401,7 @@ function fixtureTask(overrides) {
   };
 }
 
-function selfTest() {
+function selfTest(report) {
   const sha = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
   const other = 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb';
 
@@ -593,7 +593,7 @@ function selfTest() {
   assert.equal(leap.counts.error, 0);
   assert.equal(parseUtc('2024-02-29T00:00:00Z') != null, true);
 
-  console.log('queue-audit self-test: 23 checks passed');
+  report('queue-audit self-test: 23 checks passed');
 
   let scopedChecks = 0;
   const check = (task, code, wanted) => {
@@ -664,12 +664,12 @@ function selfTest() {
   assert.equal(auditQueue({ tasks: [fixtureTask(reviewed('reviewed', { ...approval, verdict: 'changes_required' }))] }).counts.error, 0);
   check({ ...reviewed('complete', { ...approval, verdict: 'changes_required' }), kind: 'report' },
     'missing_approval', false);
-  console.log(`queue-audit scope/approval self-test: ${scopedChecks} checks passed`);
-  promotionMetadataSelfTest(sha, other);
-  ownerLaptopRouteAuditSelfTest(sha);
+  report(`queue-audit scope/approval self-test: ${scopedChecks} checks passed`);
+  promotionMetadataSelfTest(sha, other, report);
+  ownerLaptopRouteAuditSelfTest(sha, report);
 }
 
-function promotionMetadataSelfTest(sha, other) {
+function promotionMetadataSelfTest(sha, other, report) {
   const promotion = { integrated_sha: other, reviewed_head: sha, role: 'R', worker_id: 'R-promoter' };
   const task = fixtureTask({
     kind: 'code', status: 'complete', allowed_paths: ['docs/a.md'],
@@ -709,10 +709,10 @@ function promotionMetadataSelfTest(sha, other) {
     assert.equal(result.claim_action, null);
     assert.equal(JSON.stringify(result).includes('bad/worker'), false);
   }
-  console.log(`queue-audit promotion metadata self-test: ${cases.length} checks passed`);
+  report(`queue-audit promotion metadata self-test: ${cases.length} checks passed`);
 }
 
-function ownerLaptopRouteAuditSelfTest(sha) {
+function ownerLaptopRouteAuditSelfTest(sha, report) {
   const cloud = { agent_provenance: { routing: 'cursor-cloud' } };
   const laptop = { agent_provenance: { routing: 'cursor-native-laptop' } };
   const uncertain = { agent_provenance: { routing: 'possibly cloud' } };
@@ -767,38 +767,81 @@ function ownerLaptopRouteAuditSelfTest(sha) {
   assert.ok(extra.diagnostics.length >= base.diagnostics.length);
   cases++;
 
-  console.log(`queue-audit owner-laptop route self-test: ${cases} checks passed`);
+  report(`queue-audit owner-laptop route self-test: ${cases} checks passed`);
+}
+
+// The audit API still returns metadata diagnostics, but the CLI rejects an
+// invalid input envelope. Never render exception text, arguments or paths.
+function cliFailure(category) {
+  console.error(category);
+  process.exitCode = 1;
 }
 
 function main() {
-  const { values } = parseArgs({
-    options: {
-      queue: { type: 'string' },
-      'as-of': { type: 'string' },
-      'owner-laptop-reported-route-audit': { type: 'boolean' },
-      'self-test': { type: 'boolean' }
-    }
-  });
-  if (values['self-test']) return selfTest();
-  if (!values.queue) {
-    console.error('Missing --queue.');
-    process.exitCode = 1;
+  let values;
+  try {
+    ({ values } = parseArgs({
+      options: {
+        queue: { type: 'string' },
+        'as-of': { type: 'string' },
+        'owner-laptop-reported-route-audit': { type: 'boolean' },
+        'self-test': { type: 'boolean' }
+      }
+    }));
+  } catch {
+    return cliFailure('invalid_arguments');
+  }
+  if (values['as-of'] !== undefined && parseUtc(values['as-of']) == null) {
+    return cliFailure('invalid_as_of');
+  }
+  if (values['self-test']) {
+    // Buffer status lines so a later assertion failure cannot emit a
+    // misleading partial success report on stdout.
+    const reports = [];
+    try { selfTest(line => reports.push(line)); }
+    catch { return cliFailure('self_test_failed'); }
+    console.log(reports.join('\n'));
     return;
   }
-  const before = statSync(values.queue);
-  const raw = readFileSync(values.queue, 'utf8');
-  const queue = JSON.parse(raw);
-  const options = values['as-of'] ? { asOf: values['as-of'] } : {};
+  if (!values.queue) return cliFailure('missing_queue');
+
+  let before, raw;
+  try {
+    before = statSync(values.queue);
+    if (!before.isFile()) return cliFailure('queue_unreadable');
+    raw = readFileSync(values.queue, 'utf8');
+  } catch {
+    return cliFailure('queue_unreadable');
+  }
+
+  let queue;
+  try { queue = JSON.parse(raw); }
+  catch { return cliFailure('queue_invalid_json'); }
+  // Only require the outer envelope. Keep malformed individual records
+  // visible to auditQueue so their existing diagnostic codes are preserved.
+  if (queue == null || typeof queue !== 'object' || Array.isArray(queue) || !Array.isArray(queue.tasks)) {
+    return cliFailure('queue_invalid_shape');
+  }
+
+  const options = values['as-of'] !== undefined ? { asOf: values['as-of'] } : {};
   if (values['owner-laptop-reported-route-audit']) options.ownerLaptopRouteAudit = true;
-  const result = auditQueue(queue, options);
-  const after = statSync(values.queue);
-  if (after.mtimeMs !== before.mtimeMs || after.size !== before.size) {
-    console.error('Queue file changed during read-only audit.');
-    process.exitCode = 1;
-    return;
+  let json;
+  try {
+    const result = auditQueue(queue, options);
+    result.input_bytes = before.size;
+    json = JSON.stringify(result, null, 2);
+  } catch {
+    return cliFailure('audit_failed');
   }
-  result.input_bytes = before.size;
-  console.log(JSON.stringify(result, null, 2));
+
+  let after;
+  try { after = statSync(values.queue); }
+  catch { return cliFailure('queue_unreadable'); }
+  if (!after.isFile() || after.mtimeMs !== before.mtimeMs || after.size !== before.size
+      || after.dev !== before.dev || after.ino !== before.ino) {
+    return cliFailure('queue_changed');
+  }
+  console.log(json);
 }
 
 const invoked = process.argv[1] && process.argv[1].endsWith('queue-audit.mjs');
