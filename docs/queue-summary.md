@@ -115,6 +115,34 @@ Each snapshot is selected by when it was recorded, so its tokens may have been u
 9. Token totals contain no explanations, prompts, identities or paths.
 10. Output stays bounded on a 5000-task queue.
 
+## Reported routing coverage
+
+`--reported-routing-coverage` adds a `reported_routing_coverage` object. Without the flag that object is absent.
+
+```sh
+node docs/tools/queue-summary.mjs --queue coordination/queue.json --reported-routing-coverage
+```
+
+The coverage is all-time: it counts every recorded record. `--as-of` and `--since` do not filter it, even when supplied. Those flags keep their effect on delivery and window metrics.
+
+Counts are grouped by `attempts`, `reviews` and `promotions`, then by one of three buckets:
+
+- `reported_cloud`: the record's routing label is on the tool's cloud allowlist
+- `reported_owner_laptop`: the record's routing label explicitly reports the owner laptop and is on the tool's owner-laptop allowlist
+- `unknown_ambiguous`: everything else, including missing, conflicting, uncertain or unrecognized labels
+
+Labels are read from `provenance.routing` and `agent_provenance.routing`; if both are present, they must fall in the same bucket. A label must match a complete allowlist entry, ignoring case and outer whitespace. A new spelling or added qualifier stays unknown until it is reviewed and added. Worker ID, provider, subscription and generic native or Linux wording do not establish a host.
+
+Each bucket has these counts of recorded snapshots:
+
+- `records`
+- `records_with_any_known_token` and `records_without_known_tokens`
+- a `known` and an `unknown` count for each of `input_tokens`, `output_tokens`, `cache_read_tokens` and `cache_write_tokens`
+
+A token field is known when it is a nonnegative safe integer, so a measured zero is known. Missing, `null`, negative, fractional or non-numeric values are unknown. Noncanonical cache aliases are excluded. There are no token sums.
+
+The coverage object does not print raw routing strings. It reports what records say about themselves. It does not attest the host or verify the route actually used, including whether it was native, and it says nothing about consumption, quota, billing or performance.
+
 ## Related queue audit
 
 Promoted `docs/tools/queue-audit.mjs` is a separate read-only support tool. It audits a local queue JSON file and does not act on claims or produce a promotion decision. It does not change the completeness or delivery rules above.
