@@ -294,7 +294,7 @@
       "priority": 20,
       "title": "Dashboard: visible usage coverage and verified delivery summary",
       "kind": "code",
-      "status": "promoting",
+      "status": "promoted",
       "depends_on": [],
       "allowed_paths": [
         "web/"
@@ -636,14 +636,124 @@
             "evidence_source": "origin/main b68fe56770793d86d1c5da75ca2160ea784e0797",
             "uncertainty": "effort and billing not observed"
           }
+        },
+        {
+          "date": "2026-12-27T20:12:51.046Z",
+          "reason": "R promoted F-002 to main as 4081117b6683b16f50a5d31557337a47abcbac12.",
+          "reviewed_head": "cb6ce9f3b4445250c602f4d40d08d2e9e1a3e52d",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "6b308cc8-2b40-49b7-9240-ed808bc2ce27",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "Sonnet 5.6",
+            "provider": "Anthropic",
+            "model_version": "claude-sonnet-5-6",
+            "routing": "native Claude Code on owner laptop",
+            "effort": null,
+            "contribution": "F-002 promotion",
+            "evidence_source": "candidate cb6ce9f3b4445250c602f4d40d08d2e9e1a3e52d; integration 4081117b6683b16f50a5d31557337a47abcbac12",
+            "uncertainty": "Effort, billing and token counters not observed. Implementer and reviewer used the same model family in separate sessions."
+          }
         }
       ],
-      "claim": {
-        "role": "R",
+      "claim": null,
+      "promotion": {
+        "promoted_at": "2026-12-27T20:12:51.046Z",
         "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-27T20:06:17.832Z",
-        "heartbeat_at": "2026-12-27T20:06:17.832Z",
-        "base_sha": "b68fe56770793d86d1c5da75ca2160ea784e0797"
+        "role": "R",
+        "claim": {
+          "role": "R",
+          "worker_id": "R-laptop-01",
+          "claimed_at": "2026-12-27T20:06:17.832Z",
+          "heartbeat_at": "2026-12-27T20:12:51.046Z",
+          "base_sha": "b68fe56770793d86d1c5da75ca2160ea784e0797"
+        },
+        "reviewed_head": "cb6ce9f3b4445250c602f4d40d08d2e9e1a3e52d",
+        "reviewed_base": "dbffdc6906ee1997523b5ea866a6c631a2373fb9",
+        "integration_base": "43a5a212c0ecda69e8ac3dbab954820c9f522aed",
+        "integrated_sha": "4081117b6683b16f50a5d31557337a47abcbac12",
+        "paths": [
+          "web/app.js",
+          "web/index.html",
+          "web/style.css"
+        ],
+        "commands": [
+          {
+            "command": "cherry-pick cb6ce9f3b4445250c602f4d40d08d2e9e1a3e52d onto fresh main 43a5a212c0ecda69e8ac3dbab954820c9f522aed in a detached worktree; diff --name-only, --check, blob comparison",
+            "expected": "web/ only, clean, identical to reviewed blobs",
+            "observed": "three web/ files; clean; all three blobs match the reviewed head"
+          },
+          {
+            "command": "node --test (node 24.11.0, host) and node --check web/app.js on base 43a5a21 and integration 4081117",
+            "expected": "26/26, clean",
+            "observed": "26 pass, 0 fail, 0 skipped and syntax ok on each"
+          },
+          {
+            "command": "project check: node --test in factory-verify:node24.11.0-age1.2.1 (network none, read-only mount) on base and integration",
+            "expected": "26/26",
+            "observed": "26 pass, 0 fail, 0 skipped on each"
+          },
+          {
+            "command": "R check.mjs from attempt 1 review (sha256 1184d81d8aaa076a519b1dc616f527de52f861b08f56db1a3f231ef071d9281a) on integration",
+            "expected": "all pass",
+            "observed": "25 passed, 0 failed"
+          },
+          {
+            "command": "same check.mjs on base 43a5a21",
+            "expected": "fails on base",
+            "observed": "3 passed, 22 failed"
+          },
+          {
+            "command": "R demo-run.mjs (sha256 b2ec253493a03236857e4e3279e966d5df7e8d3e9862dc405f035ae5b2824454), real Kernel mock demo, on integration",
+            "expected": "verified, patch listed, usage unknown not zero",
+            "observed": "4 passed, 0 failed"
+          },
+          {
+            "command": "git push origin HEAD:main (non-force, after ancestor check)",
+            "expected": "fast-forward",
+            "observed": "43a5a21..4081117"
+          }
+        ],
+        "missing_checks": [
+          "No native provider run: model and usage extraction tested with synthetic events only.",
+          "Headless Chrome only; screenshots not visually re-inspected at promotion.",
+          "Check scripts are worker-local and not published."
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "actual_charges": null,
+          "subscription_coverage": null,
+          "explanation": "Session counters and quota not exposed to the worker."
+        },
+        "elapsed_ms": 393214,
+        "retries": 3,
+        "retry_note": "Main advanced with queue-only commits before three integration pushes; each time rebuilt on fresh main. Checks were rerun in full on each rebuild after the first. The claim push was also rejected once and rebuilt.",
+        "interventions": 0,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-01",
+          "session_id": "6b308cc8-2b40-49b7-9240-ed808bc2ce27",
+          "harness": "Claude Code",
+          "harness_version": "2.1.358",
+          "model": "Sonnet 5.6",
+          "provider": "Anthropic",
+          "model_version": "claude-sonnet-5-6",
+          "routing": "native Claude Code on owner laptop",
+          "effort": null,
+          "contribution": "F-002 promotion",
+          "evidence_source": "candidate cb6ce9f3b4445250c602f4d40d08d2e9e1a3e52d; integration 4081117b6683b16f50a5d31557337a47abcbac12",
+          "uncertainty": "Effort, billing and token counters not observed. Implementer and reviewer used the same model family in separate sessions."
+        },
+        "limitations": [
+          "Not complete; C must verify integration before complete.",
+          "Low review findings remain (tracked in F-198)."
+        ]
       }
     },
     {
@@ -84211,5 +84321,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-27T20:09:28.248Z"
+  "updated_at": "2026-12-27T20:12:51.046Z"
 }
