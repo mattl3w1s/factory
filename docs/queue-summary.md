@@ -1,5 +1,7 @@
 # Queue usage and delivery summary
 
+On a queue with archived tasks, run `node docs/tools/queue-archive.mjs hydrate /path/outside/queue-full.json` first and pass that file as `--queue`; the raw file gives false errors and understated totals.
+
 Frozen synthetic acceptance for F-029 on claim base `9e8e5ae1096f4262eb3a6f0f2fc94b43bbc139ad`.
 This is a documentation/support utility, not the Factory runtime CLI.
 

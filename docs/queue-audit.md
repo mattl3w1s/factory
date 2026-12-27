@@ -1,5 +1,7 @@
 # Queue contract audit
 
+On a queue with archived tasks, run `node docs/tools/queue-archive.mjs hydrate /path/outside/queue-full.json` first and pass that file as `--queue`; the raw file gives false errors and understated totals.
+
 Frozen synthetic acceptance for F-064 on claim base `60d5f60ead95a9cfba94cbb88e50c52ecf1bcaf6`.
 This is a documentation/support utility, not the Factory runtime CLI. It does not act on claims, reassign work, or produce a promotion decision.
 

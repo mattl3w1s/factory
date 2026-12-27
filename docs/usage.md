@@ -116,7 +116,7 @@ The CLI fails closed on bad input: it writes a single fixed category line to std
 
 Displayed `task_ids` and delivery claim IDs are limited to `F-` plus digits only. Unrecognized status strings roll into a fixed `unknown` count key. Malformed or non-public task IDs are omitted from `task_ids` (and from safe delivery claim IDs) even when the task’s attempts, reviews, and promotions are still counted in role buckets—omission is not proof that no work exists.
 
-The live queue may be larger than 1 MiB. Do not shrink it to make the summary work. Field-by-field summary semantics and the reserved human-readable guide live in [docs/queue-summary.md](queue-summary.md) (F-170); this section documents operator CLI behavior only.
+The live queue may be larger than 1 MiB. Completed tasks are archived to keep the queue small; see [the queue size rules](../coordination/README.md). Field-by-field summary semantics and the reserved human-readable guide live in [docs/queue-summary.md](queue-summary.md) (F-170); this section documents operator CLI behavior only.
 
 ### Structured completion evidence and legacy coverage (F-187)
 
@@ -163,7 +163,7 @@ See [docs/context-relevance-fixture.md](context-relevance-fixture.md).
 
 ## Poll launcher
 
-Promoted `coordination/poll.mjs` can read `coordination/queue.json` when that file is larger than 1 MiB. Do not shrink the queue to make poll work. A deterministic queue check that finds no eligible task still returns without invoking a model.
+Promoted `coordination/poll.mjs` can read `coordination/queue.json` when that file is larger than 1 MiB. Completed tasks are archived to keep the queue small; see [the queue size rules](../coordination/README.md). A deterministic queue check that finds no eligible task still returns without invoking a model.
 
 ```sh
 node coordination/poll.mjs --self-test
