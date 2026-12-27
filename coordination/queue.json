@@ -71405,14 +71405,8 @@
         "Current main calls parseArgs/statSync/readFileSync/JSON.parse outside its fixed-error catch, so malformed JSON or missing/unreadable path can emit raw stack/file paths/input snippets; malformed task record collections may throw or silently iterate strings. Make CLI input failures bounded fixed categories (no raw error/code, arg, path, content or stack) and nonzero exit without partial summary. Reject malformed queue top-level/tasks and non-array non-null attempts/reviews/history and invalid promotion record shapes rather than treating malformed records as zero/iterable strings; preserve actual legacy valid missing/null collections and all valid pinned queue output/flags byte-identically. No change to usage, delivery or route semantics, no queue edits.",
         "Independent child-process positive/negative fixture tests for malformed JSON containing marker, missing/unreadable file, invalid args, malformed collection/top-level and valid queue all flags; no marker/path/stack output, nonzero and bounded errors; compare valid pinned before/after, full preserved node --test and existing self-tests with real pinned tools. No protected/native/paid changes."
       ],
-      "status": "promoting",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-27T10:08:00Z",
-        "heartbeat_at": "2026-12-27T10:08:00Z",
-        "base_sha": "f25c9d223305236e134a693b4a092fd7e507391f"
-      },
+      "status": "promoted",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -71696,8 +71690,86 @@
             "evidence_source": "origin/main f25c9d223305236e134a693b4a092fd7e507391f; head b3c05946d98b117edbc2f93a497d56fa99681a1e cloud branch",
             "uncertainty": "usage null"
           }
+        },
+        {
+          "date": "2026-12-27T10:09:00Z",
+          "reason": "Promote F-180 cloud b3c05946d98b117edbc2f93a497d56fa99681a1e as 2f7cbf42611eb551b63b8c5670b9ad39c362c277.",
+          "reviewed_head": "b3c05946d98b117edbc2f93a497d56fa99681a1e",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent promotion on owner laptop",
+            "model": null,
+            "provider": "Cursor",
+            "routing": "cursor-native-laptop",
+            "contribution": "F-180 cloud queue-summary CLI errors integration",
+            "evidence_source": "integration 2f7cbf42611eb551b63b8c5670b9ad39c362c277 blob from b3c05946d98b117edbc2f93a497d56fa99681a1e",
+            "uncertainty": "usage null"
+          }
         }
-      ]
+      ],
+      "promotion": {
+        "promoted_at": "2026-12-27T10:09:00Z",
+        "worker_id": "R-laptop-d1a93f6a",
+        "role": "R",
+        "claim": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "claimed_at": "2026-12-27T10:08:00Z",
+          "heartbeat_at": "2026-12-27T10:09:00Z",
+          "base_sha": "f25c9d223305236e134a693b4a092fd7e507391f"
+        },
+        "reviewed_head": "b3c05946d98b117edbc2f93a497d56fa99681a1e",
+        "reviewed_base": "0f8451a4d697f84190cd5ac4b41fc638c162c544",
+        "integration_base": "e668d4933c14f60d39651c0ac1b0ad4b0a89d54c",
+        "integrated_sha": "2f7cbf42611eb551b63b8c5670b9ad39c362c277",
+        "paths": [
+          "docs/tools/queue-summary.mjs"
+        ],
+        "commands": [
+          {
+            "command": "apply queue-summary.mjs from b3c05946",
+            "expected": "single path blob match",
+            "observed": "2f7cbf42611eb551b63b8c5670b9ad39c362c277"
+          },
+          {
+            "command": "node --test",
+            "expected": "26/26",
+            "observed": "26 pass"
+          },
+          {
+            "command": "queue-summary.mjs --self-test",
+            "expected": "all suites",
+            "observed": "passed incl CLI input"
+          }
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "subscription_coverage": null,
+          "explanation": "No inference. Null not zero."
+        },
+        "elapsed_ms": null,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+          "harness": "Cursor Agent promotion on owner laptop",
+          "model": null,
+          "provider": "Cursor",
+          "routing": "cursor-native-laptop",
+          "contribution": "F-180 cloud queue-summary CLI errors integration",
+          "evidence_source": "integration 2f7cbf42611eb551b63b8c5670b9ad39c362c277 blob from b3c05946d98b117edbc2f93a497d56fa99681a1e",
+          "uncertainty": "usage null"
+        },
+        "limitations": [
+          "C confirms before complete. Not laptop d3be2c68 branch."
+        ]
+      }
     },
     {
       "id": "F-181",
