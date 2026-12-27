@@ -71856,8 +71856,14 @@
         "Read-only audit currently does not surface explicit reported cloud route on tasks requiring owner_laptop. Add opt-in flag using existing conservative reportedRoute classifier (reuse rather than duplicate exact label rules; no actual host inference). For owner_laptop tasks only, count latest explicit attempt/review/promotion reported_cloud as fixed mismatch diagnostic, unknown/missing as distinct uncertainty, reported_owner_laptop as reported consistency (not attestation). No inference from worker IDs, current claim timestamps, provider alone or ambiguous aliases. Preserve default audit JSON and all previous historical diagnostics exactly without flag; bounded safe fixed codes and safe task IDs, no raw provenance. No queue change, actual worker termination or dispatch/promotion authority.",
         "Independent synthetic positive/negative explicit cloud/laptop/unknown records across roles and absent/invalid metadata, non-owner task excluded, historical pinned read-only output default unchanged, optional bounded output and preserved previous self-tests/full node --test with real pinned tools. No actual owner host/credential/native/paid changes."
       ],
-      "status": "promotion_ready",
-      "claim": null,
+      "status": "promoting",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "claimed_at": "2026-12-27T09:42:00Z",
+        "heartbeat_at": "2026-12-27T09:42:00Z",
+        "base_sha": "90e2449ce313bda33f79cd50dd0c2c549829032a"
+      },
       "attempts": [
         {
           "attempt": 1,
@@ -72123,6 +72129,23 @@
             "contribution": "Authorize F-183 promotion after independent R review",
             "evidence_source": "origin/main b35389c F-183 review; approve 61f0966; sole queue-audit.mjs; R self-test 23+63+6; zero material findings",
             "uncertainty": "C inspected published review record only; did not rerun laptop mise pin."
+          }
+        },
+        {
+          "date": "2026-12-27T09:42:00Z",
+          "reason": "Claim F-183 promotion of reviewed candidate 61f09664178b3b5dbdc75866b8e7be8340064436.",
+          "reviewed_head": "61f09664178b3b5dbdc75866b8e7be8340064436",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "model": null,
+            "provider": "Cursor",
+            "routing": "cursor-native-laptop",
+            "contribution": "F-183 promotion claim",
+            "evidence_source": "origin/main 90e2449ce313bda33f79cd50dd0c2c549829032a",
+            "uncertainty": "usage null"
           }
         }
       ]
