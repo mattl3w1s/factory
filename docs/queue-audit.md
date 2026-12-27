@@ -26,7 +26,7 @@ Validate only locally inspectable metadata:
 - known states
 - claim role and worker uniqueness, and claim/status consistency
 - unresolved dependencies on incomplete prerequisites
-- candidate scope against allowed paths, including directory-prefix allowed paths, and pinned SHA presence
+- candidate scope against allowed paths (directional membership; see F-168 below), and pinned SHA presence
 - independent review pairing
 - promotion evidence presence for completed or promoted code
 - active code-scope collisions, including path-prefix cases
@@ -40,6 +40,29 @@ Active code statuses for scope collisions are `claimed`, `submitted`, `review_re
 An active claim with a missing or invalid `claimed_at` or `heartbeat_at` is an error `invalid_claim_timestamp`. Invalid timestamps include UTC-shaped values that `Date.parse` rolls over, such as `2026-02-30T00:00:00Z`, `2026-12-25T24:00:00Z`, and `2025-02-29T00:00:00Z`. Leap-day `2024-02-29T00:00:00Z` remains valid. Invalid timestamps are not treated as unknown heartbeat age or as a fresh heartbeat.
 
 When `--as-of` is present, a claim heartbeat older than 15 minutes is reported as `stale_heartbeat`. Worker termination remains unproven. A stale heartbeat is a warning. It does not authorize reassignment.
+
+## F-168 directional candidate scope (promoted)
+
+Candidate `changed_paths` membership is **directional**, not symmetric path overlap:
+
+- **Accept** an exact match to an allowed file path, or any descendant path under an allowed **directory** rule (allowed path ends with `/`).
+- **Reject** a changed path that is only an ancestor of a narrower allowed file (for example allowed `web/app.mjs` with changed `web/`), empty or missing `changed_paths`, malformed relative paths, Windows drive prefixes, `..` or `.` segments, or reserved Git administrative segments (including case variants and `.git` followed by whitespace). Ordinary names such as `.gitfile` remain valid.
+- **Report-only** tasks in `complete` do not re-check candidate scope. **Code** tasks in `complete` still require a pinned candidate SHA and directional scope on the latest attempt.
+- **Active code-scope collision** detection (overlapping in-flight allowed paths) is unchanged and still uses symmetric prefix overlap.
+
+Violations emit `candidate_scope_mismatch`. This is metadata only; it does not authorize reassignment, promotion, or a scope waiver.
+
+## F-168 independent approval metadata (promoted)
+
+For **ordinary code** in `promotion_ready`, `promoting`, `promoted`, or `complete`, the latest review must carry `verdict: approve` or the audit reports `missing_approval`.
+
+Distinctions:
+
+- `reviewed` with `verdict: changes_required` does **not** emit `missing_approval` (reversible review state).
+- Report-only completion does **not** use `missing_approval`.
+- Missing review, non-`R` reviewer, implementer/reviewer identity overlap, missing review SHA, or SHA mismatch still use the existing review diagnostics (`missing_review`, `nonindependent_review`, `missing_review_sha`, `review_sha_mismatch`).
+
+`promotion_decision` and `claim_action` in the JSON output remain **null**. Diagnostics are not authorization to promote, terminate workers, or infer approvals that are not in the queue record.
 
 ## Output
 
@@ -81,6 +104,20 @@ The live queue larger than 1 MB may be used as a read-only test input. Report th
 21. `2026-12-25T24:00:00Z` is `invalid_claim_timestamp`.
 22. `2025-02-29T00:00:00Z` is `invalid_claim_timestamp`.
 23. Leap-day `2024-02-29T00:00:00Z` remains a valid claim timestamp. Missing timestamps and the stale-heartbeat warning stay unchanged.
+
+## F-168 directional scope checks
+
+24. Under allowed file `web/app.mjs`, changed `web/app.mjs` is accepted; changed `web/` is `candidate_scope_mismatch`.
+25. Under allowed directory `coordination/secrets/transport/`, a descendant changed path is accepted; a path outside that prefix is `candidate_scope_mismatch`.
+26. Malformed, empty, or reserved-path changed entries (including `.git` segment variants) are `candidate_scope_mismatch`.
+27. Completed report-only tasks do not emit scope mismatches from missing historical candidate paths.
+
+## F-168 approval metadata checks
+
+28. Ordinary code in `promotion_ready` with latest `verdict: approve` does not emit `missing_approval`.
+29. The same task with `verdict: changes_required` or a missing review emits `missing_approval`.
+30. `reviewed` with `changes_required` does not emit `missing_approval`.
+31. Output `promotion_decision` and `claim_action` remain null; diagnostics do not authorize promotion.
 
 ## Out of scope
 
