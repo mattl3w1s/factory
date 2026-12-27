@@ -148,7 +148,35 @@ function auditOwnerLaptopRoutes(tasks, diagnostics, audit) {
   }
 }
 
-export function auditQueue(queue, { asOf, ownerLaptopRouteAudit = false } = {}) {
+// Opt-in metadata audit of completed reports. Every code is self-contained, so
+// some overlap the default review and candidate diagnostics by design.
+function auditReportCompletion(tasks, diagnostics, audit) {
+  for (const task of tasks) {
+    if (!task || task.kind !== 'report' || task.status !== 'complete') continue;
+    const id = safeId(task.id);
+    if (!id) continue;
+    const attempt = latest(task.attempts);
+    const review = latest(task.reviews);
+    const attemptSha = attempt?.candidate?.head_sha;
+    const reviewSha = review?.candidate?.head_sha;
+    const attemptPinned = typeof attemptSha === 'string' && SAFE_SHA.test(attemptSha);
+    const codes = [];
+    if (review?.verdict !== 'approve') codes.push('report_completion_missing_approval');
+    if (!validWorkerId(attempt?.worker_id)) codes.push('report_completion_invalid_implementer_id');
+    if (!validWorkerId(review?.worker_id)) codes.push('report_completion_invalid_reviewer_id');
+    if (!attemptPinned) codes.push('report_completion_invalid_attempt_head');
+    if (attemptPinned && review?.role === 'R' && typeof reviewSha === 'string'
+        && SAFE_SHA.test(reviewSha) && reviewSha !== attemptSha) {
+      codes.push('report_completion_review_head_mismatch');
+    }
+    if (task.promotion != null) codes.push('report_completion_unexpected_promotion');
+    audit.counts.complete_reports++;
+    if (codes.length) audit.counts.reports_with_gaps++;
+    for (const code of codes) add(diagnostics, 'error', code, id);
+  }
+}
+
+export function auditQueue(queue, { asOf, ownerLaptopRouteAudit = false, reportCompletionAudit = false } = {}) {
   const diagnostics = [];
   const asOfMs = asOf == null ? null : parseUtc(asOf);
   if (asOf != null && asOfMs == null) {
@@ -351,12 +379,25 @@ export function auditQueue(queue, { asOf, ownerLaptopRouteAudit = false } = {}) 
     };
     auditOwnerLaptopRoutes(tasks, diagnostics, routeAudit);
   }
+  let reportAudit = null;
+  if (reportCompletionAudit) {
+    reportAudit = {
+      scope: 'complete kind report tasks only; latest attempt and latest review, plus promotion presence',
+      counts: { complete_reports: 0, reports_with_gaps: 0 },
+      notes: [
+        'a metadata gap or its absence is not proof of execution, verification or approval',
+        'no candidate scope, promotion, claim or dispatch decision'
+      ]
+    };
+    auditReportCompletion(tasks, diagnostics, reportAudit);
+  }
   const summary = summarize(diagnostics, {
     tasks: tasks.length,
     as_of_present: asOf != null,
     heartbeat_unknown: asOfMs == null
   });
   if (routeAudit) summary.owner_laptop_route_audit = routeAudit;
+  if (reportAudit) summary.report_completion_audit = reportAudit;
   return summary;
 }
 
@@ -667,6 +708,59 @@ function selfTest(report) {
   report(`queue-audit scope/approval self-test: ${scopedChecks} checks passed`);
   promotionMetadataSelfTest(sha, other, report);
   ownerLaptopRouteAuditSelfTest(sha, report);
+  reportCompletionSelfTest(sha, other, report);
+}
+
+function reportCompletionSelfTest(sha, other, report) {
+  const attempt = { worker_id: 'I-a', candidate: { head_sha: sha } };
+  const review = { worker_id: 'R-b', role: 'R', verdict: 'approve', candidate: { head_sha: sha } };
+  const task = fixtureTask({ status: 'complete', attempts: [attempt], reviews: [review] });
+  const [approval, implementer, reviewer, head, mismatch, promoted] = ['missing_approval',
+    'invalid_implementer_id', 'invalid_reviewer_id', 'invalid_attempt_head',
+    'review_head_mismatch', 'unexpected_promotion'].map(name => `report_completion_${name}`);
+  const cases = [
+    [task, []],
+    [{ ...task, reviews: [review, { ...review, verdict: 'changes_required' }] }, [approval]],
+    [{ ...task, reviews: [{ ...review, verdict: undefined }] }, [approval]],
+    [{ ...task, reviews: [] }, [approval, reviewer]],
+    [{ ...task, reviews: null }, [approval, reviewer]],
+    [{ ...task, attempts: [] }, [implementer, head]],
+    [{ ...task, attempts: [{ ...attempt, worker_id: undefined }] }, [implementer]],
+    [{ ...task, attempts: [{ ...attempt, worker_id: 'bad/worker' }] }, [implementer]],
+    [{ ...task, reviews: [{ ...review, worker_id: undefined }] }, [reviewer]],
+    [{ ...task, reviews: [{ ...review, worker_id: 'bad/worker' }] }, [reviewer]],
+    [{ ...task, attempts: [{ worker_id: 'I-a' }] }, [head]],
+    [{ ...task, attempts: [{ ...attempt, candidate: { head_sha: 'bad/head' } }] }, [head]],
+    [{ ...task, reviews: [{ ...review, candidate: { head_sha: other } }] }, [mismatch]],
+    [{ ...task, reviews: [{ ...review, role: 'I', candidate: { head_sha: other } }] }, []],
+    [{ ...task, reviews: [{ ...review, candidate: { head_sha: 'bad/head' } }] }, []],
+    [{ ...task, promotion: { integrated_sha: other } }, [promoted]],
+    [{ ...task, promotion: null }, []]
+  ];
+  const options = { reportCompletionAudit: true };
+  for (const [input, expected] of cases) {
+    const result = auditQueue({ tasks: [input] }, options);
+    assert.deepEqual(Object.keys(result.codes).filter(code => code.startsWith('report_completion_')), expected);
+    assert.deepEqual(result.report_completion_audit.counts,
+      { complete_reports: 1, reports_with_gaps: expected.length ? 1 : 0 });
+    assert.equal(result.promotion_decision, null);
+    assert.equal(result.claim_action, null);
+    assert.equal(JSON.stringify(result).includes('bad/'), false);
+    // Opting in only appends to the default result.
+    const base = auditQueue({ tasks: [input] });
+    assert.equal('report_completion_audit' in base, false);
+    assert.deepEqual(result.diagnostics.slice(0, base.diagnostics.length), base.diagnostics);
+    assert.equal(result.diagnostics.length, base.diagnostics.length + expected.length);
+  }
+  const gaps = { ...task, attempts: [], reviews: [] };
+  const excluded = [{ ...gaps, kind: 'code' }, { ...gaps, kind: undefined },
+    { ...gaps, status: 'reviewed' }, { ...gaps, status: 'ready' }];
+  for (const input of excluded) {
+    const result = auditQueue({ tasks: [input] }, options);
+    assert.deepEqual(result.report_completion_audit.counts, { complete_reports: 0, reports_with_gaps: 0 });
+    assert.equal(Object.keys(result.codes).some(code => code.startsWith('report_completion_')), false);
+  }
+  report(`queue-audit report completion self-test: ${cases.length + excluded.length} checks passed`);
 }
 
 function promotionMetadataSelfTest(sha, other, report) {
@@ -785,6 +879,7 @@ function main() {
         queue: { type: 'string' },
         'as-of': { type: 'string' },
         'owner-laptop-reported-route-audit': { type: 'boolean' },
+        'report-completion-audit': { type: 'boolean' },
         'self-test': { type: 'boolean' }
       }
     }));
@@ -825,6 +920,7 @@ function main() {
 
   const options = values['as-of'] !== undefined ? { asOf: values['as-of'] } : {};
   if (values['owner-laptop-reported-route-audit']) options.ownerLaptopRouteAudit = true;
+  if (values['report-completion-audit']) options.reportCompletionAudit = true;
   let json;
   try {
     const result = auditQueue(queue, options);

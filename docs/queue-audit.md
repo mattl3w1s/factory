@@ -124,6 +124,31 @@ For **ordinary code** tasks in `promoted` or `complete` status, the audit always
 
 Independent R promoter metadata in the promotion row is a **recorded claim**, not evidence of actual execution, git push success, or authority to promote. `promotion_decision` and `claim_action` stay **null**. Owner-laptop route diagnostics (`--owner-laptop-reported-route-audit`) are unchanged and optional.
 
+## F-194 completed report review evidence audit
+
+Opt in to checking the review metadata recorded on completed reports:
+
+```sh
+node docs/tools/queue-audit.mjs --queue coordination/queue.json --report-completion-audit
+```
+
+The programmatic option is `auditQueue(queue, { reportCompletionAudit: true })`. It combines with `--as-of` and `--owner-laptop-reported-route-audit`. Without it, diagnostics and output are unchanged.
+
+Scope is tasks with `kind: report`, `status: complete` and a safe task ID. Code tasks, other or absent kinds and other statuses are excluded. Only the last recorded attempt and last recorded review (array order) are read, so an older approval does not cover a later non-approving review. All codes have severity `error`.
+
+| Diagnostic code | When it fires | Possible overlap with default codes |
+| --- | --- | --- |
+| `report_completion_missing_approval` | No latest review, or its `verdict` is not exactly `approve`. The reviewer role is not checked here. | `missing_review` |
+| `report_completion_invalid_implementer_id` | Latest attempt `worker_id` is absent or not a safe worker ID. | none |
+| `report_completion_invalid_reviewer_id` | Latest review `worker_id` is absent or not a safe worker ID. | `missing_review` |
+| `report_completion_invalid_attempt_head` | No latest attempt, or its `candidate.head_sha` is not a 40-character lowercase hex SHA. | `missing_candidate_sha` |
+| `report_completion_review_head_mismatch` | Latest review has role `R`, both head SHAs are valid and they differ. | `review_sha_mismatch` |
+| `report_completion_unexpected_promotion` | `promotion` is present with any non-null value; a completed report should have none. | none |
+
+Overlap is deliberate: default diagnostics are kept as they are, and each opt-in code stands alone, so one record gap can appear under both names and in `counts.error` twice. A missing or malformed review head SHA stays under the default `missing_review_sha`, and a non-`R` reviewer or shared implementer/reviewer ID stays under `nonindependent_review`.
+
+The flag adds `report_completion_audit.counts`: `complete_reports` examined and `reports_with_gaps` (at least one code in this table; default codes are not counted there). Output carries safe task IDs and fixed codes only. A gap is missing or inconsistent metadata, not proof that review did not happen, and a zero count is not proof that it did. No candidate scope check, promotion rule, claim action or approval is added; `promotion_decision` and `claim_action` remain null.
+
 ## Output
 
 Print only safe task identifiers matching `F-` plus digits, counts, and fixed diagnostic codes. Do not print raw traces, commands, prompts, secret fields, private paths, or arbitrary untrusted strings. Invalid identifiers are counted and omitted.
