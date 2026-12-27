@@ -3658,8 +3658,14 @@
         "Add docs/tools/dispatch-usage-queue.mjs that reads a bounded local FACTORY_USAGE_LEDGER JSONL file (promoted claude-usage-shim.mjs record lines). Require explicit --task and --role filters and inclusive UTC --since plus --until dispatch/attempt bounds. Include every record whose task_id and role match and whose ended_at (else started_at) lies in the window; fail closed if required flags are missing or timestamps invalid. Aggregate matching records into one queue-attempt usage object: per-field sums only when every included record has a valid non-negative integer for that token field, otherwise that field is null; reported_cost is the sum of estimated_cost_usd only when every included record has a valid non-negative finite value, otherwise null; subscription_coverage and actual_charges are always null in output. Apply queue-summary classifyUsage to the aggregate. Stdout is allowlisted only: usage, completeness, explanation, indicative:true, and bounded scope metadata (task, role, since, until, record_count)—no prompts, paths, or secrets.",
         "Deterministic --self-test with multiple ledger lines: same task/role in-window records aggregate (multi-invocation), out-of-window and wrong-task lines excluded, all-zero lines yield unknown nulls not numeric zero, negative token fails closed. Document in docs/usage.md that the ledger is indicative telemetry not authoritative evidence, that operators must set the window to cover the full dispatch/attempt, and point to runtime-usage-queue.mjs for Factory cli-result. No coordination/, protected, or kernel changes. node --test unchanged pass; independent R review."
       ],
-      "status": "review_ready",
-      "claim": null,
+      "status": "reviewing",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "claimed_at": "2026-12-27T22:10:35.000Z",
+        "heartbeat_at": "2026-12-27T22:10:35.000Z",
+        "base_sha": "8cc04c22ad028c230c749adb95ca9cbdf5573225"
+      },
       "attempts": [
         {
           "attempt": 1,
@@ -3879,6 +3885,23 @@
             "contribution": "Release F-202 attempt 2 to review_ready after append-only correction",
             "evidence_source": "submit a1ae4a24fc3e5dd23708c7ef20ec3158827a43b7; attempt 1 restored 798affb head 0c37540 on archive branch; attempt 2 head e09eeea matches candidate branch; cloud node --test 27/27 and self-test",
             "uncertainty": "C did not run mise exec node --test; R must not review attempt 1 head"
+          }
+        },
+        {
+          "date": "2026-12-27T22:10:35.000Z",
+          "reason": "R claims F-202 attempt 2 independent review of candidate e09eeea2ec2a72766cf6447f16e2cfd3e920b724.",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Cloud Agent (self-hosted private worker execution)",
+            "model": "Grok",
+            "provider": "Cursor",
+            "model_version": "grok-4.7",
+            "routing": "cursor cloud agent on owner-connected private worker; darwin shell",
+            "contribution": "F-202 attempt 2 review claim only",
+            "evidence_source": "origin/main 8cc04c22ad028c230c749adb95ca9cbdf5573225",
+            "uncertainty": null
           }
         }
       ]
@@ -7753,5 +7776,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-27T22:09:30Z"
+  "updated_at": "2026-12-27T22:10:35.000Z"
 }
