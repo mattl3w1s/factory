@@ -58,3 +58,16 @@ Start the factory against its own committed checkout using the provided config. 
 - Test reliability: deliberately defective candidates, protected paths, symlinks, missing usage, timeouts and attempted oracle modification.
 
 Keep research logs under research/ (small, sanitized summaries only). Raw data remains local. Proposed improvement manifests should state hypothesis, control, treatment, target metric, retention threshold, regression risks and rollback plan. Reevaluate on model or price changes. Delete compensatory scaffolds when they no longer earn their cost.
+
+## Held-out benchmark tasks
+
+The [benchmark task generator](tools/benchmark-tasks.mjs) makes one deterministic target with three independent defects, each two imports below a public function and among unrelated modules. It never launches a solver.
+
+```sh
+node docs/tools/benchmark-tasks.mjs --self-test
+node docs/tools/benchmark-tasks.mjs --out /private/path/held-out
+```
+
+`benchmark()` applies one project's checks to every task in a suite, so there is no combined suite. Each `tasks/<id>/` holds its own `project.json` (with the oracle, outside the target) and `suite.json` (minimal and focused, two repeats in alternating order). All share one base commit. Run `benchmark` once per task with `--repo <out>/target --config <out>/tasks/<id>/project.json --suite <out>/tasks/<id>/suite.json`.
+
+Running trials needs separate authorization and a budget. The defects and oracles are public in this repository, so they are held out only from a solver working on the generated target without access to the Factory checkout or the web; native adapters do not enforce that. The oracle imports candidate code into its own process, so it rejects the tested cheats but is not tamper-proof. Do not tune against these tasks after seeing results.
