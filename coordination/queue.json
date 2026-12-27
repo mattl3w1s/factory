@@ -3644,15 +3644,70 @@
         "Per completed F-197 mapping, add docs/tools/runtime-usage-queue.mjs that reads a bounded local Factory cli-result.json (or parsed object in self-test) and outputs a queue-attempt usage object: canonical input_tokens, output_tokens, cache_read_tokens, cache_write_tokens, reported_cost; subscription_coverage and actual_charges remain null unless authoritatively present (default null); include F-029 completeness label and short explanation string. Reject or omit prompts, absolute paths, patch bodies, credentials and any field outside the allowlist. Fail closed on oversize input, malformed JSON, negative or non-integer token fields.",
         "Deterministic --self-test including F-158 trial03 numbers (14/3707/300823/50467/0.2690483 → partial). Add a brief operator note to docs/runtime-job-bridge.md showing example invocation after a verified run (opaque job locator only in public text). No coordination/, protected, or kernel changes. node --test unchanged pass; independent R review. No live inference required to implement."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-27T21:02:34Z",
-        "heartbeat_at": "2026-12-27T21:02:34Z",
-        "base_sha": "dc29992938a2718fb20052a8293fff1f7c02e0d5"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-27T21:03:12Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-27T21:02:34Z",
+            "heartbeat_at": "2026-12-27T21:02:34Z",
+            "base_sha": "dc29992938a2718fb20052a8293fff1f7c02e0d5"
+          },
+          "candidate": {
+            "branch": "claude/f-201-runtime-usage-queue-8ed0",
+            "base_sha": "5c487f337e1ed9f459935af2457c5344e8103a3a",
+            "head_sha": "46bcdc055dbfb9c455af58284fdb3d2a2502c06b",
+            "changed_paths": [
+              "docs/tools/runtime-usage-queue.mjs",
+              "docs/runtime-job-bridge.md"
+            ]
+          },
+          "summary": "docs/tools/runtime-usage-queue.mjs maps bounded cli-result to queue usage + F-029 completeness; self-test includes F-158 trial03 partial; brief operator note in runtime-job-bridge.md.",
+          "commands": [
+            {
+              "command": "node docs/tools/runtime-usage-queue.mjs --self-test",
+              "expected": "trial03 partial",
+              "observed": "pass"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "26/26",
+              "observed": "26 pass"
+            },
+            {
+              "command": "map trial03 cli-result locally",
+              "expected": "partial 14/3707/…",
+              "observed": "matches F-197"
+            }
+          ],
+          "missing_evidence": [
+            "Independent R review"
+          ],
+          "usage": null,
+          "cost": null,
+          "quota": null,
+          "elapsed_s": null,
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "model": "Grok 4.7",
+            "provider": "Cursor",
+            "model_version": "cursor-grok-4.6",
+            "routing": "cursor-native-laptop",
+            "contribution": "F-201 runtime usage helper",
+            "evidence_source": "claim 5c487f337e1ed9f459935af2457c5344e8103a3a; candidate 46bcdc055dbfb9c455af58284fdb3d2a2502c06b",
+            "uncertainty": null
+          }
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -3686,6 +3741,23 @@
             "routing": "cursor-native-laptop",
             "contribution": "F-201 claim",
             "evidence_source": "origin/main dc29992938a2718fb20052a8293fff1f7c02e0d5",
+            "uncertainty": null
+          }
+        },
+        {
+          "date": "2026-12-27T21:03:12Z",
+          "reason": "Submit F-201 attempt 1.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "model": "Grok 4.7",
+            "provider": "Cursor",
+            "model_version": "cursor-grok-4.6",
+            "routing": "cursor-native-laptop",
+            "contribution": "F-201 runtime usage helper",
+            "evidence_source": "claim 5c487f337e1ed9f459935af2457c5344e8103a3a; candidate 46bcdc055dbfb9c455af58284fdb3d2a2502c06b",
             "uncertainty": null
           }
         }
