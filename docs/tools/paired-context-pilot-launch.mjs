@@ -221,6 +221,39 @@ export function preflight(options, deps = {}) {
   }
 }
 
+function prerequisiteStatus(options, docker) {
+  const supplied = {
+    factory: Boolean(options.expectFactory),
+    target: Boolean(options.expectTarget),
+    manifest: Boolean(options.manifestSha256),
+    config: Boolean(options.configSha256),
+    suite: Boolean(options.suiteSha256)
+  };
+  const presentCount = Object.values(supplied).filter(Boolean).length;
+  const pinsPresent = presentCount === 5;
+  const pinReason = presentCount === 0 ? 'external_pins_absent' : pinsPresent ? 'external_pins_verified' : 'external_pins_partial';
+  const dockerAvailable = docker.status === 'available' && Boolean(docker.imageId);
+  const reasons = [
+    pinReason,
+    dockerAvailable ? 'docker_image_available' : 'docker_image_missing',
+    'dispatch_not_authorized',
+    'not_behavioral_oracle_proof',
+    'not_pilot_ready'
+  ];
+  return {
+    externalPins: { present: pinsPresent, verified: pinsPresent, supplied, reason: pinReason },
+    dockerImage: {
+      available: dockerAvailable,
+      imageId: dockerAvailable ? docker.imageId : null,
+      reason: dockerAvailable ? 'docker_image_available' : 'docker_image_missing'
+    },
+    dispatchAuthorized: false,
+    pilotReady: false,
+    behavioralOracleProof: false,
+    reasons
+  };
+}
+
 function finishPreflight(options, deps, env, docker, factoryHead, targetHead, files, manifest, pilot, output) {
   need(!inside(FACTORY, output.dir) && !inside(pilot, output.dir), 'output_not_private');
   const route = routeFor(output.dir);
@@ -234,6 +267,7 @@ function finishPreflight(options, deps, env, docker, factoryHead, targetHead, fi
     delete childEnv[key];
   }
   const auth = preflightWrapper(route.bin, childEnv, deps.wrapperTimeoutMs ?? 30000);
+  const prerequisites = prerequisiteStatus(options, docker);
 
   const receipt = {
     ok: true,
@@ -246,6 +280,7 @@ function finishPreflight(options, deps, env, docker, factoryHead, targetHead, fi
       configSha256: manifest.configSha256,
       suiteSha256: manifest.suiteSha256
     },
+    prerequisites,
     contract: { adapter: 'claude', model: MODEL, repeats: 1, timeoutMs: TIMEOUT_MS, maxTurns: 25, fallback: false },
     route: { kind: route.kind, wrapper: 'coordination/claude-subscription.mjs' },
     auth,
@@ -400,6 +435,59 @@ async function selfTest() {
       const labeled = preflight({ pilot: generated.root, out }, { env, docker: dockerPresent, allowSyntheticBin: true });
       assert.equal(labeled.docker.status, 'available');
       assert.equal(labeled.docker.imageId, 'sha256:synthetic');
+    });
+    check('omitted external pins are not described as pilot-ready', () => {
+      assert.equal(receipt.ok, true);
+      assert.equal(receipt.prerequisites.externalPins.present, false);
+      assert.equal(receipt.prerequisites.externalPins.verified, false);
+      assert.equal(receipt.prerequisites.externalPins.reason, 'external_pins_absent');
+      assert.equal(receipt.prerequisites.dockerImage.available, false);
+      assert.equal(receipt.prerequisites.dockerImage.reason, 'docker_image_missing');
+      assert.equal(receipt.prerequisites.dispatchAuthorized, false);
+      assert.equal(receipt.prerequisites.pilotReady, false);
+      assert.equal(receipt.prerequisites.behavioralOracleProof, false);
+      assert.deepEqual(receipt.prerequisites.reasons, [
+        'external_pins_absent',
+        'docker_image_missing',
+        'dispatch_not_authorized',
+        'not_behavioral_oracle_proof',
+        'not_pilot_ready'
+      ]);
+    });
+    check('partial external pins stay unverified and not pilot-ready', () => {
+      const partial = preflight({
+        pilot: generated.root,
+        out: join(scratch, 'partial-out'),
+        expectFactory: generated.manifest.factory.commit
+      }, { env, docker: dockerPresent, allowSyntheticBin: true });
+      assert.equal(partial.ok, true);
+      assert.equal(partial.prerequisites.externalPins.present, false);
+      assert.equal(partial.prerequisites.externalPins.reason, 'external_pins_partial');
+      assert.equal(partial.prerequisites.pilotReady, false);
+    });
+    check('complete external pins and a present image still do not authorize dispatch', () => {
+      const pins = {
+        expectFactory: generated.manifest.factory.commit,
+        expectTarget: generated.manifest.targetBase,
+        manifestSha256: sha256(readFileSync(join(generated.root, 'manifest.json'))),
+        configSha256: generated.manifest.configSha256,
+        suiteSha256: generated.manifest.suiteSha256
+      };
+      const complete = preflight({
+        pilot: generated.root,
+        out: join(scratch, 'complete-out'),
+        ...pins
+      }, { env, docker: dockerPresent, allowSyntheticBin: true });
+      assert.equal(complete.ok, true);
+      assert.equal(complete.prerequisites.externalPins.present, true);
+      assert.equal(complete.prerequisites.externalPins.verified, true);
+      assert.equal(complete.prerequisites.externalPins.reason, 'external_pins_verified');
+      assert.equal(complete.prerequisites.dockerImage.available, true);
+      assert.equal(complete.prerequisites.dockerImage.imageId, 'sha256:synthetic');
+      assert.equal(complete.prerequisites.dispatchAuthorized, false);
+      assert.equal(complete.prerequisites.pilotReady, false);
+      assert.equal(complete.prerequisites.behavioralOracleProof, false);
+      assert.equal(complete.dispatch, 'not-authorized');
     });
 
     console.log(json({ passed: results.length, checks: results }).trimEnd());
