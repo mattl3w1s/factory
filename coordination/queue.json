@@ -74986,14 +74986,8 @@
       "acceptance": [
         "Describe exact promoted optional structured terminal event schema and validation/legacy precedence, strict time and missing/check evidence limitations. State that structured metadata is not independent proof, legacy is historical prefix coverage, no historical backfill, unknown not zero or quota. Verify actual source and deterministic pinned fixtures and baseline; no runtime or reserved F-170 guide edits."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-27T14:05:00Z",
-        "heartbeat_at": "2026-12-27T14:05:00Z",
-        "base_sha": "82a8052e3aac2270ec42bc00655f925f2ef31acb"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -75057,7 +75051,74 @@
           }
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-27T14:06:00Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-27T14:05:00Z",
+            "heartbeat_at": "2026-12-27T14:06:00Z",
+            "base_sha": "d139c4a47d508e6d933896d15e99232a5e857d90"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "claude/f-189-terminal-evidence-usage-8ed0",
+            "base_sha": "2da30fea122d3e7e046cb3efb929466e10e289b5",
+            "head_sha": "39a5db76139c709ee8310385c7491cffa0552094",
+            "changed_paths": [
+              "docs/usage.md"
+            ]
+          },
+          "summary": "Independent laptop R approves F-189 docs 39a5db7. Sole path docs/usage.md documents F-187 terminal_evidence schema, structured-over-legacy precedence, pins, legacy prefix, unknown not backfill; defers F-170 to queue-summary.md. Diff read aligns with promoted queue-summary behavior. node --test 26/26; queue-summary --self-test passed. Not promoted.",
+          "findings": [],
+          "commands": [
+            {
+              "command": "git diff --name-only 2da30fea122d3e7e046cb3efb929466e10e289b5 39a5db76139c709ee8310385c7491cffa0552094",
+              "expected": "usage.md only",
+              "observed": "docs/usage.md"
+            },
+            {
+              "command": "node --test",
+              "expected": "26/26",
+              "observed": "26 pass"
+            },
+            {
+              "command": "queue-summary.mjs --self-test",
+              "expected": "passed",
+              "observed": "passed incl CLI input"
+            }
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No inference. Null not zero."
+          },
+          "elapsed_ms": null,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "model": null,
+            "provider": "Cursor",
+            "routing": "cursor-native-laptop",
+            "contribution": "F-189 terminal_evidence usage docs review",
+            "evidence_source": "candidate 39a5db76139c709ee8310385c7491cffa0552094 sole docs/usage.md vs 2da30fea122d3e7e046cb3efb929466e10e289b5; node --test 26/26; queue-summary --self-test on main",
+            "uncertainty": "usage null; doc alignment spot-read not line-by-line audit"
+          },
+          "limitations": [
+            "Not promoted.",
+            "Docs not merged to main in this step."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-27T13:38:32.087Z",
@@ -75156,6 +75217,23 @@
             "contribution": "F-189 usage terminal_evidence review claim",
             "evidence_source": "origin/main 82a8052e3aac2270ec42bc00655f925f2ef31acb",
             "uncertainty": "usage null"
+          }
+        },
+        {
+          "date": "2026-12-27T14:06:00Z",
+          "reason": "Review approve F-189 39a5db76139c709ee8310385c7491cffa0552094.",
+          "reviewed_head": "39a5db76139c709ee8310385c7491cffa0552094",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "model": null,
+            "provider": "Cursor",
+            "routing": "cursor-native-laptop",
+            "contribution": "F-189 terminal_evidence usage docs review",
+            "evidence_source": "candidate 39a5db76139c709ee8310385c7491cffa0552094 sole docs/usage.md vs 2da30fea122d3e7e046cb3efb929466e10e289b5; node --test 26/26; queue-summary --self-test on main",
+            "uncertainty": "usage null; doc alignment spot-read not line-by-line audit"
           }
         }
       ]
