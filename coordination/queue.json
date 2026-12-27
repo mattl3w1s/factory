@@ -78542,14 +78542,8 @@
       "acceptance": [
         "Update stale historical operator guidance with exact F-158 attempt 3 reviewed report pin, PR #2 image and original vs patched 26/26 host/container checks reported by laptop R, 14 provider turns/25, no overage reported but charges unknown, measured previous failures and distinct stock build compatibility limitation. Note R corrections and that verified receipt is not automatic publication or promotion; cite real reviewed evidence, no private data or raw logs. No changes to checks, config, runtime or deployment. Run preserved node --test plus deterministic bridge self-test and inspect exact pinned citations; independent R."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-01",
-        "claimed_at": "2026-12-27T19:53:10.847Z",
-        "heartbeat_at": "2026-12-27T19:53:10.847Z",
-        "base_sha": "27807b2d24095a72d8d0e7bb195394760879d203"
-      },
+      "status": "submitted",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -78630,6 +78624,97 @@
             "contribution": "F-196 documentation implementation and submission",
             "evidence_source": "claim 471187f75cfa3c33db4f0a3f208766257e731914; candidate f729919f39abc9f127539ee713542bfb5ad412e5; F-158 report e6736e04da5ec9bb5b218c2e24bd6f31dbf8726b; R review 4da09426e8a0351fcaa1448fb2dd60c4398bd10a",
             "uncertainty": "Runtime outcome is cited from reviewed records; not re-run. Routing as observed by harness; billing not observed."
+          }
+        },
+        {
+          "attempt": 2,
+          "submitted_at": "2026-12-27T19:54:14.779Z",
+          "worker_id": "I-laptop-01",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "claimed_at": "2026-12-27T19:53:10.847Z",
+            "heartbeat_at": "2026-12-27T19:54:14.779Z",
+            "base_sha": "27807b2d24095a72d8d0e7bb195394760879d203"
+          },
+          "candidate": {
+            "branch": "claude/f-196-runtime-milestone-doc-a2",
+            "base_sha": "27807b2d24095a72d8d0e7bb195394760879d203",
+            "head_sha": "a15e2977b673a143290cf0ba16433189423a308b",
+            "changed_paths": [
+              "docs/runtime-job-bridge.md"
+            ]
+          },
+          "summary": "Addresses both R findings. Stock build limitation is now historical to the PR #2 pin and records that PR #3 (8987186) replaced ADD --checksum, with its build results attributed to the PR author; attempt 3 image id and recipe noted. Handoff gates now state F-170 integration 6d8f31e. Branch is attempt 1 cherry-picked onto the claim base plus two correction commits (three commits; review base..head).",
+          "commands": [
+            {
+              "command": "node --test (node 24.11.0, host, on candidate head)",
+              "expected": "26/26",
+              "observed": "26 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "runtime-job-bridge --self-test; runtime-bridge-smoke; self-host-baseline-preflight --self-test",
+              "expected": "pass",
+              "observed": "passed 5; 15 checks passed; 31 cases passed"
+            },
+            {
+              "command": "git diff --check base head; git diff --name-only base head",
+              "expected": "clean, allowed path only",
+              "observed": "clean; docs/runtime-job-bridge.md only"
+            },
+            {
+              "command": "HTTP HEAD on GitHub links in added diff lines",
+              "expected": "200",
+              "observed": "9 of 9 returned 200"
+            },
+            {
+              "command": "git merge-base --is-ancestor for 26fdae5, 881813a, 8987186, 6d8f31e on origin/main",
+              "expected": "all on main",
+              "observed": "all on main"
+            },
+            {
+              "command": "gh pr view 3; git show 8987186; image id from F-158 report at e6736e04",
+              "expected": "wording matches sources",
+              "observed": "match"
+            }
+          ],
+          "missing_evidence": [
+            "Independent R review of attempt 2",
+            "Not promoted",
+            "No Factory run, inference, container check or verify image build repeated (documentation task)"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Session counters and quota not exposed to the worker."
+          },
+          "elapsed_ms": 63932,
+          "retries": 0,
+          "interventions": 0,
+          "limitations": [
+            "PR #3 build and preflight results are unreproduced author claims.",
+            "Full-repository baseline not separately measured; documentation only."
+          ],
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "998be4d8-bc84-4c94-987d-e12a90470ad0",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "Sonnet 5.6",
+            "provider": "Anthropic",
+            "model_version": "claude-sonnet-5-6",
+            "routing": "native Claude Code on owner laptop",
+            "effort": null,
+            "contribution": "F-196 attempt 2 correction and submission",
+            "evidence_source": "claim base 27807b2d24095a72d8d0e7bb195394760879d203; candidate a15e2977b673a143290cf0ba16433189423a308b; attempt 1 candidate f729919f39abc9f127539ee713542bfb5ad412e5 and its R-laptop-01 review; PR #3 metadata and 8987186 diff; F-158 report e6736e04da5ec9bb5b218c2e24bd6f31dbf8726b; F-170 promotion record in queue",
+            "uncertainty": "Runtime and PR #3 build outcomes are cited, not re-run. Billing not observed."
           }
         }
       ],
@@ -78920,6 +79005,25 @@
             "contribution": "F-196 attempt 2 claim only",
             "evidence_source": "origin/main 27807b2d24095a72d8d0e7bb195394760879d203",
             "uncertainty": null
+          }
+        },
+        {
+          "date": "2026-12-27T19:54:14.779Z",
+          "reason": "Submit F-196 attempt 2 candidate a15e297 addressing R findings; claim cleared; no promotion.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "998be4d8-bc84-4c94-987d-e12a90470ad0",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "Sonnet 5.6",
+            "provider": "Anthropic",
+            "model_version": "claude-sonnet-5-6",
+            "routing": "native Claude Code on owner laptop",
+            "effort": null,
+            "contribution": "F-196 attempt 2 submission",
+            "evidence_source": "claim base 27807b2d24095a72d8d0e7bb195394760879d203; candidate a15e2977b673a143290cf0ba16433189423a308b; attempt 1 candidate f729919f39abc9f127539ee713542bfb5ad412e5 and its R-laptop-01 review; PR #3 metadata and 8987186 diff; F-158 report e6736e04da5ec9bb5b218c2e24bd6f31dbf8726b; F-170 promotion record in queue",
+            "uncertainty": "Runtime and PR #3 build outcomes are cited, not re-run. Billing not observed."
           }
         }
       ]
