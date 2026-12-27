@@ -74196,15 +74196,83 @@
         "Implement only a new optional structured terminal event parser for integrated_to_complete, based on F-186: history row terminal_evidence {schema:1, actor_role:'C', event:'task_complete', verification_outcome:'passed', pins:{code_integrated_sha,report_reviewed_head_sha}}; exactly kind-appropriate pin, 40 lowercase hex, explicit C provenance role, complete status, strict UTC start and completion, latest review verdict approve role R with exact latest attempt head and distinct worker IDs, nonempty review check evidence; code additionally promotion role R, distinct from I, matching reviewed_head and integrated_sha + nonempty promotion check evidence; report must not have promotion. This checks recorded metadata consistency, not actual execution. If any terminal_evidence field present, use latest such history row by array order, invalid/conflicting/latest negative or malformed stays unknown, never fall back to legacy or older positive. For absent structured field preserve valid legacy Accept/Complete behavior except strict calendar validation for start/end. No guessing from C free text, no new regex matching; reason text is not authorization. Do not migrate existing queue, change other output semantics, alter protected files or rejected F-182 candidates.",
         "Independent fixtures for all five F-182 failures (no structured evidence), valid structured code/report, failed or pending outcome, contradictory structured rows, malformed calendar, invalid actor/pins/role/worker, missing check evidence, wrong latest review, as-of/window boundaries, legacy valid. Pinned actual queue comparator must quantify changes (valid prior values unchanged, no invented recovery), non-delivery and other metrics preserved; original node --test and all existing self-tests. Explicitly distinguish recorded outcomes from proof and usage."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-cloud-f187-1798378746708",
-        "claimed_at": "2026-12-27T13:39:09.065Z",
-        "heartbeat_at": "2026-12-27T13:39:09.065Z",
-        "base_sha": "4ac8b3859bb6f5fb82955d119de41a091a4d9ef8"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-27T13:42:53.604Z",
+          "worker_id": "I-cloud-f187-1798378746708",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-cloud-f187-1798378746708",
+            "claimed_at": "2026-12-27T13:39:09.065Z",
+            "heartbeat_at": "2026-12-27T13:42:53.604Z",
+            "base_sha": "4ac8b3859bb6f5fb82955d119de41a091a4d9ef8"
+          },
+          "candidate": {
+            "branch": "cloud/f-187-structured-completion-1798378746708",
+            "base_sha": "4ac8b3859bb6f5fb82955d119de41a091a4d9ef8",
+            "head_sha": "fa4ddac7ed72071d0b68b61f71b9253b7df46a27",
+            "changed_paths": [
+              "docs/tools/queue-summary.mjs"
+            ]
+          },
+          "summary": "For complete tasks only, latest structured terminal_evidence row by array order overrides all legacy/older rows (including null, invalid or failed). Strict explicit C event/outcome/provenance and kind-specific exact pins, approved latest R review tied to latest attempt, distinct worker IDs and recorded command triples; code additionally exact independent R promotion with recorded check evidence. No free-text recovery or history edits. Legacy prefix-only compatibility retained when structured field absent except strict calendar start/end. Other metrics/output unchanged.",
+          "commands": [
+            {
+              "command": "TLS clone exact base; fetch candidate branch; clean detached worktree; git rev-parse HEAD HEAD^ HEAD^{tree} HEAD:docs/tools/queue-summary.mjs; git diff --name-status/check HEAD^ HEAD",
+              "expected": "Single ordinary allowed path, exact tested remote base/head/tree/blob, clean",
+              "observed": "Exact fa4ddac7ed72071d0b68b61f71b9253b7df46a27 parent 4ac8b3859bb6f5fb82955d119de41a091a4d9ef8, tree 39fe4e368ed06297cdf083b07f203062a1936267, sole M docs/tools/queue-summary.mjs blob 3843b7105e971ef378c2e1cc3931f5c68cd04536; clean checkout/diff. Initial CA retries failed; configured CA cert succeeded without disabling TLS."
+            },
+            {
+              "command": "sha256sum cached official Node/age archives; node --version; age --version; age-keygen --version; node --test; node docs/tools/queue-summary.mjs --self-test at base and exact fetched candidate",
+              "expected": "All original baseline and nine self-test groups preserved",
+              "observed": "Node 24.11.0; age / age-keygen 1.4.0; archive hashes 46da9a098973ab7ba4fca76945581ecb2eaf468de347173897044382f10e0a0a and 63d2f666efd5456eff86c956449ecb322f2b6eb6c5a5af4714ebb318650867cd. Both exact base and remote candidate 26 pass/0 fail/skip/cancel, all 9 self-test groups pass."
+            },
+            {
+              "command": "Ephemeral Node assert suite against base and exact fetched candidate: 68 fixture groups incl all 5 prior F-182 failure forms, valid structured code/report, malformed/null/failed/latest override, exact pin/actor/worker/approval/check shape, legacy calendar, window inclusion, receipt limitations",
+              "expected": "All 68 pass; zero unsafe completion recovery; 1 for valid structured/legacy and window boundary",
+              "observed": "68 groups pass. Candidate treats all five prior no-structure F-182 adverse fixtures unknown, strict legacy date rejects calendar rollover. Positive code 60s and report 120s; invalid structure suppresses legacy fallback; same independent R may review/promote; valid latest structure after older failure uses array order. No fixture or oracle files changed; R should independently reproduce."
+            },
+            {
+              "command": "Pinned actual base queue per-task old/new integrated_to_complete and summarizeDelivery/summarizeQueue deep equality at asOf 2026-12-27T13:00:00Z; window 2026-12-25T01:00:00Z through 2026-12-27T14:00:00Z; default and combined token/routing flags",
+              "expected": "No invented legacy recovery and unchanged non-completion metrics, default and opt-in outputs",
+              "observed": "190 tasks, 178 complete, zero per-task changes. 142 known at first as-of and median 130500 ms; 93 known in second window and median 160000 ms; both exact old/new equal. Full delivery output and all applicable default/combined summary options deep equal."
+            }
+          ],
+          "missing_evidence": [
+            "No independent R approval yet. No actual usage or subscription quota counters. No native or Docker-on-owner-Mac work required."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No cloud usage counters exposed; deterministic host checks, no native or paid API invocation."
+          },
+          "elapsed_ms": 224539,
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-cloud-f187-1798378746708",
+            "harness": "ChatGPT cloud agent",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "connected GitHub and TLS cloud checkout",
+            "effort": null,
+            "contribution": "Structured optional terminal event parser; independent implementation fixtures, pinned legacy comparator, preserved baseline",
+            "evidence_source": "Candidate fa4ddac7ed72071d0b68b61f71b9253b7df46a27, base 4ac8b3859bb6f5fb82955d119de41a091a4d9ef8, tree 39fe4e368ed06297cdf083b07f203062a1936267, sole ordinary blob 3843b7105e971ef378c2e1cc3931f5c68cd04536; clean independent TLS fetch and recorded checks.",
+            "uncertainty": "Only recorded metadata consistency; no proof of actual checks from event parser. Actual usage unknown; no owner-host/native/Docker/paid work. Independent R required."
+          },
+          "limitations": [
+            "Structured affirmative event validates recorded metadata consistency only, not proof of command execution or check outcomes; checks require nonempty command/expected/observed text and are not free-text interpreted.",
+            "Legacy prefix behavior still historical and not independently proven; no history backfill; reason prose is neither authoritative nor parsed for new terminal events. Usage unknown."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -74236,6 +74304,23 @@
             "contribution": "Claim bounded parser task",
             "evidence_source": "Pinned main 4ac8b3859bb6f5fb82955d119de41a091a4d9ef8, queue blob af8ca72fb5f2aa75f96ddcf4803d11ebf4948547",
             "uncertainty": "No checks yet; usage unknown."
+          }
+        },
+        {
+          "date": "2026-12-27T13:42:53.604Z",
+          "reason": "Cloud I submitted F-187 exact ordinary candidate with preserved baseline and 68 actual deterministic fixture checks; fresh independent R required.",
+          "reviewed_head": "fa4ddac7ed72071d0b68b61f71b9253b7df46a27",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-cloud-f187-1798378746708",
+            "harness": "ChatGPT cloud agent",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "connected GitHub and TLS cloud checkout",
+            "effort": null,
+            "contribution": "Structured optional terminal event parser; independent implementation fixtures, pinned legacy comparator, preserved baseline",
+            "evidence_source": "Candidate fa4ddac7ed72071d0b68b61f71b9253b7df46a27, base 4ac8b3859bb6f5fb82955d119de41a091a4d9ef8, tree 39fe4e368ed06297cdf083b07f203062a1936267, sole ordinary blob 3843b7105e971ef378c2e1cc3931f5c68cd04536; clean independent TLS fetch and recorded checks.",
+            "uncertainty": "Only recorded metadata consistency; no proof of actual checks from event parser. Actual usage unknown; no owner-host/native/Docker/paid work. Independent R required."
           }
         }
       ]
