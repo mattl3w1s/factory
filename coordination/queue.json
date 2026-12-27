@@ -80385,14 +80385,8 @@
       "acceptance": [
         "Worker submissions report usage as null. Using official Claude Code headless output and this repo's coordination/poll.mjs and claude-subscription.mjs, state exactly what usage is observable per dispatch, how to capture it without logging prompts, credentials or account data, which files would change and which need owner authorization. No implementation, no new inference, unknown stays null."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-27T20:14:17.626Z",
-        "heartbeat_at": "2026-12-27T20:14:17.626Z",
-        "base_sha": "f4d9f78eadb94dbae68fdd80fa74c0d6e34aa2c8"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -80468,7 +80462,136 @@
           }
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-27T20:15:41.992Z",
+          "worker_id": "R-laptop-01",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "claimed_at": "2026-12-27T20:14:17.626Z",
+            "heartbeat_at": "2026-12-27T20:15:41.992Z",
+            "base_sha": "f4d9f78eadb94dbae68fdd80fa74c0d6e34aa2c8"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "claude/f-199-dispatch-usage-design",
+            "base_sha": "2afbe2799aeeda12e09f7560facbe61fd3e250a4",
+            "head_sha": "581558900771722c6b7265db8d1eb43088ce2b5b",
+            "changed_paths": [
+              "docs/agent-evidence/F-199.md"
+            ],
+            "diff_base_sha": "2afbe2799aeeda12e09f7560facbe61fd3e250a4",
+            "commits": [
+              "5815589"
+            ]
+          },
+          "summary": "Approve as a report. One added file within allowed_paths; repository claims and the main official-documentation claims checked independently and hold. Acceptance covered: observable fields, capture without prompts, credentials or account data, files and authorization, unknown kept null. No dispatch was observed, so field presence on 2.1.358 with subscription login is unconfirmed, as the report says. Approval does not authorize enabling any shim.",
+          "findings": [
+            {
+              "severity": "low",
+              "blocking": false,
+              "detail": "The report says modelUsage includes subagents without qualification. The cost-tracking page says that if Claude Code stops background subagents at the wait cap, modelUsage can omit what they spent after the final turn. An implementation should treat totals as possibly incomplete, not exact."
+            },
+            {
+              "severity": "low",
+              "blocking": false,
+              "detail": "\"Point the variable at a promoted copy that candidates cannot edit\" and a ledger outside every checkout do not make either tamper-proof: owner_laptop dispatch runs with --dangerously-skip-permissions as the same host account, and FACTORY_USAGE_LEDGER is inherited by the worker session. The owner should treat the ledger as worker-writable local telemetry, not independent evidence."
+            },
+            {
+              "severity": "low",
+              "blocking": false,
+              "detail": "The design records all-zero modelUsage as null only on an error. An all-zero success result would be stored as measured zero; recording null in both cases would better fit the unknown-is-not-zero rule."
+            },
+            {
+              "severity": "info",
+              "blocking": false,
+              "detail": "rate_limit_info.status in the TypeScript reference is allowed, allowed_warning or rejected, with optional utilization and overage fields. The report omits these; the event may carry more quota signal than \"emitted when a limit is encountered\" suggests. Still unobserved here."
+            },
+            {
+              "severity": "info",
+              "blocking": false,
+              "detail": "Implementation details not stated: the shim needs a shebang and executable bit to be spawned via FACTORY_CLAUDE_REAL_BIN, and should decide what to print for error results that have no result text so the launcher output keeps the failure reason."
+            },
+            {
+              "severity": "info",
+              "blocking": false,
+              "detail": "Acceptance says no new inference; the implementer disclosed a web-fetch helper agent used to read documentation. No capture test inference was run."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status and --check 2afbe279..58155890; merge-base with origin/main",
+              "expected": "one added report, clean",
+              "observed": "A docs/agent-evidence/F-199.md only; clean; merge base is the recorded base"
+            },
+            {
+              "command": "mise exec -- node --test (node 24.11.0) on base, candidate, and candidate applied onto main c4f64ae",
+              "expected": "26/26 on each",
+              "observed": "26 pass, 0 fail, 0 skipped on each"
+            },
+            {
+              "command": "claude-subscription.mjs --self-test and poll.mjs --self-test on the same three trees",
+              "expected": "pass",
+              "observed": "12 and 24 checks passed on each"
+            },
+            {
+              "command": "node --test in factory-verify:node24.11.0-age1.2.1 with --network none on the integration tree (copied from a read-only mount)",
+              "expected": "26/26",
+              "observed": "exit 0, 26 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "wrapper run with FACTORY_CLAUDE_REAL_BIN set to an R-written fake claude; no inference",
+              "expected": "auth status then headless argv with -- before the prompt",
+              "observed": "[\"auth\",\"status\"] then [\"--model\",\"sonnet\",\"-p\",\"--dangerously-skip-permissions\",\"--max-turns\",\"25\",\"--\",prompt]; exit 0; role and task id match the launcher prompt template"
+            },
+            {
+              "command": "read coordination scripts, src/adapters.mjs usageFrom, docs/tools/queue-summary.mjs, .factory/project.json, claude --help",
+              "expected": "match report",
+              "observed": "Match: stdio inherit, no output format, usage-vs-cost field split, token key names, docs/ allowed"
+            },
+            {
+              "command": "curl the four cited code.claude.com pages as .md and compare",
+              "expected": "modelUsage/usage scope, estimate caveat, error and crash behavior, resume totals, rate limit type, OTel identifiers",
+              "observed": "Supported, with the omissions noted in findings"
+            }
+          ],
+          "missing_checks": [
+            "No live headless dispatch: result fields unconfirmed on 2.1.358 with subscription login.",
+            "No shim exists, so its behavior and redaction are untested.",
+            "Pi backend usage not assessed."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Reviewer session counters and quota not exposed to the worker."
+          },
+          "elapsed_ms": 84366,
+          "retries": 0,
+          "interventions": 0,
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "458cae69-1993-4b48-8eb2-e0c49fb00f92",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "Sonnet 5.6",
+            "provider": "Anthropic",
+            "model_version": "claude-sonnet-5-6",
+            "routing": "native Claude Code on owner laptop",
+            "effort": null,
+            "contribution": "Independent review of F-199 attempt 1; no candidate changes",
+            "evidence_source": "base 2afbe2799aeeda12e09f7560facbe61fd3e250a4; candidate 581558900771722c6b7265db8d1eb43088ce2b5b; integration tree on c4f64aee941e3a5e6001ba5ac8694cfc25114ca5; official docs fetched with curl",
+            "uncertainty": "effort and billing not observed"
+          }
+        }
+      ],
       "history": [
         {
           "date": "2026-12-27T20:02:47.590Z",
@@ -80555,6 +80678,26 @@
             "effort": null,
             "contribution": "F-199 review claim only",
             "evidence_source": "origin/main f4d9f78eadb94dbae68fdd80fa74c0d6e34aa2c8",
+            "uncertainty": "effort and billing not observed"
+          }
+        },
+        {
+          "date": "2026-12-27T20:15:41.992Z",
+          "reason": "R approves F-199 attempt 1 (report only); non-blocking findings recorded for any implementation task. No shim enabled, nothing merged.",
+          "reviewed_head": "581558900771722c6b7265db8d1eb43088ce2b5b",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "458cae69-1993-4b48-8eb2-e0c49fb00f92",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "Sonnet 5.6",
+            "provider": "Anthropic",
+            "model_version": "claude-sonnet-5-6",
+            "routing": "native Claude Code on owner laptop",
+            "effort": null,
+            "contribution": "Independent review of F-199 attempt 1; no candidate changes",
+            "evidence_source": "base 2afbe2799aeeda12e09f7560facbe61fd3e250a4; candidate 581558900771722c6b7265db8d1eb43088ce2b5b; integration tree on c4f64aee941e3a5e6001ba5ac8694cfc25114ca5; official docs fetched with curl",
             "uncertainty": "effort and billing not observed"
           }
         }
@@ -84431,5 +84574,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-27T20:14:17.626Z"
+  "updated_at": "2026-12-27T20:15:41.992Z"
 }
