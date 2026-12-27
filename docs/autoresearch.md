@@ -34,6 +34,18 @@ FACTORY_TRUST_NATIVE=1 node src/cli.mjs benchmark --repo /path/to/target --suite
 
 Reports include each run ID, paired task/variant/repeat, pinned base, status, elapsed time, reported usage and context-tool measurements (calls, successful expansions, query time, response bytes and prompt bytes). These are not a measure of all native file reads. Unknown cost stays null, including cost per verified task. The runner does not yet perform statistics, randomization beyond order reversal, cross-revision comparisons or automated decisions. Never interpret the demo timing as model performance.
 
+## Offline paired-pilot sequencing
+
+The [F-161 sequence helper](tools/paired-pilot-sequence.mjs) exercises the bounded invoice-rounding pair using synthetic fixtures only. Run its offline checks from the factory checkout:
+
+```sh
+node docs/tools/paired-pilot-sequence.mjs --self-test
+```
+
+The helper requires a synthetic readiness receipt with dispatch explicitly unauthorized and pinned factory/target revisions and manifest/config/suite digests. It checks receipt shape, not the underlying live prerequisites. An injected synthetic trial driver and receipt sink enforce at most one minimal trial followed by one focused trial (repeat 0, focus limit 8). Focused starts only after minimal is verified, all four canonical usage components are valid nonnegative safe integers with a positive safe total, and the partial receipt sink acknowledges the result. Missing prerequisites or callbacks, failed or invalid results, missing or invalid usage (including all-zero usage), or driver/sink errors stop the sequence without retries or automatic repeats. A sink failure leaves available partial evidence in memory, not proof of durable retention.
+
+Use the [paired-context report helper](tools/paired-context-pilot-report.mjs) to interpret retained evidence as diagnostic only: unknown usage remains unknown, actual adapter/model/route/revision and oracle execution are not established by the synthetic sequence, and a single pair does not establish efficiency or promotion eligibility. The [launch preflight](tools/paired-context-pilot-launch.mjs) remains dry-run only. Real dispatch remains gated on F-151 readiness, independently verified F-152 Docker-on-owner-Mac evidence and the reviewed F-153 bounded dispatch contract (see the [coordination queue](../coordination/queue.json)); neither the sequence self-test nor this guide establishes those prerequisites. Preserve the minimal control and protected acceptance oracle unchanged.
+
 ## First self-hosting task
 
 Start the factory against its own committed checkout using the provided config. Pre-pull node:24.11.0-bookworm and verify Docker works. Ask an agent to improve the dashboard's graph rendering or docs, not the verifier. Review the resulting patch and acceptance evidence; apply manually. The starter policy protects core execution, verification, accounting, benchmark and tests. To change protected infrastructure, use a separately authorized workflow and a pinned external reference verifier, not the candidate's own modified test runner.
