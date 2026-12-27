@@ -69313,14 +69313,8 @@
         "Only on actual owner laptop: inspect existing trial 2 private state without publishing raw logs or secret data; confirm reported first failing causal category if available. Do not claim stopped workers or rerun either reserved ID. Independently reproduce original frozen .factory/project.json baseline-tests once on clean disposable clone at exact original target 7835dc6390426b6e1092bc89b051200e1f75dc93 and config SHA256 6eb73adc59260f151f78a22aa28aa72ab9611b3415bfe025db6bc496cea610e2, using the existing locally cached image (no pull/build/retag/install) and original kernel verifyChecks or equivalent exact Docker arguments/timeout, --pull never, network none, read-only, uid/gid 65534 and resource limits. Check actual image ID/digest/platform and under identical sandbox observe age, age-keygen and other relevant tool presence/version, Git/permissions and first sanitized failure category. Record whether original trial image identity was independently recoverable or unknown; avoid claiming tag identity alone.",
         "Zero native solver/model job launches, no trial3, no change to kernel/tests/registry/config/image, no new paid usage or credentials, no private artifacts. Stop on missing image/pin mismatch or outcome; preserve actual pass/fail counts, sanitized limitations and independent R review on owner laptop. This evidence-only action neither authorizes protected remediation nor unblocks F-158/F-170. If owner host unavailable do not simulate or offload."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-27T08:05:30Z",
-        "heartbeat_at": "2026-12-27T08:05:30Z",
-        "base_sha": "1a98f7d9b0721be7e2f7989f5827e555628feb49"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -69400,7 +69394,96 @@
           }
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-27T08:06:15Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-27T08:05:30Z",
+            "heartbeat_at": "2026-12-27T08:06:15Z",
+            "base_sha": "77bdfcf220010930ede5573bf9c475fbb4a6d0f9"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "claude/f-176-baseline-repro-8ed0",
+            "base_sha": "5653f1c5cec124981a1ab09389928b6340bae76f",
+            "head_sha": "b3f2fb2e87a7242cd579503e0de3f0ba4e82d7c6",
+            "changed_paths": [
+              "docs/agent-evidence/F-176.md"
+            ]
+          },
+          "summary": "Independent review approves F-176 report-only candidate b3f2fb2. Sole path docs/agent-evidence/F-176.md. Pins 7835dc6 and config 6eb73adc verified; cached node:24.11.0-bookworm Id aa66f8f7 (no pull). Host node --test 26/26; docker equivalent 25/1 with coordination/secrets/transport self-test age-keygen failure. Sanitized trial-2 metadata; does not unblock F-158/F-170. Report not merged. Not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Docker oracle gap matches F-158 attempt 2 environmental classification; stock bookworm lacks age/age-keygen."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Trial 2 container image Id at run time correctly unknown; no reserved job id rerun."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-only 5653f1c..b3f2fb2",
+              "expected": "F-176.md only",
+              "observed": "docs/agent-evidence/F-176.md"
+            },
+            {
+              "command": "pin checkout config sha256",
+              "expected": "6eb73adc…",
+              "observed": "match"
+            },
+            {
+              "command": "docker image inspect node:24.11.0-bookworm (no pull)",
+              "expected": "cached Id aa66f8f7… arm64",
+              "observed": "match digest e5bbac0e…"
+            },
+            {
+              "command": "host mise exec -- node --test at 7835dc6",
+              "expected": "26/26",
+              "observed": "26 pass 0 fail"
+            },
+            {
+              "command": "docker node --test --pull never kernel-equivalent flags",
+              "expected": "25/1 age-keygen",
+              "observed": "25 pass 1 fail secrets transport self-test"
+            }
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No inference; null not zero."
+          },
+          "elapsed_ms": null,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "model": null,
+            "provider": "Cursor",
+            "routing": "cursor-native-laptop",
+            "contribution": "F-176 frozen baseline reproduction report review",
+            "evidence_source": "candidate b3f2fb2e87a7242cd579503e0de3f0ba4e82d7c6; independent docker/host oracles at 7835dc6",
+            "uncertainty": "usage null; did not inspect private bundle contents"
+          },
+          "limitations": [
+            "Report not merged to main.",
+            "Not promoted or complete.",
+            "No docker pull/build/install during review."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-27T07:40:11.017Z",
@@ -69485,6 +69568,23 @@
             "contribution": "F-176 report review claim",
             "evidence_source": "origin/main 1a98f7d9b0721be7e2f7989f5827e555628feb49",
             "uncertainty": "usage null"
+          }
+        },
+        {
+          "date": "2026-12-27T08:06:15Z",
+          "reason": "Review F-176 report b3f2fb2e87a7242cd579503e0de3f0ba4e82d7c6: approve. Cached-image reproduction matches acceptance. Not merged.",
+          "reviewed_head": "b3f2fb2e87a7242cd579503e0de3f0ba4e82d7c6",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "model": null,
+            "provider": "Cursor",
+            "routing": "cursor-native-laptop",
+            "contribution": "F-176 frozen baseline reproduction report review",
+            "evidence_source": "candidate b3f2fb2e87a7242cd579503e0de3f0ba4e82d7c6; independent docker/host oracles at 7835dc6",
+            "uncertainty": "usage null; did not inspect private bundle contents"
           }
         }
       ]
