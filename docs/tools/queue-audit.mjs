@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 import { readFileSync, statSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import assert from 'node:assert/strict';
+import { reportedRoute } from './queue-summary.mjs';
 
 const VALID_STATUS = new Set([
   'blocked', 'ready', 'claimed', 'submitted', 'review_ready', 'reviewing',
@@ -118,7 +120,35 @@ function detectCycles(tasksById) {
   return cyclic;
 }
 
-export function auditQueue(queue, { asOf } = {}) {
+function auditOwnerLaptopRoutes(tasks, diagnostics, audit) {
+  for (const task of tasks) {
+    if (!task || task.requires_host !== 'owner_laptop') continue;
+    const id = safeId(task.id);
+    if (!id) continue;
+    const rows = [
+    ['attempt', latest(task.attempts)],
+    ['review', latest(task.reviews)],
+    ['promotion', task.promotion != null && typeof task.promotion === 'object' && !Array.isArray(task.promotion)
+      ? task.promotion : null]
+  ];
+    for (const [role, rec] of rows) {
+      if (!rec) continue;
+      const route = reportedRoute(rec);
+      if (route === 'reported_cloud') {
+        audit.counts.reported_cloud_mismatch++;
+        add(diagnostics, 'error', `owner_laptop_reported_cloud_${role}`, id);
+      } else if (route === 'reported_owner_laptop') {
+        audit.counts.reported_owner_laptop_consistent++;
+        add(diagnostics, 'unknown', `owner_laptop_route_consistent_${role}`, id);
+      } else {
+        audit.counts.route_uncertain++;
+        add(diagnostics, 'unknown', `owner_laptop_route_uncertain_${role}`, id);
+      }
+    }
+  }
+}
+
+export function auditQueue(queue, { asOf, ownerLaptopRouteAudit = false } = {}) {
   const diagnostics = [];
   const asOfMs = asOf == null ? null : parseUtc(asOf);
   if (asOf != null && asOfMs == null) {
@@ -290,11 +320,25 @@ export function auditQueue(queue, { asOf } = {}) {
     }
   }
 
-  return summarize(diagnostics, {
+  let routeAudit = null;
+  if (ownerLaptopRouteAudit) {
+    routeAudit = {
+      scope: 'requires_host owner_laptop tasks; latest attempt, review and promotion only',
+      counts: { reported_cloud_mismatch: 0, route_uncertain: 0, reported_owner_laptop_consistent: 0 },
+      notes: [
+        'reportedRoute classifier reused from queue-summary; explicit provenance labels only',
+        'not verified execution host, worker ID, provider, claim heartbeat or dispatch authority'
+      ]
+    };
+    auditOwnerLaptopRoutes(tasks, diagnostics, routeAudit);
+  }
+  const summary = summarize(diagnostics, {
     tasks: tasks.length,
     as_of_present: asOf != null,
     heartbeat_unknown: asOfMs == null
   });
+  if (routeAudit) summary.owner_laptop_route_audit = routeAudit;
+  return summary;
 }
 
 function summarize(diagnostics, extra) {
@@ -602,6 +646,65 @@ function selfTest() {
   check({ ...reviewed('complete', { ...approval, verdict: 'changes_required' }), kind: 'report' },
     'missing_approval', false);
   console.log(`queue-audit scope/approval self-test: ${scopedChecks} checks passed`);
+  ownerLaptopRouteAuditSelfTest(sha);
+}
+
+function ownerLaptopRouteAuditSelfTest(sha) {
+  const cloud = { agent_provenance: { routing: 'cursor-cloud' } };
+  const laptop = { agent_provenance: { routing: 'cursor-native-laptop' } };
+  const uncertain = { agent_provenance: { routing: 'possibly cloud' } };
+  let cases = 0;
+  const hostTask = overrides => fixtureTask({ requires_host: 'owner_laptop', ...overrides });
+  const plain = fixtureTask({ status: 'ready' });
+  const without = auditQueue({ tasks: [plain] });
+  const withPlain = auditQueue({ tasks: [plain] }, { ownerLaptopRouteAudit: true });
+  const { owner_laptop_route_audit: dropPlain, ...plainRest } = withPlain;
+  assert.deepEqual(plainRest, without);
+  cases++;
+
+  const mismatch = auditQueue({
+    tasks: [hostTask({
+      status: 'submitted',
+      attempts: [{ worker_id: 'I-a', agent_provenance: { routing: 'connected GitHub and verified TLS Linux cloud Git checkout' },
+        candidate: { head_sha: sha, changed_paths: ['docs/x.md'] } }]
+    })]
+  }, { ownerLaptopRouteAudit: true });
+  assert.equal(mismatch.codes.owner_laptop_reported_cloud_attempt, 1);
+  assert.equal(mismatch.owner_laptop_route_audit.counts.reported_cloud_mismatch, 1);
+  assert.equal(JSON.stringify(mismatch).includes('connected GitHub'), false);
+  cases++;
+
+  const consistent = auditQueue({
+    tasks: [hostTask({
+      attempts: [{ agent_provenance: { routing: 'cursor-native-laptop' }, candidate: { head_sha: sha } }]
+    })]
+  }, { ownerLaptopRouteAudit: true });
+  assert.equal(consistent.codes.owner_laptop_route_consistent_attempt, 1);
+  cases++;
+
+  const unknown = auditQueue({
+    tasks: [hostTask({ reviews: [{ role: 'R', agent_provenance: { routing: 'unknown' }, candidate: { head_sha: sha } }] })]
+  }, { ownerLaptopRouteAudit: true });
+  assert.equal(unknown.codes.owner_laptop_route_uncertain_review, 1);
+  cases++;
+
+  const excluded = auditQueue({
+    tasks: [fixtureTask({
+      attempts: [{ agent_provenance: { routing: 'cursor-cloud' }, candidate: { head_sha: sha } }]
+    })]
+  }, { ownerLaptopRouteAudit: true });
+  assert.equal(excluded.owner_laptop_route_audit.counts.reported_cloud_mismatch, 0);
+  cases++;
+
+  const pinned = JSON.parse(readFileSync(fileURLToPath(new URL('../../coordination/queue.json', import.meta.url))));
+  const base = auditQueue(pinned);
+  assert.equal('owner_laptop_route_audit' in base, false);
+  const extra = auditQueue(pinned, { ownerLaptopRouteAudit: true });
+  assert.ok(extra.owner_laptop_route_audit);
+  assert.ok(extra.diagnostics.length >= base.diagnostics.length);
+  cases++;
+
+  console.log(`queue-audit owner-laptop route self-test: ${cases} checks passed`);
 }
 
 function main() {
@@ -609,6 +712,7 @@ function main() {
     options: {
       queue: { type: 'string' },
       'as-of': { type: 'string' },
+      'owner-laptop-reported-route-audit': { type: 'boolean' },
       'self-test': { type: 'boolean' }
     }
   });
@@ -622,6 +726,7 @@ function main() {
   const raw = readFileSync(values.queue, 'utf8');
   const queue = JSON.parse(raw);
   const options = values['as-of'] ? { asOf: values['as-of'] } : {};
+  if (values['owner-laptop-reported-route-audit']) options.ownerLaptopRouteAudit = true;
   const result = auditQueue(queue, options);
   const after = statSync(values.queue);
   if (after.mtimeMs !== before.mtimeMs || after.size !== before.size) {
