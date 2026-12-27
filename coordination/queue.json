@@ -80293,14 +80293,8 @@
         "Address the three non-blocking F-002 R findings only: cross-run coverage must not claim more than /api/runs shows (e.g. \"Reported by all runs\"); a failed first /api/runs load must not leave the coverage table on Loading; at 375px the selected-run coverage column must not split words.",
         "Existing API only, escaped text, missing telemetry never zero. Verify each in a real browser before and after; run node --test."
       ],
-      "status": "promoting",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-27T20:25:37.117Z",
-        "heartbeat_at": "2026-12-27T20:25:37.117Z",
-        "base_sha": "54586f11ad7f33e68b98ef553636319c2394a785"
-      },
+      "status": "promoted",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -80690,8 +80684,125 @@
             "evidence_source": "origin/main 54586f11ad7f33e68b98ef553636319c2394a785",
             "uncertainty": "effort from harness environment variable; billing not observed"
           }
+        },
+        {
+          "date": "2026-12-27T20:28:42.429Z",
+          "reason": "R promotes reviewed head 68b46651ad65d30e964f7b12d20521920dc023fc to main as 9c108b60ee7473e8bdd6b2b0a9406e1adef0a5ff. Awaiting C verification.",
+          "reviewed_head": "68b46651ad65d30e964f7b12d20521920dc023fc",
+          "integrated_sha": "9c108b60ee7473e8bdd6b2b0a9406e1adef0a5ff",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "6b8a9532-a98d-4491-aa89-58a2128998f2",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "Sonnet 5.6",
+            "provider": "Anthropic",
+            "model_version": "claude-sonnet-5-6",
+            "routing": "native Claude Code on owner laptop",
+            "effort": "medium",
+            "contribution": "F-198 attempt 1 promotion",
+            "evidence_source": "candidate 68b46651ad65d30e964f7b12d20521920dc023fc; integration 9c108b60ee7473e8bdd6b2b0a9406e1adef0a5ff",
+            "uncertainty": "Effort from harness environment variable; billing and token counters not observed. Implementer and reviewer used the same model family in separate sessions."
+          }
         }
-      ]
+      ],
+      "promotion": {
+        "promoted_at": "2026-12-27T20:28:42.429Z",
+        "worker_id": "R-laptop-01",
+        "role": "R",
+        "claim": {
+          "role": "R",
+          "worker_id": "R-laptop-01",
+          "claimed_at": "2026-12-27T20:25:37.117Z",
+          "heartbeat_at": "2026-12-27T20:28:42.429Z",
+          "base_sha": "54586f11ad7f33e68b98ef553636319c2394a785"
+        },
+        "reviewed_head": "68b46651ad65d30e964f7b12d20521920dc023fc",
+        "reviewed_base": "b28b7889015ebeb7a3857025cd5dcc81e88b48de",
+        "integration_base": "6eab40457fd1aa5e65c1767af8068f978ad3fd5d",
+        "integrated_sha": "9c108b60ee7473e8bdd6b2b0a9406e1adef0a5ff",
+        "paths": [
+          "web/app.js",
+          "web/style.css"
+        ],
+        "commands": [
+          {
+            "command": "cherry-pick 68b4665 onto fresh main 6eab404 in a detached worktree; git diff --check; patch-id and web/ tree comparison with the reviewed head; node --check web/app.js",
+            "expected": "allowed paths only, reviewed change identical",
+            "observed": "web/app.js, web/style.css only; patch-id and web/ tree identical; clean"
+          },
+          {
+            "command": "mise exec -- node --test (node 24.11.0, host) on baseline main 6eab404 and on integration 9c108b6",
+            "expected": "26/26",
+            "observed": "26 pass, 0 fail, 0 skipped on each"
+          },
+          {
+            "command": "node --test in factory-verify:node24.11.0-age1.2.1 with --network none on the integration tree copied from a read-only mount",
+            "expected": "26/26",
+            "observed": "26 pass, 0 fail, 0 skipped"
+          },
+          {
+            "command": "node coordination/poll.mjs --self-test (integration)",
+            "expected": "pass",
+            "observed": "24 checks passed"
+          },
+          {
+            "command": "R-written headless Chrome harness from the F-198 review session, hash re-verified (sha256 c113be89b5568fd9d8c8bfeec230136c865da80e3ace287f389460f4319a9a72), at 320/375/421/851/1280px on main 6eab404 and integration 9c108b6",
+            "expected": "three findings reproduce on main, fixed on integration",
+            "observed": "main: cross-run \"Known\", coverage stuck on Loading after failed first load, split words at 375px. Integration: \"Reported by all runs (n of m)\", \"Unknown / Could not load\" then recovery, no split words; 0 page exceptions on both"
+          },
+          {
+            "command": "visual check of integration 375px large-value and load-failure screenshots",
+            "expected": "readable",
+            "observed": "readable"
+          },
+          {
+            "command": "git push origin HEAD:main (non-force)",
+            "expected": "fast-forward",
+            "observed": "6eab404..9c108b6"
+          }
+        ],
+        "missing_checks": [
+          "Only headless Chrome; no other browser or physical device.",
+          "node --test does not exercise web/app.js behavior.",
+          "No native provider run.",
+          "Browser harness is worker-local and not published."
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "actual_charges": null,
+          "subscription_coverage": null,
+          "explanation": "Session counters and quota not exposed to the worker."
+        },
+        "elapsed_ms": 185312,
+        "retries": 0,
+        "interventions": 0,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-01",
+          "session_id": "6b8a9532-a98d-4491-aa89-58a2128998f2",
+          "harness": "Claude Code",
+          "harness_version": "2.1.358",
+          "model": "Sonnet 5.6",
+          "provider": "Anthropic",
+          "model_version": "claude-sonnet-5-6",
+          "routing": "native Claude Code on owner laptop",
+          "effort": "medium",
+          "contribution": "F-198 attempt 1 promotion",
+          "evidence_source": "candidate 68b46651ad65d30e964f7b12d20521920dc023fc; integration 9c108b60ee7473e8bdd6b2b0a9406e1adef0a5ff",
+          "uncertainty": "Effort from harness environment variable; billing and token counters not observed. Implementer and reviewer used the same model family in separate sessions."
+        },
+        "limitations": [
+          "Not complete; C must verify integration before complete.",
+          "At 320px with very large values the selected-run coverage wrapper scrolls horizontally (8px in the R fixture).",
+          "The error notice stays visible after a later successful poll, on main and integration alike; outside F-198 scope."
+        ]
+      }
     },
     {
       "id": "F-199",
@@ -85171,5 +85282,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-27T20:25:37.117Z"
+  "updated_at": "2026-12-27T20:28:42.429Z"
 }
