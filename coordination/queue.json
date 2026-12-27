@@ -3669,7 +3669,7 @@
         "Add docs/tools/run-efficiency.mjs --data DIR [--run ID]: read the Store SQLite read-only and print per run: status, adapter, context, turns, tool calls by tool name, distinct files read, the four token counts and cache-read share. Count only what provider events actually report and say what is not observable (for example files read through shell commands). Never print prompts, tool output or file contents.",
         "--self-test builds a synthetic data directory and covers a missing result event and a non-Claude run. No protected path changes, no live solver trials, no new dependencies, missing telemetry is null and never zero. Run node --test."
       ],
-      "status": "submitted",
+      "status": "review_ready",
       "claim": null,
       "attempts": [
         {
@@ -3772,6 +3772,22 @@
             "effort": null,
             "contribution": "roadmap decomposition",
             "evidence_source": "docs/architecture.md roadmap; owner direction to implement it; paired pilot record",
+            "uncertainty": "token usage not exposed"
+          }
+        },
+        {
+          "date": "2026-12-27T23:09:13.038Z",
+          "reason": "Head 9c9c244 changes only the two allowed paths; C ran its self-test and node --test.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-claude-owner-session",
+            "harness": "Claude Code cloud",
+            "model": "Claude Sonnet",
+            "provider": "Anthropic",
+            "routing": "owner-directed session",
+            "effort": null,
+            "contribution": "queue-only coordinator transitions",
+            "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
             "uncertainty": "token usage not exposed"
           }
         }
@@ -7945,6 +7961,22 @@
         "effort": null,
         "contribution": "roadmap decomposition",
         "evidence_source": "docs/architecture.md roadmap; owner direction to implement it; paired pilot record",
+        "uncertainty": "token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-27T23:09:13.038Z",
+      "decision": "F-203 review_ready: Head 9c9c244 changes only the two allowed paths; C ran its self-test and node --test.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "queue-only coordinator transitions",
+        "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
         "uncertainty": "token usage not exposed"
       }
     }
