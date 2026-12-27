@@ -1,22 +1,72 @@
 const $=id=>document.getElementById(id);
 const token=document.querySelector('meta[name="factory-token"]').content;
-let project,runs=[],selected=null,events=[],cursor=0,view='events',loading=false;
+let project,runs=[],selected=null,events=[],cursor=0,view='events',loading=false,caughtUp=false,summaryShown='',rawOpen=false;
 const text=(id,value)=>{$(id).textContent=value;};
 async function api(path,body){
   const response=await fetch(path,body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json','X-Factory-Token':token},body:JSON.stringify(body)});
   if(!response.ok){const error=await response.json().catch(()=>({error:response.statusText}));throw Error(error.error||response.statusText);}
   return response.json();
 }
-const usd=n=>typeof n==='number'?'$'+n.toFixed(4):'Unknown';
-const num=n=>typeof n==='number'?n.toLocaleString():'?';
+const known=n=>typeof n==='number'&&Number.isFinite(n);
+const usd=n=>!known(n)?'Unknown':n>0&&n<0.0001?'<$0.0001':'$'+n.toFixed(4);
+const num=n=>known(n)?n.toLocaleString():'Unknown';
+const fields=[['input','Input tokens',num],['output','Output tokens',num],['cacheRead','Cache read tokens',num],['cacheWrite','Cache write tokens',num],['usd','Reported cost (not a subscription charge)',usd]];
+const active=r=>['queued','running','verifying'].includes(r.status);
+function row(cells){
+  const tr=document.createElement('tr');
+  for(const value of cells){const td=document.createElement('td');td.textContent=value;tr.append(td);}
+  return tr;
+}
+function aggregateCoverage([key,label,format]){
+  const reported=runs.filter(r=>known(r.usage[key]));
+  if(!runs.length)return [label,'—','No runs'];
+  if(!reported.length)return [label,'Unknown','Unknown · 0 of '+runs.length+' runs reported'];
+  const running=reported.filter(active).length;
+  const state=reported.length===runs.length&&!running?'Known':'Partial';
+  return [label,format(reported.reduce((s,r)=>s+r.usage[key],0)),state+' · '+reported.length+' of '+runs.length+' runs reported'+(running?', '+running+' still in progress':'')];
+}
+function runCoverage(r,[key,label,format]){
+  const value=r.usage[key];
+  if(!known(value))return [label,'Unknown','Unknown'];
+  if(active(r))return [label,format(value),'Partial · run in progress'];
+  if(!caughtUp)return [label,format(value),'Checking usage reports…'];
+  const reports=events.filter(e=>e.kind==='usage'&&e.payload.kind==='delta');
+  const having=reports.filter(e=>known(e.payload[key])).length;
+  return [label,format(value),having<reports.length?'Partial · '+having+' of '+reports.length+' usage reports':'Known'];
+}
+// Provider events are untrusted: take short strings only and render them as text.
+function reportedModels(){
+  const names=new Set();
+  for(const e of events){
+    if(e.kind!=='provider.stdout')continue;
+    const p=e.payload,m=p?.type==='system'&&p.subtype==='init'?p:p?.type==='message_end'&&p.message?.role==='assistant'?p.message:null;
+    if(typeof m?.model==='string'&&m.model)names.add(((typeof m.provider==='string'&&m.provider?m.provider+'/':'')+m.model).slice(0,160));
+  }
+  return [...names].slice(0,8).join(', ')||(caughtUp?'Not reported':'Not reported yet');
+}
+function verification(r){
+  const checks=Array.isArray(r.result?.checks)?r.result.checks:[];
+  const detail=checks.length?' · '+checks.filter(c=>c.passed).length+' of '+checks.length+' checks passed ('+checks.map(c=>c.id+': '+(c.passed?'passed':'failed')).join(', ')+')':'';
+  const states={queued:'Pending',running:'Pending',verifying:'In progress',verified:'Verified',failed:'Failed',unverified:'Unverified · no checks configured',no_change:'Not run · no code changes',cancelled:'Not completed · cancelled'};
+  return (states[r.status]||'Unknown')+detail+(r.result?.error?' · '+r.result.error:'');
+}
+function candidate(r){
+  const patch=events.find(e=>e.kind==='candidate.patch')?.payload;
+  if(patch?.bytes>0||r.result?.sha256){
+    const paths=patch?.paths||r.result?.paths||[];
+    return 'Patch available'+(paths.length?' · '+paths.join(', '):'')+(r.status==='verified'?'':' · not verified');
+  }
+  if(active(r))return 'Not produced yet';
+  return caughtUp||r.status==='no_change'?'No patch recorded':'Checking events…';
+}
 function renderRuns(){
   text('metric-runs',runs.length);
   text('metric-verified',runs.filter(r=>r.status==='verified').length);
-  const costs=runs.map(r=>r.usage.usd).filter(n=>typeof n==='number');
-  text('metric-cost',costs.length?usd(costs.reduce((a,b)=>a+b,0))+' ('+costs.length+'/'+runs.length+')':'Unknown');
-  const totals=['input','output'].map(k=>{const a=runs.map(r=>r.usage[k]).filter(n=>typeof n==='number');return a.length?num(a.reduce((s,n)=>s+n,0)):'?';});
-  text('metric-tokens',totals.join(' / '));
+  text('metric-failed',runs.filter(r=>r.status==='failed').length);
+  text('metric-active',runs.filter(active).length);
+  $('coverage').replaceChildren(...fields.map(f=>row(aggregateCoverage(f))));
   $('runs').replaceChildren();
+  if(!runs.length){const empty=document.createElement('p');empty.textContent='No runs yet. Submit a task above.';$('runs').append(empty);}
   for(const r of runs){
     const b=document.createElement('button');b.type='button';b.className='run'+(r.id===selected?' selected':'');
     const status=document.createElement('small');status.className='state '+r.status;status.textContent=r.status.toUpperCase()+' · '+r.spec.adapter;
@@ -28,9 +78,28 @@ function renderRuns(){
 function renderSummary(){
   const r=runs.find(x=>x.id===selected);if(!r)return;
   text('run-title',r.status.toUpperCase()+' · '+r.spec.adapter);
-  text('run-meta',r.id+' · '+(r.spec.model||'native default')+' · '+r.spec.context);
-  text('summary','Input '+num(r.usage.input)+' · Output '+num(r.usage.output)+' · Cache read '+num(r.usage.cacheRead)+' · Cache write '+num(r.usage.cacheWrite)+' · Reported cost '+usd(r.usage.usd)+(r.result?'\n'+JSON.stringify(r.result,null,2):''));
-  $('cancel').disabled=!['queued','running','verifying'].includes(r.status);
+  text('run-meta',r.id+' · '+r.spec.context+' context');
+  $('cancel').disabled=!active(r);
+  const facts=[['Status',r.status],['Solver route',r.spec.adapter],['Requested model',r.spec.model||'Native default'],['Reported model',reportedModels()],['Verification',verification(r)],['Candidate',candidate(r)]];
+  const usage=fields.map(f=>runCoverage(r,f));
+  const raw=r.result?JSON.stringify(r.result,null,2):'';
+  // Rebuild only on change so polling does not reset selection or the open result.
+  const signature=JSON.stringify([r.id,facts,usage,raw]);
+  if(signature===summaryShown)return;
+  summaryShown=signature;
+  const list=document.createElement('dl');
+  for(const [name,value] of facts){const dt=document.createElement('dt');dt.textContent=name;const dd=document.createElement('dd');dd.textContent=value;list.append(dt,dd);}
+  const table=document.createElement('table');const body=document.createElement('tbody');
+  body.append(...usage.map(row));table.append(body);
+  const wrap=document.createElement('div');wrap.className='tablewrap';wrap.append(table);
+  $('summary').replaceChildren(list,wrap);
+  if(raw){
+    const details=document.createElement('details');details.open=rawOpen;
+    const title=document.createElement('summary');title.textContent='Raw result';
+    const pre=document.createElement('pre');pre.textContent=raw;
+    details.append(title,pre);details.addEventListener('toggle',()=>{rawOpen=details.open;});
+    $('summary').append(details);
+  }
 }
 function appendEvent(e){
   const f=$('filter').value.toLowerCase();
@@ -46,6 +115,9 @@ async function refreshEvents(){
   const batch=await api('/api/runs/'+id+'/events?after='+cursor);
   if(id!==selected)return;
   for(const e of batch){if(e.seq<=cursor)continue;cursor=e.seq;events.push(e);if(view==='events')appendEvent(e);}
+  // The events endpoint returns at most 500 rows per request.
+  caughtUp=batch.length<500;
+  renderSummary();
   if(view==='prompt')renderPrompt();
   if(view==='context')renderContext();
 }
@@ -73,14 +145,14 @@ async function showView(v){
   const r=await fetch('/api/runs/'+id+'/'+v);
   const body=await r.text();if(selected===id&&view===v)text('artifact',r.ok?body:'Artifact not yet available. Select this tab again after the run finishes.');
 }
-async function select(id){selected=id;cursor=0;events=[];$('events').replaceChildren();renderRuns();renderSummary();await showView('events');await refreshEvents();}
+async function select(id){selected=id;cursor=0;events=[];caughtUp=false;rawOpen=false;$('events').replaceChildren();renderRuns();renderSummary();await showView('events');await refreshEvents();}
 async function refresh(){
   if(loading)return;loading=true;
   try{
     runs=await api('/api/runs');renderRuns();
     if(!selected&&runs.length)await select(runs[0].id);
     else {renderSummary();await refreshEvents();}
-  }catch(e){text('notice',e.message);}finally{loading=false;}
+  }catch(e){text('notice',e.message);if(!runs.length)$('runs').textContent='Could not load runs.';}finally{loading=false;}
 }
 $('task').addEventListener('submit',async e=>{
   e.preventDefault();text('notice','Submitting…');
@@ -101,6 +173,6 @@ async function init(){
     $('adapter').value=project.native?'pi':'mock';
     if(project.demo)$('prompt').value='Change answer.txt to contain 42 followed by a newline.';
     await refresh();setInterval(refresh,1500);
-  }catch(e){text('notice',e.message);}
+  }catch(e){text('notice',e.message);$('runs').textContent='Could not load runs.';$('coverage').replaceChildren(row(['Usage','Unknown','Could not load']));}
 }
 init();
