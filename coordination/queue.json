@@ -58436,7 +58436,7 @@
         "F-148 observed ok:true with Docker missing and with external pins omitted. Preserve the diagnostic dry-run and existing self-test semantics (ok means receipt produced, not readiness), but add explicit bounded machine-readable prerequisite status: whether all five externally supplied Factory/target/manifest/config/suite pins are present and verified, local Docker image ID availability, and separate dispatch authorization always false. Missing pins or image must never be described as pilot-ready; even all dry-run prerequisites present is not Docker behavioral-oracle proof or dispatch authorization. Report clear reason codes. Do not authorize or enable --launch, actual native trust, billing or fallback; do not change kernel/adapter/benchmark/oracle/fixture/wrapper/report tool or existing acceptance assertions.",
         "Use independent synthetic positive/negative fixture for complete and absent/partial external pins, missing Docker, mismatches and auth refusals; preserve existing launcher self-test and node --test; no native client or real inference, no image pull in this implementation. No new repeated model smoke; R independently verifies exact candidate."
       ],
-      "status": "reviewing",
+      "status": "reviewed",
       "attempts": [
         {
           "attempt": 1,
@@ -58522,14 +58522,115 @@
           }
         }
       ],
-      "reviews": [],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-27T05:49:03Z",
-        "heartbeat_at": "2026-12-27T05:49:03Z",
-        "base_sha": "7d4d19341e2a64cc18dbf3131ef98926071f4d06"
-      },
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-27T05:49:30Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-27T05:49:03Z",
+            "heartbeat_at": "2026-12-27T05:49:30Z",
+            "base_sha": "7d4d19341e2a64cc18dbf3131ef98926071f4d06"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "claude/f-151-prerequisite-status-8ed0",
+            "base_sha": "f9033ba7b8f34be754d0294fc5b96fc142cefa61",
+            "head_sha": "f8161f0686f9a19875bb99cabd8018d61bc2ce7a",
+            "changed_paths": [
+              "docs/tools/paired-context-pilot-launch.mjs"
+            ]
+          },
+          "summary": "Independent review approves F-151 candidate f8161f0. Parent f9033ba matches submission claim base; diff limited to docs/tools/paired-context-pilot-launch.mjs. Adds bounded prerequisites on dry-run receipts (externalPins, dockerImage, dispatchAuthorized false, pilotReady false, behavioralOracleProof false) while preserving ok as receipt-produced. Launcher self-test on candidate: 17/17 including omitted, partial, and complete external pin cases with synthetic docker injection; dispatch stays not-authorized. Paired pilot self-test 8/8 with cached real image ID (no pull). Pilot report self-test 49/49 unchanged. node --test on current origin/main integration: 26/26. No native inference invoked for review. Not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Diff f9033ba..f8161f0 touches only docs/tools/paired-context-pilot-launch.mjs (+88 lines). No kernel, oracle, fixture, wrapper, or test file changes on the candidate branch."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "origin/main has zero diff on the launcher path since f9033ba; candidate integrates cleanly against current main 6186b33 for promotion planning."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Self-test exercises synthetic auth refusals, pin mismatch, launch refusal, missing/partial/complete external pins, and docker missing/present without pulling images."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "I-submitted independent imported prerequisite fixture 6/6 was not separately re-imported; R relied on equivalent in-file self-test synthetic cases."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff f9033ba7b8f34be754d0294fc5b96fc142cefa61..f8161f0686f9a19875bb99cabd8018d61bc2ce7a",
+              "expected": "launcher only",
+              "observed": "M docs/tools/paired-context-pilot-launch.mjs only"
+            },
+            {
+              "command": "node docs/tools/paired-context-pilot-launch.mjs --self-test on candidate checkout",
+              "expected": ">=17 synthetic checks including prerequisite positives/negatives",
+              "observed": "17/17 passed"
+            },
+            {
+              "command": "node docs/tools/paired-context-pilot.mjs --self-test on candidate checkout",
+              "expected": "unchanged pilot generator semantics",
+              "observed": "8/8; docker run with cached imageId sha256:aa66f8f7…"
+            },
+            {
+              "command": "node docs/tools/paired-context-pilot-report.mjs --self-test on candidate checkout",
+              "expected": "unchanged report tool",
+              "observed": "49/49 passed"
+            },
+            {
+              "command": "mise exec -- node --test on origin/main integration checkout",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail"
+            },
+            {
+              "command": "git diff f9033ba7b8f34be754d0294fc5b96fc142cefa61 origin/main -- docs/tools/paired-context-pilot-launch.mjs",
+              "expected": "no main drift on scoped path since claim base",
+              "observed": "empty diff"
+            }
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "R review used Cursor Agent without Claude inference. F-151 attempt usage remains null. Unknown is null, not zero."
+          },
+          "elapsed_ms": null,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent independent verification on owner laptop",
+            "harness_version": null,
+            "model": null,
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "independent F-151 prerequisite-status launcher review",
+            "evidence_source": "candidate f8161f0686f9a19875bb99cabd8018d61bc2ce7a, launcher/pilot/report self-tests, origin/main node --test at 6186b33f0cef3d049b1436f698ac74417a536507",
+            "uncertainty": "Exact Cursor model slug for this turn was not exposed; model recorded as null per owner instruction when unknown."
+          },
+          "limitations": [
+            "Not promoted without C authorization.",
+            "Did not rerun I's separate imported fixture harness; self-test synthetics cover the same cases.",
+            "No native client launch or docker pull."
+          ]
+        }
+      ],
+      "claim": null,
       "history": [
         {
           "date": "2026-12-25T15:35:12Z",
@@ -58622,6 +58723,26 @@
             "contribution": "F-151 independent review claim",
             "evidence_source": "origin/main 7d4d19341e2a64cc18dbf3131ef98926071f4d06 after C release 7d4d193",
             "uncertainty": "Exact Cursor model slug not exposed; grok-4.7 label from routing metadata."
+          }
+        },
+        {
+          "date": "2026-12-27T05:49:30Z",
+          "reason": "Independent review approves candidate f8161f0686f9a19875bb99cabd8018d61bc2ce7a. Cleared live claim. Not promoted.",
+          "reviewed_head": "f8161f0686f9a19875bb99cabd8018d61bc2ce7a",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent independent verification on owner laptop",
+            "harness_version": null,
+            "model": null,
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "independent F-151 prerequisite-status launcher review",
+            "evidence_source": "candidate f8161f0686f9a19875bb99cabd8018d61bc2ce7a, launcher/pilot/report self-tests, origin/main node --test at 6186b33f0cef3d049b1436f698ac74417a536507",
+            "uncertainty": "Exact Cursor model slug for this turn was not exposed; model recorded as null per owner instruction when unknown."
           }
         }
       ]
