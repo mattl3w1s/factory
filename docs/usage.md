@@ -108,7 +108,15 @@ node docs/tools/queue-summary.mjs --queue coordination/queue.json --as-of 2026-1
 
 Window snapshots are selected by when they were recorded. They are not whole sessions, billed cost, quota or exact consumption during a wall-clock window.
 
-The live queue may be larger than 1 MiB. Do not shrink it to make the summary work. See [docs/queue-summary.md](queue-summary.md).
+### Input failures and sanitized output shape (F-180 / F-178)
+
+The CLI fails closed on bad input: it writes a single fixed category line to stderr, sets a nonzero exit code, and prints no summary JSON on stdout. Categories include `missing_queue`, `invalid_arguments`, `delivery_requires_as_of`, `queue_unreadable`, `queue_invalid_json`, `queue_invalid_shape`, `queue_changed`, `summary_failed`, and window flags may add `window_requires_since_and_as_of`, `invalid_window_timestamp`, or `reversed_window`. Messages do not include raw parser errors, file paths, queue content, or stack traces.
+
+`queue_invalid_shape` rejects a non-object queue, a non-array `tasks` list, non-object task entries, non-array non-null `attempts` / `reviews` / `history`, or a non-object non-null `promotion`. Legacy missing or `null` collections remain valid and are treated as empty; malformed usage inside an otherwise valid record still follows the existing unknown, partial, and flagged accounting rather than aborting the whole summary.
+
+Displayed `task_ids` and delivery claim IDs are limited to `F-` plus digits only. Unrecognized status strings roll into a fixed `unknown` count key. Malformed or non-public task IDs are omitted from `task_ids` (and from safe delivery claim IDs) even when the task’s attempts, reviews, and promotions are still counted in role buckets—omission is not proof that no work exists.
+
+The live queue may be larger than 1 MiB. Do not shrink it to make the summary work. Field-by-field summary semantics and the reserved human-readable guide live in [docs/queue-summary.md](queue-summary.md) (F-170); this section documents operator CLI behavior only.
 
 ## Context-relevance fixture
 
