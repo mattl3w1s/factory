@@ -68791,14 +68791,8 @@
         "Add a concise operator stop rule to the existing runtime bridge guide: before any authorized native job, the operator should execute the exact approved frozen baseline against the clean pinned target using the same local image ID and kernel's offline/read-only sandbox and user/limits, not merely check image presence or run tests on the host. Reference actual pinned F-158 report/failure and existing config/kernel semantics without exposing private artifacts. If baseline fails, stop before inference/reservation, preserve sanitized evidence, do not use a substitute config, skip tests, install dependencies at test time or retry old job IDs. Any image/config/oracle change requires separate authorization; no commands that launch real inference, no new spending or protected changes.",
         "Validate the wording against pinned source, no actual owner laptop/Docker claim, run preserved baseline node --test with real pinned tools. Independent R review. This is operational documentation, not runtime enforcement or authorization."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-cloud-f175-1798357420613",
-        "claimed_at": "2026-12-27T07:43:41.549Z",
-        "heartbeat_at": "2026-12-27T07:43:41.549Z",
-        "base_sha": "99a5995f04a40207bed995b3e171faea7c48bd22"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -68873,7 +68867,81 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-27T07:44:57.052Z",
+          "role": "R",
+          "worker_id": "R-cloud-f175-1798357420613",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-cloud-f175-1798357420613",
+            "claimed_at": "2026-12-27T07:43:41.549Z",
+            "heartbeat_at": "2026-12-27T07:44:57.052Z",
+            "base_sha": "99a5995f04a40207bed995b3e171faea7c48bd22"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cloud/f-175-baseline-preflight-1798357314086",
+            "base_sha": "2ad6dfbb249634bfa75c00f21de44580089bc88d",
+            "head_sha": "bda5636e455b709206efd647d71710179213ae26",
+            "changed_paths": [
+              "docs/runtime-job-bridge.md"
+            ]
+          },
+          "summary": "Exact sole documentation addition accurate against frozen config/kernel and pinned reports; clear operator-only preflight stop gate, no protected change or runtime launch permission. Independent host test baseline 26/26 on both exact pins; 18/18 wording and 4/4 links verified.",
+          "findings": [],
+          "commands": [
+            {
+              "command": "TLS-verified independent git clone/fetch with provided CA; git rev-parse exact parent/tree/blob; git diff --name-status/check on exact base and head",
+              "expected": "One allowed document only and clean diff",
+              "observed": "Exact parent 2ad6dfbb249634bfa75c00f21de44580089bc88d; tree 736e039c44773649e1cd5e59ec52658b47e8bceb; only docs/runtime-job-bridge.md blob cd9a2b9c33413588a6cfb8b206514f91a7bbdd89; git diff --check clean."
+            },
+            {
+              "command": "Inspect exact candidate .factory/project.json, src/kernel.mjs verifyChecks, F-158 and reviewed F-173 reports; independent Python wording/link assertions using tracked git blobs",
+              "expected": "Correct frozen baseline/flags and stop rule, exact accessible source links and report pins, no inference or protected authorization",
+              "observed": "Config check node --test in node:24.11.0-bookworm with 120000 ms; pinned kernel flags match prose including read-only/no-network/no-new-privileges/nonroot/limits. F-158 reports 25 pass/1 transport fail and F-173 host-only causal hypothesis. 18/18 wording checks and 4/4 exact source/evidence link targets verified. No launch instruction."
+            },
+            {
+              "command": "sha256sum cached archives; node --version, age --version, age-keygen --version; git checkout detached exact base and candidate, node --test each and check status before/after",
+              "expected": "Real pinned tools and preserved full host baseline on both clean pins",
+              "observed": "Node v24.11.0 (archive SHA256 46da9a098973ab7ba4fca76945581ecb2eaf468de347173897044382f10e0a0a), age/age-keygen v1.4.0 (archive SHA256 63d2f666efd5456eff86c956449ecb322f2b6eb6c5a5af4714ebb318650867cd). Both 26 pass, 0 fail/skipped/cancelled, clean. No actual Docker check."
+            }
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Cloud counters not exposed; deterministic tests invoked no provider APIs."
+          },
+          "elapsed_ms": 75503,
+          "retries": 0,
+          "interventions": 0,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-cloud-f175-1798357420613",
+            "session_id": "r175_fresh",
+            "harness": "ChatGPT",
+            "harness_version": null,
+            "provider": "OpenAI",
+            "model": "GPT-6.2",
+            "model_version": null,
+            "routing": "Connected GitHub and independent TLS-verified Linux cloud checkout",
+            "effort": null,
+            "contribution": "Independent exact F-175 documentation review, frozen baseline reproduction, wording and pinned link validation",
+            "evidence_source": "Base 2ad6dfbb249634bfa75c00f21de44580089bc88d; candidate bda5636e455b709206efd647d71710179213ae26 tree 736e039c44773649e1cd5e59ec52658b47e8bceb sole blob cd9a2b9c33413588a6cfb8b206514f91a7bbdd89; independent clean checkout and real pinned tools; fresh queue b620d1c833d51fdb1ac11c6e8940e8214df024e4",
+            "uncertainty": "No Docker/owner laptop or real native provider calls; cloud subscription usage unknown."
+          },
+          "missing_evidence": [
+            "Actual owner laptop baseline/container evidence remains F-176, not part of this documentation change."
+          ],
+          "limitations": [
+            "Operator prerequisite only, not enforcement, protected authorization, candidate acceptance or permission to launch a native job. No actual Docker/native run or protected change."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-27T07:32:50.939Z",
@@ -68961,6 +69029,26 @@
             "contribution": "Independent review claim",
             "evidence_source": "C release 99a5995f04a40207bed995b3e171faea7c48bd22, fresh queue 20038c99cb36d1dd87c17b8ae8b96f2b298c6c30",
             "uncertainty": "No test execution yet; cloud usage unknown."
+          }
+        },
+        {
+          "date": "2026-12-27T07:44:57.052Z",
+          "reason": "Independent R approves exact F-175 candidate; await C exact promotion authorization. Actual Docker/native evidence not claimed.",
+          "reviewed_head": "bda5636e455b709206efd647d71710179213ae26",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-cloud-f175-1798357420613",
+            "session_id": "r175_fresh",
+            "harness": "ChatGPT",
+            "harness_version": null,
+            "provider": "OpenAI",
+            "model": "GPT-6.2",
+            "model_version": null,
+            "routing": "Connected GitHub and independent TLS-verified Linux cloud checkout",
+            "effort": null,
+            "contribution": "Independent exact F-175 documentation review, frozen baseline reproduction, wording and pinned link validation",
+            "evidence_source": "Base 2ad6dfbb249634bfa75c00f21de44580089bc88d; candidate bda5636e455b709206efd647d71710179213ae26 tree 736e039c44773649e1cd5e59ec52658b47e8bceb sole blob cd9a2b9c33413588a6cfb8b206514f91a7bbdd89; independent clean checkout and real pinned tools; fresh queue b620d1c833d51fdb1ac11c6e8940e8214df024e4",
+            "uncertainty": "No Docker/owner laptop or real native provider calls; cloud subscription usage unknown."
           }
         }
       ]
