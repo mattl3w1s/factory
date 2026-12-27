@@ -3989,15 +3989,95 @@
         "Add docs/tools/benchmark-stats.mjs: input one or more benchmark() report JSON files; pair trials by task and repeat between a named control and treatment; report verified rates, per-pair token differences and a deterministic seeded bootstrap interval. Output \"no conclusion\" below a stated minimum number of complete pairs or when usage is missing. Reject mismatched base commits.",
         "--self-test with fixtures including a failed trial, missing usage and too few pairs. No protected path changes, no live solver trials, no new dependencies, missing telemetry is null and never zero. Run node --test."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-01",
-        "claimed_at": "2026-12-27T23:10:11.690Z",
-        "heartbeat_at": "2026-12-27T23:10:11.690Z",
-        "base_sha": "97dc85517548cd0d40db3ad3b4a6b343a8cbf663"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-27T23:11:55.362Z",
+          "worker_id": "I-laptop-01",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "claimed_at": "2026-12-27T23:10:11.690Z",
+            "heartbeat_at": "2026-12-27T23:11:55.362Z",
+            "base_sha": "97dc85517548cd0d40db3ad3b4a6b343a8cbf663"
+          },
+          "candidate": {
+            "branch": "claude/f-205-benchmark-stats-laptop01",
+            "base_sha": "97dc85517548cd0d40db3ad3b4a6b343a8cbf663",
+            "head_sha": "23586776c782dab09dd2ad3d747bcce2bc8fed65",
+            "changed_paths": [
+              "docs/autoresearch.md",
+              "docs/tools/benchmark-stats.mjs"
+            ]
+          },
+          "summary": "Adds an offline tool that pairs benchmark() report trials by task and repeat (within each report) between a named control and treatment. It reports verified rates, per-pair token differences (treatment minus control) and a seeded percentile bootstrap interval for the mean total difference. It prints \"no conclusion\" below 5 complete pairs (can only be raised), on missing or all-zero usage, or on unpaired trials. It rejects mismatched base commits, repeated run IDs and changed variant context or focus limit. A lower treatment verified rate adds a caveat. Documented in docs/autoresearch.md.",
+          "commands": [
+            {
+              "command": "node docs/tools/benchmark-stats.mjs --self-test (node 24.11.0, host, candidate head)",
+              "expected": "pass",
+              "observed": "self-test passed. Fixtures cover a failed trial, missing and all-zero usage, too few pairs, unpaired trials, base mismatch, duplicates, determinism, argument order and CLI errors"
+            },
+            {
+              "command": "node --test (node 24.11.0, host, candidate head)",
+              "expected": "all pass",
+              "observed": "28 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "benchmark() with the mock adapter (6 repeats, temporary project), then benchmark-stats.mjs on the saved report, run on the uncommitted candidate tree",
+              "expected": "report accepted; no conclusion because mock records no usage",
+              "observed": "12 verified trials, 6 pairs, conclusion \"no conclusion\", reasons usage_missing and too_few_complete_pairs"
+            },
+            {
+              "command": "git diff --check base head; git diff --name-only base head",
+              "expected": "clean, allowed paths only",
+              "observed": "clean; docs/autoresearch.md, docs/tools/benchmark-stats.mjs"
+            }
+          ],
+          "missing_evidence": [
+            "No report with real provider usage analyzed; numeric paths are tested on synthetic fixtures only",
+            "Bootstrap interval bounds not cross-checked against an independent implementation",
+            "Container check (factory-verify image) not run",
+            "No baseline fail-to-pass comparison: new tool"
+          ],
+          "limitations": [
+            "Pairs are resampled as independent; repeats of the same task are likely correlated",
+            "Reports do not record adapter, model, prompts or checks, so comparability across reports is not verified",
+            "The interval covers total tokens only; failed trials stay in the token comparison",
+            "No live solver trials, subagents or new dependencies"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Session counters and quota not exposed to the worker."
+          },
+          "elapsed_ms": 103672,
+          "retries": 0,
+          "interventions": 0,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "b5cf02d7-e91c-49ab-8c2d-1a74615366c5",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "Sonnet 5.6",
+            "provider": "Anthropic",
+            "model_version": "claude-sonnet-5-6",
+            "routing": "native Claude Code on owner laptop",
+            "effort": null,
+            "contribution": "F-205 implementation",
+            "evidence_source": "candidate 23586776c782dab09dd2ad3d747bcce2bc8fed65",
+            "uncertainty": "Billing, token counters and effort setting not verified. harness_version is from claude --version on the host. elapsed_ms covers claim to submission only."
+          }
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -8147,5 +8227,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-27T23:11:29.629Z"
+  "updated_at": "2026-12-27T23:12:04.529Z"
 }
