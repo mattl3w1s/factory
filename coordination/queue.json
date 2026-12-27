@@ -74196,7 +74196,7 @@
         "Implement only a new optional structured terminal event parser for integrated_to_complete, based on F-186: history row terminal_evidence {schema:1, actor_role:'C', event:'task_complete', verification_outcome:'passed', pins:{code_integrated_sha,report_reviewed_head_sha}}; exactly kind-appropriate pin, 40 lowercase hex, explicit C provenance role, complete status, strict UTC start and completion, latest review verdict approve role R with exact latest attempt head and distinct worker IDs, nonempty review check evidence; code additionally promotion role R, distinct from I, matching reviewed_head and integrated_sha + nonempty promotion check evidence; report must not have promotion. This checks recorded metadata consistency, not actual execution. If any terminal_evidence field present, use latest such history row by array order, invalid/conflicting/latest negative or malformed stays unknown, never fall back to legacy or older positive. For absent structured field preserve valid legacy Accept/Complete behavior except strict calendar validation for start/end. No guessing from C free text, no new regex matching; reason text is not authorization. Do not migrate existing queue, change other output semantics, alter protected files or rejected F-182 candidates.",
         "Independent fixtures for all five F-182 failures (no structured evidence), valid structured code/report, failed or pending outcome, contradictory structured rows, malformed calendar, invalid actor/pins/role/worker, missing check evidence, wrong latest review, as-of/window boundaries, legacy valid. Pinned actual queue comparator must quantify changes (valid prior values unchanged, no invented recovery), non-delivery and other metrics preserved; original node --test and all existing self-tests. Explicitly distinguish recorded outcomes from proof and usage."
       ],
-      "status": "submitted",
+      "status": "review_ready",
       "claim": null,
       "attempts": [
         {
@@ -74321,6 +74321,22 @@
             "contribution": "Structured optional terminal event parser; independent implementation fixtures, pinned legacy comparator, preserved baseline",
             "evidence_source": "Candidate fa4ddac7ed72071d0b68b61f71b9253b7df46a27, base 4ac8b3859bb6f5fb82955d119de41a091a4d9ef8, tree 39fe4e368ed06297cdf083b07f203062a1936267, sole ordinary blob 3843b7105e971ef378c2e1cc3931f5c68cd04536; clean independent TLS fetch and recorded checks.",
             "uncertainty": "Only recorded metadata consistency; no proof of actual checks from event parser. Actual usage unknown; no owner-host/native/Docker/paid work. Independent R required."
+          }
+        },
+        {
+          "date": "2026-12-27T13:43:28.779Z",
+          "reason": "C releases exact F-187 structured metadata candidate for fresh independent R; no recovery from new free-text heuristics, F-182 remains blocked.",
+          "reviewed_head": "fa4ddac7ed72071d0b68b61f71b9253b7df46a27",
+          "agent_provenance": {
+            "role": "C",
+            "harness": "ChatGPT",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "connected GitHub coordinator",
+            "effort": null,
+            "contribution": "Inspect exact sole ordinary diff and I evidence",
+            "evidence_source": "Pinned compare 4ac8b3859bb6f5fb82955d119de41a091a4d9ef8...fa4ddac7ed72071d0b68b61f71b9253b7df46a27 sole docs/tools/queue-summary.mjs blob 3843b7105e971ef378c2e1cc3931f5c68cd04536; I 26/26, nine groups, 68 fixture groups and 142 historical known unchanged",
+            "uncertainty": "C inspected exact patch and reported tests, independent R must execute; actual usage unknown."
           }
         }
       ]
