@@ -59316,16 +59316,100 @@
       "allowed_paths": [
         "docs/agent-evidence/F-153.md"
       ],
-      "status": "claimed",
-      "attempts": [],
+      "status": "submitted",
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-27T19:51:38.997Z",
+          "worker_id": "I-laptop-01",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "claimed_at": "2026-12-27T19:49:22.178Z",
+            "heartbeat_at": "2026-12-27T19:51:38.997Z",
+            "base_sha": "2b0d5cfb0da32227d053e63027f7bb90b9ce34bf"
+          },
+          "candidate": {
+            "branch": "claude/f-153-sonnet-dispatch-contract-laptop01",
+            "base_sha": "2b0d5cfb0da32227d053e63027f7bb90b9ce34bf",
+            "head_sha": "ae977196501cce58d287225c2084101a698c9f8e",
+            "changed_paths": [
+              "docs/agent-evidence/F-153.md"
+            ]
+          },
+          "summary": "Proposed approval packet. The launcher always refuses --launch; the unchanged benchmark CLI can run the two trials with explicit native-trust authorization but cannot stop after a failed first trial, so a separately reviewed live sequential driver is recommended before dispatch (F-161 is synthetic-only). A synthetic probe shows the runner's child survives an interrupt of the runner. Dispatch not authorized; nothing launched.",
+          "commands": [
+            {
+              "command": "mise exec -- node --test (at head)",
+              "expected": "all pass",
+              "observed": "26 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "claude-subscription.mjs, paired-context-pilot, -report and paired-pilot-sequence --self-test",
+              "expected": "pass",
+              "observed": "12, 8 (Docker oracle run), 53, 25 passed"
+            },
+            {
+              "command": "paired-context-pilot-launch.mjs with five pins at base, then with --launch",
+              "expected": "dry-run receipt; refusal",
+              "observed": "ok true, pins verified, image available, dispatchAuthorized false; launch_not_authorized"
+            },
+            {
+              "command": "synthetic runProcess child (sleep), SIGINT to parent process group",
+              "expected": "record whether child survives",
+              "observed": "child stayed alive; killed by probe"
+            },
+            {
+              "command": "git diff --cached --check; git diff --name-only base head",
+              "expected": "clean, allowed path only",
+              "observed": "clean; docs/agent-evidence/F-153.md only"
+            }
+          ],
+          "missing_evidence": [
+            "Independent R review",
+            "Launcher self-test not run (sets native trust in a fake-client child)",
+            "No real trial, native-client interrupt test or image pull",
+            "Runner behaviors other than continue-after-failure and child survival come from source reading"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Session counters and quota not exposed to the worker."
+          },
+          "elapsed_ms": 136819,
+          "retries": 0,
+          "interventions": 0,
+          "limitations": [
+            "Report only; keep off main.",
+            "Pins hold for the base revision only; a driver requires regeneration.",
+            "An earlier unsubmitted draft (aac817e) was read for reference.",
+            "First claim push was rejected as non-fast-forward and rebuilt on fresh main."
+          ],
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "7552a005-8c03-460f-aaa4-584776ba4bb1",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "Sonnet 5.6",
+            "provider": "Anthropic",
+            "model_version": "claude-sonnet-5-6",
+            "routing": "native Claude Code on owner laptop",
+            "effort": null,
+            "contribution": "F-153 report and submission",
+            "evidence_source": "claim 70166dd24cb2931b48504ba127b3b99b6a98834b; candidate ae977196501cce58d287225c2084101a698c9f8e",
+            "uncertainty": "Routing as observed by harness; billing not observed."
+          }
+        }
+      ],
       "reviews": [],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-01",
-        "claimed_at": "2026-12-27T19:49:22.178Z",
-        "heartbeat_at": "2026-12-27T19:49:22.178Z",
-        "base_sha": "2b0d5cfb0da32227d053e63027f7bb90b9ce34bf"
-      },
+      "claim": null,
       "history": [
         {
           "date": "2026-12-25T16:29:35Z",
@@ -59397,6 +59481,25 @@
             "contribution": "F-153 claim only",
             "evidence_source": "origin/main 2b0d5cfb0da32227d053e63027f7bb90b9ce34bf",
             "uncertainty": null
+          }
+        },
+        {
+          "date": "2026-12-27T19:51:38.997Z",
+          "reason": "Submit F-153 attempt 1 report candidate ae97719; claim cleared; no launch or promotion.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "7552a005-8c03-460f-aaa4-584776ba4bb1",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "Sonnet 5.6",
+            "provider": "Anthropic",
+            "model_version": "claude-sonnet-5-6",
+            "routing": "native Claude Code on owner laptop",
+            "effort": null,
+            "contribution": "F-153 report and submission",
+            "evidence_source": "claim 70166dd24cb2931b48504ba127b3b99b6a98834b; candidate ae977196501cce58d287225c2084101a698c9f8e",
+            "uncertainty": "Routing as observed by harness; billing not observed."
           }
         }
       ]
@@ -82563,5 +82666,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-27T19:50:43.882Z"
+  "updated_at": "2026-12-27T19:51:38.997Z"
 }
