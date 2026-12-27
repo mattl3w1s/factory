@@ -80293,15 +80293,102 @@
         "Address the three non-blocking F-002 R findings only: cross-run coverage must not claim more than /api/runs shows (e.g. \"Reported by all runs\"); a failed first /api/runs load must not leave the coverage table on Loading; at 375px the selected-run coverage column must not split words.",
         "Existing API only, escaped text, missing telemetry never zero. Verify each in a real browser before and after; run node --test."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-01",
-        "claimed_at": "2026-12-27T20:13:58.490Z",
-        "heartbeat_at": "2026-12-27T20:13:58.490Z",
-        "base_sha": "b28b7889015ebeb7a3857025cd5dcc81e88b48de"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-27T20:15:51.483Z",
+          "worker_id": "I-laptop-01",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "claimed_at": "2026-12-27T20:13:58.490Z",
+            "heartbeat_at": "2026-12-27T20:15:51.483Z",
+            "base_sha": "b28b7889015ebeb7a3857025cd5dcc81e88b48de"
+          },
+          "candidate": {
+            "branch": "claude/f-198-dashboard-fixes-laptop01",
+            "base_sha": "b28b7889015ebeb7a3857025cd5dcc81e88b48de",
+            "head_sha": "68b46651ad65d30e964f7b12d20521920dc023fc",
+            "changed_paths": [
+              "web/app.js",
+              "web/style.css"
+            ]
+          },
+          "summary": "Addresses the three F-002 R findings. Complete cross-run coverage reads \"Reported by all runs (n of m)\" instead of Known. A failed first /api/runs load replaces the coverage table's Loading row with Unknown / Could not load, and recovers on the next successful poll. The selected-run coverage table no longer splits words. Existing API only; web/ only.",
+          "commands": [
+            {
+              "command": "node --test (node 24.11.0, host, on candidate head)",
+              "expected": "26/26",
+              "observed": "26 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "node --check web/app.js; git diff --check",
+              "expected": "clean",
+              "observed": "clean"
+            },
+            {
+              "command": "worker-local check.mjs against web/ and src/ archived from base (real server.mjs and Store, seeded fixtures, headless Chrome); sha256 7a26f0cfc9e4afb08b769cd4bb2ad2da7487b138b2324ef7fcdf24ed2641c118",
+              "expected": "all three findings reproduce",
+              "observed": "19 passed, 7 failed: cross-run \"Known\" (2), coverage stuck on Loading (2), split words at 375px in mixed, unknown and large-value fixtures (3)"
+            },
+            {
+              "command": "same check.mjs on candidate (working tree content of head)",
+              "expected": "all pass",
+              "observed": "26 passed, 0 failed"
+            },
+            {
+              "command": "visual inspection of screenshots: 375px before and after, load-failure and coverage states after",
+              "expected": "readable, no split words after",
+              "observed": "as expected"
+            }
+          ],
+          "missing_evidence": [
+            "Independent R review",
+            "Not promoted",
+            "Only headless Chrome; no other browser",
+            "Docker project check (factory-verify image) not run; node --test run on host",
+            "No native provider run",
+            "Check script is worker-local and not published; R should check independently"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Session counters and quota not exposed to the worker."
+          },
+          "elapsed_ms": 112993,
+          "retries": 0,
+          "interventions": 0,
+          "limitations": [
+            "At 320px with very large values the coverage table wrapper scrolls horizontally by a few pixels (measured 5px) instead of splitting words",
+            "Selected-run coverage can still read Known for a failed run's received reports; that wording was not in the F-002 cross-run finding and is unchanged",
+            "The top cross-run table was not part of the narrow-width finding and is unchanged in layout",
+            "Full-repository baseline not separately measured"
+          ],
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "17eee603-d54f-4977-ab61-20f678b533c5",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "Sonnet 5.6",
+            "provider": "Anthropic",
+            "model_version": "claude-sonnet-5-6",
+            "routing": "native Claude Code on owner laptop",
+            "effort": null,
+            "contribution": "F-198 implementation, task checks and submission",
+            "evidence_source": "claim base b28b7889015ebeb7a3857025cd5dcc81e88b48de; candidate 68b46651ad65d30e964f7b12d20521920dc023fc",
+            "uncertainty": "Effort and billing not observed."
+          }
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -80369,6 +80456,25 @@
             "contribution": "F-198 claim",
             "evidence_source": "origin/main b28b7889015ebeb7a3857025cd5dcc81e88b48de",
             "uncertainty": "effort and billing not observed"
+          }
+        },
+        {
+          "date": "2026-12-27T20:15:51.483Z",
+          "reason": "I submits F-198 attempt 1 candidate 68b46651ad65d30e964f7b12d20521920dc023fc. No promotion.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "17eee603-d54f-4977-ab61-20f678b533c5",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "Sonnet 5.6",
+            "provider": "Anthropic",
+            "model_version": "claude-sonnet-5-6",
+            "routing": "native Claude Code on owner laptop",
+            "effort": null,
+            "contribution": "F-198 attempt 1 submission",
+            "evidence_source": "claim base b28b7889015ebeb7a3857025cd5dcc81e88b48de; candidate 68b46651ad65d30e964f7b12d20521920dc023fc",
+            "uncertainty": "Effort and billing not observed."
           }
         }
       ]
