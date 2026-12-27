@@ -58436,16 +58436,94 @@
         "F-148 observed ok:true with Docker missing and with external pins omitted. Preserve the diagnostic dry-run and existing self-test semantics (ok means receipt produced, not readiness), but add explicit bounded machine-readable prerequisite status: whether all five externally supplied Factory/target/manifest/config/suite pins are present and verified, local Docker image ID availability, and separate dispatch authorization always false. Missing pins or image must never be described as pilot-ready; even all dry-run prerequisites present is not Docker behavioral-oracle proof or dispatch authorization. Report clear reason codes. Do not authorize or enable --launch, actual native trust, billing or fallback; do not change kernel/adapter/benchmark/oracle/fixture/wrapper/report tool or existing acceptance assertions.",
         "Use independent synthetic positive/negative fixture for complete and absent/partial external pins, missing Docker, mismatches and auth refusals; preserve existing launcher self-test and node --test; no native client or real inference, no image pull in this implementation. No new repeated model smoke; R independently verifies exact candidate."
       ],
-      "status": "claimed",
-      "attempts": [],
+      "status": "submitted",
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-27T05:44:10Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-25T15:41:54Z",
+            "heartbeat_at": "2026-12-27T05:44:10Z",
+            "base_sha": "f9033ba7b8f34be754d0294fc5b96fc142cefa61"
+          },
+          "candidate": {
+            "branch": "claude/f-151-prerequisite-status-8ed0",
+            "base_sha": "f9033ba7b8f34be754d0294fc5b96fc142cefa61",
+            "head_sha": "f8161f0686f9a19875bb99cabd8018d61bc2ce7a",
+            "changed_paths": [
+              "docs/tools/paired-context-pilot-launch.mjs"
+            ]
+          },
+          "summary": "Extended paired pilot dry-run receipts with bounded prerequisites status while keeping ok as receipt-produced. prerequisites.externalPins reports whether all five CLI-supplied pins were provided and verified; prerequisites.dockerImage reports local image ID availability without pull; dispatchAuthorized, pilotReady, and behavioralOracleProof stay false with explicit reason codes. Launch and native trust remain fail-closed.",
+          "commands": [
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 mise exec -- node coordination/claude-subscription.mjs --check",
+              "expected": "ready first-party plan-only",
+              "observed": "ready true; claude.ai; firstParty; pro; requestedModel sonnet; extraUsage operator-confirmed-disabled-not-independently-verified"
+            },
+            {
+              "command": "mise exec -- node docs/tools/paired-context-pilot-launch.mjs --self-test",
+              "expected": "pass synthetic only",
+              "observed": "17 checks passed including omitted/partial/complete pin prerequisite cases"
+            },
+            {
+              "command": "independent imported prerequisite fixture (synthetic auth, injected docker)",
+              "expected": "6 positive/negative cases",
+              "observed": "6/6 passed; absent/partial/complete pins, mismatch, auth refusal, launch refusal"
+            },
+            {
+              "command": "mise exec -- node docs/tools/paired-context-pilot.mjs --self-test",
+              "expected": "pass unchanged",
+              "observed": "8 checks passed"
+            },
+            {
+              "command": "mise exec -- node docs/tools/paired-context-pilot-report.mjs --self-test",
+              "expected": "pass unchanged",
+              "observed": "49 checks passed"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "git diff --check; git diff --name-only base head",
+              "expected": "clean; launcher only",
+              "observed": "clean; docs/tools/paired-context-pilot-launch.mjs only"
+            }
+          ],
+          "missing_evidence": [
+            "Independent R review and fresh integration not yet done.",
+            "No native pilot, real inference, image pull, or repeated model smoke.",
+            "Docker image may be present locally from prior F-152 work; self-test uses injected docker status, not a pull."
+          ],
+          "usage": null,
+          "cost": null,
+          "quota": null,
+          "elapsed_s": null,
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Grok 4.7",
+            "provider": "Cursor",
+            "model_version": "cursor-grok-4.6",
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-151 implementation and submission after owner-approved model retry",
+            "evidence_source": "candidate f8161f0686f9a19875bb99cabd8018d61bc2ce7a parent f9033ba7b8f34be754d0294fc5b96fc142cefa61; isolated worktree /Users/mattlewis/code/factory-i-f151-8ed0",
+            "uncertainty": "Cursor implementation usage not exposed; recorded as null not zero"
+          }
+        }
+      ],
       "reviews": [],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-25T15:41:54Z",
-        "heartbeat_at": "2026-12-25T15:41:54Z",
-        "base_sha": "f9033ba7b8f34be754d0294fc5b96fc142cefa61"
-      },
+      "claim": null,
       "history": [
         {
           "date": "2026-12-25T15:35:12Z",
@@ -58479,6 +58557,25 @@
             "contribution": "F-151 claim only; no implementation, review, or promotion in this step",
             "evidence_source": "fresh origin/main at f9033ba7b8f34be754d0294fc5b96fc142cefa61",
             "uncertainty": null
+          }
+        },
+        {
+          "date": "2026-12-27T05:44:10Z",
+          "reason": "Submit F-151 prerequisite-status candidate with sanitized dry-run receipt fields. Clear live F-151 claim. Do not steal F-002. Leave F-062, F-123, and F-124 blocked. Do not merge report-only evidence.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Grok 4.7",
+            "provider": "Cursor",
+            "model_version": "cursor-grok-4.6",
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-151 implementation and submission after owner-approved model retry",
+            "evidence_source": "candidate f8161f0686f9a19875bb99cabd8018d61bc2ce7a parent f9033ba7b8f34be754d0294fc5b96fc142cefa61; isolated worktree /Users/mattlewis/code/factory-i-f151-8ed0",
+            "uncertainty": "Cursor implementation usage not exposed; recorded as null not zero"
           }
         }
       ]
