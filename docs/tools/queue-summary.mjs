@@ -473,18 +473,20 @@ function completionDates(task, attempts, reviews) {
   const structured = rows.findLast(row => owns(row, 'terminal_evidence'));
   if (structured) {
     return {
+      source: 'structured',
       completeDate: structured.date,
       startDate: structuredCompletionStart(task, structured, attempts, reviews)
     };
   }
   const legacy = rows.findLast(row => row && typeof row.reason === 'string' && /^(Accept|Complete)/.test(row.reason));
   return {
+    source: 'legacy',
     completeDate: legacy?.date,
     startDate: task.promotion ? task.promotion.promoted_at : reviews.at(-1)?.reviewed_at
   };
 }
 
-export function summarizeDelivery(queue, { asOf, since } = {}) {
+export function summarizeDelivery(queue, { asOf, since, completionEvidenceCoverage } = {}) {
   const asOfMs = parseUtc(asOf);
   if (asOfMs == null) throw new Error('Invalid --as-of.');
   const sinceMs = since == null ? null : parseUtc(since);
@@ -500,6 +502,10 @@ export function summarizeDelivery(queue, { asOf, since } = {}) {
   const submittedToReviewed = [];
   const reviewedToIntegrated = [];
   const integratedToComplete = [];
+  const evidence = completionEvidenceCoverage ? {
+    window: { structured: 0, legacy: 0 },
+    snapshot: { valid_structured: 0, valid_legacy: 0, unknown_structured: 0, unknown_legacy: 0 }
+  } : null;
   const claims = [];
 
   for (const task of tasks) {
@@ -578,17 +584,22 @@ export function summarizeDelivery(queue, { asOf, since } = {}) {
     }
 
     if (task.status === 'complete') {
-      const { completeDate, startDate } = completionDates(task, attempts, reviewRows);
+      const { source, completeDate, startDate } = completionDates(task, attempts, reviewRows);
       const completeMs = parseWindowUtc(completeDate);
       const startMs = parseWindowUtc(startDate);
       if (completeDate != null && completeMs == null) {
         flags.push(displayId ? displayId + ':invalid_complete_at' : 'invalid_complete_at');
       }
+      const validInterval = startMs != null && completeMs != null && completeMs >= startMs;
+      if (evidence) evidence.snapshot[(validInterval ? 'valid_' : 'unknown_') + source]++;
       if (startMs != null && completeMs != null) {
         if (completeMs < startMs) {
           flags.push(displayId ? displayId + ':out_of_order_complete' : 'out_of_order_complete');
         }
-        else if (inWindow(completeMs, sinceMs, asOfMs)) integratedToComplete.push(completeMs - startMs);
+        else if (inWindow(completeMs, sinceMs, asOfMs)) {
+          integratedToComplete.push(completeMs - startMs);
+          if (evidence) evidence.window[source]++;
+        }
       }
     }
 
@@ -622,6 +633,7 @@ export function summarizeDelivery(queue, { asOf, since } = {}) {
     submitted_to_reviewed: { known: submittedToReviewed.length, median_ms: median(submittedToReviewed) },
     reviewed_to_integrated: { known: reviewedToIntegrated.length, median_ms: median(reviewedToIntegrated) },
     integrated_to_complete: { known: integratedToComplete.length, median_ms: median(integratedToComplete) },
+    ...(evidence ? { completion_evidence_coverage: evidence } : {}),
     claims,
     invalid_entries,
     flags: [...new Set(flags)].slice(0, 50),
@@ -634,6 +646,7 @@ export function summarizeDelivery(queue, { asOf, since } = {}) {
 }
 
 export function summarizeQueue(queue, options = {}) {
+  if (options.completionEvidenceCoverage && !options.asOf) throw new Error('delivery_requires_as_of');
   const tasks = Array.isArray(queue?.tasks) ? queue.tasks : [];
   const status_counts = Object.create(null);
   const task_ids = [];
@@ -822,6 +835,8 @@ function selfTest() {
   console.log('queue-summary id/status sanitization self-test passed');
   cliInputSelfTest();
   console.log('queue-summary CLI input sanitization self-test passed');
+  completionEvidenceCoverageSelfTest();
+  console.log('queue-summary completion evidence coverage self-test passed');
 }
 
 function idSanitizationSelfTest() {
@@ -1124,6 +1139,44 @@ function cacheAliasSelfTest() {
   assert.equal(mixed.attempts.report[read].sum, 16);
   assert.equal(mixed.reviews.code_tool[write].sum, 4);
   assert.equal(mixed.promotions.docs_only[read].sum, 8);
+}
+
+function completionEvidenceCoverageSelfTest() {
+  const asOf = '2026-12-27T00:01:00Z';
+  const since = '2026-12-27T00:01:00Z';
+  const head = 'a'.repeat(40);
+  const start = '2026-12-27T00:00:00Z';
+  const report = {
+    id: 'F-901', kind: 'report', status: 'complete',
+    attempts: [{ worker_id: 'I-a', candidate: { head_sha: head } }],
+    reviews: [{ role: 'R', worker_id: 'R-b', verdict: 'approve', candidate: { head_sha: head },
+      reviewed_at: start, commands: [{ command: 'fixture', expected: 'ok', observed: 'ok' }] }],
+    history: [{ date: asOf, reason: 'Complete report' }]
+  };
+  const terminal = {
+    date: asOf, agent_provenance: { role: 'C' },
+    terminal_evidence: { schema: 1, actor_role: 'C', event: 'task_complete',
+      verification_outcome: 'passed', pins: { report_reviewed_head_sha: head } }
+  };
+  const queue = { tasks: [
+    report,
+    { ...report, id: 'F-902', history: [terminal] },
+    { ...report, id: 'F-903', history: [terminal, { date: asOf, terminal_evidence: null }] },
+    { ...report, id: 'F-904', history: [] },
+    { ...report, id: 'F-905', history: [{ ...terminal, date: '2026-12-27T00:02:00Z' }] },
+    { ...report, id: 'F-906', history: [{ date: asOf, reason: 'Complete report' }],
+      reviews: [{ ...report.reviews[0], reviewed_at: '2026-12-27T00:02:00Z' }] }
+  ] };
+  const normal = summarizeDelivery(queue, { asOf, since });
+  const covered = summarizeDelivery(queue, { asOf, since, completionEvidenceCoverage: true });
+  const { completion_evidence_coverage: evidence, ...rest } = covered;
+  assert.deepEqual(rest, normal);
+  assert.equal(normal.integrated_to_complete.known, 2);
+  assert.deepEqual(evidence, {
+    window: { structured: 1, legacy: 1 },
+    snapshot: { valid_structured: 2, valid_legacy: 1, unknown_structured: 1, unknown_legacy: 2 }
+  });
+  assert.throws(() => summarizeQueue(queue, { completionEvidenceCoverage: true }), /delivery_requires_as_of/);
 }
 
 function deliverySelfTest() {
@@ -1505,6 +1558,7 @@ function main() {
         'window-token-totals': { type: 'boolean' },
         'reported-routing-coverage': { type: 'boolean' },
         'window-reported-routing-coverage': { type: 'boolean' },
+        'completion-evidence-coverage': { type: 'boolean' },
         'self-test': { type: 'boolean' }
       }
     }));
@@ -1516,7 +1570,7 @@ function main() {
     catch { return cliFailure('self_test_failed'); }
   }
   if (!values.queue) return cliFailure('missing_queue');
-  if (values.since !== undefined && values['as-of'] === undefined) {
+  if ((values.since !== undefined || values['completion-evidence-coverage']) && values['as-of'] === undefined) {
     return cliFailure('delivery_requires_as_of');
   }
   if (values['as-of'] === '' || values.since === '') return cliFailure('invalid_arguments');
@@ -1540,6 +1594,7 @@ function main() {
   if (values['window-token-totals']) options.windowTokenTotals = true;
   if (values['reported-routing-coverage']) options.reportedRoutingCoverage = true;
   if (values['window-reported-routing-coverage']) options.windowReportedRoutingCoverage = true;
+  if (values['completion-evidence-coverage']) options.completionEvidenceCoverage = true;
   let pretty;
   try {
     pretty = emitSummary(summarizeQueue(queue, options));

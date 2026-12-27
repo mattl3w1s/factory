@@ -142,6 +142,14 @@ Structured metadata is **not** independent proof of execution, billing, or host.
 
 **Legacy coverage:** when no `terminal_evidence` key appears on any `history` row, the tool keeps the historical rule: latest `history.reason` starting with `Accept` or `Complete`, with start `promotion.promoted_at` or the last review `reviewed_at`. Existing queues without structured rows behave as before; **no historical backfill** is performed from coordinator prose alone.
 
+Optionally inspect completion evidence coverage without changing the latency calculation:
+
+```sh
+node docs/tools/queue-summary.mjs --queue coordination/queue.json --as-of 2026-12-27T14:00:00Z --completion-evidence-coverage
+```
+
+The flag requires explicit `--as-of` (optional `--since`). It adds `delivery.completion_evidence_coverage`: `window.structured` and `window.legacy` partition the existing known latency samples in the same inclusive window. Separately, `snapshot.valid_structured`, `valid_legacy`, `unknown_structured` and `unknown_legacy` count considered complete task records in the **current queue snapshot**, including valid intervals outside the window. Unknown records cannot be assigned to a window; malformed latest structured rows remain unknown structured even if older legacy evidence exists. Counts are metadata coverage, not attestation, dispatch authority or quota. Without the flag the existing summary is unchanged.
+
 ## Context-relevance fixture
 
 Promoted `docs/tools/context-relevance-fixture.mjs` is a research-only support utility. It makes no model calls and is not a promotion oracle.
