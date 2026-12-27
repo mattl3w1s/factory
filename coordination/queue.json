@@ -66924,8 +66924,96 @@
         "F-158 attempt 1 stopped with plan_preflight_failed before cli.mjs run because docs/tools/runtime-job-bridge.mjs reuses gitEnv() (PATH, HOME, TMPDIR, LANG only) for coordination/claude-subscription.mjs --check, omitting USER and breaking official claude auth status. Use a separate minimal subprocess environment for Claude wrapper and Factory cli spawns distinct from git subprocess environment. Include only non-credential identity/locale variables required by the official wrapper (at minimum USER when present in the operator process); never pass ANTHROPIC_*, CLAUDE_CODE_* override keys or weaken FACTORY_CLAUDE_PLAN_ONLY fail-closed checks.",
         "Add deterministic regression coverage: synthetic mock claude binary proves wrapper --check fails without USER and passes with USER under bridge-selected env; preserve existing runtime-bridge-smoke.mjs mock end-to-end path; negative cases still reject missing plan-only flag and credential overrides. Run node --test. Independent R review required. No paid API fallback."
       ],
-      "status": "reviewing",
-      "reviews": [],
+      "status": "reviewed",
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-27T05:56:54Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-27T05:56:18Z",
+            "heartbeat_at": "2026-12-27T05:56:54Z",
+            "base_sha": "7bd22f9b5f7af3778ca18ad21e8771926c4818b0"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "claude/f-172-bridge-preflight-env-8ed0",
+            "base_sha": "9ef0a65c6e52fc2bee8a3727da9e2db0ab07f0ba",
+            "head_sha": "bbb897627eee2655a31a8ae662c6ecfe6417f158",
+            "changed_paths": [
+              "docs/tools/runtime-job-bridge.mjs",
+              "docs/runtime-job-bridge.md"
+            ]
+          },
+          "summary": "Independent review approves F-172 candidate bbb8976. Diff limited to docs/tools/runtime-job-bridge.mjs and docs/runtime-job-bridge.md versus base 9ef0a65. On a clean detached candidate checkout: runtime-job-bridge.mjs --self-test 5/5 (credential stripping, plan-only required, wrapper --check USER fail/pass with mock claude, gitEnv minimal); runtime-bridge-smoke.mjs 15/15 synthetic mock composition; node --test 26/26. No live Claude, no F-158 job run, no paid inference. Not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "childEnv/claudeChildEnv/runEnv separation matches acceptance: git subprocesses use gitEnv; wrapper preflight uses claudeChildEnv; Factory CLI claude runs use runEnv with credential overrides stripped."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Self-test proves fail-closed: missing FACTORY_CLAUDE_PLAN_ONLY in operator process throws; wrapper --check fails without USER; credential override keys absent from child env."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-only 9ef0a65c6e52fc2bee8a3727da9e2db0ab07f0ba..bbb897627eee2655a31a8ae662c6ecfe6417f158",
+              "expected": "allowed bridge paths only",
+              "observed": "docs/tools/runtime-job-bridge.mjs; docs/runtime-job-bridge.md"
+            },
+            {
+              "command": "node docs/tools/runtime-job-bridge.mjs --self-test on candidate checkout",
+              "expected": "mock-only env regression checks",
+              "observed": "5/5 passed"
+            },
+            {
+              "command": "node docs/tools/runtime-bridge-smoke.mjs on candidate checkout",
+              "expected": "synthetic mock composition",
+              "observed": "status passed; 15 checks; 1 verified mock run"
+            },
+            {
+              "command": "mise exec -- node --test on candidate checkout",
+              "expected": "baseline pass",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No inference invoked. Unknown is null, not zero."
+          },
+          "elapsed_ms": null,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent independent verification on owner laptop",
+            "harness_version": null,
+            "model": null,
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "independent F-172 bridge preflight env review",
+            "evidence_source": "candidate bbb897627eee2655a31a8ae662c6ecfe6417f158 detached worktree; mock self-test and smoke only",
+            "uncertainty": "model slug not exposed; usage null"
+          },
+          "limitations": [
+            "Not promoted.",
+            "Did not execute F-158 runtime trial or live Claude.",
+            "Cloud partial-checkout smoke failure not reproduced; full candidate tree passed locally."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-27T05:50:24Z",
@@ -67017,15 +67105,29 @@
             "evidence_source": "origin/main 7bd22f9b5f7af3778ca18ad21e8771926c4818b0",
             "uncertainty": "model null; usage null"
           }
+        },
+        {
+          "date": "2026-12-27T05:56:54Z",
+          "reason": "Independent review approves candidate bbb897627eee2655a31a8ae662c6ecfe6417f158. Cleared claim. Not promoted.",
+          "reviewed_head": "bbb897627eee2655a31a8ae662c6ecfe6417f158",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent independent verification on owner laptop",
+            "harness_version": null,
+            "model": null,
+            "provider": "Cursor",
+            "model_version": null,
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "independent F-172 bridge preflight env review",
+            "evidence_source": "candidate bbb897627eee2655a31a8ae662c6ecfe6417f158 detached worktree; mock self-test and smoke only",
+            "uncertainty": "model slug not exposed; usage null"
+          }
         }
       ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-27T05:56:18Z",
-        "heartbeat_at": "2026-12-27T05:56:18Z",
-        "base_sha": "7bd22f9b5f7af3778ca18ad21e8771926c4818b0"
-      },
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
