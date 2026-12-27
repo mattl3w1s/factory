@@ -74196,8 +74196,14 @@
         "Implement only a new optional structured terminal event parser for integrated_to_complete, based on F-186: history row terminal_evidence {schema:1, actor_role:'C', event:'task_complete', verification_outcome:'passed', pins:{code_integrated_sha,report_reviewed_head_sha}}; exactly kind-appropriate pin, 40 lowercase hex, explicit C provenance role, complete status, strict UTC start and completion, latest review verdict approve role R with exact latest attempt head and distinct worker IDs, nonempty review check evidence; code additionally promotion role R, distinct from I, matching reviewed_head and integrated_sha + nonempty promotion check evidence; report must not have promotion. This checks recorded metadata consistency, not actual execution. If any terminal_evidence field present, use latest such history row by array order, invalid/conflicting/latest negative or malformed stays unknown, never fall back to legacy or older positive. For absent structured field preserve valid legacy Accept/Complete behavior except strict calendar validation for start/end. No guessing from C free text, no new regex matching; reason text is not authorization. Do not migrate existing queue, change other output semantics, alter protected files or rejected F-182 candidates.",
         "Independent fixtures for all five F-182 failures (no structured evidence), valid structured code/report, failed or pending outcome, contradictory structured rows, malformed calendar, invalid actor/pins/role/worker, missing check evidence, wrong latest review, as-of/window boundaries, legacy valid. Pinned actual queue comparator must quantify changes (valid prior values unchanged, no invented recovery), non-delivery and other metrics preserved; original node --test and all existing self-tests. Explicitly distinguish recorded outcomes from proof and usage."
       ],
-      "status": "ready",
-      "claim": null,
+      "status": "claimed",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-cloud-f187-1798378746708",
+        "claimed_at": "2026-12-27T13:39:09.065Z",
+        "heartbeat_at": "2026-12-27T13:39:09.065Z",
+        "base_sha": "4ac8b3859bb6f5fb82955d119de41a091a4d9ef8"
+      },
       "attempts": [],
       "reviews": [],
       "history": [
@@ -74214,6 +74220,22 @@
             "contribution": "Reconcile exact F-185 integration and reviewed F-186 diagnosis; stage bounded deterministic evidence improvements",
             "evidence_source": "Pinned main 82aef32fe55356eacb408fc907e0838a72424456; F-185 integrated ancestor 51163b8fb4e31e2c2cbdb7f3239b8ba0d64e9315 matches candidate 2dd940891b07351de9719a5fed14cd6368fb96e3 blob 2335865b06e8ff9f94ce0f16e775b667017e6507; F-186 independently reviewed report 0c7c1196a2bc22d541e8cad21e54dc35a153e610 sole evidence blob e49e70e0d469d24a895a38166176e2cd4c866ae9. Current summary legacy completion reason parser and audit only integrated SHA; 115 completed code records at pin all have matching promotion reviewed head/R role/worker.",
             "uncertainty": "C inspected remote diffs, ancestry, actual queue metadata and report; no C test execution; actual usage and host unknown."
+          }
+        },
+        {
+          "date": "2026-12-27T13:39:09.065Z",
+          "reason": "Cloud I claims F-187 exact repository-only structured completion evidence candidate.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-cloud-f187-1798378746708",
+            "harness": "ChatGPT cloud agent",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "connected GitHub and cloud shell",
+            "effort": null,
+            "contribution": "Claim bounded parser task",
+            "evidence_source": "Pinned main 4ac8b3859bb6f5fb82955d119de41a091a4d9ef8, queue blob af8ca72fb5f2aa75f96ddcf4803d11ebf4948547",
+            "uncertainty": "No checks yet; usage unknown."
           }
         }
       ]
