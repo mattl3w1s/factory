@@ -61279,7 +61279,8 @@
       "priority": 0,
       "requires_host": "owner_laptop",
       "depends_on": [
-        "F-157"
+        "F-157",
+        "F-172"
       ],
       "allowed_paths": [
         "docs/agent-evidence/F-158.md"
@@ -61289,7 +61290,7 @@
         "Use official Claude Code authenticated to personal subscription; confirm paid extra usage disabled, FACTORY_CLAUDE_PLAN_ONLY=1, explicit Sonnet, max 25 turns, bounded timeout, no retries/fallback or new paid usage. Run one real job via Factory runtime (not merely direct Claude developer worker); preserve deterministic independent verification and frozen trusted checks. Return sanitized run ID/status, actual adapter/model as observed, patch digest and local-only artifact pointer, actual check evidence, elapsed time and usage coverage/unknowns. Stop on quota, preflight, image, pin or verification failure; retain partial evidence privately. Owner laptop R independently verifies record; no auto-apply/push of candidate or protected code. No paired context pilot dependency.",
         "Owner-approved target: mattl3w1s/factory F-170, reserved for F-158. Pin exact clean revision and verify approved local registry before launch."
       ],
-      "status": "submitted",
+      "status": "blocked",
       "attempts": [
         {
           "attempt": 1,
@@ -61452,6 +61453,25 @@
             "contribution": "F-158 bounded runtime trial submission; bridge preflight blocked real job",
             "evidence_source": "candidate 47d82a0593e6531b0720b6bf65628ec98b598d43 parent cc71ce646a2c65164dd8ead574da219f81ad32cf; report docs/agent-evidence/F-158.md; private bundle job:local:f158f170trial01-private-bundle",
             "uncertainty": "No Claude inference; Cursor usage null; bridge gitEnv missing USER at pinned c7a888a bridge blob"
+          }
+        },
+        {
+          "date": "2026-12-27T05:50:24Z",
+          "reason": "F-158 attempt 1 does not satisfy acceptance (plan_preflight_failed; no cli.mjs run). Block pending F-172. Preserve attempt 1; after F-172 promotes use new job id (no retry f158f170trial01).",
+          "reviewed_head": "47d82a0593e6531b0720b6bf65628ec98b598d43",
+          "evidence_branch": "claude/f-158-runtime-trial-8ed0",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-cursor-bc1e9a7534",
+            "session_id": "bc-1e9a7534-1c09-5696-96f7-3056d502c8cc",
+            "harness": "Cursor Cloud Agent",
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": "composer-2.5",
+            "routing": "cursor-cloud",
+            "contribution": "Evaluate F-158 failed preflight; block pending F-172; add bridge fix task",
+            "evidence_source": "submit 87fe8b4 candidate 47d82a0; runtime-job-bridge gitEnv; synthetic USER mock; i-f158-submission.md",
+            "uncertainty": "Laptop bridge not rerun on cloud."
           }
         }
       ]
@@ -66733,6 +66753,44 @@
           }
         }
       ]
+    },
+    {
+      "id": "F-172",
+      "title": "Fix runtime bridge Claude plan preflight subprocess environment",
+      "kind": "code",
+      "priority": 0,
+      "depends_on": [
+        "F-157"
+      ],
+      "allowed_paths": [
+        "docs/tools/runtime-job-bridge.mjs",
+        "docs/runtime-job-bridge.md"
+      ],
+      "acceptance": [
+        "F-158 attempt 1 stopped with plan_preflight_failed before cli.mjs run because docs/tools/runtime-job-bridge.mjs reuses gitEnv() (PATH, HOME, TMPDIR, LANG only) for coordination/claude-subscription.mjs --check, omitting USER and breaking official claude auth status. Use a separate minimal subprocess environment for Claude wrapper and Factory cli spawns distinct from git subprocess environment. Include only non-credential identity/locale variables required by the official wrapper (at minimum USER when present in the operator process); never pass ANTHROPIC_*, CLAUDE_CODE_* override keys or weaken FACTORY_CLAUDE_PLAN_ONLY fail-closed checks.",
+        "Add deterministic regression coverage: synthetic mock claude binary proves wrapper --check fails without USER and passes with USER under bridge-selected env; preserve existing runtime-bridge-smoke.mjs mock end-to-end path; negative cases still reject missing plan-only flag and credential overrides. Run node --test. Independent R review required. No paid API fallback."
+      ],
+      "status": "ready",
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-27T05:50:24Z",
+          "reason": "Open minimal ordinary bridge correction after F-158 attempt 1 plan_preflight_failed.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-cursor-bc1e9a7534",
+            "session_id": "bc-1e9a7534-1c09-5696-96f7-3056d502c8cc",
+            "harness": "Cursor Cloud Agent",
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": "composer-2.5",
+            "routing": "cursor-cloud",
+            "contribution": "Evaluate F-158 failed preflight; block pending F-172; add bridge fix task",
+            "evidence_source": "submit 87fe8b4 candidate 47d82a0; runtime-job-bridge gitEnv; synthetic USER mock; i-f158-submission.md",
+            "uncertainty": "Laptop bridge not rerun on cloud."
+          }
+        }
+      ]
     }
   ],
   "decisions": [
@@ -69276,6 +69334,23 @@
         "contribution": "Release owner-approved runtime trial",
         "evidence_source": "GitHub issue #1 and explicit owner chat; queue d9bc6c67aa91d41e088421c47220766d2e328a42",
         "uncertainty": "Local preflight and exact pin still required; no execution observed."
+      }
+    },
+    {
+      "date": "2026-12-27T05:50:24Z",
+      "decision": "Block F-158 pending F-172 after failed trial attempt 1; add F-172 ready.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-cursor-bc1e9a7534",
+        "session_id": "bc-1e9a7534-1c09-5696-96f7-3056d502c8cc",
+        "harness": "Cursor Cloud Agent",
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": "composer-2.5",
+        "routing": "cursor-cloud",
+        "contribution": "Evaluate F-158 failed preflight; block pending F-172; add bridge fix task",
+        "evidence_source": "submit 87fe8b4 candidate 47d82a0; runtime-job-bridge gitEnv; synthetic USER mock; i-f158-submission.md",
+        "uncertainty": "Laptop bridge not rerun on cloud."
       }
     }
   ]
