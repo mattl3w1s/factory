@@ -64,6 +64,26 @@ Distinctions:
 
 `promotion_decision` and `claim_action` in the JSON output remain **null**. Diagnostics are not authorization to promote, terminate workers, or infer approvals that are not in the queue record.
 
+## F-183 reported owner-host route audit (promoted)
+
+Opt in to checking recorded routing metadata against owner-laptop task scope:
+
+```sh
+node docs/tools/queue-audit.mjs --queue coordination/queue.json --owner-laptop-reported-route-audit
+```
+
+The flag adds `owner_laptop_route_audit` and route diagnostics; without it, the default diagnostics and output are unchanged. Only tasks with `requires_host: owner_laptop` and safe task IDs are included. For each, the audit checks the last recorded attempt, last recorded review (array order, not timestamp order), and recorded promotion object, when present. It does not inspect older attempts/reviews, claims, or coordinator history; absent records are not counted. These are **record counts**, not task counts, run counts, or host attestation. This scope is not filtered by `--as-of`, which controls claim heartbeat age.
+
+The shared queue-summary `reportedRoute` classifier recognizes explicit provenance routing labels and recognized complete spellings; missing, conflicting, ambiguous or unrecognized labels are uncertain. A native subscription alone does not identify the host. For each record, substitute `attempt`, `review`, or `promotion` for `<record>` in the fixed diagnostic codes:
+
+| Count under `owner_laptop_route_audit.counts` | Diagnostic code | Severity and meaning |
+| --- | --- | --- |
+| `reported_cloud_mismatch` | `owner_laptop_reported_cloud_<record>` | Error: reported cloud route conflicts with owner-laptop scope. |
+| `route_uncertain` | `owner_laptop_route_uncertain_<record>` | Unknown: no consistent recognized route label. |
+| `reported_owner_laptop_consistent` | `owner_laptop_route_consistent_<record>` | Unknown: reported owner-laptop route is consistent with scope, but is not proven. |
+
+Route diagnostics emit safe task IDs, fixed codes and severities, not raw provenance. They do not prove an actual execution host, provider, worker identity, heartbeat or worker termination, and do not establish actual quota, billing, dispatch eligibility or promotion authority. A reported mismatch is a reason to investigate; a zero mismatch count does not establish compliance. `promotion_decision` and `claim_action` remain null; use the normal queue contract and independent evidence for decisions.
+
 ## Output
 
 Print only safe task identifiers matching `F-` plus digits, counts, and fixed diagnostic codes. Do not print raw traces, commands, prompts, secret fields, private paths, or arbitrary untrusted strings. Invalid identifiers are counted and omitted.
