@@ -3654,6 +3654,295 @@
       "archived": {
         "sha256": "cdd055639860da218b37b58325ae7d28829245499333549f14ff8f06e7efc35a"
       }
+    },
+    {
+      "id": "F-203",
+      "title": "Roadmap 4: offline run-efficiency report from a Factory data directory",
+      "kind": "code",
+      "priority": 2,
+      "depends_on": [],
+      "allowed_paths": [
+        "docs/tools/run-efficiency.mjs",
+        "docs/usage.md"
+      ],
+      "acceptance": [
+        "Add docs/tools/run-efficiency.mjs --data DIR [--run ID]: read the Store SQLite read-only and print per run: status, adapter, context, turns, tool calls by tool name, distinct files read, the four token counts and cache-read share. Count only what provider events actually report and say what is not observable (for example files read through shell commands). Never print prompts, tool output or file contents.",
+        "--self-test builds a synthetic data directory and covers a missing result event and a non-Claude run. No protected path changes, no live solver trials, no new dependencies, missing telemetry is null and never zero. Run node --test."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-27T23:06:26.944Z",
+          "reason": "Owner directed implementing the docs/architecture.md roadmap.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-claude-owner-session",
+            "harness": "Claude Code cloud",
+            "model": "Claude Sonnet",
+            "provider": "Anthropic",
+            "routing": "owner-directed session",
+            "effort": null,
+            "contribution": "roadmap decomposition",
+            "evidence_source": "docs/architecture.md roadmap; owner direction to implement it; paired pilot record",
+            "uncertainty": "token usage not exposed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-204",
+      "title": "Roadmap 5: show turns, tool calls and cache share for the selected dashboard run",
+      "kind": "code",
+      "priority": 3,
+      "depends_on": [
+        "F-203"
+      ],
+      "allowed_paths": [
+        "web/"
+      ],
+      "acceptance": [
+        "In the selected run summary show turns, tool calls by name and cache-read share of total tokens, derived only from events the dashboard already loads, using the same definitions as F-203. Say Unknown when not reported. textContent only; no sideways scroll at 390px. Check in a real browser with a fixture run.",
+        "No protected path changes, no live solver trials, no new dependencies, missing telemetry is null and never zero. Run node --test."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-27T23:06:26.944Z",
+          "reason": "Owner directed implementing the docs/architecture.md roadmap.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-claude-owner-session",
+            "harness": "Claude Code cloud",
+            "model": "Claude Sonnet",
+            "provider": "Anthropic",
+            "routing": "owner-directed session",
+            "effort": null,
+            "contribution": "roadmap decomposition",
+            "evidence_source": "docs/architecture.md roadmap; owner direction to implement it; paired pilot record",
+            "uncertainty": "token usage not exposed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-205",
+      "title": "Roadmap 7: offline statistics for repeated paired benchmark reports",
+      "kind": "code",
+      "priority": 4,
+      "depends_on": [],
+      "allowed_paths": [
+        "docs/tools/benchmark-stats.mjs",
+        "docs/autoresearch.md"
+      ],
+      "acceptance": [
+        "Add docs/tools/benchmark-stats.mjs: input one or more benchmark() report JSON files; pair trials by task and repeat between a named control and treatment; report verified rates, per-pair token differences and a deterministic seeded bootstrap interval. Output \"no conclusion\" below a stated minimum number of complete pairs or when usage is missing. Reject mismatched base commits.",
+        "--self-test with fixtures including a failed trial, missing usage and too few pairs. No protected path changes, no live solver trials, no new dependencies, missing telemetry is null and never zero. Run node --test."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-27T23:06:26.944Z",
+          "reason": "Owner directed implementing the docs/architecture.md roadmap.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-claude-owner-session",
+            "harness": "Claude Code cloud",
+            "model": "Claude Sonnet",
+            "provider": "Anthropic",
+            "routing": "owner-directed session",
+            "effort": null,
+            "contribution": "roadmap decomposition",
+            "evidence_source": "docs/architecture.md roadmap; owner direction to implement it; paired pilot record",
+            "uncertainty": "token usage not exposed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-206",
+      "title": "Roadmap 7: held-out benchmark task set larger than the invoice pilot",
+      "kind": "code",
+      "priority": 5,
+      "depends_on": [],
+      "allowed_paths": [
+        "docs/tools/benchmark-tasks.mjs",
+        "docs/autoresearch.md"
+      ],
+      "acceptance": [
+        "Add docs/tools/benchmark-tasks.mjs --out EMPTY_DIR, following docs/tools/paired-context-pilot.mjs, generating at least three independent tasks in one deterministic target with enough files that finding the defect takes search, each with an oracle held outside the target, plus suite.json with alternating-order repeats. Never launches a solver.",
+        "--self-test proves for each task that the baseline fails, a reference fix passes and a cheating fix fails, and that two generations are identical. No protected path changes, no live solver trials, no new dependencies, missing telemetry is null and never zero. Run node --test."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-27T23:06:26.944Z",
+          "reason": "Owner directed implementing the docs/architecture.md roadmap.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-claude-owner-session",
+            "harness": "Claude Code cloud",
+            "model": "Claude Sonnet",
+            "provider": "Anthropic",
+            "routing": "owner-directed session",
+            "effort": null,
+            "contribution": "roadmap decomposition",
+            "evidence_source": "docs/architecture.md roadmap; owner direction to implement it; paired pilot record",
+            "uncertainty": "token usage not exposed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-207",
+      "title": "Roadmap 1: validate the three adapters against installed CLI versions",
+      "kind": "report",
+      "priority": 6,
+      "depends_on": [],
+      "allowed_paths": [
+        "docs/agent-evidence/F-207.md"
+      ],
+      "acceptance": [
+        "On the owner laptop use only --version and --help of installed claude, pi and agent (no inference, no auth changes). Compare with src/adapters.mjs commandFor and usageFrom: unsupported flags, exit/error and cancellation semantics, token and cost completeness. Record what could not be checked, and give one concrete follow-up task per real gap with sanitized fixture requirements."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-27T23:06:26.944Z",
+          "reason": "Owner directed implementing the docs/architecture.md roadmap.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-claude-owner-session",
+            "harness": "Claude Code cloud",
+            "model": "Claude Sonnet",
+            "provider": "Anthropic",
+            "routing": "owner-directed session",
+            "effort": null,
+            "contribution": "roadmap decomposition",
+            "evidence_source": "docs/architecture.md roadmap; owner direction to implement it; paired pilot record",
+            "uncertainty": "token usage not exposed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-208",
+      "title": "Roadmap 3: design independent acceptance hardening",
+      "kind": "report",
+      "priority": 7,
+      "depends_on": [],
+      "allowed_paths": [
+        "docs/agent-evidence/F-208.md"
+      ],
+      "acceptance": [
+        "Read src/kernel.mjs and .factory/project.json. Propose the smallest increments for baseline fail-to-pass checks, pinning the check image by digest, flaky-check handling and verifier integrity tests, ordered by value, each with exact files, tests and compatibility notes. Protected files need owner-directed implementation; do not change them."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-27T23:06:26.944Z",
+          "reason": "Owner directed implementing the docs/architecture.md roadmap.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-claude-owner-session",
+            "harness": "Claude Code cloud",
+            "model": "Claude Sonnet",
+            "provider": "Anthropic",
+            "routing": "owner-directed session",
+            "effort": null,
+            "contribution": "roadmap decomposition",
+            "evidence_source": "docs/architecture.md roadmap; owner direction to implement it; paired pilot record",
+            "uncertainty": "token usage not exposed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-209",
+      "title": "Roadmap 6: design cancellation recovery, leases and bounded concurrency",
+      "kind": "report",
+      "priority": 8,
+      "depends_on": [],
+      "allowed_paths": [
+        "docs/agent-evidence/F-209.md"
+      ],
+      "acceptance": [
+        "Read src/kernel.mjs, store.mjs, adapters.mjs and cli.mjs. Include the F-153 finding that a client can outlive an interrupted benchmark. Propose ordered minimal increments with exact files and tests; do not advertise any estimate as a hard cost cap. No implementation."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-27T23:06:26.944Z",
+          "reason": "Owner directed implementing the docs/architecture.md roadmap.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-claude-owner-session",
+            "harness": "Claude Code cloud",
+            "model": "Claude Sonnet",
+            "provider": "Anthropic",
+            "routing": "owner-directed session",
+            "effort": null,
+            "contribution": "roadmap decomposition",
+            "evidence_source": "docs/architecture.md roadmap; owner direction to implement it; paired pilot record",
+            "uncertainty": "token usage not exposed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-210",
+      "title": "Roadmap 2: choose the next context-index increment from evidence",
+      "kind": "report",
+      "priority": 9,
+      "depends_on": [],
+      "allowed_paths": [
+        "docs/agent-evidence/F-210.md"
+      ],
+      "acceptance": [
+        "Read docs/context.md, docs/research/2026-12-27-paired-context-pilot.md and src/context.mjs/graph.mjs. Compare Ctags, Tree-sitter and SCIP options against what exists, state the dependency cost of each, and propose one bounded increment with allowed paths, acceptance checks and how a paired trial would retire it. No implementation."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-27T23:06:26.944Z",
+          "reason": "Owner directed implementing the docs/architecture.md roadmap.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-claude-owner-session",
+            "harness": "Claude Code cloud",
+            "model": "Claude Sonnet",
+            "provider": "Anthropic",
+            "routing": "owner-directed session",
+            "effort": null,
+            "contribution": "roadmap decomposition",
+            "evidence_source": "docs/architecture.md roadmap; owner direction to implement it; paired pilot record",
+            "uncertainty": "token usage not exposed"
+          }
+        }
+      ]
     }
   ],
   "decisions": [
@@ -7556,6 +7845,22 @@
         "contribution": "Confirm F-202 attempt 2 integration complete and archive",
         "evidence_source": "promotion record 3f4d7ed8a219cbf53fe2866f381345dc7bb6af73; integrated e4aaaa81c25100c4b48e4dcb466ebaf11e8ca9da blobs match reviewed e09eeea on both allowed paths; cloud node --test 27/27 and self-test on HEAD",
         "uncertainty": "C did not rerun promotion integration commands; attempt usage remains null"
+      }
+    },
+    {
+      "date": "2026-12-27T23:06:26.944Z",
+      "decision": "Owner directed roadmap implementation: added F-203 through F-210 as ready.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "roadmap decomposition",
+        "evidence_source": "docs/architecture.md roadmap; owner direction to implement it; paired pilot record",
+        "uncertainty": "token usage not exposed"
       }
     }
   ],
