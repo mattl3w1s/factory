@@ -69871,6 +69871,119 @@
           }
         }
       ]
+    },
+    {
+      "id": "F-177",
+      "title": "Add optional zero-inference frozen self-host baseline diagnostic CLI",
+      "kind": "code",
+      "priority": 1,
+      "depends_on": [
+        "F-175",
+        "F-176"
+      ],
+      "allowed_paths": [
+        "docs/tools/self-host-baseline-preflight.mjs"
+      ],
+      "acceptance": [
+        "F-176 independently reproduced cached stock container 25/1 at frozen self-host pin; F-175 runbook is manual. Implement one optional local operator diagnostic under docs/tools only; call the existing pinned kernel verifyChecks rather than reimplementing acceptance, require explicit clean local Factory target pin, original .factory/project.json SHA256 and expected locally cached image ID, verify exact path/config/hash and known self-host baseline check shape (one baseline-tests node --test docker check, fail closed on unexpected config/checks), compare image identity before/after, reject missing/mismatched pins, unsafe inputs, dirty target, missing image or check failure. Only operate on an explicitly trusted local checkout; no runtime bridge integration, dispatch authorization, image pull/build/retag, no paid/provider/native inference, no credentials, no oracle changes. Use no shell and never surface raw output, argv, local paths or arbitrary errors; bounded fixed category, actual observed check boolean and explicit limitations (tag before/after isn't immutable attestation). No solver job or registry reservation.",
+        "Synthetic dependency-injected self-test for missing/mismatched pins, dirty target, absent/mismatched image, changed image, failed/unknown/throwing check, successful diagnostic and no raw error leakage; zero real Docker calls in self-test; isolated pinned full host node --test, independent R. Actual owner Docker validation remains separate, no changed config or authorization."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-27T08:34:40.733Z",
+          "reason": "C scopes concrete deterministic operator/observability improvement; no protected or native changes.",
+          "agent_provenance": {
+            "role": "C",
+            "harness": "ChatGPT",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "connected GitHub coordinator",
+            "effort": null,
+            "contribution": "Reconcile actual owner-laptop baseline evidence and scope ordinary preflight/usage observability",
+            "evidence_source": "Pinned main 7bbd6b05d1799e305a525d2c91930ae7fd25b0f7; F-176 report b3f2fb2e87a7242cd579503e0de3f0ba4e82d7c6 independently reviewed bb399f2bd4627fd6f2b152750c8a5db6846cdb08; F-174 exact integration 01977c14750e3e1b49f9558f42f07af1d95a8712; pinned verifyChecks, queue-summary source and usage docs; owner issue #1 lacks protected remediation approval; queue 1d38e800c41535dfba7718f64ad96fcc9d965da1",
+            "uncertainty": "C inspected source and worker evidence, did not run Docker or tests. Reproduced cached container failure confirmed on owner laptop; original trial image ID unavailable. Cloud and owner quota unknown."
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-178",
+      "title": "Prevent unsafe task identifiers and status keys from leaking through queue-summary",
+      "kind": "code",
+      "priority": 3,
+      "depends_on": [
+        "F-090",
+        "F-171"
+      ],
+      "allowed_paths": [
+        "docs/tools/queue-summary.mjs"
+      ],
+      "acceptance": [
+        "Current summarizeQueue copies arbitrary string task IDs and arbitrary status keys into output despite bounded sanitized contract; delivery uses only permissive pattern. Restrict displayed IDs to actual F- plus digits (bounded length; handle invalid IDs consistently in output and delivery), map unrecognized status to fixed unknown without arbitrary object keys, preserve task/record denominator semantics and accurately represent omission of malformed IDs without emitting raw markers. Prevent special keys such as __proto__, constructor and unexpected status strings. Inspect existing historical schema and preserve byte-identical ordinary valid F-ID output/old flags, including routing/window and usage semantics. No queue edits or policy/promotion changes.",
+        "Independent positive/negative synthetic tests with valid IDs, invalid/raw marker IDs/status keys, special object keys, oversized values and all optional flags; update synthetic fixtures to valid IDs as needed without weakening expected behavior. Bounded actual pinned queue output and preserved full node --test with real tools; independent R; no native calls."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-27T08:34:40.733Z",
+          "reason": "C scopes concrete deterministic operator/observability improvement; no protected or native changes.",
+          "agent_provenance": {
+            "role": "C",
+            "harness": "ChatGPT",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "connected GitHub coordinator",
+            "effort": null,
+            "contribution": "Reconcile actual owner-laptop baseline evidence and scope ordinary preflight/usage observability",
+            "evidence_source": "Pinned main 7bbd6b05d1799e305a525d2c91930ae7fd25b0f7; F-176 report b3f2fb2e87a7242cd579503e0de3f0ba4e82d7c6 independently reviewed bb399f2bd4627fd6f2b152750c8a5db6846cdb08; F-174 exact integration 01977c14750e3e1b49f9558f42f07af1d95a8712; pinned verifyChecks, queue-summary source and usage docs; owner issue #1 lacks protected remediation approval; queue 1d38e800c41535dfba7718f64ad96fcc9d965da1",
+            "uncertainty": "C inspected source and worker evidence, did not run Docker or tests. Reproduced cached container failure confirmed on owner laptop; original trial image ID unavailable. Cloud and owner quota unknown."
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-179",
+      "title": "Document time-windowed reported routing coverage in operator usage guide",
+      "kind": "code",
+      "priority": 8,
+      "depends_on": [
+        "F-171"
+      ],
+      "allowed_paths": [
+        "docs/usage.md"
+      ],
+      "acceptance": [
+        "Current usage guide includes window token totals but no window routing coverage. Add exact opt-in --window-reported-routing-coverage example and semantics from actual promoted F-171 script: inclusive per-role record timestamp window, excluded missing/invalid/outside counts, known/unknown canonical field coverage and reported cloud/laptop/ambiguous labels (not attestation, quota or spend). Distinguish existing all-time routing flag and preserve current token/delivery guidance; only docs/usage.md, do not touch F-170 reserved docs/queue-summary.md.",
+        "Verify CLI example against pinned actual source and bounded actual queue; full node --test, independent R. No protected/native/paid changes."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-27T08:34:40.733Z",
+          "reason": "C scopes concrete deterministic operator/observability improvement; no protected or native changes.",
+          "agent_provenance": {
+            "role": "C",
+            "harness": "ChatGPT",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "connected GitHub coordinator",
+            "effort": null,
+            "contribution": "Reconcile actual owner-laptop baseline evidence and scope ordinary preflight/usage observability",
+            "evidence_source": "Pinned main 7bbd6b05d1799e305a525d2c91930ae7fd25b0f7; F-176 report b3f2fb2e87a7242cd579503e0de3f0ba4e82d7c6 independently reviewed bb399f2bd4627fd6f2b152750c8a5db6846cdb08; F-174 exact integration 01977c14750e3e1b49f9558f42f07af1d95a8712; pinned verifyChecks, queue-summary source and usage docs; owner issue #1 lacks protected remediation approval; queue 1d38e800c41535dfba7718f64ad96fcc9d965da1",
+            "uncertainty": "C inspected source and worker evidence, did not run Docker or tests. Reproduced cached container failure confirmed on owner laptop; original trial image ID unavailable. Cloud and owner quota unknown."
+          }
+        }
+      ]
     }
   ],
   "decisions": [
@@ -72789,6 +72902,21 @@
         "contribution": "Confirm F-174 integration and complete after R promotion",
         "evidence_source": "origin/main 0e6bf18 promotion record; integration 01977c14750e3e1b49f9558f42f07af1d95a8712; candidate blob 773d0c350dd9ce8fee4e549b19e0ce94feaa3c43adf436f46043dd487789d6a9 matches main; cloud node --test 26/26; queue-audit self-test 23+63",
         "uncertainty": "Did not rerun laptop mise pin or read-only queue audit on promotion queue."
+      }
+    },
+    {
+      "date": "2026-12-27T08:34:40.733Z",
+      "decision": "Reconcile actual independently reviewed F-176 cached owner container failure; preserve F-158/F-170 blocked pending separate owner protected-oracle authorization. Stage F-177 optional zero-inference diagnostic plus F-178 summary sanitization and F-179 usage guidance. No changed oracle or new trial.",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub coordinator",
+        "effort": null,
+        "contribution": "Reconcile actual owner-laptop baseline evidence and scope ordinary preflight/usage observability",
+        "evidence_source": "Pinned main 7bbd6b05d1799e305a525d2c91930ae7fd25b0f7; F-176 report b3f2fb2e87a7242cd579503e0de3f0ba4e82d7c6 independently reviewed bb399f2bd4627fd6f2b152750c8a5db6846cdb08; F-174 exact integration 01977c14750e3e1b49f9558f42f07af1d95a8712; pinned verifyChecks, queue-summary source and usage docs; owner issue #1 lacks protected remediation approval; queue 1d38e800c41535dfba7718f64ad96fcc9d965da1",
+        "uncertainty": "C inspected source and worker evidence, did not run Docker or tests. Reproduced cached container failure confirmed on owner laptop; original trial image ID unavailable. Cloud and owner quota unknown."
       }
     }
   ]
