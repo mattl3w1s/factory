@@ -78984,14 +78984,8 @@
       "acceptance": [
         "Update stale historical operator guidance with exact F-158 attempt 3 reviewed report pin, PR #2 image and original vs patched 26/26 host/container checks reported by laptop R, 14 provider turns/25, no overage reported but charges unknown, measured previous failures and distinct stock build compatibility limitation. Note R corrections and that verified receipt is not automatic publication or promotion; cite real reviewed evidence, no private data or raw logs. No changes to checks, config, runtime or deployment. Run preserved node --test plus deterministic bridge self-test and inspect exact pinned citations; independent R."
       ],
-      "status": "promoting",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-27T20:03:35.951Z",
-        "heartbeat_at": "2026-12-27T20:03:35.951Z",
-        "base_sha": "ad6e6889b2a4b85f1e3f510eafa918a5fc55a869"
-      },
+      "status": "promoted",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -79674,8 +79668,111 @@
             "evidence_source": "origin/main ad6e6889b2a4b85f1e3f510eafa918a5fc55a869",
             "uncertainty": null
           }
+        },
+        {
+          "date": "2026-12-27T20:04:26.581Z",
+          "reason": "R-laptop-01 promoted reviewed F-196 candidate a15e2977b673a143290cf0ba16433189423a308b as f10157c3e4a802d17ef4b1e8c54e1e60ca61eea6. docs/runtime-job-bridge.md only. Not complete.",
+          "reviewed_head": "a15e2977b673a143290cf0ba16433189423a308b",
+          "integrated_sha": "f10157c3e4a802d17ef4b1e8c54e1e60ca61eea6",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "9b832925-17a6-4b6f-86a9-8b3b6bdf1ad7",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "Sonnet 5.6",
+            "provider": "Anthropic",
+            "model_version": "claude-sonnet-5-6",
+            "routing": "native Claude Code on owner laptop",
+            "effort": null,
+            "contribution": "F-196 documentation promotion",
+            "evidence_source": "candidate a15e2977b673a143290cf0ba16433189423a308b; integration f10157c3e4a802d17ef4b1e8c54e1e60ca61eea6",
+            "uncertainty": "Billing and token counters not observed. Implementer and reviewer used the same model family in separate sessions."
+          }
         }
-      ]
+      ],
+      "promotion": {
+        "promoted_at": "2026-12-27T20:04:26.581Z",
+        "worker_id": "R-laptop-01",
+        "role": "R",
+        "claim": {
+          "role": "R",
+          "worker_id": "R-laptop-01",
+          "claimed_at": "2026-12-27T20:03:35.951Z",
+          "heartbeat_at": "2026-12-27T20:04:26.581Z",
+          "base_sha": "ad6e6889b2a4b85f1e3f510eafa918a5fc55a869"
+        },
+        "reviewed_head": "a15e2977b673a143290cf0ba16433189423a308b",
+        "reviewed_base": "4a10d8dd50a97ba1c757c2e017f730862df38dd7",
+        "integration_base": "0da1082d1074be0259873b3538a41e7edda3ce4a",
+        "integrated_sha": "f10157c3e4a802d17ef4b1e8c54e1e60ca61eea6",
+        "paths": [
+          "docs/runtime-job-bridge.md"
+        ],
+        "commands": [
+          {
+            "command": "cherry-pick 5ca3332 3f67ce3 a15e297 onto fresh main 0da1082 in a detached worktree; git diff --name-only and --check",
+            "expected": "allowed path only, reviewed blob identical",
+            "observed": "docs/runtime-job-bridge.md only; clean; blob b6a41371 matches candidate head"
+          },
+          {
+            "command": "mise exec -- node --test (node 24.11.0, host) on baseline main 2afbe27 and on integration f10157c",
+            "expected": "26/26",
+            "observed": "26 pass, 0 fail, 0 skipped on each"
+          },
+          {
+            "command": "runtime-job-bridge --self-test; runtime-bridge-smoke; self-host-baseline-preflight --self-test on baseline 2afbe27 and integration f10157c",
+            "expected": "pass",
+            "observed": "passed 5; 15 checks passed; 31 cases passed on each"
+          },
+          {
+            "command": "HTTP HEAD on GitHub links in the integrated doc; ancestry of cited commits (integration on 2afbe27, identical doc blob)",
+            "expected": "200; pins on main",
+            "observed": "11 of 11 returned 200; 26fdae5, 881813a, 8987186, 6d8f31e, 4da09426 on main; e6736e04 present"
+          },
+          {
+            "command": "git push origin HEAD:main (non-force)",
+            "expected": "fast-forward",
+            "observed": "0da1082..f10157c"
+          }
+        ],
+        "missing_checks": [
+          "verify.Dockerfile not built; no Factory run, inference or container check (documentation task)"
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "actual_charges": null,
+          "subscription_coverage": null,
+          "explanation": "Session counters and quota not exposed to the worker."
+        },
+        "elapsed_ms": 50630,
+        "retries": 1,
+        "retry_note": "Main advanced by a queue-only claim (0da1082) before the first push; rebuilt on fresh main and reran checks.",
+        "interventions": 0,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-01",
+          "session_id": "9b832925-17a6-4b6f-86a9-8b3b6bdf1ad7",
+          "harness": "Claude Code",
+          "harness_version": "2.1.358",
+          "model": "Sonnet 5.6",
+          "provider": "Anthropic",
+          "model_version": "claude-sonnet-5-6",
+          "routing": "native Claude Code on owner laptop",
+          "effort": null,
+          "contribution": "F-196 documentation promotion",
+          "evidence_source": "candidate a15e2977b673a143290cf0ba16433189423a308b; integration f10157c3e4a802d17ef4b1e8c54e1e60ca61eea6",
+          "uncertainty": "Billing and token counters not observed. Implementer and reviewer used the same model family in separate sessions."
+        },
+        "limitations": [
+          "Not complete; C must verify integration before complete.",
+          "Documentation only."
+        ]
+      }
     },
     {
       "id": "F-197",
@@ -83762,5 +83859,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-27T20:03:43.000Z"
+  "updated_at": "2026-12-27T20:04:26.581Z"
 }
