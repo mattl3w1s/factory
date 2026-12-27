@@ -59316,7 +59316,7 @@
       "allowed_paths": [
         "docs/agent-evidence/F-153.md"
       ],
-      "status": "reviewing",
+      "status": "reviewed",
       "attempts": [
         {
           "attempt": 1,
@@ -59408,14 +59408,124 @@
           }
         }
       ],
-      "reviews": [],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-27T19:53:22.016Z",
-        "heartbeat_at": "2026-12-27T19:53:22.016Z",
-        "base_sha": "4a10d8dd50a97ba1c757c2e017f730862df38dd7"
-      },
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-27T19:55:03.808Z",
+          "worker_id": "R-laptop-01",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "claimed_at": "2026-12-27T19:53:22.016Z",
+            "heartbeat_at": "2026-12-27T19:55:03.808Z",
+            "base_sha": "4a10d8dd50a97ba1c757c2e017f730862df38dd7"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "claude/f-153-sonnet-dispatch-contract-laptop01",
+            "base_sha": "2b0d5cfb0da32227d053e63027f7bb90b9ce34bf",
+            "head_sha": "ae977196501cce58d287225c2084101a698c9f8e",
+            "changed_paths": [
+              "docs/agent-evidence/F-153.md"
+            ]
+          },
+          "summary": "Approve the report-only candidate. Scope is the one allowed path, the pins and image ID reproduce, the launch refusal, continue-after-failure and child-survives-interrupt behaviors reproduce, and the acceptance items are covered. Its recommendation not to dispatch until a reviewed sequential driver exists is supported. This approval authorizes no trial, native trust or promotion; keep off main. Three minor non-blocking notes.",
+          "findings": [
+            {
+              "severity": "low",
+              "blocking": false,
+              "detail": "Section 3 says usage is usually absent when the solver exits nonzero or times out. Source shows usage events are stored as they arrive (src/store.mjs), before kernel.mjs throws on a nonzero exit, so a client that emits a result event and then exits nonzero would keep usage. Neither case was observed with a real client. A driver should retain whatever usage was recorded."
+            },
+            {
+              "severity": "low",
+              "blocking": false,
+              "detail": "\"--launch always fails with launch_not_authorized\": it always fails, but earlier checks can give another code (FACTORY_TRUST_NATIVE=1 gives native_trust_refused)."
+            },
+            {
+              "severity": "low",
+              "blocking": false,
+              "detail": "\"No retries\" covers extra trials; the section 3 limits table does not say that request-level retries inside the native client are not controlled by the runner."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status and --check 2b0d5cf ae97719; candidate parent",
+              "expected": "one added allowed path, clean",
+              "observed": "A docs/agent-evidence/F-153.md only; clean; parent is the claim base"
+            },
+            {
+              "command": "node 24.11.0 node --test on base, candidate and candidate cherry-picked onto main 75723b0",
+              "expected": "26/26",
+              "observed": "26 pass, 0 fail, 0 skipped on each"
+            },
+            {
+              "command": "claude-subscription.mjs, paired-context-pilot, -report and paired-pilot-sequence --self-test on the integration tree",
+              "expected": "pass",
+              "observed": "12, 8 (Docker oracle run), all, 25 passed; report self-test count not captured"
+            },
+            {
+              "command": "regenerate pilot at base; launcher dry run with five pins",
+              "expected": "report pins and image ID",
+              "observed": "target, config, suite, manifest 8f2e86a3 and image aa66f8f7 (linux/arm64) match; route shim; ok true; dispatchAuthorized false; no inference"
+            },
+            {
+              "command": "launcher with --launch; with --launch and native trust; with FACTORY_CLAUDE_BIN; with wrong factory pin",
+              "expected": "refusals",
+              "observed": "launch_not_authorized, native_trust_refused, unexpected_override, factory_pin_mismatch; all exit 1"
+            },
+            {
+              "command": "benchmark() with stub kernel whose first run fails",
+              "expected": "second still submitted",
+              "observed": "submitted minimal then focused"
+            },
+            {
+              "command": "synthetic runProcess -> sh -> node spawnSync -> sleep, SIGINT to parent group",
+              "expected": "client survives",
+              "observed": "client alive after parent exit; killed by probe"
+            },
+            {
+              "command": "source read of launcher, wrapper, benchmark, kernel, adapters, CLI, generator, sequence helper; queue records for F-151 and F-152",
+              "expected": "matches report",
+              "observed": "matches apart from findings; wrapper mode 100644 blob 9f83d7bc; cb6dff94 on main; F-152 image ID matches"
+            }
+          ],
+          "missing_checks": [
+            "Launcher self-test not run: it sets native trust, which this task excludes.",
+            "No real trial, Claude Code interrupt test, turn-cap or timeout usage observation, or image pull.",
+            "Effects of user-level client settings, hooks and MCP servers not measured."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Reviewer session counters and quota not exposed to the worker."
+          },
+          "elapsed_ms": 101792,
+          "retries": 2,
+          "retry_note": "One claim push and one review push rejected as non-fast-forward; each rebuilt on fresh main.",
+          "interventions": 0,
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "90f58684-77df-448b-8f73-9c90ad81767b",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "Sonnet 5.6",
+            "provider": "Anthropic",
+            "model_version": "claude-sonnet-5-6",
+            "routing": "native Claude Code on owner laptop",
+            "effort": null,
+            "contribution": "Independent exact F-153 attempt 1 report review",
+            "evidence_source": "candidate ae977196501cce58d287225c2084101a698c9f8e (base 2b0d5cfb0da32227d053e63027f7bb90b9ce34bf); integration check by cherry-pick onto 75723b072abb49fb3edc7a44e73f727bb835f74d",
+            "uncertainty": "Routing as observed by harness; billing not observed. Implementer used the same model family in a separate session."
+          }
+        }
+      ],
+      "claim": null,
       "history": [
         {
           "date": "2026-12-25T16:29:35Z",
@@ -59542,6 +59652,25 @@
             "contribution": "F-153 review claim only",
             "evidence_source": "origin/main 4a10d8dd50a97ba1c757c2e017f730862df38dd7",
             "uncertainty": null
+          }
+        },
+        {
+          "date": "2026-12-27T19:55:03.808Z",
+          "reason": "R approves F-153 attempt 1 report candidate ae977196501cce58d287225c2084101a698c9f8e; claim cleared; no launch or promotion.",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "90f58684-77df-448b-8f73-9c90ad81767b",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "Sonnet 5.6",
+            "provider": "Anthropic",
+            "model_version": "claude-sonnet-5-6",
+            "routing": "native Claude Code on owner laptop",
+            "effort": null,
+            "contribution": "Independent exact F-153 attempt 1 report review",
+            "evidence_source": "candidate ae977196501cce58d287225c2084101a698c9f8e (base 2b0d5cfb0da32227d053e63027f7bb90b9ce34bf); integration check by cherry-pick onto 75723b072abb49fb3edc7a44e73f727bb835f74d",
+            "uncertainty": "Routing as observed by harness; billing not observed. Implementer used the same model family in a separate session."
           }
         }
       ]
@@ -82901,5 +83030,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-27T19:53:22.016Z"
+  "updated_at": "2026-12-27T19:55:03.808Z"
 }
