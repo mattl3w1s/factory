@@ -67901,14 +67901,8 @@
       "acceptance": [
         "Document the independently promoted --reported-routing-coverage flag, exact CLI example and all-time scope even if as-of/since supplied; distinguish reported cloud, explicitly reported owner laptop and unknown/ambiguous (complete known label allowlist, novel qualifiers unknown); per-role record and per-field known/unknown canonical token snapshot counts, including measured zero, aliases excluded. No raw route output, host attestation, consumption/quota/billing claims or actual native route implied. Preserve existing delivery and window token metric semantics, no other file. Verify example against current pinned code and actual local sanitized queue with bounded output; full node --test and independent R review. No native/paid calls."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-27T18:34:30.000Z",
-        "heartbeat_at": "2026-12-27T18:34:30.000Z",
-        "base_sha": "371c7402b1863fe69f19684bfd8b8364f7de37ae"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -67988,7 +67982,100 @@
           }
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-27T18:35:48.000Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-27T18:34:30.000Z",
+            "heartbeat_at": "2026-12-27T18:35:48.000Z",
+            "base_sha": "371c7402b1863fe69f19684bfd8b8364f7de37ae"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "claude/f-170-queue-summary-routing-8ed0",
+            "base_sha": "61ee5ed7014171380526bfc1135db013ac7f29bf",
+            "head_sha": "73cd3a56ccb0b8bea88bca0a9aac4aa9f201dd00",
+            "changed_paths": [
+              "docs/queue-summary.md"
+            ]
+          },
+          "summary": "Independent review approves F-170 attempt 1. Verified-patch digest 993b4a050f7ab7cb65381858129686a6d7368ec3c301340de9c6ad0c89ebba2f; sole diff docs/queue-summary.md. Documents --reported-routing-coverage: exact CLI example, all-time scope despite optional window flags, cloud/owner-laptop/unknown buckets, per-field known/unknown token snapshots without sums or raw routing, limits on host/quota inference. node --test 26/26; queue-summary --self-test pass; live example bounded on pinned queue; default token-totals output unchanged. Attempt usage remains null with no-new-inference explanation. Not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Docs reference tool allowlists without enumerating every CLOUD_LABELS/LAPTOP_LABELS entry; acceptance satisfied by complete-entry matching rule and unknown novel qualifiers, consistent with F-167 promoted implementation."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "F-158 R approval of the same patch digest does not substitute; this review re-ran scope, digest, tests, and documentation checks on the F-170 submission."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-only 61ee5ed..73cd3a5; git diff | shasum -a 256",
+              "expected": "sole docs/queue-summary.md; digest 993b4a05…",
+              "observed": "one path; digest match"
+            },
+            {
+              "command": "mise exec -- node --test on detached 73cd3a5",
+              "expected": "26/26",
+              "observed": "26 pass, 0 fail"
+            },
+            {
+              "command": "node docs/tools/queue-summary.mjs --self-test on candidate tree",
+              "expected": "pass incl reported routing coverage",
+              "observed": "all self-test suites passed"
+            },
+            {
+              "command": "node docs/tools/queue-summary.mjs --queue coordination/queue.json --reported-routing-coverage [with and without --since/--as-of]",
+              "expected": "bounded JSON; routing coverage all-time invariant",
+              "observed": "reported_routing_coverage present; identical with window flags"
+            },
+            {
+              "command": "SHA-256 compare --token-totals on live queue: main tool vs candidate tree",
+              "expected": "byte-identical default metrics",
+              "observed": "matching digest 5d0501d3…"
+            }
+          ],
+          "missing_evidence": [
+            "Did not re-hash private F-158 bundle bytes.",
+            "5000-task synthetic bound exercised via tool self-test only, not a separate live run."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Deterministic review only; no Factory inference or paid/native calls."
+          },
+          "elapsed_ms": 420000,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Cloud Agent",
+            "model": "Grok",
+            "provider": "Cursor",
+            "model_version": "grok-4.7",
+            "routing": "cursor-cloud",
+            "contribution": "F-170 attempt 1 independent documentation review",
+            "evidence_source": "candidate 73cd3a56ccb0b8bea88bca0a9aac4aa9f201dd00; origin/main tool blob d2e33d761a4bbb50381f9acf30f598958be7c3a7",
+            "uncertainty": "Reviewer session token counters not exposed; usage null not zero."
+          },
+          "limitations": [
+            "Not promoted.",
+            "C must authorize promotion separately."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-27T02:37:49.393Z",
@@ -68112,6 +68199,24 @@
             "routing": "cursor-cloud",
             "contribution": "F-170 review claim only",
             "evidence_source": "origin/main 371c7402b1863fe69f19684bfd8b8364f7de37ae",
+            "uncertainty": null
+          }
+        },
+        {
+          "date": "2026-12-27T18:35:48.000Z",
+          "reason": "Independent review approves F-170 attempt 1 candidate 73cd3a56ccb0b8bea88bca0a9aac4aa9f201dd00. Verified-patch documentation only; not promoted.",
+          "reviewed_head": "73cd3a56ccb0b8bea88bca0a9aac4aa9f201dd00",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Cloud Agent",
+            "model": "Grok",
+            "provider": "Cursor",
+            "model_version": "grok-4.7",
+            "routing": "cursor-cloud",
+            "contribution": "F-170 independent review handoff",
+            "evidence_source": "origin/main 0292cfd2feeee3fd78f9ea0513832505ae1d4306",
             "uncertainty": null
           }
         }
@@ -80982,5 +81087,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-27T18:35:28.184Z"
+  "updated_at": "2026-12-27T18:35:48.000Z"
 }
