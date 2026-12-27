@@ -152,6 +152,32 @@ async function showView(v){
   const body=await r.text();if(selected===id&&view===v)text('artifact',r.ok?body:'Artifact not yet available. Select this tab again after the run finishes.');
 }
 async function select(id){selected=id;cursor=0;events=[];caughtUp=false;rawOpen=false;$('events').replaceChildren();renderRuns();renderSummary();await showView('events');await refreshEvents();}
+let queueShown='';
+function queueItem(title,state,lines){
+  const item=document.createElement('div');item.className='task';
+  const head=document.createElement('strong');head.textContent=title;
+  const status=document.createElement('small');status.className='state '+state;status.textContent=state.replaceAll('_',' ').toUpperCase();
+  item.append(status,head);
+  for(const line of lines.filter(Boolean)){const p=document.createElement('p');p.textContent=line;item.append(p);}
+  return item;
+}
+const when=value=>value?new Date(value).toLocaleString():'';
+async function refreshQueue(){
+  const response=await fetch('/api/queue');
+  if(response.status===404){$('queue').hidden=true;return;}
+  $('queue').hidden=false;
+  if(!response.ok){text('queue-meta','Could not load the queue.');return;}
+  const q=await response.json();
+  const counts=Object.entries(q.counts).map(([k,v])=>v+' '+k.replaceAll('_',' ')).join(' · ');
+  text('queue-meta',counts+' · at '+q.commit.slice(0,7)+(q.stale?' · could not reach the remote, may be out of date':''));
+  if(q.commit===queueShown)return;
+  queueShown=q.commit;
+  const active=q.open.filter(t=>t.status!=='blocked'),blocked=q.open.filter(t=>t.status==='blocked');
+  const items=[...active,...blocked].map(t=>queueItem(t.id+' · '+t.title,t.status,[t.worker&&t.worker+' since '+when(t.since),t.review&&'Latest review: '+t.review,t.note]));
+  if(!active.length){const p=document.createElement('p');p.textContent='Nothing ready or in progress.';items.unshift(p);}
+  $('queue-open').replaceChildren(...items);
+  $('queue-recent').replaceChildren(...q.recent.map(t=>queueItem(t.id+' · '+t.title,'complete',[[t.commit&&'commit '+t.commit.slice(0,7),when(t.completed)].filter(Boolean).join(' · ')])));
+}
 async function refresh(){
   if(loading)return;loading=true;
   try{
@@ -178,6 +204,7 @@ async function init(){
     for(const opt of $('adapter').options)opt.disabled=opt.value==='mock'?!project.demo:!project.native;
     $('adapter').value=project.native?'claude':'mock';
     if(project.demo)$('prompt').value='Change answer.txt to contain 42 followed by a newline.';
+    refreshQueue().catch(()=>{});setInterval(()=>refreshQueue().catch(()=>{}),30000);
     await refresh();setInterval(refresh,1500);
   }catch(e){text('notice',e.message);loadFailed();}
 }
