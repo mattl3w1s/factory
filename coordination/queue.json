@@ -4614,15 +4614,109 @@
       "acceptance": [
         "Read src/kernel.mjs, store.mjs, adapters.mjs and cli.mjs. Include the F-153 finding that a client can outlive an interrupted benchmark. Propose ordered minimal increments with exact files and tests; do not advertise any estimate as a hard cost cap. No implementation."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-01",
-        "claimed_at": "2026-12-27T23:24:59.632Z",
-        "heartbeat_at": "2026-12-27T23:24:59.632Z",
-        "base_sha": "b271fd3947168d20b8bf7f1f0d59c026eeb7e6a1"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-27T23:27:12.374Z",
+          "worker_id": "I-laptop-01",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "claimed_at": "2026-12-27T23:24:59.632Z",
+            "heartbeat_at": "2026-12-27T23:27:12.374Z",
+            "base_sha": "b271fd3947168d20b8bf7f1f0d59c026eeb7e6a1"
+          },
+          "candidate": {
+            "branch": "claude/f-209-recovery-leases-design-laptop01",
+            "base_sha": "b271fd3947168d20b8bf7f1f0d59c026eeb7e6a1",
+            "head_sha": "4af5ee2f09d9891e90792cdd563e0606a8b82025",
+            "changed_paths": [
+              "docs/agent-evidence/F-209.md"
+            ]
+          },
+          "summary": "Design report with six ordered increments: signal cancellation, complete process-group kill, guarded status changes, run leases, leftover recovery, opt-in bounded concurrency. Reproduced with a fake client: an interrupted CLI run leaves client and check container running with status running; a failed second serve marks a live run interrupted. All increments touch protected paths and need the human-reviewed external-oracle workflow.",
+          "commands": [
+            {
+              "command": "node src/cli.mjs run with a fake shell client, then SIGINT, SIGTERM, SIGHUP, SIGKILL to the CLI process group",
+              "expected": "record client survival and run state",
+              "observed": "all four: client alive after 3s (2s timeout), status running, candidate/ left"
+            },
+            {
+              "command": "same CLI with a docker check (sleep 45, 5s timeout), SIGINT during the check",
+              "expected": "record container survival",
+              "observed": "container still running 8s later; removed by probe"
+            },
+            {
+              "command": "serve on a busy port against the data dir of a live run",
+              "expected": "record effect on the live run",
+              "observed": "EADDRINUSE after marking run interrupted; later overwritten with failed"
+            },
+            {
+              "command": "runProcess timeout with a SIGTERM-ignoring group member holding no pipe",
+              "expected": "record survival",
+              "observed": "rejected Timeout; member alive 2.5s later"
+            },
+            {
+              "command": "mise exec -- node --test (candidate content, node 24.11.0)",
+              "expected": "all pass",
+              "observed": "28 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "node --test on candidate content in factory-verify:node24.11.0-age1.2.1, no network, read-only",
+              "expected": "all pass",
+              "observed": "28 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "git diff --cached --check; git diff --name-only base head",
+              "expected": "clean, allowed path only",
+              "observed": "clean; docs/agent-evidence/F-209.md"
+            }
+          ],
+          "missing_evidence": [
+            "No increment implemented",
+            "Real Claude, Pi and Cursor clients not interrupted",
+            "Linux not checked",
+            "Signal during git or indexing, repeated-signal path and concurrent database writes not probed",
+            "Probe scripts not published"
+          ],
+          "limitations": [
+            "Proposed design only; protected paths need the human-reviewed external-oracle workflow",
+            "No estimate is a token, quota or cost cap",
+            "No follow-up tasks added to the queue"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Session counters and quota not exposed to the worker."
+          },
+          "elapsed_ms": 132742,
+          "retries": 0,
+          "interventions": 0,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "a14ac569-50df-4dca-9a2a-45c9574a8f24",
+            "harness": "Claude Code (Claude Agent SDK)",
+            "harness_version": "2.1.358",
+            "model": "Sonnet 5.6",
+            "provider": "Anthropic",
+            "model_version": "claude-sonnet-5-6",
+            "routing": "native Claude Code on owner laptop",
+            "effort": null,
+            "contribution": "F-209 report",
+            "evidence_source": "candidate 4af5ee2f09d9891e90792cdd563e0606a8b82025",
+            "uncertainty": "Billing, token counters and effort setting not verified. harness_version is from claude --version on the host and may differ from the running session. elapsed_ms covers claim to submission only."
+          }
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -8630,5 +8724,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-27T23:24:59.632Z"
+  "updated_at": "2026-12-27T23:27:12.374Z"
 }
