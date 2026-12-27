@@ -67901,15 +67901,87 @@
       "acceptance": [
         "Document the independently promoted --reported-routing-coverage flag, exact CLI example and all-time scope even if as-of/since supplied; distinguish reported cloud, explicitly reported owner laptop and unknown/ambiguous (complete known label allowlist, novel qualifiers unknown); per-role record and per-field known/unknown canonical token snapshot counts, including measured zero, aliases excluded. No raw route output, host attestation, consumption/quota/billing claims or actual native route implied. Preserve existing delivery and window token metric semantics, no other file. Verify example against current pinned code and actual local sanitized queue with bounded output; full node --test and independent R review. No native/paid calls."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-27T18:32:01Z",
-        "heartbeat_at": "2026-12-27T18:32:01Z",
-        "base_sha": "9f32b483aef3f305a00c1422bef349f5a1f0ed3e"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-27T18:32:22Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-27T18:32:01Z",
+            "heartbeat_at": "2026-12-27T18:32:01Z",
+            "base_sha": "9f32b483aef3f305a00c1422bef349f5a1f0ed3e"
+          },
+          "candidate": {
+            "branch": "claude/f-170-queue-summary-routing-8ed0",
+            "base_sha": "61ee5ed7014171380526bfc1135db013ac7f29bf",
+            "head_sha": "73cd3a56ccb0b8bea88bca0a9aac4aa9f201dd00",
+            "changed_paths": [
+              "docs/queue-summary.md"
+            ]
+          },
+          "summary": "Applied verified F-158 trial03 patch digest 993b4a050f7ab7cb65381858129686a6d7368ec3c301340de9c6ad0c89ebba2f (job f158f170trial03) with no new inference. Documents --reported-routing-coverage per F-167/F-181 semantics.",
+          "commands": [
+            {
+              "command": "sha256 candidate.patch bytes",
+              "expected": "993b4a050f7ab7cb65381858129686a6d7368ec3c301340de9c6ad0c89ebba2f",
+              "observed": "match"
+            },
+            {
+              "command": "git apply --check verified patch at claim base",
+              "expected": "clean apply",
+              "observed": "applied docs/queue-summary.md only"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "26/26",
+              "observed": "26 pass"
+            },
+            {
+              "command": "node docs/tools/queue-summary.mjs --self-test",
+              "expected": "pass",
+              "observed": "pass incl completion evidence"
+            },
+            {
+              "command": "node docs/tools/queue-summary.mjs --queue coordination/queue.json --reported-routing-coverage",
+              "expected": "bounded JSON",
+              "observed": "reported_routing_coverage present"
+            }
+          ],
+          "missing_evidence": [
+            "Independent R review",
+            "Not promoted"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "No new Factory/Claude inference; patch bytes from F-158 attempt 3 verified run a70fcb33-335b-4ef4-8d98-2e72c37253a5."
+          },
+          "elapsed_ms": 300000,
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "model": "Grok 4.7",
+            "provider": "Cursor",
+            "model_version": "cursor-grok-4.6",
+            "routing": "cursor-native-laptop",
+            "contribution": "F-170 verified-patch submission",
+            "evidence_source": "claim 61ee5ed7014171380526bfc1135db013ac7f29bf; candidate 73cd3a56ccb0b8bea88bca0a9aac4aa9f201dd00; digest 993b4a05…; job:local:f158f170trial03-private-bundle",
+            "uncertainty": null
+          }
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -67982,6 +68054,23 @@
             "routing": "cursor-native-laptop",
             "contribution": "F-170 claim verified patch",
             "evidence_source": "origin/main 9f32b483aef3f305a00c1422bef349f5a1f0ed3e; c-complete-f158-release-f170.md",
+            "uncertainty": null
+          }
+        },
+        {
+          "date": "2026-12-27T18:32:22Z",
+          "reason": "Submit F-170 attempt 1 verified-patch candidate; no new inference.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "model": "Grok 4.7",
+            "provider": "Cursor",
+            "model_version": "cursor-grok-4.6",
+            "routing": "cursor-native-laptop",
+            "contribution": "F-170 verified-patch submission",
+            "evidence_source": "claim 61ee5ed7014171380526bfc1135db013ac7f29bf; candidate 73cd3a56ccb0b8bea88bca0a9aac4aa9f201dd00; digest 993b4a05…; job:local:f158f170trial03-private-bundle",
             "uncertainty": null
           }
         }
