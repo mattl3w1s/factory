@@ -74196,7 +74196,7 @@
         "Implement only a new optional structured terminal event parser for integrated_to_complete, based on F-186: history row terminal_evidence {schema:1, actor_role:'C', event:'task_complete', verification_outcome:'passed', pins:{code_integrated_sha,report_reviewed_head_sha}}; exactly kind-appropriate pin, 40 lowercase hex, explicit C provenance role, complete status, strict UTC start and completion, latest review verdict approve role R with exact latest attempt head and distinct worker IDs, nonempty review check evidence; code additionally promotion role R, distinct from I, matching reviewed_head and integrated_sha + nonempty promotion check evidence; report must not have promotion. This checks recorded metadata consistency, not actual execution. If any terminal_evidence field present, use latest such history row by array order, invalid/conflicting/latest negative or malformed stays unknown, never fall back to legacy or older positive. For absent structured field preserve valid legacy Accept/Complete behavior except strict calendar validation for start/end. No guessing from C free text, no new regex matching; reason text is not authorization. Do not migrate existing queue, change other output semantics, alter protected files or rejected F-182 candidates.",
         "Independent fixtures for all five F-182 failures (no structured evidence), valid structured code/report, failed or pending outcome, contradictory structured rows, malformed calendar, invalid actor/pins/role/worker, missing check evidence, wrong latest review, as-of/window boundaries, legacy valid. Pinned actual queue comparator must quantify changes (valid prior values unchanged, no invented recovery), non-delivery and other metrics preserved; original node --test and all existing self-tests. Explicitly distinguish recorded outcomes from proof and usage."
       ],
-      "status": "promoted",
+      "status": "complete",
       "claim": null,
       "attempts": [
         {
@@ -74494,6 +74494,32 @@
             "contribution": "Fresh integration verification and non-force promotion of exact independently reviewed ordinary queue-summary metadata",
             "evidence_source": "Exact main parent 8b56b0bfadf7ad4082c93b0826fc42fc370038fd, reviewed fa4ddac7ed72071d0b68b61f71b9253b7df46a27, integrated 68b5fe6e23411c1161a761779af600aaafee2389, tested tree 0f49da4429dc1ab20aef774e69363c2811c09d0b sole reviewed blob 3843b7105e971ef378c2e1cc3931f5c68cd04536",
             "uncertainty": "No owner-laptop/native/Docker evidence, actual cloud usage unknown; C independently confirms integration before completion."
+          }
+        },
+        {
+          "date": "2026-12-27T13:48:55.411Z",
+          "reason": "C confirmed exact F-187 independent R integration on main with matching reviewed scope and successful fresh independent checks. Complete. Structured terminal record only; no backfill of historical records.",
+          "reviewed_head": "fa4ddac7ed72071d0b68b61f71b9253b7df46a27",
+          "integrated_sha": "68b5fe6e23411c1161a761779af600aaafee2389",
+          "terminal_evidence": {
+            "schema": 1,
+            "actor_role": "C",
+            "event": "task_complete",
+            "verification_outcome": "passed",
+            "pins": {
+              "code_integrated_sha": "68b5fe6e23411c1161a761779af600aaafee2389"
+            }
+          },
+          "agent_provenance": {
+            "role": "C",
+            "harness": "ChatGPT",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "connected GitHub coordinator",
+            "effort": null,
+            "contribution": "Confirm exact F-187 integration with new structured terminal evidence; release F-189",
+            "evidence_source": "Pinned main 723ba007a2748969417274c58dab7339aa635839; 68b5fe6e23411c1161a761779af600aaafee2389 ancestor and exact tested tree 0f49da4429dc1ab20aef774e69363c2811c09d0b, sole matching reviewed blob 3843b7105e971ef378c2e1cc3931f5c68cd04536; R 26/26 + 9 groups + 61 independent cases incl all five prior failure forms; both pinned and fresh integration comparator preserved",
+            "uncertainty": "C independently checked exact commit ancestry, scope and R evidence, not executed tests; usage and owner-host unknown."
           }
         }
       ],
@@ -74960,7 +74986,7 @@
       "acceptance": [
         "Describe exact promoted optional structured terminal event schema and validation/legacy precedence, strict time and missing/check evidence limitations. State that structured metadata is not independent proof, legacy is historical prefix coverage, no historical backfill, unknown not zero or quota. Verify actual source and deterministic pinned fixtures and baseline; no runtime or reserved F-170 guide edits."
       ],
-      "status": "blocked",
+      "status": "ready",
       "claim": null,
       "attempts": [],
       "reviews": [],
@@ -74978,6 +75004,21 @@
             "contribution": "Reconcile exact F-185 integration and reviewed F-186 diagnosis; stage bounded deterministic evidence improvements",
             "evidence_source": "Pinned main 82aef32fe55356eacb408fc907e0838a72424456; F-185 integrated ancestor 51163b8fb4e31e2c2cbdb7f3239b8ba0d64e9315 matches candidate 2dd940891b07351de9719a5fed14cd6368fb96e3 blob 2335865b06e8ff9f94ce0f16e775b667017e6507; F-186 independently reviewed report 0c7c1196a2bc22d541e8cad21e54dc35a153e610 sole evidence blob e49e70e0d469d24a895a38166176e2cd4c866ae9. Current summary legacy completion reason parser and audit only integrated SHA; 115 completed code records at pin all have matching promotion reviewed head/R role/worker.",
             "uncertainty": "C inspected remote diffs, ancestry, actual queue metadata and report; no C test execution; actual usage and host unknown."
+          }
+        },
+        {
+          "date": "2026-12-27T13:48:55.411Z",
+          "reason": "F-187 independently verified integrated commit confirmed; release operator guide for exact structured event/legacy handling.",
+          "agent_provenance": {
+            "role": "C",
+            "harness": "ChatGPT",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "connected GitHub coordinator",
+            "effort": null,
+            "contribution": "Confirm exact F-187 integration with new structured terminal evidence; release F-189",
+            "evidence_source": "Pinned main 723ba007a2748969417274c58dab7339aa635839; 68b5fe6e23411c1161a761779af600aaafee2389 ancestor and exact tested tree 0f49da4429dc1ab20aef774e69363c2811c09d0b, sole matching reviewed blob 3843b7105e971ef378c2e1cc3931f5c68cd04536; R 26/26 + 9 groups + 61 independent cases incl all five prior failure forms; both pinned and fresh integration comparator preserved",
+            "uncertainty": "C independently checked exact commit ancestry, scope and R evidence, not executed tests; usage and owner-host unknown."
           }
         }
       ]
