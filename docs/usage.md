@@ -42,6 +42,26 @@ Files: ~/.local/share/factory/factory.sqlite; runs/<uuid>/candidate.patch; runs/
 
 The dashboard is intentionally local-only. Do not expose it through a reverse proxy or port forwarding. It has a loopback host check and per-session POST token, not multi-user authentication.
 
+## Run efficiency report
+
+`docs/tools/run-efficiency.mjs` reads the Store SQLite database in a data directory read-only and prints JSON. It makes no model calls.
+
+```sh
+node docs/tools/run-efficiency.mjs --data ~/.local/share/factory
+node docs/tools/run-efficiency.mjs --data ~/.local/share/factory --run RUN_ID
+node docs/tools/run-efficiency.mjs --self-test
+```
+
+Each run shows status, adapter, context, turns, tool calls by tool name, distinct files read, the four token counts and cache-read share, `cache_read / (input + cache_read + cache_write)`. It does not print prompts, tool input or output, file paths or file contents.
+
+- `null` means not reported or not observable, never zero.
+- `distinct_files_read_by_read_tool` counts only the provider's read tool, excluding calls reported as errors. Files read through shell commands or search tools are not observable.
+- `event_stream_complete: false` means no terminal provider event was stored (for example after a timeout), so tool and file counts are lower bounds.
+- `tokens_complete: false` means the token counts may be partial. Pi counts are summed per message.
+- Turns are Claude's reported `num_turns` or the number of Pi `turn_end` events. These are not necessarily comparable. Cursor turns and cache-read share are `null`.
+
+Pi and Cursor parsing has been tested with synthetic events only.
+
 ## Context profiles
 
 Minimal leaves context discovery to the native solver. Graph hints supplies matching paths. Focused working set supplies a bounded deterministic list of matching files and immediate import neighbors, with the instruction to start there and expand freely as needed. All are optional productivity strategies; none restricts actual native CLI reads. The focus selection is persisted in the activity stream as context.focus. For CLI runs use --context focused. See [context and focus](context.md).
