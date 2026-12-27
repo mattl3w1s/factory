@@ -3644,14 +3644,8 @@
         "Per completed F-197 mapping, add docs/tools/runtime-usage-queue.mjs that reads a bounded local Factory cli-result.json (or parsed object in self-test) and outputs a queue-attempt usage object: canonical input_tokens, output_tokens, cache_read_tokens, cache_write_tokens, reported_cost; subscription_coverage and actual_charges remain null unless authoritatively present (default null); include F-029 completeness label and short explanation string. Reject or omit prompts, absolute paths, patch bodies, credentials and any field outside the allowlist. Fail closed on oversize input, malformed JSON, negative or non-integer token fields.",
         "Deterministic --self-test including F-158 trial03 numbers (14/3707/300823/50467/0.2690483 → partial). Add a brief operator note to docs/runtime-job-bridge.md showing example invocation after a verified run (opaque job locator only in public text). No coordination/, protected, or kernel changes. node --test unchanged pass; independent R review. No live inference required to implement."
       ],
-      "status": "promoting",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-27T21:07:09.000Z",
-        "heartbeat_at": "2026-12-27T21:07:09.000Z",
-        "base_sha": "c816982605cc5ea5812c81693a2372b9478cdbc2"
-      },
+      "status": "promoted",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -3953,8 +3947,101 @@
             "evidence_source": "origin/main c816982605cc5ea5812c81693a2372b9478cdbc2",
             "uncertainty": null
           }
+        },
+        {
+          "date": "2026-12-27T21:07:37.000Z",
+          "reason": "R-laptop-d1a93f6a promoted reviewed F-201 candidate 46bcdc055dbfb9c455af58284fdb3d2a2502c06b as 8b30486b63dfd139267edb3039eff2be0ec0e631. Not complete.",
+          "reviewed_head": "46bcdc055dbfb9c455af58284fdb3d2a2502c06b",
+          "integrated_sha": "8b30486b63dfd139267edb3039eff2be0ec0e631",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Cloud Agent (self-hosted private worker execution)",
+            "model": "Grok",
+            "provider": "Cursor",
+            "model_version": "grok-4.7",
+            "routing": "cursor cloud agent on owner-connected private worker; darwin shell",
+            "contribution": "F-201 runtime usage mapper promotion",
+            "evidence_source": "candidate 46bcdc055dbfb9c455af58284fdb3d2a2502c06b; integration 8b30486b63dfd139267edb3039eff2be0ec0e631",
+            "uncertainty": "Private cli-result path not recorded in queue; billing passthrough syntactic only."
+          }
         }
-      ]
+      ],
+      "promotion": {
+        "promoted_at": "2026-12-27T21:07:37.000Z",
+        "worker_id": "R-laptop-d1a93f6a",
+        "role": "R",
+        "claim": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "claimed_at": "2026-12-27T21:07:09.000Z",
+          "heartbeat_at": "2026-12-27T21:07:37.000Z",
+          "base_sha": "c816982605cc5ea5812c81693a2372b9478cdbc2"
+        },
+        "reviewed_head": "46bcdc055dbfb9c455af58284fdb3d2a2502c06b",
+        "reviewed_base": "5c487f337e1ed9f459935af2457c5344e8103a3a",
+        "integration_base": "935df41f362e715a4221b8dbfb9d8b85d55ae46e",
+        "integrated_sha": "8b30486b63dfd139267edb3039eff2be0ec0e631",
+        "paths": [
+          "docs/tools/runtime-usage-queue.mjs",
+          "docs/runtime-job-bridge.md"
+        ],
+        "commands": [
+          {
+            "command": "apply reviewed F-201 onto main 935df41",
+            "expected": "two allowed paths; blobs match candidate",
+            "observed": "8b30486; runtime-usage-queue + bridge operator note"
+          },
+          {
+            "command": "mise exec -- node --test",
+            "expected": "27/27",
+            "observed": "27 pass, 0 fail"
+          },
+          {
+            "command": "node docs/tools/runtime-usage-queue.mjs --self-test",
+            "expected": "pass",
+            "observed": "passed"
+          },
+          {
+            "command": "bounded trial03 cli-result CLI smoke",
+            "expected": "partial completeness",
+            "observed": "partial"
+          },
+          {
+            "command": "git push origin HEAD:main (non-force)",
+            "expected": "fast-forward",
+            "observed": "935df41..8b30486"
+          }
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "subscription_coverage": null,
+          "explanation": "Deterministic integration; usage null not zero."
+        },
+        "elapsed_ms": 420000,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+          "harness": "Cursor Cloud Agent (self-hosted private worker execution)",
+          "model": "Grok",
+          "provider": "Cursor",
+          "model_version": "grok-4.7",
+          "routing": "cursor cloud agent on owner-connected private worker; darwin shell",
+          "contribution": "F-201 runtime usage mapper promotion",
+          "evidence_source": "candidate 46bcdc055dbfb9c455af58284fdb3d2a2502c06b; integration 8b30486b63dfd139267edb3039eff2be0ec0e631",
+          "uncertainty": "Private cli-result path not recorded in queue; billing passthrough syntactic only."
+        },
+        "limitations": [
+          "Not complete; C must verify integration.",
+          "Does not copy usage into queue automatically."
+        ]
+      }
     }
   ],
   "decisions": [
@@ -7758,5 +7845,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-27T21:07:09.000Z"
+  "updated_at": "2026-12-27T21:07:37.000Z"
 }
