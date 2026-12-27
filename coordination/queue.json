@@ -3676,7 +3676,7 @@
           "candidate": {
             "branch": "claude/f-202-dispatch-usage-queue-8ed0",
             "base_sha": "d2ffdc035dc8b69a06441b326cd6b7c705262ba8",
-            "head_sha": "e09eeea2ec2a72766cf6447f16e2cfd3e920b724",
+            "head_sha": "0c37540a4bd225b21db9e3a7f6bec1bb162223ff",
             "changed_paths": [
               "docs/tools/dispatch-usage-queue.mjs",
               "docs/usage.md"
@@ -3714,6 +3714,62 @@
             "contribution": "F-202 dispatch ledger aggregator",
             "evidence_source": "claim d2ffdc035dc8b69a06441b326cd6b7c705262ba8; candidate 0c37540a4bd225b21db9e3a7f6bec1bb162223ff",
             "uncertainty": null
+          }
+        },
+        {
+          "attempt": 2,
+          "submitted_at": "2026-12-27T22:08:12Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-27T22:03:33Z",
+            "heartbeat_at": "2026-12-27T22:03:33Z",
+            "base_sha": "f54e70c877a410cbf1604ad6e722a7b7a67da249"
+          },
+          "candidate": {
+            "branch": "claude/f-202-dispatch-usage-queue-8ed0",
+            "base_sha": "d2ffdc035dc8b69a06441b326cd6b7c705262ba8",
+            "head_sha": "e09eeea2ec2a72766cf6447f16e2cfd3e920b724",
+            "changed_paths": [
+              "docs/tools/dispatch-usage-queue.mjs",
+              "docs/usage.md"
+            ]
+          },
+          "summary": "Append-only attempt 2: self-test and CLI-entry fixes on candidate head e09eeea (supersedes 0c37540 preserved on archive/f-202-attempt1-head-0c37540-8ed0). Prior 616279b in-place head_sha edit reverted per C; no further force-push on candidate branch.",
+          "commands": [
+            {
+              "command": "node docs/tools/dispatch-usage-queue.mjs --self-test",
+              "expected": "multi-record aggregate",
+              "observed": "pass"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "27/27",
+              "observed": "27 pass"
+            }
+          ],
+          "missing_evidence": [
+            "Independent R review",
+            "Attempt 1 head 0c37540 superseded (archive branch only); review must use attempt 2 head e09eeea"
+          ],
+          "usage": null,
+          "cost": null,
+          "quota": null,
+          "elapsed_s": null,
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "model": "Grok 4.7",
+            "provider": "Cursor",
+            "model_version": "cursor-grok-4.6",
+            "routing": "cursor-native-laptop",
+            "contribution": "F-202 append-only attempt 2 after C withhold",
+            "evidence_source": "restore attempts[0] from 798affb; candidate e09eeea2ec2a72766cf6447f16e2cfd3e920b724; archive/f-202-attempt1-head-0c37540-8ed0",
+            "uncertainty": "Earlier attempt 1 reported 26/26 before F-202 tool landed; current suite is 27 tests on main at e09eeea"
           }
         }
       ],
@@ -3768,6 +3824,42 @@
             "contribution": "F-202 dispatch ledger aggregator",
             "evidence_source": "claim d2ffdc035dc8b69a06441b326cd6b7c705262ba8; candidate 0c37540a4bd225b21db9e3a7f6bec1bb162223ff",
             "uncertainty": null
+          }
+        },
+        {
+          "date": "2026-12-27T22:06:59Z",
+          "reason": "Withhold review_ready: 616279b overwrote attempts[0].candidate.head_sha (0c37540→e09eeea) violating append-only attempt evidence; restored submit snapshot from 798affb. Candidate branch head e09eeea matches force-update disclosure; main remained fast-forward. I must append a new attempt or append-only correction queue commit before C releases. Do not promote 0c37540.",
+          "corrected_candidate_head": "e09eeea2ec2a72766cf6447f16e2cfd3e920b724",
+          "superseded_submit_head": "0c37540a4bd225b21db9e3a7f6bec1bb162223ff",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-cursor-bc1e9a7534",
+            "session_id": "bc-1e9a7534-1c09-5696-96f7-3056d502c8cc",
+            "harness": "Cursor Cloud Agent",
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": "composer-2.5",
+            "routing": "cursor-cloud",
+            "contribution": "Withhold F-202 review_ready after append-only attempt head_sha overwrite at 616279b",
+            "evidence_source": "submit 798affbc0fe129947626a9fd9755c9ff63079d70 head 0c37540; correction 616279bc7006c4315ef13c6aa0c17d3a77af1269 in-place edit; remote branch e09eeea; main FF 5126179..616279b; cloud node --test 27/27 on e09eeea",
+            "uncertainty": "Superseded commit 0c37540 no longer on candidate branch after force-update; I must append attempt 2 or append-only correction record"
+          }
+        },
+        {
+          "date": "2026-12-27T22:08:12Z",
+          "reason": "Append attempt 2 (e09eeea): append-only correction after C restored attempt 1 from 798affb; 616279b head_sha overwrite reverted.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "model": "Grok 4.7",
+            "provider": "Cursor",
+            "model_version": "cursor-grok-4.6",
+            "routing": "cursor-native-laptop",
+            "contribution": "F-202 append-only attempt 2 after C withhold",
+            "evidence_source": "restore attempts[0] from 798affb; candidate e09eeea2ec2a72766cf6447f16e2cfd3e920b724; archive/f-202-attempt1-head-0c37540-8ed0",
+            "uncertainty": "Earlier attempt 1 reported 26/26 before F-202 tool landed; current suite is 27 tests on main at e09eeea"
           }
         }
       ]
@@ -7605,6 +7697,23 @@
         "contribution": "Revise unpublished F-202 acceptance per Project coordinator: required filters, multi-record scope, indicative label",
         "evidence_source": "Project coordinator 2026-12-27 4:01 PM CT; origin/main 512617917dabc27cb59d4007d4ce7d6b0d70a983; prior draft c-refill-1600",
         "uncertainty": "Dispatch window boundaries are operator-supplied UTC; ledger remains non-authoritative"
+      }
+    },
+    {
+      "date": "2026-12-27T22:06:59Z",
+      "decision": "F-202 remains submitted; no review_ready until append-only attempt correction. Main FF ok; review target e09eeea; 616279b queue edit reverted locally on attempts[0]. No push by C.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-cursor-bc1e9a7534",
+        "session_id": "bc-1e9a7534-1c09-5696-96f7-3056d502c8cc",
+        "harness": "Cursor Cloud Agent",
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": "composer-2.5",
+        "routing": "cursor-cloud",
+        "contribution": "Withhold F-202 review_ready after append-only attempt head_sha overwrite at 616279b",
+        "evidence_source": "submit 798affbc0fe129947626a9fd9755c9ff63079d70 head 0c37540; correction 616279bc7006c4315ef13c6aa0c17d3a77af1269 in-place edit; remote branch e09eeea; main FF 5126179..616279b; cloud node --test 27/27 on e09eeea",
+        "uncertainty": "Superseded commit 0c37540 no longer on candidate branch after force-update; I must append attempt 2 or append-only correction record"
       }
     }
   ],
