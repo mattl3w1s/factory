@@ -66345,7 +66345,7 @@
         "Read-only queue-audit currently uses symmetric pathOverlap for candidate membership (parent path can match a narrower allowed file) and checks R role/SHA but not approving verdict for promotion states. Tighten candidate scope checks directionally: exact file or descendant of explicitly allowed directory; reject parent paths, invalid paths and empty/malformed candidates in applicable states, preserving intended directory scopes. For promotion_ready/promoting/promoted/complete ordinary code, report a bounded diagnostic if latest independent review lacks actual approval; reviewed with changes_required remains valid and reversible, report-only completion treatment unchanged. Inspect current historical schema variants and preserve existing accurate records; no inferred approvals, queue edits, gate changes, or actual promotion decisions. This remains optional metadata diagnostic, not authority or oracle.",
         "Independent synthetic positive and negative cases for exact/descendant/parent/malformed scopes, approved vs changes-required/missing/nonindependent promotion metadata; preserve 23 existing self-test checks and full node --test, no protected changes. Review independently, report bounded diagnostic output and limitations."
       ],
-      "status": "promoted",
+      "status": "complete",
       "claim": null,
       "attempts": [
         {
@@ -66940,6 +66940,25 @@
             "evidence_source": "integration a301df486e470d1ddb5c467d49b2d6023afec41c; claim queue 457a917bad6454eda7b3b6c1e461228c5ad5ea3a",
             "uncertainty": "usage null"
           }
+        },
+        {
+          "date": "2026-12-27T06:16:35Z",
+          "reason": "C confirmed R integration commit a301df486e470d1ddb5c467d49b2d6023afec41c matches independently reviewed candidate 724e287d83e5beac7b145c56907f836887239a46 on sole allowed path docs/tools/queue-audit.mjs; promotion record c1868bb03eabef90ae429303aac98048392d64c7. Complete.",
+          "reviewed_head": "724e287d83e5beac7b145c56907f836887239a46",
+          "integrated_sha": "a301df486e470d1ddb5c467d49b2d6023afec41c",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-cursor-bc1e9a7534",
+            "session_id": "bc-1e9a7534-1c09-5696-96f7-3056d502c8cc",
+            "harness": "Cursor Cloud Agent",
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": "composer-2.5",
+            "routing": "cursor-cloud",
+            "contribution": "Complete F-168 integration; authorize F-171 promotion after R review",
+            "evidence_source": "origin/main d44a542 F-171 review; integration a301df4 matches 724e287 audit blob; cloud audit self-test 23+63 node --test 26/26",
+            "uncertainty": "F-171 candidate queue-summary not on main until R promotes; did not rerun laptop mise pin."
+          }
         }
       ],
       "promotion": {
@@ -67397,7 +67416,7 @@
         "Existing --reported-routing-coverage is all-time; --window-token-totals has time bounds but cannot show cloud/laptop/unknown provenance coverage for a specific coordination period. Provide a distinct opt-in window routing coverage flag that requires explicit valid --since and --as-of, selects by record timestamp using same inclusive per-role semantics as F-139, reuses F-167 exact conservative classification and coverage count logic; report bounded excluded counts for missing/invalid/outside timestamps. Default, all-time routing and previous window/token/delivery outputs remain byte-identical absent new flag, no duplicate sums or aliases, no raw provenance or inferred consumption/quota/host. Use known zero versus missing, role denominators; recorded window timestamps not actual usage-time or billed consumption.",
         "Independent synthetic inclusive boundary, outside/missing/invalid timestamp, cloud/laptop/unknown, dual provenance and zero/null cases; demonstrate old outputs unchanged and bounded combined flags on 5000-task synthetic and actual pinned queue. Full preserved node --test and previous self-tests; independent R. No native paid, protected or dashboard changes."
       ],
-      "status": "reviewed",
+      "status": "promotion_ready",
       "claim": null,
       "attempts": [
         {
@@ -67651,6 +67670,24 @@
             "contribution": "F-171 attempt 1 review",
             "evidence_source": "candidate 2815692e71f01c0f279927470ca8f25a3f741065",
             "uncertainty": "usage null; did not separately rerun 5000-task synthetic bound outside self-test"
+          }
+        },
+        {
+          "date": "2026-12-27T06:16:35Z",
+          "reason": "Authorize promotion_ready for independently approved F-171 candidate 2815692e71f01c0f279927470ca8f25a3f741065 after R review at d44a5425610158cd7fd1062a5e92a87c7a2c20bf. Ordinary scoped queue-summary only; window routing coverage with negatives and unknown telemetry per review. R integrates; C does not promote.",
+          "reviewed_head": "2815692e71f01c0f279927470ca8f25a3f741065",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-cursor-bc1e9a7534",
+            "session_id": "bc-1e9a7534-1c09-5696-96f7-3056d502c8cc",
+            "harness": "Cursor Cloud Agent",
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": "composer-2.5",
+            "routing": "cursor-cloud",
+            "contribution": "Complete F-168 integration; authorize F-171 promotion after R review",
+            "evidence_source": "origin/main d44a542 F-171 review; integration a301df4 matches 724e287 audit blob; cloud audit self-test 23+63 node --test 26/26",
+            "uncertainty": "F-171 candidate queue-summary not on main until R promotes; did not rerun laptop mise pin."
           }
         }
       ]
@@ -70782,6 +70819,23 @@
         "contribution": "Authorize F-168 promotion after R approve on attempt 2",
         "evidence_source": "origin/main df6df3d00186dc140cd91690ee4c07945b3fe2c9 R review; candidate 724e287; cloud audit self-test 23+63; node --test 26/26",
         "uncertainty": "Historical audit cmp not rerun this turn; R not promoted; C does not promote."
+      }
+    },
+    {
+      "date": "2026-12-27T06:16:35Z",
+      "decision": "Complete F-168 after verified integration a301df4 for reviewed 724e287; set F-171 reviewed to promotion_ready for 2815692. Preserve F-158 and F-170 blocked. No push by C.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-cursor-bc1e9a7534",
+        "session_id": "bc-1e9a7534-1c09-5696-96f7-3056d502c8cc",
+        "harness": "Cursor Cloud Agent",
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": "composer-2.5",
+        "routing": "cursor-cloud",
+        "contribution": "Complete F-168 integration; authorize F-171 promotion after R review",
+        "evidence_source": "origin/main d44a542 F-171 review; integration a301df4 matches 724e287 audit blob; cloud audit self-test 23+63 node --test 26/26",
+        "uncertainty": "F-171 candidate queue-summary not on main until R promotes; did not rerun laptop mise pin."
       }
     }
   ]
