@@ -96,9 +96,15 @@ node docs/tools/queue-summary.mjs --queue coordination/queue.json
 node docs/tools/queue-summary.mjs --queue coordination/queue.json --as-of 2026-12-25T00:00:00Z
 node docs/tools/queue-summary.mjs --queue coordination/queue.json --token-totals
 node docs/tools/queue-summary.mjs --queue coordination/queue.json --as-of 2026-12-25T00:00:00Z --since 2026-12-24T00:00:00Z --window-token-totals
+node docs/tools/queue-summary.mjs --queue coordination/queue.json --token-totals --reported-routing-coverage
+node docs/tools/queue-summary.mjs --queue coordination/queue.json --as-of 2026-12-25T00:00:00Z --since 2026-12-24T00:00:00Z --window-reported-routing-coverage
 ```
 
 `--token-totals` adds all-time sums of recorded token snapshots. `--as-of` and `--since` do not filter those all-time totals. `--window-token-totals` requires both `--as-of` and `--since` and adds sums for records timestamped within that inclusive window. Without the window flag, default output and all-time `--token-totals` stay unchanged. In both kinds of totals, an unmeasured value is unknown, not zero, and a sum with nothing measured is `null`.
+
+`--reported-routing-coverage` adds all-time counts of recorded attempts, reviews and promotions by reported provenance routing label (`reported_cloud`, `reported_owner_laptop`, `unknown_ambiguous`). It uses the same conservative label rules as the implementation. Labels come from recorded metadata only; they are not verified execution route, quota, billing or subscription spend. `--as-of` and `--since` do not filter all-time routing coverage.
+
+`--window-reported-routing-coverage` is separate from all-time routing coverage. It requires both `--as-of` and `--since`, uses the same inclusive per-role timestamp window as `--window-token-totals` (`submitted_at` for attempts, `reviewed_at` for reviews, `promoted_at` for promotions), and adds a `window_reported_routing_coverage` object with the same per-role route cells and canonical token known/unknown field counts. Each role also reports `excluded` counts for records with a missing, invalid or outside-window timestamp. Without this flag, combined with window token totals or not, prior sections stay unchanged.
 
 Window snapshots are selected by when they were recorded. They are not whole sessions, billed cost, quota or exact consumption during a wall-clock window.
 
