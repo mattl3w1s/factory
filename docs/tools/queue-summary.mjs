@@ -382,6 +382,16 @@ const VALID_STATUS = new Set([
   'blocked', 'ready', 'claimed', 'submitted', 'review_ready', 'reviewing',
   'reviewed', 'promotion_ready', 'promoting', 'promoted', 'complete', 'awaiting_approval'
 ]);
+const SAFE_QUEUE_TASK_ID = /^F-[0-9]+$/;
+
+export function publicTaskId(id) {
+  if (typeof id !== 'string' || id.length > 64 || !SAFE_QUEUE_TASK_ID.test(id)) return null;
+  return id;
+}
+
+function publicStatusKey(status) {
+  return typeof status === 'string' && VALID_STATUS.has(status) ? status : 'unknown';
+}
 
 export function parseUtc(value) {
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z$/.test(value)) return null;
@@ -441,22 +451,29 @@ export function summarizeDelivery(queue, { asOf, since } = {}) {
       flags.push('invalid_task_entry');
       continue;
     }
+    const displayId = publicTaskId(task.id);
     if (task.status === 'complete' && task.kind === 'report') completed_reports++;
     if (task.status === 'complete' && task.kind === 'code' && task.promotion && task.promotion.integrated_sha) promoted_code++;
 
     for (const rec of task.attempts || []) {
       const ms = parseUtc(rec && rec.submitted_at);
-      if (rec && rec.submitted_at != null && ms == null) flags.push(task.id + ':invalid_submitted_at');
+      if (rec && rec.submitted_at != null && ms == null) {
+        flags.push(displayId ? displayId + ':invalid_submitted_at' : 'invalid_submitted_at');
+      }
       if (inWindow(ms, sinceMs, asOfMs)) submissions++;
     }
     for (const rec of task.reviews || []) {
       const ms = parseUtc(rec && rec.reviewed_at);
-      if (rec && rec.reviewed_at != null && ms == null) flags.push(task.id + ':invalid_reviewed_at');
+      if (rec && rec.reviewed_at != null && ms == null) {
+        flags.push(displayId ? displayId + ':invalid_reviewed_at' : 'invalid_reviewed_at');
+      }
       if (inWindow(ms, sinceMs, asOfMs)) reviews++;
     }
     if (task.promotion) {
       const ms = parseUtc(task.promotion.promoted_at);
-      if (task.promotion.promoted_at != null && ms == null) flags.push(task.id + ':invalid_promoted_at');
+      if (task.promotion.promoted_at != null && ms == null) {
+        flags.push(displayId ? displayId + ':invalid_promoted_at' : 'invalid_promoted_at');
+      }
       if (inWindow(ms, sinceMs, asOfMs)) promotions++;
     }
 
@@ -466,18 +483,20 @@ export function summarizeDelivery(queue, { asOf, since } = {}) {
       const head = review && review.candidate && review.candidate.head_sha;
       const reviewedMs = parseUtc(review && review.reviewed_at);
       if (!head || reviewedMs == null) {
-        if (review && review.reviewed_at != null && reviewedMs == null) flags.push(task.id + ':invalid_reviewed_at');
+        if (review && review.reviewed_at != null && reviewedMs == null) {
+          flags.push(displayId ? displayId + ':invalid_reviewed_at' : 'invalid_reviewed_at');
+        }
         continue;
       }
       const match = [...attempts].reverse().find(a => a && a.candidate && a.candidate.head_sha === head);
       if (!match) {
-        flags.push(task.id + ':unmatched_review_sha');
+        flags.push(displayId ? displayId + ':unmatched_review_sha' : 'unmatched_review_sha');
         continue;
       }
       const submittedMs = parseUtc(match.submitted_at);
       if (submittedMs == null) continue;
       if (reviewedMs < submittedMs) {
-        flags.push(task.id + ':out_of_order_review');
+        flags.push(displayId ? displayId + ':out_of_order_review' : 'out_of_order_review');
         continue;
       }
       if (inWindow(reviewedMs, sinceMs, asOfMs)) submittedToReviewed.push(reviewedMs - submittedMs);
@@ -488,7 +507,9 @@ export function summarizeDelivery(queue, { asOf, since } = {}) {
       const reviewedMs = parseUtc(review && review.reviewed_at);
       const promotedMs = parseUtc(task.promotion.promoted_at);
       if (reviewedMs != null && promotedMs != null) {
-        if (promotedMs < reviewedMs) flags.push(task.id + ':out_of_order_promotion');
+        if (promotedMs < reviewedMs) {
+          flags.push(displayId ? displayId + ':out_of_order_promotion' : 'out_of_order_promotion');
+        }
         else if (inWindow(promotedMs, sinceMs, asOfMs)) reviewedToIntegrated.push(promotedMs - reviewedMs);
       }
     }
@@ -497,9 +518,13 @@ export function summarizeDelivery(queue, { asOf, since } = {}) {
       const completeDate = latestHistoryDate(task, row => row && typeof row.reason === 'string' && /^(Accept|Complete)/.test(row.reason));
       const completeMs = parseUtc(completeDate);
       const startMs = task.promotion ? parseUtc(task.promotion.promoted_at) : parseUtc((reviewRows.at(-1) || {}).reviewed_at);
-      if (completeDate != null && completeMs == null) flags.push(task.id + ':invalid_complete_at');
+      if (completeDate != null && completeMs == null) {
+        flags.push(displayId ? displayId + ':invalid_complete_at' : 'invalid_complete_at');
+      }
       if (startMs != null && completeMs != null) {
-        if (completeMs < startMs) flags.push(task.id + ':out_of_order_complete');
+        if (completeMs < startMs) {
+          flags.push(displayId ? displayId + ':out_of_order_complete' : 'out_of_order_complete');
+        }
         else if (inWindow(completeMs, sinceMs, asOfMs)) integratedToComplete.push(completeMs - startMs);
       }
     }
@@ -507,13 +532,19 @@ export function summarizeDelivery(queue, { asOf, since } = {}) {
     if (task.claim && typeof task.claim === 'object') {
       const claimedMs = parseUtc(task.claim.claimed_at);
       const heartbeatMs = parseUtc(task.claim.heartbeat_at);
-      if (task.claim.claimed_at != null && claimedMs == null) flags.push(task.id + ':invalid_claimed_at');
-      if (task.claim.heartbeat_at != null && heartbeatMs == null) flags.push(task.id + ':invalid_heartbeat_at');
-      claims.push({
-        task_id: task.id,
-        claim_age_ms: claimedMs == null ? null : Math.max(0, asOfMs - claimedMs),
-        heartbeat_age_ms: heartbeatMs == null ? null : Math.max(0, asOfMs - heartbeatMs)
-      });
+      if (task.claim.claimed_at != null && claimedMs == null) {
+        flags.push(displayId ? displayId + ':invalid_claimed_at' : 'invalid_claimed_at');
+      }
+      if (task.claim.heartbeat_at != null && heartbeatMs == null) {
+        flags.push(displayId ? displayId + ':invalid_heartbeat_at' : 'invalid_heartbeat_at');
+      }
+      if (displayId) {
+        claims.push({
+          task_id: displayId,
+          claim_age_ms: claimedMs == null ? null : Math.max(0, asOfMs - claimedMs),
+          heartbeat_age_ms: heartbeatMs == null ? null : Math.max(0, asOfMs - heartbeatMs)
+        });
+      }
     }
   }
 
@@ -541,7 +572,7 @@ export function summarizeDelivery(queue, { asOf, since } = {}) {
 
 export function summarizeQueue(queue, options = {}) {
   const tasks = Array.isArray(queue?.tasks) ? queue.tasks : [];
-  const status_counts = {};
+  const status_counts = Object.create(null);
   const task_ids = [];
   const attempts = emptyBucket();
   const reviews = emptyBucket();
@@ -562,10 +593,10 @@ export function summarizeQueue(queue, options = {}) {
   };
   for (const task of tasks) {
     if (!task || typeof task !== 'object') continue;
-    const id = typeof task.id === 'string' ? task.id : null;
-    const status = typeof task.status === 'string' ? task.status : 'unknown';
-    status_counts[status] = (status_counts[status] || 0) + 1;
-    if (id) task_ids.push(id);
+    const pubId = publicTaskId(typeof task.id === 'string' ? task.id : null);
+    const statusKey = publicStatusKey(typeof task.status === 'string' ? task.status : null);
+    status_counts[statusKey] = (status_counts[statusKey] || 0) + 1;
+    if (pubId) task_ids.push(pubId);
     for (const rec of task.attempts || []) {
       addRecord(attempts, 'attempt', rec);
       addUsage('attempts', task, rec);
@@ -672,7 +703,7 @@ function selfTest() {
 
   const fixture = summarizeQueue({
     tasks: [{
-      id: 'T-1',
+      id: 'F-001',
       status: 'complete',
       prompt: 'SECRET_PROMPT',
       attempts: [{
@@ -724,6 +755,67 @@ function selfTest() {
   console.log('queue-summary reported routing coverage self-test passed');
   windowRoutingCoverageSelfTest();
   console.log('queue-summary window reported routing coverage self-test passed');
+  idSanitizationSelfTest();
+  console.log('queue-summary id/status sanitization self-test passed');
+}
+
+function idSanitizationSelfTest() {
+  assert.equal(publicTaskId('F-178'), 'F-178');
+  assert.equal(publicTaskId('F-0123'), 'F-0123');
+  assert.equal(publicTaskId('T-1'), null);
+  assert.equal(publicTaskId('__proto__'), null);
+  assert.equal(publicTaskId('constructor'), null);
+  assert.equal(publicTaskId('F-not-digits'), null);
+  assert.equal(publicTaskId(null), null);
+
+  const mixed = summarizeQueue({
+    tasks: [
+      { id: '__proto__', status: 'ready' },
+      { id: 'constructor', status: 'evil_status' },
+      { id: 'F-010', status: 'complete', attempts: [{ usage: { input_tokens: 1 } }] },
+      { id: 'not-an-id', status: 'blocked' }
+    ]
+  });
+  assert.deepEqual(mixed.task_ids, ['F-010']);
+  assert.equal(mixed.task_count, 1);
+  assert.equal(mixed.status_counts.ready, 1);
+  assert.equal(mixed.status_counts.unknown, 1);
+  assert.equal(mixed.status_counts.complete, 1);
+  assert.equal(mixed.status_counts.blocked, 1);
+  assert.equal(Object.prototype.hasOwnProperty.call(mixed.status_counts, '__proto__'), false);
+  assert.equal(mixed.attempts.partial, 1);
+
+  const unsafeClaim = summarizeDelivery({
+    tasks: [{
+      id: 'Evil.Id', status: 'claimed', kind: 'report',
+      claim: { claimed_at: '2026-12-25T00:00:00Z', heartbeat_at: '2026-12-25T00:30:00Z' }
+    }]
+  }, { asOf: '2026-12-25T01:00:00Z' });
+  assert.equal(unsafeClaim.claims.length, 0);
+  assert.equal(JSON.stringify(unsafeClaim).includes('Evil'), false);
+
+  const pinnedQueue = JSON.parse(readFileSync(new URL('../../coordination/queue.json', import.meta.url)));
+  const baselineOpts = {
+    tokenTotals: true,
+    windowTokenTotals: true,
+    reportedRoutingCoverage: true,
+    asOf: '2026-12-27T09:00:00Z',
+    since: '2026-12-20T00:00:00Z'
+  };
+  const pinned = emitSummary(summarizeQueue(pinnedQueue, baselineOpts));
+  const pinnedWinRouting = emitSummary(summarizeQueue(pinnedQueue, {
+    ...baselineOpts,
+    windowReportedRoutingCoverage: true
+  }));
+  assert.ok(pinned.length > 0);
+  assert.ok(pinnedWinRouting.length > pinned.length);
+  const poisoned = summarizeQueue({
+    tasks: [...pinnedQueue.tasks.slice(0, 3), {
+      id: '__proto__', status: 'constructor', attempts: [{ submitted_at: '2026-12-25T00:00:00Z' }]
+    }]
+  }, baselineOpts);
+  assert.equal(poisoned.task_ids.includes('__proto__'), false);
+  assert.equal(poisoned.status_counts.constructor, undefined);
 }
 
 // Frozen F-139 comparator: since = 01:00, as-of = 02:00.
@@ -977,7 +1069,7 @@ function deliverySelfTest() {
 
   const missing = summarizeDelivery({
     tasks: [{
-      id: 'T-miss', status: 'reviewed', kind: 'report',
+      id: 'F-901', status: 'reviewed', kind: 'report',
       attempts: [{ candidate: { head_sha: 'aaa' } }],
       reviews: [{ candidate: { head_sha: 'aaa' }, reviewed_at: '2026-12-25T00:10:00Z' }]
     }]
@@ -986,27 +1078,27 @@ function deliverySelfTest() {
 
   const invalid = summarizeDelivery({
     tasks: [{
-      id: 'T-bad', status: 'reviewed', kind: 'report',
+      id: 'F-902', status: 'reviewed', kind: 'report',
       attempts: [{ submitted_at: 'yesterday', candidate: { head_sha: 'aaa' } }],
       reviews: [{ reviewed_at: '2026-12-25T00:10:00Z', candidate: { head_sha: 'aaa' } }]
     }]
   }, { asOf: '2026-12-25T01:00:00Z' });
-  assert.ok(invalid.flags.includes('T-bad:invalid_submitted_at'));
+  assert.ok(invalid.flags.includes('F-902:invalid_submitted_at'));
   assert.equal(invalid.submitted_to_reviewed.known, 0);
 
   const order = summarizeDelivery({
     tasks: [{
-      id: 'T-ord', status: 'reviewed', kind: 'report',
+      id: 'F-903', status: 'reviewed', kind: 'report',
       attempts: [{ submitted_at: '2026-12-25T00:20:00Z', candidate: { head_sha: 'aaa' } }],
       reviews: [{ reviewed_at: '2026-12-25T00:10:00Z', candidate: { head_sha: 'aaa' } }]
     }]
   }, { asOf: '2026-12-25T01:00:00Z' });
-  assert.ok(order.flags.includes('T-ord:out_of_order_review'));
+  assert.ok(order.flags.includes('F-903:out_of_order_review'));
   assert.equal(order.submitted_to_reviewed.known, 0);
 
   const revisions = summarizeDelivery({
     tasks: [{
-      id: 'T-rev', status: 'reviewed', kind: 'report',
+      id: 'F-904', status: 'reviewed', kind: 'report',
       attempts: [
         { submitted_at: '2026-12-25T00:01:00Z', candidate: { head_sha: 'old' } },
         { submitted_at: '2026-12-25T00:05:00Z', candidate: { head_sha: 'new' } }
@@ -1022,17 +1114,17 @@ function deliverySelfTest() {
 
   const unmatched = summarizeDelivery({
     tasks: [{
-      id: 'T-sha', status: 'reviewed', kind: 'report',
+      id: 'F-905', status: 'reviewed', kind: 'report',
       attempts: [{ submitted_at: '2026-12-25T00:01:00Z', candidate: { head_sha: 'aaa' } }],
       reviews: [{ reviewed_at: '2026-12-25T00:10:00Z', candidate: { head_sha: 'bbb' } }]
     }]
   }, { asOf: '2026-12-25T01:00:00Z' });
-  assert.ok(unmatched.flags.includes('T-sha:unmatched_review_sha'));
+  assert.ok(unmatched.flags.includes('F-905:unmatched_review_sha'));
   assert.equal(unmatched.submitted_to_reviewed.known, 0);
 
   const claim = summarizeDelivery({
     tasks: [{
-      id: 'T-claim', status: 'claimed', kind: 'report',
+      id: 'F-906', status: 'claimed', kind: 'report',
       claim: { claimed_at: '2026-12-25T00:00:00Z', heartbeat_at: '2026-12-25T00:30:00Z' }
     }]
   }, { asOf: '2026-12-25T01:00:00Z' });
@@ -1042,7 +1134,7 @@ function deliverySelfTest() {
 
   const windowed = summarizeDelivery({
     tasks: [{
-      id: 'T-win', status: 'submitted', kind: 'report',
+      id: 'F-907', status: 'submitted', kind: 'report',
       attempts: [{ submitted_at: '2026-12-24T00:00:00Z', candidate: { head_sha: 'aaa' } }]
     }]
   }, { asOf: '2026-12-25T01:00:00Z', since: '2026-12-24T12:00:00Z' });
@@ -1056,7 +1148,7 @@ function deliverySelfTest() {
 
   const sanitized = summarizeQueue({
     tasks: [{
-      id: 'T-san', status: 'complete', kind: 'report',
+      id: 'F-908', status: 'complete', kind: 'report',
       prompt: 'SECRET_PROMPT',
       attempts: [{
         submitted_at: '2026-12-25T00:01:00Z',
