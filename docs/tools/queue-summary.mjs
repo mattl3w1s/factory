@@ -417,12 +417,71 @@ function median(values) {
   return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
 }
 
-function latestHistoryDate(task, pred) {
-  const rows = Array.isArray(task.history) ? task.history : [];
-  for (let i = rows.length - 1; i >= 0; i--) {
-    if (pred(rows[i])) return rows[i] && rows[i].date;
+const FULL_COMMIT_SHA = /^[0-9a-f]{40}$/;
+const SAFE_WORKER_ID = /^[A-Za-z0-9_-]{1,64}$/;
+const objectRecord = value => value != null && typeof value === 'object' && !Array.isArray(value);
+const fullCommitSha = value => typeof value === 'string' && FULL_COMMIT_SHA.test(value);
+const validWorker = value => typeof value === 'string' && SAFE_WORKER_ID.test(value);
+const owns = (value, key) => objectRecord(value) && Object.hasOwn(value, key);
+
+// Check only the presence of recorded command evidence, never infer outcomes
+// from command/expected/observed prose. The terminal event supplies the explicit
+// outcome; neither the event nor this parser attests that checks actually ran.
+function hasRecordedChecks(record) {
+  return Array.isArray(record?.commands) && record.commands.length > 0 &&
+    record.commands.every(check => objectRecord(check) &&
+      ['command', 'expected', 'observed'].every(key => typeof check[key] === 'string' && check[key].trim().length > 0));
+}
+
+function structuredCompletionStart(task, row, attempts, reviews) {
+  const terminal = row.terminal_evidence;
+  if (!objectRecord(terminal) || terminal.schema !== 1 ||
+      terminal.actor_role !== 'C' || terminal.event !== 'task_complete' ||
+      terminal.verification_outcome !== 'passed' || row.agent_provenance?.role !== 'C' ||
+      !objectRecord(terminal.pins)) return null;
+
+  const attempt = attempts.at(-1);
+  const review = reviews.at(-1);
+  const head = attempt?.candidate?.head_sha;
+  if (!fullCommitSha(head) || review?.candidate?.head_sha !== head ||
+      review?.role !== 'R' || review.verdict !== 'approve' ||
+      !validWorker(attempt?.worker_id) || !validWorker(review.worker_id) ||
+      review.worker_id === attempt.worker_id || !hasRecordedChecks(review)) return null;
+
+  const pins = terminal.pins;
+  const pinKeys = Object.keys(pins);
+  if (pinKeys.length !== 1) return null;
+  if (task.kind === 'code') {
+    const promotion = task.promotion;
+    if (!fullCommitSha(pins.code_integrated_sha) ||
+        promotion?.integrated_sha !== pins.code_integrated_sha ||
+        promotion.reviewed_head !== head || promotion.role !== 'R' ||
+        !validWorker(promotion.worker_id) || promotion.worker_id === attempt.worker_id ||
+        !hasRecordedChecks(promotion)) return null;
+    return promotion.promoted_at;
   }
+  if (task.kind === 'report' && task.promotion == null &&
+      pins.report_reviewed_head_sha === head) return review.reviewed_at;
   return null;
+}
+
+function completionDates(task, attempts, reviews) {
+  const rows = Array.isArray(task.history) ? task.history : [];
+  // Presence (even null/malformed) opts into the structured contract. Latest
+  // array entry wins, not latest timestamp; do not search for an older success
+  // or fall back to legacy prose after a structured denial or invalid record.
+  const structured = rows.findLast(row => owns(row, 'terminal_evidence'));
+  if (structured) {
+    return {
+      completeDate: structured.date,
+      startDate: structuredCompletionStart(task, structured, attempts, reviews)
+    };
+  }
+  const legacy = rows.findLast(row => row && typeof row.reason === 'string' && /^(Accept|Complete)/.test(row.reason));
+  return {
+    completeDate: legacy?.date,
+    startDate: task.promotion ? task.promotion.promoted_at : reviews.at(-1)?.reviewed_at
+  };
 }
 
 export function summarizeDelivery(queue, { asOf, since } = {}) {
@@ -519,9 +578,9 @@ export function summarizeDelivery(queue, { asOf, since } = {}) {
     }
 
     if (task.status === 'complete') {
-      const completeDate = latestHistoryDate(task, row => row && typeof row.reason === 'string' && /^(Accept|Complete)/.test(row.reason));
-      const completeMs = parseUtc(completeDate);
-      const startMs = task.promotion ? parseUtc(task.promotion.promoted_at) : parseUtc((reviewRows.at(-1) || {}).reviewed_at);
+      const { completeDate, startDate } = completionDates(task, attempts, reviewRows);
+      const completeMs = parseWindowUtc(completeDate);
+      const startMs = parseWindowUtc(startDate);
       if (completeDate != null && completeMs == null) {
         flags.push(displayId ? displayId + ':invalid_complete_at' : 'invalid_complete_at');
       }
