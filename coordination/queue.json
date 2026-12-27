@@ -3644,7 +3644,7 @@
         "Per completed F-197 mapping, add docs/tools/runtime-usage-queue.mjs that reads a bounded local Factory cli-result.json (or parsed object in self-test) and outputs a queue-attempt usage object: canonical input_tokens, output_tokens, cache_read_tokens, cache_write_tokens, reported_cost; subscription_coverage and actual_charges remain null unless authoritatively present (default null); include F-029 completeness label and short explanation string. Reject or omit prompts, absolute paths, patch bodies, credentials and any field outside the allowlist. Fail closed on oversize input, malformed JSON, negative or non-integer token fields.",
         "Deterministic --self-test including F-158 trial03 numbers (14/3707/300823/50467/0.2690483 → partial). Add a brief operator note to docs/runtime-job-bridge.md showing example invocation after a verified run (opaque job locator only in public text). No coordination/, protected, or kernel changes. node --test unchanged pass; independent R review. No live inference required to implement."
       ],
-      "status": "submitted",
+      "status": "review_ready",
       "claim": null,
       "attempts": [
         {
@@ -3759,6 +3759,24 @@
             "contribution": "F-201 runtime usage helper",
             "evidence_source": "claim 5c487f337e1ed9f459935af2457c5344e8103a3a; candidate 46bcdc055dbfb9c455af58284fdb3d2a2502c06b",
             "uncertainty": null
+          }
+        },
+        {
+          "date": "2026-12-27T21:03:47Z",
+          "reason": "Release F-201 attempt 1 to review_ready for candidate 46bcdc055dbfb9c455af58284fdb3d2a2502c06b on branch claude/f-201-runtime-usage-queue-8ed0. Bounded cli-result mapper, F-029 completeness, trial03 partial self-test, runtime-job-bridge operator note. Independent laptop R required.",
+          "reviewed_head": "46bcdc055dbfb9c455af58284fdb3d2a2502c06b",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-cursor-bc1e9a7534",
+            "session_id": "bc-1e9a7534-1c09-5696-96f7-3056d502c8cc",
+            "harness": "Cursor Cloud Agent",
+            "model": "Composer",
+            "provider": "Cursor",
+            "model_version": "composer-2.5",
+            "routing": "cursor-cloud",
+            "contribution": "Release F-201 submitted candidate to review_ready",
+            "evidence_source": "submit eb681a02c463edf38342c89946d003eb3590fd88; candidate 46bcdc055dbfb9c455af58284fdb3d2a2502c06b sole allowed paths; self-test trial03 partial; cloud node --test 27/27; remote branch head matches",
+            "uncertainty": "C did not run mise exec node --test; subscription_coverage validator permits any non-negative number if present in cli-result"
           }
         }
       ]
@@ -7529,7 +7547,24 @@
         "evidence_source": "origin/main 3bb754e44224a22ef5ca39fc2b2cc483723af43e; F-197 complete 10da2fb; F-199/F-200 archived; ready_target 2-4; roadmap observability priority",
         "uncertainty": "C did not confirm claude-usage-shim adoption; F-201 scoped to Factory cli-result only"
       }
+    },
+    {
+      "date": "2026-12-27T21:03:47Z",
+      "decision": "F-201 attempt 1 submitted to review_ready for 46bcdc055dbfb9c455af58284fdb3d2a2502c06b. No other tasks changed. No push by C.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-cursor-bc1e9a7534",
+        "session_id": "bc-1e9a7534-1c09-5696-96f7-3056d502c8cc",
+        "harness": "Cursor Cloud Agent",
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": "composer-2.5",
+        "routing": "cursor-cloud",
+        "contribution": "Release F-201 submitted candidate to review_ready",
+        "evidence_source": "submit eb681a02c463edf38342c89946d003eb3590fd88; candidate 46bcdc055dbfb9c455af58284fdb3d2a2502c06b sole allowed paths; self-test trial03 partial; cloud node --test 27/27; remote branch head matches",
+        "uncertainty": "C did not run mise exec node --test; subscription_coverage validator permits any non-negative number if present in cli-result"
+      }
     }
   ],
-  "updated_at": "2026-12-27T20:28:42.429Z"
+  "updated_at": "2026-12-27T21:03:47Z"
 }
