@@ -70598,14 +70598,8 @@
         "Current summarizeQueue copies arbitrary string task IDs and arbitrary status keys into output despite bounded sanitized contract; delivery uses only permissive pattern. Restrict displayed IDs to actual F- plus digits (bounded length; handle invalid IDs consistently in output and delivery), map unrecognized status to fixed unknown without arbitrary object keys, preserve task/record denominator semantics and accurately represent omission of malformed IDs without emitting raw markers. Prevent special keys such as __proto__, constructor and unexpected status strings. Inspect existing historical schema and preserve byte-identical ordinary valid F-ID output/old flags, including routing/window and usage semantics. No queue edits or policy/promotion changes.",
         "Independent positive/negative synthetic tests with valid IDs, invalid/raw marker IDs/status keys, special object keys, oversized values and all optional flags; update synthetic fixtures to valid IDs as needed without weakening expected behavior. Bounded actual pinned queue output and preserved full node --test with real tools; independent R; no native calls."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-27T09:06:00Z",
-        "heartbeat_at": "2026-12-27T09:06:00Z",
-        "base_sha": "add6b9a3eaed199a8d9bd26b64e09e6ec0e70164"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -70674,7 +70668,95 @@
           }
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-27T09:06:45Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-27T09:06:00Z",
+            "heartbeat_at": "2026-12-27T09:06:45Z",
+            "base_sha": "4b57f31a7dcee3b2473e2517403d6c7a122a728f"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "claude/f-178-summary-sanitize-8ed0",
+            "base_sha": "ba757e5b1f993d21fcdf25746906002c62e21ee9",
+            "head_sha": "a7300500b6fe69bcec3766ca32c62f3625a9c487",
+            "changed_paths": [
+              "docs/tools/queue-summary.mjs"
+            ]
+          },
+          "summary": "Independent review approves F-178 candidate a730050. Sole path queue-summary.mjs. publicTaskId/publicStatusKey reject __proto__/constructor and non F-digits; status_counts uses Object.create(null); id/status sanitization self-test passes. Token/routing/window flag output sha256-matches pre-change tool on live queue. node --test 26/26. Not promoted.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Synthetic poisoned task IDs/status keys omitted from task_ids and delivery claims; invalid statuses map to unknown key."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "F-178 attempt JSON contains no /Users or /home paths."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-only ba757e5..a730050",
+              "expected": "queue-summary only",
+              "observed": "docs/tools/queue-summary.mjs"
+            },
+            {
+              "command": "queue-summary.mjs --self-test",
+              "expected": "incl id/status sanitization",
+              "observed": "all suites passed"
+            },
+            {
+              "command": "default summary JSON on live queue",
+              "expected": "valid task_count and F-* ids",
+              "observed": "task_count 179; sample F-001.."
+            },
+            {
+              "command": "flag output vs main tool sha256",
+              "expected": "match token/routing/window combos",
+              "observed": "match"
+            },
+            {
+              "command": "node --test candidate",
+              "expected": "26/26",
+              "observed": "26 pass"
+            }
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No inference; null not zero."
+          },
+          "elapsed_ms": null,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "model": null,
+            "provider": "Cursor",
+            "routing": "cursor-native-laptop",
+            "contribution": "F-178 queue-summary sanitization review",
+            "evidence_source": "candidate a7300500b6fe69bcec3766ca32c62f3625a9c487",
+            "uncertainty": "usage null; did not rerun full pinned-queue byte compare from attempt"
+          },
+          "limitations": [
+            "Not promoted.",
+            "Review used candidate tool vs main at ba757e5 for compatibility compare."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-27T08:34:40.733Z",
@@ -70758,6 +70840,23 @@
             "contribution": "F-178 review claim",
             "evidence_source": "origin/main add6b9a3eaed199a8d9bd26b64e09e6ec0e70164",
             "uncertainty": "usage null"
+          }
+        },
+        {
+          "date": "2026-12-27T09:06:45Z",
+          "reason": "Review F-178 a7300500b6fe69bcec3766ca32c62f3625a9c487: approve. Not promoted.",
+          "reviewed_head": "a7300500b6fe69bcec3766ca32c62f3625a9c487",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "model": null,
+            "provider": "Cursor",
+            "routing": "cursor-native-laptop",
+            "contribution": "F-178 queue-summary sanitization review",
+            "evidence_source": "candidate a7300500b6fe69bcec3766ca32c62f3625a9c487",
+            "uncertainty": "usage null; did not rerun full pinned-queue byte compare from attempt"
           }
         }
       ]
