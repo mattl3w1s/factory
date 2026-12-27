@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync,rmSync } from 'node:fs';
+import { mkdtempSync,mkdirSync,rmSync,writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { once } from 'node:events';
@@ -72,4 +73,26 @@ test('public host is opt-in, exact, origin-checked and view-only by default',asy
   for(let i=0;i<50&&store.get(id).status!=='verified';i++)await new Promise(r=>setTimeout(r,20));
   assert.equal(store.get(id).status,'verified');
   assert.throws(()=>createDashboard(kernel,{publicHost:'bad host'}),/Invalid public host/);
+});
+
+test('queue endpoint summarizes the committed queue and is absent without one',async t=>{
+  const root=mkdtempSync(join(tmpdir(),'factory-queue-'));
+  const store=new Store(root);
+  const project=demoProject(root);
+  const server=createDashboard(new Kernel(store,project),{port:0,publicHost:undefined});
+  server.listen(0,'127.0.0.1');await once(server,'listening');
+  t.after(async()=>{await new Promise(r=>server.close(r));store.close();rmSync(root,{recursive:true,force:true});});
+  const url='http://127.0.0.1:'+server.address().port+'/api/queue';
+  assert.equal((await fetch(url)).status,404);
+  mkdirSync(join(project.repo,'coordination'));
+  writeFileSync(join(project.repo,'coordination/queue.json'),JSON.stringify({tasks:[
+    {id:'F-1',title:'done',status:'complete'},
+    {id:'F-2',title:'busy',status:'claimed',claim:{worker_id:'I-x',claimed_at:'2026-01-01T00:00:00Z'},history:[{reason:'n'}]}]}));
+  for(const args of [['add','coordination'],['-c','user.name=t','-c','user.email=t@example.invalid','commit','-qm','queue']])
+    execFileSync('git',['-C',project.repo,...args]);
+  const q=await (await fetch(url)).json();
+  assert.deepEqual(q.counts,{complete:1,claimed:1});
+  assert.equal(q.open[0].worker,'I-x');
+  assert.equal(q.recent[0].id,'F-1');
+  assert.equal(q.stale,false);
 });
