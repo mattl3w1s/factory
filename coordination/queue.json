@@ -294,7 +294,7 @@
       "priority": 20,
       "title": "Dashboard: visible usage coverage and verified delivery summary",
       "kind": "code",
-      "status": "claimed",
+      "status": "ready",
       "depends_on": [],
       "allowed_paths": [
         "web/"
@@ -307,14 +307,32 @@
       ],
       "attempts": [],
       "reviews": [],
-      "history": [],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-cursor-bc4abf3507",
-        "claimed_at": "2026-12-24T21:43:58Z",
-        "heartbeat_at": "2026-12-24T21:43:58Z",
-        "base_sha": "2c070710b17ac3bba9ff174e984f6d8660032a62"
-      }
+      "history": [
+        {
+          "date": "2026-12-27T19:48:02.248Z",
+          "reason": "Owner paused other agents; release stale claim from 2026-12-24 with no submission.",
+          "prior_claim": {
+            "role": "I",
+            "worker_id": "I-cursor-bc4abf3507",
+            "claimed_at": "2026-12-24T21:43:58Z",
+            "heartbeat_at": "2026-12-24T21:43:58Z",
+            "base_sha": "2c070710b17ac3bba9ff174e984f6d8660032a62"
+          },
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-claude-owner-session",
+            "harness": "Claude Code cloud",
+            "model": "Claude Sonnet",
+            "provider": "Anthropic",
+            "routing": "owner-directed session",
+            "effort": null,
+            "contribution": "queue-only coordinator transitions",
+            "evidence_source": "origin/main queue; owner statement in chat that other agents are paused",
+            "uncertainty": "token usage not exposed"
+          }
+        }
+      ],
+      "claim": null
     },
     {
       "id": "F-003",
@@ -59298,16 +59316,10 @@
       "allowed_paths": [
         "docs/agent-evidence/F-153.md"
       ],
-      "status": "claimed",
+      "status": "ready",
       "attempts": [],
       "reviews": [],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-cloud-chatgpt-1225-1250",
-        "claimed_at": "2026-12-25T18:52:07.732Z",
-        "heartbeat_at": "2026-12-25T18:52:07.732Z",
-        "base_sha": "dbb7634386c2509792d4d39c7b7d66ee077e0fbb"
-      },
+      "claim": null,
       "history": [
         {
           "date": "2026-12-25T16:29:35Z",
@@ -59337,6 +59349,29 @@
             "contribution": "Coordinator-recorded cloud implementer claim",
             "evidence_source": "dbb7634386c2509792d4d39c7b7d66ee077e0fbb",
             "uncertainty": "Token/quota coverage unknown"
+          }
+        },
+        {
+          "date": "2026-12-27T19:48:02.248Z",
+          "reason": "Owner paused other agents; release stale unsubmitted claim. Any earlier draft branch is preserved as reference only.",
+          "prior_claim": {
+            "role": "I",
+            "worker_id": "I-cloud-chatgpt-1225-1250",
+            "claimed_at": "2026-12-25T18:52:07.732Z",
+            "heartbeat_at": "2026-12-25T18:52:07.732Z",
+            "base_sha": "dbb7634386c2509792d4d39c7b7d66ee077e0fbb"
+          },
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-claude-owner-session",
+            "harness": "Claude Code cloud",
+            "model": "Claude Sonnet",
+            "provider": "Anthropic",
+            "routing": "owner-directed session",
+            "effort": null,
+            "contribution": "queue-only coordinator transitions",
+            "evidence_source": "origin/main queue; owner statement in chat that other agents are paused",
+            "uncertainty": "token usage not exposed"
           }
         }
       ]
@@ -78126,14 +78161,8 @@
       "acceptance": [
         "Inspect exact owner-merged PR #2 and F-158 independently reviewed evidence. Explain Docker 24.0 ADD --checksum labs frontend workaround vs current stock build, identify minimal proposed reproducible remedy and tradeoffs for pinned external oracle, no protected changes, no network downloads/builds or owner-host evidence claim. Distinguish observed laptop result from static reasoning; identify exact owner approval and external verification required before any recipe change. Report-only, independently reviewed."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-cloud-chatgpt-f195-1227-1843",
-        "claimed_at": "2026-12-27T18:43:39.319Z",
-        "heartbeat_at": "2026-12-27T18:43:39.319Z",
-        "base_sha": "194dd4ef7b82be9eaa745d02ee1053fefc45f969"
-      },
+      "status": "blocked",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -78303,6 +78332,29 @@
             "evidence_source": "194dd4ef7b82be9eaa745d02ee1053fefc45f969",
             "uncertainty": "Cloud, no actual laptop capability or usage counters."
           }
+        },
+        {
+          "date": "2026-12-27T19:48:02.248Z",
+          "reason": "Superseded: owner-directed PR #3 (8987186) removed ADD --checksum, the subject of this assessment. Report candidate preserved; no further review quota.",
+          "prior_claim": {
+            "role": "R",
+            "worker_id": "R-cloud-chatgpt-f195-1227-1843",
+            "claimed_at": "2026-12-27T18:43:39.319Z",
+            "heartbeat_at": "2026-12-27T18:43:39.319Z",
+            "base_sha": "194dd4ef7b82be9eaa745d02ee1053fefc45f969"
+          },
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-claude-owner-session",
+            "harness": "Claude Code cloud",
+            "model": "Claude Sonnet",
+            "provider": "Anthropic",
+            "routing": "owner-directed session",
+            "effort": null,
+            "contribution": "queue-only coordinator transitions",
+            "evidence_source": "origin/main queue; owner statement in chat that other agents are paused",
+            "uncertainty": "token usage not exposed"
+          }
         }
       ]
     },
@@ -78320,14 +78372,8 @@
       "acceptance": [
         "Update stale historical operator guidance with exact F-158 attempt 3 reviewed report pin, PR #2 image and original vs patched 26/26 host/container checks reported by laptop R, 14 provider turns/25, no overage reported but charges unknown, measured previous failures and distinct stock build compatibility limitation. Note R corrections and that verified receipt is not automatic publication or promotion; cite real reviewed evidence, no private data or raw logs. No changes to checks, config, runtime or deployment. Run preserved node --test plus deterministic bridge self-test and inspect exact pinned citations; independent R."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-cloud-chatgpt-1227-1243-f196",
-        "claimed_at": "2026-12-27T18:43:47.334Z",
-        "heartbeat_at": "2026-12-27T18:43:47.334Z",
-        "base_sha": "da3be85fea9af1164b45b6b444e25c303367f205"
-      },
+      "status": "review_ready",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -78496,6 +78542,29 @@
             "contribution": "Claim independent review",
             "evidence_source": "origin/main da3be85fea9af1164b45b6b444e25c303367f205",
             "uncertainty": null
+          }
+        },
+        {
+          "date": "2026-12-27T19:48:02.248Z",
+          "reason": "Owner paused the claiming cloud worker; release claim for independent laptop R. Note for R: PR #3 (8987186) replaced ADD --checksum after this candidate, so check its stock-build limitation wording against current main and request changes if stale.",
+          "prior_claim": {
+            "role": "R",
+            "worker_id": "R-cloud-chatgpt-1227-1243-f196",
+            "claimed_at": "2026-12-27T18:43:47.334Z",
+            "heartbeat_at": "2026-12-27T18:43:47.334Z",
+            "base_sha": "da3be85fea9af1164b45b6b444e25c303367f205"
+          },
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-claude-owner-session",
+            "harness": "Claude Code cloud",
+            "model": "Claude Sonnet",
+            "provider": "Anthropic",
+            "routing": "owner-directed session",
+            "effort": null,
+            "contribution": "queue-only coordinator transitions",
+            "evidence_source": "origin/main queue; owner statement in chat that other agents are paused",
+            "uncertainty": "token usage not exposed"
           }
         }
       ]
@@ -82306,6 +82375,22 @@
         "contribution": "Complete F-197 reviewed usage snapshot report",
         "evidence_source": "R review a9d593edb1e696b5973d7b5ef838d6991d8a9af2; approve head e41a0edeb584272f159021590e35460ef51a3485; R confirmed private/cli-result mapping and public sanitization; cloud node --test 26/26",
         "uncertainty": "C did not read private bundle; report not merged to main"
+      }
+    },
+    {
+      "date": "2026-12-27T19:48:02.248Z",
+      "decision": "Owner paused other agents and asked this session to continue the factory. Released F-196 to review_ready and F-153/F-002 to ready; blocked superseded F-195.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "queue-only coordinator transitions",
+        "evidence_source": "origin/main queue; owner statement in chat that other agents are paused",
+        "uncertainty": "token usage not exposed"
       }
     }
   ],
