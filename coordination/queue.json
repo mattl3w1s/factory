@@ -73531,15 +73531,76 @@
       "acceptance": [
         "Current operator usage guide lacks promoted F-180 input failure contract. Add concise description of fixed nonzero error categories on invalid args, unreadable file, malformed JSON or queue containers, changed queue, no partial summary or raw error/paths; allow legacy null/missing record collections and existing unknown telemetry. Explain F-178 safe F-numeric display IDs, unrecognized status mapped unknown, omitted malformed IDs not actual missing work. Preserve prior valid routing/token/documented commands; do not change reserved F-170 queue-summary guide. Verify actual current CLI negative and positive bounded fixture and preserved node --test with real pinned tools; independent R. Only docs/usage.md, no actual native/paid/secret work."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-27T13:01:27Z",
-        "heartbeat_at": "2026-12-27T13:01:27Z",
-        "base_sha": "bf1c75061c8b1cc8392b48538f6e7d62ce697e8f"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-27T13:01:57Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-27T13:01:27Z",
+            "heartbeat_at": "2026-12-27T13:01:27Z",
+            "base_sha": "bf1c75061c8b1cc8392b48538f6e7d62ce697e8f"
+          },
+          "candidate": {
+            "branch": "claude/f-185-summary-cli-usage-8ed0",
+            "base_sha": "58fd2eded9241565e2cbb3f15daff9faabdd1738",
+            "head_sha": "2dd940891b07351de9719a5fed14cd6368fb96e3",
+            "changed_paths": [
+              "docs/usage.md"
+            ]
+          },
+          "summary": "docs/usage.md: F-180 fail-closed CLI error categories, no partial/raw paths; legacy null collections; F-178 F-numeric task_ids, unknown status, omitted malformed IDs vs counted work. Preserves routing/token examples; points to queue-summary.md for F-170.",
+          "commands": [
+            {
+              "command": "mise exec -- node --test",
+              "expected": "26/26",
+              "observed": "26 pass"
+            },
+            {
+              "command": "mise exec -- node docs/tools/queue-summary.mjs --self-test",
+              "expected": "CLI input suite",
+              "observed": "pass"
+            },
+            {
+              "command": "bounded negative CLI smoke (invalid JSON fixture)",
+              "expected": "queue_invalid_json only",
+              "observed": "single category line, no path leak"
+            }
+          ],
+          "missing_evidence": [
+            "Independent R review"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Docs-only; deterministic checks; no dispatch."
+          },
+          "elapsed_ms": 600000,
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "model": "Grok 4.7",
+            "provider": "Cursor",
+            "model_version": "cursor-grok-4.6",
+            "routing": "cursor-native-laptop",
+            "contribution": "F-185 usage guide CLI input contract",
+            "evidence_source": "claim 58fd2eded9241565e2cbb3f15daff9faabdd1738; candidate 2dd940891b07351de9719a5fed14cd6368fb96e3",
+            "uncertainty": null
+          }
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -73571,6 +73632,23 @@
             "routing": "cursor-native-laptop",
             "contribution": "F-185 claim",
             "evidence_source": "origin/main bf1c75061c8b1cc8392b48538f6e7d62ce697e8f",
+            "uncertainty": null
+          }
+        },
+        {
+          "date": "2026-12-27T13:01:57Z",
+          "reason": "Submit F-185 attempt 1 for independent review.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "model": "Grok 4.7",
+            "provider": "Cursor",
+            "model_version": "cursor-grok-4.6",
+            "routing": "cursor-native-laptop",
+            "contribution": "F-185 usage guide CLI input contract",
+            "evidence_source": "claim 58fd2eded9241565e2cbb3f15daff9faabdd1738; candidate 2dd940891b07351de9719a5fed14cd6368fb96e3",
             "uncertainty": null
           }
         }
