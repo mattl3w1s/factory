@@ -78397,14 +78397,8 @@
       "acceptance": [
         "Update stale historical operator guidance with exact F-158 attempt 3 reviewed report pin, PR #2 image and original vs patched 26/26 host/container checks reported by laptop R, 14 provider turns/25, no overage reported but charges unknown, measured previous failures and distinct stock build compatibility limitation. Note R corrections and that verified receipt is not automatic publication or promotion; cite real reviewed evidence, no private data or raw logs. No changes to checks, config, runtime or deployment. Run preserved node --test plus deterministic bridge self-test and inspect exact pinned citations; independent R."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-27T19:49:15.345Z",
-        "heartbeat_at": "2026-12-27T19:49:15.345Z",
-        "base_sha": "80e97807c4d3dc60c644c9d8523757d9fb5eeafb"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -78488,7 +78482,111 @@
           }
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-27T19:50:43.882Z",
+          "worker_id": "R-laptop-01",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "claimed_at": "2026-12-27T19:49:15.345Z",
+            "heartbeat_at": "2026-12-27T19:50:43.882Z",
+            "base_sha": "80e97807c4d3dc60c644c9d8523757d9fb5eeafb"
+          },
+          "verdict": "changes_required",
+          "candidate": {
+            "branch": "claude/f-196-runtime-milestone-doc",
+            "base_sha": "5cbf54f863659e3948862c83760e6daa195875bf",
+            "head_sha": "f729919f39abc9f127539ee713542bfb5ad412e5",
+            "changed_paths": [
+              "docs/runtime-job-bridge.md"
+            ]
+          },
+          "summary": "Scope, pins, figures and tests verify, but the stock build limitation paragraph is stale against current main: PR #3 (8987186, merged 19:29Z, after submission) replaced ADD --checksum. Changes required to that wording; one non-blocking addition about F-170 promotion. No candidate change, no promotion.",
+          "findings": [
+            {
+              "severity": "medium",
+              "blocking": true,
+              "detail": "docs/runtime-job-bridge.md, \"Stock build limitation\": \"Do not treat the unmodified recipe as verified on that Docker version.\" On current main the unmodified recipe is the post-PR #3 one: 8987186 moved the age checksum from ADD --checksum into a RUN step so that it builds on Docker 24.0. Promoted as written, the guide would tell operators the current recipe is unverified or needs a labs syntax line.",
+              "suggested_fix": "Word it as historical: the recipe at pin 26fdae5 (PR #2) failed on Docker 24.0 for ADD --checksum and attempt 3 used a local labs syntax line. Then state that 8987186 (PR #3) replaced it with a RUN checksum check, and that PR #3 reports amd64 build with 26/26, arm64 build and baseline_passed on the owner Mac (owner-reported, not reproduced by R). Note that image id 77ead459 and the attempt 3 results belong to the PR #2 recipe; a rebuild needs a new preflight."
+            },
+            {
+              "severity": "low",
+              "blocking": false,
+              "detail": "The milestone section says the bridge does not push or merge and publishing is a separate step, but omits that the attempt 3 patch was later promoted through that separate path: F-170, integration commit 6d8f31ef19cdd449223919f6941c9a6070a9aea2 (on main, docs/queue-summary.md only), completed 2026-12-27T18:39Z. A reader may think the patch is still unapplied. One sentence would fix it."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-only 5cbf54f f729919; git diff --check",
+              "expected": "allowed path only, clean",
+              "observed": "docs/runtime-job-bridge.md only; clean; remote branch equals reviewed head"
+            },
+            {
+              "command": "node 24.11.0 node --test on base 5cbf54f, candidate f729919, and candidate diff applied to main 2b0d5cf",
+              "expected": "26/26",
+              "observed": "26 pass, 0 fail, 0 skipped on each"
+            },
+            {
+              "command": "runtime-job-bridge --self-test, runtime-bridge-smoke, self-host-baseline-preflight --self-test on the same three trees",
+              "expected": "pass",
+              "observed": "passed 5; 15 checks passed; 31 cases passed on each"
+            },
+            {
+              "command": "compare pins, figures and attempt table with F-158 report at e6736e04, F-158 review (queue) and F-176 report at b3f2fb2e",
+              "expected": "match",
+              "observed": "match; review at 4da09426 is approve of e6736e04; 26fdae5, 881813a2, 4da09426 are on main"
+            },
+            {
+              "command": "HTTP HEAD on the GitHub links in added diff lines",
+              "expected": "200",
+              "observed": "6 of 6 returned 200"
+            },
+            {
+              "command": "gh pr view 2 and 3; git show 8987186; git log 5cbf54f..main",
+              "expected": "candidate wording matches current main",
+              "observed": "PR #2 merge 26fdae5 confirmed; PR #3 changed verify.Dockerfile after submission; stock build wording stale"
+            }
+          ],
+          "missing_checks": [
+            "Current verify.Dockerfile not built: a build would fetch from the network and retag the local image pinned by earlier evidence.",
+            "No Factory run, inference or container check repeated (documentation task).",
+            "Private F-158 records not reopened."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Reviewer session counters and quota not exposed to the worker."
+          },
+          "elapsed_ms": 88537,
+          "retries": 0,
+          "interventions": 0,
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "8968238e-c52d-4438-86c3-41065af9eb4d",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "Sonnet 5.6",
+            "provider": "Anthropic",
+            "model_version": "claude-sonnet-5-6",
+            "routing": "native Claude Code on owner laptop",
+            "effort": null,
+            "contribution": "Independent exact F-196 attempt 1 documentation review",
+            "evidence_source": "candidate f729919f39abc9f127539ee713542bfb5ad412e5 (base 5cbf54f863659e3948862c83760e6daa195875bf); integration check on 2b0d5cfb0da32227d053e63027f7bb90b9ce34bf; F-158 report e6736e04; queue F-158 review at 4da09426; F-176 report b3f2fb2e; PR #3 metadata; 8987186 diff",
+            "uncertainty": "Runtime figures checked against reviewed public records only; private owner-laptop records not reopened for this task. Billing not observed."
+          },
+          "limitations": [
+            "Review only. Not promoted. C returns the task for correction or decides otherwise."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-27T18:34:43.636Z",
@@ -78616,6 +78714,26 @@
             "contribution": "F-196 review claim only",
             "evidence_source": "origin/main 80e97807c4d3dc60c644c9d8523757d9fb5eeafb",
             "uncertainty": null
+          }
+        },
+        {
+          "date": "2026-12-27T19:50:43.882Z",
+          "reason": "R submits F-196 attempt 1 review: changes_required (stock build limitation wording stale after PR #3; non-blocking F-170 promotion note). No candidate change or promotion.",
+          "reviewed_head": "f729919f39abc9f127539ee713542bfb5ad412e5",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "8968238e-c52d-4438-86c3-41065af9eb4d",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "Sonnet 5.6",
+            "provider": "Anthropic",
+            "model_version": "claude-sonnet-5-6",
+            "routing": "native Claude Code on owner laptop",
+            "effort": null,
+            "contribution": "Independent exact F-196 attempt 1 documentation review",
+            "evidence_source": "candidate f729919f39abc9f127539ee713542bfb5ad412e5 (base 5cbf54f863659e3948862c83760e6daa195875bf); integration check on 2b0d5cfb0da32227d053e63027f7bb90b9ce34bf; F-158 report e6736e04; queue F-158 review at 4da09426; F-176 report b3f2fb2e; PR #3 metadata; 8987186 diff",
+            "uncertainty": "Runtime figures checked against reviewed public records only; private owner-laptop records not reopened for this task. Billing not observed."
           }
         }
       ]
@@ -82445,5 +82563,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-27T19:49:22.178Z"
+  "updated_at": "2026-12-27T19:50:43.882Z"
 }
