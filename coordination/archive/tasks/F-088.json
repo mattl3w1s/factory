@@ -1,0 +1,826 @@
+{
+  "id": "F-088",
+  "title": "Build a reproducible offline context-retrieval relevance fixture",
+  "kind": "code",
+  "priority": 12,
+  "depends_on": [
+    "F-003",
+    "F-021",
+    "F-022",
+    "F-024"
+  ],
+  "allowed_paths": [
+    "docs/tools/context-relevance-fixture.mjs",
+    "docs/context-relevance-fixture.md"
+  ],
+  "acceptance": [
+    "Create opt-in standalone research/support utility using only existing graph/context retrieval functions in a temporary synthetic Git checkout, with fixed small local task and misleading-locality/nonlocal dependency task, explicitly preregistered relevant file sets and an unrestricted listing baseline. Compare minimal listing versus existing graph/focused/tools or projected discovery where supported using same fixture and documented query sequence. Report initial materialization, relevant-file recall, irrelevant-file count, expansion needed, bytes and wall time separately; deterministic results or explicit unknown. No model calls, no actual token/quota or code-quality claims.",
+    "Create/dispose synthetic data only; do not modify Factory runtime graph/context/kernel, benchmark, tests, policy, existing oracle, queue, web, or coordination files. No dependencies or network. This fixture is research evidence, not a promotion oracle. Freeze task expectations before measurement, preserve minimal control and document limits (file relevance is not verified solver correctness).",
+    "Self-test known local/nonlocal relevance and incomplete coverage, malformed input and cleanup; verify reproducible counts, record commands and sanitized evidence, run baseline node --test. Independent review required."
+  ],
+  "status": "complete",
+  "attempts": [
+    {
+      "attempt": 1,
+      "submitted_at": "2026-12-25T02:43:50Z",
+      "worker_id": "I-laptop-bc7e138b3e",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "claimed_at": "2026-12-25T02:43:00Z",
+        "heartbeat_at": "2026-12-25T02:43:50Z",
+        "base_sha": "1b0a38a4e2068302992fe6ebb66ff4a20ebd28dc"
+      },
+      "candidate": {
+        "branch": "cursor/f-088-context-relevance-fixture-8ed0",
+        "base_sha": "1b0a38a4e2068302992fe6ebb66ff4a20ebd28dc",
+        "head_sha": "83987a1ce794b2b5e99625a4ca341ecacae9ffcb",
+        "changed_paths": [
+          "docs/tools/context-relevance-fixture.mjs",
+          "docs/context-relevance-fixture.md"
+        ]
+      },
+      "summary": "Added an opt-in offline context-retrieval relevance fixture with frozen local and nonlocal tasks, unrestricted listing baseline, and separate materialization, recall, irrelevant-file, expansion, bytes, and wall-time measurements. Self-test 8/8. No model calls. Claude was not retried after the F-087 git-fetch permission block.",
+      "commands": [
+        {
+          "command": "node docs/tools/context-relevance-fixture.mjs --self-test",
+          "expected": "fixture self-test succeeds",
+          "observed": "8 checks passed"
+        },
+        {
+          "command": "node docs/tools/context-relevance-fixture.mjs",
+          "expected": "deterministic counts for frozen tasks",
+          "observed": "minimal listing recall 1; nonlocal graph initial recall 0.5 with expansion 1; research_only true; model_calls 0"
+        },
+        {
+          "command": "node docs/tools/context-relevance-fixture.mjs --task missing",
+          "expected": "malformed task fails closed",
+          "observed": "invalid_task"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline pass",
+          "observed": "26 pass, 0 fail"
+        }
+      ],
+      "missing_evidence": [
+        "Claude was not retried after the F-087 git-fetch permission block.",
+        "Quota not measured.",
+        "Wall time is measured locally and is not a quality claim."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Cursor worker counters were not exposed. Unknown is null, not zero."
+      },
+      "elapsed_ms": 300000,
+      "provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+        "effort": null,
+        "contribution": "F-088 offline context-retrieval relevance fixture",
+        "evidence_source": "claim base 1b0a38a, candidate 83987a1, self-test, and node --test",
+        "uncertainty": "Claude was not invoked for F-088 after the earlier permission block"
+      },
+      "limitations": [
+        "Research fixture only; not a promotion oracle.",
+        "File relevance is not solver correctness.",
+        "Not promoted."
+      ]
+    },
+    {
+      "attempt": 2,
+      "submitted_at": "2026-12-25T02:56:58Z",
+      "worker_id": "I-laptop-bc7e138b3e",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "claimed_at": "2026-12-25T02:56:20Z",
+        "heartbeat_at": "2026-12-25T02:56:58Z",
+        "base_sha": "7749894e93cb8c23ba4050f03cdcfd8f67a022db"
+      },
+      "candidate": {
+        "branch": "cursor/f-088-context-relevance-fixture-a2-8ed0",
+        "base_sha": "7749894e93cb8c23ba4050f03cdcfd8f67a022db",
+        "head_sha": "10de274269688df080e83ba7601832c5d740034c",
+        "changed_paths": [
+          "docs/tools/context-relevance-fixture.mjs",
+          "docs/context-relevance-fixture.md"
+        ]
+      },
+      "summary": "Attempt 2 makes tools search use frozen content queries twice and tax, with no graph fallback. Nonlocal tools recall is 1; nonlocal graph recall stays 0.5 with expansion 1. Self-test locks incomplete coverage and fixture checkout plus projected view/run disposal. Self-test 14/14. Claude poll dispatch could not fetch origin and made no claim.",
+      "commands": [
+        {
+          "command": "FACTORY_WORKER_BACKEND=claude FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/poll.mjs I",
+          "expected": "dispatch F-088",
+          "observed": "Claude reported git fetch approval refusal; no claim; poll stopped"
+        },
+        {
+          "command": "node docs/tools/context-relevance-fixture.mjs --self-test",
+          "expected": "corrected self-test succeeds",
+          "observed": "14 checks passed"
+        },
+        {
+          "command": "node docs/tools/context-relevance-fixture.mjs --task nonlocal --strategy tools",
+          "expected": "content search hits pay.mjs and tax.mjs without graph fallback",
+          "observed": "selected lib/tax.mjs and src/checkout/pay.mjs; recall 1"
+        },
+        {
+          "command": "node docs/tools/context-relevance-fixture.mjs --task nonlocal --strategy graph",
+          "expected": "incomplete graph coverage remains measurable",
+          "observed": "selected src/checkout/pay.mjs; recall 0.5; expansion_needed 1"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline pass",
+          "observed": "26 pass, 0 fail"
+        }
+      ],
+      "missing_evidence": [
+        "Claude dispatch did not complete the claim or implementation.",
+        "Quota not measured."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Claude dispatch ran but counters were not exposed. Cursor worker counters were not exposed. Unknown is null, not zero."
+      },
+      "elapsed_ms": 180000,
+      "provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+        "effort": null,
+        "contribution": "F-088 attempt 2 context-relevance fixture corrections",
+        "evidence_source": "claim base 7749894, candidate 10de274, self-test, fixture runs, and node --test",
+        "uncertainty": "Claude dispatch token usage not exposed"
+      },
+      "limitations": [
+        "Research fixture only; file relevance is not solver correctness.",
+        "Not promoted."
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "reviewed_at": "2026-12-25T02:51:44Z",
+      "worker_id": "R-laptop-d1a93f6a",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "claimed_at": "2026-12-25T02:49:59Z",
+        "heartbeat_at": "2026-12-25T02:51:44Z",
+        "base_sha": "18568c26b009a7f8101d407eef77ac241511110e"
+      },
+      "verdict": "changes_required",
+      "candidate": {
+        "branch": "cursor/f-088-context-relevance-fixture-8ed0",
+        "base_sha": "1b0a38a4e2068302992fe6ebb66ff4a20ebd28dc",
+        "head_sha": "83987a1ce794b2b5e99625a4ca341ecacae9ffcb",
+        "changed_paths": [
+          "docs/tools/context-relevance-fixture.mjs",
+          "docs/context-relevance-fixture.md"
+        ]
+      },
+      "summary": "Independent review requires changes on F-088. Candidate adds only the allowed fixture utility and docs. Independent runs show a temporary synthetic checkout, frozen local and nonlocal tasks, unrestricted minimal listing, separate measurements, deterministic non-time counts, no leftover factory-rel directories, research_only true, model_calls 0, and node --test 26/26. The tools strategy does not measure bounded search on either frozen task: the chosen queries helper and checkout miss fixture file contents, both runs fall back to graph hints, and tools selected files are identical to graph. The self-test nonlocal graph assertion is tautological, and the cleanup check does not verify fixture disposal. Claude plan-only inspection recommended changes_required after reading the candidate; independent R checks reproduced the tools fallback and self-test gaps. Not promoted.",
+      "findings": [
+        {
+          "severity": "defect",
+          "material": true,
+          "detail": "tools discovery is not actually compared on the frozen tasks. The query is the first prompt word longer than three characters: helper for the local task and checkout for the nonlocal task. Independent searchFiles probes found no content hits for either query. The candidate then falls back to contextHint, so tools selected files equal graph selected files on both tasks. Docs describe tools as bounded search then graph-neighbor expansion and do not record the query or the fallback. Acceptance requires comparing tools discovery where supported using the same fixture and a documented query sequence."
+        },
+        {
+          "severity": "defect",
+          "material": true,
+          "detail": "Self-test does not reliably cover the required incomplete-coverage and cleanup cases. The nonlocal graph assertion accepts recall < 1 or expansion_needed >= 0, which is always true. The cleanup check creates and removes a separate empty temp directory and never asserts that runFixture removed its synthetic checkout or projection directories. Independent R runs did observe nonlocal graph recall 0.5 with expansion_needed 1, reproducible non-time counts, and no leftover factory-rel directories, but the candidate self-test would still pass if those cases regressed."
+        },
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Diff is limited to docs/tools/context-relevance-fixture.mjs and docs/context-relevance-fixture.md from base 1b0a38a. Independent full runs: minimal listing recall 1 on both tasks; local focused/projected recall 1 with decoy.mjs; nonlocal graph recall 0.5 with expansion 1 and later coverage; focused and projected nonlocal recall 1 via the tax import; reported bytes match fixture file sizes 342/326/171/113/155. Malformed --task missing and --strategy nope fail closed. Current main does not yet contain the fixture files. Runtime graph/context/projection files were not modified. node --test 26/26."
+        },
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "The nonlocal task demonstrates a missed one-hop import, not a nearby misleading file: src/checkout contains only pay.mjs. The local task does include decoy.mjs. --task toString fails as fixture_failed rather than invalid_task; --task '' runs both tasks; an unknown option prints a parseArgs stack. Frozen-task expansion always ended covered, so expansion_needed 0 on an uncovered stall was not observed."
+        },
+        {
+          "severity": "limitation",
+          "material": false,
+          "detail": "Research fixture only; not a promotion oracle. File relevance is not solver correctness. Wall time is local and includes the expansion walk. Claude could not run node commands. F-062 remains blocked. F-002 claim was not stolen."
+        }
+      ],
+      "commands": [
+        {
+          "command": "git diff --name-status 1b0a38a..83987a1",
+          "expected": "only docs/tools/context-relevance-fixture.mjs and docs/context-relevance-fixture.md",
+          "observed": "A docs/context-relevance-fixture.md; A docs/tools/context-relevance-fixture.mjs"
+        },
+        {
+          "command": "node docs/tools/context-relevance-fixture.mjs --self-test",
+          "expected": "self-test succeeds and actually covers incomplete coverage and cleanup",
+          "observed": "printed 8 checks passed; nonlocal graph assertion is tautological; cleanup check uses a separate temp directory"
+        },
+        {
+          "command": "node docs/tools/context-relevance-fixture.mjs twice",
+          "expected": "deterministic non-time counts; research_only; model_calls 0",
+          "observed": "counts excluding wall time matched; research_only true; promotion_oracle false; model_calls 0; nonlocal graph recall 0.5 expansion 1"
+        },
+        {
+          "command": "independent searchFiles probes for helper and checkout; compare tools and graph selected files",
+          "expected": "tools uses bounded search on the frozen tasks",
+          "observed": "no content hits; tools selected files identical to graph on both tasks"
+        },
+        {
+          "command": "node docs/tools/context-relevance-fixture.mjs --task missing and --strategy nope",
+          "expected": "malformed input fails closed",
+          "observed": "invalid_task and invalid_strategy; exit 1"
+        },
+        {
+          "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-088 inspection",
+          "expected": "Claude reviews local candidate without git network",
+          "observed": "Claude recommended changes_required after reading the candidate; node commands required approval and were not counted as a candidate defect"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline pass",
+          "observed": "26 pass, 0 fail"
+        }
+      ],
+      "missing_evidence": [
+        "Claude could not run the self-test, fixture, or node --test because those commands required approval.",
+        "Quota not measured."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Claude plan-only preflight reported first-party claude.ai Pro and Sonnet. Token usage and quota coverage were not exposed. Unknown is null, not zero."
+      },
+      "elapsed_ms": 180000,
+      "provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+        "harness_version": null,
+        "model": "sonnet",
+        "provider": "claude.ai",
+        "model_version": null,
+        "routing": "official Claude Code first-party subscription, plan-only",
+        "effort": null,
+        "contribution": "independent F-088 context-relevance fixture review",
+        "evidence_source": "pinned candidate 83987a1, independent fixture reruns, searchFiles probes, Claude local inspection, and node --test",
+        "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+      },
+      "limitations": [
+        "Code candidate; not promoted.",
+        "Research fixture only; not a promotion oracle.",
+        "Does not review or release F-062.",
+        "Does not overlap claimed F-002 web work."
+      ]
+    },
+    {
+      "reviewed_at": "2026-12-25T03:03:38Z",
+      "worker_id": "R-laptop-d1a93f6a",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "claimed_at": "2026-12-25T03:02:39Z",
+        "heartbeat_at": "2026-12-25T03:03:38Z",
+        "base_sha": "a09119cfac1ea67f82cc127b30585c7e7fa340b4"
+      },
+      "verdict": "approve",
+      "candidate": {
+        "branch": "cursor/f-088-context-relevance-fixture-a2-8ed0",
+        "base_sha": "7749894e93cb8c23ba4050f03cdcfd8f67a022db",
+        "head_sha": "10de274269688df080e83ba7601832c5d740034c",
+        "changed_paths": [
+          "docs/tools/context-relevance-fixture.mjs",
+          "docs/context-relevance-fixture.md"
+        ]
+      },
+      "summary": "Independent review approves F-088 attempt 2. Previous findings are fixed: tools search uses frozen content queries twice and tax, does not fall back to graph hints, and selected files differ from graph on both frozen tasks. Self-test locks nonlocal graph recall 0.5 with expansion 1 and checks disposal of the fixture checkout plus projected view and run directories. Independent reruns reproduced deterministic non-time counts, research_only true, model_calls 0, and no leftover factory-rel directories. Claude plan-only inspection recommended approve after reading the candidate; independent R checks ran the documented commands. node --test 26/26. Not promoted.",
+      "findings": [
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Previous tools finding rechecked: content queries twice and tax hit the preregistered relevant files; helper and checkout still miss fixture contents. Independent runs: local tools selected add.mjs and util.mjs; nonlocal tools selected pay.mjs and tax.mjs with recall 1; nonlocal graph selected only pay.mjs with recall 0.5 and expansion_needed 1. Tools selected files are not identical to graph on either task. No graph fallback remains in the tools path."
+        },
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Previous self-test finding rechecked: the tautological nonlocal graph assertion is gone; self-test locks recall 0.5 and expansion 1, tools differing from graph, and existsSync false for created fixture, view, and run directories. Independent leftover factory-rel directories were empty after self-test and full runs. Diff adds only the two allowed files. Counts excluding wall time matched across two full runs. Malformed --task missing and --strategy nope fail closed. node --test 26/26."
+        },
+        {
+          "severity": "limitation",
+          "material": false,
+          "detail": "The nonlocal task still has no irrelevant file under src/checkout; it measures a missed one-hop import. The local task includes decoy.mjs. Frozen tools queries were chosen to appear in the relevant files, so tools recall 1 is not a retrieval-quality claim. Self-test prints a hardcoded 14. Fixture git calls inherit the caller environment. Research fixture only; not a promotion oracle. Claude could not run node commands. F-062 remains blocked. F-002 claim was not stolen."
+        }
+      ],
+      "commands": [
+        {
+          "command": "git diff --name-status 7749894..10de274",
+          "expected": "only docs/tools/context-relevance-fixture.mjs and docs/context-relevance-fixture.md",
+          "observed": "A docs/context-relevance-fixture.md; A docs/tools/context-relevance-fixture.mjs"
+        },
+        {
+          "command": "node docs/tools/context-relevance-fixture.mjs --self-test",
+          "expected": "corrected self-test succeeds",
+          "observed": "14 checks passed"
+        },
+        {
+          "command": "node docs/tools/context-relevance-fixture.mjs twice",
+          "expected": "deterministic non-time counts; tools differs from graph",
+          "observed": "counts matched; local and nonlocal tools selected files differ from graph; nonlocal graph recall 0.5 expansion 1; nonlocal tools recall 1"
+        },
+        {
+          "command": "independent content-query check for twice, tax, helper, and checkout",
+          "expected": "frozen tools queries hit fixture contents; previous prompt words do not",
+          "observed": "twice hits add.mjs and util.mjs; tax hits pay.mjs and tax.mjs; helper and checkout hit none"
+        },
+        {
+          "command": "node docs/tools/context-relevance-fixture.mjs --task missing and --strategy nope",
+          "expected": "malformed input fails closed",
+          "observed": "invalid_task and invalid_strategy; exit 1"
+        },
+        {
+          "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-088 attempt 2 inspection",
+          "expected": "Claude reviews local candidate without git network",
+          "observed": "Claude recommended approve after reading the candidate; node commands required approval and were not counted as a candidate defect"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline pass",
+          "observed": "26 pass, 0 fail"
+        }
+      ],
+      "missing_evidence": [
+        "Claude could not run the self-test, fixture, or node --test because those commands required approval.",
+        "Quota not measured."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Claude plan-only preflight reported first-party claude.ai Pro and Sonnet. Token usage and quota coverage were not exposed. Unknown is null, not zero."
+      },
+      "elapsed_ms": 140000,
+      "provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+        "harness_version": null,
+        "model": "sonnet",
+        "provider": "claude.ai",
+        "model_version": null,
+        "routing": "official Claude Code first-party subscription, plan-only",
+        "effort": null,
+        "contribution": "independent F-088 attempt 2 context-relevance fixture review",
+        "evidence_source": "pinned candidate 10de274, independent fixture reruns, content-query checks, Claude local inspection, and node --test",
+        "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+      },
+      "limitations": [
+        "Code candidate; not promoted.",
+        "Research fixture only; not a promotion oracle.",
+        "Does not review or release F-062.",
+        "Does not overlap claimed F-002 web work."
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-25T02:38:43Z",
+      "reason": "Move beyond repetitive graph/listing reports toward a repeatable offline relevance comparator; no new inference or protected changes.",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub coordinator",
+        "effort": null,
+        "contribution": "hourly reconciliation and bounded efficiency dispatch",
+        "evidence_source": "fresh main queue blob 8ef8ca42bbbcd73f01cfe3f9b315b5e303ebfd61, pinned comparisons of candidate/base and integration ancestry/blob checks, independent R records",
+        "uncertainty": "exact model variant/effort unavailable; did not rerun laptop tests, model calls or billing checks"
+      }
+    },
+    {
+      "date": "2026-12-25T02:43:00Z",
+      "reason": "Claim F-088 for laptop I implementation. Claude was not retried after the F-087 git-fetch permission block. Leave F-062 blocked. Do not steal F-002.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+        "effort": null,
+        "contribution": "atomic F-088 claim; no implementation yet",
+        "evidence_source": "fresh origin/main 1b0a38a4e2068302992fe6ebb66ff4a20ebd28dc",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T02:43:50Z",
+      "reason": "Submit F-088 at 83987a1ce794b2b5e99625a4ca341ecacae9ffcb. Diff limited to docs/tools/context-relevance-fixture.mjs and docs/context-relevance-fixture.md. Independent review required. No promotion.",
+      "reviewed_head": "83987a1ce794b2b5e99625a4ca341ecacae9ffcb",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+        "effort": null,
+        "contribution": "F-088 submission after laptop implementation",
+        "evidence_source": "fresh origin/main 3ac03c25db18ce51e3a0cb0089550acd2464294d",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T02:46:32Z",
+      "reason": "Release F-088 from submitted to review_ready at 83987a1ce794b2b5e99625a4ca341ecacae9ffcb. Diff limited to allowed docs/tools/context-relevance-fixture.mjs and docs/context-relevance-fixture.md. Leave F-062 blocked. No promotion.",
+      "reviewed_head": "83987a1ce794b2b5e99625a4ca341ecacae9ffcb",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at 6d15eac83a984222a1124fb0a7a7b679ae28b792, verified F-083 integration and candidate diffs, coordinator note c-complete-f083-f086-release-f087-f088.md; coordinator commit 63f24a930bd3b44046f267c9eb3d84f63f01cfb2 was not fetchable",
+        "uncertainty": "exact coordinator queue blob 276a5baee3ed7ec04aa31c9b200637a5eb3aaf3b was unavailable; reconstruction follows the intended status changes and preserves later claims and review handoffs"
+      }
+    },
+    {
+      "date": "2026-12-25T02:49:59Z",
+      "reason": "Claim F-088 for independent review of candidate 83987a1ce794b2b5e99625a4ca341ecacae9ffcb. Leave F-062 blocked. Do not steal F-002.",
+      "reviewed_head": "83987a1ce794b2b5e99625a4ca341ecacae9ffcb",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "atomic F-088 review claim",
+        "evidence_source": "fresh origin/main 18568c26b009a7f8101d407eef77ac241511110e",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T02:51:44Z",
+      "reason": "Record F-088 independent review changes_required at 83987a1ce794b2b5e99625a4ca341ecacae9ffcb. Tools strategy falls back to graph hints on both frozen tasks, and the self-test does not reliably lock incomplete coverage or fixture cleanup. Leave F-062 blocked. No promotion.",
+      "reviewed_head": "83987a1ce794b2b5e99625a4ca341ecacae9ffcb",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+        "harness_version": null,
+        "model": "sonnet",
+        "provider": "claude.ai",
+        "model_version": null,
+        "routing": "official Claude Code first-party subscription, plan-only",
+        "effort": null,
+        "contribution": "independent F-088 review handoff",
+        "evidence_source": "fresh origin/main after F-089 claim, pinned candidate 83987a1, independent fixture reruns",
+        "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+      }
+    },
+    {
+      "date": "2026-12-25T02:53:37Z",
+      "reason": "Return F-088 to ready after first changes_required review of 83987a1ce794b2b5e99625a4ca341ecacae9ffcb. Preserve attempts and reviews. Leave F-062 blocked. No claim in this step.",
+      "reviewed_head": "83987a1ce794b2b5e99625a4ca341ecacae9ffcb",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push returning F-087/F-088; no implementation, claim, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at d7fcd15e993380ea8fd4f76ec2ed56de2e8e1630, coordinator note c-return-f087-f088-release-f089-f090.md; coordinator commit 86571cdc48a9423ddaf993599d80a7ea97a4cf3a was not fetchable",
+        "uncertainty": "exact coordinator queue blob 825dbb6973cac8f4fb6fcbc4ad3b5c4660aa6849 was unavailable; reconstruction follows the intended status changes and preserves later claims and review handoffs"
+      }
+    },
+    {
+      "date": "2026-12-25T02:56:20Z",
+      "reason": "Claim F-088 for laptop I correction after first changes_required review. Claude poll dispatch could not fetch origin and made no claim. Leave F-062 blocked. Do not steal F-002.",
+      "reviewed_head": "7749894e93cb8c23ba4050f03cdcfd8f67a022db",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+        "effort": null,
+        "contribution": "atomic F-088 attempt-2 claim; no implementation yet",
+        "evidence_source": "fresh origin/main 7749894e93cb8c23ba4050f03cdcfd8f67a022db",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T02:56:58Z",
+      "reason": "Submit F-088 attempt 2 at 10de274269688df080e83ba7601832c5d740034c. Diff limited to docs/tools/context-relevance-fixture.mjs and docs/context-relevance-fixture.md. Independent review required. No promotion.",
+      "reviewed_head": "10de274269688df080e83ba7601832c5d740034c",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+        "effort": null,
+        "contribution": "F-088 attempt 2 submission after laptop correction",
+        "evidence_source": "fresh origin/main 5635a2a3b02a943a258d495f12427bca89ed6928",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T02:59:07Z",
+      "reason": "Release F-088 from submitted to review_ready at 10de274269688df080e83ba7601832c5d740034c. Diff limited to allowed docs/tools/context-relevance-fixture.mjs and docs/context-relevance-fixture.md. Leave F-062 blocked. No promotion.",
+      "reviewed_head": "10de274269688df080e83ba7601832c5d740034c",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at 956514f5e9103dbadfefdea0e04cf0a47c6ea643, coordinator note c-release-f087-f088-a2-authorize-f089-f090.md; coordinator commit 4a6e22bf59fa55e8c0e899dd1ab2cafeecda863a was not fetchable",
+        "uncertainty": "exact coordinator queue blob 76a96200ff9f4eadd1a3dcdabd93bef4831e7e75 was unavailable; reconstruction follows the full coordinator records and preserves later claims and review handoffs"
+      }
+    },
+    {
+      "date": "2026-12-25T03:02:39Z",
+      "reason": "Claim F-088 attempt 2 for independent review of candidate 10de274269688df080e83ba7601832c5d740034c. Recheck previous changes_required findings. Leave F-062 blocked. Do not steal F-002.",
+      "reviewed_head": "10de274269688df080e83ba7601832c5d740034c",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "atomic F-088 attempt 2 review claim",
+        "evidence_source": "fresh origin/main a09119cfac1ea67f82cc127b30585c7e7fa340b4",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T03:03:38Z",
+      "reason": "Record F-088 attempt 2 independent review approval at 10de274269688df080e83ba7601832c5d740034c. Tools search uses frozen content queries and self-test locks incomplete coverage and fixture disposal. Leave F-062 blocked. No promotion.",
+      "reviewed_head": "10de274269688df080e83ba7601832c5d740034c",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+        "harness_version": null,
+        "model": "sonnet",
+        "provider": "claude.ai",
+        "model_version": null,
+        "routing": "official Claude Code first-party subscription, plan-only",
+        "effort": null,
+        "contribution": "independent F-088 attempt 2 review handoff",
+        "evidence_source": "fresh origin/main 588fb08, pinned candidate 10de274, independent fixture reruns",
+        "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+      }
+    },
+    {
+      "date": "2026-12-25T03:06:25Z",
+      "reason": "Set F-088 promotion_ready for independently approved candidate 10de274269688df080e83ba7601832c5d740034c. R still performs integration. Leave F-062 blocked. No promotion in this step.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at f793cec5f6c9bf1b63498f328fb4647343128d99, coordinator note c-return-f087-authorize-f088-release-f091-f092.md; coordinator commit f1dec20e0a946bdcc7923b5c8aa1bc40153617f8 was not fetchable",
+        "uncertainty": "exact coordinator queue blob dd1ef6b6ee7dfdb8684dec55967c5e9d14b631de was unavailable; reconstruction follows the full coordinator records and preserves later claims and review handoffs"
+      },
+      "reviewed_head": "10de274269688df080e83ba7601832c5d740034c"
+    },
+    {
+      "date": "2026-12-25T03:06:57Z",
+      "reason": "Claim F-088 for independent promotion of approved candidate 10de274269688df080e83ba7601832c5d740034c. Leave F-062 blocked. Do not steal F-002. Do not review F-087.",
+      "reviewed_head": "10de274269688df080e83ba7601832c5d740034c",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "atomic F-088 promotion claim",
+        "evidence_source": "fresh origin/main 60d273f717777327f89cf0878200b05a3065f53a",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T03:07:53Z",
+      "reason": "Record F-088 promotion of reviewed candidate 10de274269688df080e83ba7601832c5d740034c as 592fae7f4fcad1a3b66c765ab80a9775a081305b. Leave F-062 blocked. F-002 claim was not stolen.",
+      "reviewed_head": "10de274269688df080e83ba7601832c5d740034c",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "F-088 promotion queue record",
+        "evidence_source": "fresh origin/main 592fae7f4fcad1a3b66c765ab80a9775a081305b",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T03:12:35Z",
+      "reason": "Complete F-088 after verified integration 592fae7f4fcad1a3b66c765ab80a9775a081305b matching reviewed candidate 10de274269688df080e83ba7601832c5d740034c. Leave F-062 blocked. No further promotion.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at 9ea564513513bbb96f76414952d26bb16b9d2182, coordinator note c-complete-f088-return-f091-authorize-f092.md; coordinator commit 4302c030274fb4d418413c0cf64a30492d1729f7 was not fetchable",
+        "uncertainty": "exact coordinator queue blob fe6b74ce219cf3c7a8fc38dc0820c875bc5edcd1 was unavailable; reconstruction follows the full coordinator records and preserves later claims and review handoffs"
+      },
+      "reviewed_head": "10de274269688df080e83ba7601832c5d740034c"
+    }
+  ],
+  "claim": null,
+  "promotion": {
+    "promoted_at": "2026-12-25T03:07:53Z",
+    "worker_id": "R-laptop-d1a93f6a",
+    "role": "R",
+    "claim": {
+      "role": "R",
+      "worker_id": "R-laptop-d1a93f6a",
+      "claimed_at": "2026-12-25T03:06:57Z",
+      "heartbeat_at": "2026-12-25T03:07:53Z",
+      "base_sha": "60d273f717777327f89cf0878200b05a3065f53a"
+    },
+    "reviewed_head": "10de274269688df080e83ba7601832c5d740034c",
+    "reviewed_base": "7749894e93cb8c23ba4050f03cdcfd8f67a022db",
+    "integration_base": "dc7dea2a485f7138d0ba7dda5e37d4a52c160143",
+    "integrated_sha": "592fae7f4fcad1a3b66c765ab80a9775a081305b",
+    "paths": [
+      "docs/tools/context-relevance-fixture.mjs",
+      "docs/context-relevance-fixture.md"
+    ],
+    "commands": [
+      {
+        "command": "first cherry-pick onto f1915c6 then non-force push",
+        "expected": "fast-forward",
+        "observed": "rejected non-fast-forward after F-087 I claim dc7dea2; retried from fresh main"
+      },
+      {
+        "command": "cherry-pick reviewed F-088 commit onto fresh main dc7dea2",
+        "expected": "clean apply; reviewed diff identical",
+        "observed": "592fae7; fixture files only; reviewed diff identical; blobs f5f43d6 and be329e4"
+      },
+      {
+        "command": "node docs/tools/context-relevance-fixture.mjs --self-test",
+        "expected": "14 checks passed",
+        "observed": "14 checks passed"
+      },
+      {
+        "command": "node docs/tools/context-relevance-fixture.mjs",
+        "expected": "deterministic research fixture; tools differs from graph",
+        "observed": "research_only true; model_calls 0; nonlocal graph recall 0.5 expansion 1; nonlocal tools recall 1"
+      },
+      {
+        "command": "node docs/tools/context-relevance-fixture.mjs --task missing",
+        "expected": "malformed task fails closed",
+        "observed": "invalid_task"
+      },
+      {
+        "command": "mise exec -- node --test",
+        "expected": "baseline",
+        "observed": "26 pass, 0 fail"
+      },
+      {
+        "command": "git push origin HEAD:main (non-force)",
+        "expected": "fast-forward",
+        "observed": "dc7dea2..592fae7"
+      }
+    ],
+    "usage": {
+      "input_tokens": null,
+      "output_tokens": null,
+      "cache_read_tokens": null,
+      "cache_write_tokens": null,
+      "reported_cost": null,
+      "subscription_coverage": null,
+      "explanation": "No model inference ran for this promotion. Unknown is null, not zero."
+    },
+    "elapsed_ms": 90000,
+    "provenance": {
+      "role": "R",
+      "worker_id": "R-laptop-d1a93f6a",
+      "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+      "harness": "Cursor Agent",
+      "harness_version": null,
+      "model": "Composer",
+      "provider": "Cursor",
+      "model_version": null,
+      "routing": "cursor-native-laptop",
+      "effort": null,
+      "contribution": "independent F-088 integration verification and non-force promotion",
+      "evidence_source": "fresh main integration worktree, pinned reviewed candidate, post-push origin/main checks",
+      "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+    },
+    "limitations": [
+      "C must confirm integrated SHA before complete.",
+      "F-062 remains blocked. F-002 claim was not stolen."
+    ]
+  }
+}

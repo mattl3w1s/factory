@@ -1,0 +1,386 @@
+{
+  "id": "F-200",
+  "title": "Read-only design: keep the dispatch queue small without losing evidence",
+  "kind": "report",
+  "priority": 4,
+  "depends_on": [],
+  "allowed_paths": [
+    "docs/agent-evidence/F-200.md"
+  ],
+  "acceptance": [
+    "Measure coordination/queue.json size by section without loading it into model context (use scripts). Propose archiving completed tasks that preserves dependency resolution in coordination/poll.mjs, history, unique IDs and the audit/summary tools, plus a deterministic way for workers to read only their task. Give migration and rollback steps and required approvals. Do not modify the queue."
+  ],
+  "status": "complete",
+  "claim": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "submitted_at": "2026-12-27T20:09:28.248Z",
+      "worker_id": "I-laptop-01",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "claimed_at": "2026-12-27T20:07:32.112Z",
+        "heartbeat_at": "2026-12-27T20:09:28.248Z",
+        "base_sha": "67787ebe7aefdbb99cfef84094aee3f0e8b837a1"
+      },
+      "candidate": {
+        "branch": "claude/f-200-queue-archive-design",
+        "base_sha": "67787ebe7aefdbb99cfef84094aee3f0e8b837a1",
+        "head_sha": "d9ff5efef6050ab639f4d60df18b1c95d7a404f0",
+        "changed_paths": [
+          "docs/agent-evidence/F-200.md"
+        ]
+      },
+      "summary": "Design: stub completed tasks and archive their bodies write-once; hydrate a full queue for audit/summary tools; add a single-task reader. Simulated on the claim-base queue: 4,845,474 to 422,710 bytes (185,432 if decisions are also trimmed; decision hydration untested), hydration byte-identical, poll selection unchanged. Stubs without hydration give 1,079 audit errors. Needs owner authorization for layout, coordination rules and poll prompt.",
+      "commands": [
+        {
+          "command": "node sim.cjs (embedded in report; rerun from the report copy)",
+          "expected": "byte-identical hydration, no eligibility differences",
+          "observed": "identical; 444 comparisons, 0 differences"
+        },
+        {
+          "command": "queue-audit (both optional audits) and queue-summary (token totals, routing coverage) on original, stubbed, hydrated",
+          "expected": "hydrated equals original",
+          "observed": "equal; stubbed differs (audit 1079 errors)"
+        },
+        {
+          "command": "queue-audit, queue-summary, task-packet --self-test against stubbed queue in scratch tree",
+          "expected": "exit 0",
+          "observed": "all exit 0"
+        },
+        {
+          "command": "queue-audit, queue-summary, task-packet, poll --self-test on candidate base (before the report was added)",
+          "expected": "pass",
+          "observed": "pass"
+        },
+        {
+          "command": "node --test (host, node 24.11.0, report uncommitted in candidate worktree)",
+          "expected": "26/26",
+          "observed": "26 pass, 0 fail, 0 skipped"
+        },
+        {
+          "command": "git diff --check; git diff --name-only base head",
+          "expected": "clean, allowed path only",
+          "observed": "clean; docs/agent-evidence/F-200.md only"
+        }
+      ],
+      "missing_evidence": [
+        "Independent R review",
+        "Archive/hydrate tooling not implemented",
+        "Decision trimming round-trip not tested",
+        "No container verify run (report only)",
+        "No token, quota or latency saving measured"
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "actual_charges": null,
+        "subscription_coverage": null,
+        "explanation": "Session counters and quota not exposed to the worker."
+      },
+      "elapsed_ms": 116136,
+      "retries": 0,
+      "interventions": 0,
+      "limitations": [
+        "Size reduction is simulated, not deployed.",
+        "Days-to-16-MiB estimate is extrapolated from bursty growth.",
+        "Full-repository baseline not separately measured; report only."
+      ],
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "session_id": "6df5008a-d518-448d-bec6-29522c64ef8d",
+        "harness": "Claude Code",
+        "harness_version": "2.1.358",
+        "model": "Sonnet 5.6",
+        "provider": "Anthropic",
+        "model_version": "claude-sonnet-5-6",
+        "routing": "native Claude Code on owner laptop",
+        "effort": null,
+        "contribution": "F-200 measurements, scratch simulation and design report",
+        "evidence_source": "candidate d9ff5efef6050ab639f4d60df18b1c95d7a404f0 and commands run in this session",
+        "uncertainty": "Billing, token counters and subscription coverage not observed."
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "reviewed_at": "2026-12-27T20:19:00.918Z",
+      "worker_id": "R-laptop-01",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "claimed_at": "2026-12-27T20:17:14.021Z",
+        "heartbeat_at": "2026-12-27T20:19:00.918Z",
+        "base_sha": "afd4458859c63b4332b0bdeadd076eaaf2d415e3"
+      },
+      "verdict": "approve",
+      "candidate": {
+        "branch": "claude/f-200-queue-archive-design",
+        "base_sha": "67787ebe7aefdbb99cfef84094aee3f0e8b837a1",
+        "head_sha": "d9ff5efef6050ab639f4d60df18b1c95d7a404f0",
+        "changed_paths": [
+          "docs/agent-evidence/F-200.md"
+        ],
+        "diff_base_sha": "67787ebe7aefdbb99cfef84094aee3f0e8b837a1",
+        "commits": [
+          "d9ff5ef"
+        ]
+      },
+      "summary": "Approve as a report. One added file within allowed_paths; the queue is not modified by the candidate. Acceptance covered: section sizes, archive design keeping dependencies, IDs, history and audit/summary results, single-task reader, migration, rollback and approvals. Simulation and key figures reproduced independently. Approval does not authorize the migration, tooling or any rule change.",
+      "findings": [
+        {
+          "severity": "low",
+          "blocking": false,
+          "detail": "Completed-task median 16,161 and p90 26,153 are figures for all 200 tasks. For the 191 completed tasks they are 17,301 and 26,081 minified bytes. The total of 3,491,118 is correct and the conclusion is unaffected."
+        },
+        {
+          "severity": "low",
+          "blocking": false,
+          "detail": "coordination/WORKER.md says \"Do not shrink the queue to make the audit work\" and \"do not shrink the queue to make poll work\". The report does not name either sentence. The owner authorization and the rules step should amend them explicitly, or workers will have conflicting instructions."
+        },
+        {
+          "severity": "low",
+          "blocking": false,
+          "detail": "Hydrate replaces a stub with the archived object, so an edited stub (status, depends_on, priority, requires_host) is silently discarded in audit and summary while poll.mjs acts on the stub. Tooling should require every stub field to equal the archived value and require archived status complete, with a negative test for stub drift."
+        },
+        {
+          "severity": "info",
+          "blocking": false,
+          "detail": "Migration pauses I and R but not C. A rejected push covers the race on the migration commit, but C should have the new rules (or be paused) before it next reads or edits a stubbed queue."
+        },
+        {
+          "severity": "info",
+          "blocking": false,
+          "detail": "The provenance figure (2,206 objects, 1,358,417 bytes) reproduces only when counting objects that have both harness and role; the report does not state that definition. Counting keys named provenance or agent_provenance gives a different total."
+        }
+      ],
+      "commands": [
+        {
+          "command": "git diff --name-status and --check base..head; merge-base with origin/main",
+          "expected": "one added report, clean",
+          "observed": "A docs/agent-evidence/F-200.md only; clean; merge base is the recorded base"
+        },
+        {
+          "command": "extract the embedded sim.cjs from the report and run it on a git archive of 67787eb",
+          "expected": "report figures",
+          "observed": "4,845,474 to 422,710 bytes (185,432 with decisions trimmed); 191 archived, mean stub 313; hydrated byte-identical; 444 comparisons, 0 differences"
+        },
+        {
+          "command": "queue-audit (both optional audits, as-of 2026-12-27T20:10:00Z) and queue-summary (token totals, routing coverage) on original, stubbed, hydrated",
+          "expected": "hydrated equals original, stubbed differs",
+          "observed": "confirmed for both tools ignoring input_bytes; stubbed audit errors total 1,079; without as-of the original has 27 unknowns"
+        },
+        {
+          "command": "queue-audit, queue-summary, task-packet --self-test with stubbed queue.json in a scratch tree",
+          "expected": "exit 0",
+          "observed": "all exit 0"
+        },
+        {
+          "command": "R probe of poll.mjs eligible(): ready task depending on every completed ID, then with one stub removed",
+          "expected": "selected, then not selected",
+          "observed": "selected with all stubs; not selected with F-001 removed"
+        },
+        {
+          "command": "R script measuring section, field and size statistics and git history growth",
+          "expected": "match report",
+          "observed": "sections, totals, growth rates and pack size match; median, p90 and provenance definition as noted in findings"
+        },
+        {
+          "command": "task-packet --id F-200 --role I on base",
+          "expected": "complete packet, 1,222 bytes",
+          "observed": "packet_kind complete, 1,222 bytes"
+        },
+        {
+          "command": "mise exec -- node --test (node 24.11.0), poll.mjs --self-test, queue-audit --self-test on base, candidate, integration",
+          "expected": "26/26 and self-tests pass",
+          "observed": "26 pass, 0 fail, 0 skipped on each; 24 poll checks; audit self-test passed"
+        },
+        {
+          "command": "node --test in factory-verify:node24.11.0-age1.2.1 with --network none on the integration tree copied from a read-only mount",
+          "expected": "26/26",
+          "observed": "exit 0, 26 pass, 0 fail, 0 skipped"
+        }
+      ],
+      "missing_checks": [
+        "Archive, hydrate and reader tooling does not exist, so none was tested.",
+        "Decision trimming round-trip not tested.",
+        "GitHub Contents API behavior for the coordinator's writes not tested.",
+        "No token, quota or latency effect measured."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "actual_charges": null,
+        "subscription_coverage": null,
+        "explanation": "Reviewer session counters and quota not exposed to the worker."
+      },
+      "elapsed_ms": 106897,
+      "retries": 0,
+      "interventions": 0,
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": "5f910a53-1b48-4d36-8ad4-b12da020aff3",
+        "harness": "Claude Code",
+        "harness_version": "2.1.358",
+        "model": "Sonnet 5.6",
+        "provider": "Anthropic",
+        "model_version": "claude-sonnet-5-6",
+        "routing": "native Claude Code on owner laptop",
+        "effort": null,
+        "contribution": "Independent review of F-200 attempt 1; no candidate changes",
+        "evidence_source": "base 67787ebe7aefdbb99cfef84094aee3f0e8b837a1; candidate d9ff5efef6050ab639f4d60df18b1c95d7a404f0; cherry-pick onto main d2ed26966b9d418a51a5224585bf7af08bc0a1c6",
+        "uncertainty": "effort and billing not observed"
+      }
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27T20:02:47.590Z",
+      "reason": "Workers are told to read a queue file of about 4.8 MB; poll buffer limit is 16 MB.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "queue refill",
+        "evidence_source": "F-002 R findings; null usage in recent submissions; queue file size 4.8 MB",
+        "uncertainty": "token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-27T20:07:32.112Z",
+      "reason": "I-laptop-01 claims F-200.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "session_id": "6df5008a-d518-448d-bec6-29522c64ef8d",
+        "harness": "Claude Code",
+        "harness_version": "2.1.358",
+        "model": "Sonnet 5.6",
+        "provider": "Anthropic",
+        "model_version": "claude-sonnet-5-6",
+        "routing": "native Claude Code on owner laptop",
+        "effort": null,
+        "contribution": "F-200 claim",
+        "evidence_source": "origin/main 67787ebe7aefdbb99cfef84094aee3f0e8b837a1",
+        "uncertainty": "Billing and token counters not observed."
+      }
+    },
+    {
+      "date": "2026-12-27T20:09:28.248Z",
+      "reason": "I-laptop-01 submits F-200 attempt 1 at d9ff5efef6050ab639f4d60df18b1c95d7a404f0.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "session_id": "6df5008a-d518-448d-bec6-29522c64ef8d",
+        "harness": "Claude Code",
+        "harness_version": "2.1.358",
+        "model": "Sonnet 5.6",
+        "provider": "Anthropic",
+        "model_version": "claude-sonnet-5-6",
+        "routing": "native Claude Code on owner laptop",
+        "effort": null,
+        "contribution": "F-200 submission",
+        "evidence_source": "candidate d9ff5efef6050ab639f4d60df18b1c95d7a404f0 and commands run in this session",
+        "uncertainty": "Billing, token counters and subscription coverage not observed."
+      }
+    },
+    {
+      "date": "2026-12-27T20:10:04.675Z",
+      "reason": "Report candidate d9ff5efef6050ab639f4d60df18b1c95d7a404f0 adds only docs/agent-evidence/F-200.md; release for independent R. Migration needs owner authorization.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "queue-only coordinator transitions",
+        "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
+        "uncertainty": "token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-27T20:17:14.021Z",
+      "reason": "R claims F-200 attempt 1 for independent review.",
+      "reviewed_head": "d9ff5efef6050ab639f4d60df18b1c95d7a404f0",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": "5f910a53-1b48-4d36-8ad4-b12da020aff3",
+        "harness": "Claude Code",
+        "harness_version": "2.1.358",
+        "model": "Sonnet 5.6",
+        "provider": "Anthropic",
+        "model_version": "claude-sonnet-5-6",
+        "routing": "native Claude Code on owner laptop",
+        "effort": null,
+        "contribution": "F-200 review claim only",
+        "evidence_source": "origin/main afd4458859c63b4332b0bdeadd076eaaf2d415e3",
+        "uncertainty": "effort and billing not observed"
+      }
+    },
+    {
+      "date": "2026-12-27T20:19:00.918Z",
+      "reason": "R approves F-200 attempt 1 (report only); non-blocking findings recorded. No migration performed, nothing merged.",
+      "reviewed_head": "d9ff5efef6050ab639f4d60df18b1c95d7a404f0",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": "5f910a53-1b48-4d36-8ad4-b12da020aff3",
+        "harness": "Claude Code",
+        "harness_version": "2.1.358",
+        "model": "Sonnet 5.6",
+        "provider": "Anthropic",
+        "model_version": "claude-sonnet-5-6",
+        "routing": "native Claude Code on owner laptop",
+        "effort": null,
+        "contribution": "Independent review of F-200 attempt 1; no candidate changes",
+        "evidence_source": "base 67787ebe7aefdbb99cfef84094aee3f0e8b837a1; candidate d9ff5efef6050ab639f4d60df18b1c95d7a404f0; cherry-pick onto main d2ed26966b9d418a51a5224585bf7af08bc0a1c6",
+        "uncertainty": "effort and billing not observed"
+      }
+    },
+    {
+      "date": "2026-12-27T20:19:18.037Z",
+      "reason": "Accept independently reviewed F-200 report (R-laptop-01 approve; findings preserved in reviews[]). Not merged. No queue migration is authorized; needs separate owner approval.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "queue-only coordinator transitions",
+        "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
+        "uncertainty": "token usage not exposed"
+      },
+      "reviewed_head": "d9ff5efef6050ab639f4d60df18b1c95d7a404f0",
+      "evidence_branch": "claude/f-200-queue-archive-design",
+      "terminal_evidence": {
+        "schema": 1,
+        "actor_role": "C",
+        "event": "task_complete",
+        "verification_outcome": "passed",
+        "pins": {
+          "report_reviewed_head_sha": "d9ff5efef6050ab639f4d60df18b1c95d7a404f0"
+        }
+      }
+    }
+  ]
+}

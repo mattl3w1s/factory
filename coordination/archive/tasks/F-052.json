@@ -1,0 +1,420 @@
+{
+  "id": "F-052",
+  "title": "Bind authorized secret scope to signed manifest and reject scope substitution",
+  "priority": 5,
+  "kind": "code",
+  "depends_on": [
+    "F-046"
+  ],
+  "allowed_paths": [
+    "coordination/secrets/transport/"
+  ],
+  "acceptance": [
+    "On promoted F-046 base, extend signed envelope manifest schema so opaque scope ID/recipient and expected intended purpose are authenticated exact bytes; authorized inject must reject a caller-supplied scope different from manifest binding, absent/mismatched/unauthorized label, and fail closed before decrypt/child. Source/publication pins must be clearly distinguished. Require independently anchored sender trust; do not accept repo-only self-asserted scope as actual owner grant.",
+    "Use synthetic fixtures only, no real scope authorization or recipient metadata changes. Explicitly separate legacy synthetic-only unsigned paths from authorized delivery, preserve historical acceptance checks and add independent synthetic tests for scope substitution, missing scope binding, signature/replay/version failures and correct signed roundtrip. Do not weaken existing checks or Factory baseline tests. Document migration/compatibility; no real credentials, envelopes, paid services or protected runtime changes."
+  ],
+  "status": "complete",
+  "attempts": [
+    {
+      "attempt": 1,
+      "submitted_at": "2026-12-25T00:48:36Z",
+      "worker_id": "I-laptop-bc7e138b3e",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "claimed_at": "2026-12-25T00:45:55Z",
+        "heartbeat_at": "2026-12-25T00:48:36Z",
+        "base_sha": "c83f25776f83aadc11a62acc7c0269810e64b356"
+      },
+      "candidate": {
+        "branch": "cursor/f-052-scope-binding-8ed0",
+        "base_sha": "c83f25776f83aadc11a62acc7c0269810e64b356",
+        "head_sha": "455b99de0db6a88ac6e53d3b147ab8addbfde269",
+        "changed_paths": [
+          "coordination/secrets/transport/F-052-ACCEPTANCE.md",
+          "coordination/secrets/transport/README.md",
+          "coordination/secrets/transport/encrypt.mjs",
+          "coordination/secrets/transport/inject.mjs",
+          "coordination/secrets/transport/lib.mjs",
+          "coordination/secrets/transport/self-test-f028.mjs",
+          "coordination/secrets/transport/self-test-f046.mjs",
+          "coordination/secrets/transport/self-test-f052.mjs"
+        ]
+      },
+      "summary": "Bound opaque scope id, recipient, and intended purpose into signed schema-3 envelope manifests. Authorized inject now rejects caller scope substitution, missing scope binding, and unauthorized labels before decrypt. Source and publication pins are documented as distinct. Unsigned schema-2 fixtures remain synthetic-only. Published scope01 unchanged. Synthetic fixtures only.",
+      "commands": [
+        {
+          "command": "node coordination/secrets/transport/self-test-f052.mjs",
+          "expected": "scope binding, substitution rejection, and preserved prior self-tests",
+          "observed": "23 pass; scope substitution, missing binding, unauthorized bound label, signature/replay/version failures rejected; synthetic signed roundtrip succeeded"
+        },
+        {
+          "command": "node coordination/secrets/transport/self-test-f046.mjs",
+          "expected": "F-046 acceptance retained with schema-3 signed fixtures",
+          "observed": "19 pass"
+        },
+        {
+          "command": "node coordination/secrets/transport/self-test-f028.mjs",
+          "expected": "F-028 acceptance retained with signed scope binding",
+          "observed": "19 pass"
+        },
+        {
+          "command": "node coordination/secrets/transport/self-test-f015.mjs",
+          "expected": "unsigned synthetic path retained",
+          "observed": "15 pass"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline observation",
+          "observed": "26 pass, 0 fail"
+        }
+      ],
+      "missing_evidence": [
+        "No authorized service-scope label is published on main.",
+        "No real sender enrollment or published envelope.",
+        "Independent review and gated promotion have not run."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "No model inference ran. Cursor worker counters were not exposed. Unknown is null, not zero."
+      },
+      "elapsed_ms": 161000,
+      "provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "F-052 signed manifest scope binding and substitution rejection on coordination/secrets/transport/",
+        "evidence_source": "candidate 455b99d, frozen F-052 acceptance, synthetic F-052/F-046/F-028/F-015 self-tests, and node --test",
+        "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+      },
+      "limitations": [
+        "Pending scope01 was not authorized or modified.",
+        "A published scope label is not treated as an owner grant.",
+        "Candidate is not promoted; origin/main transport remains the F-046 blob until gated promotion."
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "reviewed_at": "2026-12-25T00:54:39Z",
+      "worker_id": "R-laptop-d1a93f6a",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "claimed_at": "2026-12-25T00:53:21Z",
+        "heartbeat_at": "2026-12-25T00:54:39Z",
+        "base_sha": "96409a8f16924af75bad7d5d18aa575e2cd3e3ba"
+      },
+      "verdict": "approve",
+      "candidate": {
+        "branch": "cursor/f-052-scope-binding-8ed0",
+        "base_sha": "c83f25776f83aadc11a62acc7c0269810e64b356",
+        "head_sha": "455b99de0db6a88ac6e53d3b147ab8addbfde269",
+        "changed_paths": [
+          "coordination/secrets/transport/F-052-ACCEPTANCE.md",
+          "coordination/secrets/transport/README.md",
+          "coordination/secrets/transport/encrypt.mjs",
+          "coordination/secrets/transport/inject.mjs",
+          "coordination/secrets/transport/lib.mjs",
+          "coordination/secrets/transport/self-test-f028.mjs",
+          "coordination/secrets/transport/self-test-f046.mjs",
+          "coordination/secrets/transport/self-test-f052.mjs"
+        ]
+      },
+      "summary": "Independent review approves F-052 scope binding. Signed encrypt now requires --scope-id and writes a schema-3 manifest binding scope id, recipient, purpose, and encrypt-time source_commit. Authorized inject rejects caller scope substitution, missing schema-3 binding, publication purpose mismatch, and pending bound labels before the child. Baseline F-046 inject allowed an alternate authorized caller scope; candidate rejected substitution. Pending scope01 remains unchanged and is not a service grant. F-052 23/23, F-046 19/19, F-028 19/19, F-015 15/15, node --test 26/26. Not promoted.",
+      "findings": [
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Diff is limited to allowed coordination/secrets/transport/ files. scope01, registry blob eb10a2d, and Factory tests are unmodified. Candidate inject blob 275c820. origin/main inject remains a438c59."
+        },
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Independent baseline: F-046 inject accepted --scope-id altscope for a signed envelope. Candidate rejected that substitution before the child. Independent probes also rejected publication purpose mismatch, pending bound labels including a pending synthetic-only scope01 fixture, schema-3 envelopes on the unsigned path, and signed encrypt without --scope-id. source_commit matched encrypt-time HEAD and differed from the publication pin."
+        },
+        {
+          "severity": "limitation",
+          "material": false,
+          "detail": "A published authorized label is still required at inject time; binding is not an owner grant. No authorized label is published. Candidate is not on main. Recipient trust not approved. Pending scope01 is not a service grant."
+        }
+      ],
+      "commands": [
+        {
+          "command": "git diff --name-status c83f257..455b99d",
+          "expected": "allowed transport paths only",
+          "observed": "8 transport files; no queue, registry, or scope01 change"
+        },
+        {
+          "command": "node coordination/secrets/transport/self-test-f052.mjs",
+          "expected": "23 pass",
+          "observed": "23 pass"
+        },
+        {
+          "command": "node coordination/secrets/transport/self-test-f046.mjs",
+          "expected": "F-046 retained",
+          "observed": "19 pass"
+        },
+        {
+          "command": "node coordination/secrets/transport/self-test-f028.mjs",
+          "expected": "19 pass",
+          "observed": "19 pass"
+        },
+        {
+          "command": "independent synthetic substitution and fail-closed probes",
+          "expected": "baseline allows alternate authorized scope; candidate fail-closed",
+          "observed": "baseline alternate scope delivered; candidate substitution, purpose mismatch, pending bound labels, and unsigned schema-3 rejected before child"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline observation",
+          "observed": "26 pass, 0 fail"
+        }
+      ],
+      "missing_evidence": [
+        "No authorized service-scope label is published on main.",
+        "No real sender enrollment or published envelope.",
+        "Gated promotion has not run."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "No model inference ran. Cursor session counters were not exposed. Unknown is null, not zero."
+      },
+      "elapsed_ms": 79017,
+      "provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "independent F-052 scope-binding review",
+        "evidence_source": "pinned candidate 455b99d, frozen F-052 acceptance, candidate self-tests, independent baseline/fail-closed probes, and node --test",
+        "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+      },
+      "limitations": [
+        "Does not promote F-052.",
+        "Does not treat pending scope01 as a service grant.",
+        "Does not approve recipient trust or authorize real secrets.",
+        "Binding a label is not an owner grant."
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-25T00:32:18Z",
+      "reason": "Material limitation identified in F-046 exact code inspection: signed manifest does not bind requested scope; wait for F-046 completion before independent scoped follow-up.",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub coordinator",
+        "effort": null,
+        "contribution": "hourly reconciliation, candidate and promotion inspection, bounded dispatch",
+        "evidence_source": "main queue blob ab0aa450f25860a96d8fd2cad3c7a039adda69d0, GitHub exact base/head comparisons and file contents, independent laptop R records",
+        "uncertainty": "exact model variant/effort unavailable; C did not rerun laptop checks, model inference, or billing validation"
+      }
+    },
+    {
+      "date": "2026-12-25T00:45:20Z",
+      "reason": "Release F-052 from blocked to ready after F-046 completion. Scope-binding follow-up remains synthetic-only. Pending scope01 is not a service grant. No promotion.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push of F-048/F-049 completion, F-050/F-051 promotion_ready, F-052 ready release, and F-053 ready refill; no promotion performed",
+        "evidence_source": "origin/main at 923cd72f74ce8f7d66fb0e0c60a3809d07d3a9ee, independent R approvals of pinned F-048/F-049/F-050/F-051 SHAs, and the assignment status changes; coordinator accept document was not present at publish time",
+        "uncertainty": "exact coordinator queue blob was unavailable; reconstruction follows the assignment status changes and prior remaining-gates refill shape"
+      }
+    },
+    {
+      "date": "2026-12-25T00:51:53Z",
+      "reason": "C inspected pinned F-052 candidate 455b99de0db6a88ac6e53d3b147ab8addbfde269 against base c83f25776f83aadc11a62acc7c0269810e64b356. Diff limited to allowed coordination/secrets/transport/ files. Release independent review only; no promotion. Pending scope not treated as a service grant. Recipient trust not approved and real secrets not authorized.",
+      "reviewed_head": "455b99de0db6a88ac6e53d3b147ab8addbfde269",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push of coordinator-verified F-050/F-051/F-052/F-053 review_ready release after cloud GitHub write failed; no promotion",
+        "evidence_source": "origin/main at 5de001e45e706889f299e946e6206047d6cabc74, submitted candidate SHAs, allowed-path diffs, coordinator note c-release-f050-f053-review.md; coordinator commit 68f68196cd175e33bd180a132dc8784e8eb17508 was not fetchable",
+        "uncertainty": "exact coordinator queue blob 6928bfd2b0ed2be9540b03b8304e333e5d6ab26a was unavailable; reconstruction follows the coordinator intended status changes"
+      }
+    },
+    {
+      "date": "2026-12-25T00:53:21Z",
+      "reason": "R-laptop-d1a93f6a claimed F-052 for independent review of candidate 455b99de0db6a88ac6e53d3b147ab8addbfde269. No promotion. Pending scope not a service grant."
+    },
+    {
+      "date": "2026-12-25T00:54:39Z",
+      "reason": "R-laptop-d1a93f6a independently reviewed F-052 candidate 455b99de0db6a88ac6e53d3b147ab8addbfde269. Verdict approve. Scope binding on authorized inject; pending scope not a service grant; no promotion."
+    },
+    {
+      "date": "2026-12-25T00:57:08Z",
+      "reason": "Authorize promotion of independently reviewed F-052 candidate 455b99de0db6a88ac6e53d3b147ab8addbfde269. Task kind is code; allowed paths stay under coordination/secrets/transport/. R-laptop-d1a93f6a approved signed scope binding and substitution rejection. Current origin/main inject remains a438c59dc16a28a954d0a62376b856aea3128398. Promotion publishes transport changes only. It does not authorize pending scope01, approve recipient trust, enroll a sender, or authorize real secrets. Binding a label is not an owner grant. R must still integrate from fresh main with preserved checks and non-force push. This worker does not promote.",
+      "reviewed_head": "455b99de0db6a88ac6e53d3b147ab8addbfde269",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push of F-053 completion, F-050/F-051/F-052 promotion_ready, and F-054/F-055 ready refill; no promotion performed",
+        "evidence_source": "origin/main at cf884466dbe953c55fae64bfa0e58e14800483ed, independent R approvals of pinned F-050/F-051/F-052/F-053 SHAs, coordinator note c-accept-f050-f053-refill.md; coordinator commit 4d521cf1fe2cb57ebdde47837d9cd2ef670dc585 was not fetchable",
+        "uncertainty": "exact coordinator queue blob fa070a8444edbf470e6a7d9417e58b2a5f6e9bc4 was unavailable; reconstruction follows the coordinator intended status changes, refill titles, dependencies, and acceptance"
+      }
+    },
+    {
+      "date": "2026-12-25T00:58:45Z",
+      "reason": "R-laptop-d1a93f6a claimed F-052 for promotion of reviewed candidate 455b99de0db6a88ac6e53d3b147ab8addbfde269. Pending scope not a service grant."
+    },
+    {
+      "date": "2026-12-25T01:02:19Z",
+      "reason": "R-laptop-d1a93f6a promoted reviewed F-052 candidate 455b99de0db6a88ac6e53d3b147ab8addbfde269 as 1d4dcc2828de0433a3cef4358231f9198c90dd9f. Reviewed diff identical; pending scope01 unchanged; post-push checks passed. Pending scope not treated as a service grant.",
+      "integrated_sha": "1d4dcc2828de0433a3cef4358231f9198c90dd9f"
+    },
+    {
+      "date": "2026-12-25T01:06:45Z",
+      "reason": "Complete F-052 after verifying integrated commit 1d4dcc2828de0433a3cef4358231f9198c90dd9f is on origin/main and matches reviewed candidate 455b99de0db6a88ac6e53d3b147ab8addbfde269. Reviewed and integrated transport blobs are identical on current main, including inject 275c820d7d9e530c774b890582a593db4e969feb. Completion publishes signed scope binding only. It does not authorize pending scope01, approve recipient trust, enroll a sender, or authorize real secrets.",
+      "reviewed_head": "455b99de0db6a88ac6e53d3b147ab8addbfde269",
+      "integrated_sha": "1d4dcc2828de0433a3cef4358231f9198c90dd9f",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push of F-050/F-051/F-052 completion and F-054/F-055 review_ready release; no promotion performed",
+        "evidence_source": "origin/main at ff2cf8fc2c972baf08811352ca8321980f454d5c, verified integration SHAs and reviewed candidate blobs, coordinator note c-complete-f050-f052-release-f054-f055.md; coordinator commit 67331d007f2681a3263caf6750bc5c03ca6a6166 was not fetchable",
+        "uncertainty": "exact coordinator queue blob 5e43547f3c61dfe73b6caf4a1066519369a8b1ac was unavailable; reconstruction follows the coordinator intended status changes"
+      }
+    }
+  ],
+  "claim": null,
+  "promotion": {
+    "promoted_at": "2026-12-25T01:02:19Z",
+    "worker_id": "R-laptop-d1a93f6a",
+    "role": "R",
+    "claim": {
+      "role": "R",
+      "worker_id": "R-laptop-d1a93f6a",
+      "claimed_at": "2026-12-25T00:58:45Z",
+      "heartbeat_at": "2026-12-25T01:02:19Z",
+      "base_sha": "07dbcb99371a694328eaba6775a8cfd7b264f774"
+    },
+    "reviewed_head": "455b99de0db6a88ac6e53d3b147ab8addbfde269",
+    "reviewed_base": "c83f25776f83aadc11a62acc7c0269810e64b356",
+    "integration_base": "af08cbee22553a356fe73116711dbdceee64e792",
+    "integrated_sha": "1d4dcc2828de0433a3cef4358231f9198c90dd9f",
+    "paths": [
+      "coordination/secrets/transport/F-052-ACCEPTANCE.md",
+      "coordination/secrets/transport/README.md",
+      "coordination/secrets/transport/encrypt.mjs",
+      "coordination/secrets/transport/inject.mjs",
+      "coordination/secrets/transport/lib.mjs",
+      "coordination/secrets/transport/self-test-f028.mjs",
+      "coordination/secrets/transport/self-test-f046.mjs",
+      "coordination/secrets/transport/self-test-f052.mjs"
+    ],
+    "commands": [
+      {
+        "command": "cherry-pick reviewed F-052 commit onto fresh main af08cbe",
+        "expected": "clean apply; reviewed diff identical; blobs match",
+        "observed": "1d4dcc2; eight transport files; reviewed diff identical; inject 275c820"
+      },
+      {
+        "command": "validate pending scope01 and registry",
+        "expected": "pending synthetic-only; registry unchanged",
+        "observed": "scope01 pending synthetic-only; registry eb10a2d"
+      },
+      {
+        "command": "self-tests and node --test on exact pushed integration",
+        "expected": "preserved acceptance and baseline",
+        "observed": "F-052 23/23; F-046 19/19; F-028 19/19; F-015 15/15; node --test 26/26"
+      },
+      {
+        "command": "git push origin HEAD:main (non-force)",
+        "expected": "fast-forward",
+        "observed": "af08cbe..1d4dcc2"
+      }
+    ],
+    "usage": {
+      "input_tokens": null,
+      "output_tokens": null,
+      "cache_read_tokens": null,
+      "cache_write_tokens": null,
+      "reported_cost": null,
+      "subscription_coverage": null,
+      "explanation": "No model inference ran. Promotion used deterministic local checks. Unknown is null, not zero."
+    },
+    "elapsed_ms": 214260,
+    "provenance": {
+      "role": "R",
+      "worker_id": "R-laptop-d1a93f6a",
+      "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+      "harness": "Cursor Agent",
+      "harness_version": null,
+      "model": "Composer",
+      "provider": "Cursor",
+      "model_version": null,
+      "routing": "cursor-native-laptop",
+      "effort": null,
+      "contribution": "independent F-052 integration verification and non-force promotion",
+      "evidence_source": "fresh main integration worktree, pinned reviewed candidate, post-push origin/main checks",
+      "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+    },
+    "limitations": [
+      "Pending scope01 is not a service grant.",
+      "Recipient trust not approved.",
+      "No real secrets.",
+      "C must confirm integrated SHA before complete."
+    ]
+  }
+}

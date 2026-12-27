@@ -1,0 +1,376 @@
+{
+  "id": "F-070",
+  "title": "Document promoted poll large-queue read in coordination/WORKER.md",
+  "kind": "code",
+  "priority": 61,
+  "depends_on": [
+    "F-066"
+  ],
+  "allowed_paths": [
+    "coordination/WORKER.md"
+  ],
+  "acceptance": [
+    "Update coordination/WORKER.md to document that promoted coordination/poll.mjs can read coordination/queue.json larger than 1 MiB. Keep the idle no-inference rule.",
+    "Do not overlap F-067 docs/operator-quickstart.md or F-068 docs/usage.md. Do not change poll.mjs, queue.json, runtime, web, or protected paths. Allowed path is coordination/WORKER.md only.",
+    "Verify the documented poll selector command against current origin/main. Run node --test as baseline observation. Independent review required. Do not promote from I."
+  ],
+  "status": "complete",
+  "attempts": [
+    {
+      "attempt": 1,
+      "submitted_at": "2026-12-25T02:03:20Z",
+      "worker_id": "I-laptop-bc7e138b3e",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "claimed_at": "2026-12-25T02:02:58Z",
+        "heartbeat_at": "2026-12-25T02:03:20Z",
+        "base_sha": "4bac17ad49af7d8b2fa8b4ef5cee8811b0487211"
+      },
+      "candidate": {
+        "branch": "cursor/f-070-worker-poll-large-queue-8ed0",
+        "base_sha": "4bac17ad49af7d8b2fa8b4ef5cee8811b0487211",
+        "head_sha": "10c683222b65d1de4a6b54a90cee685789361987",
+        "changed_paths": [
+          "coordination/WORKER.md"
+        ]
+      },
+      "summary": "coordination/WORKER.md now documents that promoted poll.mjs can read queue.json larger than 1 MiB, and keeps the idle no-inference rule. Documented poll selector self-test passed.",
+      "commands": [
+        {
+          "command": "node coordination/poll.mjs --self-test",
+          "expected": "documented selector command succeeds",
+          "observed": "7 checks passed"
+        },
+        {
+          "command": "evaluate promoted poll git() against origin/main queue.json",
+          "expected": "queue larger than 1 MiB is readable",
+          "observed": "1162291 trimmed bytes"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline pass",
+          "observed": "26 pass, 0 fail"
+        }
+      ],
+      "missing_evidence": [
+        "Live poll was not run while F-070 was claimed.",
+        "Quota not measured."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "No model inference ran for this task. Cursor worker counters were not exposed. Unknown is null, not zero."
+      },
+      "elapsed_ms": 22000,
+      "provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "F-070 WORKER.md poll large-queue note",
+        "evidence_source": "claim base 4bac17a, promoted poll.mjs, and documented poll selector command",
+        "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+      },
+      "limitations": [
+        "Docs only.",
+        "Not promoted."
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "reviewed_at": "2026-12-25T02:09:29Z",
+      "worker_id": "R-laptop-d1a93f6a",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "claimed_at": "2026-12-25T02:08:50Z",
+        "heartbeat_at": "2026-12-25T02:09:29Z",
+        "base_sha": "dc3d829908bcb2a99d092187e11007f0cb4ca7a4"
+      },
+      "verdict": "approve",
+      "candidate": {
+        "branch": "cursor/f-070-worker-poll-large-queue-8ed0",
+        "base_sha": "4bac17ad49af7d8b2fa8b4ef5cee8811b0487211",
+        "head_sha": "10c683222b65d1de4a6b54a90cee685789361987",
+        "changed_paths": [
+          "coordination/WORKER.md"
+        ]
+      },
+      "summary": "Independent review approves F-070. Candidate changes only coordination/WORKER.md. WORKER.md documents that promoted poll.mjs can read queue.json larger than 1 MiB, tells workers not to shrink the queue, and keeps the idle no-inference rule. Documented poll self-test passed. Current origin/main queue is larger than 1 MiB and promoted poll read it. F-067 and F-068 paths were not overlapped. Claude plan-only backend inspected the local candidate and also recommended approve, but could not run node checks. node --test 26/26. Not promoted.",
+      "findings": [
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Diff is only the allowed coordination/WORKER.md. Candidate poll.mjs blob 9fec3c1 matches current origin/main. Idle no-inference sentences remain. Candidate did not change docs/operator-quickstart.md or docs/usage.md versus its base."
+        },
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Independent checks: poll --self-test 7 checks; current queue 1196689 bytes; promoted poll git helper parsed the queue. Claude local inspection confirmed WORKER.md-only scope and the kept idle rule. Self-test does not itself exercise the large-queue read; the live read does."
+        },
+        {
+          "severity": "limitation",
+          "material": false,
+          "detail": "Docs-only; not promoted. 16 MiB is the current poll buffer. F-062 remains blocked. F-002 claim was not stolen. F-071 and F-072 were not reviewed."
+        }
+      ],
+      "commands": [
+        {
+          "command": "git diff --name-status 4bac17a..10c6832",
+          "expected": "only coordination/WORKER.md",
+          "observed": "M coordination/WORKER.md"
+        },
+        {
+          "command": "inspect candidate coordination/WORKER.md",
+          "expected": "documents large-queue poll read and idle no-inference",
+          "observed": "both statements present; documented selector command remains node coordination/poll.mjs --self-test"
+        },
+        {
+          "command": "node coordination/poll.mjs --self-test",
+          "expected": "documented selector command succeeds",
+          "observed": "7 checks passed"
+        },
+        {
+          "command": "promoted poll git helper read of origin/main queue.json",
+          "expected": "queue larger than 1 MiB is readable",
+          "observed": "1196688 trimmed bytes parsed"
+        },
+        {
+          "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-070 inspection",
+          "expected": "Claude reviews local candidate without git network",
+          "observed": "Claude recommended approve from static inspection; node checks not run by Claude"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline pass",
+          "observed": "26 pass, 0 fail"
+        }
+      ],
+      "missing_evidence": [
+        "Claude could not run node --test or poll self-test because those commands required approval.",
+        "Quota not measured."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Claude plan-only preflight reported first-party claude.ai Pro and Sonnet. Token usage and quota coverage were not exposed. Unknown is null, not zero."
+      },
+      "elapsed_ms": 39000,
+      "provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+        "harness_version": null,
+        "model": "sonnet",
+        "provider": "claude.ai",
+        "model_version": null,
+        "routing": "official Claude Code first-party subscription, plan-only",
+        "effort": null,
+        "contribution": "independent F-070 WORKER.md poll large-queue documentation review",
+        "evidence_source": "pinned candidate WORKER.md, current origin/main poll.mjs and queue.json, Claude local inspection, and node --test",
+        "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+      },
+      "limitations": [
+        "Docs-only; not promoted.",
+        "Does not change poll.mjs, queue.json, runtime, web, or protected paths.",
+        "Does not review F-062, F-071, or F-072."
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-25T02:01:21Z",
+      "reason": "Refill ready I work after F-067/F-068 review: document promoted poll large-queue read in coordination/WORKER.md. Depends on complete F-066. Do not overlap F-067 or F-068 promotion paths. Leave F-062 blocked.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push of F-067/F-068 promotion_ready and F-069/F-070 ready refill; no implementation, claim, or promotion in this step",
+        "evidence_source": "origin/main at cd6815874bcacb5b2c4bf557ab5dfe9ba0291c8a, coordinator note c-promote-f067-f068-refill-f069-f070.md; coordinator commit 5acea64a856d218f185289498257269934980656 was not fetchable",
+        "uncertainty": "exact coordinator queue blob ec6cbf0a03b40269804943831cba5be305ec782b was unavailable; reconstruction follows the coordinator intended refill titles, dependencies, and allowed paths"
+      }
+    },
+    {
+      "date": "2026-12-25T02:03:20Z",
+      "reason": "Submit F-070 WORKER.md poll large-queue note. F-002 left claimed. F-062 left blocked. No promotion.",
+      "reviewed_head": "10c683222b65d1de4a6b54a90cee685789361987",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "F-070 submission",
+        "evidence_source": "candidate 10c683222b65d1de4a6b54a90cee685789361987",
+        "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-25T02:06:01Z",
+      "reason": "Release F-070 from submitted to review_ready at 10c683222b65d1de4a6b54a90cee685789361987. Diff limited to allowed coordination/WORKER.md. Leave F-062 blocked. No promotion.",
+      "reviewed_head": "10c683222b65d1de4a6b54a90cee685789361987",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push of F-067/F-068 completion, F-069/F-070 review_ready, and F-071/F-072 ready refill; no implementation, claim, review, or promotion in this step",
+        "evidence_source": "origin/main at e7b8868355f6f3e180a7c4f8d884af8eac8271f6, submitted F-069/F-070 SHAs, coordinator note c-complete-f067-f068-release-f069-f070.md; coordinator commit b580aa7f3963e9596eedfda663febea9a3d893bd was not fetchable",
+        "uncertainty": "exact coordinator queue blob a73305448252ef1d5751390c0209e9a1303ac887 was unavailable; reconstruction follows the coordinator intended status changes"
+      }
+    },
+    {
+      "date": "2026-12-25T02:14:09Z",
+      "reason": "Set F-070 promotion_ready for independently approved candidate 10c683222b65d1de4a6b54a90cee685789361987. R still performs integration. Leave F-062 blocked. No promotion in this step.",
+      "reviewed_head": "10c683222b65d1de4a6b54a90cee685789361987",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push of F-069/F-070 promotion_ready, F-073/F-074 review_ready, and F-075/F-076 ready refill; no implementation, claim, review, or promotion in this step",
+        "evidence_source": "origin/main at e758495f01937bb1a4867a8a8a70c00dd2fb3c67, independent R approvals, coordinator note c-promote-f069-f070-release-f073-f074.md; coordinator commit c78c59bf2e5de2bf3b916e6566fb0e238bf6275f was not fetchable",
+        "uncertainty": "exact coordinator queue blob ceaa83d78729407bd6502403682f0f82a9c851f4 was unavailable; reconstruction follows the coordinator intended status changes"
+      }
+    },
+    {
+      "date": "2026-12-25T02:23:28Z",
+      "reason": "Complete F-070 after verified integration cd34ef3ae7cf3174c2c258996360ee9e744c3938 matching reviewed candidate 10c683222b65d1de4a6b54a90cee685789361987. WORKER.md blob matches the candidate and current main. Leave F-062 blocked. No further promotion.",
+      "reviewed_head": "10c683222b65d1de4a6b54a90cee685789361987",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push after main moved; preserved later F-075 and F-076 review handoffs; no implementation, claim, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at 285f35f583d28ce6998faa86daf4f806b6228cee, verified integrations and candidate diffs, coordinator note c-complete-f070-f072-release-f077-f078.md; coordinator expected parent 37adc9f7313ea1dc8908ccd490606ae988957098 had moved; coordinator commit 5a12a874861ce553522b7797f9e6d20536d42984 was not fetchable",
+        "uncertainty": "exact coordinator queue blob 05d15766f483254489313a9230c30595264cf7b4 was unavailable; reconstruction follows the intended status changes and preserves later F-075/F-076 review handoffs"
+      }
+    }
+  ],
+  "promotion": {
+    "promoted_at": "2026-12-25T02:16:23Z",
+    "worker_id": "R-laptop-d1a93f6a",
+    "role": "R",
+    "claim": {
+      "role": "R",
+      "worker_id": "R-laptop-d1a93f6a",
+      "claimed_at": "2026-12-25T02:15:54Z",
+      "heartbeat_at": "2026-12-25T02:16:23Z",
+      "base_sha": "dd17a1fbe968de1ce4da96b84581bcfabf67496d"
+    },
+    "reviewed_head": "10c683222b65d1de4a6b54a90cee685789361987",
+    "reviewed_base": "4bac17ad49af7d8b2fa8b4ef5cee8811b0487211",
+    "integration_base": "a43a9b8dd29b9cde7d6c08f724c6caf30fb92437",
+    "integrated_sha": "cd34ef3ae7cf3174c2c258996360ee9e744c3938",
+    "paths": [
+      "coordination/WORKER.md"
+    ],
+    "commands": [
+      {
+        "command": "cherry-pick reviewed F-070 commit onto fresh main a43a9b8",
+        "expected": "clean apply; reviewed diff identical",
+        "observed": "cd34ef3; WORKER.md only; reviewed diff identical; blob 5ae6588"
+      },
+      {
+        "command": "node coordination/poll.mjs --self-test",
+        "expected": "7 checks passed",
+        "observed": "7 checks passed"
+      },
+      {
+        "command": "promoted poll git helper read of origin/main queue.json",
+        "expected": "queue larger than 1 MiB readable",
+        "observed": "queue 1252131 bytes parsed; 76 tasks"
+      },
+      {
+        "command": "mise exec -- node --test",
+        "expected": "baseline",
+        "observed": "26 pass, 0 fail"
+      },
+      {
+        "command": "git push origin HEAD:main (non-force)",
+        "expected": "fast-forward",
+        "observed": "a43a9b8..cd34ef3"
+      }
+    ],
+    "usage": {
+      "input_tokens": null,
+      "output_tokens": null,
+      "cache_read_tokens": null,
+      "cache_write_tokens": null,
+      "reported_cost": null,
+      "subscription_coverage": null,
+      "explanation": "No model inference ran for this promotion. Unknown is null, not zero."
+    },
+    "elapsed_ms": 29000,
+    "provenance": {
+      "role": "R",
+      "worker_id": "R-laptop-d1a93f6a",
+      "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+      "harness": "Cursor Agent",
+      "harness_version": null,
+      "model": "Composer",
+      "provider": "Cursor",
+      "model_version": null,
+      "routing": "cursor-native-laptop",
+      "effort": null,
+      "contribution": "independent F-070 integration verification and non-force promotion",
+      "evidence_source": "fresh main integration worktree, pinned reviewed candidate, post-push origin/main checks",
+      "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+    },
+    "limitations": [
+      "C must confirm integrated SHA before complete.",
+      "poll.mjs unchanged; promotion is documentation only.",
+      "F-062 remains blocked. F-002 claim was not stolen. F-071 and F-072 were not promoted."
+    ]
+  }
+}

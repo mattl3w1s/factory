@@ -1,0 +1,697 @@
+{
+  "id": "F-168",
+  "title": "Make read-only queue audit detect nonapproving or improperly scoped promotion metadata",
+  "kind": "code",
+  "priority": 1,
+  "depends_on": [
+    "F-098",
+    "F-162",
+    "F-165"
+  ],
+  "allowed_paths": [
+    "docs/tools/queue-audit.mjs"
+  ],
+  "acceptance": [
+    "Read-only queue-audit currently uses symmetric pathOverlap for candidate membership (parent path can match a narrower allowed file) and checks R role/SHA but not approving verdict for promotion states. Tighten candidate scope checks directionally: exact file or descendant of explicitly allowed directory; reject parent paths, invalid paths and empty/malformed candidates in applicable states, preserving intended directory scopes. For promotion_ready/promoting/promoted/complete ordinary code, report a bounded diagnostic if latest independent review lacks actual approval; reviewed with changes_required remains valid and reversible, report-only completion treatment unchanged. Inspect current historical schema variants and preserve existing accurate records; no inferred approvals, queue edits, gate changes, or actual promotion decisions. This remains optional metadata diagnostic, not authority or oracle.",
+    "Independent synthetic positive and negative cases for exact/descendant/parent/malformed scopes, approved vs changes-required/missing/nonindependent promotion metadata; preserve 23 existing self-test checks and full node --test, no protected changes. Review independently, report bounded diagnostic output and limitations."
+  ],
+  "status": "complete",
+  "claim": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "submitted_at": "2026-12-27T02:40:33.563Z",
+      "worker_id": "I-cloud-f168-1798339038938",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-cloud-f168-1798339038938",
+        "claimed_at": "2026-12-27T02:37:20.430Z",
+        "heartbeat_at": "2026-12-27T02:40:33.563Z",
+        "base_sha": "b319d47ae3769c99e8de70b9a7a7073f15d43fd2"
+      },
+      "candidate": {
+        "branch": "cloud/f-168-audit-1798339038938",
+        "base_sha": "b319d47ae3769c99e8de70b9a7a7073f15d43fd2",
+        "head_sha": "d3c6c684ebdedf8d09a08693cef86c26be6a8a43",
+        "changed_paths": [
+          "docs/tools/queue-audit.mjs"
+        ]
+      },
+      "summary": "Directional exact file or descendant of allowed slash-terminated directory; reject malformed or empty paths and attempts in applicable states including ordinary completed code. Report missing approval in promotion states and missing independent identities through existing diagnostic; preserve reversible changes_required and unchanged report-only completion. Read-only metadata checks only.",
+      "commands": [
+        {
+          "command": "Verified TLS clone; detach exact claim base; pinned Node24.11.0 age/keygen1.4.0; node --test and queue-audit --self-test; historical queue audit",
+          "expected": "Clean base baseline and historical compatibility",
+          "observed": "26/26, zero failures/skips/cancelled; existing 23 self-tests passed; base pinned historical queue had 0 errors, 3 stale warnings, 3 termination unknown."
+        },
+        {
+          "command": "git diff --check; local exact candidate commit; node --test and node docs/tools/queue-audit.mjs --self-test; clean worktree",
+          "expected": "Only scoped file; full baseline and old/new tests pass",
+          "observed": "26/26, zero failures/skips/cancelled; 23 original and 59 added self-tests passed; local 07b05bc0977f829e7dd125a252c021b03f2b3a25, tree 2bfceb77af1c0fdccfe0d5b8deec89483f2d0c0e, sole blob 47cdf34a7feaddfcd356800a4abcaa693b09f757; clean."
+        },
+        {
+          "command": "Audit pinned base coordination/queue.json with candidate at 2026-12-27T02:37:20Z, cmp against original audit output",
+          "expected": "Existing accurate historical records unchanged",
+          "observed": "Byte-identical output, 169 tasks, 100 historical complete code records inspected; 0 errors, 3 stale warnings, 3 unproven worker termination unknown."
+        },
+        {
+          "command": "Separate Node import assertion fixture matrix across eight candidate states and four approval states",
+          "expected": "Directionality, invalid path, missing approval, independent identity, reversible review and bounded sanitized output",
+          "observed": "42/42 direct cases; null promotion_decision and claim_action; diagnostics only severity/code/task_id; raw malformed path marker absent; single adverse output 533 bytes."
+        },
+        {
+          "command": "Create candidate branch at exact base, publish sole file, compare base/head and inspect remote Git commit tree",
+          "expected": "Remote exact tested tree and parent, one file changed",
+          "observed": "Remote d3c6c684ebdedf8d09a08693cef86c26be6a8a43 parent b319d47ae3769c99e8de70b9a7a7073f15d43fd2, exact tree 2bfceb77af1c0fdccfe0d5b8deec89483f2d0c0e and sole blob 47cdf34a7feaddfcd356800a4abcaa693b09f757; ahead 1, behind 0, one file."
+        }
+      ],
+      "missing_evidence": [
+        "Fresh independent R review and integration verification.",
+        "Actual cloud usage counters, native and owner host evidence not available."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Cloud telemetry not exposed; deterministic tests make no paid or native provider calls."
+      },
+      "elapsed_ms": 193133,
+      "retries": 0,
+      "interventions": 0,
+      "provenance": {
+        "role": "I",
+        "worker_id": "I-cloud-f168-1798339038938",
+        "session_id": "i168_audit",
+        "harness": "ChatGPT",
+        "harness_version": null,
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "model_version": null,
+        "routing": "connected GitHub and verified TLS Linux cloud Git checkout",
+        "effort": null,
+        "contribution": "F-168 directional audit scope membership and promotion-state approval diagnostics",
+        "evidence_source": "Exact clean base b319d47ae3769c99e8de70b9a7a7073f15d43fd2; tested local 07b05bc0977f829e7dd125a252c021b03f2b3a25 tree 2bfceb77af1c0fdccfe0d5b8deec89483f2d0c0e; published remote d3c6c684ebdedf8d09a08693cef86c26be6a8a43 same tree and scope blob 47cdf34a7feaddfcd356800a4abcaa693b09f757; pinned Node 24.11.0 age/keygen 1.4.0 tests; fresh queue 412d7143c44516505f551d2a71cfabdc52b9c1af",
+        "uncertainty": "Cloud usage and remaining allowance unavailable; no owner laptop, native auth, real provider, or Docker evidence."
+      },
+      "limitations": [
+        "Metadata only, does not inspect actual candidate changes or authorize promotion; no inference of worker termination, quota, billing, or approval.",
+        "No protected changes, credentials, native execution, Docker or paid provisioning; promotion remains independent R only."
+      ]
+    },
+    {
+      "attempt": 2,
+      "submitted_at": "2026-12-27T06:07:58Z",
+      "worker_id": "I-laptop-bc7e138b3e",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "claimed_at": "2026-12-27T06:06:39Z",
+        "heartbeat_at": "2026-12-27T06:07:58Z",
+        "base_sha": "b7aba645111122671a274f30bcf9920b4db113b1"
+      },
+      "candidate": {
+        "branch": "claude/f-168-audit-8ed0",
+        "base_sha": "eddc045e87c24c4b88548fb7b25d69a1997adfb4",
+        "head_sha": "724e287d83e5beac7b145c56907f836887239a46",
+        "changed_paths": [
+          "docs/tools/queue-audit.mjs"
+        ]
+      },
+      "summary": "Laptop attempt 2: directional scope, promotion missing_approval, reserved .git rejection per R. node --test 26/26; audit self-test 23+63; historical audit unchanged on pinned queue.",
+      "commands": [
+        {
+          "command": "mise exec -- node --test",
+          "expected": "26/26",
+          "observed": "26 pass"
+        },
+        {
+          "command": "node docs/tools/queue-audit.mjs --self-test",
+          "expected": "all self-tests",
+          "observed": "23 + 63 passed"
+        },
+        {
+          "command": "cmp historical audit b7aba645 queue",
+          "expected": "identical",
+          "observed": "1250-byte outputs match"
+        },
+        {
+          "command": "git reserved .git path probes",
+          "expected": "invalid",
+          "observed": ".git variants exit 128; .gitfile ok"
+        }
+      ],
+      "missing_evidence": [
+        "Independent R review",
+        "No Factory runtime for this task"
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "actual_charges": null,
+        "subscription_coverage": null,
+        "explanation": "Deterministic local tests; Cursor usage not metered in queue."
+      },
+      "elapsed_ms": 420000,
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "model": "Grok 4.7",
+        "provider": "Cursor",
+        "model_version": "cursor-grok-4.6",
+        "routing": "cursor-native-laptop",
+        "contribution": "F-168 attempt 2 .git path fix",
+        "evidence_source": "parent eddc045e87c24c4b88548fb7b25d69a1997adfb4; candidate 724e287d83e5beac7b145c56907f836887239a46",
+        "uncertainty": "Implementation via Cursor agent, not FACTORY_WORKER_BACKEND dispatch."
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "reviewed_at": "2026-12-27T02:43:48.644Z",
+      "role": "R",
+      "worker_id": "R-cloud-f168-1798339277465",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-cloud-f168-1798339277465",
+        "claimed_at": "2026-12-27T02:41:18.960Z",
+        "heartbeat_at": "2026-12-27T02:43:48.644Z",
+        "base_sha": "586678485e60e6370a1167ee1d04e99c708ca464"
+      },
+      "verdict": "changes_required",
+      "candidate": {
+        "branch": "cloud/f-168-audit-1798339038938",
+        "base_sha": "b319d47ae3769c99e8de70b9a7a7073f15d43fd2",
+        "head_sha": "d3c6c684ebdedf8d09a08693cef86c26be6a8a43",
+        "changed_paths": [
+          "docs/tools/queue-audit.mjs"
+        ]
+      },
+      "summary": "Exact one-file candidate meets ordinary policy scope, preserved baseline and historical compatibility; independent invalid Git path probes identify three false negatives. Changes required before any promotion.",
+      "findings": [
+        {
+          "severity": "material",
+          "description": "validPath accepts reserved .git (including mixed case and trailing-space alias) segments under a slash-terminated allowed directory, e.g. docs/.git/config, docs/.GIT/config and docs/.git followed by space. Independent actual Git update-index rejects all three as invalid path (exit 128), while audit emits no candidate_scope_mismatch. This violates explicit invalid paths acceptance and the function's well-formed relative Git path guarantee.",
+          "action": "Reject reserved Git administrative path components and aliases conservatively without host-dependent normalization; add negative synthetic tests for changed and allowed paths, retain ordinary dotfiles and intended directories, rerun exact baseline and historical compatibility."
+        }
+      ],
+      "commands": [
+        {
+          "command": "Verified TLS independent clone and exact detached base/candidate; inspect full diff against project deny list and git diff --check; rev-parse parent/tree/blob",
+          "expected": "Exactly one scoped script, no protected changes",
+          "observed": "Only docs/tools/queue-audit.mjs modified; exact pinned candidate parent b319d47ae3769c99e8de70b9a7a7073f15d43fd2, tree 2bfceb77af1c0fdccfe0d5b8deec89483f2d0c0e; diff check passed and clean checkout."
+        },
+        {
+          "command": "Verify cached archives by SHA256, Node/age/age-keygen version; node --test and queue-audit --self-test on clean exact base and candidate",
+          "expected": "Preserved baseline with real pinned tools",
+          "observed": "Node archive 46da9a098973ab7ba4fca76945581ecb2eaf468de347173897044382f10e0a0a; age archive 63d2f666efd5456eff86c956449ecb322f2b6eb6c5a5af4714ebb318650867cd; Node 24.11.0 and age/keygen 1.4.0. Both 26/26, no failures/cancelled/skipped; base 23 self-tests and candidate original 23 plus 59 passed."
+        },
+        {
+          "command": "Run base and candidate CLI audit on identical exact historical base queue at fixed as-of 2026-12-27T02:37:20Z; cmp",
+          "expected": "Historical accurate records unchanged",
+          "observed": "Byte-identical; 169 tasks, 100 complete code records and I/R roles verified, 0 error/3 stale warnings/3 termination unknown."
+        },
+        {
+          "command": "Independent temporary Node import fixture matrix across eight candidate states; four promotion states and latest verdict/ID/role/SHA, reversible reviewed/report completion; safe output checks; extra Git reserved path probes",
+          "expected": "All 185 cases pass and bounded no-leak diagnostics",
+          "observed": "182 pass; three FAIL: docs/.git/config, docs/.GIT/config, docs/.git followed by space accepted under directory rule. Diagnostic has only safe fields, raw malformed marker absent, single adverse output 533 bytes, null decision/action."
+        },
+        {
+          "command": "Fresh temporary Git index, empty blob; git update-index --add --cacheinfo on reserved path variants and ordinary dotfile control",
+          "expected": "Git confirms actual path validity",
+          "observed": "All three reserved variants rejected as Invalid path exit 128; docs/.gitfile accepted exit 0. Confirms real Git invalidity, not a speculative platform restriction."
+        }
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Cloud usage telemetry unavailable; deterministic checks did not call paid or native providers."
+      },
+      "elapsed_ms": 149684,
+      "retries": 0,
+      "interventions": 0,
+      "provenance": {
+        "role": "R",
+        "worker_id": "R-cloud-f168-1798339277465",
+        "session_id": "r168_fresh",
+        "harness": "ChatGPT",
+        "harness_version": null,
+        "provider": "OpenAI",
+        "model": "GPT-6.2",
+        "model_version": null,
+        "routing": "connected GitHub and independent verified TLS Linux cloud Git checkout",
+        "effort": null,
+        "contribution": "Independently verify F-168 candidate exact scope, baseline, historical compatibility and invalid Git path adversarial tests",
+        "evidence_source": "Clean pinned b319d47ae3769c99e8de70b9a7a7073f15d43fd2 and d3c6c684ebdedf8d09a08693cef86c26be6a8a43, tree 2bfceb77af1c0fdccfe0d5b8deec89483f2d0c0e, sole file docs/tools/queue-audit.mjs blob 47cdf34a7feaddfcd356800a4abcaa693b09f757; real pinned tools and independent synthetic assertions plus actual Git index path validation; fresh queue 6b4cc72a4e8ce0e329559a48fbd02e1f6abfe58a",
+        "uncertainty": "Cloud usage counters unavailable; no owner laptop, native provider, or Docker tests."
+      },
+      "missing_evidence": [
+        "Corrected candidate and new independent R review; C authorization and fresh integration checks after all acceptance passes.",
+        "Actual owner-host, native, Docker and subscription allowance unavailable."
+      ],
+      "limitations": [
+        "Optional metadata only; no actual promotion decision, no inference of worker termination or provider usage. Historical compatibility observed at exact pinned base."
+      ]
+    },
+    {
+      "reviewed_at": "2026-12-27T06:10:24Z",
+      "worker_id": "R-laptop-d1a93f6a",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "claimed_at": "2026-12-27T06:10:21Z",
+        "heartbeat_at": "2026-12-27T06:10:24Z",
+        "base_sha": "b467668c22200dd0befbaa089b181a8dd6680a98"
+      },
+      "verdict": "approve",
+      "candidate": {
+        "branch": "claude/f-168-audit-8ed0",
+        "base_sha": "eddc045e87c24c4b88548fb7b25d69a1997adfb4",
+        "head_sha": "724e287d83e5beac7b145c56907f836887239a46",
+        "changed_paths": [
+          "docs/tools/queue-audit.mjs"
+        ]
+      },
+      "summary": "Independent review approves F-168 attempt 2 candidate 724e287. Diff limited to docs/tools/queue-audit.mjs. Fixes prior changes_required on reserved .git path segments; docs/.gitfile remains valid. queue-audit self-test 23+63; node --test 26/26; historical audit byte-identical on b7aba645 queue at --as-of 2026-12-27T06:00:00Z. Not promoted.",
+      "findings": [
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "reservedGitSegment rejects docs/.git/config and docs/.git alias cases; self-test asserts docs/.gitfile still allowed."
+        },
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Historical audit output matches pre-change tool at pin b7aba645 (1250 bytes)."
+        }
+      ],
+      "commands": [
+        {
+          "command": "git diff --name-only eddc045e87c24c4b88548fb7b25d69a1997adfb4..724e287d83e5beac7b145c56907f836887239a46",
+          "expected": "queue-audit only",
+          "observed": "docs/tools/queue-audit.mjs"
+        },
+        {
+          "command": "queue-audit --self-test",
+          "expected": "23+63",
+          "observed": "23+63 passed"
+        },
+        {
+          "command": "node --test",
+          "expected": "26/26",
+          "observed": "26 pass"
+        },
+        {
+          "command": "historical audit b7aba645 --as-of",
+          "expected": "byte-identical",
+          "observed": "match"
+        }
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "No inference; null not zero."
+      },
+      "elapsed_ms": null,
+      "provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "model": null,
+        "provider": "Cursor",
+        "routing": "cursor-native-laptop",
+        "contribution": "F-168 attempt 2 review",
+        "evidence_source": "candidate 724e287d83e5beac7b145c56907f836887239a46",
+        "uncertainty": "usage null"
+      },
+      "limitations": [
+        "Not promoted.",
+        "Deterministic tests only."
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27T01:35:38.050Z",
+      "reason": "Observed audit gap: symmetric membership and no approval-verdict check even in promotion states.",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub coordinator",
+        "effort": null,
+        "contribution": "Reconcile prior cloud claims without stealing and stage two scoped concrete diagnostics/documentation increments",
+        "evidence_source": "Pinned main 7db39c08db71c53330bd994a4e77d765a1548a20; required contracts, queue audit source, F-161 synthetic sequence source and docs/autoresearch, latest branch inventory and fresh blob 4b20466e84f1d279a81d5566c246f1b5da842747",
+        "uncertainty": "Prior cloud I claims resumed via available sessions; no candidate submitted at inspection. C did not run test suite, native, Docker or provider calls; usage counters unknown."
+      }
+    },
+    {
+      "date": "2026-12-27T02:37:20.430Z",
+      "reason": "Claim repository-only F-168 before work; scope optional read-only queue audit.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-cloud-f168-1798339038938",
+        "session_id": "i168_audit",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub and isolated Linux cloud checkout",
+        "contribution": "Claim scoped queue diagnostic work",
+        "evidence_source": "Fresh main b319d47ae3769c99e8de70b9a7a7073f15d43fd2, blob 96d2e0c4890896b282f3ca31b9aad8c2293b9317",
+        "uncertainty": "Executable checks and usage unknown pending implementation."
+      }
+    },
+    {
+      "date": "2026-12-27T02:40:33.563Z",
+      "reason": "I submitted exact scoped F-168 candidate; C reconcile and release independent R review.",
+      "candidate_head": "d3c6c684ebdedf8d09a08693cef86c26be6a8a43",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-cloud-f168-1798339038938",
+        "session_id": "i168_audit",
+        "harness": "ChatGPT",
+        "harness_version": null,
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "model_version": null,
+        "routing": "connected GitHub and verified TLS Linux cloud Git checkout",
+        "effort": null,
+        "contribution": "F-168 directional audit scope membership and promotion-state approval diagnostics",
+        "evidence_source": "Exact clean base b319d47ae3769c99e8de70b9a7a7073f15d43fd2; tested local 07b05bc0977f829e7dd125a252c021b03f2b3a25 tree 2bfceb77af1c0fdccfe0d5b8deec89483f2d0c0e; published remote d3c6c684ebdedf8d09a08693cef86c26be6a8a43 same tree and scope blob 47cdf34a7feaddfcd356800a4abcaa693b09f757; pinned Node 24.11.0 age/keygen 1.4.0 tests; fresh queue 412d7143c44516505f551d2a71cfabdc52b9c1af",
+        "uncertainty": "Cloud usage and remaining allowance unavailable; no owner laptop, native auth, real provider, or Docker evidence."
+      }
+    },
+    {
+      "date": "2026-12-27T02:41:01.205Z",
+      "reason": "Exact one allowed file adds directional scope, malformed/empty rejection, approval verdict and worker ID checks in ordinary promotion states; existing collision check unchanged. I reported baseline 26/26 both, 23+59 audit checks, 42 external fixtures, identical pinned historical audit. Release fresh R.",
+      "reviewed_head": "d3c6c684ebdedf8d09a08693cef86c26be6a8a43",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub coordinator",
+        "effort": null,
+        "contribution": "Inspect exact F-168 metadata audit and release independent review",
+        "evidence_source": "Compare b319d47ae3769c99e8de70b9a7a7073f15d43fd2...d3c6c684ebdedf8d09a08693cef86c26be6a8a43, sole script blob 47cdf34a7feaddfcd356800a4abcaa693b09f757; worker evidence 61eaac691efe3dcd41d5368933f9d93eb6f74c60; fresh queue 3a470f54ad9c3b2f204c800318d9cd233a570b2a",
+        "uncertainty": "C inspected full diff and evidence, did not execute tests; independent R must verify historical schema, edge cases and limits. Metadata is not promotion authorization."
+      }
+    },
+    {
+      "date": "2026-12-27T02:41:18.960Z",
+      "reason": "Claim exact F-168 candidate for independent review.",
+      "reviewed_head": "d3c6c684ebdedf8d09a08693cef86c26be6a8a43",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-cloud-f168-1798339277465",
+        "session_id": "r168_fresh",
+        "harness": "ChatGPT",
+        "harness_version": null,
+        "provider": "OpenAI",
+        "model": "GPT-6.2",
+        "model_version": null,
+        "routing": "connected GitHub and independent Linux cloud Git checkout",
+        "effort": null,
+        "contribution": "Claim exact F-168 independent review",
+        "evidence_source": "Fresh main 586678485e60e6370a1167ee1d04e99c708ca464; queue 9ff2b9d30a0f02d943a593457fc6f5a32afe9cc1; candidate d3c6c684ebdedf8d09a08693cef86c26be6a8a43",
+        "uncertainty": "Executable checks pending; usage unknown."
+      }
+    },
+    {
+      "date": "2026-12-27T02:43:48.644Z",
+      "reason": "Independent R changes_required: real Git rejects three reserved administrative path variants accepted by audit. Baseline, existing/new self-tests and historical audit passed; no promotion authorized.",
+      "reviewed_head": "d3c6c684ebdedf8d09a08693cef86c26be6a8a43",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-cloud-f168-1798339277465",
+        "session_id": "r168_fresh",
+        "harness": "ChatGPT",
+        "harness_version": null,
+        "provider": "OpenAI",
+        "model": "GPT-6.2",
+        "model_version": null,
+        "routing": "connected GitHub and independent verified TLS Linux cloud Git checkout",
+        "effort": null,
+        "contribution": "Independently verify F-168 candidate exact scope, baseline, historical compatibility and invalid Git path adversarial tests",
+        "evidence_source": "Clean pinned b319d47ae3769c99e8de70b9a7a7073f15d43fd2 and d3c6c684ebdedf8d09a08693cef86c26be6a8a43, tree 2bfceb77af1c0fdccfe0d5b8deec89483f2d0c0e, sole file docs/tools/queue-audit.mjs blob 47cdf34a7feaddfcd356800a4abcaa693b09f757; real pinned tools and independent synthetic assertions plus actual Git index path validation; fresh queue 6b4cc72a4e8ce0e329559a48fbd02e1f6abfe58a",
+        "uncertainty": "Cloud usage counters unavailable; no owner laptop, native provider, or Docker tests."
+      }
+    },
+    {
+      "date": "2026-12-27T02:44:19.118Z",
+      "reason": "Bounded correction: reject reserved Git administrative path components including case/trailing-space aliases, add negative changed/allowed path tests; preserve ordinary dotfiles, baseline and byte-identical historical audit. Fresh independent review required.",
+      "reviewed_head": "d3c6c684ebdedf8d09a08693cef86c26be6a8a43",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub coordinator",
+        "effort": null,
+        "contribution": "Return F-168 for bounded correction preserving prior attempts",
+        "evidence_source": "Exact candidate d3c6c684ebdedf8d09a08693cef86c26be6a8a43; independent R review matching that SHA and Git index invalid-path observations, 182/185 assertions, baseline and historical audit pass; fresh queue ab74fb2a4c06007e484863a5f7fa03067b6700a5",
+        "uncertainty": "C inspected diff and R evidence, did not execute tests; first rejection on this issue; no native or quota evidence."
+      }
+    },
+    {
+      "date": "2026-12-27T06:06:39Z",
+      "reason": "Claim F-168 on owner laptop; address prior R changes_required (.git path validation) and submit attempt 2.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "model": "Grok 4.7",
+        "provider": "Cursor",
+        "model_version": "cursor-grok-4.6",
+        "routing": "cursor-native-laptop",
+        "contribution": "F-168 claim attempt 2",
+        "evidence_source": "origin/main b7aba645111122671a274f30bcf9920b4db113b1",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-27T06:07:58Z",
+      "reason": "Submit F-168 attempt 2; claim cleared.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "model": "Grok 4.7",
+        "provider": "Cursor",
+        "model_version": "cursor-grok-4.6",
+        "routing": "cursor-native-laptop",
+        "contribution": "F-168 attempt 2 .git path fix",
+        "evidence_source": "parent eddc045e87c24c4b88548fb7b25d69a1997adfb4; candidate 724e287d83e5beac7b145c56907f836887239a46",
+        "uncertainty": "Implementation via Cursor agent, not FACTORY_WORKER_BACKEND dispatch."
+      }
+    },
+    {
+      "date": "2026-12-27T06:08:58Z",
+      "reason": "Release F-168 attempt 2 to review_ready for candidate 724e287d83e5beac7b145c56907f836887239a46. Diff limited to docs/tools/queue-audit.mjs; directional scope, missing_approval for promotion states, reserved .git segment rejection per prior R changes_required. Historical audit unchanged on pinned queue. Independent R review required.",
+      "reviewed_head": "724e287d83e5beac7b145c56907f836887239a46",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-cursor-bc1e9a7534",
+        "session_id": "bc-1e9a7534-1c09-5696-96f7-3056d502c8cc",
+        "harness": "Cursor Cloud Agent",
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": "composer-2.5",
+        "routing": "cursor-cloud",
+        "contribution": "Baseline evaluation F-168 attempt 2 after R changes_required",
+        "evidence_source": "submit 84fa063; candidate 724e287; cloud node --test 26/26; queue-audit self-test 23+63; historical audit byte-identical on b7aba645 queue",
+        "uncertainty": "Did not rerun laptop mise pin; R material .git finding addressed in code review not full R re-review."
+      }
+    },
+    {
+      "date": "2026-12-27T06:10:21Z",
+      "reason": "Claim F-168 independent review of candidate 724e287d83e5beac7b145c56907f836887239a46.",
+      "reviewed_head": "724e287d83e5beac7b145c56907f836887239a46",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "model": null,
+        "provider": "Cursor",
+        "routing": "cursor-native-laptop",
+        "contribution": "F-168 review claim",
+        "evidence_source": "origin/main b467668c22200dd0befbaa089b181a8dd6680a98",
+        "uncertainty": "usage null"
+      }
+    },
+    {
+      "date": "2026-12-27T06:10:24Z",
+      "reason": "Independent review approves 724e287d83e5beac7b145c56907f836887239a46. Claim cleared. Not promoted.",
+      "reviewed_head": "724e287d83e5beac7b145c56907f836887239a46",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "model": null,
+        "provider": "Cursor",
+        "routing": "cursor-native-laptop",
+        "contribution": "F-168 attempt 2 review",
+        "evidence_source": "candidate 724e287d83e5beac7b145c56907f836887239a46",
+        "uncertainty": "usage null"
+      }
+    },
+    {
+      "date": "2026-12-27T06:11:46Z",
+      "reason": "Authorize promotion_ready for independently approved F-168 candidate 724e287d83e5beac7b145c56907f836887239a46 after R review at df6df3d00186dc140cd91690ee4c07945b3fe2c9. Ordinary scoped queue-audit only; addresses prior changes_required .git finding. R integrates; C does not promote.",
+      "reviewed_head": "724e287d83e5beac7b145c56907f836887239a46",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-cursor-bc1e9a7534",
+        "session_id": "bc-1e9a7534-1c09-5696-96f7-3056d502c8cc",
+        "harness": "Cursor Cloud Agent",
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": "composer-2.5",
+        "routing": "cursor-cloud",
+        "contribution": "Authorize F-168 promotion after R approve on attempt 2",
+        "evidence_source": "origin/main df6df3d00186dc140cd91690ee4c07945b3fe2c9 R review; candidate 724e287; cloud audit self-test 23+63; node --test 26/26",
+        "uncertainty": "Historical audit cmp not rerun this turn; R not promoted; C does not promote."
+      }
+    },
+    {
+      "date": "2026-12-27T06:13:05Z",
+      "reason": "Claim F-168 promotion of reviewed candidate 724e287d83e5beac7b145c56907f836887239a46. Apply queue-audit.mjs only. C confirms before complete.",
+      "reviewed_head": "724e287d83e5beac7b145c56907f836887239a46",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "model": null,
+        "provider": "Cursor",
+        "routing": "cursor-native-laptop",
+        "contribution": "F-168 promotion claim",
+        "evidence_source": "origin/main c8afff8be313a8f955562d60163ac7a5b351fcd0",
+        "uncertainty": "usage null"
+      }
+    },
+    {
+      "date": "2026-12-27T06:13:45Z",
+      "reason": "Promote F-168 reviewed candidate 724e287d83e5beac7b145c56907f836887239a46 as a301df486e470d1ddb5c467d49b2d6023afec41c. queue-audit.mjs only. C must confirm before complete. F-158 remains blocked.",
+      "reviewed_head": "724e287d83e5beac7b145c56907f836887239a46",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent promotion on owner laptop",
+        "model": null,
+        "provider": "Cursor",
+        "routing": "cursor-native-laptop",
+        "contribution": "F-168 queue-audit integration promotion",
+        "evidence_source": "integration a301df486e470d1ddb5c467d49b2d6023afec41c; claim queue 457a917bad6454eda7b3b6c1e461228c5ad5ea3a",
+        "uncertainty": "usage null"
+      }
+    },
+    {
+      "date": "2026-12-27T06:16:35Z",
+      "reason": "C confirmed R integration commit a301df486e470d1ddb5c467d49b2d6023afec41c matches independently reviewed candidate 724e287d83e5beac7b145c56907f836887239a46 on sole allowed path docs/tools/queue-audit.mjs; promotion record c1868bb03eabef90ae429303aac98048392d64c7. Complete.",
+      "reviewed_head": "724e287d83e5beac7b145c56907f836887239a46",
+      "integrated_sha": "a301df486e470d1ddb5c467d49b2d6023afec41c",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-cursor-bc1e9a7534",
+        "session_id": "bc-1e9a7534-1c09-5696-96f7-3056d502c8cc",
+        "harness": "Cursor Cloud Agent",
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": "composer-2.5",
+        "routing": "cursor-cloud",
+        "contribution": "Complete F-168 integration; authorize F-171 promotion after R review",
+        "evidence_source": "origin/main d44a542 F-171 review; integration a301df4 matches 724e287 audit blob; cloud audit self-test 23+63 node --test 26/26",
+        "uncertainty": "F-171 candidate queue-summary not on main until R promotes; did not rerun laptop mise pin."
+      }
+    }
+  ],
+  "promotion": {
+    "promoted_at": "2026-12-27T06:13:45Z",
+    "worker_id": "R-laptop-d1a93f6a",
+    "role": "R",
+    "claim": {
+      "role": "R",
+      "worker_id": "R-laptop-d1a93f6a",
+      "claimed_at": "2026-12-27T06:13:05Z",
+      "heartbeat_at": "2026-12-27T06:13:45Z",
+      "base_sha": "c8afff8be313a8f955562d60163ac7a5b351fcd0"
+    },
+    "reviewed_head": "724e287d83e5beac7b145c56907f836887239a46",
+    "reviewed_base": "eddc045e87c24c4b88548fb7b25d69a1997adfb4",
+    "integration_base": "457a917bad6454eda7b3b6c1e461228c5ad5ea3a",
+    "integrated_sha": "a301df486e470d1ddb5c467d49b2d6023afec41c",
+    "paths": [
+      "docs/tools/queue-audit.mjs"
+    ],
+    "commands": [
+      {
+        "command": "apply queue-audit.mjs from 724e287 onto claim queue",
+        "expected": "blob match reviewed; single path",
+        "observed": "a301df486e470d1ddb5c467d49b2d6023afec41c; blob matches 724e287"
+      },
+      {
+        "command": "queue-audit.mjs --self-test",
+        "expected": "23+63",
+        "observed": "23+63 passed"
+      },
+      {
+        "command": "mise exec -- node --test",
+        "expected": "baseline",
+        "observed": "26 pass, 0 fail"
+      }
+    ],
+    "usage": {
+      "input_tokens": null,
+      "output_tokens": null,
+      "cache_read_tokens": null,
+      "cache_write_tokens": null,
+      "reported_cost": null,
+      "subscription_coverage": null,
+      "explanation": "No inference. Null not zero."
+    },
+    "elapsed_ms": null,
+    "provenance": {
+      "role": "R",
+      "worker_id": "R-laptop-d1a93f6a",
+      "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+      "harness": "Cursor Agent promotion on owner laptop",
+      "model": null,
+      "provider": "Cursor",
+      "routing": "cursor-native-laptop",
+      "contribution": "F-168 queue-audit integration promotion",
+      "evidence_source": "integration a301df486e470d1ddb5c467d49b2d6023afec41c; claim queue 457a917bad6454eda7b3b6c1e461228c5ad5ea3a",
+      "uncertainty": "usage null"
+    },
+    "limitations": [
+      "C must confirm before complete.",
+      "F-158 remains blocked.",
+      "Historical audit cmp from prior review; not rerun this turn."
+    ]
+  }
+}

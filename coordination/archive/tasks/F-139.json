@@ -1,0 +1,477 @@
+{
+  "id": "F-139",
+  "title": "Add opt-in time-windowed measured token snapshots to queue-summary",
+  "priority": 4,
+  "kind": "code",
+  "allowed_paths": [
+    "docs/tools/queue-summary.mjs"
+  ],
+  "depends_on": [
+    "F-134",
+    "F-114"
+  ],
+  "acceptance": [
+    "Add an explicitly opt-in windowed usage report (e.g. --window-token-totals requiring --as-of and --since) to show recent recorded attempt/review/promotion token snapshots by existing role/category, using the record's valid submitted_at/reviewed_at/promoted_at respectively, inclusive window boundaries. Keep current default, existing all-time --token-totals, coverage categories and alias diagnostics unchanged; display canonical per-field known/unknown/sum null semantics; show alias sums separately or label their absence from new window explicitly; disclose count of missing/invalid timestamps excluded without dumping record IDs or paths. Do not interpret snapshots as whole sessions, billed cost, quota or exact consumption during a wall-clock window.",
+    "Freeze deterministic comparator covering each timestamp field and boundaries, invalid or missing timestamps, reversed interval, token zero/missing/invalid, aliases, mixed categories, retries, bounded large queue output, no mutation; independently recount live-window samples without publishing trace or raw paths. Existing self-tests and node --test, independent R review. No provider calls or protected changes."
+  ],
+  "status": "complete",
+  "attempts": [
+    {
+      "attempt": 1,
+      "submitted_at": "2026-12-25T13:43:36Z",
+      "worker_id": "I-laptop-bc7e138b3e",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "claimed_at": "2026-12-25T13:42:12Z",
+        "heartbeat_at": "2026-12-25T13:43:36Z",
+        "base_sha": "cef3ee5c7f43e8af972aca70a15bb34c9d7883b5"
+      },
+      "candidate": {
+        "branch": "claude/f-139-window-token-totals-8ed0",
+        "base_sha": "cef3ee5c7f43e8af972aca70a15bb34c9d7883b5",
+        "head_sha": "f71fd8b01797b1b7f87977a96addb34b0b2e530b",
+        "changed_paths": [
+          "docs/tools/queue-summary.mjs"
+        ]
+      },
+      "summary": "Adds opt-in --window-token-totals (requires --as-of and --since). It adds a window_token_totals object: per role and delivery category token cells for records whose own submitted_at, reviewed_at or promoted_at is inside the inclusive window, per-role counts excluded as outside_window, missing_timestamp or invalid_timestamp, and windowed cache alias sums in a separate nested diagnostic. Reversed, missing or calendar-impossible bounds fail closed. Output without the flag is unchanged.",
+      "commands": [
+        {
+          "command": "node docs/tools/queue-summary.mjs --self-test (includes the new frozen windowSelfTest comparator)",
+          "expected": "all pass",
+          "observed": "all groups passed, including window token self-test"
+        },
+        {
+          "command": "node --test",
+          "expected": "all pass",
+          "observed": "26 pass, 0 fail, 0 skipped"
+        },
+        {
+          "command": "base vs candidate output on one live queue snapshot without the new flag: default, --token-totals, --as-of, --as-of --since --token-totals",
+          "expected": "byte identical, exit 0",
+          "observed": "identical in all four"
+        },
+        {
+          "command": "base queue-summary --window-token-totals",
+          "expected": "baseline rejects the flag",
+          "observed": "Unknown option '--window-token-totals'"
+        },
+        {
+          "command": "candidate CLI: flag without bounds, without --since, without --as-of, reversed interval, 2026-02-30 bound",
+          "expected": "exit 1 with no summary",
+          "observed": "exit 1 each; without --as-of the existing delivery message is printed"
+        },
+        {
+          "command": "separate Python recount of 6h and 24h windows ending 2026-12-25T13:45:00Z on the live snapshot",
+          "expected": "per-role counted, excluded and field known/unknown/sum match",
+          "observed": "all roles match in both windows; output about 19 KB"
+        },
+        {
+          "command": "git diff --check",
+          "expected": "clean",
+          "observed": "clean"
+        }
+      ],
+      "missing_evidence": [
+        "No independent review yet",
+        "Python recount was written by the implementer and compares per-role sums, not per-category cells; its timestamp parser is laxer than the tool on format",
+        "Comparator lives in the tool self-test because only that file is in scope; docs/queue-summary.md does not describe the new flag (outside allowed_paths)",
+        "Docker baseline check in .factory/project.json not run"
+      ],
+      "usage": {
+        "input_tokens": 22,
+        "output_tokens": 16842,
+        "cache_read_tokens": 654152,
+        "cache_write_tokens": 82647,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Partial: summed from the local Claude Code session transcript (11 assistant messages, deduplicated by message id) as flushed before queue submission; transcript cache_read_input_tokens and cache_creation_input_tokens are recorded under the canonical cache keys. Later turns are excluded, so it likely undercounts. Cost and quota coverage not exposed; unknown is null."
+      },
+      "elapsed_ms": 108032,
+      "elapsed_note": "first transcript timestamp to submission",
+      "retries": 1,
+      "retry_note": "base-versus-candidate check script reran under bash after zsh did not split arguments; the first run was discarded",
+      "interventions": 1,
+      "intervention_note": "one request for a short progress note; no change to scope or decisions",
+      "provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "004166bd-9348-4e97-b1a1-367301bb0831",
+        "harness": "Claude Code",
+        "harness_version": "2.1.358",
+        "model": "claude-sonnet-5-6",
+        "provider": "Anthropic",
+        "model_version": null,
+        "routing": "native Claude Code session on the owner laptop; subscription preflight and billing route not run or observed by this session",
+        "effort": "1.5 (session reasoning_effort setting)",
+        "contribution": "claim, implementation, self-tests and verification; sole implementer, no subagents",
+        "evidence_source": "local command output in this session; session transcript usage fields",
+        "uncertainty": "model alias only; usage partial; billing and quota coverage not verified"
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "reviewed_at": "2026-12-25T13:50:07Z",
+      "worker_id": "R-laptop-d1a93f6a",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "claimed_at": "2026-12-25T13:49:17Z",
+        "heartbeat_at": "2026-12-25T13:50:07Z",
+        "base_sha": "4a24f355f057ed81d58f88987af917bc22564b7f"
+      },
+      "verdict": "approve",
+      "candidate": {
+        "branch": "claude/f-139-window-token-totals-8ed0",
+        "base_sha": "cef3ee5c7f43e8af972aca70a15bb34c9d7883b5",
+        "head_sha": "f71fd8b01797b1b7f87977a96addb34b0b2e530b",
+        "changed_paths": [
+          "docs/tools/queue-summary.mjs"
+        ]
+      },
+      "summary": "Independent review approves F-139. Candidate f71fd8b parent is claim base cef3ee5 and changes only docs/tools/queue-summary.mjs. --window-token-totals is opt-in and requires --as-of and --since. Independent fixture 34/34: default output and all-time --token-totals match baseline; live-window recount for [2026-12-25T12:00:00Z, 2026-12-25T14:00:00Z] matched per-role inside and exclusion counts and input sums; reversed, missing, and calendar-impossible bounds fail closed; missing usage stays unknown, not zero; live queue bytes unchanged. Candidate self-test passed, including the new window token self-test. node --test 26/26. F-139 usage remains the partial snapshot; cost and quota remain null. Claude plan-only inspection recommended approve. Not promoted.",
+      "findings": [
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Diff versus claim base cef3ee5c7f43e8af972aca70a15bb34c9d7883b5 changes only docs/tools/queue-summary.mjs. Current main summary blob still matches baseline b2c43d9. docs/queue-summary.md is unchanged. F-139 attempt usage remains the recorded partial snapshot; reported_cost and subscription_coverage remain null."
+        },
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Independent checks: default and --token-totals output match the baseline tool. Window selection used submitted_at, reviewed_at, and promoted_at. Independent live recount matched window records, exclusions, and input sums. Missing usage in a synthetic in-window record stayed unknown with a null sum. Reversed, missing, and calendar-impossible bounds exited nonzero. Queue file bytes were unchanged."
+        },
+        {
+          "severity": "limitation",
+          "material": false,
+          "detail": "docs/queue-summary.md was not updated; the task allowed only docs/tools/queue-summary.mjs. Claude could not run node commands. Delivery metrics still use the looser parseUtc. F-138 remains promoted. F-137 remains complete. Not promoted."
+        }
+      ],
+      "commands": [
+        {
+          "command": "git diff --name-status cef3ee5..f71fd8b",
+          "expected": "only docs/tools/queue-summary.mjs",
+          "observed": "M docs/tools/queue-summary.mjs"
+        },
+        {
+          "command": "independent queue-summary fixture against baseline and candidate tools on the live queue and a synthetic missing-usage case",
+          "expected": "opt-in window report; unchanged default and all-time totals; fail-closed bounds; missing usage stays unknown",
+          "observed": "34/34 checks passed"
+        },
+        {
+          "command": "node docs/tools/queue-summary.mjs --self-test",
+          "expected": "preserved self-tests pass",
+          "observed": "baseline and candidate self-tests passed; candidate added window token self-test"
+        },
+        {
+          "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-139 inspection",
+          "expected": "Claude reviews local candidate without git network",
+          "observed": "Claude recommended approve after reading the candidate; node commands were not run by Claude"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline pass",
+          "observed": "26 pass, 0 fail on candidate and current main"
+        }
+      ],
+      "missing_evidence": [
+        "Claude could not run the independent fixture or node --test.",
+        "Quota not measured.",
+        "F-139 attempt usage is a partial snapshot and is not a complete session total."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Claude plan-only inspection used first-party claude.ai. Token usage, cost, and quota coverage were not exposed. F-139 attempt usage remains the recorded partial snapshot; cost and quota remain null. Unknown is null, not zero."
+      },
+      "elapsed_ms": null,
+      "provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+        "harness_version": null,
+        "model": "sonnet",
+        "provider": "claude.ai",
+        "model_version": null,
+        "routing": "official Claude Code first-party subscription, plan-only",
+        "effort": null,
+        "contribution": "independent F-139 windowed queue-summary token snapshot review",
+        "evidence_source": "pinned candidate f71fd8b, claim base cef3ee5, independent queue-summary fixture, Claude local inspection, and node --test",
+        "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+      },
+      "limitations": [
+        "Queue-summary candidate; not promoted.",
+        "Does not overlap claimed F-002 web work."
+      ]
+    }
+  ],
+  "claim": null,
+  "history": [
+    {
+      "date": "2026-12-25T13:31:46Z",
+      "reason": "All-time F-114/F-134 summaries cannot measure recent recorded usage against throughput; separate explicit window prevents breaking existing semantics.",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub coordinator",
+        "effort": null,
+        "contribution": "Exact candidate/integration verification; preserve active independent review, flag oracle authorization evidence gap; prioritize no-inference pilot readiness and bounded usage diagnostics",
+        "evidence_source": "Pinned main d66addb3a9fb843fc95b34eda41d1349c762b4c2 and fresh queue blob e4487ced98c682aff611086b0dad64f11e875e37; exact candidate/integration path, blob, ancestry and review comparisons F-134–F-136; F-133 candidate blob matches rejected attempt 2; F-136 local assertion diff and its queue provenance (referenced cloud commit fd23314d unavailable); F-135 generator and current benchmark/usage tooling",
+        "uncertainty": "C did not rerun laptop tests. F-136 owner authorization is recorded by laptop workers citing a coordinator note, not independently verifiable from accessible owner instructions or the referenced commit. Docker daemon/image status and real pilot route/budget not independently verified; subscription quota unknown."
+      }
+    },
+    {
+      "date": "2026-12-25T13:43:36Z",
+      "reason": "Submit F-139 candidate f71fd8b for independent review. No promotion.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "004166bd-9348-4e97-b1a1-367301bb0831",
+        "harness": "Claude Code",
+        "harness_version": "2.1.358",
+        "model": "claude-sonnet-5-6",
+        "provider": "Anthropic",
+        "model_version": null,
+        "routing": "native Claude Code session on the owner laptop; subscription preflight and billing route not run or observed by this session",
+        "effort": "1.5 (session reasoning_effort setting)",
+        "contribution": "claim, implementation, self-tests and verification; sole implementer, no subagents",
+        "evidence_source": "local command output in this session; session transcript usage fields",
+        "uncertainty": "model alias only; usage partial; billing and quota coverage not verified"
+      }
+    },
+    {
+      "date": "2026-12-25T13:47:32Z",
+      "reason": "Release F-139 from submitted to review_ready at f71fd8b01797b1b7f87977a96addb34b0b2e530b. Diff limited to docs/tools/queue-summary.mjs. Claim remains null. Attempts preserved, including the partial usage snapshot with cost and quota null. Independent review required. No promotion. No refill. Leave F-137 complete.",
+      "reviewed_head": "f71fd8b01797b1b7f87977a96addb34b0b2e530b",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at efa039cfe6c3b81dee013fa8782cc86614fbf447, coordinator note c-authorize-f138-release-f139.md; did not reuse cloud commit 97ba44280dfed31326fe15b0c7937bddf44e27de",
+        "uncertainty": "exact coordinator queue blob 7b6c157d3adf03dd29da12092bb94cc90aad6a1f was unavailable; reconstruction follows the coordinator records"
+      }
+    },
+    {
+      "date": "2026-12-25T13:49:17Z",
+      "reason": "Claim F-139 for independent review of candidate f71fd8b01797b1b7f87977a96addb34b0b2e530b. Leave F-138 promoted. Leave F-137 complete. Do not steal F-002. Do not promote.",
+      "reviewed_head": "f71fd8b01797b1b7f87977a96addb34b0b2e530b",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "F-139 review claim",
+        "evidence_source": "fresh origin/main 4a24f355f057ed81d58f88987af917bc22564b7f",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T13:50:07Z",
+      "reason": "Independent review approves F-139 candidate f71fd8b01797b1b7f87977a96addb34b0b2e530b. Not promoted. Leave F-138 promoted. Leave F-137 complete. Do not steal F-002.",
+      "reviewed_head": "f71fd8b01797b1b7f87977a96addb34b0b2e530b",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "F-139 independent review handoff",
+        "evidence_source": "fresh origin/main de1ac3fe4930c80751145614decdaa288a2aa539",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T13:51:48Z",
+      "reason": "Authorize F-139 promotion_ready at f71fd8b01797b1b7f87977a96addb34b0b2e530b after independent review approval. Diff limited to docs/tools/queue-summary.mjs. Attempt usage remains the partial snapshot; review usage, cost, and quota remain null. Leave F-138 complete. Leave F-137 complete. No refill. R alone may integrate. C does not promote.",
+      "reviewed_head": "f71fd8b01797b1b7f87977a96addb34b0b2e530b",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at e48f10e57e50b7421e7a8580aa072ad956cafdc7, coordinator note c-complete-f138-authorize-f139.md; did not reuse cloud commit 5e331bf0730405da9179e188071f7616d45e425a",
+        "uncertainty": "exact coordinator queue blob 83a8a38410eeb12df57d5b75e3a501d00566267b was unavailable; reconstruction follows the coordinator records"
+      }
+    },
+    {
+      "date": "2026-12-25T13:52:25Z",
+      "reason": "Claim F-139 for promotion of reviewed candidate f71fd8b01797b1b7f87977a96addb34b0b2e530b. Apply docs/tools/queue-summary.mjs only. Do not merge F-137. Leave F-138 and F-137 complete. Do not steal F-002. Do not complete F-139.",
+      "reviewed_head": "f71fd8b01797b1b7f87977a96addb34b0b2e530b",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "F-139 promotion claim",
+        "evidence_source": "fresh origin/main 4a08beb34ca53ba7fc383cb2151d162314fd40b6",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T13:53:17Z",
+      "reason": "Promote F-139 reviewed candidate f71fd8b01797b1b7f87977a96addb34b0b2e530b as 9a7311856d2be24cfea49bf26090694858eff8c3. C must confirm before complete. Leave F-138 and F-137 complete. Do not merge F-137. Do not steal F-002.",
+      "reviewed_head": "f71fd8b01797b1b7f87977a96addb34b0b2e530b",
+      "integrated_sha": "9a7311856d2be24cfea49bf26090694858eff8c3",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "F-139 promotion record",
+        "evidence_source": "fresh origin/main 9a7311856d2be24cfea49bf26090694858eff8c3",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T13:56:47Z",
+      "reason": "Complete F-139 after verified integration 9a7311856d2be24cfea49bf26090694858eff8c3 matching reviewed candidate f71fd8b01797b1b7f87977a96addb34b0b2e530b. Current main docs/tools/queue-summary.mjs blob a3488d6e01b71d81b237a52746409537768a8564. Attempt usage remains the partial snapshot; review and promotion usage, cost, and quota remain null. Add ready F-140, F-141, and F-142. Leave F-137 and F-138 complete. Do not merge the F-137 report. No further promotion.",
+      "reviewed_head": "f71fd8b01797b1b7f87977a96addb34b0b2e530b",
+      "integrated_sha": "9a7311856d2be24cfea49bf26090694858eff8c3",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at 997fa81f4966779d684bdbd8f8be7f1874f330e6, coordinator note c-complete-f139-refill-docs.md; did not reuse cloud commit 76faf35c15c5e61ee4e8a4b7943d4dfba2c6a27e",
+        "uncertainty": "exact coordinator queue blob 1a76071bf73e5078bed958a8e19e1d21fcf48381 was unavailable; reconstruction follows the coordinator records"
+      }
+    }
+  ],
+  "promotion": {
+    "promoted_at": "2026-12-25T13:53:17Z",
+    "worker_id": "R-laptop-d1a93f6a",
+    "role": "R",
+    "claim": {
+      "role": "R",
+      "worker_id": "R-laptop-d1a93f6a",
+      "claimed_at": "2026-12-25T13:52:25Z",
+      "heartbeat_at": "2026-12-25T13:53:17Z",
+      "base_sha": "4a08beb34ca53ba7fc383cb2151d162314fd40b6"
+    },
+    "reviewed_head": "f71fd8b01797b1b7f87977a96addb34b0b2e530b",
+    "reviewed_base": "cef3ee5c7f43e8af972aca70a15bb34c9d7883b5",
+    "integration_base": "039b95eadafe1bce5d6e8126112bae070b8f81ba",
+    "integrated_sha": "9a7311856d2be24cfea49bf26090694858eff8c3",
+    "paths": [
+      "docs/tools/queue-summary.mjs"
+    ],
+    "commands": [
+      {
+        "command": "apply reviewed F-139 docs/tools/queue-summary.mjs from f71fd8b onto fresh main 039b95e",
+        "expected": "only docs/tools/queue-summary.mjs; reviewed blob identical",
+        "observed": "9a73118; queue-summary.mjs only; blob a3488d6; current main parent blob matched candidate parent b2c43d9"
+      },
+      {
+        "command": "independent F-139 promotion fixture against pre-integration main and integrated tool",
+        "expected": "opt-in window report; unchanged default and all-time totals; fail-closed bounds; missing usage stays unknown",
+        "observed": "34/34 before push and after push"
+      },
+      {
+        "command": "node docs/tools/queue-summary.mjs --self-test",
+        "expected": "preserved self-tests pass",
+        "observed": "integration self-tests passed, including window token self-test"
+      },
+      {
+        "command": "mise exec -- node --test",
+        "expected": "baseline",
+        "observed": "26 pass, 0 fail before and after push"
+      },
+      {
+        "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... F-139 integration inspection",
+        "expected": "Claude inspects integration without git network",
+        "observed": "Claude recommended ready after reading staged docs/tools/queue-summary.mjs; node commands were not run by Claude"
+      },
+      {
+        "command": "git push origin HEAD:main (non-force)",
+        "expected": "fast-forward",
+        "observed": "039b95e..9a73118"
+      }
+    ],
+    "usage": {
+      "input_tokens": null,
+      "output_tokens": null,
+      "cache_read_tokens": null,
+      "cache_write_tokens": null,
+      "reported_cost": null,
+      "subscription_coverage": null,
+      "explanation": "Claude plan-only inspection used first-party claude.ai. Token usage, cost, and quota coverage were not exposed. F-139 attempt usage remains the recorded partial snapshot; cost and quota remain null. Unknown is null, not zero."
+    },
+    "elapsed_ms": null,
+    "provenance": {
+      "role": "R",
+      "worker_id": "R-laptop-d1a93f6a",
+      "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+      "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+      "harness_version": null,
+      "model": "sonnet",
+      "provider": "claude.ai",
+      "model_version": null,
+      "routing": "official Claude Code first-party subscription, plan-only",
+      "effort": null,
+      "contribution": "independent F-139 windowed queue-summary token snapshot promotion",
+      "evidence_source": "pinned candidate f71fd8b, integration 9a73118, independent queue-summary fixture, Claude local inspection, and node --test",
+      "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+    },
+    "limitations": [
+      "Queue-summary candidate; C must confirm before complete.",
+      "Does not merge the F-137 report.",
+      "Does not overlap claimed F-002 web work."
+    ]
+  }
+}

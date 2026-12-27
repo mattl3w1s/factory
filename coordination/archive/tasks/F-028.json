@@ -1,0 +1,369 @@
+{
+  "id": "F-028",
+  "title": "Authenticate same-repo envelope sender using detached signatures and local trust",
+  "kind": "code",
+  "priority": 6,
+  "depends_on": [
+    "F-015",
+    "F-019",
+    "F-020"
+  ],
+  "allowed_paths": [
+    "coordination/secrets/transport/"
+  ],
+  "acceptance": [
+    "Close F-019 sender-authentication gap with an established detached-signature mechanism (e.g. OpenSSH ssh-keygen -Y) over exact manifest bytes binding ciphertext SHA-256, envelope ID/version, recipient and source pin. Require explicitly authorized signer trust anchored outside the checkout; never trust self-asserted strings, repo-supplied keys alone or Git author fields. Verify before decryption; fail closed for absent/untrusted signatures, mismatched pin, scope or manifest.",
+    "Keep encrypted envelope, signed manifest and signature in Factory; use opaque IDs, no extra repo or paid services. Private keys, plaintext and local replay state stay outside Git/logs/argv. Synthetic signer and recipient only; no real sender enrollment or actual credential delivery.",
+    "Freeze new task-specific checks before implementation; retain F-007/F-015 frozen acceptance and comparable synthetic checks. Exercise valid signature, missing/wrong/untrusted signer, modified manifest/ciphertext, missing external trust, version/pin mismatch, replay, wrong recipient and no child on failure; preserve baseline node --test and transport checks. Legacy unsigned fixture path must be explicitly synthetic-only and never an authorized real delivery path.",
+    "Document trust setup, scope, limitations and checks. Separate independently reviewed R promotion required; no protected runtime changes."
+  ],
+  "status": "complete",
+  "attempts": [
+    {
+      "attempt": 1,
+      "submitted_at": "2026-12-24T23:31:35Z",
+      "worker_id": "I-laptop-bc7e138b3e",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "claimed_at": "2026-12-24T23:30:21Z",
+        "heartbeat_at": "2026-12-24T23:31:35Z",
+        "base_sha": "973292089ed5239975c4513e946e4c9faa19e50f"
+      },
+      "candidate": {
+        "branch": "cursor/f-028-sender-auth-8ed0",
+        "base_sha": "973292089ed5239975c4513e946e4c9faa19e50f",
+        "head_sha": "ecc38e08ac41ed20f480a056f112ae1eb463144b",
+        "changed_paths": [
+          "coordination/secrets/transport/F-028-ACCEPTANCE.md",
+          "coordination/secrets/transport/README.md",
+          "coordination/secrets/transport/encrypt.mjs",
+          "coordination/secrets/transport/inject.mjs",
+          "coordination/secrets/transport/lib.mjs",
+          "coordination/secrets/transport/self-test-f028.mjs"
+        ]
+      },
+      "summary": "Same-repo transport now supports detached OpenSSH signatures over exact manifest bytes. Authorized inject requires --require-signature and an allowed-signers file outside the checkout, and verifies before decryption. Unsigned F-015 inject remains synthetic-only. Frozen F-028 self-test 19, F-007 19, F-015 15, node --test 26/26. Synthetic keys only; no real secrets.",
+      "commands": [
+        {
+          "command": "node coordination/secrets/transport/self-test-f028.mjs",
+          "expected": "frozen F-028 signed and negative checks",
+          "observed": "19 pass"
+        },
+        {
+          "command": "node coordination/secrets/transport/self-test.mjs",
+          "expected": "frozen F-007 checks preserved",
+          "observed": "19 pass"
+        },
+        {
+          "command": "node coordination/secrets/transport/self-test-f015.mjs",
+          "expected": "frozen F-015 checks preserved",
+          "observed": "15 pass"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline observation",
+          "observed": "26 pass, 0 fail"
+        }
+      ],
+      "missing_evidence": [
+        "No real sender enrollment or credential delivery.",
+        "No published production envelope."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "No model inference ran. Cursor worker counters were not exposed. Unknown is null, not zero."
+      },
+      "elapsed_ms": 74095,
+      "provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "F-028 detached-signature sender authentication for same-repo transport",
+        "evidence_source": "frozen F-028 self-test, preserved F-007/F-015 self-tests, and node --test",
+        "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+      },
+      "limitations": [
+        "Synthetic signer and recipient only.",
+        "Unsigned same-repo inject remains a synthetic fixture path, not authorized delivery."
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "reviewed_at": "2026-12-24T23:34:59Z",
+      "worker_id": "R-laptop-d1a93f6a",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "claimed_at": "2026-12-24T23:34:05Z",
+        "heartbeat_at": "2026-12-24T23:34:59Z",
+        "base_sha": "ba3ad42a2bd4c5e4ad168367363d2d8385af86f7"
+      },
+      "verdict": "approve",
+      "candidate": {
+        "branch": "cursor/f-028-sender-auth-8ed0",
+        "base_sha": "973292089ed5239975c4513e946e4c9faa19e50f",
+        "head_sha": "ecc38e08ac41ed20f480a056f112ae1eb463144b",
+        "changed_paths": [
+          "coordination/secrets/transport/F-028-ACCEPTANCE.md",
+          "coordination/secrets/transport/README.md",
+          "coordination/secrets/transport/encrypt.mjs",
+          "coordination/secrets/transport/inject.mjs",
+          "coordination/secrets/transport/lib.mjs",
+          "coordination/secrets/transport/self-test-f028.mjs"
+        ]
+      },
+      "summary": "Independent review approves the F-028 detached-signature transport candidate. Freeze commit f1f5595 added acceptance and self-test before implementation. Authorized inject verifies an OpenSSH signature over exact manifest bytes against an allowed-signers file outside the checkout before decryption. Independent synthetic checks: F-028 19/19, F-007 19/19, F-015 15/15, node --test 26/26. Untrusted 0600 signer rejected with no child. Unsigned default inject remains available and is documented as synthetic-only. No real secrets. Recipient trust not approved. Not promoted.",
+      "findings": [
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Claimed base 9732920 is the parent of freeze commit f1f5595. Frozen acceptance and self-test-f028.mjs were unchanged by the implementation commit. Changed paths stay under coordination/secrets/transport/."
+        },
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Independent synthetic probe: signed roundtrip restored payload hash; untrusted 0600 allowed-signers rejected with Manifest signature rejected and no child; omitting --require-signature still injects the signed envelope. README states that unsigned inject is synthetic-only and not authorized delivery."
+        },
+        {
+          "severity": "limitation",
+          "material": false,
+          "detail": "Frozen untrusted_signer_rejected writes allowed-signers without chmod 0600, so that named check can fail closed on permissions. Implementation still rejects a 0600 untrusted signer. Signature remains opt-in so frozen F-015 unsigned checks continue to pass. No real sender enrollment or credential delivery."
+        }
+      ],
+      "commands": [
+        {
+          "command": "git log/diff 9732920..ecc38e0",
+          "expected": "freeze then transport-only implementation",
+          "observed": "f1f5595 freeze; ecc38e0 README/encrypt/inject/lib; six allowed paths"
+        },
+        {
+          "command": "node coordination/secrets/transport/self-test-f028.mjs",
+          "expected": "19 frozen checks",
+          "observed": "19 pass"
+        },
+        {
+          "command": "self-test.mjs and self-test-f015.mjs",
+          "expected": "19 and 15",
+          "observed": "19 passed; 15 passed"
+        },
+        {
+          "command": "independent signed/untrusted/unsigned synthetic inject",
+          "expected": "authorized path verifies; untrusted fails closed; unsigned default remains",
+          "observed": "signed roundtrip matched; untrusted 0600 rejected no child; unsigned default injected"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline pass",
+          "observed": "26 pass, 0 fail"
+        }
+      ],
+      "missing_evidence": [
+        "No real sender enrollment or credential delivery.",
+        "No published production envelope."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Cursor session counters were not exposed. Unknown is null, not zero."
+      },
+      "elapsed_ms": 54521,
+      "provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "independent F-028 sender-signature transport review",
+        "evidence_source": "pinned candidate transport code, frozen self-tests, and independent synthetic inject probes",
+        "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+      },
+      "limitations": [
+        "Does not authorize real secret delivery.",
+        "Does not approve recipient trust.",
+        "Not promoted; task is not promotion_ready."
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-24T23:29:55Z",
+      "reason": "Use already reviewed findings to deliver concrete non-protected code; keep scope independent of F-002, no extra paid inference or services.",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub coordinator",
+        "effort": null,
+        "contribution": "hourly reconciliation and bounded implementation dispatch",
+        "evidence_source": "fresh main queue blob b6e247ccd5853a2069c04afc76ef5cf0af794c1e, GitHub pinned candidate comparisons, integration ancestry and blob checks, independent laptop R records",
+        "uncertainty": "exact model variant and effort unavailable; C did not rerun laptop tests or billing checks"
+      }
+    },
+    {
+      "date": "2026-12-24T23:33:29Z",
+      "reason": "C inspected pinned F-028 candidate ecc38e08ac41ed20f480a056f112ae1eb463144b against base 973292089ed5239975c4513e946e4c9faa19e50f. Diff limited to allowed coordination/secrets/transport/ paths. Submission records frozen acceptance, synthetic self-tests, node --test, usage null and provenance. Tests, web/, and recipient registry unchanged. Release independent review only; no promotion yet.",
+      "reviewed_head": "ecc38e08ac41ed20f480a056f112ae1eb463144b",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-cursor-bc1e9a7534",
+        "session_id": "bc-1e9a7534-1c09-5696-96f7-3056d502c8cc",
+        "harness": "Cursor Cloud Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-cloud",
+        "effort": null,
+        "contribution": "queue-only release of well-formed F-026, F-027, F-028 and F-029 submissions",
+        "evidence_source": "origin/main queue and pinned GitHub candidate compares",
+        "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C did not rerun laptop checks"
+      }
+    },
+    {
+      "date": "2026-12-24T23:34:59Z",
+      "reason": "R-laptop-d1a93f6a independently reviewed F-028 candidate ecc38e08ac41ed20f480a056f112ae1eb463144b. Verdict approve. Detached-signature transport; no promotion. Recipient trust not approved."
+    },
+    {
+      "date": "2026-12-24T23:37:07Z",
+      "reason": "Authorize promotion of independently reviewed F-028 candidate ecc38e08ac41ed20f480a056f112ae1eb463144b. Task kind is code; allowed paths stay under coordination/secrets/transport/. R-laptop-d1a93f6a approved the freeze-then-implementation diff, reproduced F-028 19/19, F-007 19/19, F-015 15/15 and node --test 26/26, and independently probed signed roundtrip, untrusted 0600 signer rejection with no child, and unsigned synthetic default. Current origin/main transport blobs still match the reviewed base. Ordinary scoped transport code; no protected paths. The frozen untrusted-signer chmod observation is non-material and does not block promotion. Promotion does not approve recipient trust or authorize real secrets. R must still integrate from fresh main with preserved checks and non-force push.",
+      "reviewed_head": "ecc38e08ac41ed20f480a056f112ae1eb463144b",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-cursor-bc1e9a7534",
+        "session_id": "bc-1e9a7534-1c09-5696-96f7-3056d502c8cc",
+        "harness": "Cursor Cloud Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-cloud",
+        "effort": null,
+        "contribution": "queue-only F-028 promotion_ready authorization",
+        "evidence_source": "origin/main queue, pinned candidate SHAs, and independent laptop R reviews",
+        "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C did not rerun laptop checks"
+      }
+    },
+    {
+      "date": "2026-12-24T23:38:38Z",
+      "reason": "R-laptop-d1a93f6a promoted reviewed F-028 candidate ecc38e08ac41ed20f480a056f112ae1eb463144b as ce9b22d4ebcbbd97b4202cccc0f24ff8dbaeb0de. Integration from fresh main 46221b7. Reviewed diff identical; node --test 26/26; self-tests 19, 15, and 19. Queue record reconstructed after origin/main moved. Recipient trust not approved.",
+      "integrated_sha": "ce9b22d4ebcbbd97b4202cccc0f24ff8dbaeb0de"
+    },
+    {
+      "date": "2026-12-24T23:42:44Z",
+      "reason": "Complete F-028 after verifying integrated commit ce9b22d4ebcbbd97b4202cccc0f24ff8dbaeb0de is on origin/main and matches reviewed candidate ecc38e08ac41ed20f480a056f112ae1eb463144b. Reviewed and integrated transport blobs are identical on current main. Queue promotion records R integration checks. Completion does not approve recipient trust or authorize real secrets.",
+      "reviewed_head": "ecc38e08ac41ed20f480a056f112ae1eb463144b",
+      "integrated_sha": "ce9b22d4ebcbbd97b4202cccc0f24ff8dbaeb0de",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push of coordinator-verified F-028/F-029 completion and F-030/F-031 review_ready after cloud GitHub write failed",
+        "evidence_source": "origin/main at 3ee219e66ad2cbd121cdf89bacf6cdf03d4f1121, integrated promotion blobs, and submitted F-030/F-031 candidate SHAs",
+        "uncertainty": "cloud coordinator verification is reported by the assignment; this worker rechecked ancestry and blob identity, not laptop R test reruns"
+      }
+    }
+  ],
+  "claim": null,
+  "promotion": {
+    "promoted_at": "2026-12-24T23:38:38Z",
+    "worker_id": "R-laptop-d1a93f6a",
+    "role": "R",
+    "reviewed_head": "ecc38e08ac41ed20f480a056f112ae1eb463144b",
+    "reviewed_base": "973292089ed5239975c4513e946e4c9faa19e50f",
+    "integration_base": "46221b72eec35d39d04debd2673d8a9755e25939",
+    "integrated_sha": "ce9b22d4ebcbbd97b4202cccc0f24ff8dbaeb0de",
+    "paths": [
+      "coordination/secrets/transport/F-028-ACCEPTANCE.md",
+      "coordination/secrets/transport/README.md",
+      "coordination/secrets/transport/encrypt.mjs",
+      "coordination/secrets/transport/inject.mjs",
+      "coordination/secrets/transport/lib.mjs",
+      "coordination/secrets/transport/self-test-f028.mjs"
+    ],
+    "commands": [
+      {
+        "command": "cherry-pick reviewed F-028 freeze and implementation onto 46221b7",
+        "expected": "clean apply; reviewed paths and blobs match",
+        "observed": "ce9b22d; six transport files; blobs match candidate; diffs identical"
+      },
+      {
+        "command": "mise exec -- node --test on integration",
+        "expected": "preserved oracle",
+        "observed": "26 pass, 0 fail"
+      },
+      {
+        "command": "self-test.mjs, self-test-f015.mjs, self-test-f028.mjs",
+        "expected": "19, 15, and 19",
+        "observed": "19 passed; 15 passed; 19 passed"
+      },
+      {
+        "command": "git push origin HEAD:main (non-force)",
+        "expected": "fast-forward",
+        "observed": "46221b7..ce9b22d"
+      }
+    ],
+    "usage": {
+      "input_tokens": null,
+      "output_tokens": null,
+      "cache_read_tokens": null,
+      "cache_write_tokens": null,
+      "reported_cost": null,
+      "subscription_coverage": null,
+      "explanation": "Cursor session counters were not exposed. Promotion used deterministic local checks. Unknown is null, not zero."
+    },
+    "elapsed_ms": 58526,
+    "provenance": {
+      "role": "R",
+      "worker_id": "R-laptop-d1a93f6a",
+      "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+      "harness": "Cursor Agent",
+      "harness_version": null,
+      "model": "Composer",
+      "provider": "Cursor",
+      "model_version": null,
+      "routing": "cursor-native-laptop",
+      "effort": null,
+      "contribution": "independent F-028 integration verification and non-force promotion",
+      "evidence_source": "fresh main integration worktree and pinned reviewed candidate",
+      "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+    },
+    "limitations": [
+      "Recipient registry unchanged; this promotion does not trust or alter recipient metadata.",
+      "No real secrets.",
+      "C must confirm integrated SHA before complete."
+    ]
+  }
+}

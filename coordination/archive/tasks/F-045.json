@@ -1,0 +1,266 @@
+{
+  "id": "F-045",
+  "priority": 41,
+  "title": "Offline measurement of poll.mjs selector against the current queue without inference",
+  "kind": "report",
+  "status": "complete",
+  "depends_on": [
+    "F-012"
+  ],
+  "allowed_paths": [
+    "docs/agent-evidence/F-045.md"
+  ],
+  "acceptance": [
+    "Pin current origin/main. Run poll.mjs --self-test and one-shot I/R selector checks against the current queue. Record whether eligible work exists and whether inference was invoked. Unknown usage is null.",
+    "Do not claim work, do not start live model inference, and do not modify queue, poll, tests, policy, or dashboard. Do not overlap claimed F-002 dashboard work.",
+    "Run node --test only as baseline observation.",
+    "Record sanitized commands, results, missing evidence and provenance in the allowed report path only."
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "submitted_at": "2026-12-25T00:19:29Z",
+      "worker_id": "I-laptop-bc7e138b3e",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "claimed_at": "2026-12-25T00:18:57Z",
+        "heartbeat_at": "2026-12-25T00:19:29Z",
+        "base_sha": "50b39a3bdb5cd3c4108508d9c85b62f13b4779fc"
+      },
+      "candidate": {
+        "branch": "cursor/f-045-poll-selector-measure-8ed0",
+        "base_sha": "50b39a3bdb5cd3c4108508d9c85b62f13b4779fc",
+        "head_sha": "48c58cfc33e9f1117c4f9471170f8523e1a873d1",
+        "changed_paths": [
+          "docs/agent-evidence/F-045.md"
+        ]
+      },
+      "summary": "Offline poll.mjs selector measurement. On pin 50b39a3, I-role selection returned F-045 ready and R-role selection returned none. After claim, idle I/R one-shot polls reported no eligible work and invoked no inference. Self-test 7/7. Queue and poll were not modified by the checks. No F-002 overlap.",
+      "commands": [
+        {
+          "command": "selector evaluation against pin queue without invoking a backend",
+          "expected": "whether eligible I/R work exists on the pin",
+          "observed": "I selected F-045 ready; R selected none"
+        },
+        {
+          "command": "node coordination/poll.mjs --self-test",
+          "expected": "7 checks",
+          "observed": "7 checks passed; 0.042 s; no inference"
+        },
+        {
+          "command": "one-shot poll.mjs I and R with distinct idle worker ids after claim",
+          "expected": "no eligible work and no inference",
+          "observed": "both printed No eligible work; no inference invoked; I 0.999 s; R 0.943 s"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline observation",
+          "observed": "26 pass, 0 fail"
+        }
+      ],
+      "missing_evidence": [
+        "Full one-shot poll.mjs I against the pin was not run because eligible I work existed.",
+        "Owning-worker idle poll was skipped to avoid dispatch inference.",
+        "No live model usage or quota comparator."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "No model inference ran. Cursor worker counters were not exposed. Unknown is null, not zero."
+      },
+      "elapsed_ms": 32546,
+      "provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "F-045 offline poll.mjs selector measurement against the current queue without inference",
+        "evidence_source": "pinned queue selector evaluation, poll.mjs self-test, idle I/R one-shot polls, and node --test",
+        "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+      },
+      "limitations": [
+        "One pin and one post-claim idle sample.",
+        "Eligible pin work prevented a full I launcher dispatch without inference."
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "reviewed_at": "2026-12-25T00:21:44Z",
+      "worker_id": "R-laptop-d1a93f6a",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "claimed_at": "2026-12-25T00:21:14Z",
+        "heartbeat_at": "2026-12-25T00:21:44Z",
+        "base_sha": "0cd3d4b64bfafd805a1e7c03de443fa599741a43"
+      },
+      "verdict": "approve",
+      "candidate": {
+        "branch": "cursor/f-045-poll-selector-measure-8ed0",
+        "base_sha": "50b39a3bdb5cd3c4108508d9c85b62f13b4779fc",
+        "head_sha": "48c58cfc33e9f1117c4f9471170f8523e1a873d1",
+        "changed_paths": [
+          "docs/agent-evidence/F-045.md"
+        ]
+      },
+      "summary": "Independent review approves the F-045 poll selector measurement. Candidate adds only the allowed report. Pin 50b39a3 poll.mjs unchanged. Independent selector: I selected F-045 ready; R selected none. Post-claim c014674: distinct idle I and R selected none; owning I worker resumed F-045 claimed. Self-test 7/7. Independent idle one-shot I/R polls with distinct worker ids printed no eligible work and invoked no inference. node --test 26/26. F-002 left claimed. Queue and poll unmodified by the candidate.",
+      "findings": [
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Pinned parent is 50b39a3bdb5cd3c4108508d9c85b62f13b4779fc. Diff is only docs/agent-evidence/F-045.md. poll.mjs blob 83352f5 unchanged. Independent node --test: 26 pass, 0 fail."
+        },
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Independent pin selector: F-002 claimed by I-cursor-bc4abf3507; F-044 submitted; F-045 ready; no review_ready or promotion_ready. I selection returned F-045 ready; R selection returned none. Post-claim c014674: distinct idle I selected none; owning I worker resumed F-045 claimed; R selected none. Self-test 7 checks passed."
+        },
+        {
+          "severity": "limitation",
+          "material": false,
+          "detail": "Full one-shot poll.mjs I against the pin was correctly not run because eligible I work existed. Independent idle one-shot checks used distinct worker ids after this review claim and also invoked no inference. No quality or quota claim."
+        }
+      ],
+      "commands": [
+        {
+          "command": "git diff --name-status 50b39a3..48c58cf",
+          "expected": "only docs/agent-evidence/F-045.md",
+          "observed": "A docs/agent-evidence/F-045.md"
+        },
+        {
+          "command": "selector evaluation against pin and post-claim queues",
+          "expected": "I selects F-045 on pin; idle after claim",
+          "observed": "pin I F-045 ready; pin R none; postclaim idle I/R none; owning I resumes F-045 claimed"
+        },
+        {
+          "command": "node coordination/poll.mjs --self-test",
+          "expected": "7 checks",
+          "observed": "7 checks passed"
+        },
+        {
+          "command": "one-shot poll.mjs I and R with distinct idle worker ids",
+          "expected": "no eligible work and no inference",
+          "observed": "both printed No eligible work; no inference invoked"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline observation",
+          "observed": "26 pass, 0 fail"
+        }
+      ],
+      "missing_evidence": [
+        "Full one-shot poll.mjs I against the pin was not run because eligible I work existed.",
+        "Owning-worker idle poll was skipped to avoid dispatch inference."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "No model inference ran. Cursor session counters were not exposed. Unknown is null, not zero."
+      },
+      "elapsed_ms": 30781,
+      "provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "independent F-045 poll selector review",
+        "evidence_source": "pinned candidate report, poll.mjs eligibility rules, pin and post-claim queues, and idle one-shot polls",
+        "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+      },
+      "limitations": [
+        "Report-only.",
+        "Does not authorize queue, poll, test, policy, or dashboard changes.",
+        "Does not treat pending scope as a service grant."
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-25T00:17:47Z",
+      "reason": "Refill ready I work after F-012: measure poll.mjs selector against the current queue without inference. Report only; do not claim work or modify queue or poll.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push of coordinator-verified F-042/F-043 completion and F-044/F-045 ready refill after cloud GitHub write failed",
+        "evidence_source": "origin/main at 988ca433521ad7040c37c88ffabfdd5e9c865f24, independent R approvals of pinned F-042/F-043 SHAs, and coordinator intended queue change; coordinator commit bbd33df was not fetchable",
+        "uncertainty": "exact coordinator queue blob 33bcc2e was unavailable; reconstruction follows the coordinator intended status changes, refill titles, dependencies, and acceptance"
+      }
+    },
+    {
+      "date": "2026-12-25T00:20:28Z",
+      "reason": "C inspected pinned F-045 report 48c58cfc33e9f1117c4f9471170f8523e1a873d1 against base 50b39a3bdb5cd3c4108508d9c85b62f13b4779fc. Diff limited to allowed docs/agent-evidence/F-045.md. Submission is a sanitized poll selector measurement without inference. Release independent review only; no promotion. No quality or quota claim. No F-002 overlap.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push of coordinator-verified F-044/F-045 review_ready release after cloud GitHub write failed",
+        "evidence_source": "origin/main at 07b4af6b1171e64247266e302d4b046a812067d7, submitted F-044/F-045 candidate SHAs, report-only diffs, and coordinator intended queue change; coordinator commit 215f1f2 was not fetchable",
+        "uncertainty": "exact coordinator queue blob aaf21da was unavailable; reconstruction follows the coordinator intended status changes"
+      }
+    },
+    {
+      "date": "2026-12-25T00:21:44Z",
+      "reason": "R-laptop-d1a93f6a independently reviewed F-045 candidate 48c58cfc33e9f1117c4f9471170f8523e1a873d1. Verdict approve. Report-only poll selector measurement; no promotion."
+    },
+    {
+      "date": "2026-12-25T00:24:27Z",
+      "reason": "Accept independently reviewed F-045 report at 48c58cfc33e9f1117c4f9471170f8523e1a873d1. R-laptop-d1a93f6a approved the report-only poll selector measurement. Completing it does not authorize queue, poll, test, policy, or dashboard changes. No promotion.",
+      "reviewed_head": "48c58cfc33e9f1117c4f9471170f8523e1a873d1",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push of coordinator-verified F-044/F-045 completion and F-046/F-047 ready refill after cloud GitHub write failed; F-046 not implemented in this step",
+        "evidence_source": "origin/main at 79699fb04ce1333a1dd77dc509ba66c2d5962261, independent R approvals of pinned F-044/F-045 SHAs, and coordinator intended queue change; coordinator commit 97ea062 was not fetchable",
+        "uncertainty": "exact coordinator queue blob 3d6ebaf was unavailable; reconstruction follows the coordinator intended status changes, refill titles, dependencies, kind, allowed paths, and acceptance"
+      }
+    }
+  ],
+  "claim": null
+}

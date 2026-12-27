@@ -1,0 +1,525 @@
+{
+  "id": "F-090",
+  "title": "Bound queue-summary output as the live queue grows past 1 MiB",
+  "kind": "code",
+  "priority": 14,
+  "depends_on": [
+    "F-029",
+    "F-051"
+  ],
+  "allowed_paths": [
+    "docs/tools/queue-summary.mjs",
+    "docs/queue-summary.md"
+  ],
+  "acceptance": [
+    "Update docs/tools/queue-summary.mjs so pretty-printed summary output stays bounded as coordination/queue.json grows past 1 MiB. Preserve F-029 completeness rules, including that missing usage stays unknown and numeric zero stays known. Preserve F-051 delivery metrics and the rule that claim age does not authorize reassignment.",
+    "Update docs/queue-summary.md to document the output bound. Do not change queue-audit.mjs, task-packet.mjs, poll.mjs, README.md, docs/usage.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work.",
+    "Freeze synthetic checks for bounded output, oversized fail-closed or truncated-with-flag behavior, unchanged completeness labels, and no queue mutation. Run the documented summary commands against current origin/main and node --test as baseline observation. Independent review required. Do not promote from I."
+  ],
+  "status": "complete",
+  "attempts": [
+    {
+      "attempt": 1,
+      "submitted_at": "2026-12-25T02:51:38Z",
+      "worker_id": "I-laptop-bc7e138b3e",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "claimed_at": "2026-12-25T02:50:59Z",
+        "heartbeat_at": "2026-12-25T02:51:38Z",
+        "base_sha": "6f733fcb19404bf8a7a81af18733956266652958"
+      },
+      "candidate": {
+        "branch": "cursor/f-090-queue-summary-bound-8ed0",
+        "base_sha": "6f733fcb19404bf8a7a81af18733956266652958",
+        "head_sha": "a86c95d3b72679c7b5aeaeb1cea6a224267247f0",
+        "changed_paths": [
+          "docs/tools/queue-summary.mjs",
+          "docs/queue-summary.md"
+        ]
+      },
+      "summary": "Queue-summary pretty output is now bounded: at most 200 task IDs and 50 claim-age rows, with truncation flags, and fail-closed if pretty output still exceeds 65536 bytes. F-029 completeness and F-051 delivery metrics are preserved. Claude was not retried after the F-089 git-fetch permission block.",
+      "commands": [
+        {
+          "command": "node docs/tools/queue-summary.mjs --self-test",
+          "expected": "F-029 and F-051 self-tests still pass, plus output-bound checks",
+          "observed": "8 completeness checks and 11 delivery checks passed"
+        },
+        {
+          "command": "node docs/tools/queue-summary.mjs --queue <current origin/main queue>",
+          "expected": "bounded completeness summary without --as-of",
+          "observed": "2063 bytes; task_count 90; output_truncated false; queue hash unchanged"
+        },
+        {
+          "command": "node docs/tools/queue-summary.mjs --queue <current origin/main queue> --as-of 2026-12-25T00:00:00Z",
+          "expected": "bounded delivery summary",
+          "observed": "3063 bytes; queue hash unchanged"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline pass",
+          "observed": "26 pass, 0 fail"
+        }
+      ],
+      "missing_evidence": [
+        "Claude was not retried after the F-089 git-fetch permission block.",
+        "Quota not measured."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Cursor worker counters were not exposed. Unknown is null, not zero."
+      },
+      "elapsed_ms": 240000,
+      "provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+        "effort": null,
+        "contribution": "F-090 queue-summary output bound",
+        "evidence_source": "claim base 6f733fc, candidate a86c95d, self-test, and node --test",
+        "uncertainty": "Claude was not invoked for F-090 after the earlier permission block"
+      },
+      "limitations": [
+        "Summary support tool only.",
+        "Not promoted."
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "reviewed_at": "2026-12-25T02:56:36Z",
+      "worker_id": "R-laptop-d1a93f6a",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "claimed_at": "2026-12-25T02:55:22Z",
+        "heartbeat_at": "2026-12-25T02:56:36Z",
+        "base_sha": "0020b913d8ce121169ae6dc762bda058a16780df"
+      },
+      "verdict": "approve",
+      "candidate": {
+        "branch": "cursor/f-090-queue-summary-bound-8ed0",
+        "base_sha": "6f733fcb19404bf8a7a81af18733956266652958",
+        "head_sha": "a86c95d3b72679c7b5aeaeb1cea6a224267247f0",
+        "changed_paths": [
+          "docs/tools/queue-summary.mjs",
+          "docs/queue-summary.md"
+        ]
+      },
+      "summary": "Independent review approves F-090. Candidate changes only the allowed queue-summary utility and docs. Pretty-printed output stays bounded: current origin/main queue larger than 1 MiB summarized to 2079 bytes without --as-of and 2977 bytes with --as-of. Completeness buckets and delivery metrics match the current main tool. A 250-task fixture truncates task_ids with output_truncated. A 60-claim fixture truncates claims with claims_truncated. Oversized pretty output fails closed as summary_too_large. Numeric zero stays known and missing usage stays unknown. Claude plan-only inspection recommended changes_required for missing self-test coverage and a CLI error-message regression; independent R checks confirmed the bound, completeness, delivery, mutation, and fail-closed behavior required by the corrected acceptance. node --test 26/26. Not promoted.",
+      "findings": [
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Diff is limited to docs/tools/queue-summary.mjs and docs/queue-summary.md from base 6f733fc. Current main still has the pre-candidate summary blobs. Self-test printed the preserved 8 completeness and 11 delivery checks and ran the new bound assertions. Independent live summary of current queue 1585745 bytes: task_count 90, output_truncated false, completeness without --as-of, delivery with --as-of, claim-age note preserved, queue hash unchanged. Completeness buckets, status_counts, task_ids, and delivery metrics matched the current main tool."
+        },
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Independent fixtures: 250 tasks keep task_count 250 and emit 200 task_ids with task_ids_truncated and output_truncated; 60 claims with --as-of emit 50 claims with claims_truncated and output_truncated; numeric zero usage remains complete and missing usage remains unknown. A 3000-task unique-status fixture failed closed with summary_too_large and printed no summary; the current main tool printed 349494 bytes for the same fixture."
+        },
+        {
+          "severity": "limitation",
+          "material": false,
+          "detail": "Self-test does not itself read a queue file; the CLI mtime/size check and independent hash comparison cover no mutation. Claim truncation works but is not in the self-test. Invalid --as-of or --since now prints summary_failed instead of the previous Invalid --as-of or Invalid --since message; both still exit 1. Delivery flags remain sliced to 50 without a truncation flag, which predates this candidate. Claude recommended changes_required for those coverage and message gaps. Corrected acceptance requires bounded pretty output, preserved completeness and delivery rules, frozen bound checks, and no queue mutation; those held on independent rerun. F-062 remains blocked. F-002 claim was not stolen. F-087 and F-088 were not reviewed."
+        }
+      ],
+      "commands": [
+        {
+          "command": "git diff --name-status 6f733fc..a86c95d",
+          "expected": "only docs/tools/queue-summary.mjs and docs/queue-summary.md",
+          "observed": "M docs/queue-summary.md; M docs/tools/queue-summary.mjs"
+        },
+        {
+          "command": "node docs/tools/queue-summary.mjs --self-test",
+          "expected": "F-029 and F-051 self-tests still pass, plus output-bound checks",
+          "observed": "8 completeness checks and 11 delivery checks passed; bound assertions ran"
+        },
+        {
+          "command": "node docs/tools/queue-summary.mjs --queue <current-queue>",
+          "expected": "bounded completeness summary without --as-of",
+          "observed": "2079 bytes; task_count 90; output_truncated false; queue hash unchanged; completeness matched main tool"
+        },
+        {
+          "command": "node docs/tools/queue-summary.mjs --queue <current-queue> --as-of 2026-12-25T00:00:00Z",
+          "expected": "bounded delivery summary",
+          "observed": "2977 bytes; delivery metrics matched main tool; claim age does not authorize reassignment; queue hash unchanged"
+        },
+        {
+          "command": "independent 250-task, 60-claim, known-zero, and oversized fixtures",
+          "expected": "truncated-with-flag or summary_too_large; completeness labels unchanged",
+          "observed": "task_ids truncated at 200; claims truncated at 50; zero complete; missing unknown; oversized summary_too_large"
+        },
+        {
+          "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-090 inspection",
+          "expected": "Claude reviews local candidate without git network",
+          "observed": "Claude recommended changes_required for missing self-test mutation/claim checks and CLI error-message regression; node commands required approval"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline pass",
+          "observed": "26 pass, 0 fail"
+        }
+      ],
+      "missing_evidence": [
+        "Claude could not run the self-test, live summary, or node --test because those commands required approval.",
+        "Quota not measured."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Claude plan-only preflight reported first-party claude.ai Pro and Sonnet. Token usage and quota coverage were not exposed. Unknown is null, not zero."
+      },
+      "elapsed_ms": 160000,
+      "provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+        "harness_version": null,
+        "model": "sonnet",
+        "provider": "claude.ai",
+        "model_version": null,
+        "routing": "official Claude Code first-party subscription, plan-only",
+        "effort": null,
+        "contribution": "independent F-090 queue-summary output-bound review",
+        "evidence_source": "pinned candidate a86c95d, current-queue summary compared with main tool, independent bound fixtures, Claude local inspection, and node --test",
+        "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+      },
+      "limitations": [
+        "Code candidate; not promoted.",
+        "Summary support tool only.",
+        "Does not review or release F-062.",
+        "Does not overlap claimed F-002 web work."
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-25T02:46:32Z",
+      "reason": "Refill ready I work after F-087/F-088 release: bound queue-summary output as the live queue grows past 1 MiB. Depends on complete F-029. Leave F-062 blocked.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push of F-089/F-090 ready refill; no implementation, claim, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at 6d15eac83a984222a1124fb0a7a7b679ae28b792, verified F-083 integration and candidate diffs, coordinator note c-complete-f083-f086-release-f087-f088.md; coordinator commit 63f24a930bd3b44046f267c9eb3d84f63f01cfb2 was not fetchable",
+        "uncertainty": "exact coordinator queue blob 276a5baee3ed7ec04aa31c9b200637a5eb3aaf3b was unavailable; reconstruction follows the intended status changes and preserves later claims and review handoffs"
+      }
+    },
+    {
+      "date": "2026-12-25T02:48:04Z",
+      "reason": "Correct F-090 priority, dependencies, and acceptance to the intended bounded-summary record. Leave the task ready and unclaimed.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only correction of F-089 and F-090 records; no implementation, claim, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at 7d8f947076bd9e8f954f1724e16c4ca944f51889, coordinator note c-correct-f089-f090-records.md; coordinator commit 6e73913bbed82eda33ee95d63b34ee89e925bd9d was not fetchable",
+        "uncertainty": "exact coordinator queue blob d9de79224983988438a8fc737d6e5fbd375fc9d0 was unavailable; correction uses the intended fields from the coordinator note and preserves later claims and handoffs"
+      }
+    },
+    {
+      "date": "2026-12-25T02:50:59Z",
+      "reason": "Claim F-090 for laptop I implementation. Claude was not retried after the F-089 git-fetch permission block. Leave F-062 blocked. Do not steal F-002.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+        "effort": null,
+        "contribution": "atomic F-090 claim; no implementation yet",
+        "evidence_source": "fresh origin/main 6f733fcb19404bf8a7a81af18733956266652958",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T02:51:38Z",
+      "reason": "Submit F-090 at a86c95d3b72679c7b5aeaeb1cea6a224267247f0. Diff limited to docs/tools/queue-summary.mjs and docs/queue-summary.md. Independent review required. No promotion.",
+      "reviewed_head": "a86c95d3b72679c7b5aeaeb1cea6a224267247f0",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+        "effort": null,
+        "contribution": "F-090 submission after laptop implementation",
+        "evidence_source": "fresh origin/main 627d9f209e9f6273743adf118e06520da1be4c6f",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T02:53:37Z",
+      "reason": "Release F-090 from submitted to review_ready at a86c95d3b72679c7b5aeaeb1cea6a224267247f0. Diff limited to allowed docs/tools/queue-summary.mjs and docs/queue-summary.md. Leave F-062 blocked. No promotion.",
+      "reviewed_head": "a86c95d3b72679c7b5aeaeb1cea6a224267247f0",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push releasing F-089/F-090; no implementation, claim, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at d7fcd15e993380ea8fd4f76ec2ed56de2e8e1630, coordinator note c-return-f087-f088-release-f089-f090.md; coordinator commit 86571cdc48a9423ddaf993599d80a7ea97a4cf3a was not fetchable",
+        "uncertainty": "exact coordinator queue blob 825dbb6973cac8f4fb6fcbc4ad3b5c4660aa6849 was unavailable; reconstruction follows the intended status changes and preserves later claims and review handoffs"
+      }
+    },
+    {
+      "date": "2026-12-25T02:55:22Z",
+      "reason": "Claim F-090 for independent review of candidate a86c95d3b72679c7b5aeaeb1cea6a224267247f0. Leave F-062 blocked. Do not steal F-002. Do not review F-087 or F-088.",
+      "reviewed_head": "a86c95d3b72679c7b5aeaeb1cea6a224267247f0",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "atomic F-090 review claim",
+        "evidence_source": "fresh origin/main 0020b913d8ce121169ae6dc762bda058a16780df",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T02:56:36Z",
+      "reason": "Record F-090 independent review approval at a86c95d3b72679c7b5aeaeb1cea6a224267247f0. Pretty summary output is bounded and completeness and delivery rules are preserved. Leave F-062 blocked. No promotion.",
+      "reviewed_head": "a86c95d3b72679c7b5aeaeb1cea6a224267247f0",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+        "harness_version": null,
+        "model": "sonnet",
+        "provider": "claude.ai",
+        "model_version": null,
+        "routing": "official Claude Code first-party subscription, plan-only",
+        "effort": null,
+        "contribution": "independent F-090 review handoff",
+        "evidence_source": "fresh origin/main 7749894, pinned candidate a86c95d, independent bound fixtures",
+        "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+      }
+    },
+    {
+      "date": "2026-12-25T02:59:07Z",
+      "reason": "Set F-090 promotion_ready for independently approved candidate a86c95d3b72679c7b5aeaeb1cea6a224267247f0. R still performs integration. Leave F-062 blocked. No promotion in this step.",
+      "reviewed_head": "a86c95d3b72679c7b5aeaeb1cea6a224267247f0",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at 956514f5e9103dbadfefdea0e04cf0a47c6ea643, coordinator note c-release-f087-f088-a2-authorize-f089-f090.md; coordinator commit 4a6e22bf59fa55e8c0e899dd1ab2cafeecda863a was not fetchable",
+        "uncertainty": "exact coordinator queue blob 76a96200ff9f4eadd1a3dcdabd93bef4831e7e75 was unavailable; reconstruction follows the full coordinator records and preserves later claims and review handoffs"
+      }
+    },
+    {
+      "date": "2026-12-25T03:00:16Z",
+      "reason": "Claim F-090 for independent promotion of approved candidate a86c95d3b72679c7b5aeaeb1cea6a224267247f0. Leave F-062 blocked. Do not steal F-002.",
+      "reviewed_head": "a86c95d3b72679c7b5aeaeb1cea6a224267247f0",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "atomic F-090 promotion claim",
+        "evidence_source": "fresh origin/main 323c0ac620c19e2d1b989d55df564ecc7530838c",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T03:00:39Z",
+      "reason": "Record F-090 promotion of reviewed candidate a86c95d3b72679c7b5aeaeb1cea6a224267247f0 as 7cea38210181ff13bd5a770a4d3f190b10167ff3. Leave F-062 blocked. F-002 claim was not stolen.",
+      "reviewed_head": "a86c95d3b72679c7b5aeaeb1cea6a224267247f0",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "F-090 promotion queue record",
+        "evidence_source": "fresh origin/main 7cea38210181ff13bd5a770a4d3f190b10167ff3",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T03:06:25Z",
+      "reason": "Complete F-090 after verified integration 7cea38210181ff13bd5a770a4d3f190b10167ff3 matching reviewed candidate a86c95d3b72679c7b5aeaeb1cea6a224267247f0. Leave F-062 blocked. No further promotion.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at f793cec5f6c9bf1b63498f328fb4647343128d99, coordinator note c-return-f087-authorize-f088-release-f091-f092.md; coordinator commit f1dec20e0a946bdcc7923b5c8aa1bc40153617f8 was not fetchable",
+        "uncertainty": "exact coordinator queue blob dd1ef6b6ee7dfdb8684dec55967c5e9d14b631de was unavailable; reconstruction follows the full coordinator records and preserves later claims and review handoffs"
+      },
+      "reviewed_head": "a86c95d3b72679c7b5aeaeb1cea6a224267247f0"
+    }
+  ],
+  "claim": null,
+  "promotion": {
+    "promoted_at": "2026-12-25T03:00:39Z",
+    "worker_id": "R-laptop-d1a93f6a",
+    "role": "R",
+    "claim": {
+      "role": "R",
+      "worker_id": "R-laptop-d1a93f6a",
+      "claimed_at": "2026-12-25T03:00:16Z",
+      "heartbeat_at": "2026-12-25T03:00:39Z",
+      "base_sha": "323c0ac620c19e2d1b989d55df564ecc7530838c"
+    },
+    "reviewed_head": "a86c95d3b72679c7b5aeaeb1cea6a224267247f0",
+    "reviewed_base": "6f733fcb19404bf8a7a81af18733956266652958",
+    "integration_base": "ad4278bbe6c679425661ba106808eb4a29c2cbd1",
+    "integrated_sha": "7cea38210181ff13bd5a770a4d3f190b10167ff3",
+    "paths": [
+      "docs/tools/queue-summary.mjs",
+      "docs/queue-summary.md"
+    ],
+    "commands": [
+      {
+        "command": "cherry-pick reviewed F-090 commit onto fresh main ad4278b",
+        "expected": "clean apply; reviewed diff identical",
+        "observed": "7cea382; queue-summary files only; reviewed diff identical; blobs 2f11c39 and 1393128"
+      },
+      {
+        "command": "node docs/tools/queue-summary.mjs --self-test",
+        "expected": "8 completeness and 11 delivery checks",
+        "observed": "8 and 11 checks passed"
+      },
+      {
+        "command": "node docs/tools/queue-summary.mjs --queue <current-queue>",
+        "expected": "bounded completeness summary",
+        "observed": "2108 bytes; task_count 92; output_truncated false; queue hash unchanged"
+      },
+      {
+        "command": "node docs/tools/queue-summary.mjs --queue <current-queue> --as-of 2026-12-25T00:00:00Z",
+        "expected": "bounded delivery summary",
+        "observed": "3108 bytes; claim age does not authorize reassignment"
+      },
+      {
+        "command": "independent 250-task bound fixture",
+        "expected": "task_count 250; 200 task_ids; output_truncated",
+        "observed": "250 200 true"
+      },
+      {
+        "command": "node docs/tools/queue-audit.mjs --self-test",
+        "expected": "promoted F-089 audit preserved",
+        "observed": "19 checks passed"
+      },
+      {
+        "command": "mise exec -- node --test",
+        "expected": "baseline",
+        "observed": "26 pass, 0 fail"
+      },
+      {
+        "command": "git push origin HEAD:main (non-force)",
+        "expected": "fast-forward",
+        "observed": "ad4278b..7cea382"
+      }
+    ],
+    "usage": {
+      "input_tokens": null,
+      "output_tokens": null,
+      "cache_read_tokens": null,
+      "cache_write_tokens": null,
+      "reported_cost": null,
+      "subscription_coverage": null,
+      "explanation": "No model inference ran for this promotion. Unknown is null, not zero."
+    },
+    "elapsed_ms": 42000,
+    "provenance": {
+      "role": "R",
+      "worker_id": "R-laptop-d1a93f6a",
+      "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+      "harness": "Cursor Agent",
+      "harness_version": null,
+      "model": "Composer",
+      "provider": "Cursor",
+      "model_version": null,
+      "routing": "cursor-native-laptop",
+      "effort": null,
+      "contribution": "independent F-090 integration verification and non-force promotion",
+      "evidence_source": "fresh main integration worktree, pinned reviewed candidate, post-push origin/main checks",
+      "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+    },
+    "limitations": [
+      "C must confirm integrated SHA before complete.",
+      "F-062 remains blocked. F-002 claim was not stolen."
+    ]
+  }
+}

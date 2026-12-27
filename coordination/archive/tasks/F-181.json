@@ -1,0 +1,391 @@
+{
+  "id": "F-181",
+  "title": "Expose promoted zero-inference baseline diagnostic in runtime operator guide",
+  "kind": "code",
+  "priority": 2,
+  "depends_on": [
+    "F-177",
+    "F-176"
+  ],
+  "allowed_paths": [
+    "docs/runtime-job-bridge.md"
+  ],
+  "acceptance": [
+    "Current baseline guide gives manual verifyChecks only and cites F-173 host hypothesis. Add concise exact F-177 diagnostic CLI invocation using explicit trusted-local physical clean checkout, pinned commit, config SHA256 and cached image ID placeholders with instructions to obtain/verify independently; explain stock check shape only, raw tracked bytes/index/no filters, before/after sampled identity not immutable attestation, fixed observed check outcome, blocked categories and no launch authority or runtime enforcement. Add pinned F-176 evidence (actual laptop stock 25/1 age-keygen absent, host 26/26; original trial image ID unknown); distinguish actual F-176 from F-177 cloud synthetic validation. Preserve manual gate and protected approvals, no actual job commands or image build/pull.",
+    "Verify exact CLI flags/source, tracked/pinned links and no false live evidence; full node --test and F-177 existing self-test using real pinned tools; independent R review. Only docs/runtime-job-bridge.md, no native/Docker or protected changes."
+  ],
+  "status": "complete",
+  "claim": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "submitted_at": "2026-12-27T09:31:53Z",
+      "worker_id": "I-laptop-bc7e138b3e",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "claimed_at": "2026-12-27T09:30:36Z",
+        "heartbeat_at": "2026-12-27T09:30:36Z",
+        "base_sha": "504bda497ca80743a504d52b4b55f55cc1ea7709"
+      },
+      "candidate": {
+        "branch": "claude/f-181-runtime-diagnostic-guide-8ed0",
+        "base_sha": "0f8451a4d697f84190cd5ac4b41fc638c162c544",
+        "head_sha": "6f78fdbfaee93128d2ee73fc83e4065a789a29da",
+        "changed_paths": [
+          "docs/runtime-job-bridge.md"
+        ]
+      },
+      "summary": "Runtime bridge guide: F-177 diagnostic CLI template, pin verification steps, stock check shape and blocked categories; F-176 laptop 25/1 vs host 26/26 evidence with links; distinguishes synthetic F-177 self-test from live measurement. Manual gate preserved.",
+      "commands": [
+        {
+          "command": "mise exec -- node --test",
+          "expected": "26/26",
+          "observed": "26 pass"
+        },
+        {
+          "command": "mise exec -- node docs/tools/self-host-baseline-preflight.mjs --self-test",
+          "expected": "pass",
+          "observed": "passed"
+        }
+      ],
+      "missing_evidence": [
+        "Independent R review"
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "actual_charges": null,
+        "subscription_coverage": null,
+        "explanation": "Docs-only; deterministic self-tests; no dispatch."
+      },
+      "elapsed_ms": 600000,
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "model": "Grok 4.7",
+        "provider": "Cursor",
+        "model_version": "cursor-grok-4.6",
+        "routing": "cursor-native-laptop",
+        "contribution": "F-181 runtime diagnostic operator guide",
+        "evidence_source": "claim 0f8451a; candidate 6f78fdb",
+        "uncertainty": null
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "reviewed_at": "2026-12-27T09:34:52.435Z",
+      "role": "R",
+      "worker_id": "R-cloud-f181-1798364008928",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-cloud-f181-1798364008928",
+        "claimed_at": "2026-12-27T09:33:28.928Z",
+        "heartbeat_at": "2026-12-27T09:34:52.435Z",
+        "base_sha": "512f221fe487a6907da65f648dfe42cddf844a66"
+      },
+      "verdict": "approve",
+      "candidate": {
+        "branch": "claude/f-181-runtime-diagnostic-guide-8ed0",
+        "base_sha": "0f8451a4d697f84190cd5ac4b41fc638c162c544",
+        "head_sha": "6f78fdbfaee93128d2ee73fc83e4065a789a29da",
+        "changed_paths": [
+          "docs/runtime-job-bridge.md"
+        ]
+      },
+      "summary": "Exact one-file guide independently verified. CLI flag/category/source and actual F-176 report correctly distinguish owner-host reproduction from cloud diagnostic validation, preserve all launch/approval gates. Clean exact base/head 26/26 each; F-177 self-test 31 synthetic +11 real Git each; links/wording validated.",
+      "findings": [],
+      "commands": [
+        {
+          "command": "TLS verified clone and fetch pinned candidate and evidence refs; git rev-parse parent/tree/blob; git diff --name-status/check",
+          "expected": "Sole allowed documentation path and exact pinned candidate",
+          "observed": "Exact parent 0f8451a4d697f84190cd5ac4b41fc638c162c544, tree 9e282dc09c7b90c1221aa8e92393bb81a6fa84fd, sole docs/runtime-job-bridge.md blob 218467677daf03aa60c8892fb15916e31c68b220; diff check clean."
+        },
+        {
+          "command": "sha256sum cached Node/age archives; versions; node --test and node docs/tools/self-host-baseline-preflight.mjs --self-test on each clean detached exact base/head",
+          "expected": "Preserved baseline and deterministic diagnostic self-tests pass using real pinned tools",
+          "observed": "Node 24.11.0 archive 46da9a098973ab7ba4fca76945581ecb2eaf468de347173897044382f10e0a0a, age and age-keygen 1.4.0 archive 63d2f666efd5456eff86c956449ecb322f2b6eb6c5a5af4714ebb318650867cd. Both 26 pass 0 fail/skipped/cancelled, 31 synthetic and 11 real Git self-tests, Docker calls 0; clean Git before/after."
+        },
+        {
+          "command": "Independent Python validate new guide links via tracked Git paths/object references; flags/categories/wording against actual F177 source and F176/F158/F173 evidence; compute pinned trial config SHA256",
+          "expected": "Correct operator diagnostic instructions, exact evidence links and no false live result or protected authorization",
+          "observed": "5/5 links, 5/5 flags, 7/7 categories, 9/9 wording assertions; target config SHA256 independently confirmed, F176 report matches cached image ID, 25/1 Docker age-keygen missing and 26/26 host, original trial image ID unknown. No new runtime launch permission."
+        }
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Cloud counters not exposed; deterministic checks made no native/paid provider or Docker calls."
+      },
+      "elapsed_ms": 83507,
+      "retries": 0,
+      "interventions": 0,
+      "provenance": {
+        "role": "R",
+        "worker_id": "R-cloud-f181-1798364008928",
+        "session_id": "r181_fresh",
+        "harness": "ChatGPT",
+        "harness_version": null,
+        "provider": "OpenAI",
+        "model": "GPT-6.2",
+        "model_version": null,
+        "routing": "connected GitHub and independent TLS-verified Linux cloud checkout",
+        "effort": null,
+        "contribution": "Fresh independent exact F-181 documentation review",
+        "evidence_source": "Exact base 0f8451a4d697f84190cd5ac4b41fc638c162c544 and candidate 6f78fdbfaee93128d2ee73fc83e4065a789a29da, tree 9e282dc09c7b90c1221aa8e92393bb81a6fa84fd sole guide blob 218467677daf03aa60c8892fb15916e31c68b220; actual isolated TLS checkout, pinned tools and source/evidence link/wording assertions; fresh queue f39a4d389908ed5a48323613a3bcd336df960879",
+        "uncertainty": "Cloud counters unknown; no actual owner laptop/Docker/provider test or approval; reported laptop usage unverified."
+      },
+      "missing_evidence": [
+        "Actual owner-laptop execution of F177 remains unverified."
+      ],
+      "limitations": [
+        "Documentation only. No Docker/native inference, job reservation, protected file or credential handling; no runtime authority."
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27T09:30:02.960Z",
+      "reason": "C scopes concrete observed operator/observability gap; ordinary only.",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub coordinator",
+        "effort": null,
+        "contribution": "Reconcile F-178/F-179 integrations and stage limited diagnostics and evidence gaps",
+        "evidence_source": "Pinned main 60ee627667edcb88fd1cc6a0be8d96a96d31b887; exact F-178 4903fecdc14b336b8792d77f11997c15712510a5 and F-179 0e2ecddac975950d22d94983330da3d4b2b2d5c6 ancestor and reviewed blobs match; inspected queue-summary main raw JSON/stat error outside catch and legacy history prefix coverage 142/172 complete tasks, F-177 promoted CLI and runtime guide; queue 4a83ab92928628665dd0df4ea351a6a09e76b20e",
+        "uncertainty": "C inspected code/metadata, not executed tests; actual usage unknown; protected remediation approval absent."
+      }
+    },
+    {
+      "date": "2026-12-27T09:30:36Z",
+      "reason": "Claim F-181 runtime guide baseline diagnostic docs.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "model": "Grok 4.7",
+        "provider": "Cursor",
+        "model_version": "cursor-grok-4.6",
+        "routing": "cursor-native-laptop",
+        "contribution": "F-181 claim",
+        "evidence_source": "origin/main 504bda497ca80743a504d52b4b55f55cc1ea7709",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-27T09:31:53Z",
+      "reason": "Submit F-181 attempt 1 for independent review.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "model": "Grok 4.7",
+        "provider": "Cursor",
+        "model_version": "cursor-grok-4.6",
+        "routing": "cursor-native-laptop",
+        "contribution": "F-181 runtime diagnostic operator guide",
+        "evidence_source": "claim 0f8451a; candidate 6f78fdb",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-27T09:33:01.554Z",
+      "reason": "C confirms exact one-file guide and pin/host/synthetic distinctions, preserves prior manual gate and protected approval. Release independent R.",
+      "reviewed_head": "6f78fdbfaee93128d2ee73fc83e4065a789a29da",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub coordinator",
+        "effort": null,
+        "contribution": "Release F-181 exact laptop-submitted runtime diagnostic guide",
+        "evidence_source": "Exact compare 0f8451a4d697f84190cd5ac4b41fc638c162c544...6f78fdbfaee93128d2ee73fc83e4065a789a29da, sole docs/runtime-job-bridge.md blob 218467677daf03aa60c8892fb15916e31c68b220; source F-177 + reviewed F-176 report; I reports 26/26 + F177 self-test; fresh queue 6fbdaff4386133ab646b5a4b08a3e414f5e58807",
+        "uncertainty": "C inspected diff and reported source evidence, did not execute tests; laptop reported elapsed value not independently measured, no new live/owner host check implied."
+      }
+    },
+    {
+      "date": "2026-12-27T09:33:28.928Z",
+      "reason": "Claim exact F-181 for independent repository-only review.",
+      "reviewed_head": "6f78fdbfaee93128d2ee73fc83e4065a789a29da",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-cloud-f181-1798364008928",
+        "session_id": "r181_fresh",
+        "harness": "ChatGPT",
+        "harness_version": null,
+        "provider": "OpenAI",
+        "model": "GPT-6.2",
+        "model_version": null,
+        "routing": "connected GitHub and independent TLS-verified Linux cloud checkout",
+        "effort": null,
+        "contribution": "Fresh independent exact F-181 documentation review",
+        "evidence_source": "Fresh queue blob 2bf42561893e44b55b7b5c506ef69c228491494e; exact C release 512f221fe487a6907da65f648dfe42cddf844a66",
+        "uncertainty": "Review checks pending; cloud usage unknown."
+      }
+    },
+    {
+      "date": "2026-12-27T09:34:52.435Z",
+      "reason": "Independent exact F-181 guide approved after actual preserved baseline, F177 self-test, link/wording/source evidence checks; await C exact authorization.",
+      "reviewed_head": "6f78fdbfaee93128d2ee73fc83e4065a789a29da",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-cloud-f181-1798364008928",
+        "session_id": "r181_fresh",
+        "harness": "ChatGPT",
+        "harness_version": null,
+        "provider": "OpenAI",
+        "model": "GPT-6.2",
+        "model_version": null,
+        "routing": "connected GitHub and independent TLS-verified Linux cloud checkout",
+        "effort": null,
+        "contribution": "Fresh independent exact F-181 documentation review",
+        "evidence_source": "Exact base 0f8451a4d697f84190cd5ac4b41fc638c162c544 and candidate 6f78fdbfaee93128d2ee73fc83e4065a789a29da, tree 9e282dc09c7b90c1221aa8e92393bb81a6fa84fd sole guide blob 218467677daf03aa60c8892fb15916e31c68b220; actual isolated TLS checkout, pinned tools and source/evidence link/wording assertions; fresh queue f39a4d389908ed5a48323613a3bcd336df960879",
+        "uncertainty": "Cloud counters unknown; no actual owner laptop/Docker/provider test or approval; reported laptop usage unverified."
+      }
+    },
+    {
+      "date": "2026-12-27T10:00:59Z",
+      "reason": "Authorize promotion_ready for independently approved F-181 candidate 6f78fdbfaee93128d2ee73fc83e4065a789a29da after cloud R review at 787d3de78491ef851ba718cdc4989d87d4f77116. Sole docs/runtime-job-bridge.md; R-cloud independent of laptop I. R integrates; C does not promote.",
+      "reviewed_head": "6f78fdbfaee93128d2ee73fc83e4065a789a29da",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-cursor-bc1e9a7534",
+        "session_id": "bc-1e9a7534-1c09-5696-96f7-3056d502c8cc",
+        "harness": "Cursor Cloud Agent",
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": "composer-2.5",
+        "routing": "cursor-cloud",
+        "contribution": "Release F-180 cloud submission; authorize F-181 after cloud R review",
+        "evidence_source": "submit 7519755/b3c05946 cloud branch only; F-181 review 787d3de R-cloud-f181 approve 6f78fdb; cloud node --test 26/26; queue-summary CLI self-test; did not use laptop d3be2c6 F-180 branch",
+        "uncertainty": "Did not rerun cloud 20/20 byte-identical CLI matrix or R Python link asserts."
+      }
+    },
+    {
+      "date": "2026-12-27T10:02:30Z",
+      "reason": "Claim F-181 promotion of 6f78fdbfaee93128d2ee73fc83e4065a789a29da.",
+      "reviewed_head": "6f78fdbfaee93128d2ee73fc83e4065a789a29da",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "model": null,
+        "provider": "Cursor",
+        "routing": "cursor-native-laptop",
+        "contribution": "F-181 promotion claim",
+        "evidence_source": "origin/main 1388a00cedae3929f2de5567c50a157953fae498",
+        "uncertainty": "usage null"
+      }
+    },
+    {
+      "date": "2026-12-27T10:03:15Z",
+      "reason": "Promote F-181 6f78fdbfaee93128d2ee73fc83e4065a789a29da as 394dcb09565c15592f150761b13a80d9cef39c82.",
+      "reviewed_head": "6f78fdbfaee93128d2ee73fc83e4065a789a29da",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent promotion on owner laptop",
+        "model": null,
+        "provider": "Cursor",
+        "routing": "cursor-native-laptop",
+        "contribution": "F-181 runtime-job-bridge integration promotion",
+        "evidence_source": "integration 394dcb09565c15592f150761b13a80d9cef39c82",
+        "uncertainty": "usage null"
+      }
+    },
+    {
+      "date": "2026-12-27T10:04:17Z",
+      "reason": "C confirmed R integration commit 394dcb09565c15592f150761b13a80d9cef39c82 matches independently reviewed candidate 6f78fdbfaee93128d2ee73fc83e4065a789a29da on sole path docs/runtime-job-bridge.md; promotion record 9ed499d6d22d1860cd05c360ef8d8f51a59447dd. Complete.",
+      "reviewed_head": "6f78fdbfaee93128d2ee73fc83e4065a789a29da",
+      "integrated_sha": "394dcb09565c15592f150761b13a80d9cef39c82",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-cursor-bc1e9a7534",
+        "session_id": "bc-1e9a7534-1c09-5696-96f7-3056d502c8cc",
+        "harness": "Cursor Cloud Agent",
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": "composer-2.5",
+        "routing": "cursor-cloud",
+        "contribution": "Complete F-181 integration; authorize F-180 promotion after laptop R review",
+        "evidence_source": "main f12aebe; F-181 integration 394dcb0 blob match 6f78fdb; F-180 R-laptop approve b3c05946 cloud branch; 1388a00 prior F-181 promotion_ready published",
+        "uncertainty": "Did not rerun laptop/cloud byte matrices."
+      }
+    }
+  ],
+  "promotion": {
+    "promoted_at": "2026-12-27T10:03:15Z",
+    "worker_id": "R-laptop-d1a93f6a",
+    "role": "R",
+    "claim": {
+      "role": "R",
+      "worker_id": "R-laptop-d1a93f6a",
+      "claimed_at": "2026-12-27T10:02:30Z",
+      "heartbeat_at": "2026-12-27T10:03:15Z",
+      "base_sha": "1388a00cedae3929f2de5567c50a157953fae498"
+    },
+    "reviewed_head": "6f78fdbfaee93128d2ee73fc83e4065a789a29da",
+    "reviewed_base": "0f8451a4d697f84190cd5ac4b41fc638c162c544",
+    "integration_base": "7ef815b5c9d44e0c28041efb3d19c570ca4f49d4",
+    "integrated_sha": "394dcb09565c15592f150761b13a80d9cef39c82",
+    "paths": [
+      "docs/runtime-job-bridge.md"
+    ],
+    "commands": [
+      {
+        "command": "apply runtime-job-bridge.md from 6f78fdb",
+        "expected": "single path",
+        "observed": "394dcb09565c15592f150761b13a80d9cef39c82"
+      },
+      {
+        "command": "node --test",
+        "expected": "26/26",
+        "observed": "26 pass"
+      }
+    ],
+    "usage": {
+      "input_tokens": null,
+      "output_tokens": null,
+      "cache_read_tokens": null,
+      "cache_write_tokens": null,
+      "reported_cost": null,
+      "subscription_coverage": null,
+      "explanation": "No inference. Null not zero."
+    },
+    "elapsed_ms": null,
+    "provenance": {
+      "role": "R",
+      "worker_id": "R-laptop-d1a93f6a",
+      "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+      "harness": "Cursor Agent promotion on owner laptop",
+      "model": null,
+      "provider": "Cursor",
+      "routing": "cursor-native-laptop",
+      "contribution": "F-181 runtime-job-bridge integration promotion",
+      "evidence_source": "integration 394dcb09565c15592f150761b13a80d9cef39c82",
+      "uncertainty": "usage null"
+    },
+    "limitations": [
+      "C confirms before complete."
+    ]
+  }
+}

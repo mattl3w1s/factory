@@ -1,0 +1,272 @@
+{
+  "id": "F-022",
+  "priority": 19,
+  "title": "Offline projected-profile measurement against minimal discovery",
+  "kind": "report",
+  "status": "complete",
+  "depends_on": [
+    "F-021"
+  ],
+  "allowed_paths": [
+    "docs/agent-evidence/F-022.md"
+  ],
+  "acceptance": [
+    "Pin current origin/main. Using existing context operations only, measure a small deterministic projected-profile sequence on the same pin as F-021 and compare it with unrestricted file listing and the reviewed F-021 tools sequence. Record wall time, result counts and any exposed usage. Unknown usage is null.",
+    "Do not start live model inference, do not modify context, kernel, tests or policy, and do not claim a quality or quota gain without a comparator.",
+    "Keep the minimal discovery path as the control. Run node --test only as baseline observation.",
+    "Record sanitized commands, results, missing evidence and provenance in the allowed report path only."
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "submitted_at": "2026-12-24T23:21:31Z",
+      "worker_id": "I-laptop-bc7e138b3e",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "claimed_at": "2026-12-24T23:20:37Z",
+        "heartbeat_at": "2026-12-24T23:21:31Z",
+        "base_sha": "5b688ecc8f92dde170979c436a07e65abff2673f"
+      },
+      "candidate": {
+        "branch": "cursor/f-022-projected-measure-8ed0",
+        "base_sha": "5b688ecc8f92dde170979c436a07e65abff2673f",
+        "head_sha": "dcda85d7ed725605aa0936dede795473b6246ed7",
+        "changed_paths": [
+          "docs/agent-evidence/F-022.md"
+        ]
+      },
+      "summary": "Offline projected-profile measurement on the F-021 pin. Control git ls-files: 53 files, median 0.005 s. Projected view started at 8 files. Same F-021 tools sequence in projected mode: 0.181 s; expand src raised the view to 13. files --all total 53 truncated to 30. No inference. No quality or quota claim.",
+      "commands": [
+        {
+          "command": "git ls-files on F-021 pin clone",
+          "expected": "minimal discovery control",
+          "observed": "53 files; median 0.005 s over 3 samples"
+        },
+        {
+          "command": "projected view listing after initializeContext",
+          "expected": "narrow native discovery",
+          "observed": "8 visible files; 0.000 s"
+        },
+        {
+          "command": "projected context-cli focus; search kernel; read src/kernel.mjs; expand src",
+          "expected": "deterministic projected sequence matching F-021 tools ops",
+          "observed": "focus 8 projected true; search 20 focused; read 20 lines; expand added 5 focus 13 view 13; 0.181 s"
+        },
+        {
+          "command": "tools replay of the same sequence on the F-021 pin",
+          "expected": "same-pin comparator for reviewed F-021 tools sequence",
+          "observed": "same counts as F-021; sequence 0.170 s; reviewed F-021 sequence was 0.251 s"
+        },
+        {
+          "command": "context-cli files --all in projected session",
+          "expected": "bounded unrestricted listing",
+          "observed": "total 53; returned 30; truncated; 0.044 s"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline observation",
+          "observed": "26 pass, 0 fail"
+        }
+      ],
+      "missing_evidence": [
+        "No live model usage or quality comparator.",
+        "Single sample only."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "No model inference ran. Cursor worker counters were not exposed. Unknown is null, not zero."
+      },
+      "elapsed_ms": 54045,
+      "provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "F-022 offline projected-profile measurement",
+        "evidence_source": "F-021 pin clone, git ls-files, projected view listing, and context-cli operations",
+        "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+      },
+      "limitations": [
+        "One sample; not a quality or quota finding.",
+        "Session initialization was required to invoke context-cli."
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "reviewed_at": "2026-12-24T23:23:53Z",
+      "worker_id": "R-laptop-d1a93f6a",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "claimed_at": "2026-12-24T23:23:25Z",
+        "heartbeat_at": "2026-12-24T23:23:53Z",
+        "base_sha": "83a49f05f7e5e59de746d9ea2cbff0ac71e264af"
+      },
+      "verdict": "approve",
+      "candidate": {
+        "branch": "cursor/f-022-projected-measure-8ed0",
+        "base_sha": "5b688ecc8f92dde170979c436a07e65abff2673f",
+        "head_sha": "dcda85d7ed725605aa0936dede795473b6246ed7",
+        "changed_paths": [
+          "docs/agent-evidence/F-022.md"
+        ]
+      },
+      "summary": "Independent review approves the F-022 projected-profile measurement. Candidate adds only the allowed report. F-021 pin 7b4c4f9 and claim base 5b688ec differ only in queue.json and both have 53 tracked files. Independent counts matched: control 53; projected view 8; projected sequence focus 8, search 20 focused, read 20, expand added 5 to focus/view 13; files --all 53/30 truncated. Tools replay counts matched F-021. Wall times differ as single samples. No inference, no quality or quota claim.",
+      "findings": [
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Pinned parent is 5b688ecc8f92dde170979c436a07e65abff2673f. Diff is only docs/agent-evidence/F-022.md. Independent node --test: 26 pass, 0 fail."
+        },
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Independent pin measurement: git ls-files 53, median 0.005 s over 3 samples. Projected view listed the same 8 files. Projected sequence: focus 8 projected true total 53; search 20 focused; read 20; expand added 5 focus 13 view visible 13; sequence 0.316 s; files after expand total 13; files --all 53/30 truncated. Tools replay produced the same counts."
+        },
+        {
+          "severity": "limitation",
+          "material": false,
+          "detail": "Single-sample wall times are not identical to the report. initializeContext with prompt kernel does not add AGENTS.md; a kernel projected run would also materialize AGENTS.md. Report disclosed that setup and listed the 8 visible files. No quality or quota gain is claimed."
+        }
+      ],
+      "commands": [
+        {
+          "command": "git diff --name-status 5b688ec..dcda85d",
+          "expected": "only docs/agent-evidence/F-022.md",
+          "observed": "A docs/agent-evidence/F-022.md"
+        },
+        {
+          "command": "git diff --name-status 7b4c4f9 5b688ec",
+          "expected": "same F-021 pin tree except queue",
+          "observed": "M coordination/queue.json; both 53 tracked files"
+        },
+        {
+          "command": "projected and tools context-cli sequence on F-021 pin",
+          "expected": "reproduce result counts",
+          "observed": "view 8 then 13; focus 8; search 20 focused; read 20; expand added 5; files --all 53/30 truncated"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline observation",
+          "observed": "26 pass, 0 fail"
+        }
+      ],
+      "missing_evidence": [
+        "No live model usage or quality comparator.",
+        "Single sample only.",
+        "Kernel projected AGENTS.md materialization not measured."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "No model inference ran. Cursor session counters were not exposed. Unknown is null, not zero."
+      },
+      "elapsed_ms": 28970,
+      "provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "independent F-022 projected measurement review",
+        "evidence_source": "pinned candidate report, context-cli, projection view, and independent pin measurement",
+        "uncertainty": "exact Cursor model variant, effort and token usage not exposed; wall times are single samples"
+      },
+      "limitations": [
+        "Report-only.",
+        "Does not authorize context, kernel, test, or policy changes.",
+        "Does not approve recipient trust."
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-24T23:19:49Z",
+      "reason": "Refill ready I work from F-021 missing evidence: projected-profile measurement was not run. Report only; no context or kernel edits.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-cursor-bc1e9a7534",
+        "session_id": "bc-1e9a7534-1c09-5696-96f7-3056d502c8cc",
+        "harness": "Cursor Cloud Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-cloud",
+        "effort": null,
+        "contribution": "queue-only acceptance of reviewed F-021, F-020 promotion_ready authorization, and ready-task refill",
+        "evidence_source": "origin/main queue, pinned candidate SHAs, and independent laptop R reviews",
+        "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C did not rerun laptop checks"
+      }
+    },
+    {
+      "date": "2026-12-24T23:22:58Z",
+      "reason": "C inspected pinned F-022 report dcda85d7ed725605aa0936dede795473b6246ed7 against base 5b688ecc8f92dde170979c436a07e65abff2673f. Diff limited to allowed docs/agent-evidence/F-022.md. Submission is a sanitized offline projected-profile measurement on the F-021 pin, with usage null and no quality/quota claim. F-021 is complete. Release independent review only.",
+      "reviewed_head": "dcda85d7ed725605aa0936dede795473b6246ed7",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-cursor-bc1e9a7534",
+        "session_id": "bc-1e9a7534-1c09-5696-96f7-3056d502c8cc",
+        "harness": "Cursor Cloud Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-cloud",
+        "effort": null,
+        "contribution": "queue-only release of well-formed F-022 and F-023 submissions",
+        "evidence_source": "origin/main queue and pinned GitHub candidate compares",
+        "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C did not rerun laptop checks"
+      }
+    },
+    {
+      "date": "2026-12-24T23:23:53Z",
+      "reason": "R-laptop-d1a93f6a independently reviewed F-022 candidate dcda85d7ed725605aa0936dede795473b6246ed7. Verdict approve. Report-only projected measurement; no promotion. Recipient trust not approved."
+    },
+    {
+      "date": "2026-12-24T23:25:07Z",
+      "reason": "Accept independently reviewed F-022 report at dcda85d7ed725605aa0936dede795473b6246ed7. R-laptop-d1a93f6a approved the report-only projected-profile measurement and reproduced result counts on the F-021 pin. Completing the report does not authorize context, kernel, test, or policy changes and does not claim a quality or quota gain. No promotion.",
+      "reviewed_head": "dcda85d7ed725605aa0936dede795473b6246ed7",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-cursor-bc1e9a7534",
+        "session_id": "bc-1e9a7534-1c09-5696-96f7-3056d502c8cc",
+        "harness": "Cursor Cloud Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-cloud",
+        "effort": null,
+        "contribution": "queue-only acceptance of reviewed F-022/F-023 reports and ready-task refill",
+        "evidence_source": "origin/main queue, pinned candidate SHAs, and independent laptop R reviews",
+        "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C did not rerun laptop checks"
+      }
+    }
+  ],
+  "claim": null
+}

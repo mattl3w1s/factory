@@ -1,0 +1,379 @@
+{
+  "id": "F-152",
+  "title": "Owner laptop: cache public Node image and obtain behavioral Docker pilot evidence",
+  "priority": 1,
+  "kind": "report",
+  "requires_host": "owner_laptop",
+  "depends_on": [
+    "F-135",
+    "F-148"
+  ],
+  "acceptance": [
+    "F-148 independently verified the owner laptop daemon works but node:24.11.0-bookworm was absent. First inspect local image. If absent, C authorizes one ordinary local download of the exact public Docker Official Image node:24.11.0-bookworm for the laptop architecture (docker pull node:24.11.0-bookworm), as repo quickstart requires. No paid service, API, new account/login, registry credential changes, cloud provisioning, retry loop, or alternate tag. Stop and report if public pull fails, requires billing/auth changes, exceeds local resources or hits quota. Record actual immutable image ID, available repo digest and architecture, not secrets. Do not claim this is the previously missing image until observed.",
+    "Generate existing F-135 fixture from pinned clean main; verify exact target/config/suite pins. Run preserved paired-context-pilot self-test and independently capture sanitized actual Docker oracle outputs for baseline assertion failure, correct pass, rounding negative and early-exit negative with --pull never. Distinguish infrastructure failures (No such image, timeout, daemon errors) from actual expected behavioral failure; a false boolean alone is insufficient. No changes to frozen oracle, fixture, kernel, tests or launcher; no nested real solver/benchmark inference, no repeated auth smoke. Record image and command outcomes, null usage when unknown, independent R review. Actual native pilot launch remains separately gated."
+  ],
+  "allowed_paths": [
+    "docs/agent-evidence/F-152.md"
+  ],
+  "status": "complete",
+  "attempts": [
+    {
+      "attempt": 1,
+      "submitted_at": "2026-12-25T15:41:01Z",
+      "worker_id": "I-laptop-bc7e138b3e",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "claimed_at": "2026-12-25T15:39:58Z",
+        "heartbeat_at": "2026-12-25T15:41:01Z",
+        "base_sha": "e61726bcbcdee13f55ee8604c5e553c71b613058"
+      },
+      "candidate": {
+        "branch": "claude/f-152-docker-pilot-8ed0",
+        "base_sha": "e61726bcbcdee13f55ee8604c5e553c71b613058",
+        "head_sha": "ccc3a3b7cf60b9411c87ff9779167bf29127f2a0",
+        "changed_paths": [
+          "docs/agent-evidence/F-152.md"
+        ]
+      },
+      "summary": "On the owner laptop, independently measured Docker before any pull: daemon running, node:24.11.0-bookworm absent. One authorized public pull of that exact image succeeded. Image ID sha256:aa66f8f7cfafa0c7ec53bbe137a8e749c1fe0cc36c69c28a8246bbd49934de5d, digest node@sha256:e5bbac0e9b8a6e3b96a86a82bbbcf4c533a879694fd613ed616bae5116f6f243, architecture arm64. The F-135 fixture pins matched. Pilot self-test ran under Docker. Independent --pull never oracle outputs: baseline failed by AssertionError, correct patch passed, rounding and early-exit negatives failed. Those failures were behavioral, not infrastructure failures. Report remains off main.",
+      "commands": [
+        {
+          "command": "docker info",
+          "expected": "daemon available",
+          "observed": "server 24.0.6; OSType linux; Architecture aarch64"
+        },
+        {
+          "command": "docker image inspect node:24.11.0-bookworm before pull",
+          "expected": "current local measurement",
+          "observed": "No such image: node:24.11.0-bookworm"
+        },
+        {
+          "command": "docker pull node:24.11.0-bookworm",
+          "expected": "one authorized public pull of the exact image",
+          "observed": "Downloaded newer image; digest sha256:e5bbac0e9b8a6e3b96a86a82bbbcf4c533a879694fd613ed616bae5116f6f243"
+        },
+        {
+          "command": "docker image inspect node:24.11.0-bookworm after pull",
+          "expected": "immutable image ID and architecture",
+          "observed": "Id sha256:aa66f8f7cfafa0c7ec53bbe137a8e749c1fe0cc36c69c28a8246bbd49934de5d; Arch arm64; Os linux"
+        },
+        {
+          "command": "node docs/tools/paired-context-pilot.mjs --self-test",
+          "expected": "Docker behavioral self-test",
+          "observed": "8 passed; dockerVerification run; imageId sha256:aa66f8f7cfafa0c7ec53bbe137a8e749c1fe0cc36c69c28a8246bbd49934de5d"
+        },
+        {
+          "command": "independent docker run --pull never oracle cases",
+          "expected": "baseline assertion failure, correct pass, negative failures, not infrastructure errors",
+          "observed": "baseline AssertionError tax 24 vs 25; correct exit 0; Math.ceil AssertionError tax 9 vs 8; process.exit(0) exit 1 with empty output"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline pass",
+          "observed": "26 pass, 0 fail, 0 skipped"
+        },
+        {
+          "command": "git diff --name-only base head",
+          "expected": "docs/agent-evidence/F-152.md only",
+          "observed": "docs/agent-evidence/F-152.md only"
+        }
+      ],
+      "missing_evidence": [
+        "Independent R review not yet done.",
+        "No native pilot or paired trial launched.",
+        "Report was not merged to origin/main."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "No model inference was invoked for this report. Usage, cost, and quota are unknown, not zero."
+      },
+      "elapsed_ms": 63000,
+      "elapsed_note": "Claim to queue submission.",
+      "retries": 0,
+      "interventions": 0,
+      "provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop; FACTORY_EXECUTION_HOST=owner_laptop; FACTORY_WORKER_BACKEND=claude; FACTORY_CLAUDE_PLAN_ONLY=1",
+        "effort": null,
+        "contribution": "F-152 claim, independent Docker measurement, one authorized image pull, behavioral oracle evidence, submission",
+        "evidence_source": "pinned claim base e61726bcbcdee13f55ee8604c5e553c71b613058, pushed candidate ccc3a3b7cf60b9411c87ff9779167bf29127f2a0, locally run Docker and Node commands",
+        "uncertainty": "worker ID reused from earlier sessions as directed; no Claude inference was used for this report"
+      },
+      "limitations": [
+        "Report only; evidence stays off main.",
+        "Native pilot launch remains separately gated.",
+        "Does not promote from I."
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "reviewed_at": "2026-12-27T05:45:04Z",
+      "worker_id": "R-laptop-d1a93f6a",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "claimed_at": "2026-12-27T05:43:14Z",
+        "heartbeat_at": "2026-12-27T05:45:04Z",
+        "base_sha": "c7a888a4b04c7c7903772d3da8016e4a77c6db53"
+      },
+      "verdict": "approve",
+      "candidate": {
+        "branch": "claude/f-152-docker-pilot-8ed0",
+        "base_sha": "e61726bcbcdee13f55ee8604c5e553c71b613058",
+        "head_sha": "ccc3a3b7cf60b9411c87ff9779167bf29127f2a0",
+        "changed_paths": [
+          "docs/agent-evidence/F-152.md"
+        ]
+      },
+      "summary": "Independent review approves F-152 report-only candidate ccc3a3b7. Candidate parent is claim base e61726b and adds only docs/agent-evidence/F-152.md. Independent owner-laptop docker info succeeded with server 24.0.6 linux/aarch64. Cached docker image inspect node:24.11.0-bookworm succeeded with image ID sha256:aa66f8f7cfafa0c7ec53bbe137a8e749c1fe0cc36c69c28a8246bbd49934de5d, repo digest node@sha256:e5bbac0e9b8a6e3b96a86a82bbbcf4c533a879694fd613ed616bae5116f6f243, architecture arm64. Nothing was pulled during review. Two claim-base fixture generations matched reported pins. Pilot self-test 8/8 with Docker status run and the same image ID. verifyChecks with --pull never reproduced behavioral baseline AssertionError (tax 24 vs 25), correct patch pass, rounding AssertionError (tax 9 vs 8), and early-exit behavioral failure with empty output; no infrastructure failures. node --test 26/26 on claim base. Claude subscription preflight --check only; no plan-only report inference after owner-approved Cursor model retry. Report not merged. F-152 attempt usage remains unknown; cost and quota remain null. Not complete.",
+      "findings": [
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Diff versus claim base e61726bcbcdee13f55ee8604c5e553c71b613058 adds only docs/agent-evidence/F-152.md. Candidate remains absent from origin/main. Kernel, pilot fixture, tests, and launcher blobs unchanged on main."
+        },
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Independent cached-image measurement: docker info exit 0; docker image inspect node:24.11.0-bookworm exit 0; Id sha256:aa66f8f7cfafa0c7ec53bbe137a8e749c1fe0cc36c69c28a8246bbd49934de5d matches the submitted report. arm64/linux. No pull during R review."
+        },
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Fixture pins from e61726b: targetBase 59f51f6a88a733b0a15d31deacfe4d79fa7ceb96; configSha256 a6ae42e8cbe83924d8f53934459f791fb3a9188fa2d8bb92a14c66f32189af26; suiteSha256 70be7e58fb59a994bf253fdaca56f54c0eb3b10f547dfec7bbf0ca4cc0778fcb; two generations identical."
+        },
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Independent verifyChecks docker oracle with --pull never: baseline failed AssertionError on first is() (tax 24/357 vs 25/358); correct half-up patch passed; Math.ceil negative failed AssertionError on tax 9/109 vs 8/108; early-exit module failed with empty output (exit hook), not No such image."
+        },
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "I-submitted pull narrative is consistent with current cached image but was not re-executed by R; R verified post-pull state only without pulling."
+        }
+      ],
+      "commands": [
+        {
+          "command": "git diff e61726bcbcdee13f55ee8604c5e553c71b613058..ccc3a3b7cf60b9411c87ff9779167bf29127f2a0",
+          "expected": "only docs/agent-evidence/F-152.md",
+          "observed": "A docs/agent-evidence/F-152.md only (+65 lines)"
+        },
+        {
+          "command": "docker info",
+          "expected": "independent owner-laptop daemon measurement",
+          "observed": "exit 0; Client/Server 24.0.6; OSType linux; Architecture aarch64"
+        },
+        {
+          "command": "docker image inspect node:24.11.0-bookworm",
+          "expected": "cached image only; no pull",
+          "observed": "exit 0; Id sha256:aa66f8f7cfafa0c7ec53bbe137a8e749c1fe0cc36c69c28a8246bbd49934de5d; RepoDigest node@sha256:e5bbac0e9b8a6e3b96a86a82bbbcf4c533a879694fd613ed616bae5116f6f243; Architecture arm64"
+        },
+        {
+          "command": "generate F-135 fixture twice from clean claim base e61726b",
+          "expected": "identical pins matching the report",
+          "observed": "targetBase 59f51f6a; config a6ae42e8; suite 70be7e58; match true"
+        },
+        {
+          "command": "node docs/tools/paired-context-pilot.mjs --self-test",
+          "expected": "preserved self-test with Docker run",
+          "observed": "8/8; dockerVerification.status run; imageId sha256:aa66f8f7cfafa0c7ec53bbe137a8e749c1fe0cc36c69c28a8246bbd49934de5d"
+        },
+        {
+          "command": "verifyChecks four pilot oracle cases with --pull never",
+          "expected": "behavioral baseline/negatives; correct pass; distinguish infra vs behavioral",
+          "observed": "baseline AssertionError; correct passed; rounding AssertionError; early-exit failed empty output; infrastructure false for all"
+        },
+        {
+          "command": "mise exec -- node --test on claim base e61726b",
+          "expected": "baseline pass",
+          "observed": "26 pass, 0 fail"
+        },
+        {
+          "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs --check",
+          "expected": "subscription preflight without inference",
+          "observed": "ready true; authMethod claude.ai; subscriptionType pro; requestedModel sonnet"
+        }
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "R verification used Cursor Agent (grok-4.7) after owner-approved model retry; Claude preflight --check only, no report inference. F-152 attempt usage remains unknown. Unknown is null, not zero."
+      },
+      "elapsed_ms": null,
+      "provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent independent verification on owner laptop",
+        "harness_version": null,
+        "model": "grok-4.7",
+        "provider": "Cursor",
+        "model_version": "grok-4.7-high",
+        "routing": "cursor-native-laptop; owner-approved retry after Factory worker usage-limit error",
+        "effort": null,
+        "contribution": "independent F-152 owner-laptop Docker behavioral-oracle report review",
+        "evidence_source": "pinned candidate ccc3a3b7, independent docker info and cached image inspect, fixture regeneration, verifyChecks oracle reproduction, pilot self-test, node --test, claude-subscription --check",
+        "uncertainty": "Exact Cursor model slug and token usage for this retry turn were not exposed; Claude report inspection skipped to avoid subscription usage after prior limit error."
+      },
+      "limitations": [
+        "Report not merged to main by design.",
+        "Did not re-run docker pull; verified cached image state only.",
+        "Did not invoke Claude plan-only report reading.",
+        "F-152 not marked complete; C acceptance pending."
+      ]
+    }
+  ],
+  "claim": null,
+  "history": [
+    {
+      "date": "2026-12-25T15:35:12Z",
+      "reason": "F-148 confirms daemon available, exact public image absent; authorize one routine local image download (not paid provisioning) and actual preserved Docker behavioral checks, no native pilot.",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub coordinator",
+        "effort": null,
+        "contribution": "Independently inspect F-147/F-148/F-149/F-150 pinned candidate diffs and integration, reconcile reviewed delivery and dispatch bounded no-model Docker and readiness work",
+        "evidence_source": "Pinned main e973d2cd22a758ffeb084c87951519fd93762723; fresh queue main a88bb3560c291aeff872e1b1a59daa2f65835c5f, blob 21b032bbb467e6639795b8abb461ba131ef7b075; exact F-147–F-150 comparison diffs, candidate/base/main blobs, F-147/F-150 integration commit paths, ancestry and R check records; F-148 independently reviewed report 142f6e7efabefcc8548f4ea021ab48d84e00c35f; current standalone launcher and .factory/project.json",
+        "uncertainty": "C inspected GitHub artifacts and worker-recorded results, not laptop tests. Docker daemon observed by I/R; image missing at their check; no current image or quota verification. Actual native pilot remains separately gated."
+      }
+    },
+    {
+      "date": "2026-12-25T15:39:58Z",
+      "reason": "Claim F-152 on the owner laptop to cache the public Node image and record behavioral Docker pilot evidence in docs/agent-evidence/F-152.md. Leave F-151 ready. Do not steal F-002. Leave F-062, F-123, and F-124 blocked. Do not promote.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop; FACTORY_EXECUTION_HOST=owner_laptop",
+        "effort": null,
+        "contribution": "F-152 claim only; no implementation, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at e61726bcbcdee13f55ee8604c5e553c71b613058; host Matts-MBP.lan owner checkout present",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T15:41:01Z",
+      "reason": "Submit F-152 candidate ccc3a3b7cf60b9411c87ff9779167bf29127f2a0 with owner-laptop Docker image and behavioral oracle evidence. Clear the live F-152 claim. Leave F-151 ready. Do not steal F-002. Do not review or promote. Report stays off main.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "F-152 submit and claim clear",
+        "evidence_source": "fresh origin/main at submit parent, candidate ccc3a3b7cf60b9411c87ff9779167bf29127f2a0",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T16:29:35Z",
+      "reason": "C checked exact report-only candidate diff, scope, provenance, recorded image digest/architecture and actual container assertion outputs; release for independent owner-laptop R verification. R should inspect existing cached image, reproduce frozen oracle and separate infrastructure errors, no repeated pull or native inference. No report merge or actual paired dispatch.",
+      "reviewed_head": "ccc3a3b7cf60b9411c87ff9779167bf29127f2a0",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub coordinator",
+        "effort": null,
+        "contribution": "Independently inspect F-152 exact report diff and published commands, F-149 integrated documentation, release eligible report and stage bounded pilot evidence work",
+        "evidence_source": "Pinned main 471f3fb10395e5bf72dd2718319081274b7bbda1; fresh main 471f3fb10395e5bf72dd2718319081274b7bbda1, queue blob ed39742b9db3ebcbdaafa89623130eace7db9245; F-152 candidate ccc3a3b7cf60b9411c87ff9779167bf29127f2a0 from e61726bcbcdee13f55ee8604c5e553c71b613058, sole report path and blob 7614d7c6ab73754012deadbd49ec87776aa28078; F-149 candidate/integration matching blob 64181361ba2d4066d1c0119e7c2dac6544f89f1d, integrated commit 9fdc19f412763ea78fe9042297235e71d2670480 ancestor of main, R integration records; current F-146 launcher and F-138 report tool inspected",
+        "uncertainty": "C did not rerun laptop Docker, Node or model checks. F-152 image and verified behavioral result are worker-reported pending independent R review; no headless real paired trial or quota measured. F-151 claim heartbeat does not prove live execution."
+      }
+    },
+    {
+      "date": "2026-12-27T05:43:14Z",
+      "reason": "Claim F-152 for independent review of candidate ccc3a3b7cf60b9411c87ff9779167bf29127f2a0 on the owner laptop. Inspect docs/agent-evidence/F-152.md only. Do not merge the report. Do not complete F-152. Preserve F-169 and F-002 claims.",
+      "reviewed_head": "ccc3a3b7cf60b9411c87ff9779167bf29127f2a0",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Grok",
+        "provider": "Cursor",
+        "model_version": "grok-4.7",
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "F-152 independent review claim",
+        "evidence_source": "fresh origin/main c7a888a4b04c7c7903772d3da8016e4a77c6db53; owner-approved model retry after usage-limit error",
+        "uncertainty": "Actual Cursor model slug for this retry may differ from the worker label; usage not exposed."
+      }
+    },
+    {
+      "date": "2026-12-27T05:45:04Z",
+      "reason": "Independent review approves report-only candidate ccc3a3b7cf60b9411c87ff9779167bf29127f2a0. Cleared live claim. Report not merged. F-152 not complete.",
+      "reviewed_head": "ccc3a3b7cf60b9411c87ff9779167bf29127f2a0",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent independent verification on owner laptop",
+        "harness_version": null,
+        "model": "grok-4.7",
+        "provider": "Cursor",
+        "model_version": "grok-4.7-high",
+        "routing": "cursor-native-laptop; owner-approved retry after Factory worker usage-limit error",
+        "effort": null,
+        "contribution": "independent F-152 owner-laptop Docker behavioral-oracle report review",
+        "evidence_source": "pinned candidate ccc3a3b7, independent docker info and cached image inspect, fixture regeneration, verifyChecks oracle reproduction, pilot self-test, node --test, claude-subscription --check",
+        "uncertainty": "Exact Cursor model slug and token usage for this retry turn were not exposed; Claude report inspection skipped to avoid subscription usage after prior limit error."
+      }
+    },
+    {
+      "date": "2026-12-27T05:47:30Z",
+      "reason": "Complete F-152 reviewed report-only candidate ccc3a3b7cf60b9411c87ff9779167bf29127f2a0 without merging docs/agent-evidence/F-152.md. Evidence pinned on branch claude/f-152-docker-pilot-8ed0. Usage, cost, and quota remain null. Preserve F-158 submitted evidence and other worker records.",
+      "reviewed_head": "ccc3a3b7cf60b9411c87ff9779167bf29127f2a0",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-cursor-bc1e9a7534",
+        "session_id": "bc-1e9a7534-1c09-5696-96f7-3056d502c8cc",
+        "harness": "Cursor Cloud Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": "composer-2.5",
+        "routing": "cursor-cloud",
+        "effort": null,
+        "contribution": "coordinator acceptance: complete F-152 report-only without merge; release F-151 submitted to review_ready",
+        "evidence_source": "evaluation on parent ead35141482616fb35edabdc282746996e5ed06a in c-complete-f152-release-f151.md; published queue-only on origin/main 87fe8b44337cbdaa8aaf7b3b78e514beaee754e6 by R-laptop on owner laptop",
+        "uncertainty": "published F-151/F-152 worker provenance lists Grok versus owner-requested composer-2.5 retry; discrepancy recorded, not a scope blocker. C usage null."
+      }
+    }
+  ]
+}

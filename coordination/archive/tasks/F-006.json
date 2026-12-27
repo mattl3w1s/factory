@@ -1,0 +1,539 @@
+{
+  "id": "F-006",
+  "priority": 5,
+  "title": "Register laptop age recipient and design/test encrypted secret transport",
+  "kind": "report",
+  "status": "complete",
+  "depends_on": [],
+  "allowed_paths": [
+    "docs/agent-evidence/F-006.md",
+    "coordination/secrets/recipients/"
+  ],
+  "acceptance": [
+    "Use coordination/secrets/bootstrap.mjs on owner laptop after verifying official age installation; generate or reuse dedicated private identity outside repo and validate permissions. Never print or commit identity. Report age version and blocker if unavailable.",
+    "Publish only public recipient metadata with opaque device ID and SHA256 fingerprint in a candidate branch; mark pending owner one-time fingerprint verification. No real secrets and no key substitution.",
+    "Exercise synthetic age encrypt/decrypt, wrong key and tampered ciphertext failures, owner recipient trust design and scoped injection checks; no credentials or plaintext in logs or Git. Record actual observed evidence and limitations.",
+    "Propose minimal deterministic tooling for non-echo encryption and controlled scoped local consumption with explicit private envelope repository. Preserve public repo confidentiality, no paid provisioning."
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "submitted_at": "2026-12-24T21:42:42Z",
+      "worker_id": "I-cursor-bc4abf3507",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-cursor-bc4abf3507",
+        "claimed_at": "2026-12-24T21:41:05.000Z",
+        "heartbeat_at": "2026-12-24T21:41:19Z",
+        "base_sha": "33f627ca6f70c061d27e119108fba2d09e3382d3"
+      },
+      "candidate": {
+        "branch": "cursor/f-006-age-recipient-80b7",
+        "base_sha": "33f627ca6f70c061d27e119108fba2d09e3382d3",
+        "head_sha": "8b1698dcf598b22bcb73f6988b487efbf1e2c91f",
+        "changed_paths": [
+          "docs/agent-evidence/F-006.md"
+        ]
+      },
+      "summary": "Cloud I worker verified official age v1.4.0, exercised bootstrap.mjs and synthetic encrypt/decrypt/wrong-key/tamper/stdin-injection checks, and documented F-007 tooling. Owner laptop recipient was not registered or published.",
+      "commands": [
+        {
+          "command": "sha256sum age-v1.4.0-linux-amd64.tar.gz",
+          "expected": "63d2f666efd5456eff86c956449ecb322f2b6eb6c5a5af4714ebb318650867cd",
+          "observed": "match"
+        },
+        {
+          "command": "age --version",
+          "expected": "v1.4.0",
+          "observed": "v1.4.0"
+        },
+        {
+          "command": "node coordination/secrets/bootstrap.mjs cloudprobe01",
+          "expected": "pending public JSON, identity 0600, dir 0700",
+          "observed": "exit 0; reuse preserved fingerprint; insecure 0644 rejected"
+        },
+        {
+          "command": "synthetic age encrypt/decrypt, wrong key, tamper, stdin child hash",
+          "expected": "roundtrip match; failures fail closed",
+          "observed": "match; wrong key exit 1; tamper exit 1"
+        },
+        {
+          "command": "node --test",
+          "expected": "baseline pass on Node 24.11.0",
+          "observed": "25 pass, 0 fail"
+        },
+        {
+          "command": "node src/cli.mjs demo --data <private-temp>",
+          "expected": "verified mock demo",
+          "observed": "status verified; usage {}"
+        }
+      ],
+      "missing_evidence": [
+        "Owner laptop age bootstrap and recipient publication were not run; this host is a Cursor cloud VM.",
+        "mise run doctor not run; mise and Pi unavailable.",
+        "F-007 encrypt/inject CLIs, unverified/revoked recipient checks and private envelope replay checks not implemented.",
+        "No live subscription usage telemetry."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Cursor cloud agent usage counters were not exposed to this worker. Unknown is recorded as null, not zero."
+      },
+      "elapsed_ms": 97000,
+      "provenance": {
+        "role": "I",
+        "worker_id": "I-cursor-bc4abf3507",
+        "session_id": "bc-4abf3507-9c8d-5662-91e4-cec3ad8580b7",
+        "harness": "Cursor Cloud Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-cloud",
+        "effort": null,
+        "contribution": "F-006 evidence report and synthetic local checks",
+        "evidence_source": "local commands and pinned repository base",
+        "uncertainty": "exact model variant, effort and token usage not exposed; host is not the owner laptop"
+      },
+      "limitations": [
+        "Do not verify or encrypt to the unpublished cloud probe identity.",
+        "Laptop recipient registration remains outstanding.",
+        "No real secrets handled."
+      ]
+    },
+    {
+      "attempt": 2,
+      "submitted_at": "2026-12-24T22:07:34Z",
+      "worker_id": "I-laptop-bc7e138b3e",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "claimed_at": "2026-12-24T22:06:46Z",
+        "heartbeat_at": "2026-12-24T22:07:34Z",
+        "base_sha": "44dd99d99c3a799c996b9bfcc76c27dd5bc3ba7f"
+      },
+      "candidate": {
+        "branch": "cursor/f-006-laptop-recipient-8ed0",
+        "base_sha": "44dd99d99c3a799c996b9bfcc76c27dd5bc3ba7f",
+        "head_sha": "9dc725047ee7a1b0e055b2561469a4c4bcf3c4f2",
+        "changed_paths": [
+          "docs/agent-evidence/F-006.md",
+          "coordination/secrets/recipients/laptop7c3e91b0.json"
+        ]
+      },
+      "summary": "Installed official age v1.4.0 on the owner laptop after digest verification, bootstrapped opaque recipient laptop7c3e91b0, and published pending public metadata. Fingerprint 122cc424460a469c014083e2306bbc2b334f2db8c18abc7b717e61410e2eafaf. Identity was not printed or committed. Status remains pending owner verification.",
+      "commands": [
+        {
+          "command": "GitHub API FiloSottile/age latest release + shasum -a 256 age-v1.4.0-darwin-arm64.tar.gz",
+          "expected": "official v1.4.0 darwin-arm64 digest match",
+          "observed": "v1.4.0; sha256:4df1e454ac5385da12332df159e74c1c834cd59aac80dc084d0dcac3a9ce4876 match"
+        },
+        {
+          "command": "age --version && age-keygen --version",
+          "expected": "v1.4.0",
+          "observed": "v1.4.0"
+        },
+        {
+          "command": "node coordination/secrets/bootstrap.mjs laptop7c3e91b0",
+          "expected": "pending public JSON; identity 0600; dir 0700; reuse",
+          "observed": "exit 0; pending_verification; fingerprint matched; reuse preserved recipient; identity not printed"
+        },
+        {
+          "command": "synthetic encrypt/decrypt to published laptop recipient, wrong key, tamper",
+          "expected": "roundtrip match; failures fail closed",
+          "observed": "SHA-256 match; wrong key exit 1; tamper exit 1"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline pass",
+          "observed": "25 pass, 0 fail"
+        }
+      ],
+      "missing_evidence": [
+        "Owner one-time fingerprint verification not performed.",
+        "Recipient remains pending_verification and is not trusted for encryption.",
+        "F-007 transport CLIs and private envelope repository not implemented.",
+        "No real secrets handled."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Cursor worker counters were not exposed. Registration used deterministic local commands. Unknown is null, not zero."
+      },
+      "elapsed_ms": 48841,
+      "provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "F-006 laptop age registration and public pending recipient publication",
+        "evidence_source": "owner laptop commands and pinned claim base",
+        "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+      },
+      "limitations": [
+        "Do not encrypt to laptop7c3e91b0 until owner verifies the fingerprint independently.",
+        "Cloud probe identity remains unpublished and untrusted.",
+        "No private identity material is in Git."
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "reviewed_at": "2026-12-24T21:58:30Z",
+      "worker_id": "R-laptop-d1a93f6a",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "claimed_at": "2026-12-24T21:57:07Z",
+        "heartbeat_at": "2026-12-24T21:57:26Z",
+        "base_sha": "c93dc39155a3f47e3435ea9f64368920a9f17ce8"
+      },
+      "verdict": "approve",
+      "candidate": {
+        "branch": "cursor/f-006-age-recipient-80b7",
+        "base_sha": "33f627ca6f70c061d27e119108fba2d09e3382d3",
+        "head_sha": "8b1698dcf598b22bcb73f6988b487efbf1e2c91f",
+        "changed_paths": [
+          "docs/agent-evidence/F-006.md"
+        ]
+      },
+      "summary": "Independent review approves the F-006 report as honest partial evidence. Diff is limited to the allowed report path. Laptop recipient registration remains outstanding and is not authorized by this verdict. Cloud probe identity must not be trusted.",
+      "findings": [
+        {
+          "severity": "limitation",
+          "material": false,
+          "detail": "Acceptance items requiring owner-laptop bootstrap and public recipient publication were not completed. The report states this limitation and does not publish a recipient. Remaining laptop registration is follow-up work, not a defect in the submitted partial evidence."
+        },
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Independent laptop checks reproduced official age v1.4.0 provenance for darwin-arm64, bootstrap public-only output/reuse/permission rejection using a throwaway home, and synthetic encrypt/decrypt, wrong-key and tamper fail-closed behavior. Owner laptop still has no age on PATH and no Factory age identity directory."
+        },
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Candidate did not modify tests, coordination files, runtime, or recipient registry. Report contains no identity material. GitHub latest age release remains v1.4.0 published 2026-12-01T14:22:08Z; claimed linux-amd64 digest matches the official asset digest."
+        }
+      ],
+      "commands": [
+        {
+          "command": "git diff --name-status 33f627c..8b1698d",
+          "expected": "only docs/agent-evidence/F-006.md",
+          "observed": "A docs/agent-evidence/F-006.md"
+        },
+        {
+          "command": "mise exec -- node --test (pinned base)",
+          "expected": "baseline pass",
+          "observed": "25 pass, 0 fail; Node v24.11.0"
+        },
+        {
+          "command": "mise exec -- node --test (candidate 8b1698d)",
+          "expected": "baseline pass; tests unmodified",
+          "observed": "25 pass, 0 fail; Node v24.11.0"
+        },
+        {
+          "command": "mise exec -- node src/cli.mjs demo --data <private-temp>",
+          "expected": "verified mock demo",
+          "observed": "status verified; usage {}"
+        },
+        {
+          "command": "mise exec -- node src/cli.mjs doctor",
+          "expected": "record CLI availability",
+          "observed": "pi 1.8.0; docker present; ctags unavailable; cursor unavailable; native trust disabled"
+        },
+        {
+          "command": "GitHub API FiloSottile/age latest release",
+          "expected": "official v1.4.0 asset digests",
+          "observed": "v1.4.0; linux-amd64 sha256:63d2f666efd5456eff86c956449ecb322f2b6eb6c5a5af4714ebb318650867cd; darwin-arm64 sha256:4df1e454ac5385da12332df159e74c1c834cd59aac80dc084d0dcac3a9ce4876"
+        },
+        {
+          "command": "download official age-v1.4.0-darwin-arm64.tar.gz to private temp; shasum -a 256; age --version",
+          "expected": "digest match; v1.4.0",
+          "observed": "digest match; age and age-keygen v1.4.0"
+        },
+        {
+          "command": "HOME=<throwaway> node coordination/secrets/bootstrap.mjs reviewprobe01",
+          "expected": "pending public JSON; identity 0600; dir 0700; reuse; bad id exit 2; 0644 rejected",
+          "observed": "exit 0; status pending_verification; fingerprint matched; reuse preserved recipient; bad id exit 2; insecure mode exit 1; no identity printed"
+        },
+        {
+          "command": "synthetic age encrypt/decrypt, wrong key, tamper, stdin child hash",
+          "expected": "roundtrip match; failures fail closed",
+          "observed": "SHA-256 match; wrong key exit 1 no output file; tamper exit 1 no output file; child hash match; wrong-key stderr 130 bytes"
+        },
+        {
+          "command": "stat owner ~/.config/factory/age without reading identity",
+          "expected": "record laptop registration state",
+          "observed": "directory and identity absent; age not on PATH"
+        }
+      ],
+      "missing_evidence": [
+        "Original cloud VM command logs were not available; cloud-host observations were checked for consistency and independently re-run on the owner laptop where applicable.",
+        "Linux-amd64 tarball was not re-downloaded on this Darwin host; the claimed digest was matched to the official GitHub asset digest.",
+        "Vendor integration tests and live subscription inference were not run.",
+        "Owner fingerprint verification was not performed and is not authorized by this review."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Cursor session usage counters were not exposed to this worker. Unknown is null, not zero."
+      },
+      "elapsed_ms": 83000,
+      "provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "independent F-006 report review and reproduced checks",
+        "evidence_source": "pinned candidate/base git objects plus independent laptop commands",
+        "uncertainty": "exact model variant, effort and token usage not exposed; Pi subscription auth unavailable; Claude extra-usage disablement not operator-confirmed so Claude backend was not invoked"
+      },
+      "limitations": [
+        "Approval covers the submitted partial report only.",
+        "Owner laptop recipient remains unregistered and unverified.",
+        "This review does not authorize encryption, recipient trust, or real secret delivery.",
+        "Throwaway review identities were kept outside Git and are not laptop recipients."
+      ]
+    },
+    {
+      "reviewed_at": "2026-12-24T22:42:19Z",
+      "worker_id": "R-laptop-d1a93f6a",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "claimed_at": "2026-12-24T22:41:45Z",
+        "heartbeat_at": "2026-12-24T22:42:19Z",
+        "base_sha": "df912886a532e8fb91aa26a149ec8d720398a0cb"
+      },
+      "verdict": "approve",
+      "candidate": {
+        "branch": "cursor/f-006-laptop-recipient-8ed0",
+        "base_sha": "44dd99d99c3a799c996b9bfcc76c27dd5bc3ba7f",
+        "head_sha": "9dc725047ee7a1b0e055b2561469a4c4bcf3c4f2",
+        "changed_paths": [
+          "docs/agent-evidence/F-006.md",
+          "coordination/secrets/recipients/laptop7c3e91b0.json"
+        ]
+      },
+      "summary": "Independent laptop review approves the F-006 registration evidence. Local identity-derived public recipient and canonical fingerprint match the pinned candidate. Synthetic proof of possession succeeded. Recipient identity is not approved or marked verified by this review; status remains pending_verification and encryption is not authorized.",
+      "findings": [
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "age-keygen -y on the local identity derived a public recipient that exactly matches the full candidate recipient. Canonical SHA-256 fingerprint 122cc424460a469c014083e2306bbc2b334f2db8c18abc7b717e61410e2eafaf matched. Identity was not read or printed."
+        },
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Identity directory mode 0700, identity file mode 0600, one hard link, owner match, no symlinks. Bootstrap reuse preserved the same recipient. Synthetic encrypt/decrypt matched; wrong key and tamper failed closed."
+        },
+        {
+          "severity": "limitation",
+          "material": false,
+          "detail": "This review does not approve recipient identity or publish verified registry metadata. Candidate status remains pending_verification. C may later publish verified public metadata after checking this evidence. No real secrets."
+        },
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Candidate paths are within allowed_paths. Candidate tree contains no AGE-SECRET-KEY. node --test 25/25 on pinned base and candidate."
+        }
+      ],
+      "commands": [
+        {
+          "command": "git diff --name-status 44dd99d..9dc7250",
+          "expected": "only allowed report and recipient paths",
+          "observed": "A docs/agent-evidence/F-006.md; A coordination/secrets/recipients/laptop7c3e91b0.json"
+        },
+        {
+          "command": "stat identity dir/file without reading identity",
+          "expected": "0700/0600, owner match, no symlink, nlink 1",
+          "observed": "matched"
+        },
+        {
+          "command": "age-keygen -y <local-identity> compared to candidate recipient",
+          "expected": "full recipient and fingerprint match",
+          "observed": "full match; fingerprint 122cc424460a469c014083e2306bbc2b334f2db8c18abc7b717e61410e2eafaf"
+        },
+        {
+          "command": "node coordination/secrets/bootstrap.mjs laptop7c3e91b0",
+          "expected": "reuse; pending_verification",
+          "observed": "reuse preserved recipient and fingerprint; status pending_verification"
+        },
+        {
+          "command": "synthetic encrypt to derived recipient, decrypt with local identity, wrong key, tamper",
+          "expected": "roundtrip match; failures fail closed",
+          "observed": "SHA-256 match; wrong key exit 1 no output; tamper exit 1 no output"
+        },
+        {
+          "command": "mise exec -- node --test (pinned base and candidate)",
+          "expected": "baseline pass",
+          "observed": "25 pass, 0 fail on both"
+        },
+        {
+          "command": "age --version && age-keygen --version",
+          "expected": "v1.4.0",
+          "observed": "v1.4.0"
+        }
+      ],
+      "missing_evidence": [
+        "Recipient registry was not marked verified; that publication is coordinator work after this evidence.",
+        "F-007 transport CLIs and private envelope repository remain unimplemented.",
+        "Official age tarball was not re-downloaded in this review; installed binaries reported v1.4.0."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Cursor session usage counters were not exposed. Registration review used deterministic local commands. Unknown is null, not zero."
+      },
+      "elapsed_ms": 34000,
+      "provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop; Claude plan-only preflight ready; no live inference",
+        "effort": null,
+        "contribution": "independent F-006 laptop recipient review, fingerprint comparison and synthetic proof of possession",
+        "evidence_source": "pinned candidate plus local identity-derived public key and synthetic checks",
+        "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+      },
+      "limitations": [
+        "Recipient identity is not approved by this verdict.",
+        "Do not encrypt real secrets to this recipient until C publishes verified metadata and authorized scope exists.",
+        "Cloud probe identity remains unpublished and untrusted."
+      ],
+      "fingerprint_evidence": {
+        "device_id": "laptop7c3e91b0",
+        "sha256": "122cc424460a469c014083e2306bbc2b334f2db8c18abc7b717e61410e2eafaf",
+        "local_derive_match": true,
+        "possession_synthetic": true,
+        "registry_status_unchanged": "pending_verification",
+        "identity_approved": false
+      }
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-24",
+      "reason": "Repaired incomplete claim schema: first claim commit omitted worker_id, timestamps and base_sha because claim variables were not exported. Worker I-cursor-bc4abf3507 continues the same claim; implementation base remains 33f627ca6f70c061d27e119108fba2d09e3382d3."
+    },
+    {
+      "date": "2026-12-24T21:51:10.591Z",
+      "reason": "C inspected pinned compare and evidence report; release independent review of reported partial evidence. Synthetic age roundtrip, wrong key and tamper checks reported on cloud VM; no owner-laptop registration or verified recipient. Review exact report and limitations only, not authorization for real secret delivery.",
+      "reviewed_head": "8b1698dcf598b22bcb73f6988b487efbf1e2c91f",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "routing": "unknown",
+        "effort": "unknown",
+        "contribution": "scope and report inspection; no local tests rerun",
+        "evidence": "GitHub compare and fetched report",
+        "uncertainty": "exact variant and effort unknown"
+      }
+    },
+    {
+      "date": "2026-12-24T21:57:26Z",
+      "reason": "Repaired incomplete R claim schema: first review claim omitted claimed_at, heartbeat_at and base_sha because claim variables were not exported. Worker R-laptop-d1a93f6a continues the same claim; review claim base remains c93dc39155a3f47e3435ea9f64368920a9f17ce8."
+    },
+    {
+      "date": "2026-12-24T22:03:40.102Z",
+      "reason": "Independent R approved partial synthetic report and reproduced it on laptop throwaway identity. Return only remaining acceptance items for laptop-local registration: install verified official age on PATH, run bootstrap on intended laptop OS account, publish public-only pending recipient metadata via candidate branch, supplement prior report; no secret values, no private key, no trusting until independent owner fingerprint verification. Do not repeat expensive synthetic checks unless needed. Preserve prior review and criteria.",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "routing": "unknown",
+        "effort": "unknown",
+        "evidence": "GitHub pinned commits and independent worker review record",
+        "uncertainty": "exact model variant and effort unavailable; C did not rerun local tests"
+      }
+    },
+    {
+      "date": "2026-12-24T22:20:56.857Z",
+      "reason": "Owner explicitly delegates routine first-device recipient verification to independent laptop R, not manual confirmation. C inspected pinned candidate scope and independently recomputed public recipient SHA256, matches reported 122cc424460a469c014083e2306bbc2b334f2db8c18abc7b717e61410e2eafaf. R must derive actual local public key with age-keygen -y (never read/print private key), compare entire pinned public recipient and canonical fingerprint, check identity mode/owner, perform synthetic proof of possession, and record exact candidate head, trust scope and provenance. C may publish verified public metadata on main only after successful R evidence. No manual gate on routine match; escalate mismatch/new device/key replacement. Earlier pending-owner wording superseded for this initial identity by owner decision; no real secrets.",
+      "reviewed_head": "9dc725047ee7a1b0e055b2561469a4c4bcf3c4f2",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "evidence": "owner direction, GitHub pinned reports, local wrapper tests",
+        "uncertainty": "exact variant and effort unknown"
+      }
+    },
+    {
+      "date": "2026-12-24T22:47:19Z",
+      "reason": "Accept independently reviewed F-006 report evidence at 9dc725047ee7a1b0e055b2561469a4c4bcf3c4f2 as a report-only deliverable. Public recipient fingerprint 122cc424460a469c014083e2306bbc2b334f2db8c18abc7b717e61410e2eafaf matches SHA-256 of the pinned candidate recipient plus LF. Latest R verdict approves registration evidence only and records identity_approved false. Recipient laptop7c3e91b0 remains pending_verification and is not trusted. Registry metadata is unpublished on main. No promotion, encryption authorization, or real-secret handling.",
+      "reviewed_head": "9dc725047ee7a1b0e055b2561469a4c4bcf3c4f2",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-cursor-bc1e9a7534",
+        "session_id": "bc-1e9a7534-1c09-5696-96f7-3056d502c8cc",
+        "harness": "Cursor Cloud Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-cloud",
+        "effort": null,
+        "contribution": "queue-only coordinator transitions",
+        "evidence_source": "origin/main queue, GitHub pinned candidate compares, and recorded independent R review",
+        "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C did not rerun laptop tests or provider billing checks"
+      }
+    },
+    {
+      "date": "2026-12-24T22:58:11.597Z",
+      "reason": "C independently checked exact candidate scope, independently recomputed matching canonical recipient SHA-256 and examined R-laptop-d1a93f6a's full local identity-derived recipient match, modes/ownership and synthetic possession evidence at 2026-12-24T22:42:19Z. R explicitly left publication to C, as owner authorized. Verified public registry entry published on main; historical report-only verdict and evidence preserved. No real credential scope or encryption authorized by publication alone.",
+      "reviewed_head": "9dc725047ee7a1b0e055b2561469a4c4bcf3c4f2",
+      "registry_commit": "933f3cd7fd31591d9172c5b484d8a5a4632c5761",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub coordinator",
+        "effort": null,
+        "contribution": "owner policy update and public recipient verification",
+        "evidence_source": "owner direction, pinned F-006 candidate, independent laptop R review, independently recomputed SHA-256 and GitHub main",
+        "uncertainty": "exact model variant and effort unavailable; C did not rerun laptop tests or inspect private key"
+      }
+    }
+  ],
+  "requires_host": "owner_laptop"
+}

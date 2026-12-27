@@ -1,0 +1,541 @@
+{
+  "id": "F-142",
+  "title": "Correct stale F-126 deck observations after the F-133 graph promotion",
+  "kind": "code",
+  "priority": 5,
+  "depends_on": [
+    "F-133"
+  ],
+  "allowed_paths": [
+    "docs/context-relevance-deck.md"
+  ],
+  "acceptance": [
+    "Update docs/context-relevance-deck.md so the observed-results table and exact-path note match current origin/main. Current graph blob is 4eaa2348d9a9724ccaee19549124c5cb0005d2f5. Current graph@current summary: macro recall 0.667 over 10 cases, macro precision 0.785 over 9 defined cases, 7 irrelevant files, 21 files selected. Current exact-path graph@current selects src/ingest/parseManifest.mjs and src/ingest/schemaRules.mjs with recall 1 and precision 1. Keep the document research-only and not a promotion oracle. Do not claim token, quota, cost or solver-accuracy results. Leave pinned-revision numbers labeled as pinned.",
+    "Do not change docs/tools/context-relevance-deck.mjs, the frozen deck cases, src/graph.mjs, docs/context.md, tests or protected paths. Do not overlap claimed F-002 dashboard work. Do not reopen F-123 or F-124.",
+    "Reproduce the documented current numbers with node docs/tools/context-relevance-deck.mjs --summary and --case exact-path on current origin/main. Run the deck self-test and node --test as baseline observation. Independent review required. Do not promote from I."
+  ],
+  "status": "complete",
+  "claim": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "submitted_at": "2026-12-25T14:13:52Z",
+      "worker_id": "I-laptop-bc7e138b3e",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "claimed_at": "2026-12-25T14:12:47Z",
+        "heartbeat_at": "2026-12-25T14:13:52Z",
+        "base_sha": "0fec0863c8418d8805e8aaf22d7fdbfd04cff754"
+      },
+      "candidate": {
+        "branch": "claude/f-142-deck-observations-8ed0",
+        "base_sha": "0fec0863c8418d8805e8aaf22d7fdbfd04cff754",
+        "head_sha": "ce5432e8d98b8dc6dec049f440f042f8a181606a",
+        "changed_paths": [
+          "docs/context-relevance-deck.md"
+        ]
+      },
+      "summary": "Updated docs/context-relevance-deck.md observed results to current origin/main after F-133. Current graph blob 4eaa2348d9a9724ccaee19549124c5cb0005d2f5. graph@current macro recall 0.667 over 10 cases, macro precision 0.785 over 9 defined cases, 7 irrelevant files, 21 files selected. Exact-path graph@current selects src/ingest/parseManifest.mjs and src/ingest/schemaRules.mjs with recall 1 and precision 1. Pinned-revision numbers remain labeled as pinned. The document stays research-only and not a promotion oracle, and claims no token, quota, cost or solver-accuracy results.",
+      "commands": [
+        {
+          "command": "FACTORY_CLAUDE_PLAN_ONLY=1 mise exec -- node coordination/claude-subscription.mjs --check",
+          "expected": "ready, first-party",
+          "observed": "ready true; claude.ai; firstParty; pro; extra usage operator-confirmed disabled, not independently verified"
+        },
+        {
+          "command": "FACTORY_WORKER_BACKEND=claude FACTORY_CLAUDE_PLAN_ONLY=1 mise exec -- node coordination/claude-subscription.mjs -p ... F-142 docs plan",
+          "expected": "plan-only Sonnet recommends a docs/context-relevance-deck.md-only observed-results update",
+          "observed": "Claude recommended updating the current graph blob, graph@current row, and exact-path note while leaving pinned numbers labeled as pinned"
+        },
+        {
+          "command": "node docs/tools/context-relevance-deck.mjs --summary",
+          "expected": "documented current graph@current numbers",
+          "observed": "graph blob 4eaa2348; recall 0.667 over 10; precision 0.785 over 9; 7 irrelevant; 21 selected; 947 bytes"
+        },
+        {
+          "command": "node docs/tools/context-relevance-deck.mjs --case exact-path",
+          "expected": "graph@current recall 1 precision 1 for parseManifest.mjs and schemaRules.mjs",
+          "observed": "graph@current selected those two paths with recall 1 and precision 1; pinned graph still selected 12 files with 10 irrelevant"
+        },
+        {
+          "command": "node docs/tools/context-relevance-deck.mjs --self-test",
+          "expected": "pass",
+          "observed": "39 checks passed"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline pass",
+          "observed": "26 pass, 0 fail, 0 skipped"
+        },
+        {
+          "command": "git diff --check; git diff --name-only base head",
+          "expected": "clean; docs/context-relevance-deck.md only",
+          "observed": "clean; docs/context-relevance-deck.md only"
+        }
+      ],
+      "missing_evidence": [
+        "Independent R review and fresh integration not yet done.",
+        "Checks did not run in the Docker image from .factory/project.json.",
+        "No vendor integration tests run."
+      ],
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 2222,
+        "cache_read_tokens": 110944,
+        "cache_write_tokens": 24421,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Partial: Claude plan-only JSON usage from the pre-implementation planning turn (input 8, output 2222, cache_read_input_tokens 110944 recorded as cache_read_tokens, cache_creation_input_tokens 24421 recorded as cache_write_tokens). Later implementation turns were Cursor Agent and are not included. Cost and quota coverage not exposed; unknown is null. The wrapper JSON listed a list-price costUSD; that is not a subscription charge and is not recorded as reported_cost."
+      },
+      "elapsed_ms": 65000,
+      "elapsed_note": "Claim to queue submission.",
+      "retries": 0,
+      "interventions": 0,
+      "provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent, with Claude Code plan-only planning",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop; Claude plan-only first-party subscription",
+        "effort": null,
+        "contribution": "F-142 claim, documentation update, deterministic verification, submission",
+        "evidence_source": "pinned claim base 0fec0863c8418d8805e8aaf22d7fdbfd04cff754, pushed candidate ce5432e8d98b8dc6dec049f440f042f8a181606a, locally run commands, Claude plan-only JSON usage",
+        "uncertainty": "worker ID reused from earlier sessions as directed; extra usage disabled is operator-confirmed, not independently verified; Cursor implementation usage not exposed"
+      },
+      "limitations": [
+        "Documentation only; no deck or graph behavior change.",
+        "Does not promote from I."
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "reviewed_at": "2026-12-25T14:19:47Z",
+      "worker_id": "R-laptop-d1a93f6a",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "claimed_at": "2026-12-25T14:18:51Z",
+        "heartbeat_at": "2026-12-25T14:19:47Z",
+        "base_sha": "3a2c295ca9fcd550582e00ea869926f3b62cc396"
+      },
+      "verdict": "approve",
+      "candidate": {
+        "branch": "claude/f-142-deck-observations-8ed0",
+        "base_sha": "0fec0863c8418d8805e8aaf22d7fdbfd04cff754",
+        "head_sha": "ce5432e8d98b8dc6dec049f440f042f8a181606a",
+        "changed_paths": [
+          "docs/context-relevance-deck.md"
+        ]
+      },
+      "summary": "Independent review approves F-142. Candidate ce5432e parent is claim base 0fec086 and changes only docs/context-relevance-deck.md. Stale F-126 observations are corrected to current post-F-133 numbers: graph blob 4eaa2348, graph@current macro recall 0.667 over 10 cases, macro precision 0.785 over 9 defined cases, 7 irrelevant files, 21 files selected. Exact-path graph@current selects src/ingest/parseManifest.mjs and src/ingest/schemaRules.mjs with recall 1 and precision 1. Pinned-revision numbers remain labeled as pinned. The document stays research-only and not a promotion oracle, and does not claim token, quota, cost or solver-accuracy results. Documented deny-list paths were unchanged, and claim-limit wording still says graph at most 12 paths and focused at most 8 files from 3 seeds. Independent deck reproduction matched the documented numbers. Deck self-test 39/39. node --test 26/26. F-142 usage remains the partial snapshot; cost and quota remain null. Claude plan-only inspection recommended approve. Not promoted.",
+      "findings": [
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Diff versus claim base 0fec0863c8418d8805e8aaf22d7fdbfd04cff754 changes only docs/context-relevance-deck.md. Current main deck blob still matches baseline e6675e8. Deck tool blob remains 82cf42d. Graph blob remains 4eaa234. Frozen cases, src/graph.mjs, tests, and protected paths are unchanged. Candidate docs/context.md is the pre-F-141 blob because the claim base predates F-141 promotion; the candidate did not edit that path. F-142 attempt usage remains the recorded partial snapshot; reported_cost and subscription_coverage remain null."
+        },
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Independent current-main deck --summary and --case exact-path reproduced the documented graph@current and exact-path numbers. Pinned rows still match. focused@current row remains accurate. Caps remain graphMaxPaths 12, focusedMaxFiles 8, focusedMaxSeeds 3. The outside exact-path irrelevant-file note is consistent with the reproduced totals."
+        },
+        {
+          "severity": "limitation",
+          "material": false,
+          "detail": "Claude could not run the deck tool or node --test. F-141 remains promoted pending C confirmation. F-137 report was not merged. Not promoted."
+        }
+      ],
+      "commands": [
+        {
+          "command": "git diff --name-status 0fec086..ce5432e",
+          "expected": "only docs/context-relevance-deck.md",
+          "observed": "M docs/context-relevance-deck.md"
+        },
+        {
+          "command": "node docs/tools/context-relevance-deck.mjs --summary",
+          "expected": "current graph blob 4eaa2348; graph@current 0.667 / 0.785 over 9 / 7 irrelevant / 21 selected",
+          "observed": "matched; graph_matches_head true"
+        },
+        {
+          "command": "node docs/tools/context-relevance-deck.mjs --case exact-path",
+          "expected": "graph@current selects parseManifest.mjs and schemaRules.mjs with recall 1 and precision 1",
+          "observed": "matched; pinned graph still fills 12 slots with 10 irrelevant files"
+        },
+        {
+          "command": "independent docs and deck fixture",
+          "expected": "stale F-126 observations corrected; deny-list and claim-limit wording kept",
+          "observed": "27/27 checks passed"
+        },
+        {
+          "command": "node docs/tools/context-relevance-deck.mjs --self-test",
+          "expected": "preserved self-test pass",
+          "observed": "39 checks passed"
+        },
+        {
+          "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-142 inspection",
+          "expected": "Claude reviews local candidate without git network",
+          "observed": "Claude recommended approve after reading candidate docs/context-relevance-deck.md; deck commands were not run by Claude"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline pass",
+          "observed": "26 pass, 0 fail on candidate and current main"
+        }
+      ],
+      "missing_evidence": [
+        "Claude could not run the deck tool or node --test.",
+        "Quota not measured.",
+        "F-142 attempt usage is a partial snapshot and is not a complete session total."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Claude plan-only inspection used first-party claude.ai. Token usage, cost, and quota coverage were not exposed. F-142 attempt usage remains the recorded partial snapshot; cost and quota remain null. Unknown is null, not zero."
+      },
+      "elapsed_ms": null,
+      "provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+        "harness_version": null,
+        "model": "sonnet",
+        "provider": "claude.ai",
+        "model_version": null,
+        "routing": "official Claude Code first-party subscription, plan-only",
+        "effort": null,
+        "contribution": "independent F-142 deck observation correction review",
+        "evidence_source": "pinned candidate ce5432e, claim base 0fec086, independent deck reproduction, Claude local inspection, and node --test",
+        "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+      },
+      "limitations": [
+        "Documentation candidate; not promoted.",
+        "Does not merge the F-137 report.",
+        "Does not overlap claimed F-002 web work."
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-25T13:56:47Z",
+      "reason": "Refill ready I work: update stale F-126 deck observations in docs/context-relevance-deck.md. Depends on complete F-133. Leave F-062, F-123, and F-124 blocked. Do not claim in this step.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at 997fa81f4966779d684bdbd8f8be7f1874f330e6, coordinator note c-complete-f139-refill-docs.md; did not reuse cloud commit 76faf35c15c5e61ee4e8a4b7943d4dfba2c6a27e",
+        "uncertainty": "exact coordinator queue blob 1a76071bf73e5078bed958a8e19e1d21fcf48381 was unavailable; reconstruction follows the coordinator records"
+      }
+    },
+    {
+      "date": "2026-12-25T14:00:04Z",
+      "reason": "Correct drifted F-142 title and acceptance to the intended refill while the task remains ready and unclaimed. Published title was 'Update stale F-126 deck observations in docs/context-relevance-deck.md'. Paths, priority, and dependencies already matched. No claim, implementation, review, or promotion.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at 948ed931aa62fb976230f856dc0e0e412faddc47, coordinator handoff c-f140-f142-exact-records.md; did not reuse cloud commit ccc010300c91a71eac966c2f4ca0891b295ddb47",
+        "uncertainty": "exact coordinator queue blob a8ffe8b870e3396f1ad375acde3685306b747515 was unavailable; titles and acceptance copied from the handoff file"
+      }
+    },
+    {
+      "date": "2026-12-25T14:12:47Z",
+      "reason": "Claim F-142 to correct stale F-126 deck observations in docs/context-relevance-deck.md. Leave F-141 review_ready. Do not steal F-002. Do not review or promote.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "F-142 claim only; no implementation, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at 0fec0863c8418d8805e8aaf22d7fdbfd04cff754",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T14:13:52Z",
+      "reason": "Submit F-142 candidate ce5432e8d98b8dc6dec049f440f042f8a181606a correcting stale deck observations in docs/context-relevance-deck.md. Clear the live F-142 claim. Leave F-141 in its fetched reviewing state. Do not steal F-002. Do not review or promote.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "F-142 submit and claim clear",
+        "evidence_source": "fresh origin/main at submit parent, candidate ce5432e8d98b8dc6dec049f440f042f8a181606a",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T14:16:21Z",
+      "reason": "Release F-142 to review_ready for candidate ce5432e8d98b8dc6dec049f440f042f8a181606a. Diff limited to docs/context-relevance-deck.md. Attempt usage remains the partial snapshot; cost and quota remain null. Leave F-141 promotion_ready. Do not review or promote. Do not merge the F-137 report.",
+      "reviewed_head": "ce5432e8d98b8dc6dec049f440f042f8a181606a",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at 6cc509d5c185819e235ac5dc3ac2bef8392a73ec, coordinator note c-authorize-f141-release-f142.md; did not reuse cloud commit 06cabade3a7dfe92dbbff3e15e891d36b01c084e",
+        "uncertainty": "exact coordinator queue blob f26a86b7752177066c0f8b384550b979d6422d72 was unavailable; reconstruction follows the coordinator records and copies titles and acceptance exactly"
+      }
+    },
+    {
+      "date": "2026-12-25T14:18:51Z",
+      "reason": "Claim F-142 for independent review of candidate ce5432e8d98b8dc6dec049f440f042f8a181606a. Inspect docs/context-relevance-deck.md only. Do not promote. Leave F-141 promoted. Leave F-140 complete. Do not steal F-002. Do not merge F-137.",
+      "reviewed_head": "ce5432e8d98b8dc6dec049f440f042f8a181606a",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "F-142 independent review claim",
+        "evidence_source": "fresh origin/main 3a2c295ca9fcd550582e00ea869926f3b62cc396",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T14:19:47Z",
+      "reason": "Independent review approves F-142 candidate ce5432e8d98b8dc6dec049f440f042f8a181606a. Not promoted. Leave F-141 promoted. Leave F-140 complete. Do not steal F-002. Do not merge F-137.",
+      "reviewed_head": "ce5432e8d98b8dc6dec049f440f042f8a181606a",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "F-142 independent review handoff",
+        "evidence_source": "fresh origin/main 25d00b07f456b747be8945072f3e1c3e43a42f38",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T14:23:01Z",
+      "reason": "Authorize F-142 promotion_ready at ce5432e8d98b8dc6dec049f440f042f8a181606a after independent review approval. Diff limited to docs/context-relevance-deck.md. Attempt usage remains the partial snapshot; review usage, cost, and quota remain null. Leave F-141 complete. Leave F-140 complete. No refill. Do not promote.",
+      "reviewed_head": "ce5432e8d98b8dc6dec049f440f042f8a181606a",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at 960ca4fc9b6ca39a4ed201b85da530da3bfd9c14, coordinator note c-complete-f141-authorize-f142.md; did not reuse cloud commit 733dd3790c8ba762bb3f543c378dbf4597c3799b",
+        "uncertainty": "exact coordinator queue blob 9ee786ad2302644dea958c02c8896c12ec7cf1eb was unavailable; reconstruction follows the coordinator records and copies titles and acceptance exactly"
+      }
+    },
+    {
+      "date": "2026-12-25T14:24:00Z",
+      "reason": "Claim F-142 for promotion of reviewed candidate ce5432e8d98b8dc6dec049f440f042f8a181606a. Apply docs/context-relevance-deck.md only. Do not complete F-142. Leave F-140 and F-141 complete. Do not steal F-002. Do not merge F-137.",
+      "reviewed_head": "ce5432e8d98b8dc6dec049f440f042f8a181606a",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "F-142 promotion claim",
+        "evidence_source": "fresh origin/main 2a9c1b1b4e38c7e020fabd24f5f772b96197c499",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T14:24:59Z",
+      "reason": "Promote F-142 reviewed candidate ce5432e8d98b8dc6dec049f440f042f8a181606a as a1f5ffa862f8f6f6d8a27ca3d5ad66c421082c8e. C must confirm before complete. Leave F-140 and F-141 complete. Do not merge F-137. Do not steal F-002.",
+      "reviewed_head": "ce5432e8d98b8dc6dec049f440f042f8a181606a",
+      "integrated_sha": "a1f5ffa862f8f6f6d8a27ca3d5ad66c421082c8e",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "F-142 promotion record",
+        "evidence_source": "fresh origin/main a1f5ffa862f8f6f6d8a27ca3d5ad66c421082c8e",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T14:28:21Z",
+      "reason": "Complete F-142 after verified integration a1f5ffa862f8f6f6d8a27ca3d5ad66c421082c8e matching reviewed candidate ce5432e8d98b8dc6dec049f440f042f8a181606a. Current main docs/context-relevance-deck.md blob bd548a034e800acd643c50f899f21a0fbd88d596. Attempt usage remains the partial snapshot; review and promotion usage, cost, and quota remain null. Add ready F-143, F-144, and F-145. Leave F-140 and F-141 complete. Do not merge the F-137 report. No further promotion.",
+      "reviewed_head": "ce5432e8d98b8dc6dec049f440f042f8a181606a",
+      "integrated_sha": "a1f5ffa862f8f6f6d8a27ca3d5ad66c421082c8e",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at 42383fbd49f3a049a4888a1d99e7d7012d31b297, coordinator note c-complete-f142-refill-docs.md; did not reuse cloud commit f15abdc10d133beccd5448130b04ec7a94a856aa or previous unpublished commit 733dd3790c8ba762bb3f543c378dbf4597c3799b",
+        "uncertainty": "exact coordinator queue blob 5d6e716179004c00bc28b909eebe36ac6e2a4225 was unavailable; titles and acceptance copied exactly from the full intended records"
+      }
+    }
+  ],
+  "promotion": {
+    "promoted_at": "2026-12-25T14:24:59Z",
+    "worker_id": "R-laptop-d1a93f6a",
+    "role": "R",
+    "claim": {
+      "role": "R",
+      "worker_id": "R-laptop-d1a93f6a",
+      "claimed_at": "2026-12-25T14:24:00Z",
+      "heartbeat_at": "2026-12-25T14:24:59Z",
+      "base_sha": "2a9c1b1b4e38c7e020fabd24f5f772b96197c499"
+    },
+    "reviewed_head": "ce5432e8d98b8dc6dec049f440f042f8a181606a",
+    "reviewed_base": "0fec0863c8418d8805e8aaf22d7fdbfd04cff754",
+    "integration_base": "5776609b90dfd2a5b167bcb99ed39fff8fc7d13f",
+    "integrated_sha": "a1f5ffa862f8f6f6d8a27ca3d5ad66c421082c8e",
+    "paths": [
+      "docs/context-relevance-deck.md"
+    ],
+    "commands": [
+      {
+        "command": "apply reviewed F-142 docs/context-relevance-deck.md from ce5432e onto fresh main 5776609",
+        "expected": "only docs/context-relevance-deck.md; reviewed blob identical",
+        "observed": "a1f5ffa; deck.md only; blob bd548a0; current main parent blob matched candidate parent e6675e8"
+      },
+      {
+        "command": "node docs/tools/context-relevance-deck.mjs --summary",
+        "expected": "current graph blob 4eaa2348; graph@current 0.667 / 0.785 over 9 / 7 irrelevant / 21 selected",
+        "observed": "matched before and after push"
+      },
+      {
+        "command": "node docs/tools/context-relevance-deck.mjs --case exact-path",
+        "expected": "graph@current selects parseManifest.mjs and schemaRules.mjs with recall 1 and precision 1",
+        "observed": "matched before and after push"
+      },
+      {
+        "command": "independent F-142 promotion fixture against pre-integration docs and integrated docs",
+        "expected": "stale F-126 observations corrected; deny-list paths unchanged; claim-limit wording kept",
+        "observed": "27/27 before push and after push; graph cap 12 and focused 8 files from 3 seeds remain"
+      },
+      {
+        "command": "node docs/tools/context-relevance-deck.mjs --self-test",
+        "expected": "preserved self-test pass",
+        "observed": "39 checks passed"
+      },
+      {
+        "command": "mise exec -- node --test",
+        "expected": "baseline",
+        "observed": "26 pass, 0 fail before and after push"
+      },
+      {
+        "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... F-142 integration inspection",
+        "expected": "Claude inspects integration without git network",
+        "observed": "Claude matched the current numbers and claim-limit wording; it asked for deny-list wording that the published acceptance does not require in the deck document. Independent path checks showed deny-list files unchanged. Node commands were not run by Claude."
+      },
+      {
+        "command": "git push origin HEAD:main (non-force)",
+        "expected": "fast-forward",
+        "observed": "5776609..a1f5ffa"
+      }
+    ],
+    "usage": {
+      "input_tokens": null,
+      "output_tokens": null,
+      "cache_read_tokens": null,
+      "cache_write_tokens": null,
+      "reported_cost": null,
+      "subscription_coverage": null,
+      "explanation": "Claude plan-only inspection used first-party claude.ai. Token usage, cost, and quota coverage were not exposed. F-142 attempt usage remains the recorded partial snapshot; cost and quota remain null. Unknown is null, not zero."
+    },
+    "elapsed_ms": null,
+    "provenance": {
+      "role": "R",
+      "worker_id": "R-laptop-d1a93f6a",
+      "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+      "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+      "harness_version": null,
+      "model": "sonnet",
+      "provider": "claude.ai",
+      "model_version": null,
+      "routing": "official Claude Code first-party subscription, plan-only",
+      "effort": null,
+      "contribution": "independent F-142 deck observation correction promotion",
+      "evidence_source": "pinned candidate ce5432e, integration a1f5ffa, independent deck reproduction, Claude local inspection, and node --test",
+      "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+    },
+    "limitations": [
+      "Documentation candidate; C must confirm before complete.",
+      "Does not merge the F-137 report.",
+      "Does not overlap claimed F-002 web work."
+    ]
+  }
+}

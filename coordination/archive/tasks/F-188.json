@@ -1,0 +1,387 @@
+{
+  "id": "F-188",
+  "title": "Audit exact promotion review pins and independent R worker metadata",
+  "kind": "code",
+  "priority": 5,
+  "depends_on": [
+    "F-168",
+    "F-183"
+  ],
+  "allowed_paths": [
+    "docs/tools/queue-audit.mjs"
+  ],
+  "acceptance": [
+    "For ordinary code promoted/complete, current audit checks integrated_sha but omits exact promotion reviewed_head comparison to latest approved R review, R role and promoter worker distinct from implementation. Add fixed sanitized metadata diagnostics for missing/malformed reviewed_head, mismatched reviewed head (only when valid comparable review SHA), absent/invalid/non-R promotion role/worker and implementation/promoter identity collision. Do not require promoter == reviewer, prove actual host/termination or authorize any action. Existing integrated SHA diagnostics, nonterminal/report behavior, opt-in route audit, default fields and null decisions preserved. No raw labels, protected changes or queue edits.",
+    "Independent positive and malformed/mismatch/role/worker negative fixtures, current pinned actual queue comparator (115 complete code at 82aef32 all matching reviewed_head, R role and distinct worker), baseline node --test and all existing audit self-tests; document exact code names in result for downstream docs. Scope only audit script."
+  ],
+  "status": "complete",
+  "claim": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "submitted_at": "2026-12-27T13:41:48.463Z",
+      "worker_id": "I-cloud-f188-1798378757755",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-cloud-f188-1798378757755",
+        "claimed_at": "2026-12-27T13:39:19.723Z",
+        "heartbeat_at": "2026-12-27T13:41:48.463Z",
+        "base_sha": "b2d0a99279a3901f426fd07e3b7e4bcff3b85ac9"
+      },
+      "candidate": {
+        "branch": "cloud/f188-promotion-audit-1798378757755",
+        "base_sha": "b2d0a99279a3901f426fd07e3b7e4bcff3b85ac9",
+        "head_sha": "1c05b4987be4826447ded1bdc5c374c3fbb0a6c2",
+        "changed_paths": [
+          "docs/tools/queue-audit.mjs"
+        ]
+      },
+      "summary": "Completed/promoted ordinary code audit now checks exact promotion reviewed_head against valid latest approved R review, role R and valid promoter worker, distinct implementation/promoter identity. Fixed error codes missing_promotion_reviewed_head, promotion_reviewed_head_mismatch, invalid_promotion_worker, nonindependent_promotion. Does not require same reviewer/promoter or actual host/authority proof. Existing diagnostics and opt-in route audit preserved.",
+      "commands": [
+        {
+          "command": "TLS clone exact base and fetch published candidate; git rev-parse HEAD HEAD^ HEAD^{tree} HEAD:docs/tools/queue-audit.mjs; git diff --name-status/check HEAD^ HEAD; git status --porcelain",
+          "expected": "Exact one ordinary audit path, clean tree and original queue untouched",
+          "observed": "Exact published 1c05b4987be4826447ded1bdc5c374c3fbb0a6c2; parent b2d0a99279a3901f426fd07e3b7e4bcff3b85ac9; tree 45fd4e545d1c812278017c7a7adb987aace98897; sole blob acf0084d306210dfde06e199d256245542969873, only M docs/tools/queue-audit.mjs, clean diff/worktree. System CA attempt rejected; configured CA succeeded without disabling TLS."
+        },
+        {
+          "command": "sha256sum cached Node/age archives; node --version; age --version; age-keygen --version; node --test and node docs/tools/queue-audit.mjs --self-test on exact base and fetched candidate",
+          "expected": "All original oracle/audit tests preserved; added synthetic case coverage",
+          "observed": "Node 24.11.0 and age/keygen 1.4.0, archive hashes 46da9a098973ab7ba4fca76945581ecb2eaf468de347173897044382f10e0a0a and 63d2f666efd5456eff86c956449ecb322f2b6eb6c5a5af4714ebb318650867cd. Both base and remote candidate 26/26 pass, no failures/skips/cancel; all 92 original audit checks (23+63+6), new 18 metadata checks pass."
+        },
+        {
+          "command": "Ephemeral independent Node assertion fixture comparing base and exact remote candidate auditQueue outputs; pinned actual queue default/opt-in with/without as-of",
+          "expected": "New fixed diagnostics only on qualifying metadata defects; prior diagnostics, null authorities and pinned output unchanged",
+          "observed": "23 cases pass (11 new adverse cases; base detects 0 via new diagnostics), positives include different reviewer/promoter and same reviewer-promoter, invalid/missing pins, latest review mismatch, missing comparator, role/worker, identity collision, nonterminal/report exclusions, no raw invalid label; previous diagnostics exact per fixture. All 4 actual pinned output modes deep equal on 190 tasks, 115 complete code; no new diagnoses on current pinned records."
+        }
+      ],
+      "missing_evidence": [
+        "Fresh independent R required; no actual usage or quota counters; no native/owner-host evidence required."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Cloud counters unavailable; deterministic checks, no paid or native invocation."
+      },
+      "elapsed_ms": 148740,
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-cloud-f188-1798378757755",
+        "harness": "ChatGPT cloud agent",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub and verified TLS Linux cloud git checkout",
+        "effort": null,
+        "contribution": "Implement exact promotion reviewed head and independent R worker metadata audit",
+        "evidence_source": "Exact candidate 1c05b4987be4826447ded1bdc5c374c3fbb0a6c2, base b2d0a99279a3901f426fd07e3b7e4bcff3b85ac9, tree 45fd4e545d1c812278017c7a7adb987aace98897, sole blob acf0084d306210dfde06e199d256245542969873, pinned queue 6cec9a23220a93f3f82858f1a5ee187ae93194f9; deterministic independent fixture and baseline.",
+        "uncertainty": "Actual cloud quota counters and owner-host execution unknown; no native/paid work."
+      },
+      "limitations": [
+        "Audit checks metadata consistency only, not actual execution/verification or authorization.",
+        "No promotion by I."
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "reviewed_at": "2026-12-27T13:44:26.160Z",
+      "worker_id": "R-cloud-f188-1798378966447",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-cloud-f188-1798378966447",
+        "claimed_at": "2026-12-27T13:42:48.286Z",
+        "heartbeat_at": "2026-12-27T13:44:26.160Z",
+        "base_sha": "971dd84e1d76abeaf9043cc6c267065dcf3bb911"
+      },
+      "verdict": "approve",
+      "candidate": {
+        "branch": "cloud/f188-promotion-audit-1798378757755",
+        "base_sha": "b2d0a99279a3901f426fd07e3b7e4bcff3b85ac9",
+        "head_sha": "1c05b4987be4826447ded1bdc5c374c3fbb0a6c2",
+        "changed_paths": [
+          "docs/tools/queue-audit.mjs"
+        ]
+      },
+      "summary": "Independent exact scoped audit patch follows acceptance; four fixed codes validate reviewed-head pin, R role/worker and latest implementation/promoter identity only for promoted/complete code, preserves prior diagnostics; all independently executed checks pass.",
+      "findings": [],
+      "commands": [
+        {
+          "command": "TLS clone, fetch exact candidate branch; git rev-parse HEAD HEAD^ HEAD^{tree} HEAD:docs/tools/queue-audit.mjs; git diff --name-status/check HEAD^ HEAD; inspect policy and candidate",
+          "expected": "Single ordinary audit file exact pin, clean checkout",
+          "observed": "Exact head 1c05b4987be4826447ded1bdc5c374c3fbb0a6c2, parent b2d0a99279a3901f426fd07e3b7e4bcff3b85ac9, tree 45fd4e545d1c812278017c7a7adb987aace98897; sole modified blob acf0084d306210dfde06e199d256245542969873, clean diff and worktree; no protected change. Code covers missing_promotion_reviewed_head, promotion_reviewed_head_mismatch, invalid_promotion_worker, nonindependent_promotion; compares only approved R valid latest review head."
+        },
+        {
+          "command": "sha256sum cached official archives; node --version; age --version; age-keygen --version; node --test and node docs/tools/queue-audit.mjs --self-test at clean exact base and candidate",
+          "expected": "Original baseline and prior audit tests preserved plus new tests",
+          "observed": "Node 24.11.0 and age/keygen 1.4.0; archive hashes 46da9a098973ab7ba4fca76945581ecb2eaf468de347173897044382f10e0a0a and 63d2f666efd5456eff86c956449ecb322f2b6eb6c5a5af4714ebb318650867cd. Both baseline and candidate 26/26 pass, 0 fail/skip/cancel; original 23+63+6 audit checks each; candidate adds 18."
+        },
+        {
+          "command": "Independent standalone Node fixture compares exact baseline vs candidate, including distinct/same reviewer-promoter, latest pin vs stale history, missing/malformed/uppercase pins, invalid/absent/overlong worker, non-R role, I/R same latest worker, no comparable review, malformed integrated SHA, nonterminal/report, sanitized labels/null decisions; pinned queue four modes",
+          "expected": "All positive/negative cases correct, original diagnostics retained, no raw labels/authority, actual pinned outputs unchanged",
+          "observed": "26 fixture cases pass; 13 newly diagnosed negative cases baseline lacks; all prior diagnostic outputs match after excluding the four new codes. Four actual pinned output modes (default/opt-in, with/without as-of) deep equal on 190 tasks, 115 completed code."
+        }
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Cloud actual counters unavailable; deterministic checks, no paid/native execution."
+      },
+      "elapsed_ms": 97874,
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-cloud-f188-1798378966447",
+        "harness": "ChatGPT cloud agent",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub and independent TLS cloud checkout",
+        "effort": null,
+        "contribution": "Independent exact F-188 candidate review and deterministic promotion metadata checks",
+        "evidence_source": "Exact fetched head 1c05b4987be4826447ded1bdc5c374c3fbb0a6c2 parent b2d0a99279a3901f426fd07e3b7e4bcff3b85ac9 tree 45fd4e545d1c812278017c7a7adb987aace98897 blob acf0084d306210dfde06e199d256245542969873, independent fresh base/candidate baseline, self-test and 26-case fixture; actual pinned 190-task queue",
+        "uncertainty": "Actual subscription usage and owner host unknown; no native or paid work, no actual host attestation."
+      },
+      "limitations": [
+        "Review only; C exact authorization and R fresh integration required.",
+        "Metadata diagnostics are not attestation, reassignment or promotion authority."
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27T13:38:32.087Z",
+      "reason": "Concrete scoped evidence gap; ready for independent ordinary work.",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub coordinator",
+        "effort": null,
+        "contribution": "Reconcile exact F-185 integration and reviewed F-186 diagnosis; stage bounded deterministic evidence improvements",
+        "evidence_source": "Pinned main 82aef32fe55356eacb408fc907e0838a72424456; F-185 integrated ancestor 51163b8fb4e31e2c2cbdb7f3239b8ba0d64e9315 matches candidate 2dd940891b07351de9719a5fed14cd6368fb96e3 blob 2335865b06e8ff9f94ce0f16e775b667017e6507; F-186 independently reviewed report 0c7c1196a2bc22d541e8cad21e54dc35a153e610 sole evidence blob e49e70e0d469d24a895a38166176e2cd4c866ae9. Current summary legacy completion reason parser and audit only integrated SHA; 115 completed code records at pin all have matching promotion reviewed head/R role/worker.",
+        "uncertainty": "C inspected remote diffs, ancestry, actual queue metadata and report; no C test execution; actual usage and host unknown."
+      }
+    },
+    {
+      "date": "2026-12-27T13:39:19.723Z",
+      "reason": "Cloud I claims scoped F-188 following F-187 separate dispatch.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-cloud-f188-1798378757755",
+        "harness": "ChatGPT cloud agent",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub and independent TLS cloud checkout",
+        "effort": null,
+        "contribution": "Claim exact promotion metadata audit implementation",
+        "evidence_source": "Pinned main b2d0a99279a3901f426fd07e3b7e4bcff3b85ac9, blob 6cec9a23220a93f3f82858f1a5ee187ae93194f9",
+        "uncertainty": "No tests run yet; actual quota unavailable."
+      }
+    },
+    {
+      "date": "2026-12-27T13:41:48.463Z",
+      "reason": "Cloud I submitted exact F-188 candidate after actual pinned baseline, synthetic and comparator checks; fresh independent R required.",
+      "reviewed_head": "1c05b4987be4826447ded1bdc5c374c3fbb0a6c2",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-cloud-f188-1798378757755",
+        "harness": "ChatGPT cloud agent",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub and verified TLS Linux cloud git checkout",
+        "effort": null,
+        "contribution": "Implement exact promotion reviewed head and independent R worker metadata audit",
+        "evidence_source": "Exact candidate 1c05b4987be4826447ded1bdc5c374c3fbb0a6c2, base b2d0a99279a3901f426fd07e3b7e4bcff3b85ac9, tree 45fd4e545d1c812278017c7a7adb987aace98897, sole blob acf0084d306210dfde06e199d256245542969873, pinned queue 6cec9a23220a93f3f82858f1a5ee187ae93194f9; deterministic independent fixture and baseline.",
+        "uncertainty": "Actual cloud quota counters and owner-host execution unknown; no native/paid work."
+      }
+    },
+    {
+      "date": "2026-12-27T13:42:16.424Z",
+      "reason": "C releases exact F-188 scoped audit candidate for independent R; inspected sole ordinary patch and I evidence.",
+      "reviewed_head": "1c05b4987be4826447ded1bdc5c374c3fbb0a6c2",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub coordinator",
+        "effort": null,
+        "contribution": "Reconcile submitted exact scope and evidence",
+        "evidence_source": "Pinned compare b2d0a99279a3901f426fd07e3b7e4bcff3b85ac9...1c05b4987be4826447ded1bdc5c374c3fbb0a6c2 sole docs/tools/queue-audit.mjs blob acf0084d306210dfde06e199d256245542969873; I 26/26, 92+18 checks, 23 fixtures, 4 pinned outputs equal",
+        "uncertainty": "C inspected actual diff and I report; fresh R executes independent tests; usage unknown."
+      }
+    },
+    {
+      "date": "2026-12-27T13:42:48.286Z",
+      "reason": "Independent cloud R claims exact F-188 review before checking.",
+      "reviewed_head": "1c05b4987be4826447ded1bdc5c374c3fbb0a6c2",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-cloud-f188-1798378966447",
+        "harness": "ChatGPT cloud agent",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub and independent TLS cloud checkout",
+        "effort": null,
+        "contribution": "Claim exact independent review",
+        "evidence_source": "Pinned main 971dd84e1d76abeaf9043cc6c267065dcf3bb911 queue blob 3875cad35841576dd3295b2fe04200da079b7511",
+        "uncertainty": "No checks performed yet; actual usage unknown."
+      }
+    },
+    {
+      "date": "2026-12-27T13:44:26.160Z",
+      "reason": "Fresh independent cloud R approves exact F-188 candidate after preserved baseline and independent adverse tests. Await C exact promotion authorization.",
+      "reviewed_head": "1c05b4987be4826447ded1bdc5c374c3fbb0a6c2",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-cloud-f188-1798378966447",
+        "harness": "ChatGPT cloud agent",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub and independent TLS cloud checkout",
+        "effort": null,
+        "contribution": "Independent exact F-188 candidate review and deterministic promotion metadata checks",
+        "evidence_source": "Exact fetched head 1c05b4987be4826447ded1bdc5c374c3fbb0a6c2 parent b2d0a99279a3901f426fd07e3b7e4bcff3b85ac9 tree 45fd4e545d1c812278017c7a7adb987aace98897 blob acf0084d306210dfde06e199d256245542969873, independent fresh base/candidate baseline, self-test and 26-case fixture; actual pinned 190-task queue",
+        "uncertainty": "Actual subscription usage and owner host unknown; no native or paid work, no actual host attestation."
+      }
+    },
+    {
+      "date": "2026-12-27T13:44:47.313Z",
+      "reason": "C authorizes exact F-188 independently approved ordinary promotion; R alone integrates after fresh preserved checks.",
+      "reviewed_head": "1c05b4987be4826447ded1bdc5c374c3fbb0a6c2",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub coordinator",
+        "effort": null,
+        "contribution": "Reconcile exact R approval and authorize ordinary promotion",
+        "evidence_source": "R review 602277ab07669293b3795178e5885c80786e0466, sole exact blob acf0084d306210dfde06e199d256245542969873, 26/26 base/candidate, 92+18 audit checks, independent 26 fixtures and four actual pinned modes identical",
+        "uncertainty": "C inspected actual diff and R record, no C test execution; R fresh integration required; usage unknown."
+      }
+    },
+    {
+      "date": "2026-12-27T13:45:05.224Z",
+      "reason": "Independent R claims exact C-authorized F-188 ordinary promotion; fresh integration verification required.",
+      "reviewed_head": "1c05b4987be4826447ded1bdc5c374c3fbb0a6c2",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-cloud-f188-1798378966447",
+        "harness": "ChatGPT cloud agent",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub and independent TLS cloud checkout",
+        "effort": null,
+        "contribution": "Claim independent exact promotion",
+        "evidence_source": "Pinned current main c96a186c572434fa4bb029128495d23efc7a14ec queue d7f29d7ab87452058818825869d2540e247499ca authorization c96a186c572434fa4bb029128495d23efc7a14ec",
+        "uncertainty": "Integration not performed yet; actual usage unknown."
+      }
+    },
+    {
+      "date": "2026-12-27T13:46:01.650Z",
+      "reason": "Independent R promoted exact F-188 ordinary audit candidate after fresh integration checks, non-force ref update and remote confirmation; C final reconciliation required.",
+      "reviewed_head": "1c05b4987be4826447ded1bdc5c374c3fbb0a6c2",
+      "integrated_sha": "338b640db0f93bb35dcd00bac894b7aaef0e68d1",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-cloud-f188-1798378966447",
+        "harness": "ChatGPT cloud agent",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub and independent TLS cloud checkout",
+        "effort": null,
+        "contribution": "Fresh exact F-188 integration verification and non-force promotion",
+        "evidence_source": "Exact integration base 579b7ff50027d399120196ad4062b9f621e49e3b, tested tree 778c93fd1f3ae8d0636f4fbc56ea8a490348e1ef, integrated SHA 338b640db0f93bb35dcd00bac894b7aaef0e68d1, reviewed head 1c05b4987be4826447ded1bdc5c374c3fbb0a6c2, sole matching audit blob acf0084d306210dfde06e199d256245542969873",
+        "uncertainty": "Actual owner host and subscription quota unknown. No native/paid execution; C finalizes."
+      }
+    },
+    {
+      "date": "2026-12-27T13:46:32.035Z",
+      "reason": "Complete F-188: C confirmed exact R integration on main and matching reviewed scope, fresh independent checks passed.",
+      "reviewed_head": "1c05b4987be4826447ded1bdc5c374c3fbb0a6c2",
+      "integrated_sha": "338b640db0f93bb35dcd00bac894b7aaef0e68d1",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub coordinator",
+        "effort": null,
+        "contribution": "Confirm F-188 exact integration and release F-190",
+        "evidence_source": "Pinned main 82ccfe59aa8a57b864c953ee66012f4c9eb074f5, integration 338b640db0f93bb35dcd00bac894b7aaef0e68d1 ancestor and exact tested tree 778c93fd1f3ae8d0636f4fbc56ea8a490348e1ef; sole reviewed blob acf0084d306210dfde06e199d256245542969873; R fresh 26/26, 92+18 audit, 26 independent fixtures, four modes identical",
+        "uncertainty": "C independently checked exact ancestry, path and R evidence, not executed tests; usage unknown."
+      }
+    }
+  ],
+  "promotion": {
+    "promoted_at": "2026-12-27T13:46:01.650Z",
+    "role": "R",
+    "worker_id": "R-cloud-f188-1798378966447",
+    "claim": {
+      "role": "R",
+      "worker_id": "R-cloud-f188-1798378966447",
+      "claimed_at": "2026-12-27T13:45:05.224Z",
+      "heartbeat_at": "2026-12-27T13:46:01.650Z",
+      "base_sha": "c96a186c572434fa4bb029128495d23efc7a14ec"
+    },
+    "reviewed_head": "1c05b4987be4826447ded1bdc5c374c3fbb0a6c2",
+    "reviewed_base": "b2d0a99279a3901f426fd07e3b7e4bcff3b85ac9",
+    "integration_base": "579b7ff50027d399120196ad4062b9f621e49e3b",
+    "integrated_sha": "338b640db0f93bb35dcd00bac894b7aaef0e68d1",
+    "paths": [
+      "docs/tools/queue-audit.mjs"
+    ],
+    "commands": [
+      {
+        "command": "Fresh TLS fetch origin/main; inspect reviewed base-to-main audit/classifier/policy/test diff; isolated detached worktree, cherry-pick --no-commit exact candidate; git diff --cached --name-status/check; git write-tree",
+        "expected": "No interference, exact reviewed ordinary path and matching blob",
+        "observed": "Integration parent 579b7ff50027d399120196ad4062b9f621e49e3b; reviewed audit/classifier, tests and policy unchanged; sole staged path docs/tools/queue-audit.mjs, exact blob acf0084d306210dfde06e199d256245542969873, tested tree 778c93fd1f3ae8d0636f4fbc56ea8a490348e1ef, clean diff."
+      },
+      {
+        "command": "Fresh integration node --test, queue-audit --self-test and 26 independent fixture/pinned comparator cases",
+        "expected": "Original oracle and existing audit behavior preserved, new exact diagnostics",
+        "observed": "26/26 pass, 0 fail/skip/cancel; 23+63+6 original audit checks and 18 new checks pass. Fresh 26-case independent matrix passes including 13 newly diagnosed negative cases; 4 pinned actual CLI modes identical on 190 tasks/115 completed code, null decisions."
+      },
+      {
+        "command": "Create remote tree from exact current parent and sole reviewed blob, verify tree equals locally tested tree; create new commit with exact current parent, inspect commit/tree/path/blob; non-force update_ref main with expected parent; reread remote main",
+        "expected": "Exact tested integration tree; normal ref update only current-main ancestor",
+        "observed": "Remote tree 778c93fd1f3ae8d0636f4fbc56ea8a490348e1ef equals tested tree, new commit 338b640db0f93bb35dcd00bac894b7aaef0e68d1, sole identical audit blob and parent 579b7ff50027d399120196ad4062b9f621e49e3b; update_ref force=false expected_sha matched, remote main reread 338b640db0f93bb35dcd00bac894b7aaef0e68d1."
+      }
+    ],
+    "usage": {
+      "input_tokens": null,
+      "output_tokens": null,
+      "cache_read_tokens": null,
+      "cache_write_tokens": null,
+      "reported_cost": null,
+      "subscription_coverage": null,
+      "explanation": "No actual cloud counters exposed; deterministic checks, no native or paid execution."
+    },
+    "elapsed_ms": 56426,
+    "agent_provenance": {
+      "role": "R",
+      "worker_id": "R-cloud-f188-1798378966447",
+      "harness": "ChatGPT cloud agent",
+      "model": "GPT-6.2",
+      "provider": "OpenAI",
+      "routing": "connected GitHub and independent TLS cloud checkout",
+      "effort": null,
+      "contribution": "Fresh exact F-188 integration verification and non-force promotion",
+      "evidence_source": "Exact integration base 579b7ff50027d399120196ad4062b9f621e49e3b, tested tree 778c93fd1f3ae8d0636f4fbc56ea8a490348e1ef, integrated SHA 338b640db0f93bb35dcd00bac894b7aaef0e68d1, reviewed head 1c05b4987be4826447ded1bdc5c374c3fbb0a6c2, sole matching audit blob acf0084d306210dfde06e199d256245542969873",
+      "uncertainty": "Actual owner host and subscription quota unknown. No native/paid execution; C finalizes."
+    },
+    "limitations": [
+      "C must confirm integrated commit on main before completion/dependency release.",
+      "Metadata diagnostics are not proof of execution, host or authority."
+    ]
+  }
+}

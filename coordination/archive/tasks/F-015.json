@@ -1,0 +1,588 @@
+{
+  "id": "F-015",
+  "priority": 6,
+  "title": "Adapt encrypted secret transport to self-contained Factory repository",
+  "kind": "code",
+  "status": "complete",
+  "depends_on": [
+    "F-006",
+    "F-007"
+  ],
+  "allowed_paths": [
+    "coordination/secrets/transport/"
+  ],
+  "acceptance": [
+    "Implement smallest deterministic same-repo transport change: age ciphertext and opaque sanitized metadata under coordination/secrets/envelopes/ in explicit Factory checkout; no extra repository, no paid services, no automatic publishing. Keep private keys, plaintext, decrypted artifacts and local replay state outside any checkout; reject symlink/path escape, unapproved/revoked recipient and fingerprint mismatch.",
+    "Require pinned verified recipient metadata and authenticated authorized sender/manifest provenance with pinned commit and envelope hash, not a self-asserted sender string; fail closed on untrusted, mismatched or replayed data. Document the minimal supported sender trust mechanism and limitations. Do not make plaintext or service/account names public; public ciphertext is permanent. Use synthetic recipients and fixtures only; do not encrypt real credentials or invoke external provider services.",
+    "Preserve existing F-007 frozen ACCEPTANCE.md and all applicable positive/negative checks; record new task-specific contract before implementation and independently exercise same-checkout success, path violations, forged/mismatched sender or manifest, replay, wrong key, tampering, missing/invalid recipient, no plaintext or private state in Git/logs, scoped subprocess delivery and cleanup. Run node --test with preserved baseline tests. No protected runtime changes.",
+    "Update transport usage docs to match owner self-contained policy and mark previous private-repo CLI contract historical. No real delivery until independent review and gated R promotion plus authorized service scope."
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "submitted_at": "2026-12-24T23:00:22Z",
+      "worker_id": "I-laptop-bc7e138b3e",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "claimed_at": "2026-12-24T22:59:07Z",
+        "heartbeat_at": "2026-12-24T23:00:22Z",
+        "base_sha": "284a1061601f8bd453a0fee78b847df72accbf1e"
+      },
+      "candidate": {
+        "branch": "cursor/f-015-same-repo-transport-8ed0",
+        "base_sha": "284a1061601f8bd453a0fee78b847df72accbf1e",
+        "head_sha": "2218743f764c354dc89ba04501d817f2b463b4ab",
+        "changed_paths": [
+          "coordination/secrets/transport/F-015-ACCEPTANCE.md",
+          "coordination/secrets/transport/README.md",
+          "coordination/secrets/transport/encrypt.mjs",
+          "coordination/secrets/transport/inject.mjs",
+          "coordination/secrets/transport/lib.mjs",
+          "coordination/secrets/transport/self-test-f015.mjs"
+        ]
+      },
+      "summary": "Added same-repo encrypt/inject using coordination/secrets/envelopes/ in an explicit Factory checkout. Sender trust is pinned commit plus envelope hash and verified recipient fingerprint. F-007 self-test preserved. Synthetic fixtures only; no envelopes published.",
+      "commands": [
+        {
+          "command": "node coordination/secrets/transport/self-test.mjs",
+          "expected": "frozen F-007 checks pass",
+          "observed": "19 checks passed"
+        },
+        {
+          "command": "node coordination/secrets/transport/self-test-f015.mjs",
+          "expected": "same-repo positive and negative checks pass",
+          "observed": "14 checks passed"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline pass; tests unmodified",
+          "observed": "26 pass, 0 fail"
+        }
+      ],
+      "missing_evidence": [
+        "Independent R review not yet performed.",
+        "No envelopes committed or published.",
+        "No real secret delivery."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Cursor worker counters were not exposed. F-015 used deterministic local commands. Unknown is null, not zero."
+      },
+      "elapsed_ms": 75202,
+      "provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "F-015 same-repo secret transport",
+        "evidence_source": "pinned claim base and local synthetic self-tests",
+        "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+      },
+      "limitations": [
+        "Public ciphertext would be permanent if later published.",
+        "Git pin is provenance, not sender authentication by itself.",
+        "Historical --private-repo CLI remains for F-007 checks only."
+      ]
+    },
+    {
+      "attempt": 2,
+      "submitted_at": "2026-12-24T23:03:42Z",
+      "worker_id": "I-laptop-bc7e138b3e",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "claimed_at": "2026-12-24T23:03:07Z",
+        "heartbeat_at": "2026-12-24T23:03:42Z",
+        "base_sha": "0902854192c19be60a2ffbd6393ab1560321b1ef"
+      },
+      "candidate": {
+        "branch": "cursor/f-015-pinned-recipient-8ed0",
+        "base_sha": "0902854192c19be60a2ffbd6393ab1560321b1ef",
+        "head_sha": "649907dbf72446e631d3308873c45c1a883e4469",
+        "changed_paths": [
+          "coordination/secrets/transport/F-015-ACCEPTANCE.md",
+          "coordination/secrets/transport/README.md",
+          "coordination/secrets/transport/encrypt.mjs",
+          "coordination/secrets/transport/inject.mjs",
+          "coordination/secrets/transport/lib.mjs",
+          "coordination/secrets/transport/self-test-f015.mjs"
+        ]
+      },
+      "summary": "Corrected F-015 same-repo encrypt to require pinned checkout recipient metadata under coordination/secrets/recipients/ at HEAD. External verified recipient JSON is rejected and no envelope is written. Frozen negative check added. No recipient registry change.",
+      "commands": [
+        {
+          "command": "node coordination/secrets/transport/self-test.mjs",
+          "expected": "F-007 checks preserved",
+          "observed": "19 checks passed"
+        },
+        {
+          "command": "node coordination/secrets/transport/self-test-f015.mjs",
+          "expected": "includes external recipient rejection",
+          "observed": "15 checks passed, including external_recipient_file_rejected"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline pass",
+          "observed": "26 pass, 0 fail"
+        }
+      ],
+      "missing_evidence": [
+        "Independent re-review not yet performed.",
+        "No real secrets or published envelopes."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Cursor worker counters were not exposed. Correction used deterministic local commands. Unknown is null, not zero."
+      },
+      "elapsed_ms": 35900,
+      "provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "F-015 pinned checkout recipient correction",
+        "evidence_source": "review finding, pinned claim base, and local synthetic self-tests",
+        "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+      },
+      "limitations": [
+        "Correction only; recipient remains untrusted by this worker.",
+        "No envelopes published."
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "reviewed_at": "2026-12-24T23:02:07Z",
+      "worker_id": "R-laptop-d1a93f6a",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "claimed_at": "2026-12-24T23:01:27Z",
+        "heartbeat_at": "2026-12-24T23:02:07Z",
+        "base_sha": "a1fffee65759ddcbda62918f0c1bbec72d8f04ac"
+      },
+      "verdict": "changes_required",
+      "candidate": {
+        "branch": "cursor/f-015-same-repo-transport-8ed0",
+        "base_sha": "284a1061601f8bd453a0fee78b847df72accbf1e",
+        "head_sha": "2218743f764c354dc89ba04501d817f2b463b4ab",
+        "changed_paths": [
+          "coordination/secrets/transport/F-015-ACCEPTANCE.md",
+          "coordination/secrets/transport/README.md",
+          "coordination/secrets/transport/encrypt.mjs",
+          "coordination/secrets/transport/inject.mjs",
+          "coordination/secrets/transport/lib.mjs",
+          "coordination/secrets/transport/self-test-f015.mjs"
+        ]
+      },
+      "summary": "Independent review requires changes. Same-repo inject and synthetic self-tests largely hold, but same-repo encrypt accepted a verified recipient JSON outside the Factory checkout and wrote an envelope. Acceptance requires pinned verified recipient metadata. Recipient trust was not changed by this review.",
+      "findings": [
+        {
+          "severity": "defect",
+          "material": true,
+          "detail": "Same-repo encrypt.mjs loads --recipient-file from any path and does not require that file to be the checkout registry entry under coordination/secrets/recipients/. An independent probe encrypted successfully with a verified recipient JSON outside the checkout and wrote coordination/secrets/envelopes/probe01.age. Inject later pins recipient metadata, but encrypt can still publish ciphertext for an unpinned recipient record."
+        },
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "F-007 self-test 19/19 and F-015 self-test 14/14 passed. Frozen ACCEPTANCE.md and self-test.mjs were unmodified. Candidate node --test 26/26; self-test-f015.mjs is not auto-discovered by node --test. No envelopes are in the candidate tree."
+        },
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Inject reads recipient and envelope from --pin-commit and fail-closes on forged pin, hash mismatch, wrong key, missing recipient, identity inside checkout, and replay. source_commit in the manifest is recorded but not required to equal the pin."
+        }
+      ],
+      "commands": [
+        {
+          "command": "git diff --name-status 284a106..2218743",
+          "expected": "only coordination/secrets/transport/",
+          "observed": "F-015-ACCEPTANCE.md added; README/encrypt/inject/lib modified; self-test-f015.mjs added; F-007 ACCEPTANCE.md and self-test.mjs unchanged"
+        },
+        {
+          "command": "node coordination/secrets/transport/self-test.mjs",
+          "expected": "F-007 frozen checks pass",
+          "observed": "19 passed"
+        },
+        {
+          "command": "node coordination/secrets/transport/self-test-f015.mjs",
+          "expected": "same-repo synthetic checks pass",
+          "observed": "14 passed"
+        },
+        {
+          "command": "mise exec -- node --test (pinned base and candidate)",
+          "expected": "baseline pass; tests unmodified",
+          "observed": "26 pass, 0 fail on both"
+        },
+        {
+          "command": "encrypt.mjs --factory-checkout <fixture> --recipient-file <external verified JSON>",
+          "expected": "reject unpinned recipient metadata",
+          "observed": "exit 0; envelope written"
+        }
+      ],
+      "missing_evidence": [
+        "Revoked-recipient same-repo encrypt was not separately probed beyond F-007 historical checks."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Cursor session counters were not exposed. Review used deterministic local commands. Unknown is null, not zero."
+      },
+      "elapsed_ms": 40000,
+      "provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "independent F-015 code review and synthetic probes",
+        "evidence_source": "pinned candidate/base plus local self-tests and encrypt probe",
+        "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+      },
+      "limitations": [
+        "Recipient trust was not approved or changed.",
+        "No real secrets handled.",
+        "Not promoted."
+      ],
+      "required_changes": [
+        "Make same-repo encrypt require pinned verified recipient metadata from the explicit Factory checkout registry, and reject an external or mismatched recipient file.",
+        "Add a frozen negative check for that case."
+      ]
+    },
+    {
+      "reviewed_at": "2026-12-24T23:05:05Z",
+      "worker_id": "R-laptop-d1a93f6a",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "claimed_at": "2026-12-24T23:04:40Z",
+        "heartbeat_at": "2026-12-24T23:05:05Z",
+        "base_sha": "0b0c0dae6ca09bdbf826a9d821823604f19cc8ad"
+      },
+      "verdict": "approve",
+      "candidate": {
+        "branch": "cursor/f-015-pinned-recipient-8ed0",
+        "base_sha": "0902854192c19be60a2ffbd6393ab1560321b1ef",
+        "head_sha": "649907dbf72446e631d3308873c45c1a883e4469",
+        "changed_paths": [
+          "coordination/secrets/transport/F-015-ACCEPTANCE.md",
+          "coordination/secrets/transport/README.md",
+          "coordination/secrets/transport/encrypt.mjs",
+          "coordination/secrets/transport/inject.mjs",
+          "coordination/secrets/transport/lib.mjs",
+          "coordination/secrets/transport/self-test-f015.mjs"
+        ]
+      },
+      "summary": "Independent re-review approves the F-015 correction. Same-repo encrypt now requires pinned checkout recipient metadata and rejects an external verified recipient file without writing an envelope. Recipient trust was not changed. Not promoted.",
+      "findings": [
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Independent probe: external verified recipient JSON rejected with Recipient file must be the pinned checkout registry entry; no envelope written. Pinned checkout recipient encrypt succeeded. Missing --recipient-id failed closed."
+        },
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "F-007 self-test 19/19 and F-015 self-test 15/15 passed, including external_recipient_file_rejected. Frozen F-007 ACCEPTANCE.md and self-test.mjs unmodified. node --test fail 0. No envelopes in the candidate tree."
+        }
+      ],
+      "commands": [
+        {
+          "command": "git diff --name-status 0902854..649907d",
+          "expected": "only coordination/secrets/transport/",
+          "observed": "F-015 transport files only; F-007 ACCEPTANCE.md and self-test.mjs unchanged"
+        },
+        {
+          "command": "node coordination/secrets/transport/self-test.mjs",
+          "expected": "F-007 checks pass",
+          "observed": "19 passed"
+        },
+        {
+          "command": "node coordination/secrets/transport/self-test-f015.mjs",
+          "expected": "includes external recipient rejection",
+          "observed": "15 passed"
+        },
+        {
+          "command": "encrypt.mjs with external verified recipient file",
+          "expected": "reject; no envelope",
+          "observed": "exit 1; Recipient file must be the pinned checkout registry entry; no probe01.age"
+        },
+        {
+          "command": "encrypt.mjs with pinned checkout recipient-id",
+          "expected": "encrypt succeeds",
+          "observed": "exit 0; ok01.age written"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline pass",
+          "observed": "fail 0 on base and candidate"
+        }
+      ],
+      "missing_evidence": [
+        "No real secret delivery.",
+        "Recipient registry unchanged by this review."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Cursor session counters were not exposed. Review used deterministic local commands. Unknown is null, not zero."
+      },
+      "elapsed_ms": 25000,
+      "provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "independent F-015 attempt 2 review and pinned-recipient encrypt probes",
+        "evidence_source": "pinned candidate/base plus local self-tests and independent encrypt probe",
+        "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+      },
+      "limitations": [
+        "Approval is not promotion.",
+        "Recipient trust was not approved or changed.",
+        "No real secrets handled."
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-24T22:58:11.597Z",
+      "reason": "Owner explicitly chooses same-repo ciphertext, self-contained design; F-007 private-path contract remains historical. Independent scoped follow-up avoids weakening existing checks.",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub coordinator",
+        "effort": null,
+        "contribution": "owner policy update and public recipient verification",
+        "evidence_source": "owner direction, pinned F-006 candidate, independent laptop R review, independently recomputed SHA-256 and GitHub main",
+        "uncertainty": "exact model variant and effort unavailable; C did not rerun laptop tests or inspect private key"
+      }
+    },
+    {
+      "date": "2026-12-24T23:00:58Z",
+      "reason": "C inspected pinned F-015 candidate 2218743f764c354dc89ba04501d817f2b463b4ab against base 284a1061601f8bd453a0fee78b847df72accbf1e. Diff limited to allowed coordination/secrets/transport/. Submission records F-007 self-test, F-015 synthetic checks, baseline node --test, usage null and provenance. No envelopes published. Release independent review only; no promotion and no recipient-registry change.",
+      "reviewed_head": "2218743f764c354dc89ba04501d817f2b463b4ab",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-cursor-bc1e9a7534",
+        "session_id": "bc-1e9a7534-1c09-5696-96f7-3056d502c8cc",
+        "harness": "Cursor Cloud Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-cloud",
+        "effort": null,
+        "contribution": "queue-only F-013/F-014 report acceptance and F-015 review release",
+        "evidence_source": "origin/main queue, pinned candidate SHAs, and independent laptop R reviews",
+        "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C did not rerun laptop checks"
+      }
+    },
+    {
+      "date": "2026-12-24T23:02:37Z",
+      "reason": "Independent R marked F-015 changes_required on candidate 2218743f764c354dc89ba04501d817f2b463b4ab. Material finding: same-repo encrypt accepted a verified recipient JSON outside the Factory checkout and wrote an envelope; acceptance requires pinned verified recipient metadata from the checkout registry. Return F-015 to ready for bounded correction: require pinned checkout recipient metadata, reject external or mismatched recipient files, and add a frozen negative check. Preserve prior attempts, reviews and acceptance. Do not modify recipient registry or promote.",
+      "reviewed_head": "2218743f764c354dc89ba04501d817f2b463b4ab",
+      "required_changes": [
+        "Make same-repo encrypt require pinned verified recipient metadata from the explicit Factory checkout registry, and reject an external or mismatched recipient file.",
+        "Add a frozen negative check for that case."
+      ],
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-cursor-bc1e9a7534",
+        "session_id": "bc-1e9a7534-1c09-5696-96f7-3056d502c8cc",
+        "harness": "Cursor Cloud Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-cloud",
+        "effort": null,
+        "contribution": "queue-only return of F-015 to ready after changes_required review",
+        "evidence_source": "origin/main queue and independent laptop R review of candidate 2218743f764c354dc89ba04501d817f2b463b4ab",
+        "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C did not rerun the encrypt probe"
+      }
+    },
+    {
+      "date": "2026-12-24T23:04:11Z",
+      "reason": "C inspected pinned F-015 attempt 2 candidate 649907dbf72446e631d3308873c45c1a883e4469 against base 0902854192c19be60a2ffbd6393ab1560321b1ef. Diff limited to allowed coordination/secrets/transport/. Submission records preserved F-007 checks, F-015 self-test including external recipient rejection, baseline node --test, usage null and provenance. Prior attempt and changes_required review preserved. Release independent re-review only; no promotion and no recipient-registry change.",
+      "reviewed_head": "649907dbf72446e631d3308873c45c1a883e4469",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-cursor-bc1e9a7534",
+        "session_id": "bc-1e9a7534-1c09-5696-96f7-3056d502c8cc",
+        "harness": "Cursor Cloud Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-cloud",
+        "effort": null,
+        "contribution": "queue-only release of F-015 attempt 2 to review_ready",
+        "evidence_source": "origin/main queue and pinned GitHub candidate compare",
+        "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C did not rerun the encrypt correction checks"
+      }
+    },
+    {
+      "date": "2026-12-24T23:05:33Z",
+      "reason": "Authorize promotion of independently reviewed F-015 candidate 649907dbf72446e631d3308873c45c1a883e4469. R-laptop-d1a93f6a approved exact transport-only diff, reproduced F-007 19/19 and F-015 15/15 including external recipient rejection, confirmed Factory tests/ unmodified, baseline node --test fail 0, and fail-closed encrypt of an external verified recipient file. Ordinary scoped coordination/secrets/transport/ code; no protected paths. Promotion does not change recipient registry or authorize real secrets. R must still integrate from fresh main with preserved checks and non-force push.",
+      "reviewed_head": "649907dbf72446e631d3308873c45c1a883e4469",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-cursor-bc1e9a7534",
+        "session_id": "bc-1e9a7534-1c09-5696-96f7-3056d502c8cc",
+        "harness": "Cursor Cloud Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-cloud",
+        "effort": null,
+        "contribution": "queue-only F-015 promotion_ready authorization",
+        "evidence_source": "origin/main queue, pinned candidate SHA, and independent laptop R re-review",
+        "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C did not rerun laptop transport checks"
+      }
+    },
+    {
+      "date": "2026-12-24T23:07:15Z",
+      "reason": "Complete F-015 after verifying integrated commit 1524334e09e0711e161cf544a0feadc462c8e4cf is on origin/main and matches reviewed candidate 649907dbf72446e631d3308873c45c1a883e4469. Combined integration patch from b4c39c6 to 1524334 is identical to the reviewed diff; six transport blobs match; Factory tests/ unchanged. Queue promotion record at eac5acd174b5adcdefeaa56bc8a0c264dd803114 includes R integration checks: node --test 26/26, self-tests 19 and 15, external recipient encrypt fail-closed, non-force push. Recipient registry blob unchanged. Completion does not authorize real secrets.",
+      "reviewed_head": "649907dbf72446e631d3308873c45c1a883e4469",
+      "integrated_sha": "1524334e09e0711e161cf544a0feadc462c8e4cf",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-cursor-bc1e9a7534",
+        "session_id": "bc-1e9a7534-1c09-5696-96f7-3056d502c8cc",
+        "harness": "Cursor Cloud Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-cloud",
+        "effort": null,
+        "contribution": "queue-only F-015 completion and ready-task refill",
+        "evidence_source": "origin/main ancestry, blob/patch identity versus reviewed candidate, and recorded R promotion evidence",
+        "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C cloud host lacks Node 24 and age, so laptop integration checks were not re-executed here"
+      }
+    }
+  ],
+  "promotion": {
+    "promoted_at": "2026-12-24T23:06:35Z",
+    "worker_id": "R-laptop-d1a93f6a",
+    "role": "R",
+    "reviewed_head": "649907dbf72446e631d3308873c45c1a883e4469",
+    "reviewed_base": "0902854192c19be60a2ffbd6393ab1560321b1ef",
+    "integration_base": "b4c39c6a881494d39c20c7699f854cd5ea8936b2",
+    "integrated_sha": "1524334e09e0711e161cf544a0feadc462c8e4cf",
+    "paths": [
+      "coordination/secrets/transport/F-015-ACCEPTANCE.md",
+      "coordination/secrets/transport/README.md",
+      "coordination/secrets/transport/encrypt.mjs",
+      "coordination/secrets/transport/inject.mjs",
+      "coordination/secrets/transport/lib.mjs",
+      "coordination/secrets/transport/self-test-f015.mjs"
+    ],
+    "commands": [
+      {
+        "command": "cherry-pick reviewed F-015 commits onto b4c39c6",
+        "expected": "clean apply; reviewed paths and blobs match",
+        "observed": "1524334; six transport files; blobs match candidate"
+      },
+      {
+        "command": "mise exec -- node --test on integration",
+        "expected": "preserved oracle",
+        "observed": "26 pass, 0 fail"
+      },
+      {
+        "command": "self-test.mjs and self-test-f015.mjs",
+        "expected": "19 and 15",
+        "observed": "19 passed; 15 passed"
+      },
+      {
+        "command": "encrypt.mjs with external verified recipient file",
+        "expected": "reject; no envelope",
+        "observed": "exit 1; no envelope written"
+      },
+      {
+        "command": "git push origin HEAD:main (non-force)",
+        "expected": "fast-forward",
+        "observed": "b4c39c6..1524334"
+      }
+    ],
+    "usage": {
+      "input_tokens": null,
+      "output_tokens": null,
+      "cache_read_tokens": null,
+      "cache_write_tokens": null,
+      "reported_cost": null,
+      "subscription_coverage": null,
+      "explanation": "Cursor session counters were not exposed. Promotion used deterministic local checks. Unknown is null, not zero."
+    },
+    "provenance": {
+      "role": "R",
+      "worker_id": "R-laptop-d1a93f6a",
+      "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+      "harness": "Cursor Agent",
+      "harness_version": null,
+      "model": "Composer",
+      "provider": "Cursor",
+      "model_version": null,
+      "routing": "cursor-native-laptop",
+      "effort": null,
+      "contribution": "independent F-015 integration verification and non-force promotion",
+      "evidence_source": "fresh main integration worktree and pinned reviewed candidate",
+      "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+    },
+    "limitations": [
+      "Recipient registry unchanged; this promotion does not trust or alter recipient metadata.",
+      "No real secrets.",
+      "C must confirm integrated SHA before complete."
+    ]
+  }
+}

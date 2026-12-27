@@ -1,0 +1,258 @@
+{
+  "id": "F-053",
+  "priority": 46,
+  "title": "Read-only remaining real-secret gates after completed F-046 fail-closed authorized inject",
+  "kind": "report",
+  "status": "complete",
+  "depends_on": [
+    "F-046"
+  ],
+  "allowed_paths": [
+    "docs/agent-evidence/F-053.md"
+  ],
+  "acceptance": [
+    "Pin current origin/main. Confirm completed F-046 integration is on origin/main and transport blobs match reviewed candidate 6997b65474fec5bbba6a12261040c9740131fc02. Record which real-secret gates remain: verified recipient, independently verified same-repo transport, authenticated sender/manifest provenance, and authorized service scope. Treat published pending scope01 as public metadata, not a service grant.",
+    "Do not encrypt real credentials, publish envelopes, enroll a real sender, modify the recipient registry, change transport, or authorize the pending scope. Do not approve recipient trust.",
+    "Run node --test only as baseline observation.",
+    "Record sanitized findings, missing evidence and provenance in the allowed report path only."
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "submitted_at": "2026-12-25T00:50:49Z",
+      "worker_id": "I-laptop-bc7e138b3e",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "claimed_at": "2026-12-25T00:50:21Z",
+        "heartbeat_at": "2026-12-25T00:50:49Z",
+        "base_sha": "6e40d29b32e48c0a84a3b574cea3caf5e8d298a2"
+      },
+      "candidate": {
+        "branch": "cursor/f-053-remaining-gates-8ed0",
+        "base_sha": "6e40d29b32e48c0a84a3b574cea3caf5e8d298a2",
+        "head_sha": "b3683d39d484b91460fa70f794b7fcb8b2d0ca8b",
+        "changed_paths": [
+          "docs/agent-evidence/F-053.md"
+        ]
+      },
+      "summary": "Pinned origin/main and confirmed completed F-046 integration 19418d37c41ae8000eb474b2d8dce8dd2c853025 with transport blobs matching reviewed candidate 6997b65474fec5bbba6a12261040c9740131fc02. Remaining real-secret delivery is blocked on authorized service scope. Pending scope01 remains public metadata, not a grant. No secrets, registry, transport, or sender changes.",
+      "commands": [
+        {
+          "command": "git blob compare origin/main transport vs 6997b65474fec5bbba6a12261040c9740131fc02",
+          "expected": "all transport blobs match reviewed F-046 candidate",
+          "observed": "12/12 match; inject a438c59dc16a28a954d0a62376b856aea3128398"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline observation",
+          "observed": "26 pass, 0 fail"
+        }
+      ],
+      "missing_evidence": [
+        "No authorized service-scope label.",
+        "No real sender enrollment or published envelope.",
+        "Recipient possession was not re-derived in this report."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "No model inference ran. Cursor worker counters were not exposed. Unknown is null, not zero."
+      },
+      "elapsed_ms": 28000,
+      "provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "F-053 read-only remaining real-secret gates report after completed F-046",
+        "evidence_source": "pin 6e40d29, F-046 integration 19418d3, reviewed candidate 6997b65, and node --test",
+        "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+      },
+      "limitations": [
+        "Pending scope01 was not authorized or modified.",
+        "Report-only candidate is not promoted runtime code."
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "reviewed_at": "2026-12-25T00:56:09Z",
+      "worker_id": "R-laptop-d1a93f6a",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "claimed_at": "2026-12-25T00:55:45Z",
+        "heartbeat_at": "2026-12-25T00:56:09Z",
+        "base_sha": "7950522ea1693f189ab76cf387d3cd3d452f95dd"
+      },
+      "verdict": "approve",
+      "candidate": {
+        "branch": "cursor/f-053-remaining-gates-8ed0",
+        "base_sha": "6e40d29b32e48c0a84a3b574cea3caf5e8d298a2",
+        "head_sha": "b3683d39d484b91460fa70f794b7fcb8b2d0ca8b",
+        "changed_paths": [
+          "docs/agent-evidence/F-053.md"
+        ]
+      },
+      "summary": "Independent review approves the F-053 remaining real-secret gates report. Candidate adds only the allowed report. Pin 6e40d29 F-046 is complete. Integration 19418d37c41ae8000eb474b2d8dce8dd2c853025 is an ancestor of the pin. All 12 transport blobs match reviewed candidate 6997b65474fec5bbba6a12261040c9740131fc02, including inject a438c59. Published scope01 remains pending and synthetic-only, not a service grant. Registry eb10a2d is verified, which is not a service grant. Envelopes absent. F-052 is submitted and not on the pin. Authorized service scope and real sender enrollment remain open. node --test 26/26. No promotion.",
+      "findings": [
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Pinned parent is 6e40d29b32e48c0a84a3b574cea3caf5e8d298a2. Diff is only docs/agent-evidence/F-053.md. Independent node --test: 26 pass, 0 fail."
+        },
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Pin checks: F-046 complete with integrated SHA 19418d3. Transport file set and blobs match reviewed F-046 candidate 12/12. Inject a438c59 requires --scope-id. Reviewed candidate commit is not an ancestor because promotion cherry-picked the diff. F-052 candidate is not an ancestor. scope01 pending synthetic-only. Registry eb10a2d verified. Envelopes absent. No authorized label. Pin transport has no schema-3 scope binding."
+        },
+        {
+          "severity": "limitation",
+          "material": false,
+          "detail": "Report-only. Recipient possession proof was not re-run. Pending scope is not a service grant. F-052 was later independently reviewed and is still not promoted."
+        }
+      ],
+      "commands": [
+        {
+          "command": "git diff --name-status 6e40d29..b3683d3",
+          "expected": "only docs/agent-evidence/F-053.md",
+          "observed": "A docs/agent-evidence/F-053.md"
+        },
+        {
+          "command": "compare pin transport blobs to reviewed F-046 candidate",
+          "expected": "12/12 match",
+          "observed": "12/12 match; inject a438c59; integration 19418d3 ancestor of pin"
+        },
+        {
+          "command": "inspect pin scopes, registry, envelopes, F-052 ancestry",
+          "expected": "pending scope not a grant; F-052 not on pin",
+          "observed": "scope01 pending synthetic-only; registry verified; envelopes absent; F-052 not ancestor"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline observation",
+          "observed": "26 pass, 0 fail"
+        }
+      ],
+      "missing_evidence": [
+        "No authorized service-scope label.",
+        "No real sender enrollment.",
+        "No published envelope.",
+        "Recipient possession proof was not re-run."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "No model inference ran. Cursor session counters were not exposed. Unknown is null, not zero."
+      },
+      "elapsed_ms": 24693,
+      "provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "independent F-053 remaining real-secret gates review",
+        "evidence_source": "pinned candidate report, pin 6e40d29 queue and transport blobs, reviewed F-046 SHA, published scope and registry metadata, and node --test",
+        "uncertainty": "exact Cursor model variant, effort and token usage not exposed; published verified recipient status was not re-derived"
+      },
+      "limitations": [
+        "Report-only.",
+        "Does not treat pending scope01 as a service grant.",
+        "Does not approve recipient trust or enroll a sender."
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-25T00:45:20Z",
+      "reason": "Refill ready I work after completed F-046: remaining real-secret gates. Report only; pending scope is not a service grant; no secrets, registry, transport, or scope authorization.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push of F-048/F-049 completion, F-050/F-051 promotion_ready, F-052 ready release, and F-053 ready refill; no promotion performed",
+        "evidence_source": "origin/main at 923cd72f74ce8f7d66fb0e0c60a3809d07d3a9ee, independent R approvals of pinned F-048/F-049/F-050/F-051 SHAs, and the assignment status changes; coordinator accept document was not present at publish time",
+        "uncertainty": "exact coordinator queue blob was unavailable; reconstruction follows the assignment status changes and prior remaining-gates refill shape"
+      }
+    },
+    {
+      "date": "2026-12-25T00:51:53Z",
+      "reason": "C inspected pinned F-053 candidate b3683d39d484b91460fa70f794b7fcb8b2d0ca8b. Diff limited to allowed docs/agent-evidence/F-053.md. Report-only. Pending scope not treated as a service grant. Release independent review only; no promotion.",
+      "reviewed_head": "b3683d39d484b91460fa70f794b7fcb8b2d0ca8b",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push of coordinator-verified F-050/F-051/F-052/F-053 review_ready release after cloud GitHub write failed; no promotion",
+        "evidence_source": "origin/main at 5de001e45e706889f299e946e6206047d6cabc74, submitted candidate SHAs, allowed-path diffs, coordinator note c-release-f050-f053-review.md; coordinator commit 68f68196cd175e33bd180a132dc8784e8eb17508 was not fetchable",
+        "uncertainty": "exact coordinator queue blob 6928bfd2b0ed2be9540b03b8304e333e5d6ab26a was unavailable; reconstruction follows the coordinator intended status changes"
+      }
+    },
+    {
+      "date": "2026-12-25T00:55:45Z",
+      "reason": "R-laptop-d1a93f6a claimed F-053 for independent review of candidate b3683d39d484b91460fa70f794b7fcb8b2d0ca8b. No promotion. Pending scope not a service grant."
+    },
+    {
+      "date": "2026-12-25T00:56:09Z",
+      "reason": "R-laptop-d1a93f6a independently reviewed F-053 candidate b3683d39d484b91460fa70f794b7fcb8b2d0ca8b. Verdict approve. Report-only remaining real-secret gates; pending scope not a service grant; no promotion."
+    },
+    {
+      "date": "2026-12-25T00:57:08Z",
+      "reason": "Accept independently reviewed F-053 report at b3683d39d484b91460fa70f794b7fcb8b2d0ca8b. R-laptop-d1a93f6a approved the report-only remaining real-secret gates measurement after completed F-046. Completing it does not approve recipient trust or treat pending scope01 as a service grant. No promotion.",
+      "reviewed_head": "b3683d39d484b91460fa70f794b7fcb8b2d0ca8b",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push of F-053 completion, F-050/F-051/F-052 promotion_ready, and F-054/F-055 ready refill; no promotion performed",
+        "evidence_source": "origin/main at cf884466dbe953c55fae64bfa0e58e14800483ed, independent R approvals of pinned F-050/F-051/F-052/F-053 SHAs, coordinator note c-accept-f050-f053-refill.md; coordinator commit 4d521cf1fe2cb57ebdde47837d9cd2ef670dc585 was not fetchable",
+        "uncertainty": "exact coordinator queue blob fa070a8444edbf470e6a7d9417e58b2a5f6e9bc4 was unavailable; reconstruction follows the coordinator intended status changes, refill titles, dependencies, and acceptance"
+      }
+    }
+  ],
+  "claim": null
+}

@@ -1,0 +1,419 @@
+{
+  "id": "F-163",
+  "title": "Validate replayable public-safe runtime receipt for status publication",
+  "kind": "code",
+  "priority": 2,
+  "depends_on": [
+    "F-157"
+  ],
+  "allowed_paths": [
+    "docs/tools/runtime-receipt-public.mjs"
+  ],
+  "acceptance": [
+    "F-157 bridge keeps private receipt and leaves GitHub publication separate. Implement minimal read-only offline validator/projection consuming a bounded local terminal receipt and explicit public-approved job ID and artifact-publication flag. Enforce known status/category pairs, exact ID, strict fields, digest and opaque artifact locator (omit digest/locator when not explicitly approved public); refuse unexpected/raw fields, paths, logs, prompts, invalid status, invalid ID, unknown digest, malformed or interrupted receipt without leaking input. Idempotent deterministic output for retry publication; incomplete/interrupted remains unknown or rejected, not verified. Never read actual private artifact, report inferred usage or change state/push to GitHub. No native inference, credentials, protected changes, new services or actual public receipt; preserve bridge and verifier.",
+    "Synthetic positive/negative deterministic fixtures for terminal success/failure/cancel, incomplete, unknown, extra secret-shaped field, malformed digest/locator, ID mismatch, replay and public publication denied. Full baseline node --test. Independent R review."
+  ],
+  "status": "complete",
+  "claim": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "submitted_at": "2026-12-26T20:32:53.650Z",
+      "worker_id": "I-cloud-f163-1798299123103",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-cloud-f163-1798299123103",
+        "claimed_at": "2026-12-26T15:32:04.601Z",
+        "heartbeat_at": "2026-12-26T20:32:53.650Z",
+        "base_sha": "7f4632dee9a647ea7bef0e3861d97fa4e4ce8b8c"
+      },
+      "candidate": {
+        "branch": "cloud/f-163-public-receipt-1798299123103",
+        "base_sha": "7f4632dee9a647ea7bef0e3861d97fa4e4ce8b8c",
+        "head_sha": "4a8d1c73e24d7017981bc5426de75de3aeb9d4db",
+        "changed_paths": [
+          "docs/tools/runtime-receipt-public.mjs"
+        ]
+      },
+      "summary": "Adds offline read-only bridge receipt projection: exact approved lower-case job ID, explicit boolean artifact authorization, known terminal status/category pairs, bounded UTF-8 JSON and unique/strict fields, lowercase nonplaceholder digest and exact opaque locator. Status-only output omits artifact and digest; malformed, incomplete, interrupted, unapproved or extra fields fail closed without echo. No reading actual artifact, network or state mutations.",
+      "commands": [
+        {
+          "command": "Verified TLS Git clone, detached exact claim base, pinned node/age versions; node --test on clean base and committed candidate",
+          "expected": "Unmodified preserved suite passes each exact tree",
+          "observed": "Node v24.11.0, age and age-keygen v1.4.0, both base/candidate 26/26 passed with zero failures/skips/cancelled; clean Git before/after."
+        },
+        {
+          "command": "node --check docs/tools/runtime-receipt-public.mjs; node docs/tools/runtime-receipt-public.mjs --self-test",
+          "expected": "Deterministic synthetic terminal and invalid receipt checks, safe status-only output and CLI denial",
+          "observed": "Syntax passed; 42/42 fixture assertions including verified/mock, both failure categories, cancellation, replay, no artifact approval, extra fields, bad digest/locator/ID/status, invalid/duplicate/oversize JSON, invalid UTF-8, missing approval, symlink/directory refusal and sanitized CLI denial."
+        },
+        {
+          "command": "git diff --cached --check; GitHub scoped tree/blob creation, exact compare and remote file/parent/tree verification",
+          "expected": "Only allowed file and remote tree equals local tested tree",
+          "observed": "Whitespace clean; compare adds only docs/tools/runtime-receipt-public.mjs; remote tree and blob exact; parent matches claim base."
+        }
+      ],
+      "missing_evidence": [
+        "Independent R exact candidate review and fresh integration verification.",
+        "No actual owner laptop/runtime receipt or GitHub publication performed."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Cloud usage unavailable. Test commands used no native provider."
+      },
+      "elapsed_ms": null,
+      "retries": 0,
+      "interventions": 0,
+      "provenance": {
+        "role": "I",
+        "worker_id": "I-cloud-f163-1798299123103",
+        "session_id": "i163_receipt",
+        "harness": "ChatGPT",
+        "harness_version": null,
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "model_version": null,
+        "routing": "connected GitHub and verified TLS Linux cloud shell",
+        "effort": null,
+        "contribution": "Resumed original claim; implemented offline strict projection, deterministic fixture tests, pinned preserved baseline, exact scoped publication",
+        "evidence_source": "Actual detached Git base 7f4632dee9a647ea7bef0e3861d97fa4e4ce8b8c, local tested commit 4cc0bbe8fd80f24dccf9dc287bfb3d02f50f64d4 with tree 6c02708683415c094152979f3748640362e5762a; remote candidate 4a8d1c73e24d7017981bc5426de75de3aeb9d4db with identical tree and file blob d278b6e1179fb309b41e8aee541318460a03a839; Node 24.11.0 and age/keygen 1.4.0, real test processes.",
+        "uncertainty": "Cloud model usage and quota unavailable; no actual owner Mac, Docker, native provider or actual receipt publication."
+      },
+      "limitations": [
+        "Offline terminal projection only; does not reverify oracle or actual artifact, authorize a live runtime, or publish status.",
+        "Resume interval includes prior inactive period; active elapsed not measured."
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "reviewed_at": "2026-12-26T20:35:41.227Z",
+      "role": "R",
+      "worker_id": "R-cloud-f163-1798317232491",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-cloud-f163-1798317232491",
+        "claimed_at": "2026-12-26T20:33:57.788Z",
+        "heartbeat_at": "2026-12-26T20:35:41.227Z",
+        "base_sha": "2e4d567c02fd5208ba14d4bfdc4d755e3dfd6648"
+      },
+      "verdict": "approve",
+      "candidate": {
+        "branch": "cloud/f-163-public-receipt-1798299123103",
+        "base_sha": "7f4632dee9a647ea7bef0e3861d97fa4e4ce8b8c",
+        "head_sha": "4a8d1c73e24d7017981bc5426de75de3aeb9d4db",
+        "changed_paths": [
+          "docs/tools/runtime-receipt-public.mjs"
+        ]
+      },
+      "summary": "Exact sole allowed offline helper approved. Both actual clean pinned revisions passed preserved node --test 26/26; candidate --self-test 42/42; independent synthetic fixture 46/46. Status and category pairs align with F-157 bridge stored terminal receipts, reject duplicate/running/unknown categories; explicit status-only projection and authorization for digest/locator, strict fields and invalid UTF8/digest/ID/locator rejection, deterministic retry and no raw denial output verified. Fresh exact integration checks pending.",
+      "findings": [
+        {
+          "severity": "limitation",
+          "material": false,
+          "detail": "This is offline status projection, not validation of actual artifact bytes, origin authorization, live receipt, GitHub publication, Docker or provider runtime."
+        }
+      ],
+      "commands": [
+        {
+          "command": "Verified TLS Git clone candidate branch; detached exact base/candidate; git diff --name-status/--check and blob hash; GitHub compare and base project policy",
+          "expected": "One permitted helper, exact scope, no protected changes",
+          "observed": "Exact candidate and base; only docs/tools/runtime-receipt-public.mjs added, blob d278b6e1179fb309b41e8aee541318460a03a839, whitespace clean; protected files unchanged."
+        },
+        {
+          "command": "Pinned Node 24.11.0; age and age-keygen 1.4.0; node --test on both clean exact revisions; git status before/after",
+          "expected": "Full preserved baseline without skips",
+          "observed": "Both base and candidate 26/26 passed, zero failure/skip/cancel; clean before and after."
+        },
+        {
+          "command": "node --check and node docs/tools/runtime-receipt-public.mjs --self-test",
+          "expected": "Candidate syntax and deterministic tests pass",
+          "observed": "Syntax valid, 42/42 checks passed."
+        },
+        {
+          "command": "Inspect promoted runtime-job-bridge.mjs terminal outputs; run independent temporary Node fixture importing exact candidate and spawning only local synthetic CLI invocations",
+          "expected": "Verified/mock, failed and cancelled pairs, replay, no artifact unless explicit flag; duplicate including escaped keys, incomplete, malformed UTF8/size, invalid ID/digest/locator, unapproved and extra fields, symlink/directory/invalid invocation and no input echo refused",
+          "observed": "46/46 independent assertions passed, matched terminal categories and projection; exact generic denial on invalid CLI input with no raw sentinel echoed. No actual artifact read, credentials, native provider or publication."
+        }
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Cloud session counters unavailable; deterministic checks made no native model calls."
+      },
+      "elapsed_ms": 103439,
+      "retries": 1,
+      "interventions": 0,
+      "provenance": {
+        "role": "R",
+        "worker_id": "R-cloud-f163-1798317232491",
+        "session_id": "r163_fresh",
+        "harness": "ChatGPT",
+        "harness_version": null,
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "model_version": null,
+        "routing": "connected GitHub and verified TLS Linux cloud Git checkout",
+        "effort": null,
+        "contribution": "Fresh independent exact scope, preserved baseline, bridge terminal-category inspection and synthetic receipt projection checks",
+        "evidence_source": "Actual detached clean base 7f4632dee9a647ea7bef0e3861d97fa4e4ce8b8c and candidate 4a8d1c73e24d7017981bc5426de75de3aeb9d4db; sole blob d278b6e1179fb309b41e8aee541318460a03a839; real Node 24.11.0 and age/keygen 1.4.0 test processes; independent 46-case fixture and existing 42-case self-test; GitHub compare corroborates exact candidate.",
+        "uncertainty": "Cloud usage and subscription allowance unavailable. No native Mac, provider, Docker or actual receipt/artifact publication."
+      },
+      "missing_evidence": [
+        "Fresh postauthorization exact-main integration checks remain required.",
+        "Actual owner laptop, native runtime and receipt publication not executed; separately gated."
+      ],
+      "limitations": [
+        "Native Linux preserved node suite, not Docker. Synthetic receipt only; no artifact reads or publication, provider calls, owner Mac or quota claim."
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-26T15:32:04.601Z",
+      "reason": "Unique cloud I claim for standalone F-163 public receipt projection; no live/native action",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-cloud-f163-1798299123103",
+        "session_id": "i163_receipt",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub and cloud Linux",
+        "effort": null,
+        "contribution": "Claim exact F-163 scope",
+        "evidence_source": "main 7f4632dee9a647ea7bef0e3861d97fa4e4ce8b8c, queue 826295c23f1a040022ff8f09bb94685f6b164686",
+        "uncertainty": "tests not yet run, cloud usage unknown"
+      }
+    },
+    {
+      "date": "2026-12-26T20:32:53.650Z",
+      "reason": "Submit exact F-163 candidate after preserved base/candidate suite and 42 synthetic checks; independent R still required.",
+      "reviewed_head": "4a8d1c73e24d7017981bc5426de75de3aeb9d4db",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-cloud-f163-1798299123103",
+        "session_id": "i163_receipt",
+        "harness": "ChatGPT",
+        "harness_version": null,
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "model_version": null,
+        "routing": "connected GitHub and verified TLS Linux cloud shell",
+        "effort": null,
+        "contribution": "Resumed original claim; implemented offline strict projection, deterministic fixture tests, pinned preserved baseline, exact scoped publication",
+        "evidence_source": "Actual detached Git base 7f4632dee9a647ea7bef0e3861d97fa4e4ce8b8c, local tested commit 4cc0bbe8fd80f24dccf9dc287bfb3d02f50f64d4 with tree 6c02708683415c094152979f3748640362e5762a; remote candidate 4a8d1c73e24d7017981bc5426de75de3aeb9d4db with identical tree and file blob d278b6e1179fb309b41e8aee541318460a03a839; Node 24.11.0 and age/keygen 1.4.0, real test processes.",
+        "uncertainty": "Cloud model usage and quota unavailable; no actual owner Mac, Docker, native provider or actual receipt publication."
+      }
+    },
+    {
+      "date": "2026-12-26T20:33:19.200Z",
+      "reason": "C inspected sole permitted helper and exact diff; strict terminal status schema, explicit approval, sanitized output and bounded read. I reported 26/26 both exact base/candidate and 42 synthetic checks. Release fresh R.",
+      "reviewed_head": "4a8d1c73e24d7017981bc5426de75de3aeb9d4db",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub",
+        "effort": null,
+        "contribution": "Reconcile exact F-163 candidate and release independent review",
+        "evidence_source": "Compare 7f4632dee9a647ea7bef0e3861d97fa4e4ce8b8c...4a8d1c73e24d7017981bc5426de75de3aeb9d4db and I submission; fresh queue 280991b9dc26ee2d4922a9146630ca29a6e0a762",
+        "uncertainty": "I reported complete baseline and synthetic checks; independent R must reproduce. No real receipt publication, native inference or usage evidence."
+      }
+    },
+    {
+      "date": "2026-12-26T20:33:57.788Z",
+      "reason": "Fresh independent R claims exact F-163 candidate for review.",
+      "reviewed_head": "4a8d1c73e24d7017981bc5426de75de3aeb9d4db",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-cloud-f163-1798317232491",
+        "session_id": "r163_fresh",
+        "harness": "ChatGPT",
+        "harness_version": null,
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "model_version": null,
+        "routing": "connected GitHub and cloud Linux",
+        "effort": null,
+        "contribution": "Atomic claim independent F-163 review pinned candidate",
+        "evidence_source": "main 2e4d567c02fd5208ba14d4bfdc4d755e3dfd6648, queue blob aa0b672a9f4fd6e0b3112222a6c06223add561c6",
+        "uncertainty": "Test results and cloud telemetry not yet observed."
+      }
+    },
+    {
+      "date": "2026-12-26T20:35:41.227Z",
+      "reason": "Independent R approves exact F-163 candidate after preserved baseline and distinct synthetic verification. Await C exact authorization; no promotion.",
+      "reviewed_head": "4a8d1c73e24d7017981bc5426de75de3aeb9d4db",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-cloud-f163-1798317232491",
+        "session_id": "r163_fresh",
+        "harness": "ChatGPT",
+        "harness_version": null,
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "model_version": null,
+        "routing": "connected GitHub and verified TLS Linux cloud Git checkout",
+        "effort": null,
+        "contribution": "Fresh independent exact scope, preserved baseline, bridge terminal-category inspection and synthetic receipt projection checks",
+        "evidence_source": "Actual detached clean base 7f4632dee9a647ea7bef0e3861d97fa4e4ce8b8c and candidate 4a8d1c73e24d7017981bc5426de75de3aeb9d4db; sole blob d278b6e1179fb309b41e8aee541318460a03a839; real Node 24.11.0 and age/keygen 1.4.0 test processes; independent 46-case fixture and existing 42-case self-test; GitHub compare corroborates exact candidate.",
+        "uncertainty": "Cloud usage and subscription allowance unavailable. No native Mac, provider, Docker or actual receipt/artifact publication."
+      }
+    },
+    {
+      "date": "2026-12-26T20:36:04.817Z",
+      "reason": "Independent R reviewed exact scope and reproduced 26/26 preserved both exact revisions, 42/42 existing self-tests and 46/46 independent synthetic assertions; approved exact SHA for R-only fresh integration.",
+      "reviewed_head": "4a8d1c73e24d7017981bc5426de75de3aeb9d4db",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub",
+        "effort": null,
+        "contribution": "Authorize exact F-163 reviewed ordinary helper",
+        "evidence_source": "Pinned compare 7f4632dee9a647ea7bef0e3861d97fa4e4ce8b8c...4a8d1c73e24d7017981bc5426de75de3aeb9d4db; fresh independent review and queue 7e2e5a9a5f026a22ebaca6031d0be925dad9de74",
+        "uncertainty": "Fresh postauthorization integration pending; no actual receipt/publication/native use or quota evidence."
+      }
+    },
+    {
+      "date": "2026-12-26T20:36:20.651Z",
+      "reason": "Independent R claims C-authorized exact candidate for fresh integration.",
+      "reviewed_head": "4a8d1c73e24d7017981bc5426de75de3aeb9d4db",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-cloud-f163-1798317232491",
+        "session_id": "r163_fresh",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub and cloud Linux",
+        "effort": null,
+        "contribution": "Claim C-authorized exact F-163 promotion",
+        "evidence_source": "main be4c452df87c2ad8f05a30c0159173d5a7241025, queue 305d91df8c078a219d9f3b72d5a10b680070b838, authorized be4c452df87c2ad8f05a30c0159173d5a7241025",
+        "uncertainty": "Fresh integration checks pending."
+      }
+    },
+    {
+      "date": "2026-12-26T20:38:07.368Z",
+      "reason": "Independent R promoted exact C-authorized F-163 helper after fresh integration checks and verified integration on main. C confirmation pending.",
+      "reviewed_head": "4a8d1c73e24d7017981bc5426de75de3aeb9d4db",
+      "integrated_sha": "c79db5fe96b3f8ea04965e8a192f81521cb3ab08",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-cloud-f163-1798317232491",
+        "session_id": "r163_fresh",
+        "harness": "ChatGPT",
+        "harness_version": null,
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "model_version": null,
+        "routing": "connected GitHub and verified TLS Linux cloud Git checkout",
+        "effort": null,
+        "contribution": "Fresh exact independent integration and non-force promotion of C-authorized ordinary helper",
+        "evidence_source": "C authorization be4c452df87c2ad8f05a30c0159173d5a7241025; candidate 4a8d1c73e24d7017981bc5426de75de3aeb9d4db; verified exact detached parent fefc6353eb716239b474c10ecd7b545b509da9b9, tree 2ade811176c33ab2e24c31abe4250894bc8d9b79, reviewed blob d278b6e1179fb309b41e8aee541318460a03a839; real preserved and synthetic checks; GitHub integration c79db5fe96b3f8ea04965e8a192f81521cb3ab08 parent/tree/blob verified, ancestral to observed main d6dc8738d4b4ebf2d112066cbff7a7b6de557409 (one queue-only commit ahead).",
+        "uncertainty": "Cloud usage and quota unavailable. No actual runtime, Mac, Docker, native provider, artifact verification or publication."
+      }
+    },
+    {
+      "date": "2026-12-26T20:38:40.573Z",
+      "reason": "C confirmed integrated SHA ancestor of main and exact reviewed single blob; independent fresh R suite 26/26, 42/42 self-test, 46/46 independent. Mark complete.",
+      "reviewed_head": "4a8d1c73e24d7017981bc5426de75de3aeb9d4db",
+      "integrated_sha": "c79db5fe96b3f8ea04965e8a192f81521cb3ab08",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub",
+        "effort": null,
+        "contribution": "Confirm independently promoted F-163; return F-162 bounded correction",
+        "evidence_source": "Main 6eea92c5aec60809b26e670a0852ac009f33dc16; F-163 integrated c79db5fe96b3f8ea04965e8a192f81521cb3ab08 ancestor with exact reviewed blob; F-162 pinned compare and R findings d6dc8738d4b4ebf2d112066cbff7a7b6de557409; fresh queue 9694ac18cb2f874109073d83b6cd7506d32c6b4c",
+        "uncertainty": "C did not run candidate tests; real R process evidence recorded. Native/Mac/Docker and cloud usage unknown."
+      }
+    }
+  ],
+  "promotion": {
+    "promoted_at": "2026-12-26T20:38:07.368Z",
+    "worker_id": "R-cloud-f163-1798317232491",
+    "role": "R",
+    "claim": {
+      "role": "R",
+      "worker_id": "R-cloud-f163-1798317232491",
+      "claimed_at": "2026-12-26T20:36:20.651Z",
+      "heartbeat_at": "2026-12-26T20:38:07.368Z",
+      "base_sha": "be4c452df87c2ad8f05a30c0159173d5a7241025"
+    },
+    "reviewed_head": "4a8d1c73e24d7017981bc5426de75de3aeb9d4db",
+    "reviewed_base": "7f4632dee9a647ea7bef0e3861d97fa4e4ce8b8c",
+    "integration_base": "fefc6353eb716239b474c10ecd7b545b509da9b9",
+    "integrated_sha": "c79db5fe96b3f8ea04965e8a192f81521cb3ab08",
+    "paths": [
+      "docs/tools/runtime-receipt-public.mjs"
+    ],
+    "commands": [
+      {
+        "command": "Verified TLS fetch main; detached clean parent; git apply --index exact reviewed binary diff; compare cached diff, whitespace, tree and blob checks",
+        "expected": "Exact sole reviewed path, no interference",
+        "observed": "Fresh main fefc6353eb716239b474c10ecd7b545b509da9b9; identical binary patch; whitespace clean; exact blob d278b6e1179fb309b41e8aee541318460a03a839; tree 2ade811176c33ab2e24c31abe4250894bc8d9b79 unchanged after checks; no unstaged/untracked files."
+      },
+      {
+        "command": "Pinned Node 24.11.0 and age/keygen 1.4.0; node --test",
+        "expected": "Preserved full suite pass",
+        "observed": "26/26, zero failed, skipped, cancelled."
+      },
+      {
+        "command": "Integrated candidate --self-test and separately generated independent fixture",
+        "expected": "All synthetic terminal, negative, approval and no-leak assertions pass",
+        "observed": "42/42 self-test and 46/46 independent synthetic assertions passed; no real artifact, provider or publication."
+      },
+      {
+        "command": "Create remote tree and compare tested tree; create commit; non-force expected-head main update; inspect remote parent/tree/blob/files and main ancestry",
+        "expected": "Only exact tested delta integrated",
+        "observed": "GitHub tree equal tested tree; non-force expected-head succeeded fefc6353eb716239b474c10ecd7b545b509da9b9 -> c79db5fe96b3f8ea04965e8a192f81521cb3ab08; remote exact parent/tree/blob, sole path, compare status ahead/behind=0 of observed main d6dc8738d4b4ebf2d112066cbff7a7b6de557409 with just queue change."
+      }
+    ],
+    "usage": {
+      "input_tokens": null,
+      "output_tokens": null,
+      "cache_read_tokens": null,
+      "cache_write_tokens": null,
+      "reported_cost": null,
+      "subscription_coverage": null,
+      "explanation": "Cloud model usage/quota not exposed; deterministic checks made no provider calls."
+    },
+    "elapsed_ms": 106717,
+    "retries": 0,
+    "interventions": 0,
+    "provenance": {
+      "role": "R",
+      "worker_id": "R-cloud-f163-1798317232491",
+      "session_id": "r163_fresh",
+      "harness": "ChatGPT",
+      "harness_version": null,
+      "model": "GPT-6.2",
+      "provider": "OpenAI",
+      "model_version": null,
+      "routing": "connected GitHub and verified TLS Linux cloud Git checkout",
+      "effort": null,
+      "contribution": "Fresh exact independent integration and non-force promotion of C-authorized ordinary helper",
+      "evidence_source": "C authorization be4c452df87c2ad8f05a30c0159173d5a7241025; candidate 4a8d1c73e24d7017981bc5426de75de3aeb9d4db; verified exact detached parent fefc6353eb716239b474c10ecd7b545b509da9b9, tree 2ade811176c33ab2e24c31abe4250894bc8d9b79, reviewed blob d278b6e1179fb309b41e8aee541318460a03a839; real preserved and synthetic checks; GitHub integration c79db5fe96b3f8ea04965e8a192f81521cb3ab08 parent/tree/blob verified, ancestral to observed main d6dc8738d4b4ebf2d112066cbff7a7b6de557409 (one queue-only commit ahead).",
+      "uncertainty": "Cloud usage and quota unavailable. No actual runtime, Mac, Docker, native provider, artifact verification or publication."
+    },
+    "limitations": [
+      "C confirmation pending. Offline synthetic receipt projection; no public receipt, actual artifact verification/publication, owner-laptop, Docker, native provider or paid infrastructure."
+    ]
+  }
+}

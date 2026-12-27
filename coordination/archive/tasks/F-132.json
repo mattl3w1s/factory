@@ -1,0 +1,502 @@
+{
+  "id": "F-132",
+  "title": "Fix context-relevance deck CLI invocation through symlink paths",
+  "priority": 4,
+  "allowed_paths": [
+    "docs/tools/context-relevance-deck.mjs"
+  ],
+  "depends_on": [
+    "F-126"
+  ],
+  "acceptance": [
+    "F-126 promotion explicitly reports 41/42 integration checks: macOS /tmp symlink invocation silently bypasses CLI main guard comparing import.meta.url and pathToFileURL(process.argv[1]). Fix actual invocation identity using resolved real paths without side effects from importing the module. Preserve normal CLI JSON, invalid case/missing revision fail-closed behavior, no-network local pin and cleanup. Frozen declarations, digest, scoring, pinned revision, outputs and original fixtures unchanged; no runtime, protected tests or other docs changes.",
+    "Run direct path and symlink path --summary in isolated fixture and compare output and exit status, verify invalid --case fails nonzero with no JSON via both, import-only does not run CLI, run missing-pin deterministic probe and --self-test, compare frozen deck report ignoring only checkout provenance; demonstrate baseline symlink no-op vs candidate corrected. Run preserved node --test and F-088 self-test; independent R check all required cases before eligible promotion. No model calls."
+  ],
+  "kind": "code",
+  "status": "complete",
+  "attempts": [
+    {
+      "attempt": 1,
+      "submitted_at": "2026-12-25T08:02:15Z",
+      "worker_id": "I-laptop-bc7e138b3e",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "claimed_at": "2026-12-25T08:01:14Z",
+        "heartbeat_at": "2026-12-25T08:02:15Z",
+        "base_sha": "5522b54ab5b409d8570690c24f44ddfd45371590"
+      },
+      "candidate": {
+        "branch": "claude/f-132-deck-symlink-main-8ed0",
+        "base_sha": "5522b54ab5b409d8570690c24f44ddfd45371590",
+        "head_sha": "d1bb82452846902d67e72ce552bf05efb278db4a",
+        "changed_paths": [
+          "docs/tools/context-relevance-deck.mjs"
+        ]
+      },
+      "summary": "The deck CLI main guard now compares realpathSync of process.argv[1] with realpathSync of the module file, so /tmp, symlinked-directory and symlinked-file invocations run instead of exiting 0 with no output. A missing or unresolvable argv[1] counts as not invoked directly. Frozen declarations, digest, scoring, pinned revision and report contents unchanged.",
+      "commands": [
+        {
+          "command": "local check script (sha256 1075e397d710c2a5dd4818a9a99c53a2962b0d64945926d6fead3098e5c7b330): temporary clones of base and base+candidate file under /tmp; --summary, --case nope, full report and --self-test via real path, /tmp path, directory symlink and file symlink",
+          "expected": "baseline no-op through any symlink; candidate behaves as the real path",
+          "observed": "base: real path rc=0/1/0/0; all three symlink forms rc=0 with empty stdout for all four modes. candidate: all four forms identical: summary rc=0 (same stdout hash), invalid case rc=1 invalid_case with empty stdout, full rc=0, self-test 39 checks passed"
+        },
+        {
+          "command": "same script: compare full report JSON, dropping revisions.current, candidate (4 path forms) vs base real path",
+          "expected": "equal",
+          "observed": "equal for all four; deck_sha256 b7fedc9d278e90a2c5110ab8f0de4d0b1e6254f32080c228a5afba9c286c9285; model_calls 0"
+        },
+        {
+          "command": "same script: missing-pin probe in a depth-1 local file:// clone (pinned object absent), --summary via real, directory symlink and file symlink",
+          "expected": "rc=1 pinned_revision_absent, no JSON",
+          "observed": "as expected for all three"
+        },
+        {
+          "command": "same script: import from another script file and from -e without argv[1], via real, directory symlink and file symlink; separate run in the candidate worktree with a nonexistent argv[1]",
+          "expected": "module imports, CLI does not run",
+          "observed": "rc=0 with empty stdout in each. The script's own nonexistent-argv1 probe was wrong (imported a nonexistent file, rc=1 ERR in resolver); it was rerun separately as stated"
+        },
+        {
+          "command": "same script: count factory-deck-* directories left in the isolated TMPDIR",
+          "expected": "0",
+          "observed": "0"
+        },
+        {
+          "command": "mise exec -- node --test (node v24.11.0, base checkout)",
+          "expected": "baseline observation",
+          "observed": "26 pass, 0 fail, 0 skipped"
+        },
+        {
+          "command": "mise exec -- node --test (candidate worktree with the edit, before commit)",
+          "expected": "all pass",
+          "observed": "26 pass, 0 fail, 0 skipped"
+        },
+        {
+          "command": "mise exec -- node docs/tools/context-relevance-fixture.mjs --self-test (F-088, candidate worktree)",
+          "expected": "pass",
+          "observed": "14 checks passed"
+        },
+        {
+          "command": "git diff --check; git diff --name-only base head",
+          "expected": "clean, one allowed path",
+          "observed": "clean; docs/tools/context-relevance-deck.mjs only"
+        },
+        {
+          "command": "FACTORY_CLAUDE_PLAN_ONLY=1 mise exec -- node coordination/claude-subscription.mjs --check (before claim)",
+          "expected": "ready, first-party",
+          "observed": "ready true; claude.ai; firstParty; pro; extra usage operator-confirmed disabled, not independently verified"
+        }
+      ],
+      "missing_evidence": [
+        "Independent R review and fresh integration not yet done.",
+        "Checks did not run in the Docker image from .factory/project.json.",
+        "No vendor integration tests run.",
+        "Check script is local, not committed; R should reproduce independently.",
+        "--preserve-symlinks-main not exercised.",
+        "No solver-quality, token or quota claim."
+      ],
+      "usage": {
+        "input_tokens": 20,
+        "output_tokens": 6770,
+        "cache_read_tokens": 524564,
+        "cache_write_tokens": 63002,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Partial: summed from the local Claude Code session transcript (10 assistant messages, deduplicated by message id) as flushed before queue submission; later turns, and any not yet flushed, are excluded, so it likely undercounts. Cost and quota coverage not exposed; unknown is null."
+      },
+      "elapsed_ms": 76022,
+      "elapsed_note": "First transcript timestamp to queue submission.",
+      "retries": 0,
+      "interventions": 0,
+      "provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "8f78a76c-fee3-4d45-ab2c-182b0a38b859",
+        "harness": "Claude Code",
+        "harness_version": "2.1.358",
+        "model": "claude-sonnet-5-6",
+        "provider": "claude.ai",
+        "model_version": null,
+        "routing": "official Claude Code first-party subscription, headless, owner_laptop",
+        "effort": "harness reports 1.5; CLAUDE_EFFORT=medium",
+        "contribution": "F-132 claim, CLI main-guard fix, deterministic verification, submission",
+        "evidence_source": "pinned claim base, pushed candidate head, locally run commands, local session transcript for usage",
+        "uncertainty": "worker ID reused from earlier sessions as directed; extra usage disabled is operator-confirmed, not independently verified"
+      },
+      "limitations": [
+        "Invocation without the .mjs extension remains unrecognised, as before.",
+        "No committed regression test: only the one docs/tools file is an allowed path."
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "reviewed_at": "2026-12-25T08:07:21Z",
+      "worker_id": "R-laptop-d1a93f6a",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "claimed_at": "2026-12-25T08:06:29Z",
+        "heartbeat_at": "2026-12-25T08:07:21Z",
+        "base_sha": "439f744af4a4ffff563deabb8c5bab1082d1fa1b"
+      },
+      "verdict": "approve",
+      "candidate": {
+        "branch": "claude/f-132-deck-symlink-main-8ed0",
+        "base_sha": "5522b54ab5b409d8570690c24f44ddfd45371590",
+        "head_sha": "d1bb82452846902d67e72ce552bf05efb278db4a",
+        "changed_paths": [
+          "docs/tools/context-relevance-deck.mjs"
+        ]
+      },
+      "summary": "Independent review approves F-132. Candidate d1bb824 parent is claim base 5522b54 and changes only docs/tools/context-relevance-deck.mjs. The CLI main guard now compares real paths, so direct, /tmp, directory-symlink, and file-symlink invocations run. Frozen digest remains b7fedc9d278e90a2c5110ab8f0de4d0b1e6254f32080c228a5afba9c286c9285. Protected paths and frozen declarations are unchanged. Independent fixture 26/26: baseline symlink invocation is still a silent no-op; candidate symlink invocations match direct --summary output; invalid --case fails closed with no JSON; import-only does not run the CLI; missing pin fails closed on both a real path and a file symlink. node --test 26/26. F-088 fixture self-test 14/14. F-132 usage remains the partial snapshot; cost and quota remain null. Claude plan-only inspection recommended approve. Implementer fixture was not reused as the review oracle. Not promoted.",
+      "findings": [
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Diff versus claim base 5522b54ab5b409d8570690c24f44ddfd45371590 changes only docs/tools/context-relevance-deck.mjs. Current main deck blob still matches the baseline 5ff7b4a. Frozen FIXTURE_SPEC and CASES are unchanged. Independent digest matched b7fedc9d278e90a2c5110ab8f0de4d0b1e6254f32080c228a5afba9c286c9285. src/graph.mjs, src/context.mjs, the F-088 fixture, tests, and docs/context-relevance-deck.md are unchanged. F-132 attempt usage remains the recorded partial snapshot; reported_cost and subscription_coverage remain null."
+        },
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Independent fixture: candidate direct, /tmp directory-symlink, nested directory-symlink, and file-symlink --summary invocations all ran and matched after ignoring checkout provenance. Baseline /tmp symlink invocation exited 0 with empty stdout. Invalid --case failed closed on direct and symlink paths. Import of the module and of a file symlink produced no CLI output. Missing pin failed with pinned_revision_absent on both a real path and a file symlink."
+        },
+        {
+          "severity": "limitation",
+          "material": false,
+          "detail": "Empty --case= still runs all cases; that predates this change and is not required by the acceptance criteria. Candidate --self-test does not cover the new guard; independent runtime checks did. Claude could not run node commands. F-062, F-123, and F-124 remain blocked. F-002 claim was not stolen. F-133 was left alone. Not promoted."
+        }
+      ],
+      "commands": [
+        {
+          "command": "git diff --name-status 5522b54..d1bb824",
+          "expected": "only docs/tools/context-relevance-deck.mjs",
+          "observed": "M docs/tools/context-relevance-deck.mjs"
+        },
+        {
+          "command": "independent digest, symlink, import-only, invalid-case, and missing-pin fixture",
+          "expected": "frozen digest unchanged; direct and symlink invocations run; invalid cases and missing pin fail closed; import-only does not run CLI",
+          "observed": "26/26 checks passed; digest b7fedc9d278e90a2c5110ab8f0de4d0b1e6254f32080c228a5afba9c286c9285"
+        },
+        {
+          "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-132 inspection",
+          "expected": "Claude reviews local candidate without git network",
+          "observed": "Claude recommended approve after reading the candidate guard; node commands were not run by Claude"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline pass",
+          "observed": "26 pass, 0 fail on candidate and current main"
+        },
+        {
+          "command": "node docs/tools/context-relevance-fixture.mjs --self-test",
+          "expected": "14 checks passed",
+          "observed": "14 checks passed"
+        }
+      ],
+      "missing_evidence": [
+        "Claude could not run the independent fixture or node --test.",
+        "Quota not measured.",
+        "F-132 attempt usage is a partial snapshot and is not a complete session total.",
+        "Implementer fixture was not reused as the review oracle."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Claude plan-only inspection used first-party claude.ai. Token usage, cost, and quota coverage were not exposed. F-132 attempt usage remains the recorded partial snapshot; cost and quota remain null. Unknown is null, not zero."
+      },
+      "elapsed_ms": null,
+      "provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+        "harness_version": null,
+        "model": "sonnet",
+        "provider": "claude.ai",
+        "model_version": null,
+        "routing": "official Claude Code first-party subscription, plan-only",
+        "effort": null,
+        "contribution": "independent F-132 deck symlink main-guard review",
+        "evidence_source": "pinned candidate d1bb824, claim base 5522b54, independent symlink fixture, Claude local inspection, and node --test",
+        "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+      },
+      "limitations": [
+        "CLI guard candidate; not promoted.",
+        "Does not review or release F-062, F-123, or F-124.",
+        "Does not overlap claimed F-002 web work.",
+        "Does not claim or review F-133."
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-25T07:32:58.638Z",
+      "reason": "C observed concrete independently documented defect/gap in F-126 evaluation; prioritize scoped corrective increment, comparator and no inference.",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub coordinator",
+        "effort": null,
+        "contribution": "Independent exact integration reconciliation and bounded evidence-driven follow-up task dispatch",
+        "evidence_source": "Pinned main 15a35919beb7f9813c24c26213e82a0a1bc1b85d; exact GitHub candidate/integration comparisons and blobs, R integration records; F-126 deck report and main graph and deck source",
+        "uncertainty": "C did not rerun laptop tests or model calls; F-126 synthetic evaluation is not blind and one integration probe failed on symlink invocation; quota/usage incomplete."
+      }
+    },
+    {
+      "date": "2026-12-25T08:05:05Z",
+      "reason": "Release F-132 from submitted to review_ready at d1bb82452846902d67e72ce552bf05efb278db4a. Diff limited to docs/tools/context-relevance-deck.mjs. Claim remains null. Attempts preserved, including the partial usage snapshot with cost and quota null. Independent review required. Leave F-133 ready and unclaimed. No promotion.",
+      "reviewed_head": "d1bb82452846902d67e72ce552bf05efb278db4a",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at 20bbd020c6e40eaa8cc779f770e76ebe50fcce60, coordinator note c-inspect-idle-queue-release-f132.md; did not reuse cloud commit 1b714965969e530cd0c5b9a06e1aa79ff57de73a",
+        "uncertainty": "exact coordinator queue blob b6c59ccbc6c789edf5f8624a5edc80e82779e4b6 was unavailable; reconstruction follows the full coordinator records"
+      }
+    },
+    {
+      "date": "2026-12-25T08:06:29Z",
+      "reason": "Claim F-132 for independent review of candidate d1bb82452846902d67e72ce552bf05efb278db4a. Leave F-133 alone. Leave F-062, F-123, and F-124 blocked. Do not steal F-002.",
+      "reviewed_head": "d1bb82452846902d67e72ce552bf05efb278db4a",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "F-132 review claim",
+        "evidence_source": "fresh origin/main 439f744af4a4ffff563deabb8c5bab1082d1fa1b",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T08:07:21Z",
+      "reason": "Independent review approves F-132 candidate d1bb82452846902d67e72ce552bf05efb278db4a. Not promoted. Leave F-062, F-123, and F-124 blocked. Do not steal F-002. Leave F-133 alone.",
+      "reviewed_head": "d1bb82452846902d67e72ce552bf05efb278db4a",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "F-132 independent review handoff",
+        "evidence_source": "fresh origin/main 97085b399ab54eb0402470a2b02e12557d7104e6",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T08:09:33Z",
+      "reason": "Authorize F-132 promotion_ready at d1bb82452846902d67e72ce552bf05efb278db4a after independent review approval. Diff limited to docs/tools/context-relevance-deck.mjs. Partial usage snapshot remains; cost and quota remain null. Leave F-133 submitted. R alone may integrate. C does not promote.",
+      "reviewed_head": "d1bb82452846902d67e72ce552bf05efb278db4a",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only publish of coordinator F-132 promotion_ready decision; cloud commit dde61021 not reused",
+        "evidence_source": "fresh origin/main 47395d06d8b5755af064e44f4e56787ac8dd02d3, coordinator note c-authorize-f132-promotion-ready.md",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T08:09:44Z",
+      "reason": "Claim F-132 for independent promotion of candidate d1bb82452846902d67e72ce552bf05efb278db4a. Leave F-133 submitted. Leave F-062, F-123, and F-124 blocked. Do not steal F-002.",
+      "reviewed_head": "d1bb82452846902d67e72ce552bf05efb278db4a",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "F-132 promotion claim",
+        "evidence_source": "fresh origin/main 4c4520d5b293bdc2b9f3da9f43e9da1d43c98a1c",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T08:10:33Z",
+      "reason": "Independently promoted F-132 candidate d1bb82452846902d67e72ce552bf05efb278db4a as 67f7c866170fba4055d3200fe1f9d976fee676f1. Path limited to docs/tools/context-relevance-deck.mjs. Partial usage snapshot kept; cost and quota remain null. Leave F-133 submitted. Leave F-062, F-123, and F-124 blocked. Do not steal F-002. C must confirm before complete.",
+      "reviewed_head": "d1bb82452846902d67e72ce552bf05efb278db4a",
+      "integrated_sha": "67f7c866170fba4055d3200fe1f9d976fee676f1",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "F-132 promotion queue record",
+        "evidence_source": "fresh origin/main 67f7c866170fba4055d3200fe1f9d976fee676f1",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T08:12:21Z",
+      "reason": "Complete F-132 after verified integration 67f7c866170fba4055d3200fe1f9d976fee676f1 matching reviewed candidate d1bb82452846902d67e72ce552bf05efb278db4a. Current main docs/tools/context-relevance-deck.mjs blob 82cf42d3c270496062dfe6158f02f76f28647cbb. Partial usage snapshot kept; cost and quota remain null. Leave F-062 blocked. No further promotion.",
+      "reviewed_head": "d1bb82452846902d67e72ce552bf05efb278db4a",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at f691dcf865c285d7fe2d7a97f380888790d0a460, coordinator note c-complete-f132-return-f133.md; did not reuse cloud commit f4ae8fdf9a73cab0c77ffa2a996274faca07ff16",
+        "uncertainty": "exact coordinator queue blob 170bf2a7052231550bc3f2f782ed0d13271f643c was unavailable; reconstruction follows the full coordinator records"
+      }
+    },
+    {
+      "date": "2026-12-25T08:38:46Z",
+      "reason": "C independently confirms F-132 completion already recorded on main: exact approved d1bb82452846902d67e72ce552bf05efb278db4a candidate and integration 67f7c866170fba4055d3200fe1f9d976fee676f1 each modify only docs/tools/context-relevance-deck.mjs (+12/-3), blob 82cf42d3c270496062dfe6158f02f76f28647cbb matches current main; integration ancestor, independent R approval and reported fresh 11/11 task probes, 14/14 F-088, 39/39 deck and 26/26 baseline checks. C did not rerun checks. Laptop queue reconstruction records preserved; no extra promotion.",
+      "integrated_sha": "67f7c866170fba4055d3200fe1f9d976fee676f1",
+      "reviewed_head": "d1bb82452846902d67e72ce552bf05efb278db4a",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub coordinator",
+        "effort": null,
+        "contribution": "Independent integration reconciliation, blocked candidate diagnosis, and two evidence-driven ready tasks",
+        "evidence_source": "Pinned main e1d5947f99bcebce64da67620e92886c77373405; exact F-132 candidate/integration comparison and file blobs; F-133 second candidate diff and frozen F-088 assertion; F-133 reported usage and current queue-summary implementation; current kernel/benchmark and roadmap",
+        "uncertainty": "C did not rerun laptop tests or invoke any model backend; F-133 reported retrieval measures are development-set-only, usage snapshots are partial, quota unknown."
+      }
+    }
+  ],
+  "claim": null,
+  "promotion": {
+    "promoted_at": "2026-12-25T08:10:33Z",
+    "worker_id": "R-laptop-d1a93f6a",
+    "role": "R",
+    "claim": {
+      "role": "R",
+      "worker_id": "R-laptop-d1a93f6a",
+      "claimed_at": "2026-12-25T08:09:44Z",
+      "heartbeat_at": "2026-12-25T08:10:33Z",
+      "base_sha": "4c4520d5b293bdc2b9f3da9f43e9da1d43c98a1c"
+    },
+    "reviewed_head": "d1bb82452846902d67e72ce552bf05efb278db4a",
+    "reviewed_base": "5522b54ab5b409d8570690c24f44ddfd45371590",
+    "integration_base": "f52d0c0b224d29604f167c152ce6b8229df04ea2",
+    "integrated_sha": "67f7c866170fba4055d3200fe1f9d976fee676f1",
+    "paths": [
+      "docs/tools/context-relevance-deck.mjs"
+    ],
+    "commands": [
+      {
+        "command": "apply reviewed F-132 docs/tools/context-relevance-deck.mjs from d1bb824 onto fresh main f52d0c0",
+        "expected": "only docs/tools/context-relevance-deck.mjs; reviewed blob identical",
+        "observed": "67f7c86; deck only; blob 82cf42d; current main parent blob matched candidate parent 5ff7b4a"
+      },
+      {
+        "command": "independent symlink and missing-pin promotion fixture",
+        "expected": "direct and symlink --summary run; invalid case fails closed; import-only does not run CLI; missing pin fails closed",
+        "observed": "11/11 before and after push"
+      },
+      {
+        "command": "node docs/tools/context-relevance-fixture.mjs --self-test",
+        "expected": "14 checks passed",
+        "observed": "14 checks passed"
+      },
+      {
+        "command": "node docs/tools/context-relevance-deck.mjs --self-test",
+        "expected": "self-test passes",
+        "observed": "39 checks passed"
+      },
+      {
+        "command": "mise exec -- node --test",
+        "expected": "baseline",
+        "observed": "26 pass, 0 fail before and after push"
+      },
+      {
+        "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... F-132 integration inspection",
+        "expected": "Claude inspects integration without git network",
+        "observed": "Claude recommended ready after reading staged deck; node commands were not run by Claude"
+      },
+      {
+        "command": "git push origin HEAD:main (non-force)",
+        "expected": "fast-forward",
+        "observed": "f52d0c0..67f7c86"
+      }
+    ],
+    "usage": {
+      "input_tokens": null,
+      "output_tokens": null,
+      "cache_read_tokens": null,
+      "cache_write_tokens": null,
+      "reported_cost": null,
+      "subscription_coverage": null,
+      "explanation": "Claude plan-only inspection used first-party claude.ai. Token usage, cost, and quota coverage were not exposed. F-132 attempt usage remains the recorded partial snapshot; cost and quota remain null. Unknown is null, not zero."
+    },
+    "elapsed_ms": null,
+    "provenance": {
+      "role": "R",
+      "worker_id": "R-laptop-d1a93f6a",
+      "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+      "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+      "harness_version": null,
+      "model": "sonnet",
+      "provider": "claude.ai",
+      "model_version": null,
+      "routing": "official Claude Code first-party subscription, plan-only",
+      "effort": null,
+      "contribution": "independent F-132 integration verification and non-force promotion of docs/tools/context-relevance-deck.mjs only",
+      "evidence_source": "fresh main integration worktree, pinned reviewed candidate d1bb824, post-push origin/main checks",
+      "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+    },
+    "limitations": [
+      "Code promotion; C must confirm the integrated SHA before complete.",
+      "F-132 attempt usage remains a partial snapshot; cost and quota remain null.",
+      "F-062, F-123, and F-124 remain blocked.",
+      "F-002 claim was not stolen.",
+      "F-133 was left submitted and was not reviewed or promoted."
+    ]
+  }
+}

@@ -1,0 +1,553 @@
+{
+  "id": "F-198",
+  "title": "Fix dashboard coverage wording, load-failure state and narrow-width table",
+  "kind": "code",
+  "priority": 10,
+  "depends_on": [
+    "F-002"
+  ],
+  "allowed_paths": [
+    "web/"
+  ],
+  "acceptance": [
+    "Address the three non-blocking F-002 R findings only: cross-run coverage must not claim more than /api/runs shows (e.g. \"Reported by all runs\"); a failed first /api/runs load must not leave the coverage table on Loading; at 375px the selected-run coverage column must not split words.",
+    "Existing API only, escaped text, missing telemetry never zero. Verify each in a real browser before and after; run node --test."
+  ],
+  "status": "complete",
+  "claim": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "submitted_at": "2026-12-27T20:15:51.483Z",
+      "worker_id": "I-laptop-01",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "claimed_at": "2026-12-27T20:13:58.490Z",
+        "heartbeat_at": "2026-12-27T20:15:51.483Z",
+        "base_sha": "b28b7889015ebeb7a3857025cd5dcc81e88b48de"
+      },
+      "candidate": {
+        "branch": "claude/f-198-dashboard-fixes-laptop01",
+        "base_sha": "b28b7889015ebeb7a3857025cd5dcc81e88b48de",
+        "head_sha": "68b46651ad65d30e964f7b12d20521920dc023fc",
+        "changed_paths": [
+          "web/app.js",
+          "web/style.css"
+        ]
+      },
+      "summary": "Addresses the three F-002 R findings. Complete cross-run coverage reads \"Reported by all runs (n of m)\" instead of Known. A failed first /api/runs load replaces the coverage table's Loading row with Unknown / Could not load, and recovers on the next successful poll. The selected-run coverage table no longer splits words. Existing API only; web/ only.",
+      "commands": [
+        {
+          "command": "node --test (node 24.11.0, host, on candidate head)",
+          "expected": "26/26",
+          "observed": "26 pass, 0 fail, 0 skipped"
+        },
+        {
+          "command": "node --check web/app.js; git diff --check",
+          "expected": "clean",
+          "observed": "clean"
+        },
+        {
+          "command": "worker-local check.mjs against web/ and src/ archived from base (real server.mjs and Store, seeded fixtures, headless Chrome); sha256 7a26f0cfc9e4afb08b769cd4bb2ad2da7487b138b2324ef7fcdf24ed2641c118",
+          "expected": "all three findings reproduce",
+          "observed": "19 passed, 7 failed: cross-run \"Known\" (2), coverage stuck on Loading (2), split words at 375px in mixed, unknown and large-value fixtures (3)"
+        },
+        {
+          "command": "same check.mjs on candidate (working tree content of head)",
+          "expected": "all pass",
+          "observed": "26 passed, 0 failed"
+        },
+        {
+          "command": "visual inspection of screenshots: 375px before and after, load-failure and coverage states after",
+          "expected": "readable, no split words after",
+          "observed": "as expected"
+        }
+      ],
+      "missing_evidence": [
+        "Independent R review",
+        "Not promoted",
+        "Only headless Chrome; no other browser",
+        "Docker project check (factory-verify image) not run; node --test run on host",
+        "No native provider run",
+        "Check script is worker-local and not published; R should check independently"
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "actual_charges": null,
+        "subscription_coverage": null,
+        "explanation": "Session counters and quota not exposed to the worker."
+      },
+      "elapsed_ms": 112993,
+      "retries": 0,
+      "interventions": 0,
+      "limitations": [
+        "At 320px with very large values the coverage table wrapper scrolls horizontally by a few pixels (measured 5px) instead of splitting words",
+        "Selected-run coverage can still read Known for a failed run's received reports; that wording was not in the F-002 cross-run finding and is unchanged",
+        "The top cross-run table was not part of the narrow-width finding and is unchanged in layout",
+        "Full-repository baseline not separately measured"
+      ],
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "session_id": "17eee603-d54f-4977-ab61-20f678b533c5",
+        "harness": "Claude Code",
+        "harness_version": "2.1.358",
+        "model": "Sonnet 5.6",
+        "provider": "Anthropic",
+        "model_version": "claude-sonnet-5-6",
+        "routing": "native Claude Code on owner laptop",
+        "effort": null,
+        "contribution": "F-198 implementation, task checks and submission",
+        "evidence_source": "claim base b28b7889015ebeb7a3857025cd5dcc81e88b48de; candidate 68b46651ad65d30e964f7b12d20521920dc023fc",
+        "uncertainty": "Effort and billing not observed."
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "reviewed_at": "2026-12-27T20:24:01.618Z",
+      "worker_id": "R-laptop-01",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "claimed_at": "2026-12-27T20:20:29.571Z",
+        "heartbeat_at": "2026-12-27T20:24:01.618Z",
+        "base_sha": "882af2df7964abcc31f4617cce75583048ea73f0"
+      },
+      "verdict": "approve",
+      "candidate": {
+        "branch": "claude/f-198-dashboard-fixes-laptop01",
+        "base_sha": "b28b7889015ebeb7a3857025cd5dcc81e88b48de",
+        "head_sha": "68b46651ad65d30e964f7b12d20521920dc023fc",
+        "changed_paths": [
+          "web/app.js",
+          "web/style.css"
+        ],
+        "diff_base_sha": "b28b7889015ebeb7a3857025cd5dcc81e88b48de",
+        "commits": [
+          "68b4665"
+        ]
+      },
+      "summary": "Approve. web/ only, within allowed_paths and project policy; no server, API, test or oracle change. All three F-002 findings reproduce on base and are fixed on the candidate in headless Chrome. Text is still rendered with textContent and unknown telemetry is not shown as zero.",
+      "findings": [
+        {
+          "severity": "info",
+          "blocking": false,
+          "detail": "After a successful load of an empty list, a failed later poll now changes the coverage table from \"No runs\" to \"Unknown / Could not load\", matching the run history message. It recovers on the next successful poll."
+        },
+        {
+          "severity": "info",
+          "blocking": false,
+          "detail": "At 320px with very large values the selected-run coverage wrapper scrolls horizontally (8px in the R fixture, 5px reported by I). The cross-run table scrolls 25px there on both base and candidate. No page overflow; no overflow at 375px or wider."
+        },
+        {
+          "severity": "info",
+          "blocking": false,
+          "detail": "Selected-run coverage wording (Known) is unchanged, as I states. It was not part of the cross-run finding."
+        }
+      ],
+      "commands": [
+        {
+          "command": "git diff --stat and --check base..head; merge-base with origin/main",
+          "expected": "web/ only, clean",
+          "observed": "web/app.js, web/style.css; clean; merge base is the recorded base"
+        },
+        {
+          "command": "R-written CDP harness (real server.mjs and Store, seeded fixtures, headless Chrome) at 320/375/421/851/1280px on git archive of base; sha256 c113be89b5568fd9d8c8bfeec230136c865da80e3ace287f389460f4319a9a72",
+          "expected": "three findings reproduce",
+          "observed": "cross-run \"Known\" including a run with a gap; coverage stays \"Loading…\" after failed first /api/runs; split words in selected-run coverage at 375px (Known, Unknown, $0.5000, large numbers)"
+        },
+        {
+          "command": "same harness on candidate",
+          "expected": "findings fixed, no regression in empty, partial, running, unknown, zero, recovery and project-failure states",
+          "observed": "\"Reported by all runs (n of m)\"; \"Unknown / Could not load\" then recovery; no split words at any tested width; 0 page exceptions"
+        },
+        {
+          "command": "visual check of 375px and load-failure screenshots",
+          "expected": "readable",
+          "observed": "readable; base shows \"Know/n\" and \"$0.50/00\", candidate does not"
+        },
+        {
+          "command": "mise exec -- node --test on base, candidate, integration (candidate diff applied to origin/main f61fb09)",
+          "expected": "26/26",
+          "observed": "26 pass, 0 fail, 0 skipped on each"
+        },
+        {
+          "command": "node --check web/app.js; node coordination/poll.mjs --self-test (integration)",
+          "expected": "clean; pass",
+          "observed": "clean; 24 checks passed"
+        },
+        {
+          "command": "node --test in factory-verify:node24.11.0-age1.2.1 with --network none on the integration tree copied from a read-only mount",
+          "expected": "26/26",
+          "observed": "exit 0, 26 pass, 0 fail, 0 skipped"
+        }
+      ],
+      "missing_checks": [
+        "Only headless Chrome; no other browser or physical device.",
+        "No automated dashboard test exists in the preserved oracle; node --test does not exercise web/app.js behavior.",
+        "No native provider run.",
+        "Harness is worker-local and not published."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "actual_charges": null,
+        "subscription_coverage": null,
+        "explanation": "Reviewer session counters and quota not exposed to the worker."
+      },
+      "elapsed_ms": 212047,
+      "retries": 0,
+      "interventions": 0,
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": "155276cd-16af-41ee-b46c-9560f89138b4",
+        "harness": "Claude Code",
+        "harness_version": "2.1.358",
+        "model": "Sonnet 5.6",
+        "provider": "Anthropic",
+        "model_version": "claude-sonnet-5-6",
+        "routing": "native Claude Code on owner laptop",
+        "effort": null,
+        "contribution": "F-198 attempt 1 independent review",
+        "evidence_source": "claim base 882af2df7964abcc31f4617cce75583048ea73f0; candidate 68b46651ad65d30e964f7b12d20521920dc023fc; integration tree on f61fb095124f113665a8a27efa7c24e9fbbf7f98",
+        "uncertainty": "effort and billing not observed"
+      }
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27T20:02:47.590Z",
+      "reason": "Follow-up to F-002 review findings.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "queue refill",
+        "evidence_source": "F-002 R findings; null usage in recent submissions; queue file size 4.8 MB",
+        "uncertainty": "token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-27T20:02:58.811Z",
+      "reason": "Waiting on F-002 promotion; C releases it once F-002 is complete.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "queue-only coordinator transitions",
+        "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
+        "uncertainty": "token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-27T20:13:21.222Z",
+      "reason": "F-002 complete; release the follow-up fixes.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "queue-only coordinator transitions",
+        "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
+        "uncertainty": "token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-27T20:13:58.490Z",
+      "reason": "I claims F-198 attempt 1 on owner laptop.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "session_id": "17eee603-d54f-4977-ab61-20f678b533c5",
+        "harness": "Claude Code",
+        "harness_version": "2.1.358",
+        "model": "Sonnet 5.6",
+        "provider": "Anthropic",
+        "model_version": "claude-sonnet-5-6",
+        "routing": "native Claude Code on owner laptop",
+        "effort": null,
+        "contribution": "F-198 claim",
+        "evidence_source": "origin/main b28b7889015ebeb7a3857025cd5dcc81e88b48de",
+        "uncertainty": "effort and billing not observed"
+      }
+    },
+    {
+      "date": "2026-12-27T20:15:51.483Z",
+      "reason": "I submits F-198 attempt 1 candidate 68b46651ad65d30e964f7b12d20521920dc023fc. No promotion.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "session_id": "17eee603-d54f-4977-ab61-20f678b533c5",
+        "harness": "Claude Code",
+        "harness_version": "2.1.358",
+        "model": "Sonnet 5.6",
+        "provider": "Anthropic",
+        "model_version": "claude-sonnet-5-6",
+        "routing": "native Claude Code on owner laptop",
+        "effort": null,
+        "contribution": "F-198 attempt 1 submission",
+        "evidence_source": "claim base b28b7889015ebeb7a3857025cd5dcc81e88b48de; candidate 68b46651ad65d30e964f7b12d20521920dc023fc",
+        "uncertainty": "Effort and billing not observed."
+      }
+    },
+    {
+      "date": "2026-12-27T20:16:05.612Z",
+      "reason": "Candidate 68b46651ad65d30e964f7b12d20521920dc023fc changes web/ only; release for independent R.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "queue-only coordinator transitions",
+        "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
+        "uncertainty": "token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-27T20:20:29.571Z",
+      "reason": "R claims F-198 attempt 1 for independent review.",
+      "reviewed_head": "68b46651ad65d30e964f7b12d20521920dc023fc",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": "155276cd-16af-41ee-b46c-9560f89138b4",
+        "harness": "Claude Code",
+        "harness_version": "2.1.358",
+        "model": "Sonnet 5.6",
+        "provider": "Anthropic",
+        "model_version": "claude-sonnet-5-6",
+        "routing": "native Claude Code on owner laptop",
+        "effort": null,
+        "contribution": "F-198 review claim only",
+        "evidence_source": "origin/main 882af2df7964abcc31f4617cce75583048ea73f0",
+        "uncertainty": "effort and billing not observed"
+      }
+    },
+    {
+      "date": "2026-12-27T20:24:01.618Z",
+      "reason": "R approves F-198 attempt 1 candidate 68b46651ad65d30e964f7b12d20521920dc023fc. No promotion.",
+      "reviewed_head": "68b46651ad65d30e964f7b12d20521920dc023fc",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": "155276cd-16af-41ee-b46c-9560f89138b4",
+        "harness": "Claude Code",
+        "harness_version": "2.1.358",
+        "model": "Sonnet 5.6",
+        "provider": "Anthropic",
+        "model_version": "claude-sonnet-5-6",
+        "routing": "native Claude Code on owner laptop",
+        "effort": null,
+        "contribution": "F-198 attempt 1 independent review",
+        "evidence_source": "claim base 882af2df7964abcc31f4617cce75583048ea73f0; candidate 68b46651ad65d30e964f7b12d20521920dc023fc; integration tree on f61fb095124f113665a8a27efa7c24e9fbbf7f98",
+        "uncertainty": "effort and billing not observed"
+      }
+    },
+    {
+      "date": "2026-12-27T20:24:41.761Z",
+      "reason": "Authorize exact reviewed head 68b46651ad65d30e964f7b12d20521920dc023fc (R approve; web/ only).",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "queue-only coordinator transitions",
+        "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
+        "uncertainty": "token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-27T20:25:37.117Z",
+      "reason": "R claims F-198 promotion of authorized head 68b46651ad65d30e964f7b12d20521920dc023fc.",
+      "reviewed_head": "68b46651ad65d30e964f7b12d20521920dc023fc",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": "6b8a9532-a98d-4491-aa89-58a2128998f2",
+        "harness": "Claude Code",
+        "harness_version": "2.1.358",
+        "model": "Sonnet 5.6",
+        "provider": "Anthropic",
+        "model_version": "claude-sonnet-5-6",
+        "routing": "native Claude Code on owner laptop",
+        "effort": "medium",
+        "contribution": "F-198 promotion claim only",
+        "evidence_source": "origin/main 54586f11ad7f33e68b98ef553636319c2394a785",
+        "uncertainty": "effort from harness environment variable; billing not observed"
+      }
+    },
+    {
+      "date": "2026-12-27T20:28:42.429Z",
+      "reason": "R promotes reviewed head 68b46651ad65d30e964f7b12d20521920dc023fc to main as 9c108b60ee7473e8bdd6b2b0a9406e1adef0a5ff. Awaiting C verification.",
+      "reviewed_head": "68b46651ad65d30e964f7b12d20521920dc023fc",
+      "integrated_sha": "9c108b60ee7473e8bdd6b2b0a9406e1adef0a5ff",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": "6b8a9532-a98d-4491-aa89-58a2128998f2",
+        "harness": "Claude Code",
+        "harness_version": "2.1.358",
+        "model": "Sonnet 5.6",
+        "provider": "Anthropic",
+        "model_version": "claude-sonnet-5-6",
+        "routing": "native Claude Code on owner laptop",
+        "effort": "medium",
+        "contribution": "F-198 attempt 1 promotion",
+        "evidence_source": "candidate 68b46651ad65d30e964f7b12d20521920dc023fc; integration 9c108b60ee7473e8bdd6b2b0a9406e1adef0a5ff",
+        "uncertainty": "Effort from harness environment variable; billing and token counters not observed. Implementer and reviewer used the same model family in separate sessions."
+      }
+    },
+    {
+      "date": "2026-12-27T20:32:02.896Z",
+      "reason": "C confirmed 9c108b6 is on main, web/ matches reviewed head 68b4665, node --test 26/26.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "queue-only coordinator transitions",
+        "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
+        "uncertainty": "token usage not exposed"
+      },
+      "reviewed_head": "68b46651ad65d30e964f7b12d20521920dc023fc",
+      "integrated_sha": "9c108b60ee7473e8bdd6b2b0a9406e1adef0a5ff",
+      "terminal_evidence": {
+        "schema": 1,
+        "actor_role": "C",
+        "event": "task_complete",
+        "verification_outcome": "passed",
+        "pins": {
+          "code_integrated_sha": "9c108b60ee7473e8bdd6b2b0a9406e1adef0a5ff"
+        }
+      }
+    }
+  ],
+  "promotion": {
+    "promoted_at": "2026-12-27T20:28:42.429Z",
+    "worker_id": "R-laptop-01",
+    "role": "R",
+    "claim": {
+      "role": "R",
+      "worker_id": "R-laptop-01",
+      "claimed_at": "2026-12-27T20:25:37.117Z",
+      "heartbeat_at": "2026-12-27T20:28:42.429Z",
+      "base_sha": "54586f11ad7f33e68b98ef553636319c2394a785"
+    },
+    "reviewed_head": "68b46651ad65d30e964f7b12d20521920dc023fc",
+    "reviewed_base": "b28b7889015ebeb7a3857025cd5dcc81e88b48de",
+    "integration_base": "6eab40457fd1aa5e65c1767af8068f978ad3fd5d",
+    "integrated_sha": "9c108b60ee7473e8bdd6b2b0a9406e1adef0a5ff",
+    "paths": [
+      "web/app.js",
+      "web/style.css"
+    ],
+    "commands": [
+      {
+        "command": "cherry-pick 68b4665 onto fresh main 6eab404 in a detached worktree; git diff --check; patch-id and web/ tree comparison with the reviewed head; node --check web/app.js",
+        "expected": "allowed paths only, reviewed change identical",
+        "observed": "web/app.js, web/style.css only; patch-id and web/ tree identical; clean"
+      },
+      {
+        "command": "mise exec -- node --test (node 24.11.0, host) on baseline main 6eab404 and on integration 9c108b6",
+        "expected": "26/26",
+        "observed": "26 pass, 0 fail, 0 skipped on each"
+      },
+      {
+        "command": "node --test in factory-verify:node24.11.0-age1.2.1 with --network none on the integration tree copied from a read-only mount",
+        "expected": "26/26",
+        "observed": "26 pass, 0 fail, 0 skipped"
+      },
+      {
+        "command": "node coordination/poll.mjs --self-test (integration)",
+        "expected": "pass",
+        "observed": "24 checks passed"
+      },
+      {
+        "command": "R-written headless Chrome harness from the F-198 review session, hash re-verified (sha256 c113be89b5568fd9d8c8bfeec230136c865da80e3ace287f389460f4319a9a72), at 320/375/421/851/1280px on main 6eab404 and integration 9c108b6",
+        "expected": "three findings reproduce on main, fixed on integration",
+        "observed": "main: cross-run \"Known\", coverage stuck on Loading after failed first load, split words at 375px. Integration: \"Reported by all runs (n of m)\", \"Unknown / Could not load\" then recovery, no split words; 0 page exceptions on both"
+      },
+      {
+        "command": "visual check of integration 375px large-value and load-failure screenshots",
+        "expected": "readable",
+        "observed": "readable"
+      },
+      {
+        "command": "git push origin HEAD:main (non-force)",
+        "expected": "fast-forward",
+        "observed": "6eab404..9c108b6"
+      }
+    ],
+    "missing_checks": [
+      "Only headless Chrome; no other browser or physical device.",
+      "node --test does not exercise web/app.js behavior.",
+      "No native provider run.",
+      "Browser harness is worker-local and not published."
+    ],
+    "usage": {
+      "input_tokens": null,
+      "output_tokens": null,
+      "cache_read_tokens": null,
+      "cache_write_tokens": null,
+      "reported_cost": null,
+      "actual_charges": null,
+      "subscription_coverage": null,
+      "explanation": "Session counters and quota not exposed to the worker."
+    },
+    "elapsed_ms": 185312,
+    "retries": 0,
+    "interventions": 0,
+    "provenance": {
+      "role": "R",
+      "worker_id": "R-laptop-01",
+      "session_id": "6b8a9532-a98d-4491-aa89-58a2128998f2",
+      "harness": "Claude Code",
+      "harness_version": "2.1.358",
+      "model": "Sonnet 5.6",
+      "provider": "Anthropic",
+      "model_version": "claude-sonnet-5-6",
+      "routing": "native Claude Code on owner laptop",
+      "effort": "medium",
+      "contribution": "F-198 attempt 1 promotion",
+      "evidence_source": "candidate 68b46651ad65d30e964f7b12d20521920dc023fc; integration 9c108b60ee7473e8bdd6b2b0a9406e1adef0a5ff",
+      "uncertainty": "Effort from harness environment variable; billing and token counters not observed. Implementer and reviewer used the same model family in separate sessions."
+    },
+    "limitations": [
+      "Not complete; C must verify integration before complete.",
+      "At 320px with very large values the selected-run coverage wrapper scrolls horizontally (8px in the R fixture).",
+      "The error notice stays visible after a later successful poll, on main and integration alike; outside F-198 scope."
+    ]
+  }
+}

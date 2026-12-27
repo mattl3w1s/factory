@@ -1,0 +1,295 @@
+{
+  "id": "F-156",
+  "title": "Design remote Factory task submission and status without exposing the local dashboard",
+  "priority": 0,
+  "kind": "report",
+  "depends_on": [],
+  "allowed_paths": [
+    "docs/agent-evidence/F-156.md"
+  ],
+  "acceptance": [
+    "Inspect existing CLI/dashboard localhost guards, development dispatch queue, secret transport and project registration. Produce a compact concrete proposal distinguishing public GitHub development queue from private arbitrary project prompts; remote coordinator/phone submission, signed/authenticated private command transport or operator-approved SSH, local task worker, status and verified artifacts, and stop/cancel semantics. Preserve local credentials and private logs, no unauthenticated dashboard proxy or port forwarding, no plaintext private prompts in public GitHub, no new paid service or third-party provider fallback. Explain minimal MVP using existing tools and next bounded implementation tasks, failure modes, stable job IDs/idempotency and no sleep/host liveness assumption.",
+    "Report only; no service, tunnel, permission, code/runtime modifications, laptop action or credential changes. Separate existing behavior from proposed design. Independent R review.",
+    "Owner explicitly prefers the same chat -> GitHub queue -> laptop worker -> evidence flow used for Factory development. Treat this as the immediate deployment MVP, not a new UI/service. Choose GitHub as transport, reuse existing authenticated poll and official Claude Code plan-only route as much as possible; use an explicit local project registry and sanitized public-safe job descriptors in the existing Factory repo. Private prompts/artifacts must not enter the public queue. Distinguish separate runtime job envelope/queue from C/I/R candidate promotion. Identify the fewest executable components and fastest path to one real verified job; include exact existing CLI invocation and how to return stable sanitized status and local patch pointers. Do not gate initial functional MVP on context-efficiency research or new UI."
+  ],
+  "status": "complete",
+  "attempts": [
+    {
+      "attempt": 1,
+      "submitted_at": "2026-12-25T19:33:02.740Z",
+      "worker_id": "I-cloud-codex-f156-193053335",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-cloud-codex-f156-193053335",
+        "claimed_at": "2026-12-25T19:30:54.884Z",
+        "heartbeat_at": "2026-12-25T19:30:54.884Z",
+        "base_sha": "8eb48256016bfb81e4de8a6629f90064edf7cf9d"
+      },
+      "candidate": {
+        "branch": "cloud/f-156-runtime-dispatch-193053335",
+        "base_sha": "8eb48256016bfb81e4de8a6629f90064edf7cf9d",
+        "head_sha": "627a4cacac4fc6da76d5886e2b41e53595702797",
+        "changed_paths": [
+          "docs/agent-evidence/F-156.md"
+        ]
+      },
+      "summary": "Design report for a separate GitHub runtime inbox, authenticated bounded public-safe descriptors, local recipe registry, private artifacts, one-shot CLI, deduplication and stop/recovery semantics. Proposes F-157 synthetic implementation and F-158 single owner-laptop verified run.",
+      "commands": [
+        {
+          "command": "git diff --cached --check && git diff --cached --name-only; GitHub compare pinned base..candidate",
+          "expected": "Clean report-only diff",
+          "observed": "Pass; only docs/agent-evidence/F-156.md; GitHub blob matches cloud file."
+        },
+        {
+          "command": "node --test on detached base and report-only candidate worktrees",
+          "expected": "Preserved baseline; all tests if cloud dependencies available",
+          "observed": "Both exit 1, 25/26 pass. Existing coordination/secrets/transport/self-test.mjs fails: age-keygen failed. age and age-keygen absent; Docker unavailable. No full suite pass."
+        }
+      ],
+      "missing_evidence": [
+        "Independent R review",
+        "Full baseline suite green (cloud age tooling absent)",
+        "No owner-laptop or live runtime/subscription execution"
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Cloud harness usage/quota was not exposed; no provider smoke or runtime inference was launched."
+      },
+      "elapsed_ms": 127856,
+      "provenance": {
+        "role": "I",
+        "worker_id": "I-cloud-codex-f156-193053335",
+        "harness": "Codex cloud agent",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "cloud agent with connected GitHub and detached public repository checkout",
+        "contribution": "Design, local diff and test checks, evidence-branch publication and submission",
+        "evidence_source": "Exact base 8eb48256016bfb81e4de8a6629f90064edf7cf9d and candidate 627a4cacac4fc6da76d5886e2b41e53595702797; report blob 92143690d4c9a84b863a071ee72076dd379eac05; cloud Node v24.24.0",
+        "uncertainty": "No laptop or Claude-subscription checks. Token and cost telemetry unavailable."
+      },
+      "limitations": [
+        "Report only; no source, verifier or deployment changes.",
+        "Cloud Node version differs from pinned mise Node."
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "role": "R",
+      "worker_id": "R-cloud-codex-f156-1933",
+      "reviewed_at": "2026-12-25T19:35:28.923Z",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-cloud-codex-f156-1933",
+        "claimed_at": "2026-12-25T19:34:05.844Z",
+        "heartbeat_at": "2026-12-25T19:35:28.923Z",
+        "base_sha": "e8ebe4d5b431237916577c326b5e581f504d44c2"
+      },
+      "verdict": "approve",
+      "candidate": {
+        "branch": "cloud/f-156-runtime-dispatch-193053335",
+        "base_sha": "8eb48256016bfb81e4de8a6629f90064edf7cf9d",
+        "head_sha": "627a4cacac4fc6da76d5886e2b41e53595702797",
+        "changed_paths": [
+          "docs/agent-evidence/F-156.md"
+        ]
+      },
+      "summary": "Approve F-156 as a report-only design. Exact candidate adds one permitted report. Source confirms loopback dashboard, CLI run arguments, pinned repository verification, scoped official Claude wrapper, current acceptEdits/25-turn adapter and distinct development poll. Proposal preserves local recipes, authenticated request/cancel, durable one-shot ID handling and sanitized receipts. No deployment or native launch. Full Node baseline is partial in cloud: 25/26 on both base and candidate, existing age-keygen dependency failure.",
+      "findings": [
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "F-157 synthetic bridge should fail closed unless the configured publisher authorization is actually verified. Test replay, altered payload under same ID, and rejected authorization before any CLI spawn. This report does not establish an existing production signer or private transport."
+        },
+        {
+          "severity": "limitation",
+          "material": false,
+          "detail": "The report specifies cancellation before spawn. Active cancellation remains a request until actual process exit is confirmed. Current runtime uses acceptEdits; Mac development-worker permission settings are distinct."
+        },
+        {
+          "severity": "limitation",
+          "material": false,
+          "detail": "One unchanged secret-transport baseline check failed on both worktrees because age-keygen is absent. No code integration requested for evidence report."
+        }
+      ],
+      "commands": [
+        {
+          "command": "GitHub compare pinned base and candidate; git diff --check; git hash-object report",
+          "expected": "Clean exact report-only diff",
+          "observed": "Clean; only docs/agent-evidence/F-156.md added; blob 92143690d4c9a84b863a071ee72076dd379eac05."
+        },
+        {
+          "command": "Inspect pinned CLI, dashboard, kernel, adapter, development poll, Claude wrapper and secret transport docs",
+          "expected": "Conformance to current sources and proposed-only boundary",
+          "observed": "CLI and flags matched; loopback and session guard, public-safe declarative jobs, authenticated publisher gate, private receipt and no target promotion preserved."
+        },
+        {
+          "command": "bash -n on report CLI sample; node coordination/poll.mjs --self-test",
+          "expected": "Syntax and existing selector checks",
+          "observed": "Bash syntax passed; 24/24 selector checks."
+        },
+        {
+          "command": "node --test on TLS-validated base/candidate detached worktrees",
+          "expected": "Same preserved baseline",
+          "observed": "25 pass, 1 fail, 0 skipped on each, unchanged age-keygen failure; Node v24.24.0."
+        }
+      ],
+      "missing_evidence": [
+        "No full baseline pass due to absent age-keygen on cloud.",
+        "No Mac, Docker, live job or official Claude subscription validation."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Cloud agent counters unavailable; no model or provider calls by the executable checks."
+      },
+      "elapsed_ms": 83079,
+      "provenance": {
+        "role": "R",
+        "harness": "ChatGPT cloud agent",
+        "provider": "OpenAI",
+        "model": "GPT-6.2 Sol",
+        "routing": "connected GitHub and cloud shell",
+        "effort": null,
+        "contribution": "Independent pinned F-156 report review and cloud source/baseline reproduction",
+        "evidence_source": "GitHub pinned compare and sources; TLS-validated detached git worktrees; local Node v24.24.0; fresh main d6f520be226a8acd3bdb4eda4c241e3659dd5693",
+        "uncertainty": "No live owner-laptop, native model, Docker or billing evidence. One preexisting dependency failure in both worktrees."
+      }
+    }
+  ],
+  "claim": null,
+  "history": [
+    {
+      "date": "2026-12-25T18:54:47.939Z",
+      "reason": "Owner wants to direct Factory remotely, including ordinary target projects, not just Factory development. Design minimal private authenticated control path first.",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub coordinator",
+        "contribution": "Scope two non-laptop tasks supporting owner-requested unattended operation",
+        "evidence_source": "Read current poll.mjs, WORKER.md, operator-quickstart, providers, usage, README and project policy; queue blob 0dfe72662a590482a07dc26a367cd0ccfee58388",
+        "uncertainty": "No owner-laptop launchd, provider billing or runtime checks observed."
+      }
+    },
+    {
+      "date": "2026-12-25T18:58:55Z",
+      "reason": "Owner elevates functional Factory use and Claude subscription to highest product priority; chat/GitHub queue is sufficient MVP. Reprioritize unclaimed design.",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub coordinator",
+        "contribution": "Prioritize a usable GitHub/chat-to-Factory MVP with official Claude plan runtime, preserve independent verification",
+        "evidence_source": "fresh main queue blob c46a042ebe37914b20d08f5155925fd3e1b0bab0; current docs/providers.md, docs/usage.md, docs/architecture.md, coordination/COORDINATOR.md, .factory/project.json, mise.toml, src/cli.mjs",
+        "uncertainty": "No current owner-laptop login, remaining allowance, process liveness or native Factory runtime validation observed."
+      }
+    },
+    {
+      "date": "2026-12-25T19:30:54.884Z",
+      "reason": "Claim F-156 for cloud repository-only design report. No laptop, runtime or credential action.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-cloud-codex-f156-193053335",
+        "harness": "Codex cloud agent",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub",
+        "contribution": "Atomic claim",
+        "evidence_source": "8eb48256016bfb81e4de8a6629f90064edf7cf9d",
+        "uncertainty": "No worker tests or local host evidence at claim."
+      }
+    },
+    {
+      "date": "2026-12-25T19:33:02.740Z",
+      "reason": "Submit cloud design report 627a4cacac4fc6da76d5886e2b41e53595702797; report only, baseline environment limitation recorded.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-cloud-codex-f156-193053335",
+        "harness": "Codex cloud agent",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "cloud agent with connected GitHub and detached public repository checkout",
+        "contribution": "Design, local diff and test checks, evidence-branch publication and submission",
+        "evidence_source": "Exact base 8eb48256016bfb81e4de8a6629f90064edf7cf9d and candidate 627a4cacac4fc6da76d5886e2b41e53595702797; report blob 92143690d4c9a84b863a071ee72076dd379eac05; cloud Node v24.24.0",
+        "uncertainty": "No laptop or Claude-subscription checks. Token and cost telemetry unavailable."
+      }
+    },
+    {
+      "date": "2026-12-25T19:33:34.763Z",
+      "reason": "Exact authorized report path and bounded design inspected; independent R review required before accepting report and releasing F-157. No runtime launch authorized.",
+      "reviewed_head": "627a4cacac4fc6da76d5886e2b41e53595702797",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "provider": "OpenAI",
+        "model": "GPT-6.2 Sol",
+        "routing": "connected GitHub",
+        "effort": null,
+        "contribution": "Inspect and release F-156 report and reconcile independent review evidence",
+        "evidence_source": "Main c65a51cc30ef1aad6168bb9a6465e566325d1294 queue blob 30b64f2ddecd7e339ca2c397ec1492112856b7f0; exact F-156 compare 8eb48256016bfb81e4de8a6629f90064edf7cf9d...627a4cacac4fc6da76d5886e2b41e53595702797, sole report blob 92143690d4c9a84b863a071ee72076dd379eac05; F-155 review and reported baseline limitations",
+        "uncertainty": "C did not execute checks. F-156 reports equal base/candidate 25/26 with missing age; F-155 promotion needs full preserved checks; no live host or quota evidence."
+      }
+    },
+    {
+      "date": "2026-12-25T19:34:05.844Z",
+      "reason": "Cloud R claims F-156 report-only review.",
+      "reviewed_head": "627a4cacac4fc6da76d5886e2b41e53595702797",
+      "agent_provenance": {
+        "role": "R",
+        "harness": "ChatGPT cloud agent",
+        "provider": "OpenAI",
+        "model": "GPT-6.2 Sol",
+        "routing": "connected GitHub and cloud shell",
+        "effort": null,
+        "contribution": "Atomic independent report review claim",
+        "evidence_source": "pinned main e8ebe4d5b431237916577c326b5e581f504d44c2; queue blob 8861a282da9836d75ac932a1e593da8d604b5f28",
+        "uncertainty": "Cloud environment only."
+      }
+    },
+    {
+      "date": "2026-12-25T19:35:28.923Z",
+      "reason": "Independent cloud R approves exact report-only design and records matching partial elevated baseline with missing age-keygen. C can accept report and release F-157; no code promotion or live execution authorized.",
+      "reviewed_head": "627a4cacac4fc6da76d5886e2b41e53595702797",
+      "agent_provenance": {
+        "role": "R",
+        "harness": "ChatGPT cloud agent",
+        "provider": "OpenAI",
+        "model": "GPT-6.2 Sol",
+        "routing": "connected GitHub and cloud shell",
+        "effort": null,
+        "contribution": "Independent pinned F-156 report review and cloud source/baseline reproduction",
+        "evidence_source": "GitHub pinned compare and sources; TLS-validated detached git worktrees; local Node v24.24.0; fresh main d6f520be226a8acd3bdb4eda4c241e3659dd5693",
+        "uncertainty": "No live owner-laptop, native model, Docker or billing evidence. One preexisting dependency failure in both worktrees."
+      }
+    },
+    {
+      "date": "2026-12-25T19:36:10.990Z",
+      "reason": "Accept independent report-only review of exact F-156 design. Production sender trust and runtime operation remain unverified.",
+      "reviewed_head": "627a4cacac4fc6da76d5886e2b41e53595702797",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "provider": "OpenAI",
+        "model": "GPT-6.2 Sol",
+        "routing": "connected GitHub",
+        "effort": null,
+        "contribution": "Accept reviewed F-156 evidence-only design and release F-157",
+        "evidence_source": "Main 911de62586917c93f4688dbee0f66966c8358dff, queue blob 78edd3015abc7de67255d12898b1b2dfeb724d82; F-156 sole report candidate 627a4cacac4fc6da76d5886e2b41e53595702797, blob 92143690d4c9a84b863a071ee72076dd379eac05, independent R verdict and applicable checks; F-154/F-155 review records",
+        "uncertainty": "Report-only acceptance, no production signer or runtime verified. F-156 baseline 25/26 due to absent age-keygen; C ran no worker checks; quota unknown."
+      }
+    }
+  ]
+}

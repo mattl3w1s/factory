@@ -1,0 +1,506 @@
+{
+  "id": "F-121",
+  "title": "Document the promoted compound identifier path hints in docs/context.md",
+  "kind": "code",
+  "priority": 24,
+  "depends_on": [
+    "F-120"
+  ],
+  "allowed_paths": [
+    "docs/context.md"
+  ],
+  "acceptance": [
+    "Update docs/context.md to document that promoted graph and focused path hints also match camelCase, PascalCase, acronym, and underscore compound identifier parts, while existing exact/full-path and original whole-word lexical matches remain first. Keep the existing profile table structure, tools-profile notes, read/column notes, graph resolution notes, match-centered snippet notes, context-relevance fixture commands, and the local and nonlocal evaluation instruction.",
+    "Do not change src/graph.mjs, src/context.mjs, src/context-cli.mjs, src/cli.mjs, extensions/context.ts, README.md, docs/usage.md, docs/operator-quickstart.md, coordination/WORKER.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work, review_ready F-117 README.md work, or review_ready F-118 docs/operator-quickstart.md work.",
+    "Verify the documented compound-hint behavior against current origin/main with a temporary fixture or equivalent deterministic check. Run node --test as baseline observation. Independent review required. Do not promote from I."
+  ],
+  "status": "complete",
+  "claim": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "submitted_at": "2026-12-25T06:15:33Z",
+      "worker_id": "I-laptop-bc7e138b3e",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "claimed_at": "2026-12-25T06:14:37Z",
+        "heartbeat_at": "2026-12-25T06:15:33Z",
+        "base_sha": "323ae0b1d349e7e4de52dedbd7f240664f9bbaec"
+      },
+      "candidate": {
+        "branch": "claude/f-121-compound-hint-docs-8ed0",
+        "base_sha": "323ae0b1d349e7e4de52dedbd7f240664f9bbaec",
+        "head_sha": "420a49cdb1ce9eb65ee2f5444902aa9ae7e7042b",
+        "changed_paths": [
+          "docs/context.md"
+        ]
+      },
+      "summary": "Added one paragraph to docs/context.md on graph hints and focus seeds: whole-word path matches first, compound identifier parts only for paths with no whole-word match, limits, the graph (12) and focus-plan (three seeds) behavior, and compound matching off when a full path is named. Existing text unchanged.",
+      "commands": [
+        {
+          "command": "mise exec -- node --test (node v24.11.0, claim base 323ae0b, before the edit)",
+          "expected": "all pass",
+          "observed": "26 pass, 0 fail"
+        },
+        {
+          "command": "mise exec -- node --test (node v24.11.0, committed head 420a49c)",
+          "expected": "all pass",
+          "observed": "26 pass, 0 fail, 0 skipped"
+        },
+        {
+          "command": "temporary fixture outside the repo against candidate src/graph.mjs blob eb62723, unchanged from base (final sha256 d0a63ac6b09433ab9ef629c9ba92e072813692f7f918b300d0204daaee662e20)",
+          "expected": "documented matching, ordering and limits hold",
+          "observed": "13 checks passed. Two earlier runs failed on wrong fixture expectations (src is a whole-word match under src/; payment_N naming needed for the cap case); fixture corrected, docs and code unchanged. The branch was pushed between the first and second failure and the final pass"
+        },
+        {
+          "command": "node docs/tools/context-relevance-fixture.mjs --self-test (with the edit, before commit)",
+          "expected": "pass",
+          "observed": "14 checks passed"
+        },
+        {
+          "command": "git diff --check 323ae0b HEAD; git diff --stat",
+          "expected": "clean, docs/context.md only",
+          "observed": "clean; 1 file, 2 insertions"
+        },
+        {
+          "command": "FACTORY_CLAUDE_PLAN_ONLY=1 mise exec -- node coordination/claude-subscription.mjs --check (before claim)",
+          "expected": "ready, first-party",
+          "observed": "ready true; claude.ai; firstParty; pro; extra usage operator-confirmed disabled, not independently verified"
+        }
+      ],
+      "missing_evidence": [
+        "Independent R review and fresh integration not yet done.",
+        "Checks did not run in the Docker image from .factory/project.json.",
+        "No vendor integration tests run.",
+        "The fixture is not committed (only docs/context.md is in scope); R should reproduce independently.",
+        "No solver-quality, token or quota claim."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Token usage and quota coverage were not exposed to the worker. Unknown is null, not zero."
+      },
+      "elapsed_ms": null,
+      "elapsed_note": "Session start time not recorded; claim-to-submission time is available from claim.claimed_at and submitted_at.",
+      "retries": 0,
+      "interventions": null,
+      "interventions_note": "One harness status-update prompt during the session; no scope or content guidance.",
+      "provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "171a619a-7fec-4fb2-a41c-e833b985cabf",
+        "harness": "Claude Code",
+        "harness_version": "2.1.358",
+        "model": "claude-sonnet-5-6",
+        "provider": "claude.ai",
+        "model_version": null,
+        "routing": "official Claude Code first-party subscription, headless sdk-cli, owner_laptop",
+        "effort": "1.5",
+        "contribution": "F-121 claim, docs/context.md paragraph, deterministic verification, submission",
+        "evidence_source": "pinned claim base, pushed candidate head, locally run commands",
+        "uncertainty": "worker ID reused from earlier Cursor Agent sessions as directed; this session is Claude Code. Extra usage disabled is operator-confirmed, not independently verified."
+      },
+      "limitations": [
+        "Documentation only.",
+        "No promotion by I."
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "reviewed_at": "2026-12-25T06:20:36Z",
+      "worker_id": "R-laptop-d1a93f6a",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "claimed_at": "2026-12-25T06:19:33Z",
+        "heartbeat_at": "2026-12-25T06:20:36Z",
+        "base_sha": "2f6b513ee440e2a9554d8cbe5ae22d3f469b6375"
+      },
+      "verdict": "approve",
+      "candidate": {
+        "branch": "claude/f-121-compound-hint-docs-8ed0",
+        "base_sha": "323ae0b1d349e7e4de52dedbd7f240664f9bbaec",
+        "head_sha": "420a49cdb1ce9eb65ee2f5444902aa9ae7e7042b",
+        "changed_paths": [
+          "docs/context.md"
+        ]
+      },
+      "summary": "Independent review approves F-121. Candidate 420a49c parent is 323ae0b and changes only docs/context.md. It documents that graph and focused path hints match camelCase, PascalCase, acronym, and underscore compound identifier parts, while whole-word matches remain first. Existing profile table, tools-profile notes, read/column notes, graph resolution notes, match-centered snippet notes, context-relevance fixture commands, and the local and nonlocal evaluation instruction remain. Independent fixture against current origin/main recovered PaymentRetry.ts for retry the payment and HTTPServer.ts for http server. Original whole-word payment matches ranked first. Named full path src/unrelated.ts stayed first, and compound matching was off for that plan. All-lowercase paymentretry.ts was not recovered. Parts shorter than 3 were ignored. Graph cap 12 held. F-121 usage tokens, cost, and quota remain null and were not treated as zero. Claude plan-only inspection recommended approve after reading the candidate; independent R checks ran the fixture and node --test. node --test 26/26. Context-relevance fixture self-test 14/14. Not promoted.",
+      "findings": [
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Candidate parent is 323ae0b1d349e7e4de52dedbd7f240664f9bbaec. Diff versus that parent is limited to docs/context.md. Current origin/main still has docs/context.md blob 430cfbd, matching the candidate base. src/graph.mjs blob remains eb62723. Attempt usage input_tokens, output_tokens, cache tokens, reported_cost, and subscription_coverage remain null."
+        },
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Independent fixture on current origin/main src/graph.mjs: retry the payment recovered PaymentRetry.ts, paymentRetry.ts, and payment_retry.ts. http server recovered HTTPServer.ts. Whole-word payment matches ranked first. Named full path src/unrelated.ts stayed first and compound-only lib/PaymentRetry.ts was not a task-match seed. Without a named path that compound file could seed. Graph default cap 12 held. Substring ment and short id stayed empty. All-lowercase paymentretry.ts was not recovered."
+        },
+        {
+          "severity": "limitation",
+          "material": false,
+          "detail": "The named-path-first and compound-off rules are documented for the focus plan used by focused, tools, and projected profiles. The graph profile still lists compound hints when a path is named. That matches current main and is not a material acceptance miss. Claude could not run node commands. F-062 remains blocked. F-002 claim was not stolen. F-122 and F-123 were not claimed or reviewed. Not promoted because the queue is not promotion_ready."
+        }
+      ],
+      "commands": [
+        {
+          "command": "git rev-parse 420a49c^",
+          "expected": "323ae0b1d349e7e4de52dedbd7f240664f9bbaec",
+          "observed": "323ae0b1d349e7e4de52dedbd7f240664f9bbaec"
+        },
+        {
+          "command": "git diff --name-status 323ae0b..420a49c",
+          "expected": "only docs/context.md",
+          "observed": "M docs/context.md"
+        },
+        {
+          "command": "independent compound-hint fixture against current origin/main src/graph.mjs",
+          "expected": "documented examples recovered; whole-word matches first; named full path stays first",
+          "observed": "15/15 checks passed; PaymentRetry.ts and HTTPServer.ts recovered; whole-word payment matches first; named src/unrelated.ts stayed first"
+        },
+        {
+          "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-121 inspection",
+          "expected": "Claude reviews local candidate without git network",
+          "observed": "Claude recommended approve after reading the candidate; node commands required approval and were not counted as a candidate defect"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline pass",
+          "observed": "26 pass, 0 fail"
+        },
+        {
+          "command": "node docs/tools/context-relevance-fixture.mjs --self-test",
+          "expected": "14 checks passed",
+          "observed": "14 checks passed"
+        }
+      ],
+      "missing_evidence": [
+        "Claude could not run the fixture or node --test because node commands required approval.",
+        "Quota not measured."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Claude plan-only inspection used first-party claude.ai. Token usage, cost, and quota coverage were not exposed. F-121 attempt usage tokens, cost, and quota remain null. Unknown is null, not zero."
+      },
+      "elapsed_ms": null,
+      "provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+        "harness_version": null,
+        "model": "sonnet",
+        "provider": "claude.ai",
+        "model_version": null,
+        "routing": "official Claude Code first-party subscription, plan-only",
+        "effort": null,
+        "contribution": "independent F-121 context.md compound-hint documentation review",
+        "evidence_source": "pinned candidate 420a49c, current origin/main compound-hint fixture, Claude local inspection, and node --test",
+        "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+      },
+      "limitations": [
+        "Documentation candidate; not promoted.",
+        "Does not review or release F-062.",
+        "Does not overlap claimed F-002 web work.",
+        "Does not claim or review F-122 or F-123."
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-25T06:04:24Z",
+      "reason": "Refill ready I work: document the promoted compound identifier path hints in docs/context.md. Depends on complete F-120. Leave F-062 blocked. Do not claim in this step.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at 0c6e4f6ba36d255d790c9be9b565aa8db9426f20, coordinator note c-release-f117-f118-refill-f121-f122.md; did not reuse parent 2e966454a03b5daa203275024160edf31692445c, commit 22519159a5419132ba10d37af31448b1397fa994, or cloud commit d74745c29632b971b49a5a86ac6cef6545976894",
+        "uncertainty": "exact coordinator queue blob fc6c2ed929f6c6aa43155122652ce153a06aede6 was unavailable; reconstruction follows the full coordinator records"
+      }
+    },
+    {
+      "date": "2026-12-25T06:14:37Z",
+      "reason": "Claim F-121 for implementation. Dependency F-120 is complete. docs/context.md only. No promotion by I.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "171a619a-7fec-4fb2-a41c-e833b985cabf",
+        "harness": "Claude Code",
+        "harness_version": "2.1.358",
+        "model": "claude-sonnet-5-6",
+        "provider": "claude.ai",
+        "model_version": null,
+        "routing": "official Claude Code first-party subscription, headless sdk-cli, owner_laptop",
+        "effort": "1.5",
+        "contribution": "atomic claim",
+        "evidence_source": "fresh origin/main 323ae0b1d349e7e4de52dedbd7f240664f9bbaec; session environment; plan-only preflight",
+        "uncertainty": "worker ID reused from earlier Cursor Agent sessions as directed; this session is Claude Code. Extra usage disabled is operator-confirmed, not independently verified."
+      }
+    },
+    {
+      "date": "2026-12-25T06:15:33Z",
+      "reason": "Submit F-121 candidate 420a49cdb1ce9eb65ee2f5444902aa9ae7e7042b for C release to independent review. No promotion.",
+      "reviewed_head": null,
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "171a619a-7fec-4fb2-a41c-e833b985cabf",
+        "harness": "Claude Code",
+        "harness_version": "2.1.358",
+        "model": "claude-sonnet-5-6",
+        "provider": "claude.ai",
+        "model_version": null,
+        "routing": "official Claude Code first-party subscription, headless sdk-cli, owner_laptop",
+        "effort": "1.5",
+        "contribution": "F-121 claim, docs/context.md paragraph, deterministic verification, submission",
+        "evidence_source": "pinned claim base, pushed candidate head, locally run commands",
+        "uncertainty": "worker ID reused from earlier Cursor Agent sessions as directed; this session is Claude Code. Extra usage disabled is operator-confirmed, not independently verified."
+      }
+    },
+    {
+      "date": "2026-12-25T06:18:58Z",
+      "reason": "Release F-121 from submitted to review_ready at 420a49cdb1ce9eb65ee2f5444902aa9ae7e7042b. Diff limited to docs/context.md. Claim remains null. Attempts preserved, including null usage, cost, and quota. Independent review required. No promotion.",
+      "reviewed_head": "420a49cdb1ce9eb65ee2f5444902aa9ae7e7042b",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at 848905b5aee06869fdef53ea3982e0c67f6b0929, coordinator note c-release-f121-refill-f123.md; did not reuse cloud commit ad3adeed1b078076182263b5414c2f157085c504",
+        "uncertainty": "exact coordinator queue blob d5d9b87841ffc823243989695df15a9c41fccf5a was unavailable; reconstruction follows the full coordinator records"
+      }
+    },
+    {
+      "date": "2026-12-25T06:19:33Z",
+      "reason": "Claim F-121 for independent review of candidate 420a49cdb1ce9eb65ee2f5444902aa9ae7e7042b. Leave F-062 blocked. Do not steal F-002. Do not claim or review F-122 or F-123.",
+      "reviewed_head": "420a49cdb1ce9eb65ee2f5444902aa9ae7e7042b",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "atomic F-121 review claim",
+        "evidence_source": "fresh origin/main 2f6b513ee440e2a9554d8cbe5ae22d3f469b6375",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T06:20:36Z",
+      "reason": "Independent review approves F-121 candidate 420a49cdb1ce9eb65ee2f5444902aa9ae7e7042b. Not promoted. Leave F-062 blocked. Do not steal F-002. Do not claim or review F-122 or F-123.",
+      "reviewed_head": "420a49cdb1ce9eb65ee2f5444902aa9ae7e7042b",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "F-121 independent review handoff",
+        "evidence_source": "fresh origin/main 1fc913faa96f71ba43014b826fd839de32895afa",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T06:22:25Z",
+      "reason": "Authorize F-121 promotion_ready at 420a49cdb1ce9eb65ee2f5444902aa9ae7e7042b after independent review approval. Diff limited to docs/context.md. Missing usage, cost, and quota remain null. R alone may integrate. C does not promote.",
+      "reviewed_head": "420a49cdb1ce9eb65ee2f5444902aa9ae7e7042b",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at 19519ab50bf27311ac5b83e29336338115b3c4b7, coordinator note c-authorize-f121-promotion-ready.md; did not reuse cloud commit d636660ac1a8601d53733cfed241f0e92f2a0a6d",
+        "uncertainty": "exact coordinator queue blob b09d2d81ff48d0cd2f611f61d36c95b13a1ea25d was unavailable; reconstruction follows the full coordinator records"
+      }
+    },
+    {
+      "date": "2026-12-25T06:22:59Z",
+      "reason": "Claim F-121 for independent promotion of candidate 420a49cdb1ce9eb65ee2f5444902aa9ae7e7042b. Apply only docs/context.md from parent 323ae0b. Leave F-062 blocked. Do not steal F-002. Do not claim or review F-122 or F-123.",
+      "reviewed_head": "420a49cdb1ce9eb65ee2f5444902aa9ae7e7042b",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "atomic F-121 promotion claim",
+        "evidence_source": "fresh origin/main f0fc3dcf753a4e90dc82641789981929b36f6578",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T06:23:49Z",
+      "reason": "Record F-121 promotion of reviewed candidate 420a49cdb1ce9eb65ee2f5444902aa9ae7e7042b as 181c14c0afd6d29c9185fe593d92e9f50a01b214. Only docs/context.md was applied. F-121 usage tokens, cost, and quota remain null. Leave F-062 blocked. F-002 claim was not stolen. F-122 and F-123 were not claimed or reviewed.",
+      "reviewed_head": "420a49cdb1ce9eb65ee2f5444902aa9ae7e7042b",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "F-121 promotion queue record",
+        "evidence_source": "fresh origin/main 181c14c0afd6d29c9185fe593d92e9f50a01b214 with integrated docs/context.md blob 1ce14fc",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T06:24:59Z",
+      "reason": "Complete F-121 after verified integration 181c14c0afd6d29c9185fe593d92e9f50a01b214 matching reviewed candidate 420a49cdb1ce9eb65ee2f5444902aa9ae7e7042b. Current main docs/context.md blob 1ce14fcdf6a211f129940a377ea33ca4036c45ee. Missing usage, cost, and quota remain null. Leave F-062 blocked. No further promotion.",
+      "reviewed_head": "420a49cdb1ce9eb65ee2f5444902aa9ae7e7042b",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at 145956c635f8ee690edaa5eeade878b0d387fa3e, coordinator note c-complete-f121.md; did not reuse cloud commit d27baed8f7dcf31fcfd0e83fc4b38053b4d6970c",
+        "uncertainty": "exact coordinator queue blob 9fcf3dabec42fb44f71cac2afd38b76f8458e253 was unavailable; reconstruction follows the full coordinator records"
+      }
+    }
+  ],
+  "promotion": {
+    "promoted_at": "2026-12-25T06:23:49Z",
+    "worker_id": "R-laptop-d1a93f6a",
+    "role": "R",
+    "claim": {
+      "role": "R",
+      "worker_id": "R-laptop-d1a93f6a",
+      "claimed_at": "2026-12-25T06:22:59Z",
+      "heartbeat_at": "2026-12-25T06:23:49Z",
+      "base_sha": "f0fc3dcf753a4e90dc82641789981929b36f6578"
+    },
+    "reviewed_head": "420a49cdb1ce9eb65ee2f5444902aa9ae7e7042b",
+    "reviewed_base": "323ae0b1d349e7e4de52dedbd7f240664f9bbaec",
+    "integration_base": "ac106f4b13f72d9196ef33038334146319f62e30",
+    "integrated_sha": "181c14c0afd6d29c9185fe593d92e9f50a01b214",
+    "paths": [
+      "docs/context.md"
+    ],
+    "commands": [
+      {
+        "command": "apply reviewed F-121 docs/context.md patch 323ae0b..420a49c onto fresh main ac106f4",
+        "expected": "clean apply; reviewed diff identical; only docs/context.md",
+        "observed": "181c14c; docs/context.md only; reviewed diff identical; blob 1ce14fc"
+      },
+      {
+        "command": "independent compound-hint fixture against integrated and post-push origin/main src/graph.mjs",
+        "expected": "documented examples recovered; whole-word matches first; named full path stays first",
+        "observed": "15/15 checks passed; PaymentRetry.ts and HTTPServer.ts recovered; whole-word payment matches first; named src/unrelated.ts stayed first"
+      },
+      {
+        "command": "node docs/tools/context-relevance-fixture.mjs --self-test",
+        "expected": "14 checks passed",
+        "observed": "14 checks passed"
+      },
+      {
+        "command": "mise exec -- node --test",
+        "expected": "baseline",
+        "observed": "26 pass, 0 fail"
+      },
+      {
+        "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... F-121 integration inspection",
+        "expected": "Claude inspects integration without git network",
+        "observed": "Claude recommended ready after reading staged docs/context.md; node commands required approval and were not counted as a defect"
+      },
+      {
+        "command": "git push origin HEAD:main (non-force)",
+        "expected": "fast-forward",
+        "observed": "ac106f4..181c14c"
+      }
+    ],
+    "usage": {
+      "input_tokens": null,
+      "output_tokens": null,
+      "cache_read_tokens": null,
+      "cache_write_tokens": null,
+      "reported_cost": null,
+      "subscription_coverage": null,
+      "explanation": "Claude plan-only inspection used first-party claude.ai. Token usage, cost, and quota coverage were not exposed. F-121 attempt usage tokens, cost, and quota remain null. Unknown is null, not zero."
+    },
+    "elapsed_ms": null,
+    "provenance": {
+      "role": "R",
+      "worker_id": "R-laptop-d1a93f6a",
+      "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+      "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+      "harness_version": null,
+      "model": "sonnet",
+      "provider": "claude.ai",
+      "model_version": null,
+      "routing": "official Claude Code first-party subscription, plan-only",
+      "effort": null,
+      "contribution": "independent F-121 integration verification and non-force promotion of docs/context.md only",
+      "evidence_source": "fresh main integration worktree, pinned reviewed candidate, post-push origin/main checks",
+      "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+    },
+    "limitations": [
+      "Documentation promotion; C must confirm the integrated SHA before complete.",
+      "F-121 attempt usage tokens, cost, and quota remain null.",
+      "F-062 remains blocked.",
+      "F-002 claim was not stolen.",
+      "F-122 and F-123 were not claimed or reviewed."
+    ]
+  }
+}

@@ -1,0 +1,260 @@
+{
+  "id": "F-039",
+  "priority": 35,
+  "title": "Offline measurement of context-cli search versus files for graph-omitted queue.json",
+  "kind": "report",
+  "status": "complete",
+  "depends_on": [
+    "F-037"
+  ],
+  "allowed_paths": [
+    "docs/agent-evidence/F-039.md"
+  ],
+  "acceptance": [
+    "Pin current origin/main. Using existing context-cli operations only, measure whether search can locate tracked coordination/queue.json that the graph index omits, compared with files --all. Record wall time, result counts and any exposed usage. Unknown usage is null.",
+    "Do not start live model inference, do not modify context, graph, tests, policy, dashboard, or queue, and do not claim a quality or quota gain without a comparator. Do not overlap claimed F-002 dashboard work.",
+    "Keep unrestricted file listing as the control. Run node --test only as baseline observation.",
+    "Record sanitized commands, results, missing evidence and provenance in the allowed report path only."
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "submitted_at": "2026-12-25T00:03:29Z",
+      "worker_id": "I-laptop-bc7e138b3e",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "claimed_at": "2026-12-25T00:02:59Z",
+        "heartbeat_at": "2026-12-25T00:03:29Z",
+        "base_sha": "9e90896681b40bd8601fcc602ba598341ff477f3"
+      },
+      "candidate": {
+        "branch": "cursor/f-039-search-measure-8ed0",
+        "base_sha": "9e90896681b40bd8601fcc602ba598341ff477f3",
+        "head_sha": "a44483e65015bb4b9dde0f7b5f43dc5840b3fd2f",
+        "changed_paths": [
+          "docs/agent-evidence/F-039.md"
+        ]
+      },
+      "summary": "Offline search versus files measurement on pin 9e90896. Control listing 59 files including coordination/queue.json at 582896 bytes. indexRepo 58, omits that path. files --all still lists it. search --all skips it as larger than 512 KiB and cannot locate queue contents. No inference. No quality or quota claim.",
+      "commands": [
+        {
+          "command": "git ls-files on pin clone",
+          "expected": "unrestricted listing control",
+          "observed": "59 files; includes coordination/queue.json; median 0.005 s; 582896 bytes"
+        },
+        {
+          "command": "indexRepo on the same pin clone",
+          "expected": "graph coverage comparator",
+          "observed": "58 indexed files; omits coordination/queue.json; median 0.006 s"
+        },
+        {
+          "command": "context-cli files --all and files queue.json --all",
+          "expected": "whether listing still observes graph-omitted queue.json",
+          "observed": "files --all total 59 returned 30 truncated and includes queue.json; files queue.json --all returns the path"
+        },
+        {
+          "command": "context-cli search F-039 --all",
+          "expected": "whether search can locate queue contents omitted by the graph",
+          "observed": "0 matches; scanned 58; skipped 1; eligible 59; queue.json skipped above 512 KiB"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline observation",
+          "observed": "26 pass, 0 fail"
+        }
+      ],
+      "missing_evidence": [
+        "No live model usage or quality comparator.",
+        "No pin where queue.json is above 256000 bytes but at or below 512 KiB."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "No model inference ran. Cursor worker counters were not exposed. Unknown is null, not zero."
+      },
+      "elapsed_ms": 30480,
+      "provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "F-039 offline context-cli search versus files measurement for graph-omitted queue.json",
+        "evidence_source": "pinned clone, git ls-files, indexRepo, and context-cli files/search operations",
+        "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+      },
+      "limitations": [
+        "One pin; not a quality or quota finding.",
+        "Search skip follows the existing 512 KiB live-file limit."
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "reviewed_at": "2026-12-25T00:05:54Z",
+      "worker_id": "R-laptop-d1a93f6a",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "claimed_at": "2026-12-25T00:05:36Z",
+        "heartbeat_at": "2026-12-25T00:05:54Z",
+        "base_sha": "a45544779d59550954acbbeebae4439e9bfa3d61"
+      },
+      "verdict": "approve",
+      "candidate": {
+        "branch": "cursor/f-039-search-measure-8ed0",
+        "base_sha": "9e90896681b40bd8601fcc602ba598341ff477f3",
+        "head_sha": "a44483e65015bb4b9dde0f7b5f43dc5840b3fd2f",
+        "changed_paths": [
+          "docs/agent-evidence/F-039.md"
+        ]
+      },
+      "summary": "Independent review approves the F-039 search versus files measurement. Candidate adds only the allowed report. Pin 9e90896 has 59 tracked files including coordination/queue.json at 582896 bytes, which contains F-039. Independent indexRepo: 58 files, omits queue.json. files --all still lists the path. search F-039 --all returns 0 matches, scanned 58, skipped 1, eligible 59. search coordination/queue.json --all returns 7 matches in other files and does not match queue.json. No inference, no quality or quota claim. Context/graph/tests/policy/dashboard/queue unchanged.",
+      "findings": [
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Pinned parent is 9e90896681b40bd8601fcc602ba598341ff477f3. Diff is only docs/agent-evidence/F-039.md. Independent node --test: 26 pass, 0 fail."
+        },
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Independent pin measurement: git ls-files 59 including coordination/queue.json; queue.json 582896 bytes and contains F-039; over 512 KiB. indexRepo 58 omitting that path. files --all total 59 returned 30 truncated and includes queue.json; files queue.json --all returns the path. search F-039 focused 0 matches scanned 8; search F-039 --all 0 matches scanned 58 skipped 1 eligible 59; search coordination/queue.json --all 7 matches, skipped 1, does not match queue.json."
+        },
+        {
+          "severity": "limitation",
+          "material": false,
+          "detail": "No pin was measured where queue.json is above 256000 bytes but at or below 512 KiB. Independent wall times included process startup and differed from the report samples. No quality or quota gain is claimed."
+        }
+      ],
+      "commands": [
+        {
+          "command": "git diff --name-status 9e90896..a44483e",
+          "expected": "only docs/agent-evidence/F-039.md",
+          "observed": "A docs/agent-evidence/F-039.md"
+        },
+        {
+          "command": "git ls-files, indexRepo, files --all, and search on pin 9e90896",
+          "expected": "whether search can locate graph-omitted queue.json",
+          "observed": "59 tracked; 58 indexed omitting queue.json; files --all includes it; search F-039 --all 0 matches skipped 1"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline observation",
+          "observed": "26 pass, 0 fail"
+        }
+      ],
+      "missing_evidence": [
+        "No live model usage or quality comparator.",
+        "No pin where queue.json is above 256000 bytes but at or below 512 KiB."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "No model inference ran. Cursor session counters were not exposed. Unknown is null, not zero."
+      },
+      "elapsed_ms": 18776,
+      "provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "independent F-039 search measurement review",
+        "evidence_source": "pinned candidate report, indexRepo, context-cli, and independent pin measurement",
+        "uncertainty": "exact Cursor model variant, effort and token usage not exposed; wall times are local samples"
+      },
+      "limitations": [
+        "Report-only.",
+        "Does not authorize context, graph, test, policy, dashboard, or queue changes.",
+        "Does not treat pending scope as a service grant."
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-25T00:01:44Z",
+      "reason": "Refill ready I work from F-037 review: measure whether context-cli search can locate graph-omitted coordination/queue.json. Report only; no context or graph edits.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push of coordinator-verified F-037 completion, F-036 promotion_ready, and F-038/F-039 ready refill after cloud GitHub write failed",
+        "evidence_source": "origin/main queue, pinned reviewed F-036/F-037 SHAs, independent laptop R reviews, and coordinator intended queue change; coordinator commit f6be20f was not fetchable",
+        "uncertainty": "exact coordinator queue blob 58f2b05 was unavailable; reconstruction follows the coordinator intended status changes, refill titles, dependencies, and acceptance"
+      }
+    },
+    {
+      "date": "2026-12-25T00:04:45Z",
+      "reason": "C inspected pinned F-039 report a44483e65015bb4b9dde0f7b5f43dc5840b3fd2f against base 9e90896681b40bd8601fcc602ba598341ff477f3. Diff limited to allowed docs/agent-evidence/F-039.md. Submission is a sanitized offline search-versus-files measurement. Release independent review only; no promotion. No quality or quota claim. No F-002 overlap.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push of coordinator-verified F-036 completion and F-038/F-039 review_ready release",
+        "evidence_source": "origin/main at 30766100d43472eece80a9bc1f5685e80788d35d, F-036 integrated blobs, and submitted F-038/F-039 candidate SHAs",
+        "uncertainty": "cloud coordinator verification is reported by the assignment; this worker rechecked integration ancestry, blob identity, and report-only diffs"
+      }
+    },
+    {
+      "date": "2026-12-25T00:05:54Z",
+      "reason": "R-laptop-d1a93f6a independently reviewed F-039 candidate a44483e65015bb4b9dde0f7b5f43dc5840b3fd2f. Verdict approve. Report-only search measurement; no promotion."
+    },
+    {
+      "date": "2026-12-25T00:07:16Z",
+      "reason": "Accept independently reviewed F-039 report at a44483e65015bb4b9dde0f7b5f43dc5840b3fd2f. R-laptop-d1a93f6a approved the report-only search versus files measurement. Completing it does not authorize context, graph, test, policy, dashboard, or queue changes. No promotion.",
+      "reviewed_head": "a44483e65015bb4b9dde0f7b5f43dc5840b3fd2f",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push of coordinator-verified F-038/F-039 completion and F-040/F-041 ready refill after cloud GitHub write failed",
+        "evidence_source": "origin/main at d8fe7ee726f762e18a9df6cf54bd26e4bf6c6459, independent R approvals of pinned F-038/F-039 SHAs, promoted F-036 blobs, and coordinator intended queue change; coordinator commit 5489640 was not fetchable",
+        "uncertainty": "exact coordinator queue blob e4be065 was unavailable; reconstruction follows the coordinator intended status changes, refill titles, dependencies, and acceptance"
+      }
+    }
+  ],
+  "claim": null
+}

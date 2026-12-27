@@ -1,0 +1,256 @@
+{
+  "id": "F-026",
+  "priority": 24,
+  "title": "Offline measurement of graph index coverage against tracked files",
+  "kind": "report",
+  "status": "complete",
+  "depends_on": [
+    "F-024"
+  ],
+  "allowed_paths": [
+    "docs/agent-evidence/F-026.md"
+  ],
+  "acceptance": [
+    "Pin current origin/main. Using existing graph indexing only, compare tracked-file listing with files indexed by indexRepo on the same pin. Record indexed count, omitted paths, byte sizes, the 256000-byte index limit, wall time and any exposed usage. Unknown usage is null.",
+    "Do not start live model inference, do not modify graph, context, kernel, tests or policy, and do not claim a quality or quota gain without a comparator.",
+    "Keep unrestricted file listing as the control. Run node --test only as baseline observation.",
+    "Record sanitized commands, results, missing evidence and provenance in the allowed report path only."
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "submitted_at": "2026-12-24T23:30:05Z",
+      "worker_id": "I-laptop-bc7e138b3e",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "claimed_at": "2026-12-24T23:29:40Z",
+        "heartbeat_at": "2026-12-24T23:30:05Z",
+        "base_sha": "2ca8391f3aa4b0206ef4396d086379afdc705dd1"
+      },
+      "candidate": {
+        "branch": "cursor/f-026-graph-coverage-8ed0",
+        "base_sha": "2ca8391f3aa4b0206ef4396d086379afdc705dd1",
+        "head_sha": "25618b10277c4deb5b3821b52fffd20ab98d1f9d",
+        "changed_paths": [
+          "docs/agent-evidence/F-026.md"
+        ]
+      },
+      "summary": "Offline graph coverage on pin 2ca8391. Control git ls-files: 53 files, median 0.006 s. indexRepo: 52 files and 41 edges, median 0.006 s. Omitted coordination/queue.json at 388176 bytes because it exceeds the 256000-byte index limit. No inference. No quality or quota claim.",
+      "commands": [
+        {
+          "command": "git ls-files on pin clone",
+          "expected": "unrestricted listing control",
+          "observed": "53 files; median 0.006 s over 3 samples"
+        },
+        {
+          "command": "indexRepo on the same pin clone",
+          "expected": "existing graph index coverage",
+          "observed": "52 nodes; 41 edges; median 0.006 s over 3 samples"
+        },
+        {
+          "command": "compare tracked paths with indexed nodes and lstat omitted files",
+          "expected": "record omitted paths, sizes, and 256000-byte limit",
+          "observed": "omitted coordination/queue.json; 388176 bytes; exceeds 256000-byte limit; largest indexed file 18772 bytes"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline observation",
+          "observed": "26 pass, 0 fail"
+        }
+      ],
+      "missing_evidence": [
+        "No live model usage or quality comparator.",
+        "No pin with another oversized or non-regular tracked file."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "No model inference ran. Cursor worker counters were not exposed. Unknown is null, not zero."
+      },
+      "elapsed_ms": 25830,
+      "provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "F-026 offline graph index coverage measurement",
+        "evidence_source": "pinned clone, git ls-files, indexRepo, and lstat of omitted paths",
+        "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+      },
+      "limitations": [
+        "One pin; not a quality or quota finding.",
+        "Three local samples only."
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "reviewed_at": "2026-12-24T23:35:51Z",
+      "worker_id": "R-laptop-d1a93f6a",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "claimed_at": "2026-12-24T23:35:33Z",
+        "heartbeat_at": "2026-12-24T23:35:51Z",
+        "base_sha": "777c76bbd2f2eea5e908e7399db89fcf254a6086"
+      },
+      "verdict": "approve",
+      "candidate": {
+        "branch": "cursor/f-026-graph-coverage-8ed0",
+        "base_sha": "2ca8391f3aa4b0206ef4396d086379afdc705dd1",
+        "head_sha": "25618b10277c4deb5b3821b52fffd20ab98d1f9d",
+        "changed_paths": [
+          "docs/agent-evidence/F-026.md"
+        ]
+      },
+      "summary": "Independent review approves the F-026 graph coverage measurement. Candidate adds only the allowed report. Pin 2ca8391 has 53 tracked files. Independent indexRepo: 52 nodes and 41 edges. The only omitted path is coordination/queue.json at 388176 bytes, above the 256000-byte limit. Largest indexed file is 18772 bytes. No inference, no quality or quota claim. Graph/context/kernel/tests/policy unchanged.",
+      "findings": [
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Pinned parent is 2ca8391f3aa4b0206ef4396d086379afdc705dd1. Diff is only docs/agent-evidence/F-026.md. Independent node --test: 26 pass, 0 fail."
+        },
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Independent pin measurement: git ls-files 53, median 0.005 s over 3 samples. indexRepo 52 nodes and 41 edges. Omitted coordination/queue.json, 388176 bytes, regular file. No other tracked path was missing or non-regular. Largest indexed file 18772 bytes."
+        },
+        {
+          "severity": "limitation",
+          "material": false,
+          "detail": "Independent indexRepo timings included a Node process spawn and were slower than the report median of 0.006 s. Counts, omitted path, size, and limit matched. No quality or quota gain is claimed."
+        }
+      ],
+      "commands": [
+        {
+          "command": "git diff --name-status 2ca8391..25618b1",
+          "expected": "only docs/agent-evidence/F-026.md",
+          "observed": "A docs/agent-evidence/F-026.md"
+        },
+        {
+          "command": "git ls-files and indexRepo on pin 2ca8391",
+          "expected": "compare tracked listing with indexed nodes",
+          "observed": "53 tracked; 52 indexed; 41 edges; omitted coordination/queue.json 388176 bytes"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline observation",
+          "observed": "26 pass, 0 fail"
+        }
+      ],
+      "missing_evidence": [
+        "No live model usage or quality comparator.",
+        "No pin with another oversized or non-regular tracked file."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "No model inference ran. Cursor session counters were not exposed. Unknown is null, not zero."
+      },
+      "elapsed_ms": 18212,
+      "provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "independent F-026 graph coverage review",
+        "evidence_source": "pinned candidate report, indexRepo, and independent pin measurement",
+        "uncertainty": "exact Cursor model variant, effort and token usage not exposed; wall times are local samples"
+      },
+      "limitations": [
+        "Report-only.",
+        "Does not authorize graph, context, kernel, test, or policy changes.",
+        "Does not approve recipient trust."
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-24T23:29:11Z",
+      "reason": "Refill ready I work from F-024 review finding: graph indexes 52 files because coordination/queue.json exceeds the 256000-byte index limit. Report only; no graph or kernel edits.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-cursor-bc1e9a7534",
+        "session_id": "bc-1e9a7534-1c09-5696-96f7-3056d502c8cc",
+        "harness": "Cursor Cloud Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-cloud",
+        "effort": null,
+        "contribution": "queue-only acceptance of reviewed F-024/F-025 reports and ready-task refill",
+        "evidence_source": "origin/main queue, pinned candidate SHAs, and independent laptop R reviews",
+        "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C did not rerun laptop checks"
+      }
+    },
+    {
+      "date": "2026-12-24T23:33:29Z",
+      "reason": "C inspected pinned F-026 report 25618b10277c4deb5b3821b52fffd20ab98d1f9d against base 2ca8391f3aa4b0206ef4396d086379afdc705dd1. Diff limited to allowed docs/agent-evidence/F-026.md. Submission is a sanitized offline graph-index coverage measurement, with usage null and no quality/quota claim. F-024 is complete. Release independent review only.",
+      "reviewed_head": "25618b10277c4deb5b3821b52fffd20ab98d1f9d",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-cursor-bc1e9a7534",
+        "session_id": "bc-1e9a7534-1c09-5696-96f7-3056d502c8cc",
+        "harness": "Cursor Cloud Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-cloud",
+        "effort": null,
+        "contribution": "queue-only release of well-formed F-026, F-027, F-028 and F-029 submissions",
+        "evidence_source": "origin/main queue and pinned GitHub candidate compares",
+        "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C did not rerun laptop checks"
+      }
+    },
+    {
+      "date": "2026-12-24T23:35:51Z",
+      "reason": "R-laptop-d1a93f6a independently reviewed F-026 candidate 25618b10277c4deb5b3821b52fffd20ab98d1f9d. Verdict approve. Report-only graph coverage; no promotion."
+    },
+    {
+      "date": "2026-12-24T23:37:07Z",
+      "reason": "Accept independently reviewed F-026 report at 25618b10277c4deb5b3821b52fffd20ab98d1f9d. R-laptop-d1a93f6a approved the report-only graph coverage measurement and reproduced 53 tracked, 52 indexed files, with coordination/queue.json omitted above the 256000-byte limit. Completing the report does not authorize graph, context, kernel, test, or policy changes and does not claim a quality or quota gain. No promotion.",
+      "reviewed_head": "25618b10277c4deb5b3821b52fffd20ab98d1f9d",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-cursor-bc1e9a7534",
+        "session_id": "bc-1e9a7534-1c09-5696-96f7-3056d502c8cc",
+        "harness": "Cursor Cloud Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-cloud",
+        "effort": null,
+        "contribution": "queue-only acceptance of reviewed F-026/F-027 reports, F-028/F-029 promotion_ready authorization, and ready-task refill",
+        "evidence_source": "origin/main queue, pinned candidate SHAs, and independent laptop R reviews",
+        "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C did not rerun laptop checks"
+      }
+    }
+  ],
+  "claim": null
+}

@@ -1,0 +1,389 @@
+{
+  "id": "F-185",
+  "title": "Document fail-closed sanitized queue summary CLI input errors",
+  "kind": "code",
+  "priority": 8,
+  "depends_on": [
+    "F-180",
+    "F-178"
+  ],
+  "allowed_paths": [
+    "docs/usage.md"
+  ],
+  "acceptance": [
+    "Current operator usage guide lacks promoted F-180 input failure contract. Add concise description of fixed nonzero error categories on invalid args, unreadable file, malformed JSON or queue containers, changed queue, no partial summary or raw error/paths; allow legacy null/missing record collections and existing unknown telemetry. Explain F-178 safe F-numeric display IDs, unrecognized status mapped unknown, omitted malformed IDs not actual missing work. Preserve prior valid routing/token/documented commands; do not change reserved F-170 queue-summary guide. Verify actual current CLI negative and positive bounded fixture and preserved node --test with real pinned tools; independent R. Only docs/usage.md, no actual native/paid/secret work."
+  ],
+  "status": "complete",
+  "claim": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "submitted_at": "2026-12-27T13:01:57Z",
+      "worker_id": "I-laptop-bc7e138b3e",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "claimed_at": "2026-12-27T13:01:27Z",
+        "heartbeat_at": "2026-12-27T13:01:27Z",
+        "base_sha": "bf1c75061c8b1cc8392b48538f6e7d62ce697e8f"
+      },
+      "candidate": {
+        "branch": "claude/f-185-summary-cli-usage-8ed0",
+        "base_sha": "58fd2eded9241565e2cbb3f15daff9faabdd1738",
+        "head_sha": "2dd940891b07351de9719a5fed14cd6368fb96e3",
+        "changed_paths": [
+          "docs/usage.md"
+        ]
+      },
+      "summary": "docs/usage.md: F-180 fail-closed CLI error categories, no partial/raw paths; legacy null collections; F-178 F-numeric task_ids, unknown status, omitted malformed IDs vs counted work. Preserves routing/token examples; points to queue-summary.md for F-170.",
+      "commands": [
+        {
+          "command": "mise exec -- node --test",
+          "expected": "26/26",
+          "observed": "26 pass"
+        },
+        {
+          "command": "mise exec -- node docs/tools/queue-summary.mjs --self-test",
+          "expected": "CLI input suite",
+          "observed": "pass"
+        },
+        {
+          "command": "bounded negative CLI smoke (invalid JSON fixture)",
+          "expected": "queue_invalid_json only",
+          "observed": "single category line, no path leak"
+        }
+      ],
+      "missing_evidence": [
+        "Independent R review"
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "actual_charges": null,
+        "subscription_coverage": null,
+        "explanation": "Docs-only; deterministic checks; no dispatch."
+      },
+      "elapsed_ms": 600000,
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "model": "Grok 4.7",
+        "provider": "Cursor",
+        "model_version": "cursor-grok-4.6",
+        "routing": "cursor-native-laptop",
+        "contribution": "F-185 usage guide CLI input contract",
+        "evidence_source": "claim 58fd2eded9241565e2cbb3f15daff9faabdd1738; candidate 2dd940891b07351de9719a5fed14cd6368fb96e3",
+        "uncertainty": null
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "reviewed_at": "2026-12-27T13:06:00Z",
+      "worker_id": "R-laptop-d1a93f6a",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "claimed_at": "2026-12-27T13:05:00Z",
+        "heartbeat_at": "2026-12-27T13:06:00Z",
+        "base_sha": "c41154abb56f10e72bfbb2803148d64c71b8e6ac"
+      },
+      "verdict": "approve",
+      "candidate": {
+        "branch": "claude/f-185-summary-cli-usage-8ed0",
+        "base_sha": "58fd2eded9241565e2cbb3f15daff9faabdd1738",
+        "head_sha": "2dd940891b07351de9719a5fed14cd6368fb96e3",
+        "changed_paths": [
+          "docs/usage.md"
+        ]
+      },
+      "summary": "Independent laptop R approves F-185 usage guide 2dd9408. Sole +8-line section documents F-180 fail-closed CLI categories and F-178 ID/status sanitization; defers F-170 field guide to queue-summary.md; prior routing/token block preserved in diff read. node --test 26/26; queue-summary --self-test passed; bounded non-JSON queue file yields stderr queue_invalid_json only exit 1. Not promoted.",
+      "findings": [],
+      "commands": [
+        {
+          "command": "git diff --name-only 58fd2eded9241565e2cbb3f15daff9faabdd1738..2dd940891b07351de9719a5fed14cd6368fb96e3",
+          "expected": "docs/usage.md only",
+          "observed": "docs/usage.md"
+        },
+        {
+          "command": "node --test on origin/main",
+          "expected": "26/26",
+          "observed": "26 pass 0 fail"
+        },
+        {
+          "command": "queue-summary.mjs --self-test",
+          "expected": "all suites",
+          "observed": "passed incl CLI input"
+        },
+        {
+          "command": "queue-summary --queue malformed JSON temp file",
+          "expected": "queue_invalid_json stderr only exit 1",
+          "observed": "queue_invalid_json only"
+        }
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "No inference. Null not zero."
+      },
+      "elapsed_ms": null,
+      "provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "model": null,
+        "provider": "Cursor",
+        "routing": "cursor-native-laptop",
+        "contribution": "F-185 docs/usage.md CLI failure guide review",
+        "evidence_source": "candidate 2dd940891b07351de9719a5fed14cd6368fb96e3 branch claude/f-185-summary-cli-usage-8ed0; diff sole docs/usage.md vs 58fd2eded9241565e2cbb3f15daff9faabdd1738; node --test 26/26; queue-summary --self-test; malformed JSON smoke queue_invalid_json only",
+        "uncertainty": "Did not rerun full I negative matrix or byte-compare all prior usage paragraphs"
+      },
+      "limitations": [
+        "Not promoted.",
+        "Docs not merged to main in this step."
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27T12:36:42.955Z",
+      "reason": "Scope concrete promoted CLI documentation gap for operator use.",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub coordinator",
+        "effort": null,
+        "contribution": "Release verified dependency and document concrete promoted observability interfaces",
+        "evidence_source": "Pinned main 8d62bd441843804a8d6da9703be60780dd8ee5f0; exact F-180 integrated ancestor 2f7cbf42611eb551b63b8c5670b9ad39c362c277 matches reviewed b3c05946d98b117edbc2f93a497d56fa99681a1e, sole blob 4f10b492e5c8bc3bf6ae29888dda55063ca0e52a; F-183 integrated ancestor 006d3671c9405e359d978607d3e645fa43efa2c4 exact blob 9724251ac4a61de5d2a68d19b6f3090b362a2627; current scripts and guide gaps, queue 92b718a600237a35e74ce1dfdb9786fc2b681258",
+        "uncertainty": "C checked actual remote metadata and source, not executed tests; no owner-host/usage evidence. Protected authorization absent."
+      }
+    },
+    {
+      "date": "2026-12-27T13:01:27Z",
+      "reason": "Claim F-185 queue-summary CLI usage docs.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "model": "Grok 4.7",
+        "provider": "Cursor",
+        "model_version": "cursor-grok-4.6",
+        "routing": "cursor-native-laptop",
+        "contribution": "F-185 claim",
+        "evidence_source": "origin/main bf1c75061c8b1cc8392b48538f6e7d62ce697e8f",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-27T13:01:57Z",
+      "reason": "Submit F-185 attempt 1 for independent review.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "model": "Grok 4.7",
+        "provider": "Cursor",
+        "model_version": "cursor-grok-4.6",
+        "routing": "cursor-native-laptop",
+        "contribution": "F-185 usage guide CLI input contract",
+        "evidence_source": "claim 58fd2eded9241565e2cbb3f15daff9faabdd1738; candidate 2dd940891b07351de9719a5fed14cd6368fb96e3",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-27T13:02:41Z",
+      "reason": "Release F-185 to review_ready for candidate 2dd940891b07351de9719a5fed14cd6368fb96e3 on branch claude/f-185-summary-cli-usage-8ed0. Sole path docs/usage.md documents F-180 fail-closed CLI categories and F-178 ID/status sanitization; preserves routing/token examples and defers F-170 field guide to queue-summary.md. Independent R required.",
+      "reviewed_head": "2dd940891b07351de9719a5fed14cd6368fb96e3",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-cursor-bc1e9a7534",
+        "session_id": "bc-1e9a7534-1c09-5696-96f7-3056d502c8cc",
+        "harness": "Cursor Cloud Agent",
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": "composer-2.5",
+        "routing": "cursor-cloud",
+        "contribution": "Release F-185 submitted usage guide to review_ready",
+        "evidence_source": "submit 503af923d11459413d6986e8e612adab7d676094; candidate 2dd940891b07351de9719a5fed14cd6368fb96e3 sole docs/usage.md vs attempt base 58fd2eded9241565e2cbb3f15daff9faabdd1738; deps F-178/F-180 complete; node --test 26/26; queue-summary --self-test; bounded queue_invalid_json smoke on promoted CLI",
+        "uncertainty": "Did not rerun full I negative fixture matrix or diff every prior usage paragraph byte-for-byte."
+      }
+    },
+    {
+      "date": "2026-12-27T13:05:00Z",
+      "reason": "Claim F-185 review of 2dd940891b07351de9719a5fed14cd6368fb96e3.",
+      "reviewed_head": "2dd940891b07351de9719a5fed14cd6368fb96e3",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "model": null,
+        "provider": "Cursor",
+        "routing": "cursor-native-laptop",
+        "contribution": "F-185 usage guide review claim",
+        "evidence_source": "origin/main a52ea190acd069f36db7e551d60ed60505a9f1cf; candidate 2dd940891b07351de9719a5fed14cd6368fb96e3",
+        "uncertainty": "usage null"
+      }
+    },
+    {
+      "date": "2026-12-27T13:06:00Z",
+      "reason": "Review approve F-185 2dd940891b07351de9719a5fed14cd6368fb96e3.",
+      "reviewed_head": "2dd940891b07351de9719a5fed14cd6368fb96e3",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "model": null,
+        "provider": "Cursor",
+        "routing": "cursor-native-laptop",
+        "contribution": "F-185 docs/usage.md CLI failure guide review",
+        "evidence_source": "candidate 2dd940891b07351de9719a5fed14cd6368fb96e3 branch claude/f-185-summary-cli-usage-8ed0; diff sole docs/usage.md vs 58fd2eded9241565e2cbb3f15daff9faabdd1738; node --test 26/26; queue-summary --self-test; malformed JSON smoke queue_invalid_json only",
+        "uncertainty": "Did not rerun full I negative matrix or byte-compare all prior usage paragraphs"
+      }
+    },
+    {
+      "date": "2026-12-27T13:04:40Z",
+      "reason": "Authorize promotion_ready for independently approved F-185 candidate 2dd940891b07351de9719a5fed14cd6368fb96e3 after R review at d8249336f75b53050343ab301af76f63ab835bf2. Sole path docs/usage.md usage CLI failure guide. R integrates; C does not promote.",
+      "reviewed_head": "2dd940891b07351de9719a5fed14cd6368fb96e3",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-cursor-bc1e9a7534",
+        "session_id": "bc-1e9a7534-1c09-5696-96f7-3056d502c8cc",
+        "harness": "Cursor Cloud Agent",
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": "composer-2.5",
+        "routing": "cursor-cloud",
+        "contribution": "Authorize F-185 promotion after independent R review",
+        "evidence_source": "origin/main d8249336f75b53050343ab301af76f63ab835bf2; R-laptop approve 2dd940891b07351de9719a5fed14cd6368fb96e3; sole docs/usage.md; zero material findings; review_ready already published a52ea190acd069f36db7e551d60ed60505a9f1cf",
+        "uncertainty": "C inspected published review and diff scope; did not rerun full I negative matrix."
+      }
+    },
+    {
+      "date": "2026-12-27T13:07:30Z",
+      "reason": "Claim F-185 promotion of 2dd940891b07351de9719a5fed14cd6368fb96e3.",
+      "reviewed_head": "2dd940891b07351de9719a5fed14cd6368fb96e3",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "model": null,
+        "provider": "Cursor",
+        "routing": "cursor-native-laptop",
+        "contribution": "F-185 promotion claim",
+        "evidence_source": "origin/main f293672feb80efa0ff7211127a298b7b353c1986",
+        "uncertainty": "usage null"
+      }
+    },
+    {
+      "date": "2026-12-27T13:08:30Z",
+      "reason": "Promote F-185 2dd940891b07351de9719a5fed14cd6368fb96e3 as 51163b8fb4e31e2c2cbdb7f3239b8ba0d64e9315.",
+      "reviewed_head": "2dd940891b07351de9719a5fed14cd6368fb96e3",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent promotion on owner laptop",
+        "model": null,
+        "provider": "Cursor",
+        "routing": "cursor-native-laptop",
+        "contribution": "F-185 docs/usage.md integration",
+        "evidence_source": "integration 51163b8fb4e31e2c2cbdb7f3239b8ba0d64e9315 sole path docs/usage.md from 2dd940891b07351de9719a5fed14cd6368fb96e3",
+        "uncertainty": "usage null"
+      }
+    },
+    {
+      "date": "2026-12-27T13:06:15Z",
+      "reason": "C confirmed R integration commit 51163b8fb4e31e2c2cbdb7f3239b8ba0d64e9315 matches independently reviewed candidate 2dd940891b07351de9719a5fed14cd6368fb96e3 on sole path docs/usage.md; promotion record da2e135dc72ac5720a66c84c3d2b4f31a663a26f. Complete.",
+      "reviewed_head": "2dd940891b07351de9719a5fed14cd6368fb96e3",
+      "integrated_sha": "51163b8fb4e31e2c2cbdb7f3239b8ba0d64e9315",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-cursor-bc1e9a7534",
+        "session_id": "bc-1e9a7534-1c09-5696-96f7-3056d502c8cc",
+        "harness": "Cursor Cloud Agent",
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": "composer-2.5",
+        "routing": "cursor-cloud",
+        "contribution": "Complete F-185 integration after R promotion record",
+        "evidence_source": "main da2e135dc72ac5720a66c84c3d2b4f31a663a26f; integration 51163b8fb4e31e2c2cbdb7f3239b8ba0d64e9315 sole path docs/usage.md blob SHA-256 69ee3518516587ad01c39a16fca4bb672afa1f5ff6ce60b846259f205001de3f matches reviewed candidate 2dd940891b07351de9719a5fed14cd6368fb96e3; node --test 26/26 on HEAD; promotion_ready published f293672feb80efa0ff7211127a298b7b353c1986",
+        "uncertainty": "Did not rerun R post-integration self-test suites beyond node --test."
+      }
+    }
+  ],
+  "promotion": {
+    "promoted_at": "2026-12-27T13:08:30Z",
+    "worker_id": "R-laptop-d1a93f6a",
+    "role": "R",
+    "claim": {
+      "role": "R",
+      "worker_id": "R-laptop-d1a93f6a",
+      "claimed_at": "2026-12-27T13:07:30Z",
+      "heartbeat_at": "2026-12-27T13:08:30Z",
+      "base_sha": "f293672feb80efa0ff7211127a298b7b353c1986"
+    },
+    "reviewed_head": "2dd940891b07351de9719a5fed14cd6368fb96e3",
+    "reviewed_base": "58fd2eded9241565e2cbb3f15daff9faabdd1738",
+    "integration_base": "817233a70be820bb7a7236c38ba46cf0956cbe2c",
+    "integrated_sha": "51163b8fb4e31e2c2cbdb7f3239b8ba0d64e9315",
+    "paths": [
+      "docs/usage.md"
+    ],
+    "commands": [
+      {
+        "command": "apply docs/usage.md from 2dd9408",
+        "expected": "single path blob match",
+        "observed": "51163b8fb4e31e2c2cbdb7f3239b8ba0d64e9315"
+      },
+      {
+        "command": "node --test",
+        "expected": "26/26",
+        "observed": "26 pass"
+      }
+    ],
+    "usage": {
+      "input_tokens": null,
+      "output_tokens": null,
+      "cache_read_tokens": null,
+      "cache_write_tokens": null,
+      "reported_cost": null,
+      "subscription_coverage": null,
+      "explanation": "No inference. Null not zero."
+    },
+    "elapsed_ms": null,
+    "provenance": {
+      "role": "R",
+      "worker_id": "R-laptop-d1a93f6a",
+      "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+      "harness": "Cursor Agent promotion on owner laptop",
+      "model": null,
+      "provider": "Cursor",
+      "routing": "cursor-native-laptop",
+      "contribution": "F-185 docs/usage.md integration",
+      "evidence_source": "integration 51163b8fb4e31e2c2cbdb7f3239b8ba0d64e9315 sole path docs/usage.md from 2dd940891b07351de9719a5fed14cd6368fb96e3",
+      "uncertainty": "usage null"
+    },
+    "limitations": [
+      "C confirms before complete."
+    ]
+  }
+}

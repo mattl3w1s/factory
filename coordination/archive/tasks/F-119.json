@@ -1,0 +1,478 @@
+{
+  "id": "F-119",
+  "title": "Reduce repeated graph-edge scans in bounded context neighbor traversal",
+  "priority": 5,
+  "allowed_paths": [
+    "src/context.mjs"
+  ],
+  "depends_on": [
+    "F-109"
+  ],
+  "acceptance": [
+    "neighbors currently rescans graph.edges on each expanded BFS node. Build/query deterministic adjacency within the operation so edge inspections are at most one full graph scan plus traversed incident edges; preserve existing BFS output, relationship/provenance, path sort and stable tie ordering, depth/direction, via/distance, known and truncated semantics including limit exactly met, cycles, duplicates, self-loops, missing nodes and isolated nodes. Keep original API and no persistent mutable cache, dependencies or model calls.",
+    "Freeze a synthetic graph comparator against pinned baseline including incoming/outgoing/both, duplicate and parallel edges, cycles, equal-path tie ordering, missing nodes, depths and limits; prove exact output equality and record deterministic edge-access/iteration counts on a broad multi-hop fixture, with timings optional and no claimed token or solver-quality gain. Preserve node --test and existing context relevance fixture; independent R review and fresh integration required. Do not change graph.mjs, runtime kernel, protected files, tests or other code."
+  ],
+  "kind": "code",
+  "status": "complete",
+  "attempts": [
+    {
+      "attempt": 1,
+      "submitted_at": "2026-12-25T05:34:43Z",
+      "worker_id": "I-laptop-bc7e138b3e",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "claimed_at": "2026-12-25T05:32:16Z",
+        "heartbeat_at": "2026-12-25T05:34:43Z",
+        "base_sha": "715c6d9173d9ee74688fb2182440c91746666e35"
+      },
+      "candidate": {
+        "branch": "claude/f-119-neighbor-adjacency-8ed0",
+        "base_sha": "5c7f292d296d54aba9fb2eca0fa1b36ddda84b69",
+        "head_sha": "9ddfb6b5929775b7522a6c443873ba4f7de4d19b",
+        "changed_paths": [
+          "src/context.mjs"
+        ]
+      },
+      "summary": "neighbors now builds a per-call adjacency map in at most one pass over graph.edges (lazily; only the start node when depth<=1), replacing a full rescan per expanded BFS node. API and output unchanged in the comparator; no persistent cache or dependencies. Trade-off: depth 2+ calls whose limit is reached at the start node are slower, because the whole adjacency is built.",
+      "commands": [
+        {
+          "command": "mise exec -- node --test (node v24.11.0, claim base 5c7f292, before the edit)",
+          "expected": "all pass",
+          "observed": "26 pass, 0 fail"
+        },
+        {
+          "command": "mise exec -- node --test (node v24.11.0, committed head 9ddfb6b)",
+          "expected": "all pass",
+          "observed": "26 pass, 0 fail"
+        },
+        {
+          "command": "temporary comparator outside the repo (sha256 80562bb0b6c361de60efc624ec1a58b92fe32c24bc42eb897a3b4c20e6edaf25): src/context.mjs from pinned 715c6d9 vs candidate; fixed cases (self-loop, two-way pair, parallel and duplicate edges, cycles, ties, missing and isolated nodes, invalid direction, absent edges) and 150 seeded random graphs over depths, directions and limits including exact and exact-1",
+          "expected": "identical results, key order and errors; input graph unmodified",
+          "observed": "109693 comparisons identical"
+        },
+        {
+          "command": "same comparator, access counts on a 1050-edge broad graph; [edge elements read by baseline -> candidate]",
+          "expected": "candidate reads at most 1050 edge elements",
+          "observed": "depth1: 1050->1050; depth2 limit30: 1050->1050; depth2 limit100: 4200->1050; depth2 limit2000: 53550->1050; depth4 limit2000: 1103550->1050; depth0: 0->0"
+        },
+        {
+          "command": "same comparator, timing median of 7 batches of 200 calls, ms per call, baseline vs candidate (indicative only)",
+          "expected": "informational",
+          "observed": "depth1: 0.018 vs 0.019; depth2 limit30: 0.018 vs 0.096 (slower); depth2 limit2000: 1.068 vs 0.249; depth4 limit2000: 19.137 vs 0.291"
+        },
+        {
+          "command": "node docs/tools/context-relevance-fixture.mjs --self-test",
+          "expected": "pass",
+          "observed": "14 checks passed"
+        },
+        {
+          "command": "node docs/tools/queue-audit.mjs --self-test",
+          "expected": "pass",
+          "observed": "23 checks passed"
+        },
+        {
+          "command": "node docs/tools/queue-summary.mjs --self-test",
+          "expected": "pass",
+          "observed": "8, 11 delivery and 10 token checks passed"
+        },
+        {
+          "command": "git diff --check",
+          "expected": "clean",
+          "observed": "clean"
+        },
+        {
+          "command": "FACTORY_CLAUDE_PLAN_ONLY=1 mise exec -- node coordination/claude-subscription.mjs --check (before claim)",
+          "expected": "ready, first-party",
+          "observed": "ready true; claude.ai; firstParty; pro; extra usage operator-confirmed disabled, not independently verified"
+        }
+      ],
+      "missing_evidence": [
+        "Independent R review and fresh integration not yet done.",
+        "Checks did not run in the Docker image from .factory/project.json.",
+        "No vendor integration tests run.",
+        "The comparator is not committed (only src/context.mjs is in scope); R should reproduce independently.",
+        "No token, quota or solver-quality measurement or claim."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_tokens": null,
+        "note": "Token usage is not exposed to this session; unknown, not zero.",
+        "wall_time_seconds": 147,
+        "wall_time_scope": "claim to submission only",
+        "retries": 1,
+        "retry_note": "First comparator run found a different TypeError message for a graph without edges; fixed before commit.",
+        "interventions": 1,
+        "intervention_note": "One mid-task status request from the session; no change to the work.",
+        "subscription_coverage": "preflight reports first-party claude.ai pro; no quota measurement"
+      },
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "571cc50e-6ec8-4e08-b77e-9c3e9d694795",
+        "harness": "Claude Code (Claude Agent SDK)",
+        "harness_version": "2.1.358",
+        "model": "claude-sonnet-5-6",
+        "provider": "Anthropic",
+        "model_version": null,
+        "routing": "claude-native-laptop",
+        "effort": null,
+        "contribution": "claim, implementation, verification and submission; no review or promotion",
+        "evidence_source": "observed commands in this session",
+        "uncertainty": "harness_version is from claude --version on the host; model is as reported by the session; effort not recorded"
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "reviewed_at": "2026-12-25T05:39:30Z",
+      "worker_id": "R-laptop-d1a93f6a",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "claimed_at": "2026-12-25T05:37:55Z",
+        "heartbeat_at": "2026-12-25T05:39:30Z",
+        "base_sha": "ccfee9ca6ab0b98a7320fc6b2ca06beff86426b1"
+      },
+      "verdict": "approve",
+      "candidate": {
+        "branch": "claude/f-119-neighbor-adjacency-8ed0",
+        "base_sha": "5c7f292d296d54aba9fb2eca0fa1b36ddda84b69",
+        "head_sha": "9ddfb6b5929775b7522a6c443873ba4f7de4d19b",
+        "changed_paths": [
+          "src/context.mjs"
+        ]
+      },
+      "summary": "Independent review approves F-119. Candidate 9ddfb6b parent is claim commit 5c7f292 and changes only src/context.mjs. neighbors now builds a per-call adjacency map in at most one pass over graph.edges. Independent comparator against current origin/main baseline: 34320 identical neighbor results, including key order, missing and isolated nodes, self-loops, parallel and duplicate edges, cycles, equal-path ties, incoming/outgoing/both, depths, limits including exact and exact-minus, invalid direction, absent edges, default API, and relatedTests. Input graphs were unmodified. Independent 1050-edge fixture: candidate scanned graph.edges at most once. Depth 4 limit 200 both: baseline 79 scans / 82950 reads, candidate 1 scan / 1050 reads; outputs identical. Depth 0: both 0 scans. F-119 usage tokens remain null and were not treated as zero. Claude plan-only inspection recommended approve after reading the candidate; independent R checks ran the comparator and node --test. node --test 26/26. Context-relevance fixture self-test 14/14. Not promoted.",
+      "findings": [
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Candidate parent is 5c7f292d296d54aba9fb2eca0fa1b36ddda84b69. Diff versus that parent is limited to src/context.mjs. Current origin/main still has src/context.mjs blob a9eed2d, matching the candidate parent and claim base. graph.mjs blob remains 5b2c1de. Attempt usage input_tokens, output_tokens, and cache_tokens remain null."
+        },
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Independent comparator of current origin/main versus candidate: 34320 comparisons identical, including result key order and unmodified input graphs. Defaults, missing-edges TypeError, and relatedTests also matched. On a 1050-edge broad fixture, candidate edge scans were at most one. Depth 2 limit 30 both: baseline 6 scans, candidate 1 scan. Depth 4 limit 200 both: baseline 79 scans / 82950 reads, candidate 1 scan / 1050 reads. Depth 0: both 0 scans. Results remained identical."
+        },
+        {
+          "severity": "limitation",
+          "material": false,
+          "detail": "At depth greater than 1, adjacency is built for the whole graph even if the limit is reached at the start node. That stays within the one-scan bound and did not change results. Claude could not run node commands. F-062 remains blocked. F-002 claim was not stolen. F-117, F-118, and F-120 were not claimed or reviewed. Not promoted because the queue is not promotion_ready."
+        }
+      ],
+      "commands": [
+        {
+          "command": "git rev-parse 9ddfb6b^",
+          "expected": "5c7f292d296d54aba9fb2eca0fa1b36ddda84b69",
+          "observed": "5c7f292d296d54aba9fb2eca0fa1b36ddda84b69"
+        },
+        {
+          "command": "git diff --name-status 5c7f292..9ddfb6b",
+          "expected": "only src/context.mjs",
+          "observed": "M src/context.mjs"
+        },
+        {
+          "command": "independent neighbors comparator against current origin/main baseline src/context.mjs",
+          "expected": "exact output equality and at most one candidate graph.edges scan on a broad multi-hop fixture",
+          "observed": "34320 comparisons identical; 1050-edge fixture candidate scans at most 1; depth 4 limit 200 both baseline 79 scans vs candidate 1 scan; results identical"
+        },
+        {
+          "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-119 inspection",
+          "expected": "Claude reviews local candidate without git network",
+          "observed": "Claude recommended approve after reading the candidate; node commands required approval and were not counted as a candidate defect"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline pass",
+          "observed": "26 pass, 0 fail"
+        },
+        {
+          "command": "node docs/tools/context-relevance-fixture.mjs --self-test",
+          "expected": "14 checks passed",
+          "observed": "14 checks passed"
+        }
+      ],
+      "missing_evidence": [
+        "Claude could not run the comparator or node --test because node commands required approval.",
+        "Quota not measured.",
+        "No claimed token or solver-quality gain."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Claude plan-only inspection used first-party claude.ai. Token usage and quota coverage were not exposed. F-119 attempt usage tokens remain null. Unknown is null, not zero."
+      },
+      "elapsed_ms": null,
+      "provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+        "harness_version": null,
+        "model": "sonnet",
+        "provider": "claude.ai",
+        "model_version": null,
+        "routing": "official Claude Code first-party subscription, plan-only",
+        "effort": null,
+        "contribution": "independent F-119 neighbors adjacency review",
+        "evidence_source": "pinned candidate 9ddfb6b, current origin/main neighbors comparator, Claude local inspection, and node --test",
+        "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+      },
+      "limitations": [
+        "Code candidate; not promoted.",
+        "Does not review or release F-062.",
+        "Does not overlap claimed F-002 web work.",
+        "Does not claim or review F-117, F-118, or F-120."
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-25T05:30:43.003Z",
+      "reason": "C observed concrete retrieval implementation limitation in current main. Prioritize bounded deterministic comparator and measured result over duplicated docs; no protected edits or speculative inference.",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub coordinator",
+        "effort": null,
+        "contribution": "Independent exact candidate/integration reconciliation and evidence-driven retrieval-efficiency task refill",
+        "evidence_source": "Pinned main 0c5a508854d9a87dc81c5eaef26e82e0e68465a9; candidate/integration GitHub comparisons and blobs; R checks; main src/context.mjs and src/graph.mjs source",
+        "uncertainty": "C did not rerun laptop tests, provider calls or quota queries; timings and measured provider usage remain worker-reported snapshots."
+      }
+    },
+    {
+      "date": "2026-12-25T05:37:18Z",
+      "reason": "Release F-119 from submitted to review_ready at 9ddfb6b5929775b7522a6c443873ba4f7de4d19b. Diff limited to src/context.mjs. Attempts preserved, including null usage tokens. Independent review required. No promotion.",
+      "reviewed_head": "9ddfb6b5929775b7522a6c443873ba4f7de4d19b",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at 357dfe4569d5248b04f71a4ebdc64b33b55d508e, coordinator note c-release-f119-review-ready.md; did not reuse cloud commit 92090c851ba2d41da5719d47852a8cd72bdef0f9",
+        "uncertainty": "exact coordinator queue blob 421c92639835c36706e70e012767c086203e201f was unavailable; reconstruction follows the full coordinator records"
+      }
+    },
+    {
+      "date": "2026-12-25T05:37:55Z",
+      "reason": "Claim F-119 for independent review of candidate 9ddfb6b5929775b7522a6c443873ba4f7de4d19b. Leave F-062 blocked. Do not steal F-002. Do not claim or review F-117, F-118, or F-120.",
+      "reviewed_head": "9ddfb6b5929775b7522a6c443873ba4f7de4d19b",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "atomic F-119 review claim",
+        "evidence_source": "fresh origin/main ccfee9ca6ab0b98a7320fc6b2ca06beff86426b1",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T05:39:30Z",
+      "reason": "Independent review approves F-119 candidate 9ddfb6b5929775b7522a6c443873ba4f7de4d19b. Not promoted. Leave F-062 blocked. Do not steal F-002. Do not claim or review F-117, F-118, or F-120.",
+      "reviewed_head": "9ddfb6b5929775b7522a6c443873ba4f7de4d19b",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "F-119 independent review handoff",
+        "evidence_source": "fresh origin/main 290960d720cd3eee8c50ea0bf2350a014824c3f8",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T05:42:29Z",
+      "reason": "Authorize F-119 promotion_ready at 9ddfb6b5929775b7522a6c443873ba4f7de4d19b after independent review approval. Diff limited to src/context.mjs. Attempt usage tokens remain null. R alone may integrate. C does not promote.",
+      "reviewed_head": "9ddfb6b5929775b7522a6c443873ba4f7de4d19b",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at c85af31cb16feae18d91994f99dc4c5cf68d216e, coordinator note c-authorize-f119-promotion-ready.md; did not reuse cloud commit 50fd11aa49c0b9e81b21b7d2a613a722e4bc55dd",
+        "uncertainty": "exact coordinator queue blob 165d635c2e7c2068ae3b023c08accfbadd0dee07 was unavailable; reconstruction follows the full coordinator records"
+      }
+    },
+    {
+      "date": "2026-12-25T05:43:00Z",
+      "reason": "Claim F-119 for independent promotion of candidate 9ddfb6b5929775b7522a6c443873ba4f7de4d19b. Apply only src/context.mjs from claim commit 5c7f292. Leave F-062 blocked. Do not steal F-002. Do not claim or review F-117, F-118, or F-120.",
+      "reviewed_head": "9ddfb6b5929775b7522a6c443873ba4f7de4d19b",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "atomic F-119 promotion claim",
+        "evidence_source": "fresh origin/main c4ae3cbe455ab97953ddac0f0f47bab89e7564e0",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T05:43:57Z",
+      "reason": "Record F-119 promotion of reviewed candidate 9ddfb6b5929775b7522a6c443873ba4f7de4d19b as 306dab498fbcdb71c8a8123553fc6aab3f5a18c2. Only src/context.mjs was applied. F-119 usage tokens remain null. Leave F-062 blocked. F-002 claim was not stolen. F-117, F-118, and F-120 were not claimed or reviewed.",
+      "reviewed_head": "9ddfb6b5929775b7522a6c443873ba4f7de4d19b",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "F-119 promotion queue record",
+        "evidence_source": "fresh origin/main 306dab498fbcdb71c8a8123553fc6aab3f5a18c2 with integrated src/context.mjs blob 8408551",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T05:45:07Z",
+      "reason": "Complete F-119 after verified integration 306dab498fbcdb71c8a8123553fc6aab3f5a18c2 matching reviewed candidate 9ddfb6b5929775b7522a6c443873ba4f7de4d19b. Current main src/context.mjs blob 84085511c0525fec0623e1a722c26a919bfaf3b0. Attempt usage tokens remain null. Leave F-062 blocked. No further promotion.",
+      "reviewed_head": "9ddfb6b5929775b7522a6c443873ba4f7de4d19b",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at ce29faf9d514b8eb46849a4d8612ee9b7422a49e, coordinator note c-complete-f119.md; did not reuse cloud commit 9d8c705707f7aca925a47760f3120cf23d39cbe3",
+        "uncertainty": "exact coordinator queue blob 2207f8b55d8ec1edee721f4d0256ecd22aa81471 was unavailable; reconstruction follows the full coordinator records"
+      }
+    }
+  ],
+  "claim": null,
+  "promotion": {
+    "promoted_at": "2026-12-25T05:43:57Z",
+    "worker_id": "R-laptop-d1a93f6a",
+    "role": "R",
+    "claim": {
+      "role": "R",
+      "worker_id": "R-laptop-d1a93f6a",
+      "claimed_at": "2026-12-25T05:43:00Z",
+      "heartbeat_at": "2026-12-25T05:43:57Z",
+      "base_sha": "c4ae3cbe455ab97953ddac0f0f47bab89e7564e0"
+    },
+    "reviewed_head": "9ddfb6b5929775b7522a6c443873ba4f7de4d19b",
+    "reviewed_base": "5c7f292d296d54aba9fb2eca0fa1b36ddda84b69",
+    "integration_base": "33d836b8ad2ef9ca3f87a9cd9928bae77a1ffac7",
+    "integrated_sha": "306dab498fbcdb71c8a8123553fc6aab3f5a18c2",
+    "paths": [
+      "src/context.mjs"
+    ],
+    "commands": [
+      {
+        "command": "apply reviewed F-119 src/context.mjs patch 5c7f292..9ddfb6b onto fresh main 33d836b",
+        "expected": "clean apply; reviewed diff identical; only src/context.mjs",
+        "observed": "306dab4; src/context.mjs only; reviewed diff identical; blob 8408551"
+      },
+      {
+        "command": "independent neighbors comparator against pinned baseline and post-push origin/main src/context.mjs",
+        "expected": "exact output equality and at most one candidate graph.edges scan on a broad multi-hop fixture",
+        "observed": "34320 comparisons identical; 1050-edge fixture candidate scans at most 1; depth 4 limit 200 both baseline 79 scans vs candidate 1 scan; results identical"
+      },
+      {
+        "command": "node docs/tools/context-relevance-fixture.mjs --self-test",
+        "expected": "14 checks passed",
+        "observed": "14 checks passed"
+      },
+      {
+        "command": "mise exec -- node --test",
+        "expected": "baseline",
+        "observed": "26 pass, 0 fail"
+      },
+      {
+        "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... F-119 integration inspection",
+        "expected": "Claude inspects integration without git network",
+        "observed": "Claude recommended ready after reading staged src/context.mjs; node commands required approval and were not counted as a defect"
+      },
+      {
+        "command": "git push origin HEAD:main (non-force)",
+        "expected": "fast-forward",
+        "observed": "33d836b..306dab4"
+      }
+    ],
+    "usage": {
+      "input_tokens": null,
+      "output_tokens": null,
+      "cache_read_tokens": null,
+      "cache_write_tokens": null,
+      "reported_cost": null,
+      "subscription_coverage": null,
+      "explanation": "Claude plan-only inspection used first-party claude.ai. Token usage and quota coverage were not exposed. F-119 attempt usage tokens remain null. Unknown is null, not zero."
+    },
+    "elapsed_ms": null,
+    "provenance": {
+      "role": "R",
+      "worker_id": "R-laptop-d1a93f6a",
+      "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+      "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+      "harness_version": null,
+      "model": "sonnet",
+      "provider": "claude.ai",
+      "model_version": null,
+      "routing": "official Claude Code first-party subscription, plan-only",
+      "effort": null,
+      "contribution": "independent F-119 integration verification and non-force promotion of src/context.mjs only",
+      "evidence_source": "fresh main integration worktree, pinned reviewed candidate, post-push origin/main checks",
+      "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+    },
+    "limitations": [
+      "Code promotion; C must confirm the integrated SHA before complete.",
+      "F-119 attempt usage tokens remain null.",
+      "F-062 remains blocked.",
+      "F-002 claim was not stolen.",
+      "F-117, F-118, and F-120 were not claimed or reviewed."
+    ]
+  }
+}

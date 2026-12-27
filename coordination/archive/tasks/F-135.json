@@ -1,0 +1,494 @@
+{
+  "id": "F-135",
+  "title": "Prepare a reproducible paired behavioral benchmark pilot without inference",
+  "priority": 4,
+  "allowed_paths": [
+    "docs/tools/paired-context-pilot.mjs"
+  ],
+  "depends_on": [
+    "F-088",
+    "F-126",
+    "F-132"
+  ],
+  "acceptance": [
+    "Create one standalone local fixture generator for a small realistic synthetic JavaScript repair task with a nonlocal dependency and irrelevant files; produce a committed disposable target checkout, external immutable-in-run project config/checks and suite JSON accepted by the existing CLI (identical task prompt/oracle, minimal versus one focused/tools treatment, single repeat initially). Record target base, config/suite digests, Factory revision and predetermined retention metric: both variants must pass and compare observed usage/context bytes per verified run, with no efficiency claim from dry runs. Use Docker behavioral assertions embedded in trusted external config (not candidate-editable tests) and tight target allow paths; no change to kernel, benchmark, adapters, protected paths or frozen F-088/F-126 fixtures. Use only local caller-supplied output or temp directory, no remote repo/service, no credentials, no provider calls, no image pulls.",
+    "Demonstrate deterministic target content and digest reproduction, pinned baseline fails and a separately constructed correct patch passes the unchanged behavior checks, intentionally defective negative patch fails, protected path cannot be admitted, config and task/variant shapes match loadProject/benchmark contract. If preexisting local check image is absent report Docker verification as missing and do not fetch it; run equivalent local assertions only as explicitly non-Docker evidence, and record any limitation for R. Verify no native benchmark executed (mock adapter is demo-only, do not misrepresent it as real pilot). Keep real trial dispatch deferred until the native plan-only route and bounded budget are independently evidenced. Original node --test and relevant preserved fixture checks; independent R review."
+  ],
+  "kind": "code",
+  "status": "complete",
+  "attempts": [
+    {
+      "attempt": 1,
+      "submitted_at": "2026-12-25T13:15:58Z",
+      "worker_id": "I-laptop-bc7e138b3e",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "claimed_at": "2026-12-25T13:14:11Z",
+        "heartbeat_at": "2026-12-25T13:15:58Z",
+        "base_sha": "1dfef4ebce65bceae68e8034e1f0d2e6661f6e1a"
+      },
+      "candidate": {
+        "branch": "claude/f-135-paired-context-pilot-8ed0",
+        "base_sha": "1dfef4ebce65bceae68e8034e1f0d2e6661f6e1a",
+        "head_sha": "b2f85cea38c2e6c366b9cf89378eb975eff7ee62",
+        "changed_paths": [
+          "docs/tools/paired-context-pilot.mjs"
+        ]
+      },
+      "summary": "Standalone generator for one paired pilot: synthetic invoice repair whose defect is two import hops from the named entry file, with irrelevant files; reproducible target commit; external project.json (allow src; deny test and package.json; one docker check holding the assertions) and suite.json (minimal vs focused, claude, claude-sonnet-5-6, one repeat); manifest with Factory revision, target base, digests and a retention rule fixed before any trial. focused was chosen over tools so the treatment does not depend on headless shell permission for the context CLI. Dispatch is recorded as deferred.",
+      "recorded_values": {
+        "factory_revision": "b2f85cea38c2e6c366b9cf89378eb975eff7ee62",
+        "target_base": "59f51f6a88a733b0a15d31deacfe4d79fa7ceb96",
+        "config_sha256": "a6ae42e8cbe83924d8f53934459f791fb3a9188fa2d8bb92a14c66f32189af26",
+        "suite_sha256": "70be7e58fb59a994bf253fdaca56f54c0eb3b10f547dfec7bbf0ca4cc0778fcb"
+      },
+      "commands": [
+        {
+          "command": "mise exec -- node docs/tools/paired-context-pilot.mjs --self-test (Node v24.11.0, committed candidate)",
+          "expected": "pass",
+          "observed": "8 checks passed: identical base/files/digests across two generations; loadProject and validateSpec shapes; output refusals; protected and out-of-scope paths rejected by checkScope; local non-Docker baseline fails, correct patch passes, Math.ceil and process.exit(0) patches fail; CLI accepts the files, both trials failed with empty usage, sentinel client never launched"
+        },
+        {
+          "command": "mise exec -- node --test (committed candidate)",
+          "expected": "pass",
+          "observed": "26 pass, 0 fail, 0 skipped"
+        },
+        {
+          "command": "mise exec -- node docs/tools/context-relevance-fixture.mjs --self-test",
+          "expected": "pass",
+          "observed": "14 checks passed"
+        },
+        {
+          "command": "mise exec -- node docs/tools/context-relevance-deck.mjs --self-test",
+          "expected": "pass",
+          "observed": "39 checks passed"
+        },
+        {
+          "command": "mise exec -- node docs/tools/paired-context-pilot.mjs (temp output)",
+          "expected": "manifest with clean Factory revision",
+          "observed": "dirty false; values as in recorded_values"
+        },
+        {
+          "command": "git diff --numstat / --check base head",
+          "expected": "one new allowed file, clean",
+          "observed": "282 insertions, 0 deletions; clean"
+        },
+        {
+          "command": "docker image inspect node:24.11.0-bookworm",
+          "expected": "image id",
+          "observed": "daemon not reachable; image presence unknown; daemon not started and nothing pulled"
+        }
+      ],
+      "missing_evidence": [
+        "Docker verification missing: the pinned check argv was never run in node:24.11.0-bookworm, neither for the pilot oracle nor for the project.json baseline. Behavior evidence is host Node only.",
+        "No native benchmark or model trial was run.",
+        "Independent review not yet done.",
+        "Token counters and subscription quota not exposed to the worker."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Counters not exposed inside the session. Unknown is null, not zero."
+      },
+      "elapsed_ms": 107000,
+      "retries": 1,
+      "interventions": 0,
+      "provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "7eb4a3f9-9758-48a8-906d-dcf062c34992",
+        "harness": "Claude Code",
+        "harness_version": "2.1.358",
+        "model": "claude-sonnet-5-6",
+        "provider": "Anthropic",
+        "model_version": null,
+        "routing": "claude-native-laptop (FACTORY_WORKER_BACKEND=claude, FACTORY_EXECUTION_HOST=owner_laptop, FACTORY_CLAUDE_PLAN_ONLY=1)",
+        "effort": "1.5",
+        "contribution": "F-135 generator implementation and checks",
+        "evidence_source": "claim base 1dfef4e, candidate b2f85ce, host runs",
+        "uncertainty": "harness_version is from claude --version on the host; effort is the session reasoning_effort value; billing coverage not observed by the worker. elapsed_ms runs from claim to submission. retries counts the one rejected claim push."
+      },
+      "limitations": [
+        "Factory's claude adapter does not call coordination/claude-subscription.mjs, so running the suite through the CLI does not itself perform the plan-only preflight. That must be established before dispatch.",
+        "With FACTORY_TRUST_NATIVE=1 set, the documented CLI command would launch the real client; the generator does not run it outside the self-test, which removes that variable.",
+        "The oracle imports candidate code into its own process; it rejects early process exit but is not hardened against deliberate tampering with assert.",
+        "One synthetic task and one repeat: pilot only, fixed variant order, no efficiency claim.",
+        "Native file reads are not observed, so context bytes are not total context.",
+        "Not promoted."
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "reviewed_at": "2026-12-25T13:23:11Z",
+      "worker_id": "R-laptop-d1a93f6a",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "claimed_at": "2026-12-25T13:22:10Z",
+        "heartbeat_at": "2026-12-25T13:23:11Z",
+        "base_sha": "c2947023e972988832e6344c513fcc4139da9c90"
+      },
+      "verdict": "approve",
+      "candidate": {
+        "branch": "claude/f-135-paired-context-pilot-8ed0",
+        "base_sha": "1dfef4ebce65bceae68e8034e1f0d2e6661f6e1a",
+        "head_sha": "b2f85cea38c2e6c366b9cf89378eb975eff7ee62",
+        "changed_paths": [
+          "docs/tools/paired-context-pilot.mjs"
+        ]
+      },
+      "summary": "Independent review approves F-135. Candidate b2f85ce parent is claim base 1dfef4e and adds only docs/tools/paired-context-pilot.mjs. Independent generation reproduced target base 59f51f6a88a733b0a15d31deacfe4d79fa7ceb96, config digest a6ae42e8cbe83924d8f53934459f791fb3a9188fa2d8bb92a14c66f32189af26, and suite digest 70be7e58fb59a994bf253fdaca56f54c0eb3b10f547dfec7bbf0ca4cc0778fcb. Host oracle: pinned baseline fails, separately constructed half-up patch passes, Math.ceil and process.exit(0) patches fail. checkScope rejects protected test and package.json paths. Docker daemon was not running, so the preexisting image was absent. No image was pulled. The written acceptance allows missing Docker verification when the image is absent, if it is reported and local assertions are labeled non-Docker. Candidate self-test reported dockerVerification missing and labeled the behavioral cases local non-Docker. Independent fixture 29/29. node --test 26/26. Attempt usage remains null; cost and quota remain null. Claude plan-only inspection recommended approve. Not promoted. Dispatch remains deferred.",
+      "findings": [
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Diff versus claim base 1dfef4ebce65bceae68e8034e1f0d2e6661f6e1a adds only docs/tools/paired-context-pilot.mjs. Kernel, CLI, F-088 fixture, tests, and protected paths are unchanged versus the claim base. Generated project.json embeds a docker check with the behavioral oracle outside the target. Suite compares minimal versus focused for one repeat with the same prompt. Attempt usage remains null; reported_cost and subscription_coverage remain null."
+        },
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Independent checks reproduced the target base and digests from two generations and by hashing the written files. Host-node oracle failed the pinned baseline, passed a separately constructed half-up patch, and failed Math.ceil and process.exit(0) patches. Protected paths were rejected. Docker image inspect failed because the daemon was not running. No pull was attempted. Self-test reported Docker verification missing and labeled local assertions non-Docker. The acceptance allows that absent-image path."
+        },
+        {
+          "severity": "limitation",
+          "material": false,
+          "detail": "Docker verification was missing because the local daemon was not running, so the preexisting image could not be inspected as present. Host-node oracle results are non-Docker evidence, not a Docker run. Claude could not run node commands. Real trial dispatch remains deferred. F-133 remains blocked. F-136 remains complete. F-002 claim was not stolen. Not promoted."
+        }
+      ],
+      "commands": [
+        {
+          "command": "git diff --name-status 1dfef4e..b2f85ce",
+          "expected": "only docs/tools/paired-context-pilot.mjs",
+          "observed": "A docs/tools/paired-context-pilot.mjs"
+        },
+        {
+          "command": "independent generation, digest, host-oracle, protected-path, and Docker-missing fixture",
+          "expected": "reproduced target base and digests; host oracle baseline fails and correct patch passes; protected paths rejected; missing Docker reported and local assertions labeled non-Docker; no image pull",
+          "observed": "29/29 checks passed; target base 59f51f6; config digest a6ae42e8; suite digest 70be7e58; docker inspect status 1; self-test labeled local non-Docker"
+        },
+        {
+          "command": "node docs/tools/paired-context-pilot.mjs --self-test",
+          "expected": "preserved candidate self-test passes and reports missing Docker",
+          "observed": "8 checks passed; dockerVerification status missing"
+        },
+        {
+          "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-135 inspection",
+          "expected": "Claude reviews local candidate without git network",
+          "observed": "Claude recommended approve after reading the candidate; node commands were not run by Claude"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline pass",
+          "observed": "26 pass, 0 fail on candidate and current main"
+        }
+      ],
+      "missing_evidence": [
+        "Docker verification was missing because the local daemon was not running. No image was pulled.",
+        "Claude could not run the independent fixture or node --test.",
+        "Quota not measured.",
+        "F-135 attempt usage counters were not exposed; unknown is null, not zero.",
+        "Real trial dispatch remains deferred."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Claude plan-only inspection used first-party claude.ai. Token usage, cost, and quota coverage were not exposed. F-135 attempt usage remains null; cost and quota remain null. Unknown is null, not zero."
+      },
+      "elapsed_ms": null,
+      "provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+        "harness_version": null,
+        "model": "sonnet",
+        "provider": "claude.ai",
+        "model_version": null,
+        "routing": "official Claude Code first-party subscription, plan-only",
+        "effort": null,
+        "contribution": "independent F-135 paired-context-pilot review",
+        "evidence_source": "pinned candidate b2f85ce, claim base 1dfef4e, independent generation and host-oracle fixture, Claude local inspection, and node --test",
+        "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+      },
+      "limitations": [
+        "Pilot generator candidate; not promoted.",
+        "Docker verification missing; local assertions are non-Docker evidence.",
+        "Does not dispatch a native trial.",
+        "Does not review or release F-133.",
+        "Does not overlap claimed F-002 web work."
+      ]
+    }
+  ],
+  "claim": null,
+  "history": [
+    {
+      "date": "2026-12-25T08:38:46Z",
+      "reason": "Move beyond repeatedly tuning the author-visible retrieval deck toward a runnable, pinned behavioral comparison; prepare one no-inference pilot rather than spend subscription headroom before its oracle and routing are verified.",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub coordinator",
+        "effort": null,
+        "contribution": "Independent integration reconciliation, blocked candidate diagnosis, and two evidence-driven ready tasks",
+        "evidence_source": "Pinned main e1d5947f99bcebce64da67620e92886c77373405; exact F-132 candidate/integration comparison and file blobs; F-133 second candidate diff and frozen F-088 assertion; F-133 reported usage and current queue-summary implementation; current kernel/benchmark and roadmap",
+        "uncertainty": "C did not rerun laptop tests or invoke any model backend; F-133 reported retrieval measures are development-set-only, usage snapshots are partial, quota unknown."
+      }
+    },
+    {
+      "date": "2026-12-25T13:21:30Z",
+      "reason": "Release F-135 from submitted to review_ready at b2f85cea38c2e6c366b9cf89378eb975eff7ee62. Diff limited to docs/tools/paired-context-pilot.mjs. Claim remains null. Attempts preserved, including null usage with cost and quota null. Docker verification remains missing. Independent review required. No promotion. Leave F-133 blocked.",
+      "reviewed_head": "b2f85cea38c2e6c366b9cf89378eb975eff7ee62",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at 48ba660a73c978fffbd2e07c26002f9d04eaa06c, coordinator note c-release-f135-complete-f136.md; did not reuse cloud commit 38c8e9b0678c38ccfb2078bbb8a9ea7d7e401d30 or discarded commit 26614f2c3c71f3657bc12d6093319ab77e3c5c15",
+        "uncertainty": "exact coordinator queue blob e1b6e4b35fb0c3e9a60c437d489f3f08d2b17f0e was unavailable; reconstruction follows the coordinator records"
+      }
+    },
+    {
+      "date": "2026-12-25T13:22:10Z",
+      "reason": "Claim F-135 for independent review of candidate b2f85cea38c2e6c366b9cf89378eb975eff7ee62. Leave F-133 blocked. Leave F-136 complete. Do not steal F-002. Do not promote.",
+      "reviewed_head": "b2f85cea38c2e6c366b9cf89378eb975eff7ee62",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "F-135 review claim",
+        "evidence_source": "fresh origin/main c2947023e972988832e6344c513fcc4139da9c90",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T13:23:11Z",
+      "reason": "Independent review approves F-135 candidate b2f85cea38c2e6c366b9cf89378eb975eff7ee62. Not promoted. Leave F-133 blocked. Leave F-136 complete. Do not steal F-002.",
+      "reviewed_head": "b2f85cea38c2e6c366b9cf89378eb975eff7ee62",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "F-135 independent review handoff",
+        "evidence_source": "fresh origin/main ea5f0c059e53dd5072e06387d07d4b3589f2cd78",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T13:25:48Z",
+      "reason": "Authorize F-135 promotion_ready at b2f85cea38c2e6c366b9cf89378eb975eff7ee62 after independent review approval. Diff limited to docs/tools/paired-context-pilot.mjs. Attempt and review usage, cost, and quota remain null. Leave F-133 claimed. R alone may integrate. C does not promote.",
+      "reviewed_head": "b2f85cea38c2e6c366b9cf89378eb975eff7ee62",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only publish of coordinator F-135 promotion_ready authorization; cloud commit a54d7883 not reused",
+        "evidence_source": "fresh origin/main e9e396f43cf2bc60fa302e95e39f7b2ba4dfadbc, coordinator note c-authorize-f135-promotion-ready.md",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T13:26:01Z",
+      "reason": "Claim F-135 for promotion of reviewed candidate b2f85cea38c2e6c366b9cf89378eb975eff7ee62. Apply docs/tools/paired-context-pilot.mjs only. Leave F-133 claimed or submitted. Leave F-136 complete. Do not steal F-002. Do not pull an image.",
+      "reviewed_head": "b2f85cea38c2e6c366b9cf89378eb975eff7ee62",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "F-135 promotion claim",
+        "evidence_source": "fresh origin/main 84dcf7d1e260c6437c588012a6a821707bafa8a1",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T13:27:15Z",
+      "reason": "Promote F-135 reviewed candidate b2f85cea38c2e6c366b9cf89378eb975eff7ee62 as af2d4c9d69a234bad98f51892fc5edf9569a2176. C must confirm before complete. Leave F-133 submitted. Leave F-136 complete. Do not steal F-002.",
+      "reviewed_head": "b2f85cea38c2e6c366b9cf89378eb975eff7ee62",
+      "integrated_sha": "af2d4c9d69a234bad98f51892fc5edf9569a2176",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "F-135 promotion record",
+        "evidence_source": "fresh origin/main af2d4c9d69a234bad98f51892fc5edf9569a2176",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T13:29:34Z",
+      "reason": "Complete F-135 after verified integration af2d4c9d69a234bad98f51892fc5edf9569a2176 matching reviewed candidate b2f85cea38c2e6c366b9cf89378eb975eff7ee62. Current main docs/tools/paired-context-pilot.mjs blob 676c14c3bb8130bafdf26f16c08fff39469a1637. Attempt, review, and promotion usage, cost, and quota remain null. Docker verification remains missing. No further promotion.",
+      "reviewed_head": "b2f85cea38c2e6c366b9cf89378eb975eff7ee62",
+      "integrated_sha": "af2d4c9d69a234bad98f51892fc5edf9569a2176",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at d66addb3a9fb843fc95b34eda41d1349c762b4c2, coordinator note c-complete-f135-release-f133-attempt3.md; did not reuse cloud commit 770d784a4f6772690c2e5630d948b0d01af06b82",
+        "uncertainty": "exact coordinator queue blob 96ef25b7709ed46486ecaad4fe541cb6ed5adfea was unavailable; reconstruction follows the coordinator records"
+      }
+    },
+    {
+      "date": "2026-12-25T13:31:46Z",
+      "reason": "C independently confirms recorded integration: exact candidate/integration path and current main blob match, R approval distinct from I and reported 29/29 plus 26/26 baseline. Host-only behavioral checks passed; Docker verification missing as permitted by pilot acceptance; no real trial dispatched.",
+      "integrated_sha": "af2d4c9d69a234bad98f51892fc5edf9569a2176",
+      "reviewed_head": "b2f85cea38c2e6c366b9cf89378eb975eff7ee62",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub coordinator",
+        "effort": null,
+        "contribution": "Exact candidate/integration verification; preserve active independent review, flag oracle authorization evidence gap; prioritize no-inference pilot readiness and bounded usage diagnostics",
+        "evidence_source": "Pinned main d66addb3a9fb843fc95b34eda41d1349c762b4c2 and fresh queue blob e4487ced98c682aff611086b0dad64f11e875e37; exact candidate/integration path, blob, ancestry and review comparisons F-134–F-136; F-133 candidate blob matches rejected attempt 2; F-136 local assertion diff and its queue provenance (referenced cloud commit fd23314d unavailable); F-135 generator and current benchmark/usage tooling",
+        "uncertainty": "C did not rerun laptop tests. F-136 owner authorization is recorded by laptop workers citing a coordinator note, not independently verifiable from accessible owner instructions or the referenced commit. Docker daemon/image status and real pilot route/budget not independently verified; subscription quota unknown."
+      }
+    }
+  ],
+  "promotion": {
+    "promoted_at": "2026-12-25T13:27:15Z",
+    "worker_id": "R-laptop-d1a93f6a",
+    "role": "R",
+    "claim": {
+      "role": "R",
+      "worker_id": "R-laptop-d1a93f6a",
+      "claimed_at": "2026-12-25T13:26:01Z",
+      "heartbeat_at": "2026-12-25T13:27:15Z",
+      "base_sha": "84dcf7d1e260c6437c588012a6a821707bafa8a1"
+    },
+    "reviewed_head": "b2f85cea38c2e6c366b9cf89378eb975eff7ee62",
+    "reviewed_base": "1dfef4ebce65bceae68e8034e1f0d2e6661f6e1a",
+    "integration_base": "aac41587d17ce9a1bf635728a61a45487fbfdabd",
+    "integrated_sha": "af2d4c9d69a234bad98f51892fc5edf9569a2176",
+    "paths": [
+      "docs/tools/paired-context-pilot.mjs"
+    ],
+    "commands": [
+      {
+        "command": "apply reviewed F-135 docs/tools/paired-context-pilot.mjs from b2f85ce onto fresh main aac4158",
+        "expected": "only docs/tools/paired-context-pilot.mjs; reviewed blob identical",
+        "observed": "af2d4c9; pilot only; blob 676c14c; file was absent on integration parent"
+      },
+      {
+        "command": "independent F-135 promotion fixture against integrated generator",
+        "expected": "digests reproduced; host oracle baseline fails and correct patch passes; protected paths rejected; missing Docker reported rather than treated as run; no image pull",
+        "observed": "29/29 before push and after push; docker inspect status 1; self-test dockerVerification missing and local non-Docker labels"
+      },
+      {
+        "command": "node docs/tools/paired-context-pilot.mjs --self-test",
+        "expected": "preserved candidate self-test passes and reports missing Docker",
+        "observed": "8 checks passed; dockerVerification status missing"
+      },
+      {
+        "command": "mise exec -- node --test",
+        "expected": "baseline",
+        "observed": "26 pass, 0 fail before and after push"
+      },
+      {
+        "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... F-135 integration inspection",
+        "expected": "Claude inspects integration without git network",
+        "observed": "Claude recommended ready after reading staged docs/tools/paired-context-pilot.mjs; node commands were not run by Claude"
+      },
+      {
+        "command": "git push origin HEAD:main (non-force)",
+        "expected": "fast-forward",
+        "observed": "aac4158..af2d4c9 after F-133 submit moved main from 990ee61 with a queue-only commit. First integration 69c42f9 was not pushed."
+      }
+    ],
+    "usage": {
+      "input_tokens": null,
+      "output_tokens": null,
+      "cache_read_tokens": null,
+      "cache_write_tokens": null,
+      "reported_cost": null,
+      "subscription_coverage": null,
+      "explanation": "Claude plan-only inspection used first-party claude.ai. Token usage, cost, and quota coverage were not exposed. F-135 attempt usage remains null; cost and quota remain null. Unknown is null, not zero."
+    },
+    "elapsed_ms": null,
+    "provenance": {
+      "role": "R",
+      "worker_id": "R-laptop-d1a93f6a",
+      "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+      "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+      "harness_version": null,
+      "model": "sonnet",
+      "provider": "claude.ai",
+      "model_version": null,
+      "routing": "official Claude Code first-party subscription, plan-only",
+      "effort": null,
+      "contribution": "independent F-135 paired-context-pilot promotion",
+      "evidence_source": "pinned candidate b2f85ce, integration af2d4c9, independent digest and host-oracle fixture, Claude local inspection, and node --test",
+      "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+    },
+    "limitations": [
+      "Pilot generator candidate; C must confirm before complete.",
+      "Docker verification missing; local assertions are non-Docker evidence.",
+      "Does not dispatch a native trial.",
+      "Does not review F-133.",
+      "Does not overlap claimed F-002 web work."
+    ]
+  }
+}

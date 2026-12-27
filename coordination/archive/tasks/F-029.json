@@ -1,0 +1,350 @@
+{
+  "id": "F-029",
+  "title": "Deterministic read-only queue usage and delivery summary utility",
+  "kind": "code",
+  "priority": 12,
+  "depends_on": [
+    "F-023",
+    "F-025"
+  ],
+  "allowed_paths": [
+    "docs/tools/queue-summary.mjs",
+    "docs/queue-summary.md"
+  ],
+  "acceptance": [
+    "Implement standalone documentation/support utility (not Factory runtime CLI) taking local queue JSON and emitting bounded sanitized status counts, task IDs, evidence presence and derived usage completeness for attempts/reviews/promotions. No model calls, network, DB or file mutations. Never print raw prompts, commands, private paths or raw usage explanations.",
+    "Follow F-025 rules: absent/null unknown, reported numeric zero known, partial/complete derived from valid fields, malformed/nonfinite/negative values flagged. API-equivalent cost not subscription charges; quota unknown unless authoritative. Separate denominators for I/R/promotion; preserve history and do not touch web/ claimed by F-002.",
+    "Freeze synthetic acceptance before implementation and independently test unknown, partial, known zero, complete, missing/malformed records, empty queue and sanitized output; provide in-utility or documented deterministic self-test. Run existing node --test; no changes to tests/, runtime CLI, adapters/store, policy or benchmark. No new dependencies."
+  ],
+  "status": "complete",
+  "attempts": [
+    {
+      "attempt": 1,
+      "submitted_at": "2026-12-24T23:32:18Z",
+      "worker_id": "I-laptop-bc7e138b3e",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "claimed_at": "2026-12-24T23:31:42Z",
+        "heartbeat_at": "2026-12-24T23:32:18Z",
+        "base_sha": "9e8e5ae1096f4262eb3a6f0f2fc94b43bbc139ad"
+      },
+      "candidate": {
+        "branch": "cursor/f-029-queue-summary-8ed0",
+        "base_sha": "9e8e5ae1096f4262eb3a6f0f2fc94b43bbc139ad",
+        "head_sha": "c4d284ea09cbedfe2287d2804df2db976808d236",
+        "changed_paths": [
+          "docs/queue-summary.md",
+          "docs/tools/queue-summary.mjs"
+        ]
+      },
+      "summary": "Added a standalone read-only queue summary utility. It emits sanitized status counts, task IDs, evidence presence, and F-025 completeness labels for attempts, reviews, and promotions. Self-test 8 checks passed. Live queue summary: attempts 28 records with 1 partial; reviews 26 unknown; promotions 3 unknown. node --test 26/26. No web/ changes.",
+      "commands": [
+        {
+          "command": "node docs/tools/queue-summary.mjs --self-test",
+          "expected": "frozen synthetic checks",
+          "observed": "8 checks passed"
+        },
+        {
+          "command": "node docs/tools/queue-summary.mjs --queue coordination/queue.json",
+          "expected": "bounded sanitized summary",
+          "observed": "29 tasks; attempts unknown 27 partial 1; reviews unknown 26; promotions unknown 3; no prompts, commands, paths, or explanations"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline observation",
+          "observed": "26 pass, 0 fail"
+        }
+      ],
+      "missing_evidence": [
+        "No current record exercises the complete label.",
+        "Authoritative quota remains unknown."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "No model inference ran. Cursor worker counters were not exposed. Unknown is null, not zero."
+      },
+      "elapsed_ms": 36353,
+      "provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "F-029 read-only queue usage and delivery summary utility",
+        "evidence_source": "frozen self-test, local queue JSON summary, and node --test",
+        "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+      },
+      "limitations": [
+        "Documentation/support utility only.",
+        "Does not overlap claimed F-002 dashboard work."
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "reviewed_at": "2026-12-24T23:35:25Z",
+      "worker_id": "R-laptop-d1a93f6a",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "claimed_at": "2026-12-24T23:35:06Z",
+        "heartbeat_at": "2026-12-24T23:35:25Z",
+        "base_sha": "68efca87d3707994f8d2fe1eb3e8ffda381b8c98"
+      },
+      "verdict": "approve",
+      "candidate": {
+        "branch": "cursor/f-029-queue-summary-8ed0",
+        "base_sha": "9e8e5ae1096f4262eb3a6f0f2fc94b43bbc139ad",
+        "head_sha": "c4d284ea09cbedfe2287d2804df2db976808d236",
+        "changed_paths": [
+          "docs/queue-summary.md",
+          "docs/tools/queue-summary.mjs"
+        ]
+      },
+      "summary": "Independent review approves the F-029 queue-summary utility. Freeze commit da06e68 added docs/queue-summary.md before implementation. Candidate adds only allowed docs paths. Self-test 8/8. Independent live summary on the candidate queue: 29 tasks; attempts 28 with 27 unknown and 1 partial; reviews 26 unknown; promotions 3 unknown. Output omitted prompts, commands, and usage explanations. Null is not converted to zero; reported zero stays known. node --test 26/26. No web/ or runtime changes. Not promoted.",
+      "findings": [
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Claimed base 9e8e5ae is the parent of freeze commit da06e68. Frozen docs/queue-summary.md was unchanged by the implementation commit. Changed paths are docs/queue-summary.md and docs/tools/queue-summary.mjs only."
+        },
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Independent classifyUsage: F-010 attempt partial; all-zero numeric fields with null coverage partial; six numbers complete; negative input flagged invalid_input_tokens and labeled unknown. Live summary matched I counts and omitted raw prompts, commands, private paths, and explanations."
+        },
+        {
+          "severity": "limitation",
+          "material": false,
+          "detail": "No current record exercises complete. Quota remains unknown. Utility is documentation/support only and does not change claimed F-002 web work."
+        }
+      ],
+      "commands": [
+        {
+          "command": "git log/diff 9e8e5ae..c4d284e",
+          "expected": "freeze then allowed docs paths",
+          "observed": "da06e68 docs/queue-summary.md; c4d284e docs/tools/queue-summary.mjs"
+        },
+        {
+          "command": "node docs/tools/queue-summary.mjs --self-test",
+          "expected": "8 frozen synthetic checks",
+          "observed": "8 checks passed"
+        },
+        {
+          "command": "node docs/tools/queue-summary.mjs --queue coordination/queue.json",
+          "expected": "bounded sanitized summary",
+          "observed": "29 tasks; attempts unknown 27 partial 1; reviews unknown 26; promotions unknown 3; no prompts/commands/explanations"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline pass",
+          "observed": "26 pass, 0 fail"
+        }
+      ],
+      "missing_evidence": [
+        "No current record exercises the complete label.",
+        "Authoritative quota remains unknown."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Cursor session counters were not exposed. Unknown is null, not zero."
+      },
+      "elapsed_ms": 19755,
+      "provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "independent F-029 queue-summary review",
+        "evidence_source": "pinned candidate utility, frozen docs, self-test, and candidate queue summary",
+        "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+      },
+      "limitations": [
+        "Does not authorize web, queue, runtime, adapter, test, or policy changes.",
+        "Not promoted; task is not promotion_ready."
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-24T23:29:55Z",
+      "reason": "Use already reviewed findings to deliver concrete non-protected code; keep scope independent of F-002, no extra paid inference or services.",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub coordinator",
+        "effort": null,
+        "contribution": "hourly reconciliation and bounded implementation dispatch",
+        "evidence_source": "fresh main queue blob b6e247ccd5853a2069c04afc76ef5cf0af794c1e, GitHub pinned candidate comparisons, integration ancestry and blob checks, independent laptop R records",
+        "uncertainty": "exact model variant and effort unavailable; C did not rerun laptop tests or billing checks"
+      }
+    },
+    {
+      "date": "2026-12-24T23:33:29Z",
+      "reason": "C inspected pinned F-029 candidate c4d284ea09cbedfe2287d2804df2db976808d236 against base 9e8e5ae1096f4262eb3a6f0f2fc94b43bbc139ad. Diff limited to allowed docs/queue-summary.md and docs/tools/queue-summary.mjs. Submission records frozen synthetic checks, usage null and provenance. No web/ overlap with claimed F-002. Release independent review only; no promotion yet.",
+      "reviewed_head": "c4d284ea09cbedfe2287d2804df2db976808d236",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-cursor-bc1e9a7534",
+        "session_id": "bc-1e9a7534-1c09-5696-96f7-3056d502c8cc",
+        "harness": "Cursor Cloud Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-cloud",
+        "effort": null,
+        "contribution": "queue-only release of well-formed F-026, F-027, F-028 and F-029 submissions",
+        "evidence_source": "origin/main queue and pinned GitHub candidate compares",
+        "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C did not rerun laptop checks"
+      }
+    },
+    {
+      "date": "2026-12-24T23:35:25Z",
+      "reason": "R-laptop-d1a93f6a independently reviewed F-029 candidate c4d284ea09cbedfe2287d2804df2db976808d236. Verdict approve. Queue-summary utility; no promotion."
+    },
+    {
+      "date": "2026-12-24T23:37:07Z",
+      "reason": "Authorize promotion of independently reviewed F-029 candidate c4d284ea09cbedfe2287d2804df2db976808d236. Task kind is code; allowed paths are docs/queue-summary.md and docs/tools/queue-summary.mjs. R-laptop-d1a93f6a approved the freeze-then-implementation diff, reproduced self-test 8/8, live sanitized summary counts, and node --test 26/26. Current origin/main does not yet contain the utility. Ordinary scoped documentation/support tooling; no web/, runtime, test, or policy paths and no overlap with claimed F-002. Promotion does not rewrite the queue or treat missing usage as zero. R must still integrate from fresh main with preserved checks and non-force push.",
+      "reviewed_head": "c4d284ea09cbedfe2287d2804df2db976808d236",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-cursor-bc1e9a7534",
+        "session_id": "bc-1e9a7534-1c09-5696-96f7-3056d502c8cc",
+        "harness": "Cursor Cloud Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-cloud",
+        "effort": null,
+        "contribution": "queue-only F-029 promotion_ready authorization",
+        "evidence_source": "origin/main queue, pinned candidate SHAs, and independent laptop R reviews",
+        "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C did not rerun laptop checks"
+      }
+    },
+    {
+      "date": "2026-12-24T23:39:10Z",
+      "reason": "R-laptop-d1a93f6a promoted reviewed F-029 candidate c4d284ea09cbedfe2287d2804df2db976808d236 as d01c5e8b993e68e31ebe825915f835179d517f70. Integration from fresh main 74d9cdd. Reviewed diff identical; self-test 8/8; node --test 26/26. Recipient trust not approved.",
+      "integrated_sha": "d01c5e8b993e68e31ebe825915f835179d517f70"
+    },
+    {
+      "date": "2026-12-24T23:42:44Z",
+      "reason": "Complete F-029 after verifying integrated commit d01c5e8b993e68e31ebe825915f835179d517f70 is on origin/main and matches reviewed candidate c4d284ea09cbedfe2287d2804df2db976808d236. Reviewed and integrated queue-summary blobs are identical on current main. Queue promotion records R integration checks. Completion does not overlap claimed F-002 or treat missing usage as zero.",
+      "reviewed_head": "c4d284ea09cbedfe2287d2804df2db976808d236",
+      "integrated_sha": "d01c5e8b993e68e31ebe825915f835179d517f70",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push of coordinator-verified F-028/F-029 completion and F-030/F-031 review_ready after cloud GitHub write failed",
+        "evidence_source": "origin/main at 3ee219e66ad2cbd121cdf89bacf6cdf03d4f1121, integrated promotion blobs, and submitted F-030/F-031 candidate SHAs",
+        "uncertainty": "cloud coordinator verification is reported by the assignment; this worker rechecked ancestry and blob identity, not laptop R test reruns"
+      }
+    }
+  ],
+  "claim": null,
+  "promotion": {
+    "promoted_at": "2026-12-24T23:39:10Z",
+    "worker_id": "R-laptop-d1a93f6a",
+    "role": "R",
+    "reviewed_head": "c4d284ea09cbedfe2287d2804df2db976808d236",
+    "reviewed_base": "9e8e5ae1096f4262eb3a6f0f2fc94b43bbc139ad",
+    "integration_base": "74d9cdd34e1b487c669a1fefe85e8ec3a2f7e187",
+    "integrated_sha": "d01c5e8b993e68e31ebe825915f835179d517f70",
+    "paths": [
+      "docs/queue-summary.md",
+      "docs/tools/queue-summary.mjs"
+    ],
+    "commands": [
+      {
+        "command": "cherry-pick reviewed F-029 freeze and implementation onto 74d9cdd",
+        "expected": "clean apply; reviewed paths and blobs match",
+        "observed": "d01c5e8; two docs files; blobs match candidate; diffs identical"
+      },
+      {
+        "command": "node docs/tools/queue-summary.mjs --self-test",
+        "expected": "8 checks",
+        "observed": "8 checks passed"
+      },
+      {
+        "command": "node docs/tools/queue-summary.mjs --queue coordination/queue.json",
+        "expected": "sanitized summary",
+        "observed": "31 tasks; attempts unknown 30 partial 1; reviews unknown 30; promotions unknown 4; no prompts/commands/explanations"
+      },
+      {
+        "command": "mise exec -- node --test on integration",
+        "expected": "preserved oracle",
+        "observed": "26 pass, 0 fail"
+      },
+      {
+        "command": "git push origin HEAD:main (non-force)",
+        "expected": "fast-forward",
+        "observed": "74d9cdd..d01c5e8"
+      }
+    ],
+    "usage": {
+      "input_tokens": null,
+      "output_tokens": null,
+      "cache_read_tokens": null,
+      "cache_write_tokens": null,
+      "reported_cost": null,
+      "subscription_coverage": null,
+      "explanation": "Cursor session counters were not exposed. Promotion used deterministic local checks. Unknown is null, not zero."
+    },
+    "elapsed_ms": 24151,
+    "provenance": {
+      "role": "R",
+      "worker_id": "R-laptop-d1a93f6a",
+      "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+      "harness": "Cursor Agent",
+      "harness_version": null,
+      "model": "Composer",
+      "provider": "Cursor",
+      "model_version": null,
+      "routing": "cursor-native-laptop",
+      "effort": null,
+      "contribution": "independent F-029 integration verification and non-force promotion",
+      "evidence_source": "fresh main integration worktree and pinned reviewed candidate",
+      "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+    },
+    "limitations": [
+      "Does not rewrite historical queue records or treat missing usage as zero.",
+      "No web/ or runtime changes.",
+      "C must confirm integrated SHA before complete."
+    ]
+  }
+}

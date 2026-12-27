@@ -1,0 +1,404 @@
+{
+  "id": "F-153",
+  "title": "Read-only bounded Sonnet paired-pilot dispatch contract and stop conditions",
+  "priority": 2,
+  "kind": "report",
+  "depends_on": [
+    "F-135",
+    "F-138",
+    "F-146",
+    "F-148"
+  ],
+  "acceptance": [
+    "Read current F-135 generator/fixture, F-146 launcher, F-138 report tool, official wrapper, benchmark CLI and existing F-152 submitted evidence; produce one concise proposed owner approval packet for exactly minimal/focused, one repeat each, same Sonnet, pinned target/config/suite, verified image ID (F-152 independent R acceptance still prerequisite), 25-turn and existing timeout per trial, no fallback, no retries or additional runs, local private outputs and explicit native-trust scope. Identify exact route shim/FACTORY_CLAUDE_BIN and current launch refusal; determine whether using existing CLI with explicit owner authorization is sufficient or a separate narrowly scoped launcher implementation would be required, without implementing it. F-151 readiness change must be independently accepted before actual dispatch; do not assume it is done.",
+    "Specify stop-on-error, missing/mismatched pin, Docker image or oracle failure, quota/plan-only failure, extra-usage uncertainty, partial result retention and sanitized usage/report provenance. Explicitly distinguish actual remaining allowance unknown from a turn/time cap; record any limits that cannot be enforced by current benchmark runner, including whether second trial continues after first failure. No actual solver launch, native trust enabling, changed configuration, new inference smoke, protected changes, credentials or billing. Independent R review of report; no merge."
+  ],
+  "allowed_paths": [
+    "docs/agent-evidence/F-153.md"
+  ],
+  "status": "complete",
+  "attempts": [
+    {
+      "attempt": 1,
+      "submitted_at": "2026-12-27T19:51:38.997Z",
+      "worker_id": "I-laptop-01",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "claimed_at": "2026-12-27T19:49:22.178Z",
+        "heartbeat_at": "2026-12-27T19:51:38.997Z",
+        "base_sha": "2b0d5cfb0da32227d053e63027f7bb90b9ce34bf"
+      },
+      "candidate": {
+        "branch": "claude/f-153-sonnet-dispatch-contract-laptop01",
+        "base_sha": "2b0d5cfb0da32227d053e63027f7bb90b9ce34bf",
+        "head_sha": "ae977196501cce58d287225c2084101a698c9f8e",
+        "changed_paths": [
+          "docs/agent-evidence/F-153.md"
+        ]
+      },
+      "summary": "Proposed approval packet. The launcher always refuses --launch; the unchanged benchmark CLI can run the two trials with explicit native-trust authorization but cannot stop after a failed first trial, so a separately reviewed live sequential driver is recommended before dispatch (F-161 is synthetic-only). A synthetic probe shows the runner's child survives an interrupt of the runner. Dispatch not authorized; nothing launched.",
+      "commands": [
+        {
+          "command": "mise exec -- node --test (at head)",
+          "expected": "all pass",
+          "observed": "26 pass, 0 fail, 0 skipped"
+        },
+        {
+          "command": "claude-subscription.mjs, paired-context-pilot, -report and paired-pilot-sequence --self-test",
+          "expected": "pass",
+          "observed": "12, 8 (Docker oracle run), 53, 25 passed"
+        },
+        {
+          "command": "paired-context-pilot-launch.mjs with five pins at base, then with --launch",
+          "expected": "dry-run receipt; refusal",
+          "observed": "ok true, pins verified, image available, dispatchAuthorized false; launch_not_authorized"
+        },
+        {
+          "command": "synthetic runProcess child (sleep), SIGINT to parent process group",
+          "expected": "record whether child survives",
+          "observed": "child stayed alive; killed by probe"
+        },
+        {
+          "command": "git diff --cached --check; git diff --name-only base head",
+          "expected": "clean, allowed path only",
+          "observed": "clean; docs/agent-evidence/F-153.md only"
+        }
+      ],
+      "missing_evidence": [
+        "Independent R review",
+        "Launcher self-test not run (sets native trust in a fake-client child)",
+        "No real trial, native-client interrupt test or image pull",
+        "Runner behaviors other than continue-after-failure and child survival come from source reading"
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "actual_charges": null,
+        "subscription_coverage": null,
+        "explanation": "Session counters and quota not exposed to the worker."
+      },
+      "elapsed_ms": 136819,
+      "retries": 0,
+      "interventions": 0,
+      "limitations": [
+        "Report only; keep off main.",
+        "Pins hold for the base revision only; a driver requires regeneration.",
+        "An earlier unsubmitted draft (aac817e) was read for reference.",
+        "First claim push was rejected as non-fast-forward and rebuilt on fresh main."
+      ],
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "session_id": "7552a005-8c03-460f-aaa4-584776ba4bb1",
+        "harness": "Claude Code",
+        "harness_version": "2.1.358",
+        "model": "Sonnet 5.6",
+        "provider": "Anthropic",
+        "model_version": "claude-sonnet-5-6",
+        "routing": "native Claude Code on owner laptop",
+        "effort": null,
+        "contribution": "F-153 report and submission",
+        "evidence_source": "claim 70166dd24cb2931b48504ba127b3b99b6a98834b; candidate ae977196501cce58d287225c2084101a698c9f8e",
+        "uncertainty": "Routing as observed by harness; billing not observed."
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "reviewed_at": "2026-12-27T19:55:03.808Z",
+      "worker_id": "R-laptop-01",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "claimed_at": "2026-12-27T19:53:22.016Z",
+        "heartbeat_at": "2026-12-27T19:55:03.808Z",
+        "base_sha": "4a10d8dd50a97ba1c757c2e017f730862df38dd7"
+      },
+      "verdict": "approve",
+      "candidate": {
+        "branch": "claude/f-153-sonnet-dispatch-contract-laptop01",
+        "base_sha": "2b0d5cfb0da32227d053e63027f7bb90b9ce34bf",
+        "head_sha": "ae977196501cce58d287225c2084101a698c9f8e",
+        "changed_paths": [
+          "docs/agent-evidence/F-153.md"
+        ]
+      },
+      "summary": "Approve the report-only candidate. Scope is the one allowed path, the pins and image ID reproduce, the launch refusal, continue-after-failure and child-survives-interrupt behaviors reproduce, and the acceptance items are covered. Its recommendation not to dispatch until a reviewed sequential driver exists is supported. This approval authorizes no trial, native trust or promotion; keep off main. Three minor non-blocking notes.",
+      "findings": [
+        {
+          "severity": "low",
+          "blocking": false,
+          "detail": "Section 3 says usage is usually absent when the solver exits nonzero or times out. Source shows usage events are stored as they arrive (src/store.mjs), before kernel.mjs throws on a nonzero exit, so a client that emits a result event and then exits nonzero would keep usage. Neither case was observed with a real client. A driver should retain whatever usage was recorded."
+        },
+        {
+          "severity": "low",
+          "blocking": false,
+          "detail": "\"--launch always fails with launch_not_authorized\": it always fails, but earlier checks can give another code (FACTORY_TRUST_NATIVE=1 gives native_trust_refused)."
+        },
+        {
+          "severity": "low",
+          "blocking": false,
+          "detail": "\"No retries\" covers extra trials; the section 3 limits table does not say that request-level retries inside the native client are not controlled by the runner."
+        }
+      ],
+      "commands": [
+        {
+          "command": "git diff --name-status and --check 2b0d5cf ae97719; candidate parent",
+          "expected": "one added allowed path, clean",
+          "observed": "A docs/agent-evidence/F-153.md only; clean; parent is the claim base"
+        },
+        {
+          "command": "node 24.11.0 node --test on base, candidate and candidate cherry-picked onto main 75723b0",
+          "expected": "26/26",
+          "observed": "26 pass, 0 fail, 0 skipped on each"
+        },
+        {
+          "command": "claude-subscription.mjs, paired-context-pilot, -report and paired-pilot-sequence --self-test on the integration tree",
+          "expected": "pass",
+          "observed": "12, 8 (Docker oracle run), all, 25 passed; report self-test count not captured"
+        },
+        {
+          "command": "regenerate pilot at base; launcher dry run with five pins",
+          "expected": "report pins and image ID",
+          "observed": "target, config, suite, manifest 8f2e86a3 and image aa66f8f7 (linux/arm64) match; route shim; ok true; dispatchAuthorized false; no inference"
+        },
+        {
+          "command": "launcher with --launch; with --launch and native trust; with FACTORY_CLAUDE_BIN; with wrong factory pin",
+          "expected": "refusals",
+          "observed": "launch_not_authorized, native_trust_refused, unexpected_override, factory_pin_mismatch; all exit 1"
+        },
+        {
+          "command": "benchmark() with stub kernel whose first run fails",
+          "expected": "second still submitted",
+          "observed": "submitted minimal then focused"
+        },
+        {
+          "command": "synthetic runProcess -> sh -> node spawnSync -> sleep, SIGINT to parent group",
+          "expected": "client survives",
+          "observed": "client alive after parent exit; killed by probe"
+        },
+        {
+          "command": "source read of launcher, wrapper, benchmark, kernel, adapters, CLI, generator, sequence helper; queue records for F-151 and F-152",
+          "expected": "matches report",
+          "observed": "matches apart from findings; wrapper mode 100644 blob 9f83d7bc; cb6dff94 on main; F-152 image ID matches"
+        }
+      ],
+      "missing_checks": [
+        "Launcher self-test not run: it sets native trust, which this task excludes.",
+        "No real trial, Claude Code interrupt test, turn-cap or timeout usage observation, or image pull.",
+        "Effects of user-level client settings, hooks and MCP servers not measured."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "actual_charges": null,
+        "subscription_coverage": null,
+        "explanation": "Reviewer session counters and quota not exposed to the worker."
+      },
+      "elapsed_ms": 101792,
+      "retries": 2,
+      "retry_note": "One claim push and one review push rejected as non-fast-forward; each rebuilt on fresh main.",
+      "interventions": 0,
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": "90f58684-77df-448b-8f73-9c90ad81767b",
+        "harness": "Claude Code",
+        "harness_version": "2.1.358",
+        "model": "Sonnet 5.6",
+        "provider": "Anthropic",
+        "model_version": "claude-sonnet-5-6",
+        "routing": "native Claude Code on owner laptop",
+        "effort": null,
+        "contribution": "Independent exact F-153 attempt 1 report review",
+        "evidence_source": "candidate ae977196501cce58d287225c2084101a698c9f8e (base 2b0d5cfb0da32227d053e63027f7bb90b9ce34bf); integration check by cherry-pick onto 75723b072abb49fb3edc7a44e73f727bb835f74d",
+        "uncertainty": "Routing as observed by harness; billing not observed. Implementer used the same model family in a separate session."
+      }
+    }
+  ],
+  "claim": null,
+  "history": [
+    {
+      "date": "2026-12-25T16:29:35Z",
+      "reason": "Docker evidence submitted; prepare precise bounded owner-approval dispatch contract in parallel with R review and launcher implementation, no real inference.",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub coordinator",
+        "effort": null,
+        "contribution": "Independently inspect F-152 exact report diff and published commands, F-149 integrated documentation, release eligible report and stage bounded pilot evidence work",
+        "evidence_source": "Pinned main 471f3fb10395e5bf72dd2718319081274b7bbda1; fresh main 471f3fb10395e5bf72dd2718319081274b7bbda1, queue blob ed39742b9db3ebcbdaafa89623130eace7db9245; F-152 candidate ccc3a3b7cf60b9411c87ff9779167bf29127f2a0 from e61726bcbcdee13f55ee8604c5e553c71b613058, sole report path and blob 7614d7c6ab73754012deadbd49ec87776aa28078; F-149 candidate/integration matching blob 64181361ba2d4066d1c0119e7c2dac6544f89f1d, integrated commit 9fdc19f412763ea78fe9042297235e71d2670480 ancestor of main, R integration records; current F-146 launcher and F-138 report tool inspected",
+        "uncertainty": "C did not rerun laptop Docker, Node or model checks. F-152 image and verified behavioral result are worker-reported pending independent R review; no headless real paired trial or quota measured. F-151 claim heartbeat does not prove live execution."
+      }
+    },
+    {
+      "date": "2026-12-25T18:52:07.732Z",
+      "reason": "Owner explicitly requests cloud implementation and independent review while laptop Grok Build quota exhausted. Claim repository-only F-153; no laptop/solver actions.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-cloud-chatgpt-1225-1250",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "cloud sub-agent, connected GitHub",
+        "contribution": "Coordinator-recorded cloud implementer claim",
+        "evidence_source": "dbb7634386c2509792d4d39c7b7d66ee077e0fbb",
+        "uncertainty": "Token/quota coverage unknown"
+      }
+    },
+    {
+      "date": "2026-12-27T19:48:02.248Z",
+      "reason": "Owner paused other agents; release stale unsubmitted claim. Any earlier draft branch is preserved as reference only.",
+      "prior_claim": {
+        "role": "I",
+        "worker_id": "I-cloud-chatgpt-1225-1250",
+        "claimed_at": "2026-12-25T18:52:07.732Z",
+        "heartbeat_at": "2026-12-25T18:52:07.732Z",
+        "base_sha": "dbb7634386c2509792d4d39c7b7d66ee077e0fbb"
+      },
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "queue-only coordinator transitions",
+        "evidence_source": "origin/main queue; owner statement in chat that other agents are paused",
+        "uncertainty": "token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-27T19:49:22.178Z",
+      "reason": "Claim F-153 read-only report on owner laptop.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "session_id": "7552a005-8c03-460f-aaa4-584776ba4bb1",
+        "harness": "Claude Code",
+        "harness_version": "2.1.358",
+        "model": "Sonnet 5.6",
+        "provider": "Anthropic",
+        "model_version": "claude-sonnet-5-6",
+        "routing": "native Claude Code on owner laptop",
+        "effort": null,
+        "contribution": "F-153 claim only",
+        "evidence_source": "origin/main 2b0d5cfb0da32227d053e63027f7bb90b9ce34bf",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-27T19:51:38.997Z",
+      "reason": "Submit F-153 attempt 1 report candidate ae97719; claim cleared; no launch or promotion.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "session_id": "7552a005-8c03-460f-aaa4-584776ba4bb1",
+        "harness": "Claude Code",
+        "harness_version": "2.1.358",
+        "model": "Sonnet 5.6",
+        "provider": "Anthropic",
+        "model_version": "claude-sonnet-5-6",
+        "routing": "native Claude Code on owner laptop",
+        "effort": null,
+        "contribution": "F-153 report and submission",
+        "evidence_source": "claim 70166dd24cb2931b48504ba127b3b99b6a98834b; candidate ae977196501cce58d287225c2084101a698c9f8e",
+        "uncertainty": "Routing as observed by harness; billing not observed."
+      }
+    },
+    {
+      "date": "2026-12-27T19:52:03.378Z",
+      "reason": "Candidate ae977196501cce58d287225c2084101a698c9f8e adds only docs/agent-evidence/F-153.md; release for independent R. Dispatch of any live trial remains unauthorized.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "queue-only coordinator transitions",
+        "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
+        "uncertainty": "token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-27T19:53:22.016Z",
+      "reason": "R claims F-153 attempt 1 independent review on owner laptop.",
+      "reviewed_head": "ae977196501cce58d287225c2084101a698c9f8e",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": "90f58684-77df-448b-8f73-9c90ad81767b",
+        "harness": "Claude Code",
+        "harness_version": "2.1.358",
+        "model": "Sonnet 5.6",
+        "provider": "Anthropic",
+        "model_version": "claude-sonnet-5-6",
+        "routing": "native Claude Code on owner laptop",
+        "effort": null,
+        "contribution": "F-153 review claim only",
+        "evidence_source": "origin/main 4a10d8dd50a97ba1c757c2e017f730862df38dd7",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-27T19:55:03.808Z",
+      "reason": "R approves F-153 attempt 1 report candidate ae977196501cce58d287225c2084101a698c9f8e; claim cleared; no launch or promotion.",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": "90f58684-77df-448b-8f73-9c90ad81767b",
+        "harness": "Claude Code",
+        "harness_version": "2.1.358",
+        "model": "Sonnet 5.6",
+        "provider": "Anthropic",
+        "model_version": "claude-sonnet-5-6",
+        "routing": "native Claude Code on owner laptop",
+        "effort": null,
+        "contribution": "Independent exact F-153 attempt 1 report review",
+        "evidence_source": "candidate ae977196501cce58d287225c2084101a698c9f8e (base 2b0d5cfb0da32227d053e63027f7bb90b9ce34bf); integration check by cherry-pick onto 75723b072abb49fb3edc7a44e73f727bb835f74d",
+        "uncertainty": "Routing as observed by harness; billing not observed. Implementer used the same model family in a separate session."
+      }
+    },
+    {
+      "date": "2026-12-27T19:55:37.738Z",
+      "reason": "Accept independently reviewed F-153 report (R-laptop-01 approve, three low non-blocking findings preserved in reviews[]). Report not merged. No live trial is authorized; dispatch needs separate owner approval.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "queue-only coordinator transitions",
+        "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
+        "uncertainty": "token usage not exposed"
+      },
+      "reviewed_head": "ae977196501cce58d287225c2084101a698c9f8e",
+      "evidence_branch": "claude/f-153-sonnet-dispatch-contract-laptop01",
+      "terminal_evidence": {
+        "schema": 1,
+        "actor_role": "C",
+        "event": "task_complete",
+        "verification_outcome": "passed",
+        "pins": {
+          "report_reviewed_head_sha": "ae977196501cce58d287225c2084101a698c9f8e"
+        }
+      }
+    }
+  ]
+}

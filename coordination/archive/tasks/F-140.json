@@ -1,0 +1,521 @@
+{
+  "id": "F-140",
+  "title": "Document the promoted opt-in window token totals in docs/queue-summary.md",
+  "kind": "code",
+  "priority": 3,
+  "depends_on": [
+    "F-139"
+  ],
+  "allowed_paths": [
+    "docs/queue-summary.md"
+  ],
+  "acceptance": [
+    "Update docs/queue-summary.md to document promoted --window-token-totals. The flag requires --as-of and --since, uses submitted_at, reviewed_at and promoted_at with inclusive bounds, reports canonical known/unknown/sum with null when nothing was measured, keeps alias sums separate, and discloses missing or invalid timestamp exclusions without record IDs or paths. State that default output and all-time --token-totals stay unchanged without the new flag, and that snapshots are not whole sessions, billed cost, quota or exact consumption during a wall-clock window. Keep the existing completeness, delivery, --token-totals, cache-alias, queue-audit and output-bound sections.",
+    "Do not change docs/tools/queue-summary.mjs, docs/usage.md, docs/operator-quickstart.md, README.md, runtime, web, tests or protected paths. Do not overlap claimed F-002 dashboard work. Do not reopen F-123 or F-124.",
+    "Verify the documented window behavior against current origin/main with the promoted tool and a temporary fixture or equivalent deterministic check. Run node --test as baseline observation. Independent review required. Do not promote from I."
+  ],
+  "status": "complete",
+  "claim": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "submitted_at": "2026-12-25T14:02:47Z",
+      "worker_id": "I-laptop-bc7e138b3e",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "claimed_at": "2026-12-25T14:01:34Z",
+        "heartbeat_at": "2026-12-25T14:02:47Z",
+        "base_sha": "76809f34ad67195ad4424992603a77744eb89be1"
+      },
+      "candidate": {
+        "branch": "claude/f-140-window-token-totals-docs-8ed0",
+        "base_sha": "76809f34ad67195ad4424992603a77744eb89be1",
+        "head_sha": "809a0a34129c3b1f6fd0ea863cdd256d7d980ea4",
+        "changed_paths": [
+          "docs/queue-summary.md"
+        ]
+      },
+      "summary": "Documented promoted --window-token-totals in docs/queue-summary.md: the flag requires --as-of and --since, uses submitted_at, reviewed_at and promoted_at with inclusive bounds, reports canonical known/unknown/sum with null when nothing was measured, keeps alias sums separate, and discloses missing or invalid timestamp exclusions without record IDs or paths. Default output and all-time --token-totals stay unchanged without the new flag. Snapshots are not whole sessions, billed cost, quota or exact wall-clock consumption. Existing completeness, delivery, --token-totals, queue-audit and output-bound sections remain. docs/queue-summary.md had no cache-alias section to keep.",
+      "commands": [
+        {
+          "command": "FACTORY_CLAUDE_PLAN_ONLY=1 mise exec -- node coordination/claude-subscription.mjs --check",
+          "expected": "ready, first-party",
+          "observed": "ready true; claude.ai; firstParty; pro; extra usage operator-confirmed disabled, not independently verified"
+        },
+        {
+          "command": "FACTORY_WORKER_BACKEND=claude FACTORY_CLAUDE_PLAN_ONLY=1 mise exec -- node coordination/claude-subscription.mjs -p ... F-140 docs plan",
+          "expected": "plan-only Sonnet recommends a docs/queue-summary.md-only update",
+          "observed": "Claude recommended a Window token totals section and keeping existing sections; it noted docs/queue-summary.md has no cache-alias section"
+        },
+        {
+          "command": "temporary fixture against promoted docs/tools/queue-summary.mjs and candidate docs/queue-summary.md",
+          "expected": "documented window behavior holds, including fail-closed bounds, inclusive timestamps, null unmeasured sums, separate alias sums, exclusion counts, and unchanged default/all-time output",
+          "observed": "40 checks passed; fixture and live queue copy bytes unchanged"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline pass",
+          "observed": "26 pass, 0 fail, 0 skipped"
+        },
+        {
+          "command": "node docs/tools/queue-summary.mjs --self-test",
+          "expected": "preserved self-tests pass",
+          "observed": "8 completeness, 11 delivery, 10 token, cache alias, and window token self-tests passed"
+        },
+        {
+          "command": "git diff --check; git diff --name-only base head",
+          "expected": "clean; docs/queue-summary.md only",
+          "observed": "clean; docs/queue-summary.md only"
+        }
+      ],
+      "missing_evidence": [
+        "Independent R review and fresh integration not yet done.",
+        "Checks did not run in the Docker image from .factory/project.json.",
+        "No vendor integration tests run.",
+        "The temporary fixture is local and not committed; R should reproduce independently.",
+        "docs/queue-summary.md had no existing cache-alias section; the candidate documents separate window alias sums and does not invent a new general cache-alias section."
+      ],
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 2170,
+        "cache_read_tokens": 116240,
+        "cache_write_tokens": 32948,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Partial: Claude plan-only JSON usage from the pre-implementation planning turn (input 8, output 2170, cache_read_input_tokens 116240 recorded as cache_read_tokens, cache_creation_input_tokens 32948 recorded as cache_write_tokens). Later implementation turns were Cursor Agent and are not included. Cost and quota coverage not exposed; unknown is null. The wrapper JSON listed a list-price costUSD; that is not a subscription charge and is not recorded as reported_cost."
+      },
+      "elapsed_ms": 73000,
+      "elapsed_note": "Claim to queue submission.",
+      "retries": 0,
+      "interventions": 0,
+      "provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent, with Claude Code plan-only planning",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop; Claude plan-only first-party subscription",
+        "effort": null,
+        "contribution": "F-140 claim, documentation update, deterministic verification, submission",
+        "evidence_source": "pinned claim base 76809f34ad67195ad4424992603a77744eb89be1, pushed candidate 809a0a34129c3b1f6fd0ea863cdd256d7d980ea4, locally run commands, Claude plan-only JSON usage",
+        "uncertainty": "worker ID reused from earlier sessions as directed; extra usage disabled is operator-confirmed, not independently verified; Cursor implementation usage not exposed"
+      },
+      "limitations": [
+        "Documentation only; no tool behavior change.",
+        "Does not promote from I."
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "reviewed_at": "2026-12-25T14:05:59Z",
+      "worker_id": "R-laptop-d1a93f6a",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "claimed_at": "2026-12-25T14:05:16Z",
+        "heartbeat_at": "2026-12-25T14:05:59Z",
+        "base_sha": "433cde64ae205bcf6d0b9bd4d1d3139b2104d86c"
+      },
+      "verdict": "approve",
+      "candidate": {
+        "branch": "claude/f-140-window-token-totals-docs-8ed0",
+        "base_sha": "76809f34ad67195ad4424992603a77744eb89be1",
+        "head_sha": "809a0a34129c3b1f6fd0ea863cdd256d7d980ea4",
+        "changed_paths": [
+          "docs/queue-summary.md"
+        ]
+      },
+      "summary": "Independent review approves F-140. Candidate 809a0a3 parent is claim base 76809f3 and changes only docs/queue-summary.md. The promoted opt-in --window-token-totals behavior is documented, including required --as-of and --since, inclusive submitted_at/reviewed_at/promoted_at bounds, canonical known/unknown/sum with null when nothing was measured, separate window alias sums, and exclusion counts without IDs or paths. Default output and all-time --token-totals are documented as unchanged without the new flag. Missing usage stays unknown. Independent fixture 32/32 against the candidate docs and the promoted tool. node --test 26/26. F-140 usage remains the partial snapshot; cost and quota remain null. Claude plan-only inspection recommended approve. Not promoted.",
+      "findings": [
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Diff versus claim base 76809f34ad67195ad4424992603a77744eb89be1 changes only docs/queue-summary.md. Current main docs blob still matches baseline 38d467f. The promoted tool blob remains a3488d6. docs/usage.md, docs/operator-quickstart.md, README.md, tests, and protected paths are unchanged. F-140 attempt usage remains the recorded partial snapshot; reported_cost and subscription_coverage remain null."
+        },
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Independent checks against the promoted tool: default and all-time --token-totals omit window_token_totals. The documented window command succeeds and leaves other keys unchanged. Missing, reversed, and impossible bounds fail closed. A temporary fixture confirmed inclusive since bounds, separate in-window alias sums, canonical cache sum remaining null when only aliases are present, missing usage unknown rather than zero, and out-of-window records excluded from the window but still counted in all-time totals. Existing completeness, delivery, token-totals, queue-audit, and output-bound sections remain. The claim-base docs had no separate cache-alias section; the new window section documents separate alias sums as the acceptance requires."
+        },
+        {
+          "severity": "limitation",
+          "material": false,
+          "detail": "Claude could not run node commands. The window section does not name the noncanonical alias keys. F-141 and F-142 were not claimed. F-137 report was not merged. Not promoted."
+        }
+      ],
+      "commands": [
+        {
+          "command": "git diff --name-status 76809f3..809a0a3",
+          "expected": "only docs/queue-summary.md",
+          "observed": "M docs/queue-summary.md"
+        },
+        {
+          "command": "independent docs and promoted-tool fixture",
+          "expected": "window behavior documented; default and all-time behavior not rewritten; missing usage unknown; separate alias sums documented",
+          "observed": "32/32 checks passed against candidate docs and the promoted tool on current main"
+        },
+        {
+          "command": "node docs/tools/queue-summary.mjs --self-test",
+          "expected": "promoted tool self-tests pass",
+          "observed": "completeness, delivery, token, cache alias, and window token self-tests passed"
+        },
+        {
+          "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-140 inspection",
+          "expected": "Claude reviews local candidate without git network",
+          "observed": "Claude recommended approve after reading the candidate docs; node commands were not run by Claude"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline pass",
+          "observed": "26 pass, 0 fail on candidate and current main"
+        }
+      ],
+      "missing_evidence": [
+        "Claude could not run the independent fixture or node --test.",
+        "Quota not measured.",
+        "F-140 attempt usage is a partial snapshot and is not a complete session total."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Claude plan-only inspection used first-party claude.ai. Token usage, cost, and quota coverage were not exposed. F-140 attempt usage remains the recorded partial snapshot; cost and quota remain null. Unknown is null, not zero."
+      },
+      "elapsed_ms": null,
+      "provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+        "harness_version": null,
+        "model": "sonnet",
+        "provider": "claude.ai",
+        "model_version": null,
+        "routing": "official Claude Code first-party subscription, plan-only",
+        "effort": null,
+        "contribution": "independent F-140 window token totals documentation review",
+        "evidence_source": "pinned candidate 809a0a3, claim base 76809f3, independent docs and promoted-tool fixture, Claude local inspection, and node --test",
+        "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+      },
+      "limitations": [
+        "Documentation candidate; not promoted.",
+        "Does not claim F-141 or F-142.",
+        "Does not merge the F-137 report.",
+        "Does not overlap claimed F-002 web work."
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-25T13:56:47Z",
+      "reason": "Refill ready I work: document the promoted opt-in --window-token-totals report in docs/queue-summary.md. Depends on complete F-139. Leave F-062, F-123, and F-124 blocked. Do not claim in this step.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at 997fa81f4966779d684bdbd8f8be7f1874f330e6, coordinator note c-complete-f139-refill-docs.md; did not reuse cloud commit 76faf35c15c5e61ee4e8a4b7943d4dfba2c6a27e",
+        "uncertainty": "exact coordinator queue blob 1a76071bf73e5078bed958a8e19e1d21fcf48381 was unavailable; reconstruction follows the coordinator records"
+      }
+    },
+    {
+      "date": "2026-12-25T14:00:04Z",
+      "reason": "Correct drifted F-140 title and acceptance to the intended refill while the task remains ready and unclaimed. Published title was 'Document the promoted opt-in windowed token snapshots in docs/queue-summary.md'. Paths, priority, and dependencies already matched. No claim, implementation, review, or promotion.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at 948ed931aa62fb976230f856dc0e0e412faddc47, coordinator handoff c-f140-f142-exact-records.md; did not reuse cloud commit ccc010300c91a71eac966c2f4ca0891b295ddb47",
+        "uncertainty": "exact coordinator queue blob a8ffe8b870e3396f1ad375acde3685306b747515 was unavailable; titles and acceptance copied from the handoff file"
+      }
+    },
+    {
+      "date": "2026-12-25T14:01:34Z",
+      "reason": "Claim F-140 to document the promoted opt-in --window-token-totals report in docs/queue-summary.md. Leave F-141 and F-142 ready. Leave F-137, F-138, and F-139 complete. Do not steal F-002. Do not promote.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "F-140 claim only; no implementation, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at 76809f34ad67195ad4424992603a77744eb89be1",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T14:02:47Z",
+      "reason": "Submit F-140 candidate 809a0a34129c3b1f6fd0ea863cdd256d7d980ea4 documenting --window-token-totals in docs/queue-summary.md. Clear the live F-140 claim. Leave F-141 and F-142 ready. Leave F-137, F-138, and F-139 complete. Do not steal F-002. Do not promote.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "F-140 submit and claim clear",
+        "evidence_source": "fresh origin/main at submit parent, candidate 809a0a34129c3b1f6fd0ea863cdd256d7d980ea4",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T14:04:21Z",
+      "reason": "Release F-140 to review_ready for candidate 809a0a34129c3b1f6fd0ea863cdd256d7d980ea4. Diff limited to docs/queue-summary.md. Attempt usage remains the partial snapshot; cost and quota remain null. Leave F-141 and F-142 ready. Leave F-137, F-138, and F-139 complete. Do not claim F-141. Do not review or promote. Do not merge the F-137 report.",
+      "reviewed_head": "809a0a34129c3b1f6fd0ea863cdd256d7d980ea4",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at eb15b95550288530857d2304f2285ac79217ff3b, coordinator note c-release-f140-review-ready.md; did not reuse cloud commit 8d3db67a1e1833c6fdc8e1feb644dfee2a675f92",
+        "uncertainty": "exact coordinator queue blob 78c8b582515ae9f7194840fc9f9e2dc687c74e73 was unavailable; reconstruction follows the coordinator records"
+      }
+    },
+    {
+      "date": "2026-12-25T14:05:16Z",
+      "reason": "Claim F-140 for independent review of candidate 809a0a34129c3b1f6fd0ea863cdd256d7d980ea4. Do not claim F-141 or F-142. Leave F-137, F-138, and F-139 complete. Do not steal F-002. Do not merge F-137. Do not promote.",
+      "reviewed_head": "809a0a34129c3b1f6fd0ea863cdd256d7d980ea4",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "F-140 review claim",
+        "evidence_source": "fresh origin/main 433cde64ae205bcf6d0b9bd4d1d3139b2104d86c",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T14:05:59Z",
+      "reason": "Independent review approves F-140 candidate 809a0a34129c3b1f6fd0ea863cdd256d7d980ea4. Not promoted. Do not claim F-141 or F-142. Leave F-137, F-138, and F-139 complete. Do not steal F-002. Do not merge F-137.",
+      "reviewed_head": "809a0a34129c3b1f6fd0ea863cdd256d7d980ea4",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "F-140 independent review handoff",
+        "evidence_source": "fresh origin/main f126441c5f30a2a61e2a7a2eca4d16c7813f214f",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T14:08:02Z",
+      "reason": "Authorize F-140 promotion_ready at 809a0a34129c3b1f6fd0ea863cdd256d7d980ea4 after independent review approval. Diff limited to docs/queue-summary.md. Attempt usage remains the partial snapshot; review usage, cost, and quota remain null. Leave F-141 claimed. Leave F-142 ready. Leave F-137, F-138, and F-139 complete. Do not merge the F-137 report. R alone may integrate. C does not promote.",
+      "reviewed_head": "809a0a34129c3b1f6fd0ea863cdd256d7d980ea4",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push of coordinator-authorized F-140 promotion_ready; no claim, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at 8d823ce9cbd45a92df550f0217a34f73bbda81ff, coordinator note c-authorize-f140-promotion-ready.md; did not reuse cloud commit e486aec5eb54568e28a76e033a79bd28e90f29c6",
+        "uncertainty": "exact coordinator unpublished queue blob ec917811d7367273516f9359cc6d2f5353953e3c was not reused; reconstruction follows the coordinator records"
+      }
+    },
+    {
+      "date": "2026-12-25T14:08:36Z",
+      "reason": "Claim F-140 for promotion of reviewed candidate 809a0a34129c3b1f6fd0ea863cdd256d7d980ea4. Apply docs/queue-summary.md only. Preserve F-141 submission. Do not review F-141. Do not claim F-142. Do not merge F-137. Leave F-137, F-138, and F-139 complete. Do not steal F-002. Do not complete F-140.",
+      "reviewed_head": "809a0a34129c3b1f6fd0ea863cdd256d7d980ea4",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "F-140 promotion claim",
+        "evidence_source": "fresh origin/main a316987e7e488a4a31e047cadbcc5175bc944885",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T14:09:45Z",
+      "reason": "Promote F-140 reviewed candidate 809a0a34129c3b1f6fd0ea863cdd256d7d980ea4 as 9134aee3730a1dbbed1ffb040b0a715a6fda7ade. C must confirm before complete. Preserve F-141 submission. Do not review F-141. Do not claim F-142. Do not merge F-137. Leave F-137, F-138, and F-139 complete. Do not steal F-002.",
+      "reviewed_head": "809a0a34129c3b1f6fd0ea863cdd256d7d980ea4",
+      "integrated_sha": "9134aee3730a1dbbed1ffb040b0a715a6fda7ade",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "F-140 promotion record",
+        "evidence_source": "fresh origin/main 9134aee3730a1dbbed1ffb040b0a715a6fda7ade",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T14:12:08Z",
+      "reason": "Complete F-140 after verified integration 9134aee3730a1dbbed1ffb040b0a715a6fda7ade matching reviewed candidate 809a0a34129c3b1f6fd0ea863cdd256d7d980ea4. Current main docs/queue-summary.md blob 0aafe6e529faccf2343e7d142e08ed5a22e9ef8e. Attempt usage remains the partial snapshot; review and promotion usage, cost, and quota remain null. Leave F-141 review_ready. Leave F-142 ready. Do not merge the F-137 report. No further promotion.",
+      "reviewed_head": "809a0a34129c3b1f6fd0ea863cdd256d7d980ea4",
+      "integrated_sha": "9134aee3730a1dbbed1ffb040b0a715a6fda7ade",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at 0057389a2265d7495a0defadcfd34af7f99aa5db, coordinator note c-complete-f140-release-f141.md; did not reuse cloud commit 721e04932e68a283147703d02183ed50ab1a5033 or stale draft 56c10917de4ce373a873aab50114617374ff5f05",
+        "uncertainty": "exact coordinator queue blob 3ac8cd5a7903713617a6362a82e35eaf91c70450 was unavailable; reconstruction follows the coordinator records and copies titles and acceptance exactly"
+      }
+    }
+  ],
+  "promotion": {
+    "promoted_at": "2026-12-25T14:09:45Z",
+    "worker_id": "R-laptop-d1a93f6a",
+    "role": "R",
+    "claim": {
+      "role": "R",
+      "worker_id": "R-laptop-d1a93f6a",
+      "claimed_at": "2026-12-25T14:08:36Z",
+      "heartbeat_at": "2026-12-25T14:09:45Z",
+      "base_sha": "a316987e7e488a4a31e047cadbcc5175bc944885"
+    },
+    "reviewed_head": "809a0a34129c3b1f6fd0ea863cdd256d7d980ea4",
+    "reviewed_base": "76809f34ad67195ad4424992603a77744eb89be1",
+    "integration_base": "6356d55c67627fa87db330764f04352320ff99bd",
+    "integrated_sha": "9134aee3730a1dbbed1ffb040b0a715a6fda7ade",
+    "paths": [
+      "docs/queue-summary.md"
+    ],
+    "commands": [
+      {
+        "command": "apply reviewed F-140 docs/queue-summary.md from 809a0a3 onto fresh main 6356d55",
+        "expected": "only docs/queue-summary.md; reviewed blob identical",
+        "observed": "9134aee; queue-summary.md only; blob 0aafe6e; current main parent blob matched candidate parent 38d467f"
+      },
+      {
+        "command": "independent F-140 promotion fixture against pre-integration docs and integrated docs with the promoted tool",
+        "expected": "window totals documented including separate alias sums; default and all-time output unchanged; missing usage stays unknown",
+        "observed": "35/35 before push and after push"
+      },
+      {
+        "command": "node docs/tools/queue-summary.mjs --self-test",
+        "expected": "preserved self-tests pass",
+        "observed": "completeness, delivery, token, cache alias, and window token self-tests passed"
+      },
+      {
+        "command": "mise exec -- node --test",
+        "expected": "baseline",
+        "observed": "26 pass, 0 fail before and after push"
+      },
+      {
+        "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... F-140 integration inspection",
+        "expected": "Claude inspects integration without git network",
+        "observed": "Claude recommended ready after reading docs/queue-summary.md and the promoted tool; node commands were not run by Claude"
+      },
+      {
+        "command": "git push origin HEAD:main (non-force)",
+        "expected": "fast-forward",
+        "observed": "6356d55..9134aee"
+      }
+    ],
+    "usage": {
+      "input_tokens": null,
+      "output_tokens": null,
+      "cache_read_tokens": null,
+      "cache_write_tokens": null,
+      "reported_cost": null,
+      "subscription_coverage": null,
+      "explanation": "Claude plan-only inspection used first-party claude.ai. Token usage, cost, and quota coverage were not exposed. F-140 attempt usage remains the recorded partial snapshot; cost and quota remain null. Unknown is null, not zero."
+    },
+    "elapsed_ms": null,
+    "provenance": {
+      "role": "R",
+      "worker_id": "R-laptop-d1a93f6a",
+      "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+      "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+      "harness_version": null,
+      "model": "sonnet",
+      "provider": "claude.ai",
+      "model_version": null,
+      "routing": "official Claude Code first-party subscription, plan-only",
+      "effort": null,
+      "contribution": "independent F-140 window token totals documentation promotion",
+      "evidence_source": "pinned candidate 809a0a3, integration 9134aee, independent docs and promoted-tool fixture, Claude local inspection, and node --test",
+      "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+    },
+    "limitations": [
+      "Documentation candidate; C must confirm before complete.",
+      "Does not review F-141.",
+      "Does not claim F-142.",
+      "Does not merge the F-137 report.",
+      "Does not overlap claimed F-002 web work."
+    ]
+  }
+}

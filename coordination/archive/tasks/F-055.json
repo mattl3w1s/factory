@@ -1,0 +1,257 @@
+{
+  "id": "F-055",
+  "priority": 48,
+  "title": "Read-only remaining sender-enrollment gates after completed F-046 and reviewed F-052",
+  "kind": "report",
+  "status": "complete",
+  "depends_on": [
+    "F-046",
+    "F-053"
+  ],
+  "allowed_paths": [
+    "docs/agent-evidence/F-055.md"
+  ],
+  "acceptance": [
+    "Pin current origin/main. Record remaining sender-enrollment gates for authenticated sender/manifest provenance after completed F-046 and independently reviewed F-052: detached signature mechanism, external allowed-signers trust, signed scope binding, and whether any real sender is enrolled. Treat published pending scope01 as public metadata, not a service grant. Do not treat F-052 as promoted unless origin/main already contains the reviewed candidate.",
+    "Do not enroll a real sender, encrypt real credentials, publish envelopes, modify the recipient registry, change transport, or authorize the pending scope. Do not approve recipient trust.",
+    "Run node --test only as baseline observation.",
+    "Record sanitized findings, missing evidence and provenance in the allowed report path only."
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "submitted_at": "2026-12-25T00:59:42Z",
+      "worker_id": "I-laptop-bc7e138b3e",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "claimed_at": "2026-12-25T00:59:12Z",
+        "heartbeat_at": "2026-12-25T00:59:42Z",
+        "base_sha": "aeab3559208334079a28cb06be0fdd08646ec33a"
+      },
+      "candidate": {
+        "branch": "cursor/f-055-sender-enrollment-gates-8ed0",
+        "base_sha": "aeab3559208334079a28cb06be0fdd08646ec33a",
+        "head_sha": "133094e88875e43336adc2190d3edf603e919d9c",
+        "changed_paths": [
+          "docs/agent-evidence/F-055.md"
+        ]
+      },
+      "summary": "Pinned origin/main and recorded remaining sender-enrollment gates after completed F-046 and reviewed F-052. Detached signature and external allowed-signers mechanisms are present. No real sender is enrolled. Pin signed manifests do not bind scope. F-052 was promoting and not on the pin. Pending scope01 remains public metadata, not a grant. No sender was enrolled.",
+      "commands": [
+        {
+          "command": "inspect pin coordination/secrets and reviewed F-052 candidate 455b99de0db6a88ac6e53d3b147ab8addbfde269",
+          "expected": "no real sender enrollment; F-052 not on pin unless already promoted",
+          "observed": "no allowed-signers or sender record; envelopes absent; pin inject a438c59; F-052 files absent"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline observation",
+          "observed": "26 pass, 0 fail"
+        }
+      ],
+      "missing_evidence": [
+        "No real sender enrollment.",
+        "No published envelope.",
+        "F-052 is not on origin/main.",
+        "No operator allowed-signers file was inspected."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "No model inference ran. Cursor worker counters were not exposed. Unknown is null, not zero."
+      },
+      "elapsed_ms": 30000,
+      "provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "F-055 read-only remaining sender-enrollment gates report",
+        "evidence_source": "pin aeab355, reviewed F-052 candidate 455b99d, and node --test",
+        "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+      },
+      "limitations": [
+        "Pending scope01 was not authorized or modified.",
+        "No real sender was enrolled.",
+        "Report-only candidate is not promoted runtime code."
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "reviewed_at": "2026-12-25T01:09:06Z",
+      "worker_id": "R-laptop-d1a93f6a",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "claimed_at": "2026-12-25T01:08:49Z",
+        "heartbeat_at": "2026-12-25T01:09:06Z",
+        "base_sha": "f53fb693a560db12d7ab5c64709228aad4adf890"
+      },
+      "verdict": "approve",
+      "candidate": {
+        "branch": "cursor/f-055-sender-enrollment-gates-8ed0",
+        "base_sha": "aeab3559208334079a28cb06be0fdd08646ec33a",
+        "head_sha": "133094e88875e43336adc2190d3edf603e919d9c",
+        "changed_paths": [
+          "docs/agent-evidence/F-055.md"
+        ]
+      },
+      "summary": "Independent review approves the F-055 remaining sender-enrollment gates report. Candidate adds only the allowed report. Pin aeab355 F-028 and F-046 are complete. Pin inject blob a438c59 requires external allowed-signers when --require-signature is set. Pin encrypt writes schema-2 manifests without scope binding. Reviewed F-052 is promoting and not an ancestor of the pin. No tracked allowed-signers file, sender enrollment record, or envelopes are present. Published scope01 remains pending and synthetic-only, not a service grant. No real sender was enrolled. node --test 26/26. Later origin/main contains completed F-052, but real sender enrollment remains open. No promotion.",
+      "findings": [
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Pinned parent is aeab3559208334079a28cb06be0fdd08646ec33a. Diff is only docs/agent-evidence/F-055.md. Independent node --test: 26 pass, 0 fail."
+        },
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Pin checks: F-028 and F-046 complete. F-052 promoting by R-laptop-d1a93f6a and not an ancestor. Inject a438c59 requires allowed-signers, signer-id, and scope-id when --require-signature is set. Encrypt schema 2. No allowed-signers/sender/envelopes paths. scope01 pending synthetic-only. Registry eb10a2d verified."
+        },
+        {
+          "severity": "limitation",
+          "material": false,
+          "detail": "Report-only and pin-accurate. After this review, origin/main contains completed F-052 schema-3 binding. Real sender enrollment remains open. Synthetic fixtures are not enrollment. Pending scope is not a service grant."
+        }
+      ],
+      "commands": [
+        {
+          "command": "git diff --name-status aeab355..133094e",
+          "expected": "only docs/agent-evidence/F-055.md",
+          "observed": "A docs/agent-evidence/F-055.md"
+        },
+        {
+          "command": "inspect pin transport, tracked sender/allowed-signers files, envelopes, and F-052 ancestry",
+          "expected": "signature mechanism present; no real sender enrolled; F-052 not on pin",
+          "observed": "inject a438c59; schema 2; no allowed-signers/sender/envelopes; F-052 not ancestor; F-052 promoting"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline observation",
+          "observed": "26 pass, 0 fail"
+        }
+      ],
+      "missing_evidence": [
+        "No real sender enrollment.",
+        "No published envelope.",
+        "F-052 is not on the pin.",
+        "No operator allowed-signers file was inspected."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "No model inference ran. Cursor session counters were not exposed. Unknown is null, not zero."
+      },
+      "elapsed_ms": 17092,
+      "provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "independent F-055 sender-enrollment gates review",
+        "evidence_source": "pinned candidate report, pin aeab355 transport and secrets tree, reviewed F-052 SHA, and node --test",
+        "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+      },
+      "limitations": [
+        "Report-only.",
+        "Does not enroll a real sender.",
+        "Does not treat pending scope01 as a service grant.",
+        "Does not approve recipient trust."
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-25T00:57:08Z",
+      "reason": "Refill ready I work after F-053 completion: remaining sender-enrollment gates after completed F-046 and reviewed F-052. Report only; no sender enrollment, secrets, registry, transport, or scope authorization.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push of F-053 completion, F-050/F-051/F-052 promotion_ready, and F-054/F-055 ready refill; no promotion performed",
+        "evidence_source": "origin/main at cf884466dbe953c55fae64bfa0e58e14800483ed, independent R approvals of pinned F-050/F-051/F-052/F-053 SHAs, coordinator note c-accept-f050-f053-refill.md; coordinator commit 4d521cf1fe2cb57ebdde47837d9cd2ef670dc585 was not fetchable",
+        "uncertainty": "exact coordinator queue blob fa070a8444edbf470e6a7d9417e58b2a5f6e9bc4 was unavailable; reconstruction follows the coordinator intended status changes, refill titles, dependencies, and acceptance"
+      }
+    },
+    {
+      "date": "2026-12-25T01:06:45Z",
+      "reason": "C inspected pinned F-055 candidate 133094e88875e43336adc2190d3edf603e919d9c. Diff limited to allowed docs/agent-evidence/F-055.md. Report-only sender-enrollment gates. No sender enrolled. Pending scope not treated as a service grant. Release independent review only; no promotion.",
+      "reviewed_head": "133094e88875e43336adc2190d3edf603e919d9c",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push of F-050/F-051/F-052 completion and F-054/F-055 review_ready release; no promotion performed",
+        "evidence_source": "origin/main at ff2cf8fc2c972baf08811352ca8321980f454d5c, verified integration SHAs and reviewed candidate blobs, coordinator note c-complete-f050-f052-release-f054-f055.md; coordinator commit 67331d007f2681a3263caf6750bc5c03ca6a6166 was not fetchable",
+        "uncertainty": "exact coordinator queue blob 5e43547f3c61dfe73b6caf4a1066519369a8b1ac was unavailable; reconstruction follows the coordinator intended status changes"
+      }
+    },
+    {
+      "date": "2026-12-25T01:08:49Z",
+      "reason": "R-laptop-d1a93f6a claimed F-055 for independent review of candidate 133094e88875e43336adc2190d3edf603e919d9c. No promotion. Pending scope not a service grant. No sender enrollment."
+    },
+    {
+      "date": "2026-12-25T01:09:06Z",
+      "reason": "R-laptop-d1a93f6a independently reviewed F-055 candidate 133094e88875e43336adc2190d3edf603e919d9c. Verdict approve. Report-only sender-enrollment gates; no sender enrolled; pending scope not a service grant; no promotion."
+    },
+    {
+      "date": "2026-12-25T01:10:00Z",
+      "reason": "Accept independently reviewed F-055 report at 133094e88875e43336adc2190d3edf603e919d9c. R-laptop-d1a93f6a approved the report-only remaining sender-enrollment gates measurement. Completing it does not enroll a sender, approve recipient trust, or treat pending scope01 as a service grant. No promotion.",
+      "reviewed_head": "133094e88875e43336adc2190d3edf603e919d9c",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push of F-054/F-055 completion and F-056/F-057 ready refill; no implementation or promotion in this step",
+        "evidence_source": "origin/main at 1d8ad63cfe5c130313916163c88c95857cb4ab7d, independent R approvals of pinned F-054/F-055 SHAs, and the assignment status changes; coordinator accept document was not present at publish time",
+        "uncertainty": "exact coordinator queue blob was unavailable; reconstruction follows the assignment status changes and prior remaining-gates/design refill shape"
+      }
+    }
+  ],
+  "claim": null
+}

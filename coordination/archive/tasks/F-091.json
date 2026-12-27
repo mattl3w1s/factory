@@ -1,0 +1,786 @@
+{
+  "id": "F-091",
+  "title": "Make poll selector fail closed on invalid owned-claim timestamps",
+  "kind": "code",
+  "priority": 9,
+  "depends_on": [
+    "F-066"
+  ],
+  "allowed_paths": [
+    "coordination/poll.mjs"
+  ],
+  "acceptance": [
+    "Update coordination/poll.mjs so an owned claim with a missing or invalid claimed_at, heartbeat_at, or base_sha is not treated as a valid resume target. Fail closed with a fixed error and do not invoke a model. Preserve large-queue read support, idle no-inference behavior, and host checks.",
+    "Do not change queue-audit.mjs, queue-summary.mjs, task-packet.mjs, README.md, docs/usage.md, runtime, web, tests, or protected paths. Do not overlap claimed F-002 dashboard work.",
+    "Freeze synthetic checks for invalid owned-claim timestamps, valid owned claims, idle selection, and large-queue read. Run node coordination/poll.mjs --self-test and node --test as baseline observation. Independent review required. Do not promote from I."
+  ],
+  "status": "complete",
+  "attempts": [
+    {
+      "attempt": 1,
+      "submitted_at": "2026-12-25T03:00:49Z",
+      "worker_id": "I-laptop-bc7e138b3e",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "claimed_at": "2026-12-25T03:00:09Z",
+        "heartbeat_at": "2026-12-25T03:00:49Z",
+        "base_sha": "1d48f321954dc0b3d95be27d7f28bfb43effeb84"
+      },
+      "candidate": {
+        "branch": "cursor/f-091-poll-owned-claim-timestamps-8ed0",
+        "base_sha": "1d48f321954dc0b3d95be27d7f28bfb43effeb84",
+        "head_sha": "8f0662affd86e885d4f5baae6288dda67c7fb119",
+        "changed_paths": [
+          "coordination/poll.mjs"
+        ]
+      },
+      "summary": "Owned poll claims with a missing or invalid claimed_at, heartbeat_at, or base_sha now fail closed with a fixed error and are not resume targets. Valid owned claims, idle selection, host checks, and large-queue reads are preserved. Self-test 18/18. Claude poll dispatch could not fetch origin and made no claim.",
+      "commands": [
+        {
+          "command": "FACTORY_WORKER_BACKEND=claude FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/poll.mjs I",
+          "expected": "dispatch F-091",
+          "observed": "Claude reported git fetch approval refusal; no claim; poll stopped"
+        },
+        {
+          "command": "node coordination/poll.mjs --self-test",
+          "expected": "owned-claim timestamp fail-closed self-test succeeds",
+          "observed": "18 checks passed"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline pass",
+          "observed": "26 pass, 0 fail"
+        }
+      ],
+      "missing_evidence": [
+        "Claude dispatch did not complete the claim or implementation.",
+        "Quota not measured."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Claude dispatch ran but counters were not exposed. Cursor worker counters were not exposed. Unknown is null, not zero."
+      },
+      "elapsed_ms": 180000,
+      "provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+        "effort": null,
+        "contribution": "F-091 poll owned-claim timestamp fail-closed selector",
+        "evidence_source": "claim base 1d48f32, candidate 8f0662a, poll self-test, and node --test",
+        "uncertainty": "Claude dispatch token usage not exposed"
+      },
+      "limitations": [
+        "Dispatch selector only; not promoted."
+      ]
+    },
+    {
+      "attempt": 2,
+      "submitted_at": "2026-12-25T03:13:58Z",
+      "worker_id": "I-laptop-bc7e138b3e",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "claimed_at": "2026-12-25T03:13:30Z",
+        "heartbeat_at": "2026-12-25T03:13:58Z",
+        "base_sha": "33ce2e5f603a92f7d4e606095adb82484cddbe09"
+      },
+      "candidate": {
+        "branch": "cursor/f-091-poll-owned-claim-timestamps-a2-8ed0",
+        "base_sha": "33ce2e5f603a92f7d4e606095adb82484cddbe09",
+        "head_sha": "29814181aa84f7cec981a9969d8d1922492fd79d",
+        "changed_paths": [
+          "coordination/poll.mjs"
+        ]
+      },
+      "summary": "Attempt 2 rejects impossible owned-claim timestamps such as 2026-02-30T00:00:00Z and 2026-12-25T24:00:00Z. Date.parse rollover no longer resumes those claims. Earlier fail-closed checks for missing timestamps, malformed timestamps, and invalid base pins remain. Self-test 22/22. Claude poll dispatch could not fetch origin and made no claim.",
+      "commands": [
+        {
+          "command": "FACTORY_WORKER_BACKEND=claude FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/poll.mjs I",
+          "expected": "dispatch F-091",
+          "observed": "Claude reported git fetch approval refusal; no claim; poll stopped"
+        },
+        {
+          "command": "node coordination/poll.mjs --self-test",
+          "expected": "impossible timestamp fail-closed self-test succeeds",
+          "observed": "22 checks passed"
+        },
+        {
+          "command": "validUtc probes for 2026-02-30T00:00:00Z and 2026-12-25T24:00:00Z",
+          "expected": "Date.parse may roll over, but validUtc is false",
+          "observed": "both values parse finitely and validUtc is false; 2026-12-25T00:00:00Z remains valid"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline pass",
+          "observed": "26 pass, 0 fail"
+        }
+      ],
+      "missing_evidence": [
+        "Claude dispatch did not complete the claim or implementation.",
+        "Quota not measured."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Claude dispatch ran but counters were not exposed. Cursor worker counters were not exposed. Unknown is null, not zero."
+      },
+      "elapsed_ms": 150000,
+      "provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+        "effort": null,
+        "contribution": "F-091 attempt 2 impossible owned-claim timestamp rejection",
+        "evidence_source": "claim base 33ce2e5, candidate 2981418, poll self-test, timestamp probes, and node --test",
+        "uncertainty": "Claude dispatch token usage not exposed"
+      },
+      "limitations": [
+        "Dispatch selector only; not promoted."
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "reviewed_at": "2026-12-25T03:09:10Z",
+      "worker_id": "R-laptop-d1a93f6a",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "claimed_at": "2026-12-25T03:08:03Z",
+        "heartbeat_at": "2026-12-25T03:09:10Z",
+        "base_sha": "26ed8bf71bd97f6c9619775b10d97a74e389d684"
+      },
+      "verdict": "changes_required",
+      "candidate": {
+        "branch": "cursor/f-091-poll-owned-claim-timestamps-8ed0",
+        "base_sha": "1d48f321954dc0b3d95be27d7f28bfb43effeb84",
+        "head_sha": "8f0662affd86e885d4f5baae6288dda67c7fb119",
+        "changed_paths": [
+          "coordination/poll.mjs"
+        ]
+      },
+      "summary": "Independent review requires changes on F-091. Candidate changes only coordination/poll.mjs. Missing or malformed owned-claim timestamps and base pins fail closed with a fixed error and do not fall through to other ready work. Valid owned claims, idle selection, host checks, and 16 MiB large-queue reads are preserved. Independent probes show impossible timestamps such as 2026-02-30T00:00:00Z and 2026-12-25T24:00:00Z still resume the owned claim because Date.parse rolls them over. Acceptance requires invalid claimed_at or heartbeat_at not to be treated as a valid resume target. Self-test 18/18. node --test 26/26. Not promoted.",
+      "findings": [
+        {
+          "severity": "defect",
+          "material": true,
+          "detail": "validUtc accepts a UTC-shaped string when Date.parse returns a finite rolled-over value. Independent probes: 2026-02-30T00:00:00Z parses to 2026-03-02T00:00:00.000Z, and 2026-12-25T24:00:00Z parses to 2026-12-26T00:00:00.000Z. An owned I claim using either value was resumed as task b rather than failing closed. Month 13 is rejected. Acceptance requires a missing or invalid claimed_at or heartbeat_at not to be a valid resume target and not to invoke a model."
+        },
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Diff is limited to coordination/poll.mjs from base 1d48f32. Current main still has poll blob 9fec3c1. Self-test 18/18. Independent probes: missing claimed_at, missing heartbeat_at, missing base_sha, yesterday, offset timestamp, and invalid SHA throw the fixed error and do not select another ready task; valid owned claim resumes; R reviewing missing heartbeat and R promoting invalid base fail closed; idle empty queue returns no task; host mismatch still throws; another worker claim is ignored. Current origin queue is 1681742 bytes; 16 MiB read succeeds and 1 MiB read fails. Live F-002 and F-091 claims currently have regex-valid timestamps and 40-hex base pins. node --test 26/26."
+        },
+        {
+          "severity": "limitation",
+          "material": false,
+          "detail": "Self-test large-queue check uses a local spawnSync wrapper rather than git()/readQueue(); independent current-queue reads confirmed the 16 MiB production buffer. Printed check count is 18. Claude recommended changes_required for impossible dates and self-test gaps; independent R probes confirmed the impossible-date resume. F-062 remains blocked. F-002 claim was not stolen. F-087 was not reviewed."
+        }
+      ],
+      "commands": [
+        {
+          "command": "git diff --name-status 1d48f32..8f0662a",
+          "expected": "only coordination/poll.mjs",
+          "observed": "M coordination/poll.mjs"
+        },
+        {
+          "command": "node coordination/poll.mjs --self-test",
+          "expected": "owned-claim timestamp fail-closed self-test succeeds",
+          "observed": "18 checks passed"
+        },
+        {
+          "command": "independent eligible() probes for missing/invalid timestamps, valid owned claim, R reviewing/promoting, idle selection, host mismatch, and no fallthrough",
+          "expected": "invalid owned claims fail closed; valid owned claims resume; idle and host checks preserved",
+          "observed": "fixed error on invalid owned claims; no fallthrough; valid resume; idle undefined; host mismatch preserved"
+        },
+        {
+          "command": "independent impossible-date probes 2026-02-30T00:00:00Z and 2026-12-25T24:00:00Z",
+          "expected": "invalid timestamps fail closed",
+          "observed": "owned claim resumed"
+        },
+        {
+          "command": "git show origin/main:coordination/queue.json with 16 MiB and 1 MiB buffers",
+          "expected": "large-queue read support preserved",
+          "observed": "1681742 bytes; 94 tasks; 16 MiB succeeded; 1 MiB failed"
+        },
+        {
+          "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-091 inspection",
+          "expected": "Claude reviews local candidate without git network",
+          "observed": "Claude recommended changes_required after reading the candidate; node commands required approval"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline pass",
+          "observed": "26 pass, 0 fail"
+        }
+      ],
+      "missing_evidence": [
+        "Claude could not run the self-test or node --test because those commands required approval.",
+        "Quota not measured."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Claude plan-only preflight reported first-party claude.ai Pro and Sonnet. Token usage and quota coverage were not exposed. Unknown is null, not zero."
+      },
+      "elapsed_ms": 150000,
+      "provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+        "harness_version": null,
+        "model": "sonnet",
+        "provider": "claude.ai",
+        "model_version": null,
+        "routing": "official Claude Code first-party subscription, plan-only",
+        "effort": null,
+        "contribution": "independent F-091 poll owned-claim timestamp review",
+        "evidence_source": "pinned candidate 8f0662a, independent selector probes, current-queue large read, Claude local inspection, and node --test",
+        "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+      },
+      "limitations": [
+        "Code candidate; not promoted.",
+        "Does not review or release F-062.",
+        "Does not overlap claimed F-002 web work."
+      ]
+    },
+    {
+      "reviewed_at": "2026-12-25T03:19:23Z",
+      "worker_id": "R-laptop-d1a93f6a",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "claimed_at": "2026-12-25T03:18:31Z",
+        "heartbeat_at": "2026-12-25T03:19:23Z",
+        "base_sha": "66cbc856699a83fd9d7930bf43c2a8c32b842edb"
+      },
+      "verdict": "approve",
+      "candidate": {
+        "branch": "cursor/f-091-poll-owned-claim-timestamps-a2-8ed0",
+        "base_sha": "33ce2e5f603a92f7d4e606095adb82484cddbe09",
+        "head_sha": "29814181aa84f7cec981a9969d8d1922492fd79d",
+        "changed_paths": [
+          "coordination/poll.mjs"
+        ]
+      },
+      "summary": "Independent review approves F-091 attempt 2. Previous impossible-timestamp finding is fixed: 2026-02-30T00:00:00Z and 2026-12-25T24:00:00Z no longer resume an owned claim even though Date.parse rolls them over. Missing timestamps, malformed timestamps, and invalid base pins still fail closed with a fixed error and do not fall through to other ready work. Valid owned claims, leap-day timestamps, millisecond timestamps, idle selection, host checks, and 16 MiB large-queue reads are preserved. Self-test 22/22. Claude plan-only inspection recommended approve after reading the candidate; independent R checks ran the documented commands and rechecked the previous finding. node --test 26/26. Not promoted.",
+      "findings": [
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Previous finding rechecked. Independent probes: Date.parse still rolls 2026-02-30T00:00:00Z to 2026-03-02 and 2026-12-25T24:00:00Z to the next day, but candidate validUtc returns false for both. Owned claims using those values throw the fixed error and do not resume. 2025-02-29 and 2026-04-31 also fail closed. 2024-02-29 and millisecond timestamps remain valid. R reviewing with an impossible heartbeat also fails closed."
+        },
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Diff is limited to coordination/poll.mjs from base 33ce2e5. Current main still has poll blob 9fec3c1. Self-test 22/22. Missing claimed_at still fails closed. Valid owned claim resumes. Idle empty queue returns no task. Host mismatch still throws. Current origin queue is 1788712 bytes and readable with the 16 MiB buffer. Live F-002 and F-091 claims currently have valid timestamps and base pins. node --test 26/26."
+        },
+        {
+          "severity": "limitation",
+          "material": false,
+          "detail": "Self-test large-queue check still uses a local spawnSync wrapper rather than git()/readQueue(); independent current-queue reads confirmed the 16 MiB production buffer. Printed check count is 22. Claude could not run node commands and recommended approve from source inspection. F-062 remains blocked. F-002 claim was not stolen."
+        }
+      ],
+      "commands": [
+        {
+          "command": "git diff --name-status 33ce2e5..2981418",
+          "expected": "only coordination/poll.mjs",
+          "observed": "M coordination/poll.mjs"
+        },
+        {
+          "command": "node coordination/poll.mjs --self-test",
+          "expected": "impossible timestamp fail-closed self-test succeeds",
+          "observed": "22 checks passed"
+        },
+        {
+          "command": "independent validUtc and eligible() probes for 2026-02-30T00:00:00Z, 2026-12-25T24:00:00Z, non-leap Feb 29, leap day, millis, missing timestamps, valid owned claim, R reviewing, idle selection, and host mismatch",
+          "expected": "impossible timestamps fail closed; valid claims resume; idle and host checks preserved",
+          "observed": "impossible dates and hour 24 fail closed; leap day and millis remain valid; valid resume; idle undefined; host mismatch preserved"
+        },
+        {
+          "command": "git show origin/main:coordination/queue.json with 16 MiB buffer",
+          "expected": "large-queue read support preserved",
+          "observed": "1788712 bytes; 97 tasks"
+        },
+        {
+          "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-091 attempt 2 inspection",
+          "expected": "Claude reviews local candidate without git network",
+          "observed": "Claude recommended approve after reading the candidate; node commands required approval and were not counted as a candidate defect"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline pass",
+          "observed": "26 pass, 0 fail"
+        }
+      ],
+      "missing_evidence": [
+        "Claude could not run the self-test or independent probes because node commands required approval.",
+        "Quota not measured."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Claude plan-only preflight reported first-party claude.ai Pro and Sonnet. Token usage and quota coverage were not exposed. Unknown is null, not zero."
+      },
+      "elapsed_ms": 130000,
+      "provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+        "harness_version": null,
+        "model": "sonnet",
+        "provider": "claude.ai",
+        "model_version": null,
+        "routing": "official Claude Code first-party subscription, plan-only",
+        "effort": null,
+        "contribution": "independent F-091 attempt 2 poll owned-claim timestamp review",
+        "evidence_source": "pinned candidate 2981418, independent timestamp probes, current-queue large read, Claude local inspection, and node --test",
+        "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+      },
+      "limitations": [
+        "Code candidate; not promoted.",
+        "Does not review or release F-062.",
+        "Does not overlap claimed F-002 web work."
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-25T02:59:07Z",
+      "reason": "Refill ready I work: make poll selector fail closed on invalid owned-claim timestamps. Depends on complete F-066. Leave F-062 blocked. Do not claim in this step.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at 956514f5e9103dbadfefdea0e04cf0a47c6ea643, coordinator note c-release-f087-f088-a2-authorize-f089-f090.md; coordinator commit 4a6e22bf59fa55e8c0e899dd1ab2cafeecda863a was not fetchable",
+        "uncertainty": "exact coordinator queue blob 76a96200ff9f4eadd1a3dcdabd93bef4831e7e75 was unavailable; reconstruction follows the full coordinator records and preserves later claims and review handoffs"
+      }
+    },
+    {
+      "date": "2026-12-25T03:00:09Z",
+      "reason": "Claim F-091 for laptop I implementation. Claude poll dispatch could not fetch origin and made no claim. Leave F-062 blocked. Do not steal F-002.",
+      "reviewed_head": "1d48f321954dc0b3d95be27d7f28bfb43effeb84",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+        "effort": null,
+        "contribution": "atomic F-091 claim; no implementation yet",
+        "evidence_source": "fresh origin/main 1d48f321954dc0b3d95be27d7f28bfb43effeb84",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T03:00:49Z",
+      "reason": "Submit F-091 at 8f0662affd86e885d4f5baae6288dda67c7fb119. Diff limited to coordination/poll.mjs. Independent review required. No promotion.",
+      "reviewed_head": "8f0662affd86e885d4f5baae6288dda67c7fb119",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+        "effort": null,
+        "contribution": "F-091 submission after laptop implementation",
+        "evidence_source": "fresh origin/main 8d4de67d7f7249f5f7b1c94c81e2f9c09aa20a39",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T03:06:25Z",
+      "reason": "Release F-091 from submitted to review_ready at 8f0662affd86e885d4f5baae6288dda67c7fb119. Diff limited to allowed coordination/poll.mjs. Leave F-062 blocked. No promotion.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at f793cec5f6c9bf1b63498f328fb4647343128d99, coordinator note c-return-f087-authorize-f088-release-f091-f092.md; coordinator commit f1dec20e0a946bdcc7923b5c8aa1bc40153617f8 was not fetchable",
+        "uncertainty": "exact coordinator queue blob dd1ef6b6ee7dfdb8684dec55967c5e9d14b631de was unavailable; reconstruction follows the full coordinator records and preserves later claims and review handoffs"
+      },
+      "reviewed_head": "8f0662affd86e885d4f5baae6288dda67c7fb119"
+    },
+    {
+      "date": "2026-12-25T03:08:03Z",
+      "reason": "Claim F-091 for independent review of candidate 8f0662affd86e885d4f5baae6288dda67c7fb119. Leave F-062 blocked. Do not steal F-002. Do not review F-087.",
+      "reviewed_head": "8f0662affd86e885d4f5baae6288dda67c7fb119",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "atomic F-091 review claim",
+        "evidence_source": "fresh origin/main 26ed8bf71bd97f6c9619775b10d97a74e389d684",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T03:09:10Z",
+      "reason": "Record F-091 independent review changes_required at 8f0662affd86e885d4f5baae6288dda67c7fb119. Impossible owned-claim timestamps such as 2026-02-30 still resume. Leave F-062 blocked. No promotion.",
+      "reviewed_head": "8f0662affd86e885d4f5baae6288dda67c7fb119",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+        "harness_version": null,
+        "model": "sonnet",
+        "provider": "claude.ai",
+        "model_version": null,
+        "routing": "official Claude Code first-party subscription, plan-only",
+        "effort": null,
+        "contribution": "independent F-091 review handoff",
+        "evidence_source": "fresh origin/main after F-093 submission, pinned candidate 8f0662a, independent timestamp probes",
+        "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+      }
+    },
+    {
+      "date": "2026-12-25T03:12:35Z",
+      "reason": "Return F-091 to ready after first changes_required review of 8f0662affd86e885d4f5baae6288dda67c7fb119. Preserve attempts and reviews. Leave F-062 blocked. No claim in this step.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at 9ea564513513bbb96f76414952d26bb16b9d2182, coordinator note c-complete-f088-return-f091-authorize-f092.md; coordinator commit 4302c030274fb4d418413c0cf64a30492d1729f7 was not fetchable",
+        "uncertainty": "exact coordinator queue blob fe6b74ce219cf3c7a8fc38dc0820c875bc5edcd1 was unavailable; reconstruction follows the full coordinator records and preserves later claims and review handoffs"
+      },
+      "reviewed_head": "8f0662affd86e885d4f5baae6288dda67c7fb119"
+    },
+    {
+      "date": "2026-12-25T03:13:30Z",
+      "reason": "Claim F-091 for laptop I correction after first changes_required review. Claude poll dispatch could not fetch origin and made no claim. Leave F-062 blocked. Do not steal F-002.",
+      "reviewed_head": "33ce2e5f603a92f7d4e606095adb82484cddbe09",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+        "effort": null,
+        "contribution": "atomic F-091 attempt-2 claim; no implementation yet",
+        "evidence_source": "fresh origin/main 33ce2e5f603a92f7d4e606095adb82484cddbe09",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T03:13:58Z",
+      "reason": "Submit F-091 attempt 2 at 29814181aa84f7cec981a9969d8d1922492fd79d. Diff limited to coordination/poll.mjs. Independent review required. No promotion.",
+      "reviewed_head": "29814181aa84f7cec981a9969d8d1922492fd79d",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+        "effort": null,
+        "contribution": "F-091 attempt 2 submission after laptop correction",
+        "evidence_source": "fresh origin/main eb5e2e0f16274a674a90a87a4da07cbb4869928b",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T03:16:54Z",
+      "reason": "Release F-091 from submitted to review_ready at 29814181aa84f7cec981a9969d8d1922492fd79d. Diff limited to allowed coordination/poll.mjs. Leave F-062 blocked. No promotion.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at 3220a395025e04ffaf4feba9274f93cbe430a743, coordinator note c-complete-f092-authorize-f087-release-f091-f095.md; coordinator commit 01361692f774003be20151b82a85e74c0b968f5b was not fetchable",
+        "uncertainty": "exact coordinator queue blob 12ef1dafbb24d78450033ea821ba65285473e56a was unavailable; reconstruction follows the full coordinator records and preserves later claims and review handoffs"
+      },
+      "reviewed_head": "29814181aa84f7cec981a9969d8d1922492fd79d"
+    },
+    {
+      "date": "2026-12-25T03:18:31Z",
+      "reason": "Claim F-091 attempt 2 for independent review of candidate 29814181aa84f7cec981a9969d8d1922492fd79d. Recheck previous impossible-timestamp finding. Leave F-062 blocked. Do not steal F-002.",
+      "reviewed_head": "29814181aa84f7cec981a9969d8d1922492fd79d",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "atomic F-091 attempt 2 review claim",
+        "evidence_source": "fresh origin/main 66cbc856699a83fd9d7930bf43c2a8c32b842edb",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T03:19:23Z",
+      "reason": "Record F-091 attempt 2 independent review approval at 29814181aa84f7cec981a9969d8d1922492fd79d. Impossible owned-claim timestamps no longer resume. Leave F-062 blocked. No promotion.",
+      "reviewed_head": "29814181aa84f7cec981a9969d8d1922492fd79d",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+        "harness_version": null,
+        "model": "sonnet",
+        "provider": "claude.ai",
+        "model_version": null,
+        "routing": "official Claude Code first-party subscription, plan-only",
+        "effort": null,
+        "contribution": "independent F-091 attempt 2 review handoff",
+        "evidence_source": "fresh origin/main after F-097 submission, pinned candidate 2981418, independent timestamp probes",
+        "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+      }
+    },
+    {
+      "date": "2026-12-25T03:21:32Z",
+      "reason": "Set F-091 promotion_ready for independently approved candidate 29814181aa84f7cec981a9969d8d1922492fd79d. R still performs integration. Leave F-062 blocked. No promotion in this step.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at d70af89917c5d2f4f5b2730fd2295d3e1a5879f4, coordinator note c-complete-f087-authorize-f091-f093-f094-release-f096-f097.md; coordinator commit 45de8c9d45c04ca842f834d649ade539c5fec2fa was not fetchable",
+        "uncertainty": "exact coordinator queue blob e60127e80af0477ed2f60f428b78a80f49b9d95e was unavailable; reconstruction follows the intended transitions and preserves later claims and review handoffs"
+      },
+      "reviewed_head": "29814181aa84f7cec981a9969d8d1922492fd79d"
+    },
+    {
+      "date": "2026-12-25T03:22:11Z",
+      "reason": "Claim F-091 for independent promotion of reviewed candidate 29814181aa84f7cec981a9969d8d1922492fd79d. Leave F-062 blocked. Do not steal F-002.",
+      "reviewed_head": "29814181aa84f7cec981a9969d8d1922492fd79d",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "atomic F-091 promotion claim",
+        "evidence_source": "fresh origin/main 72c9e9eebef60b52126af7a1fa1178674b14d085",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T03:22:45Z",
+      "reason": "Record F-091 promotion of reviewed candidate 29814181aa84f7cec981a9969d8d1922492fd79d as 9d870ca1e2e99caff6f7f9f42eb43164a2971cf5. Leave F-062 blocked. F-002 claim was not stolen.",
+      "reviewed_head": "29814181aa84f7cec981a9969d8d1922492fd79d",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "F-091 promotion queue record",
+        "evidence_source": "fresh origin/main 9d870ca1e2e99caff6f7f9f42eb43164a2971cf5 with integrated poll blob f8dcca2",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T03:25:27Z",
+      "reason": "Complete F-091 after verified integration 9d870ca1e2e99caff6f7f9f42eb43164a2971cf5 matching reviewed candidate 29814181aa84f7cec981a9969d8d1922492fd79d. Leave F-062 blocked. No further promotion.",
+      "reviewed_head": "29814181aa84f7cec981a9969d8d1922492fd79d",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at 09f8f02696e996af26297e087a9e4479029f03d5, coordinator note c-complete-f091-f093-f094.md; coordinator commit 8d8d5579d17badb96edbc0d57d628e63fad41d6e was not fetchable",
+        "uncertainty": "exact coordinator queue blob 5dccddfc7abc70198d80ee2f4c46baac91ed7a81 was unavailable; reconstruction follows the intended completions and preserves later claims and review handoffs"
+      }
+    }
+  ],
+  "claim": null,
+  "promotion": {
+    "promoted_at": "2026-12-25T03:22:45Z",
+    "worker_id": "R-laptop-d1a93f6a",
+    "role": "R",
+    "claim": {
+      "role": "R",
+      "worker_id": "R-laptop-d1a93f6a",
+      "claimed_at": "2026-12-25T03:22:11Z",
+      "heartbeat_at": "2026-12-25T03:22:45Z",
+      "base_sha": "72c9e9eebef60b52126af7a1fa1178674b14d085"
+    },
+    "reviewed_head": "29814181aa84f7cec981a9969d8d1922492fd79d",
+    "reviewed_base": "33ce2e5f603a92f7d4e606095adb82484cddbe09",
+    "integration_base": "d16a63e549f0680aa2cfb5730ad8f95ad721d64f",
+    "integrated_sha": "9d870ca1e2e99caff6f7f9f42eb43164a2971cf5",
+    "paths": [
+      "coordination/poll.mjs"
+    ],
+    "commands": [
+      {
+        "command": "cherry-pick reviewed F-091 commit onto fresh main d16a63e",
+        "expected": "clean apply; reviewed diff identical",
+        "observed": "9d870ca; poll.mjs only; reviewed diff identical; blob f8dcca2"
+      },
+      {
+        "command": "node coordination/poll.mjs --self-test",
+        "expected": "22 checks passed",
+        "observed": "22 checks passed"
+      },
+      {
+        "command": "independent validUtc and eligible() probes for impossible timestamps, leap day, millis, missing timestamps, valid owned claim, R reviewing, idle selection, and host mismatch",
+        "expected": "impossible timestamps fail closed; valid claims resume; idle and host checks preserved",
+        "observed": "impossible dates and hour 24 fail closed; leap day and millis remain valid; valid resume; idle undefined; host mismatch preserved"
+      },
+      {
+        "command": "git show origin/main:coordination/queue.json with 16 MiB buffer",
+        "expected": "large-queue read support preserved",
+        "observed": "1821492 bytes; 97 tasks"
+      },
+      {
+        "command": "mise exec -- node --test",
+        "expected": "baseline",
+        "observed": "26 pass, 0 fail"
+      },
+      {
+        "command": "git push origin HEAD:main (non-force)",
+        "expected": "fast-forward",
+        "observed": "d16a63e..9d870ca"
+      }
+    ],
+    "usage": {
+      "input_tokens": null,
+      "output_tokens": null,
+      "cache_read_tokens": null,
+      "cache_write_tokens": null,
+      "reported_cost": null,
+      "subscription_coverage": null,
+      "explanation": "No model inference ran for this promotion. Unknown is null, not zero."
+    },
+    "elapsed_ms": 90000,
+    "provenance": {
+      "role": "R",
+      "worker_id": "R-laptop-d1a93f6a",
+      "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+      "harness": "Cursor Agent",
+      "harness_version": null,
+      "model": "Composer",
+      "provider": "Cursor",
+      "model_version": null,
+      "routing": "cursor-native-laptop",
+      "effort": null,
+      "contribution": "independent F-091 integration verification and non-force promotion",
+      "evidence_source": "fresh main integration worktree, pinned reviewed candidate, post-push origin/main checks",
+      "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+    },
+    "limitations": [
+      "C must confirm integrated SHA before complete.",
+      "F-062 remains blocked. F-002 claim was not stolen."
+    ]
+  }
+}

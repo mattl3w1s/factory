@@ -1,0 +1,544 @@
+{
+  "id": "F-159",
+  "title": "Add offline cloud reviewer prerequisite check for Factory baseline",
+  "priority": 3,
+  "kind": "code",
+  "status": "complete",
+  "depends_on": [],
+  "allowed_paths": [
+    "docs/tools/reviewer-preflight.mjs"
+  ],
+  "acceptance": [
+    "Provide an optional read-only CLI that checks exact repository Node pin, Git, age and age-keygen presence and bounded version probes for ordinary cloud baseline verification. Report structured bounded statuses and distinct missing, mismatch and execution failures. This check is advisory, never evidence of passing the baseline, promotion, host liveness or quota. No environment dumps, absolute local paths, secrets, network, installs, provider calls or modifications to worker/baseline/oracle.",
+    "Use synthetic injection or fixtures for all ready, wrong Node, absent age-keygen and failed probe plus actual environment observation if available. Preserve existing tests and report the full baseline result honestly. Keep this standalone and unwired. Independent R required."
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "submitted_at": "2026-12-26T00:32:48.691Z",
+      "worker_id": "I-cloud-codex-f159-1798245055995",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-cloud-codex-f159-1798245055995",
+        "claimed_at": "2026-12-26T00:30:57.439Z",
+        "heartbeat_at": "2026-12-26T00:32:48.691Z",
+        "base_sha": "7ac48f18181f922f174af472d27b3c8866ab259e"
+      },
+      "candidate": {
+        "branch": "cloud/f-159-reviewer-preflight-003057",
+        "base_sha": "7ac48f18181f922f174af472d27b3c8866ab259e",
+        "head_sha": "406f1bc604f1c95cbcf46f7bc5ff2e00ad34fd4b",
+        "changed_paths": [
+          "docs/tools/reviewer-preflight.mjs"
+        ]
+      },
+      "summary": "Adds a read-only optional reviewer prerequisite CLI with bounded version probes, stable sanitized JSON and distinct readiness failures. It checks the repository Node pin, Git and both age tools without attempting the baseline or changing worker eligibility.",
+      "commands": [
+        {
+          "command": "node --check docs/tools/reviewer-preflight.mjs; synthetic node --input-type=module assertions against inspectPrerequisites and parseNodePin",
+          "expected": "Validate syntax, all ready, Node mismatch, missing age-keygen, timeout/nonzero, malformed and redacted output, invalid pins.",
+          "observed": "Syntax passed; 10 assertions passed."
+        },
+        {
+          "command": "node docs/tools/reviewer-preflight.mjs",
+          "expected": "Report actual cloud tool status without raw output or paths.",
+          "observed": "Exit 1 blocked; Node 24.24.0 mismatches pin 24.11.0; Git 2.56.1 ready; age and age-keygen missing."
+        },
+        {
+          "command": "node --test in baseline and candidate worktrees",
+          "expected": "Preserved tests pass if toolchain complete.",
+          "observed": "Both exit 1 with 25/26 pass; unchanged coordination/secrets/transport/self-test.mjs fails age-keygen. No skipped tests."
+        },
+        {
+          "command": "git diff --cached --check; GitHub compare pinned base..head and git hash-object",
+          "expected": "One allowed file and identical tested blob.",
+          "observed": "Clean scope; efbacb4407a9528ff140c5cb25f5171ea8acc4b1 matched."
+        }
+      ],
+      "missing_evidence": [
+        "Full baseline pass on pinned Node with age tools.",
+        "Independent R verification."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Cloud session telemetry and remaining allowance unavailable. No provider calls made by checks."
+      },
+      "elapsed_ms": 111252,
+      "retries": 0,
+      "interventions": 0,
+      "provenance": {
+        "role": "I",
+        "worker_id": "I-cloud-codex-f159-1798245055995",
+        "session_id": "I-cloud-codex-f159-1798245055995",
+        "harness": "Codex",
+        "harness_version": null,
+        "provider": "OpenAI",
+        "model": "GPT-6.2 Sol",
+        "model_version": null,
+        "routing": "cloud checkout and connected GitHub",
+        "effort": null,
+        "contribution": "Implement, test and publish standalone advisory CLI only",
+        "evidence_source": "Pinned clean Git base 7ac48f18181f922f174af472d27b3c8866ab259e; candidate 406f1bc604f1c95cbcf46f7bc5ff2e00ad34fd4b; local and GitHub blob efbacb4407a9528ff140c5cb25f5171ea8acc4b1; synthetic assertions and cloud Node test observations.",
+        "uncertainty": "No independent R review yet; this cloud host lacks age tools and the pinned Node, full preserved baseline remains blocked; no authoritative usage data."
+      },
+      "limitations": [
+        "Advisory tool only; no promotion, baseline claim, or laptop work."
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "reviewed_at": "2026-12-26T00:34:52.732Z",
+      "role": "R",
+      "worker_id": "R-cloud-codex-f159-0034",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-cloud-codex-f159-0034",
+        "claimed_at": "2026-12-26T00:33:30.723Z",
+        "heartbeat_at": "2026-12-26T00:33:30.723Z",
+        "base_sha": "69cc2c3d48abf6ea5d3b3bfc7c1ec85b150d20d9"
+      },
+      "verdict": "block",
+      "candidate": {
+        "branch": "cloud/f-159-reviewer-preflight-003057",
+        "base_sha": "7ac48f18181f922f174af472d27b3c8866ab259e",
+        "head_sha": "406f1bc604f1c95cbcf46f7bc5ff2e00ad34fd4b",
+        "changed_paths": [
+          "docs/tools/reviewer-preflight.mjs"
+        ]
+      },
+      "summary": "Exact standalone scope verified. Eleven independent synthetic cases passed. Live CLI produced bounded advisory JSON and exit 1 for Node mismatch and missing age tooling. Both exact revisions passed 25/26 tests on cloud; missing age-keygen causes unchanged transport test failure. Hold promotion pending full preserved baseline.",
+      "findings": [
+        {
+          "severity": "blocker",
+          "material": true,
+          "detail": "The complete preserved baseline cannot run successfully on this cloud host: Node 24.11.0 is not the active Node version and age-keygen is absent. Only the unchanged transport test failed on both revisions."
+        },
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Tool is standalone and unwired, and spawns only bounded Git and age version probes. Advisory exit/status and sanitized outputs matched the scoped contract."
+        }
+      ],
+      "commands": [
+        {
+          "command": "GitHub compare plus trusted-CA independent git clone, exact head blob hash and git diff --check",
+          "expected": "Only allowed tool path added and exact bytes verified",
+          "observed": "Only docs/tools/reviewer-preflight.mjs, blob efbacb4407a9528ff140c5cb25f5171ea8acc4b1, scope and whitespace checks passed."
+        },
+        {
+          "command": "Independent synthetic Node assertions importing exact candidate helper",
+          "expected": "Pin parsing, ready/mismatch/missing/failure states, bounded version-only output",
+          "observed": "11 cases passed."
+        },
+        {
+          "command": "node docs/tools/reviewer-preflight.mjs",
+          "expected": "Actual bounded advisory result and exit 1 on unsuitable cloud environment",
+          "observed": "Exit 1; Node 24.24.0 versus 24.11.0 pin, Git 2.56.1, age and age-keygen absent."
+        },
+        {
+          "command": "node --test on exact base and candidate worktrees",
+          "expected": "Record preserved baseline for both",
+          "observed": "Both exit 1: 25 pass, 1 fail, 0 skip. Unchanged transport self-test fails for missing age-keygen."
+        }
+      ],
+      "missing_evidence": [
+        "Full successful preserved baseline with required toolchain.",
+        "Fresh integration verification."
+      ],
+      "limitations": [
+        "No owner Mac, provider or promotion work."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Independent cloud review session counters unavailable; no external provider calls."
+      },
+      "provenance": {
+        "role": "R",
+        "worker_id": "R-cloud-codex-f159-0034",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2 Sol",
+        "provider": "OpenAI",
+        "routing": "connected GitHub and independent cloud shell",
+        "contribution": "Independent exact diff review, executable synthetic and real checks, and baseline reproduction.",
+        "evidence_source": "GitHub compare and independently cloned exact Git base/head using trusted CA; actual cloud process exit and output.",
+        "uncertainty": "Cloud Node 24.24.0 differs from repository pin, age binaries unavailable, no independent complete baseline or integration verification. Usage unknown."
+      }
+    },
+    {
+      "reviewed_at": "2026-12-26T14:45:21.405Z",
+      "role": "R",
+      "worker_id": "R-cloud-f159-recovered-1798296223644",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-cloud-f159-recovered-1798296223644",
+        "claimed_at": "2026-12-26T14:43:45.383Z",
+        "heartbeat_at": "2026-12-26T14:45:21.405Z",
+        "base_sha": "854f3242dbafb570f161f1402be74e4aa8cf06a5"
+      },
+      "verdict": "approve",
+      "candidate": {
+        "branch": "cloud/f-159-reviewer-preflight-003057",
+        "base_sha": "7ac48f18181f922f174af472d27b3c8866ab259e",
+        "head_sha": "406f1bc604f1c95cbcf46f7bc5ff2e00ad34fd4b",
+        "changed_paths": [
+          "docs/tools/reviewer-preflight.mjs"
+        ]
+      },
+      "summary": "Fresh independent review approves exact standalone advisory candidate. Complete preserved test suite passes in both exact clean revisions using recovered official pinned Node 24.11.0 and real age and age-keygen 1.4.0. Actual CLI reports ready and 13 independently generated cases verify bounded advisory behavior and fail-closed output. No protected paths. Fresh postauthorization integration still required.",
+      "findings": [
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Actual prerequisite preflight now ready on this cloud shell; this is not host-liveness, quota, or baseline evidence by itself. Baseline pass recorded separately."
+        }
+      ],
+      "commands": [
+        {
+          "command": "Trusted-CA Git clone submitted branch; detached exact base/candidate; git diff --check and --name-status; exact blob hash",
+          "expected": "Only allowed added docs/tools/reviewer-preflight.mjs; no protected files and exact bytes",
+          "observed": "Exact base 7ac48f1 and candidate 406f1bc; one permitted file and blob efbacb4407a9528ff140c5cb25f5171ea8acc4b1; diff whitespace clean."
+        },
+        {
+          "command": "node --version; age --version; age-keygen --version; git --version; node --test in both pinned clean detached worktrees",
+          "expected": "Pin and full unmodified test suite pass",
+          "observed": "Node v24.11.0; age and age-keygen v1.4.0; Git 2.56.1. Base 26/26, candidate 26/26, zero failed/skipped/cancelled; clean status before and after."
+        },
+        {
+          "command": "node --check docs/tools/reviewer-preflight.mjs; node docs/tools/reviewer-preflight.mjs; CLI invalid argument",
+          "expected": "Syntax pass, actual toolchain advisory ready, invalid usage rejected",
+          "observed": "Syntax pass; actual bounded JSON schema 1 advisory true status ready: exact Node and all three programs ready with numeric versions; CLI exit 0; extra argument exit 2."
+        },
+        {
+          "command": "Independent node --input-type=module synthetic 13-case assertions against exact candidate helper",
+          "expected": "All ready, version mismatch, absent age-keygen, timeout/nonzero, malformed/oversize/redacted outputs, invalid or ambiguous Node pin, combined failures; only bounded --version probes and status",
+          "observed": "13/13 passed; every injected program call used --version, 2000ms timeout and 4096 maximum buffer. Numeric-only sanitized output; no raw diagnostic strings."
+        }
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Cloud model usage and remaining quota not exposed. Deterministic tests invoked no native providers."
+      },
+      "elapsed_ms": 96022,
+      "retries": 0,
+      "interventions": 0,
+      "provenance": {
+        "role": "R",
+        "worker_id": "R-cloud-f159-recovered-1798296223644",
+        "session_id": "r159-recovered",
+        "harness": "ChatGPT",
+        "harness_version": null,
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "model_version": null,
+        "effort": null,
+        "routing": "connected GitHub and isolated Linux cloud shell with trusted CA",
+        "contribution": "Independent exact Git checkout, scope, complete preserved baseline and new task-specific checks",
+        "evidence_source": "Verified TLS Git clone of submitted branch, exact base 7ac48f18181f922f174af472d27b3c8866ab259e and candidate 406f1bc604f1c95cbcf46f7bc5ff2e00ad34fd4b, exact blob efbacb4407a9528ff140c5cb25f5171ea8acc4b1, actual clean worktree processes, recovered checksum-verified Node 24.11.0 and age/age-keygen 1.4.0; fresh queue 9e744b97ddad3118a028836d9194ce426e3eaacb",
+        "uncertainty": "Cloud session token/cost/quota not exposed; no Docker/native/laptop test or promotion."
+      },
+      "missing_evidence": [
+        "Fresh full integration and exact reviewed delta check after C promotion authorization; no Docker/native provider or owner-laptop tests required by standalone scope."
+      ],
+      "limitations": [
+        "Native node --test, not Docker. No real native inference, owner credentials, paid provisioning, or promotion. Advisory result does not certify oracle execution."
+      ]
+    }
+  ],
+  "claim": null,
+  "history": [
+    {
+      "date": "2026-12-26T00:30:33.672Z",
+      "reason": "Repeated missing age-keygen and Node pin delayed F-154/F-155. A cheap deterministic preflight can identify eligible review hosts before spending agent turns; avoid duplicate runtime bridge or pilot work.",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "provider": "OpenAI",
+        "model": "GPT-6.2 Sol",
+        "routing": "connected GitHub",
+        "effort": null,
+        "contribution": "Reconcile unchanged worker states and scope independent deterministic prerequisites check",
+        "evidence_source": "Pinned main ea0d98fa7c77b9de023eec1e407b00dfc3919744; fresh queue blob 639db703897762da4066ddd8ef56ec402539df9f; required repository docs; published refs; prior cloud capability and independent F-154/F-155 records.",
+        "uncertainty": "No new worker tests, live host evidence or quota measurements. Existing cloud environment limits were last observed in the prior iteration."
+      }
+    },
+    {
+      "date": "2026-12-26T00:30:57.439Z",
+      "reason": "Claim F-159 for bounded standalone cloud reviewer prerequisite check.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-cloud-codex-f159-1798245055995",
+        "harness": "Codex",
+        "provider": "OpenAI",
+        "model": "GPT-6.2 Sol",
+        "routing": "cloud connected GitHub",
+        "effort": null,
+        "contribution": "Atomic implementation claim",
+        "evidence_source": "Main 7ac48f18181f922f174af472d27b3c8866ab259e, queue blob 8216a599b8256d225b3ca4c08354eda66f0c12cf",
+        "uncertainty": "Executable prerequisites not checked at claim."
+      }
+    },
+    {
+      "date": "2026-12-26T00:32:48.691Z",
+      "reason": "Publish scoped pinned F-159 candidate and hand off with actual offline and baseline results.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-cloud-codex-f159-1798245055995",
+        "session_id": "I-cloud-codex-f159-1798245055995",
+        "harness": "Codex",
+        "harness_version": null,
+        "provider": "OpenAI",
+        "model": "GPT-6.2 Sol",
+        "model_version": null,
+        "routing": "cloud checkout and connected GitHub",
+        "effort": null,
+        "contribution": "Implement, test and publish standalone advisory CLI only",
+        "evidence_source": "Pinned clean Git base 7ac48f18181f922f174af472d27b3c8866ab259e; candidate 406f1bc604f1c95cbcf46f7bc5ff2e00ad34fd4b; local and GitHub blob efbacb4407a9528ff140c5cb25f5171ea8acc4b1; synthetic assertions and cloud Node test observations.",
+        "uncertainty": "No independent R review yet; this cloud host lacks age tools and the pinned Node, full preserved baseline remains blocked; no authoritative usage data."
+      }
+    },
+    {
+      "date": "2026-12-26T00:33:08.327Z",
+      "reason": "Exact scope and submitted evidence inspected. Fresh R may reproduce offline checks and report baseline limitations. No promotion authorization.",
+      "reviewed_head": "406f1bc604f1c95cbcf46f7bc5ff2e00ad34fd4b",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "provider": "OpenAI",
+        "model": "GPT-6.2 Sol",
+        "routing": "connected GitHub",
+        "effort": null,
+        "contribution": "Independently inspect exact F-159 diff and release review",
+        "evidence_source": "Main 8467d108d1340e71ab9503c16564ff253ea96069; queue b4c0b9db07bacaecd877482c7f30860a75b3c9f4; candidate 406f1bc604f1c95cbcf46f7bc5ff2e00ad34fd4b sole blob efbacb4407a9528ff140c5cb25f5171ea8acc4b1; implementation commands and limitations in attempt.",
+        "uncertainty": "Worker reported synthetic checks and 25/26 baseline on both revisions. C did not run tests, and quota is unknown."
+      }
+    },
+    {
+      "date": "2026-12-26T00:33:30.723Z",
+      "reason": "Fresh independent cloud R claim for exact F-159 candidate.",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-cloud-codex-f159-0034",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2 Sol",
+        "provider": "OpenAI",
+        "routing": "cloud",
+        "evidence_source": "GitHub main 69cc2c3d48abf6ea5d3b3bfc7c1ec85b150d20d9, queue blob de0ff5560bedcb82c82a62434e32b58292d75b0b",
+        "uncertainty": "Review and executable checks pending."
+      }
+    },
+    {
+      "date": "2026-12-26T00:34:52.732Z",
+      "reason": "Independent cloud review reproduced task behavior; block pending a successful preserved baseline on an eligible host.",
+      "reviewed_head": "406f1bc604f1c95cbcf46f7bc5ff2e00ad34fd4b",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-cloud-codex-f159-0034",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2 Sol",
+        "provider": "OpenAI",
+        "routing": "connected GitHub and independent cloud shell",
+        "contribution": "Independent exact diff review, executable synthetic and real checks, and baseline reproduction.",
+        "evidence_source": "GitHub compare and independently cloned exact Git base/head using trusted CA; actual cloud process exit and output.",
+        "uncertainty": "Cloud Node 24.24.0 differs from repository pin, age binaries unavailable, no independent complete baseline or integration verification. Usage unknown."
+      }
+    },
+    {
+      "date": "2026-12-26T14:43:45.383Z",
+      "reason": "Claim F-159 for fresh independent review after baseline toolchain recovery.",
+      "reviewed_head": "406f1bc604f1c95cbcf46f7bc5ff2e00ad34fd4b",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-cloud-f159-recovered-1798296223644",
+        "session_id": "r159-recovered",
+        "harness": "ChatGPT",
+        "harness_version": null,
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "model_version": null,
+        "effort": null,
+        "routing": "connected GitHub plus isolated cloud shell",
+        "contribution": "independent F-159 claim",
+        "evidence_source": "fresh pinned main 854f3242dbafb570f161f1402be74e4aa8cf06a5 queue blob 6dca7484b0b5ab056b0e4ed67acdcbdd566a58d9",
+        "uncertainty": "candidate checks pending; usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-26T14:45:21.405Z",
+      "reason": "Fresh independent F-159 review approves exact SHA after restored toolchain; preserve prior block review. Full baseline and 13 standalone checks passed. R promotion requires C authorization and fresh integration.",
+      "reviewed_head": "406f1bc604f1c95cbcf46f7bc5ff2e00ad34fd4b",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-cloud-f159-recovered-1798296223644",
+        "session_id": "r159-recovered",
+        "harness": "ChatGPT",
+        "harness_version": null,
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "model_version": null,
+        "effort": null,
+        "routing": "connected GitHub and isolated Linux cloud shell with trusted CA",
+        "contribution": "Independent exact Git checkout, scope, complete preserved baseline and new task-specific checks",
+        "evidence_source": "Verified TLS Git clone of submitted branch, exact base 7ac48f18181f922f174af472d27b3c8866ab259e and candidate 406f1bc604f1c95cbcf46f7bc5ff2e00ad34fd4b, exact blob efbacb4407a9528ff140c5cb25f5171ea8acc4b1, actual clean worktree processes, recovered checksum-verified Node 24.11.0 and age/age-keygen 1.4.0; fresh queue 9e744b97ddad3118a028836d9194ce426e3eaacb",
+        "uncertainty": "Cloud session token/cost/quota not exposed; no Docker/native/laptop test or promotion."
+      }
+    },
+    {
+      "date": "2026-12-26T14:46:08.370Z",
+      "reason": "Independent approval exact one-file advisory helper, preserved baseline 26/26 on base and candidate and 13 synthetic tests, live advisory ready. R-only fresh integration and normal non-force promotion authorized.",
+      "reviewed_head": "406f1bc604f1c95cbcf46f7bc5ff2e00ad34fd4b",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub",
+        "effort": null,
+        "contribution": "Authorize exact reviewed ordinary candidate",
+        "evidence_source": "Exact compare 7ac48f18181f922f174af472d27b3c8866ab259e...406f1bc604f1c95cbcf46f7bc5ff2e00ad34fd4b and fresh independent R evidence on queue blob 0491f78717e4a6cd6460394a44ebaf91a3b93a2a",
+        "uncertainty": "Fresh postauthorization integration pending. No native/Docker/usage claims."
+      }
+    },
+    {
+      "date": "2026-12-26T14:46:32.980Z",
+      "reason": "Claim authorized exact reviewed F-159 for fresh independent integration and non-force promotion.",
+      "reviewed_head": "406f1bc604f1c95cbcf46f7bc5ff2e00ad34fd4b",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-cloud-f159-recovered-1798296223644",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub and cloud shell",
+        "contribution": "atomic promotion claim",
+        "evidence_source": "fresh main 2a2afa133e111e7a614a1bc6543652c8cb329b36 queue 2f36720e31a8399312e8bf8bec4e1f3a30042b6f; C authorization 2d94f7159b7a837c8ad3faa7e95b496a0a980eb4",
+        "uncertainty": "Fresh integration tests pending; usage unknown."
+      }
+    },
+    {
+      "date": "2026-12-26T14:48:02.717Z",
+      "reason": "R promoted exact authorized F-159 delta via non-force verified integration with full preserved and task-specific checks; C confirmation pending.",
+      "reviewed_head": "406f1bc604f1c95cbcf46f7bc5ff2e00ad34fd4b",
+      "integrated_sha": "78d8d7e29f617348453d04cca6fc1fbf7a01c6eb",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-cloud-f159-recovered-1798296223644",
+        "session_id": "r159-recovered",
+        "harness": "ChatGPT",
+        "harness_version": null,
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "model_version": null,
+        "routing": "connected GitHub plus independent isolated cloud Linux shell",
+        "effort": null,
+        "contribution": "Fresh exact reviewed F-159 integration, preserved baseline, task checks, non-force promotion and verification",
+        "evidence_source": "C authorized 406f1bc604f1c95cbcf46f7bc5ff2e00ad34fd4b; actual detached integration 83f0c7f56bb1565d8dd4ace7f42b0fd64bfc4884, exact reviewed blob efbacb4407a9528ff140c5cb25f5171ea8acc4b1, tested tree 83bf0c43e9392a361b87f7ea0c63d7a5bba50480, GitHub integrated commit 78d8d7e29f617348453d04cca6fc1fbf7a01c6eb, current main ancestry confirmed.",
+        "uncertainty": "Cloud inference counters unavailable; no native provider, Docker runtime or owner laptop checks."
+      }
+    },
+    {
+      "date": "2026-12-26T14:48:58.358Z",
+      "reason": "Confirmed integration commit ancestor of main, exact candidate blob and one scoped path; 26/26 baseline and 13 task checks independently passed on exact integration.",
+      "reviewed_head": "406f1bc604f1c95cbcf46f7bc5ff2e00ad34fd4b",
+      "integrated_sha": "78d8d7e29f617348453d04cca6fc1fbf7a01c6eb",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub",
+        "effort": null,
+        "contribution": "Confirm F-159 integration, authorize corrected F-157, reconcile F-160",
+        "evidence_source": "F-159 verified main ancestry at 035b3bf5c2698cc13a940df659f2dcaed0e4ffd5 and candidate/integrated blob; exact F-157 corrected compare and independent review; exact F-160 compare; fresh blob 2e204c379f533f4c0b1df45d90fd5b3645dbeb2c",
+        "uncertainty": "C did not run tests; verified actual independent R records, F-160 I results pending independent reproduction. Native Mac/Docker and actual usage unknown."
+      }
+    }
+  ],
+  "promotion": {
+    "promoted_at": "2026-12-26T14:48:02.717Z",
+    "worker_id": "R-cloud-f159-recovered-1798296223644",
+    "role": "R",
+    "claim": {
+      "role": "R",
+      "worker_id": "R-cloud-f159-recovered-1798296223644",
+      "claimed_at": "2026-12-26T14:46:32.980Z",
+      "heartbeat_at": "2026-12-26T14:48:02.717Z",
+      "base_sha": "2a2afa133e111e7a614a1bc6543652c8cb329b36"
+    },
+    "reviewed_head": "406f1bc604f1c95cbcf46f7bc5ff2e00ad34fd4b",
+    "reviewed_base": "7ac48f18181f922f174af472d27b3c8866ab259e",
+    "integration_base": "83f0c7f56bb1565d8dd4ace7f42b0fd64bfc4884",
+    "integrated_sha": "78d8d7e29f617348453d04cca6fc1fbf7a01c6eb",
+    "paths": [
+      "docs/tools/reviewer-preflight.mjs"
+    ],
+    "commands": [
+      {
+        "command": "Trusted-CA fetch fresh main; clean detached checkout; apply exact reviewed diff with git apply --index; diff checks and blob/tree hashing",
+        "expected": "Exact one permitted file; no interference; tree identical before and after tests",
+        "observed": "Fresh main 83f0c7f56bb1565d8dd4ace7f42b0fd64bfc4884; only reviewer-preflight.mjs added; blob efbacb4407a9528ff140c5cb25f5171ea8acc4b1; tested and post-test tree 83bf0c43e9392a361b87f7ea0c63d7a5bba50480; no unstaged or untracked changes."
+      },
+      {
+        "command": "Pinned Node and real age tools; node --test on fresh integration",
+        "expected": "Full preserved baseline",
+        "observed": "Node 24.11.0, age and age-keygen 1.4.0; 26/26 passed, zero failed/skipped/cancelled."
+      },
+      {
+        "command": "node --check; actual advisory CLI; extra argument; independent 13-case integration checks",
+        "expected": "Standalone checks pass and actual ready only advisory",
+        "observed": "Syntax valid, actual ready exit 0, extra argument rejected exit 2, 13/13 independent cases passed with bounded probes and no raw output."
+      },
+      {
+        "command": "GitHub create exact tree from parent and reviewed blob; confirm tested tree; create commit with exact parent; non-force expected-main update; verify main ancestry and remote commit file/tree",
+        "expected": "Only verified candidate delta fast-forwarded",
+        "observed": "Remote tree matches 83bf0c43e9392a361b87f7ea0c63d7a5bba50480; non-force update succeeded, integrated 78d8d7e29f617348453d04cca6fc1fbf7a01c6eb with exact tested parent and one file; ancestry confirmed."
+      }
+    ],
+    "usage": {
+      "input_tokens": null,
+      "output_tokens": null,
+      "cache_read_tokens": null,
+      "cache_write_tokens": null,
+      "reported_cost": null,
+      "subscription_coverage": null,
+      "explanation": "Cloud counters not exposed. Deterministic checks invoked no native provider."
+    },
+    "elapsed_ms": 89737,
+    "retries": 0,
+    "interventions": 0,
+    "provenance": {
+      "role": "R",
+      "worker_id": "R-cloud-f159-recovered-1798296223644",
+      "session_id": "r159-recovered",
+      "harness": "ChatGPT",
+      "harness_version": null,
+      "model": "GPT-6.2",
+      "provider": "OpenAI",
+      "model_version": null,
+      "routing": "connected GitHub plus independent isolated cloud Linux shell",
+      "effort": null,
+      "contribution": "Fresh exact reviewed F-159 integration, preserved baseline, task checks, non-force promotion and verification",
+      "evidence_source": "C authorized 406f1bc604f1c95cbcf46f7bc5ff2e00ad34fd4b; actual detached integration 83f0c7f56bb1565d8dd4ace7f42b0fd64bfc4884, exact reviewed blob efbacb4407a9528ff140c5cb25f5171ea8acc4b1, tested tree 83bf0c43e9392a361b87f7ea0c63d7a5bba50480, GitHub integrated commit 78d8d7e29f617348453d04cca6fc1fbf7a01c6eb, current main ancestry confirmed.",
+      "uncertainty": "Cloud inference counters unavailable; no native provider, Docker runtime or owner laptop checks."
+    },
+    "limitations": [
+      "C confirmation pending. No Docker runtime, Mac or provider inference; advisory CLI does not certify baseline execution. Full preserved native node suite independently passed."
+    ]
+  }
+}

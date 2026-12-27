@@ -1,0 +1,746 @@
+{
+  "id": "F-133",
+  "title": "Prevent named-path directory and extension tokens from flooding graph hints",
+  "priority": 5,
+  "allowed_paths": [
+    "src/graph.mjs"
+  ],
+  "depends_on": [
+    "F-120",
+    "F-126"
+  ],
+  "acceptance": [
+    "F-126 exact-path case graph fills 12 slots with 10 irrelevant files because named path contributes generic src/mjs tokens. In graph hints, prioritize actual explicit tracked path matches, remove only recognized full-path spans from lexical scoring before ranking remaining prompt words; maintain bounded deterministic ties, no broad substring matching, preserve existing no-explicit-path behavior and compound matching. Preserve focusPlan's existing explicit seed/neighbor behavior (isolate graph variant if required). Do not infer semantic code matching or remove useful generic words from unrelated prompt text.",
+    "Freeze independent comparator with named-file plus other meaningful words, multiple paths, similarly named false-prefix files, paths embedded in code/quoted text, pure natural-language and compound queries, negative cases and full caps. Confirm named file prioritized, structural path token noise reduced without losing relevant exact-path candidates or changing non-explicit and focus results. Re-run unchanged Frozen F-126 deck as development regression (not blind), report per-case recall/precision/irrelevant-file count and any recall trade-off; no token/quota claims. Keep current graph baseline pinned; original node --test and F-088 fixture; independent R review. No changes to decks, core verifier, protected paths or tests."
+  ],
+  "kind": "code",
+  "status": "complete",
+  "attempts": [
+    {
+      "attempt": 1,
+      "submitted_at": "2026-12-25T08:08:23Z",
+      "worker_id": "I-laptop-bc7e138b3e",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "claimed_at": "2026-12-25T08:06:45Z",
+        "heartbeat_at": "2026-12-25T08:08:23Z",
+        "base_sha": "22c8f0367cf44007ae87c0eb879237ea35b5aaaa"
+      },
+      "candidate": {
+        "branch": "claude/f-133-named-path-hints-8ed0",
+        "base_sha": "22c8f0367cf44007ae87c0eb879237ea35b5aaaa",
+        "head_sha": "77bed75c0011fc4e430479ab67dce53731e125d7",
+        "changed_paths": [
+          "src/graph.mjs"
+        ]
+      },
+      "summary": "contextHint now recognizes full tracked paths named as whole tokens (case-insensitive, optional leading ./, path must contain a slash or dot), lists them first in prompt order, removes those spans and ranks only the remaining words for the other slots. With no recognized path the previous ranking runs unchanged. focusPlan calls that unchanged ranker, so focus results are the same.",
+      "commands": [
+        {
+          "command": "mise exec -- node --test (Node v24.11.0): base checkout, candidate before commit, candidate commit",
+          "expected": "all pass",
+          "observed": "26 pass, 0 fail each time"
+        },
+        {
+          "command": "mise exec -- node docs/tools/context-relevance-fixture.mjs --self-test (F-088), base and candidate",
+          "expected": "pass",
+          "observed": "14 checks passed both"
+        },
+        {
+          "command": "mise exec -- node docs/tools/context-relevance-deck.mjs --self-test, base and candidate",
+          "expected": "pass",
+          "observed": "39 checks passed both; deck file and declarations unchanged"
+        },
+        {
+          "command": "local compare.mjs, not committed (final sha256 d81c0b57060ae7c288c5bf504c28f413ecf4f1f742d7a02ef6ea992f45d6276d): candidate vs src/graph.mjs from the claim base",
+          "expected": "named paths first without structural noise; unrecognized prompts and all focusPlan results equal to base",
+          "observed": "278 checks, 0 failed. First run had 4 failures from a comparator error (a tracked false-prefix file was listed as unrecognized); corrected, and cases added for a shorter path inside a longer named path"
+        },
+        {
+          "command": "F-126 deck full report, base vs candidate (development regression, not blind)",
+          "expected": "report per-case changes",
+          "observed": "graph@current macro recall 0.667->0.617, macro precision 0.693->0.785 (9 defined cases), irrelevant 17->7, selected 31->20. Only exact-path changed: recall 1->0.5, precision 0.167->1, irrelevant 10->0, expansion rounds 0->1. focused@current and both pinned variants unchanged"
+        },
+        {
+          "command": "F-088 fixture full report, base vs candidate",
+          "expected": "report any recall trade-off",
+          "observed": "one of 10 rows changed: graph/local recall 1->0.5, irrelevant 3->0, expansion 0->1"
+        },
+        {
+          "command": "git diff --check; git diff --name-only base head",
+          "expected": "clean; allowed path only",
+          "observed": "clean; src/graph.mjs"
+        }
+      ],
+      "trade_offs": "In graph hints, files that were selected only through the named path's directory words are no longer preloaded. In both regressions the lost relevant file is a direct import of the named file and is reached by one neighbor step, which is a best-case measure and not agent behavior.",
+      "limitations": [
+        "Absolute paths, ../ paths and a/ or b/ diff prefixes are not recognized and keep the previous ranking.",
+        "Untracked paths and bare file names are not recognized.",
+        "Root files without a slash or dot are still scored as words."
+      ],
+      "missing_evidence": [
+        "Independent R review and fresh integration not done.",
+        "The comparator was written by the implementer after the implementation; it is not an independent or blind oracle.",
+        "Checks did not run in the Docker image from .factory/project.json.",
+        "No vendor integration tests; no token, quota, cost or solver-accuracy measurement."
+      ],
+      "usage": {
+        "input_tokens": 24,
+        "output_tokens": 17187,
+        "cache_creation_input_tokens": 86598,
+        "cache_read_input_tokens": 804179,
+        "cost": null,
+        "quota": null,
+        "coverage": "partial: this session's local transcript up to submission; excludes the submission response and the final report"
+      },
+      "wall_time_seconds": 125,
+      "retries": 1,
+      "retry_note": "one rejected claim push, rebuilt on the new head",
+      "intervention_count": 0,
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "f98bede3-619f-47a7-bfc5-32482456f87a",
+        "harness": "Claude Code",
+        "harness_version": "2.1.358",
+        "model": "claude-sonnet-5-6",
+        "provider": "Anthropic",
+        "model_version": null,
+        "routing": "native Claude Code on owner laptop; subscription preflight firstParty pro; extra usage operator-confirmed disabled, not independently verified",
+        "effort": null,
+        "contribution": "claim, implementation, checks, candidate publication, submission",
+        "evidence_source": "observed local command output",
+        "uncertainty": "effort setting not recorded; preflight ran before claim in this session"
+      }
+    },
+    {
+      "attempt": 2,
+      "blocked_at": "2026-12-25T08:16:07Z",
+      "worker_id": "I-laptop-bc7e138b3e",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "claimed_at": "2026-12-25T08:14:35Z",
+        "heartbeat_at": "2026-12-25T08:16:07Z",
+        "base_sha": "2d8cb0c52eb8104d4b38c99983e093886f581f3c"
+      },
+      "candidate": {
+        "branch": "claude/f-133-named-path-hints-a2-8ed0",
+        "base_sha": "2d8cb0c52eb8104d4b38c99983e093886f581f3c",
+        "head_sha": "e19aa2ba768f9925e1f8c2fc14af3c6a0cd0c0c6",
+        "changed_paths": [
+          "src/graph.mjs"
+        ]
+      },
+      "summary": "BLOCKED, not submitted for review. Attempt 1's named-path ranking plus the named files' one-hop import neighbors (up to half of open slots for imports before word matches; importers fill what is left). Exact-case spans are claimed first. focusPlan uses the unchanged lexical ranker. Both regressions from attempt 1 are recovered, but the unchanged F-088 self-test fails.",
+      "blocker": "docs/tools/context-relevance-fixture.mjs:220 asserts notDeepEqual(localTools.selected, localGraph.selected). For the local task the relevant set is add.mjs and util.mjs; tools already returns exactly [add, util]. A hint that names add.mjs first, keeps util.mjs and adds no noise returns the identical list, so the assertion fails. Attempt 1 passed it only by dropping util.mjs; base passes it because graph includes 3 irrelevant files. The fixture is outside F-133 allowed paths and was not changed; output was not reordered or padded to pass.",
+      "work_remaining": [
+        "C decides: (a) separately scoped, independently reviewed change to that F-088 assertion, then rebase and submit this candidate; or (b) revise F-133 acceptance to accept a design that keeps bounded same-directory noise (not implemented or measured).",
+        "Frozen independent comparator covering the acceptance cases, then R review."
+      ],
+      "commands": [
+        {
+          "command": "node --test (Node v24.11.0): base 2d8cb0c and candidate",
+          "expected": "pass",
+          "observed": "26 pass, 0 fail both"
+        },
+        {
+          "command": "node docs/tools/context-relevance-fixture.mjs --self-test (F-088)",
+          "expected": "pass",
+          "observed": "base: 14 checks passed; candidate: FAILED AssertionError at line 220"
+        },
+        {
+          "command": "same self-test in a temporary clone with only that assertion line deleted (diagnostic, not a passing check, not committed)",
+          "expected": "show whether other assertions fail",
+          "observed": "14 checks message printed; no other failure"
+        },
+        {
+          "command": "node docs/tools/context-relevance-deck.mjs --self-test, candidate",
+          "expected": "pass",
+          "observed": "39 checks passed"
+        },
+        {
+          "command": "F-126 deck report base vs candidate (development regression, not blind; design informed by it)",
+          "expected": "report per-case changes",
+          "observed": "graph@current recall 0.667->0.667, precision 0.693->0.785 (9 cases), irrelevant 17->7, selected 31->21. Only exact-path changed: recall 1->1, precision 0.167->1, irrelevant 10->0. unrestricted, focused@current and pinned variants unchanged"
+        },
+        {
+          "command": "F-088 report base vs candidate",
+          "expected": "report changes",
+          "observed": "only graph/local changed: recall 1->1, irrelevant 3->0, expansion 0->0"
+        },
+        {
+          "command": "git diff --check; git diff --name-only base head",
+          "expected": "clean; allowed path only",
+          "observed": "clean; src/graph.mjs"
+        }
+      ],
+      "trade_offs": "Same-directory files with no import edge to the named file are no longer preloaded through path words. A named barrel file can take up to half of open slots with its imports; importers can be dropped at the cap.",
+      "limitations": [
+        "Absolute, ../ and a/ b/ prefixed paths, untracked paths and bare file names keep previous behavior."
+      ],
+      "missing_evidence": [
+        "No comparator written or frozen for this attempt; caps, false-prefix, quoted and multi-path cases not re-checked against the new code.",
+        "No independent review.",
+        "Docker image checks not run.",
+        "No vendor integration tests; no token, quota, cost or solver-accuracy claim."
+      ],
+      "usage": {
+        "input_tokens": 22,
+        "output_tokens": 14646,
+        "cache_creation_input_tokens": 77131,
+        "cache_read_input_tokens": 610523,
+        "cost": null,
+        "quota": null,
+        "coverage": "partial: this session's local transcript up to this record; excludes the queue push and final report"
+      },
+      "wall_time_seconds": 113,
+      "retries": 0,
+      "intervention_count": 0,
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "0f650e22-0f46-4c9a-b205-a46bb38f7004",
+        "harness": "Claude Code",
+        "harness_version": "2.1.358",
+        "model": "claude-sonnet-5-6",
+        "provider": "Anthropic",
+        "model_version": null,
+        "routing": "native Claude Code on owner laptop; subscription preflight firstParty pro; extra usage operator-confirmed disabled, not independently verified",
+        "effort": null,
+        "contribution": "claim, implementation, checks, candidate branch publication, blocker record",
+        "evidence_source": "observed local command output",
+        "uncertainty": "effort setting not recorded"
+      }
+    },
+    {
+      "attempt": 3,
+      "submitted_at": "2026-12-25T13:26:11Z",
+      "worker_id": "I-laptop-bc7e138b3e",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "claimed_at": "2026-12-25T13:24:41Z",
+        "heartbeat_at": "2026-12-25T13:26:11Z",
+        "base_sha": "25d921ef1b195368cd5f6f95377085e03d9e0a49"
+      },
+      "candidate": {
+        "branch": "claude/f-133-named-path-hints-a3-8ed0",
+        "base_sha": "25d921ef1b195368cd5f6f95377085e03d9e0a49",
+        "head_sha": "dfce93f431e881108d04b2cb6df74ef84c1130b7",
+        "changed_paths": [
+          "src/graph.mjs"
+        ]
+      },
+      "summary": "Attempt 2's src/graph.mjs diff, unchanged, cherry-picked onto the current base now that F-136 has changed the F-088 assertion that blocked it. contextHint lists full tracked paths named as whole tokens first, ranks only the remaining words for other slots, and keeps the named files' one-hop import neighbors (up to half of open slots for imports before word matches; importers fill what is left). With no recognized path the previous ranking runs. focusPlan uses that unchanged ranker.",
+      "commands": [
+        {
+          "command": "mise exec -- node --test (Node v24.11.0): base 25d921e and candidate commit dfce93f",
+          "expected": "all pass",
+          "observed": "26 pass, 0 fail, 0 skipped on both"
+        },
+        {
+          "command": "node docs/tools/context-relevance-fixture.mjs --self-test (F-088), base and candidate",
+          "expected": "pass",
+          "observed": "14 checks passed on both"
+        },
+        {
+          "command": "node docs/tools/context-relevance-deck.mjs --self-test, base and candidate",
+          "expected": "pass",
+          "observed": "39 checks passed on both"
+        },
+        {
+          "command": "local compare.mjs, not committed (sha256 fe032ba2c2e01472f4aa02adc1d5dde799a77f5c0cfd80e4e0744896fe98e51e; base module sha256 2ea45e82d9e3f41676d6b38c66277cad5ddda3b20d894ecd2befc99070ba2416), kept in factory-i-f133-evidence/ beside the laptop worktrees; hashed before first run and not edited after",
+          "expected": "candidate passes; base fails the named-path cases",
+          "observed": "candidate 489 checks, 0 failed; base-as-candidate control 489 checks, 16 failed. The first invocation of both failed to load the script (wrong working directory) and ran no checks"
+        },
+        {
+          "command": "F-126 deck report, base vs candidate (development regression, not blind; design informed by it)",
+          "expected": "report per-case changes",
+          "observed": "graph@current macro recall 0.667->0.667 (10 cases), macro precision 0.693->0.785 (9 defined cases), irrelevant 17->7, selected 31->21. Only exact-path changed: recall 1->1, precision 0.167->1, irrelevant 10->0. unrestricted, graph@pinned, focused@pinned and focused@current unchanged"
+        },
+        {
+          "command": "F-088 fixture report, base vs candidate",
+          "expected": "report changes",
+          "observed": "of 10 rows only graph/local changed: selected 5->2, irrelevant 3->0, bytes 326->130; both relevant files kept. Wall time also differs and is not compared"
+        },
+        {
+          "command": "git diff --check; git diff --name-only base head; git diff e19aa2b head -- src/graph.mjs",
+          "expected": "clean; allowed path only; same file as attempt 2",
+          "observed": "clean; src/graph.mjs; no difference"
+        }
+      ],
+      "trade_offs": "Same-directory files with no import edge to the named file are no longer preloaded through path words. A named barrel file can take up to half of open slots with its imports; importers can be dropped at the cap. Neighbor retention goes beyond the literal span-removal wording of the acceptance and is there to meet its no-loss clause.",
+      "limitations": [
+        "Absolute, ../ and a/ b/ prefixed paths, untracked paths and bare file names keep previous behavior.",
+        "Root files without a slash or dot are still scored as words.",
+        "No no-loss guarantee outside the measured cases: a relevant file reachable only through the named path's words and not a direct neighbor would be dropped."
+      ],
+      "missing_evidence": [
+        "Independent R review and fresh integration not done.",
+        "The comparator was written by the implementer after reading the implementation; it is not an independent or blind oracle.",
+        "Checks did not run in the Docker image from .factory/project.json.",
+        "No vendor integration tests; no token, quota, cost or solver-accuracy claim for the candidate."
+      ],
+      "usage": {
+        "input_tokens": 28,
+        "output_tokens": 14537,
+        "cache_creation_input_tokens": 70731,
+        "cache_read_input_tokens": 810139,
+        "cost": null,
+        "quota": null,
+        "coverage": "partial: this session's local transcript up to this submission; excludes the submission response and final report. Cost and quota are not exposed"
+      },
+      "wall_time_seconds": 90,
+      "retries": 1,
+      "retry_note": "one rejected submission push because main moved; entry rebuilt on the fresh head",
+      "intervention_count": 0,
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "74a74e28-1cf8-49da-8b6d-546f8683b8ed",
+        "harness": "Claude Code",
+        "harness_version": "2.1.358",
+        "model": "claude-sonnet-5-6",
+        "provider": "Anthropic",
+        "model_version": null,
+        "routing": "native Claude Code on owner laptop; subscription preflight firstParty pro before claim; extra usage operator-confirmed disabled, not independently verified",
+        "effort": null,
+        "contribution": "claim, cherry-pick of attempt 2 diff, comparator, checks, candidate publication, submission",
+        "evidence_source": "observed local command output",
+        "uncertainty": "effort setting not recorded"
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "reviewed_at": "2026-12-25T13:31:41Z",
+      "worker_id": "R-laptop-d1a93f6a",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "claimed_at": "2026-12-25T13:30:16Z",
+        "heartbeat_at": "2026-12-25T13:31:41Z",
+        "base_sha": "7b94163f5032f12b1c371bb63d8b8fadb493833c"
+      },
+      "verdict": "approve",
+      "candidate": {
+        "branch": "claude/f-133-named-path-hints-a3-8ed0",
+        "base_sha": "25d921ef1b195368cd5f6f95377085e03d9e0a49",
+        "head_sha": "dfce93f431e881108d04b2cb6df74ef84c1130b7",
+        "changed_paths": [
+          "src/graph.mjs"
+        ]
+      },
+      "summary": "Independent review approves F-133 attempt 3. Candidate dfce93f parent is claim base 25d921e and changes only src/graph.mjs. Graph blob 4eaa234 matches earlier attempt 2, and this review used this candidate on its own evidence. Independent comparator 62/62: named paths rank first; src/local/util.mjs and src/ingest/schemaRules.mjs stay selected; no-path and focusPlan results match baseline; F-126 exact-path recall stays 1 and irrelevant files drop. Current F-088 self-test 14/14. F-126 deck self-test 39/39. node --test 26/26. Attempt usage remains the partial snapshot; cost and quota remain null. Claude plan-only inspection recommended approve. Not promoted.",
+      "findings": [
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Diff versus claim base 25d921ef1b195368cd5f6f95377085e03d9e0a49 changes only src/graph.mjs. Current main graph blob still matches baseline eb62723. F-088 fixture, F-126 deck, tests, and protected paths are unchanged versus the claim base. Attempt 3 usage remains the recorded partial snapshot; cost and quota remain null. The graph blob matches attempt 2, and this review did not treat that identity as sufficient evidence."
+        },
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Independent checks: named tracked paths rank first, including quoted and code-embedded paths. False-prefix files are not treated as the named path. Relevant exact-path candidates src/local/util.mjs and src/ingest/schemaRules.mjs remain selected. Prompts with no recognized path keep baseline contextHint results. Sampled focusPlan results match baseline, including the exact-path focused deck case. F-126 exact-path recall stays 1. Current F-088 self-test passes after the F-136 assertion change."
+        },
+        {
+          "severity": "limitation",
+          "material": false,
+          "detail": "Claude could not run node commands. The F-126 deck run is a development regression, not a blind evaluation. Importers of a named path fill only leftover slots. F-135 and F-136 remain complete. F-002 claim was not stolen. Not promoted."
+        }
+      ],
+      "commands": [
+        {
+          "command": "git diff --name-status 25d921e..dfce93f",
+          "expected": "only src/graph.mjs",
+          "observed": "M src/graph.mjs"
+        },
+        {
+          "command": "independent named-path comparator against claim-base and candidate graph, F-088 reports, and F-126 deck",
+          "expected": "named-path priority; no loss of src/local/util.mjs or src/ingest/schemaRules.mjs; unchanged no-path and focusPlan results; F-126 exact-path recall 1",
+          "observed": "62/62 checks passed"
+        },
+        {
+          "command": "node docs/tools/context-relevance-fixture.mjs --self-test",
+          "expected": "current F-088 self-test passes",
+          "observed": "14 checks passed on candidate and claim base"
+        },
+        {
+          "command": "node docs/tools/context-relevance-deck.mjs --self-test",
+          "expected": "frozen deck self-test passes",
+          "observed": "39 checks passed"
+        },
+        {
+          "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-133 inspection",
+          "expected": "Claude reviews local candidate without git network",
+          "observed": "Claude recommended approve after reading the candidate; node commands were not run by Claude"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline pass",
+          "observed": "26 pass, 0 fail on candidate and current main"
+        }
+      ],
+      "missing_evidence": [
+        "Claude could not run the independent comparator or node --test.",
+        "Quota not measured.",
+        "F-133 attempt usage is a partial snapshot and is not a complete session total."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Claude plan-only inspection used first-party claude.ai. Token usage, cost, and quota coverage were not exposed. F-133 attempt usage remains the recorded partial snapshot; cost and quota remain null. Unknown is null, not zero."
+      },
+      "elapsed_ms": null,
+      "provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+        "harness_version": null,
+        "model": "sonnet",
+        "provider": "claude.ai",
+        "model_version": null,
+        "routing": "official Claude Code first-party subscription, plan-only",
+        "effort": null,
+        "contribution": "independent F-133 named-path graph hint review",
+        "evidence_source": "pinned candidate dfce93f, claim base 25d921e, independent comparator, F-088 and F-126 fixtures, Claude local inspection, and node --test",
+        "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+      },
+      "limitations": [
+        "Graph candidate; not promoted.",
+        "F-126 deck measurement is a development regression, not blind.",
+        "Does not overlap claimed F-002 web work."
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-25T07:32:58.638Z",
+      "reason": "C observed concrete independently documented defect/gap in F-126 evaluation; prioritize scoped corrective increment, comparator and no inference.",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub coordinator",
+        "effort": null,
+        "contribution": "Independent exact integration reconciliation and bounded evidence-driven follow-up task dispatch",
+        "evidence_source": "Pinned main 15a35919beb7f9813c24c26213e82a0a1bc1b85d; exact GitHub candidate/integration comparisons and blobs, R integration records; F-126 deck report and main graph and deck source",
+        "uncertainty": "C did not rerun laptop tests or model calls; F-126 synthetic evaluation is not blind and one integration probe failed on symlink invocation; quota/usage incomplete."
+      }
+    },
+    {
+      "date": "2026-12-25T08:12:21Z",
+      "reason": "Return F-133 from submitted to ready. Candidate 77bed75c0011fc4e430479ab67dce53731e125d7 prioritizes the named path and reduces structural token noise, but loses relevant exact-path candidates src/ingest/schemaRules.mjs and src/local/util.mjs. Attempts preserved, including the partial usage snapshot with cost and quota null. Not released to review_ready. A later attempt can keep named-path priority without dropping those relevant candidates.",
+      "reviewed_head": "77bed75c0011fc4e430479ab67dce53731e125d7",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at f691dcf865c285d7fe2d7a97f380888790d0a460, coordinator note c-complete-f132-return-f133.md; did not reuse cloud commit f4ae8fdf9a73cab0c77ffa2a996274faca07ff16",
+        "uncertainty": "exact coordinator queue blob 170bf2a7052231550bc3f2f782ed0d13271f643c was unavailable; reconstruction follows the full coordinator records"
+      }
+    },
+    {
+      "date": "2026-12-25T08:38:46Z",
+      "reason": "Keep blocked after two attempts: C inspected candidate 2 scope and preserved F-088 assertion at line 220; worker reported failure despite recovered development deck recall. No oracle edits or repeated inference for this task; diagnose acceptance implications using the existing evidence, prioritize a behavioral pilot.",
+      "reviewed_head": "e19aa2ba768f9925e1f8c2fc14af3c6a0cd0c0c6",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub coordinator",
+        "effort": null,
+        "contribution": "Independent integration reconciliation, blocked candidate diagnosis, and two evidence-driven ready tasks",
+        "evidence_source": "Pinned main e1d5947f99bcebce64da67620e92886c77373405; exact F-132 candidate/integration comparison and file blobs; F-133 second candidate diff and frozen F-088 assertion; F-133 reported usage and current queue-summary implementation; current kernel/benchmark and roadmap",
+        "uncertainty": "C did not rerun laptop tests or invoke any model backend; F-133 reported retrieval measures are development-set-only, usage snapshots are partial, quota unknown."
+      }
+    },
+    {
+      "date": "2026-12-25T13:23:41Z",
+      "reason": "Return F-133 from blocked to ready. F-136 is complete and integrated the authorized F-088 local-selection assertion change. Attempts 1 and 2 preserved, including recorded partial usage snapshots with cost and quota null. Acceptance unchanged, including the no-loss clause. Attempt 2 was blocked rather than submitted and is not accepted. Leave F-135 in its fetched reviewed state. Do not claim F-133. No promotion.",
+      "reviewed_head": "e19aa2ba768f9925e1f8c2fc14af3c6a0cd0c0c6",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at 6359179e9bb4e45f37113e16467dc769bc6d4a9b after reported parent ea5f0c059e53dd5072e06387d07d4b3589f2cd78 moved with F-135 review verdict; coordinator note c-release-f133-ready.md; did not reuse cloud commit 3439e2697c189195c645d6d4b2e277d273a13ab2",
+        "uncertainty": "exact coordinator queue blob 1dd000600433a2ab0b1168a9e50340f16ef76f31 was unavailable; reconstruction follows the coordinator records on the later reviewed F-135 head"
+      }
+    },
+    {
+      "date": "2026-12-25T13:29:34Z",
+      "reason": "Release F-133 from submitted to review_ready at dfce93f431e881108d04b2cb6df74ef84c1130b7. Diff limited to src/graph.mjs. Claim remains null. Attempts preserved, including the partial usage snapshot with cost and quota null. Independent review required. No promotion. Leave F-136 complete.",
+      "reviewed_head": "dfce93f431e881108d04b2cb6df74ef84c1130b7",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at d66addb3a9fb843fc95b34eda41d1349c762b4c2, coordinator note c-complete-f135-release-f133-attempt3.md; did not reuse cloud commit 770d784a4f6772690c2e5630d948b0d01af06b82",
+        "uncertainty": "exact coordinator queue blob 96ef25b7709ed46486ecaad4fe541cb6ed5adfea was unavailable; reconstruction follows the coordinator records"
+      }
+    },
+    {
+      "date": "2026-12-25T13:30:16Z",
+      "reason": "Claim F-133 for independent review of candidate dfce93f431e881108d04b2cb6df74ef84c1130b7. Leave F-135 and F-136 complete. Do not steal F-002. Leave F-062, F-123, and F-124 blocked. Do not promote.",
+      "reviewed_head": "dfce93f431e881108d04b2cb6df74ef84c1130b7",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "F-133 review claim",
+        "evidence_source": "fresh origin/main 7b94163f5032f12b1c371bb63d8b8fadb493833c",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T13:31:41Z",
+      "reason": "Independent review approves F-133 candidate dfce93f431e881108d04b2cb6df74ef84c1130b7. Not promoted. Leave F-135 and F-136 complete. Do not steal F-002. Leave F-062, F-123, and F-124 blocked.",
+      "reviewed_head": "dfce93f431e881108d04b2cb6df74ef84c1130b7",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "F-133 independent review handoff",
+        "evidence_source": "fresh origin/main 28dd8a3b88373346e854f13b4894639190024498",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T13:31:46Z",
+      "reason": "Material authorization hold: F-136 records a separately owner-authorized F-088 local assertion change, integrated ce8cf08d071a37ea140d932a469f27eeda40c0ca. C independently confirms exact one-line change and R review but cannot verify the referenced owner authorization (cloud note/commit fd23314d unavailable). F-133 attempt 3 dfce93f431e881108d04b2cb6df74ef84c1130b7 is byte-identical in src/graph.mjs to blocked attempt 2 e19aa2ba768f9925e1f8c2fc14af3c6a0cd0c0c6; passing F-088 relies on changed acceptance assertion. Do not authorize promotion, change oracle further, or rerun inference until owner authorization is confirmed and independent review establishes original substantive no-loss acceptance. Preserve current claim and review evidence; R may finish already claimed review, but do not promote F-133. If unclaimed, block F-133 until the authorization gate is resolved.",
+      "reviewed_head": "dfce93f431e881108d04b2cb6df74ef84c1130b7",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub coordinator",
+        "effort": null,
+        "contribution": "Exact candidate/integration verification; preserve active independent review, flag oracle authorization evidence gap; prioritize no-inference pilot readiness and bounded usage diagnostics",
+        "evidence_source": "Pinned main d66addb3a9fb843fc95b34eda41d1349c762b4c2 and fresh queue blob e4487ced98c682aff611086b0dad64f11e875e37; exact candidate/integration path, blob, ancestry and review comparisons F-134–F-136; F-133 candidate blob matches rejected attempt 2; F-136 local assertion diff and its queue provenance (referenced cloud commit fd23314d unavailable); F-135 generator and current benchmark/usage tooling",
+        "uncertainty": "C did not rerun laptop tests. F-136 owner authorization is recorded by laptop workers citing a coordinator note, not independently verifiable from accessible owner instructions or the referenced commit. Docker daemon/image status and real pilot route/budget not independently verified; subscription quota unknown."
+      }
+    },
+    {
+      "date": "2026-12-25T13:36:51Z",
+      "reason": "Owner cleared the F-133 authorization hold at 7:35 AM CT on 2026-12-25 by selecting: clear the hold and continue F-133 promotion. Authorize F-133 promotion_ready at dfce93f431e881108d04b2cb6df74ef84c1130b7 after independent review approval. Diff limited to src/graph.mjs. Attempt 3 partial usage snapshot remains; cost and quota remain null. Acceptance unchanged. Leave F-137 submitted. Leave F-138 and F-139 ready. R alone may integrate. C does not promote.",
+      "reviewed_head": "dfce93f431e881108d04b2cb6df74ef84c1130b7",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at 1931c220000b657c8cf08913ffc91b0dff608d7c, coordinator note c-authorize-f133-promotion-ready.md; did not reuse cloud commit 4adf398a884b61c7f24162590d2b8e92268f2ae0",
+        "uncertainty": "exact coordinator queue blob 85faae3e19e4b7cfc86dd0ec760facafe67fe4f1 was unavailable; reconstruction follows the coordinator records"
+      }
+    },
+    {
+      "date": "2026-12-25T13:37:30Z",
+      "reason": "Claim F-133 for promotion of reviewed candidate dfce93f431e881108d04b2cb6df74ef84c1130b7. Apply src/graph.mjs only. Do not review F-137. Leave F-137 submitted. F-138 may be claimed by the implementer. Do not steal F-002.",
+      "reviewed_head": "dfce93f431e881108d04b2cb6df74ef84c1130b7",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "F-133 promotion claim",
+        "evidence_source": "fresh origin/main 268296c135758a9869e963ee09043ba1a2ccdfd7",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T13:38:39Z",
+      "reason": "Promote F-133 reviewed candidate dfce93f431e881108d04b2cb6df74ef84c1130b7 as c3d3583f0e4d2bc99ce2813f31167948f9210cfe. C must confirm before complete. Leave F-137 submitted. F-138 may remain claimed. Do not steal F-002.",
+      "reviewed_head": "dfce93f431e881108d04b2cb6df74ef84c1130b7",
+      "integrated_sha": "c3d3583f0e4d2bc99ce2813f31167948f9210cfe",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "F-133 promotion record",
+        "evidence_source": "fresh origin/main c3d3583f0e4d2bc99ce2813f31167948f9210cfe",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T13:40:19Z",
+      "reason": "Complete F-133 after verified integration c3d3583f0e4d2bc99ce2813f31167948f9210cfe matching reviewed candidate dfce93f431e881108d04b2cb6df74ef84c1130b7. Current main src/graph.mjs blob 4eaa2348d9a9724ccaee19549124c5cb0005d2f5. Partial usage snapshot kept; cost and quota remain null. Leave F-138 claimed or submitted. No further promotion.",
+      "reviewed_head": "dfce93f431e881108d04b2cb6df74ef84c1130b7",
+      "integrated_sha": "c3d3583f0e4d2bc99ce2813f31167948f9210cfe",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only publish of coordinator F-133 complete and F-137 review_ready; cloud commit 0a36e55f and stale commit 208319ab not reused",
+        "evidence_source": "fresh origin/main 1dff88ccaf77b38a527da790b9a9003647299342, coordinator note c-complete-f133-release-f137.md",
+        "uncertainty": null
+      }
+    }
+  ],
+  "claim": null,
+  "promotion": {
+    "promoted_at": "2026-12-25T13:38:39Z",
+    "worker_id": "R-laptop-d1a93f6a",
+    "role": "R",
+    "claim": {
+      "role": "R",
+      "worker_id": "R-laptop-d1a93f6a",
+      "claimed_at": "2026-12-25T13:37:30Z",
+      "heartbeat_at": "2026-12-25T13:38:39Z",
+      "base_sha": "268296c135758a9869e963ee09043ba1a2ccdfd7"
+    },
+    "reviewed_head": "dfce93f431e881108d04b2cb6df74ef84c1130b7",
+    "reviewed_base": "25d921ef1b195368cd5f6f95377085e03d9e0a49",
+    "integration_base": "2b820079a668ddbf8e1fe9bf53c2c5154ef4cf5a",
+    "integrated_sha": "c3d3583f0e4d2bc99ce2813f31167948f9210cfe",
+    "paths": [
+      "src/graph.mjs"
+    ],
+    "commands": [
+      {
+        "command": "apply reviewed F-133 src/graph.mjs from dfce93f onto fresh main 2b82007",
+        "expected": "only src/graph.mjs; reviewed blob identical",
+        "observed": "c3d3583; graph only; blob 4eaa234; current main parent blob matched candidate parent eb62723"
+      },
+      {
+        "command": "independent F-133 promotion comparator against pre-integration main and integrated graph",
+        "expected": "named-path priority; relevant files kept; no-path and focusPlan unchanged; F-126 exact-path recall stays 1",
+        "observed": "62/62 before push and after push"
+      },
+      {
+        "command": "node docs/tools/context-relevance-fixture.mjs --self-test",
+        "expected": "current F-088 self-test passes",
+        "observed": "14 checks passed before and after push"
+      },
+      {
+        "command": "node docs/tools/context-relevance-deck.mjs --self-test",
+        "expected": "frozen deck self-test passes",
+        "observed": "39 checks passed before and after push"
+      },
+      {
+        "command": "mise exec -- node --test",
+        "expected": "baseline",
+        "observed": "26 pass, 0 fail before and after push"
+      },
+      {
+        "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... F-133 integration inspection",
+        "expected": "Claude inspects integration without git network",
+        "observed": "Claude recommended ready after reading staged src/graph.mjs; node commands were not run by Claude"
+      },
+      {
+        "command": "git push origin HEAD:main (non-force)",
+        "expected": "fast-forward",
+        "observed": "2b82007..c3d3583 after F-138 claim moved main from 8709dd8 with a queue-only commit. First integration 4de2cbc was not pushed."
+      }
+    ],
+    "usage": {
+      "input_tokens": null,
+      "output_tokens": null,
+      "cache_read_tokens": null,
+      "cache_write_tokens": null,
+      "reported_cost": null,
+      "subscription_coverage": null,
+      "explanation": "Claude plan-only inspection used first-party claude.ai. Token usage, cost, and quota coverage were not exposed. F-133 attempt usage remains the recorded partial snapshot; cost and quota remain null. Unknown is null, not zero."
+    },
+    "elapsed_ms": null,
+    "provenance": {
+      "role": "R",
+      "worker_id": "R-laptop-d1a93f6a",
+      "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+      "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+      "harness_version": null,
+      "model": "sonnet",
+      "provider": "claude.ai",
+      "model_version": null,
+      "routing": "official Claude Code first-party subscription, plan-only",
+      "effort": null,
+      "contribution": "independent F-133 named-path graph hint promotion",
+      "evidence_source": "pinned candidate dfce93f, integration c3d3583, independent comparator, F-088 and F-126 fixtures, Claude local inspection, and node --test",
+      "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+    },
+    "limitations": [
+      "Graph candidate; C must confirm before complete.",
+      "F-126 deck measurement is a development regression, not blind.",
+      "Does not review F-137.",
+      "Does not overlap claimed F-002 web work."
+    ]
+  }
+}

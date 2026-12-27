@@ -1,0 +1,264 @@
+{
+  "id": "F-012",
+  "priority": 15,
+  "title": "Measure deterministic idle polling against always-infer control",
+  "kind": "report",
+  "status": "complete",
+  "depends_on": [],
+  "allowed_paths": [
+    "docs/agent-evidence/F-012.md"
+  ],
+  "acceptance": [
+    "Pin current origin/main. Run node coordination/poll.mjs --self-test and one idle I and R dispatch check against a queue with no eligible task for that role. Record whether any model/inference process was invoked.",
+    "Compare the idle poll path with an always-infer control: state the measured or observed inference calls, wall time and any exposed usage. Unknown usage is null, not zero. Do not claim subscription quota.",
+    "Do not modify coordination/poll.mjs, runtime, tests or policy. Do not start watch loops that spend inference. No paid fallback.",
+    "Record sanitized commands, results, missing evidence and provenance in the allowed report path only."
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "submitted_at": "2026-12-24T22:53:38Z",
+      "worker_id": "I-laptop-bc7e138b3e",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "claimed_at": "2026-12-24T22:53:05Z",
+        "heartbeat_at": "2026-12-24T22:53:38Z",
+        "base_sha": "94492ac0a03869e1d6a84d522ddf547b4c62d0e0"
+      },
+      "candidate": {
+        "branch": "cursor/f-012-idle-poll-8ed0",
+        "base_sha": "94492ac0a03869e1d6a84d522ddf547b4c62d0e0",
+        "head_sha": "26b4172f8204b29485a177a3021878562810b306",
+        "changed_paths": [
+          "docs/agent-evidence/F-012.md"
+        ]
+      },
+      "summary": "Idle I and R poll checks reported no eligible work and invoked no inference. Self-test passed. Always-infer control was not run. poll.mjs unmodified. Usage null.",
+      "commands": [
+        {
+          "command": "node coordination/poll.mjs --self-test",
+          "expected": "selector checks pass; no inference",
+          "observed": "7 checks passed; 0.077 s"
+        },
+        {
+          "command": "FACTORY_WORKER_ID=I-idle-f012 ... node coordination/poll.mjs I",
+          "expected": "idle I check; no inference",
+          "observed": "No eligible work; no inference invoked.; 0.857 s"
+        },
+        {
+          "command": "FACTORY_WORKER_ID=R-idle-f012 ... node coordination/poll.mjs R",
+          "expected": "idle R check; no inference",
+          "observed": "No eligible work; no inference invoked.; 0.807 s"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline pass",
+          "observed": "26 pass, 0 fail"
+        }
+      ],
+      "missing_evidence": [
+        "Always-infer live control not run.",
+        "Owning-worker idle poll skipped because F-012 claim would dispatch inference.",
+        "Quota not measured."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Idle checks invoked no model. Always-infer control was not run. Cursor worker counters were not exposed. Unknown is null, not zero."
+      },
+      "elapsed_ms": 33021,
+      "provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop; poll backend claude selected but idle path invoked no model",
+        "effort": null,
+        "contribution": "F-012 idle polling measurement report",
+        "evidence_source": "pinned poll.mjs and live idle dispatch checks",
+        "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+      },
+      "limitations": [
+        "Always-infer control omitted to avoid spending quota.",
+        "Idle I check used a non-owner worker id so the F-012 claim would not dispatch."
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "reviewed_at": "2026-12-24T22:55:43Z",
+      "worker_id": "R-laptop-d1a93f6a",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "claimed_at": "2026-12-24T22:55:20Z",
+        "heartbeat_at": "2026-12-24T22:55:43Z",
+        "base_sha": "9a1cd58a49a9c0d26c06f9d3e045d3b3d5cd8f09"
+      },
+      "verdict": "approve",
+      "candidate": {
+        "branch": "cursor/f-012-idle-poll-8ed0",
+        "base_sha": "94492ac0a03869e1d6a84d522ddf547b4c62d0e0",
+        "head_sha": "26b4172f8204b29485a177a3021878562810b306",
+        "changed_paths": [
+          "docs/agent-evidence/F-012.md"
+        ]
+      },
+      "summary": "Independent review approves the F-012 idle-poll report. Self-test and idle I/R checks invoked no inference. Always-infer control was correctly not run. poll.mjs was not modified.",
+      "findings": [
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Independent idle I and R polls with distinct worker IDs printed No eligible work; no inference invoked. No Dispatching line. Wall times about 1.1s, dominated by fetch."
+        },
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Candidate changed only docs/agent-evidence/F-012.md. poll.mjs identical to pinned base. node --test fail 0."
+        },
+        {
+          "severity": "limitation",
+          "material": false,
+          "detail": "Always-infer live control was not executed, as required. Usage remains null. One idle sample is not a long watch-loop study."
+        }
+      ],
+      "commands": [
+        {
+          "command": "git diff --name-status 94492ac..26b4172",
+          "expected": "only docs/agent-evidence/F-012.md",
+          "observed": "A docs/agent-evidence/F-012.md"
+        },
+        {
+          "command": "node coordination/poll.mjs --self-test",
+          "expected": "7 checks; no inference",
+          "observed": "7 checks passed"
+        },
+        {
+          "command": "FACTORY_WORKER_ID=I-idle-f012r ... node coordination/poll.mjs I",
+          "expected": "idle; no inference",
+          "observed": "No eligible work; no inference invoked; ~1.12s"
+        },
+        {
+          "command": "FACTORY_WORKER_ID=R-idle-f012r ... node coordination/poll.mjs R",
+          "expected": "idle; no inference",
+          "observed": "No eligible work; no inference invoked; ~1.09s"
+        },
+        {
+          "command": "always-infer control",
+          "expected": "do not spend idle inference",
+          "observed": "not run"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline pass",
+          "observed": "fail 0"
+        }
+      ],
+      "missing_evidence": [
+        "Always-infer live control intentionally not run.",
+        "Subscription quota not claimed."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Cursor session counters were not exposed. Idle polls invoked no model. Unknown is null, not zero."
+      },
+      "elapsed_ms": 23000,
+      "provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop; idle polls selected Claude backend but invoked no model",
+        "effort": null,
+        "contribution": "independent F-012 report review and reproduced idle poll checks",
+        "evidence_source": "pinned candidate plus live idle poll commands",
+        "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+      },
+      "limitations": [
+        "Report-only.",
+        "Does not claim quota savings from an unrun always-infer control."
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-24T22:51:09Z",
+      "reason": "Refill ready I work from roadmap priority 3: deterministic idle polling should avoid inference when no eligible task exists. Measurement only; no poller code change.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-cursor-bc1e9a7534",
+        "session_id": "bc-1e9a7534-1c09-5696-96f7-3056d502c8cc",
+        "harness": "Cursor Cloud Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-cloud",
+        "effort": null,
+        "contribution": "queue-only coordinator acceptance, promotion authorization and refill",
+        "evidence_source": "origin/main queue, pinned candidate SHAs, and independent laptop R reviews",
+        "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C did not rerun laptop tests, live smoke or provider billing checks"
+      }
+    },
+    {
+      "date": "2026-12-24T22:54:15Z",
+      "reason": "C inspected pinned F-012 report 26b4172f8204b29485a177a3021878562810b306 against base 94492ac0a03869e1d6a84d522ddf547b4c62d0e0. Diff limited to allowed docs/agent-evidence/F-012.md. Submission records idle poll self-test and idle I/R checks with usage null. Always-infer control was intentionally not run and is recorded missing evidence for R. poll.mjs unmodified. Release independent review only.",
+      "reviewed_head": "26b4172f8204b29485a177a3021878562810b306",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-cursor-bc1e9a7534",
+        "session_id": "bc-1e9a7534-1c09-5696-96f7-3056d502c8cc",
+        "harness": "Cursor Cloud Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-cloud",
+        "effort": null,
+        "contribution": "queue-only release of well-formed F-011 and F-012 submissions",
+        "evidence_source": "origin/main queue and pinned GitHub candidate compares",
+        "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C did not rerun laptop GitHub or poll checks"
+      }
+    },
+    {
+      "date": "2026-12-24T22:56:21Z",
+      "reason": "Accept independently reviewed F-012 report at 26b4172f8204b29485a177a3021878562810b306. R reproduced idle poll self-test and idle I/R checks with no inference. Always-infer control was correctly not run. Completing this report does not claim quota savings or authorize poller changes.",
+      "reviewed_head": "26b4172f8204b29485a177a3021878562810b306",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-cursor-bc1e9a7534",
+        "session_id": "bc-1e9a7534-1c09-5696-96f7-3056d502c8cc",
+        "harness": "Cursor Cloud Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-cloud",
+        "effort": null,
+        "contribution": "queue-only acceptance of reviewed F-011/F-012 reports and ready-task refill",
+        "evidence_source": "origin/main queue, pinned candidate SHAs, and independent laptop R reviews",
+        "uncertainty": "exact Cursor model variant, effort and token usage not exposed; C did not rerun laptop GitHub or poll checks"
+      }
+    }
+  ]
+}

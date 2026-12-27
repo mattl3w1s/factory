@@ -1,0 +1,400 @@
+{
+  "id": "F-180",
+  "title": "Fail closed with sanitized queue-summary CLI input errors",
+  "kind": "code",
+  "priority": 3,
+  "depends_on": [
+    "F-178"
+  ],
+  "allowed_paths": [
+    "docs/tools/queue-summary.mjs"
+  ],
+  "acceptance": [
+    "Current main calls parseArgs/statSync/readFileSync/JSON.parse outside its fixed-error catch, so malformed JSON or missing/unreadable path can emit raw stack/file paths/input snippets; malformed task record collections may throw or silently iterate strings. Make CLI input failures bounded fixed categories (no raw error/code, arg, path, content or stack) and nonzero exit without partial summary. Reject malformed queue top-level/tasks and non-array non-null attempts/reviews/history and invalid promotion record shapes rather than treating malformed records as zero/iterable strings; preserve actual legacy valid missing/null collections and all valid pinned queue output/flags byte-identically. No change to usage, delivery or route semantics, no queue edits.",
+    "Independent child-process positive/negative fixture tests for malformed JSON containing marker, missing/unreadable file, invalid args, malformed collection/top-level and valid queue all flags; no marker/path/stack output, nonzero and bounded errors; compare valid pinned before/after, full preserved node --test and existing self-tests with real pinned tools. No protected/native/paid changes."
+  ],
+  "status": "complete",
+  "claim": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "submitted_at": "2026-12-27T09:33:58.041Z",
+      "worker_id": "I-cloud-f180-1798363847937",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-cloud-f180-1798363847937",
+        "claimed_at": "2026-12-27T09:30:50.615Z",
+        "heartbeat_at": "2026-12-27T09:33:58.041Z",
+        "base_sha": "0f8451a4d697f84190cd5ac4b41fc638c162c544"
+      },
+      "candidate": {
+        "branch": "cloud/f-180-summary-errors-1798363987094",
+        "base_sha": "0f8451a4d697f84190cd5ac4b41fc638c162c544",
+        "head_sha": "b3c05946d98b117edbc2f93a497d56fa99681a1e",
+        "changed_paths": [
+          "docs/tools/queue-summary.mjs"
+        ]
+      },
+      "summary": "Catch parseArgs, stat/read and JSON errors; fixed sanitized categories without arbitrary raw errors, stack, paths or input. Reject malformed top-level/tasks/collection/promotion containers, preserve missing/null legacy values and original accounting within records. Existing valid CLI outputs unchanged; enhanced child-process self-test covers invalid arguments/files/JSON/shape and valid all flags.",
+      "commands": [
+        {
+          "command": "TLS clone and exact detached base/candidate; git rev-parse HEAD, parent, tree and blob; git diff --name-status/check; git status",
+          "expected": "Exact pinned sole ordinary script and clean published tree",
+          "observed": "Published b3c05946d98b117edbc2f93a497d56fa99681a1e, parent 0f8451a4d697f84190cd5ac4b41fc638c162c544, tested tree 520fb37ddc779b18175866398067b26ab85a02d2, sole docs/tools/queue-summary.mjs blob 4f10b492e5c8bc3bf6ae29888dda55063ca0e52a; diff check clean and actual fetched candidate clean."
+        },
+        {
+          "command": "sha256sum cached archives; versions; node --test on exact clean base and fetched remote candidate; queue-summary --self-test each",
+          "expected": "Real pinned baseline and existing tests preserved",
+          "observed": "Node 24.11.0 (archive 46da9a098973ab7ba4fca76945581ecb2eaf468de347173897044382f10e0a0a), age/age-keygen 1.4.0 (archive 63d2f666efd5456eff86c956449ecb322f2b6eb6c5a5af4714ebb318650867cd); base and exact candidate each 26 pass, 0 fail/skipped/cancelled. Existing eight self-test groups passed both; candidate added 36 child-process CLI cases, all passed."
+        },
+        {
+          "command": "Compare original and candidate CLI bytes on identical clean pinned queue for all 16 flag combinations with window and 4 valid non-window combinations; separate malformed JSON leak and actual chmod-unreadable process fixture",
+          "expected": "Valid outputs unchanged byte-for-byte, prior error leak prevented and bounded no stdout",
+          "observed": "20/20 actual pinned queue CLI combinations byte-identical with exit 0 and empty stderr; original malformed JSON exposed path/content, candidate exit 1 only queue_invalid_json and no stdout; permission-unreadable actual file verified inaccessible to caller, candidate exit 1 only queue_unreadable, no stdout. Same tested blob as fetched candidate."
+        }
+      ],
+      "missing_evidence": [
+        "No actual native provider, owner laptop, Docker execution or quota measurement. Shape guard is CLI-only; library computation semantics remain unchanged."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Cloud counters unavailable; deterministic checks made no actual native provider or Docker calls."
+      },
+      "elapsed_ms": 187426,
+      "retries": 0,
+      "interventions": 0,
+      "provenance": {
+        "role": "I",
+        "worker_id": "I-cloud-f180-1798363847937",
+        "session_id": "i180_summary_errors",
+        "harness": "ChatGPT",
+        "harness_version": null,
+        "provider": "OpenAI",
+        "model": "GPT-6.2",
+        "model_version": null,
+        "routing": "connected GitHub and TLS-verified Linux cloud checkout",
+        "effort": null,
+        "contribution": "Bounded CLI fixed error categories and fail-closed container shape validation; preserve legacy null/missing and recorded usage semantics",
+        "evidence_source": "Claim 8c3ac173e6f1769667f16f72c9244e71f69bbce4; exact base 0f8451a4d697f84190cd5ac4b41fc638c162c544 published b3c05946d98b117edbc2f93a497d56fa99681a1e, tree 520fb37ddc779b18175866398067b26ab85a02d2, sole blob 4f10b492e5c8bc3bf6ae29888dda55063ca0e52a; real pinned tests and actual child process fixtures; fresh queue abbcf01693acd18ef3ca89a5be0d90a57ca5892a",
+        "uncertainty": "Cloud token/cost/remaining quota counters unavailable; no actual Docker/native/provider calls."
+      },
+      "limitations": [
+        "No new policy/oracle or queue schema changes. Non-null individual record values still use existing unknown/flagged accounting; malformed outer containers fail closed."
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "reviewed_at": "2026-12-27T10:06:00Z",
+      "worker_id": "R-laptop-d1a93f6a",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "claimed_at": "2026-12-27T10:05:00Z",
+        "heartbeat_at": "2026-12-27T10:06:00Z",
+        "base_sha": "dfb88f487e9e05c33035ccc2f3531d48ad55de50"
+      },
+      "verdict": "approve",
+      "candidate": {
+        "branch": "cloud/f-180-summary-errors-1798363987094",
+        "base_sha": "0f8451a4d697f84190cd5ac4b41fc638c162c544",
+        "head_sha": "b3c05946d98b117edbc2f93a497d56fa99681a1e",
+        "changed_paths": [
+          "docs/tools/queue-summary.mjs"
+        ]
+      },
+      "summary": "Independent laptop R approves cloud candidate b3c05946. Sole change docs/tools/queue-summary.mjs vs attempt base 0f8451a. Bounded CLI error categories, fail-closed queue shape validation, cliInputSelfTest added. node --test 26/26 and queue-summary --self-test (incl CLI input sanitization) on candidate file checked out from remote tip. Not laptop claude/f-180-summary-cli-guard-8ed0. Not promoted.",
+      "findings": [],
+      "commands": [
+        {
+          "command": "git diff --name-only 0f8451a4d697f84190cd5ac4b41fc638c162c544..b3c05946d98b117edbc2f93a497d56fa99681a1e",
+          "expected": "queue-summary.mjs only",
+          "observed": "docs/tools/queue-summary.mjs"
+        },
+        {
+          "command": "node --test with candidate queue-summary.mjs",
+          "expected": "26/26",
+          "observed": "26 pass 0 fail"
+        },
+        {
+          "command": "node docs/tools/queue-summary.mjs --self-test",
+          "expected": "all suites incl CLI input",
+          "observed": "nine self-test lines passed incl CLI input sanitization"
+        }
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "No inference. Null not zero."
+      },
+      "elapsed_ms": null,
+      "provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "model": null,
+        "provider": "Cursor",
+        "routing": "cursor-native-laptop",
+        "contribution": "F-180 independent review cloud queue-summary CLI errors",
+        "evidence_source": "candidate b3c05946d98b117edbc2f93a497d56fa99681a1e from origin cloud/f-180-summary-errors-1798363987094; not laptop d3be2c68; git diff 0f8451a4d697f84190cd5ac4b41fc638c162c544..b3c05946d98b117edbc2f93a497d56fa99681a1e sole path; node --test 26/26; queue-summary --self-test incl CLI input",
+        "uncertainty": "Did not rerun cloud 20/20 byte-identical CLI matrix; usage null"
+      },
+      "limitations": [
+        "Not promoted.",
+        "Did not duplicate cloud 36-case child-process matrix or 20/20 byte-identical CLI combo rerun."
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27T09:30:02.960Z",
+      "reason": "C scopes concrete observed operator/observability gap; ordinary only.",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub coordinator",
+        "effort": null,
+        "contribution": "Reconcile F-178/F-179 integrations and stage limited diagnostics and evidence gaps",
+        "evidence_source": "Pinned main 60ee627667edcb88fd1cc6a0be8d96a96d31b887; exact F-178 4903fecdc14b336b8792d77f11997c15712510a5 and F-179 0e2ecddac975950d22d94983330da3d4b2b2d5c6 ancestor and reviewed blobs match; inspected queue-summary main raw JSON/stat error outside catch and legacy history prefix coverage 142/172 complete tasks, F-177 promoted CLI and runtime guide; queue 4a83ab92928628665dd0df4ea351a6a09e76b20e",
+        "uncertainty": "C inspected code/metadata, not executed tests; actual usage unknown; protected remediation approval absent."
+      }
+    },
+    {
+      "date": "2026-12-27T09:30:50.615Z",
+      "reason": "Claim F-180 ordinary bounded CLI input validation only.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-cloud-f180-1798363847937",
+        "session_id": "i180_summary_errors",
+        "harness": "ChatGPT",
+        "harness_version": null,
+        "provider": "OpenAI",
+        "model": "GPT-6.2",
+        "model_version": null,
+        "routing": "connected GitHub and cloud Linux checkout",
+        "effort": null,
+        "contribution": "Claim F-180 sanitized queue-summary CLI input errors",
+        "evidence_source": "Fresh main 0f8451a4d697f84190cd5ac4b41fc638c162c544, queue 86d8e3dde0c766fe7f0fc4eddfb9afc9a492ffbf",
+        "uncertainty": "Cloud usage and executable checks pending"
+      }
+    },
+    {
+      "date": "2026-12-27T09:33:58.041Z",
+      "reason": "Submit exact F-180 sanitized input guard candidate for independent review; no promotion.",
+      "reviewed_head": "b3c05946d98b117edbc2f93a497d56fa99681a1e",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-cloud-f180-1798363847937",
+        "session_id": "i180_summary_errors",
+        "harness": "ChatGPT",
+        "harness_version": null,
+        "provider": "OpenAI",
+        "model": "GPT-6.2",
+        "model_version": null,
+        "routing": "connected GitHub and TLS-verified Linux cloud checkout",
+        "effort": null,
+        "contribution": "Bounded CLI fixed error categories and fail-closed container shape validation; preserve legacy null/missing and recorded usage semantics",
+        "evidence_source": "Claim 8c3ac173e6f1769667f16f72c9244e71f69bbce4; exact base 0f8451a4d697f84190cd5ac4b41fc638c162c544 published b3c05946d98b117edbc2f93a497d56fa99681a1e, tree 520fb37ddc779b18175866398067b26ab85a02d2, sole blob 4f10b492e5c8bc3bf6ae29888dda55063ca0e52a; real pinned tests and actual child process fixtures; fresh queue abbcf01693acd18ef3ca89a5be0d90a57ca5892a",
+        "uncertainty": "Cloud token/cost/remaining quota counters unavailable; no actual Docker/native/provider calls."
+      }
+    },
+    {
+      "date": "2026-12-27T10:00:59Z",
+      "reason": "Release F-180 to review_ready for cloud-submitted candidate b3c05946d98b117edbc2f93a497d56fa99681a1e. Sole path docs/tools/queue-summary.mjs; bounded CLI errors and shape validation per attempt; not laptop duplicate branch. Independent R required.",
+      "reviewed_head": "b3c05946d98b117edbc2f93a497d56fa99681a1e",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-cursor-bc1e9a7534",
+        "session_id": "bc-1e9a7534-1c09-5696-96f7-3056d502c8cc",
+        "harness": "Cursor Cloud Agent",
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": "composer-2.5",
+        "routing": "cursor-cloud",
+        "contribution": "Release F-180 cloud submission; authorize F-181 after cloud R review",
+        "evidence_source": "submit 7519755/b3c05946 cloud branch only; F-181 review 787d3de R-cloud-f181 approve 6f78fdb; cloud node --test 26/26; queue-summary CLI self-test; did not use laptop d3be2c6 F-180 branch",
+        "uncertainty": "Did not rerun cloud 20/20 byte-identical CLI matrix or R Python link asserts."
+      }
+    },
+    {
+      "date": "2026-12-27T10:05:00Z",
+      "reason": "Claim F-180 review of cloud candidate b3c05946d98b117edbc2f93a497d56fa99681a1e. Not laptop d3be2c68 branch.",
+      "reviewed_head": "b3c05946d98b117edbc2f93a497d56fa99681a1e",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "model": null,
+        "provider": "Cursor",
+        "routing": "cursor-native-laptop",
+        "contribution": "F-180 independent cloud candidate review claim",
+        "evidence_source": "origin/main 9ed499d6d22d1860cd05c360ef8d8f51a59447dd; candidate b3c05946d98b117edbc2f93a497d56fa99681a1e cloud branch only",
+        "uncertainty": "usage null"
+      }
+    },
+    {
+      "date": "2026-12-27T10:06:00Z",
+      "reason": "Review approve cloud F-180 b3c05946d98b117edbc2f93a497d56fa99681a1e.",
+      "reviewed_head": "b3c05946d98b117edbc2f93a497d56fa99681a1e",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "model": null,
+        "provider": "Cursor",
+        "routing": "cursor-native-laptop",
+        "contribution": "F-180 independent review cloud queue-summary CLI errors",
+        "evidence_source": "candidate b3c05946d98b117edbc2f93a497d56fa99681a1e from origin cloud/f-180-summary-errors-1798363987094; not laptop d3be2c68; git diff 0f8451a4d697f84190cd5ac4b41fc638c162c544..b3c05946d98b117edbc2f93a497d56fa99681a1e sole path; node --test 26/26; queue-summary --self-test incl CLI input",
+        "uncertainty": "Did not rerun cloud 20/20 byte-identical CLI matrix; usage null"
+      }
+    },
+    {
+      "date": "2026-12-27T10:04:17Z",
+      "reason": "Authorize promotion_ready for independently approved F-180 cloud candidate b3c05946d98b117edbc2f93a497d56fa99681a1e after laptop R review at f12aebeef5e40aab99ce2e702224b33562a4bc11. Sole queue-summary.mjs; not laptop duplicate branch. R integrates; C does not promote.",
+      "reviewed_head": "b3c05946d98b117edbc2f93a497d56fa99681a1e",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-cursor-bc1e9a7534",
+        "session_id": "bc-1e9a7534-1c09-5696-96f7-3056d502c8cc",
+        "harness": "Cursor Cloud Agent",
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": "composer-2.5",
+        "routing": "cursor-cloud",
+        "contribution": "Complete F-181 integration; authorize F-180 promotion after laptop R review",
+        "evidence_source": "main f12aebe; F-181 integration 394dcb0 blob match 6f78fdb; F-180 R-laptop approve b3c05946 cloud branch; 1388a00 prior F-181 promotion_ready published",
+        "uncertainty": "Did not rerun laptop/cloud byte matrices."
+      }
+    },
+    {
+      "date": "2026-12-27T10:08:00Z",
+      "reason": "Claim F-180 promotion of cloud b3c05946d98b117edbc2f93a497d56fa99681a1e.",
+      "reviewed_head": "b3c05946d98b117edbc2f93a497d56fa99681a1e",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "model": null,
+        "provider": "Cursor",
+        "routing": "cursor-native-laptop",
+        "contribution": "F-180 cloud candidate promotion claim",
+        "evidence_source": "origin/main f25c9d223305236e134a693b4a092fd7e507391f; head b3c05946d98b117edbc2f93a497d56fa99681a1e cloud branch",
+        "uncertainty": "usage null"
+      }
+    },
+    {
+      "date": "2026-12-27T10:09:00Z",
+      "reason": "Promote F-180 cloud b3c05946d98b117edbc2f93a497d56fa99681a1e as 2f7cbf42611eb551b63b8c5670b9ad39c362c277.",
+      "reviewed_head": "b3c05946d98b117edbc2f93a497d56fa99681a1e",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent promotion on owner laptop",
+        "model": null,
+        "provider": "Cursor",
+        "routing": "cursor-native-laptop",
+        "contribution": "F-180 cloud queue-summary CLI errors integration",
+        "evidence_source": "integration 2f7cbf42611eb551b63b8c5670b9ad39c362c277 blob from b3c05946d98b117edbc2f93a497d56fa99681a1e",
+        "uncertainty": "usage null"
+      }
+    },
+    {
+      "date": "2026-12-27T10:06:15Z",
+      "reason": "C confirmed R integration commit 2f7cbf42611eb551b63b8c5670b9ad39c362c277 matches independently reviewed cloud candidate b3c05946d98b117edbc2f93a497d56fa99681a1e on sole path docs/tools/queue-summary.mjs; promotion record 1ffd4366cde5dc98e100ab98bc65d8f65972ad38. Complete.",
+      "reviewed_head": "b3c05946d98b117edbc2f93a497d56fa99681a1e",
+      "integrated_sha": "2f7cbf42611eb551b63b8c5670b9ad39c362c277",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-cursor-bc1e9a7534",
+        "session_id": "bc-1e9a7534-1c09-5696-96f7-3056d502c8cc",
+        "harness": "Cursor Cloud Agent",
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": "composer-2.5",
+        "routing": "cursor-cloud",
+        "contribution": "Complete F-180 integration after R promotion record",
+        "evidence_source": "main 1ffd4366cde5dc98e100ab98bc65d8f65972ad38; integration 2f7cbf42611eb551b63b8c5670b9ad39c362c277 sole path docs/tools/queue-summary.mjs blob SHA-256 9b1ce50dee5527ab454c734bbdfc921b0c5a2176b09d3a3a967147d6d79fceb4 matches reviewed cloud candidate b3c05946d98b117edbc2f93a497d56fa99681a1e; node --test 26/26 on HEAD",
+        "uncertainty": "Did not rerun cloud 20/20 byte-identical CLI matrix."
+      }
+    }
+  ],
+  "promotion": {
+    "promoted_at": "2026-12-27T10:09:00Z",
+    "worker_id": "R-laptop-d1a93f6a",
+    "role": "R",
+    "claim": {
+      "role": "R",
+      "worker_id": "R-laptop-d1a93f6a",
+      "claimed_at": "2026-12-27T10:08:00Z",
+      "heartbeat_at": "2026-12-27T10:09:00Z",
+      "base_sha": "f25c9d223305236e134a693b4a092fd7e507391f"
+    },
+    "reviewed_head": "b3c05946d98b117edbc2f93a497d56fa99681a1e",
+    "reviewed_base": "0f8451a4d697f84190cd5ac4b41fc638c162c544",
+    "integration_base": "e668d4933c14f60d39651c0ac1b0ad4b0a89d54c",
+    "integrated_sha": "2f7cbf42611eb551b63b8c5670b9ad39c362c277",
+    "paths": [
+      "docs/tools/queue-summary.mjs"
+    ],
+    "commands": [
+      {
+        "command": "apply queue-summary.mjs from b3c05946",
+        "expected": "single path blob match",
+        "observed": "2f7cbf42611eb551b63b8c5670b9ad39c362c277"
+      },
+      {
+        "command": "node --test",
+        "expected": "26/26",
+        "observed": "26 pass"
+      },
+      {
+        "command": "queue-summary.mjs --self-test",
+        "expected": "all suites",
+        "observed": "passed incl CLI input"
+      }
+    ],
+    "usage": {
+      "input_tokens": null,
+      "output_tokens": null,
+      "cache_read_tokens": null,
+      "cache_write_tokens": null,
+      "reported_cost": null,
+      "subscription_coverage": null,
+      "explanation": "No inference. Null not zero."
+    },
+    "elapsed_ms": null,
+    "provenance": {
+      "role": "R",
+      "worker_id": "R-laptop-d1a93f6a",
+      "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+      "harness": "Cursor Agent promotion on owner laptop",
+      "model": null,
+      "provider": "Cursor",
+      "routing": "cursor-native-laptop",
+      "contribution": "F-180 cloud queue-summary CLI errors integration",
+      "evidence_source": "integration 2f7cbf42611eb551b63b8c5670b9ad39c362c277 blob from b3c05946d98b117edbc2f93a497d56fa99681a1e",
+      "uncertainty": "usage null"
+    },
+    "limitations": [
+      "C confirms before complete. Not laptop d3be2c68 branch."
+    ]
+  }
+}

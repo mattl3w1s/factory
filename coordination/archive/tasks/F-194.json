@@ -1,0 +1,395 @@
+{
+  "id": "F-194",
+  "title": "Add opt-in completed report independent review evidence audit",
+  "kind": "code",
+  "priority": 6,
+  "depends_on": [
+    "F-168",
+    "F-192",
+    "F-186"
+  ],
+  "allowed_paths": [
+    "docs/tools/queue-audit.mjs",
+    "docs/queue-audit.md"
+  ],
+  "acceptance": [
+    "Add opt-in report completion audit to read-only queue-audit (programmatic option + CLI flag), only complete kind report, no promotion or candidate scope policy changes. Diagnose fixed sanitized missing/nonapproving latest review verdict, absent/invalid implementer/reviewer worker IDs, absent/malformed latest attempt candidate head SHA or mismatched latest R review SHA (only compare valid pins); avoid duplicate diagnostics for existing errors or explicitly document overlap. A completed report should have no promotion object; metadata gap not execution proof. Default outputs untouched, no new approvals/authority/action or raw labels; combine with existing owner-laptop route/as-of flags. Document actual fixed codes and scope.",
+    "Independent actual baseline/candidate node --test, all prior audit self-tests and fresh positive/negative fixtures (latest rejected review despite older approve, absent/invalid workers or head, promotion metadata on report, report/noncomplete exclusions, default unchanged). Pinned current actual report comparator (63 complete report metadata records at pre-work pin all approved, worker IDs present and matching heads; actual full validation may expose other anomalies, don't fabricate). No protected, native or paid change."
+  ],
+  "status": "complete",
+  "claim": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "submitted_at": "2026-12-27T17:55:57.032Z",
+      "worker_id": "I-laptop-01",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "claimed_at": "2026-12-27T17:54:45.002Z",
+        "heartbeat_at": "2026-12-27T17:55:57.032Z",
+        "base_sha": "ce91750b519f5bfc10b47e47eb57aa37994894a9"
+      },
+      "candidate": {
+        "branch": "claude/f-194-report-review-audit-laptop01",
+        "base_sha": "ce91750b519f5bfc10b47e47eb57aa37994894a9",
+        "head_sha": "57570769aae6b5fdaa1ac1fdf6287b87f0cfa28b",
+        "changed_paths": [
+          "docs/queue-audit.md",
+          "docs/tools/queue-audit.mjs"
+        ]
+      },
+      "summary": "Adds opt-in reportCompletionAudit / --report-completion-audit for complete kind report tasks: fixed codes report_completion_{missing_approval, invalid_implementer_id, invalid_reviewer_id, invalid_attempt_head, review_head_mismatch, unexpected_promotion}. Codes are self-contained; overlap with default diagnostics is documented. Default output unchanged. On the pinned base queue: 63 complete reports, 0 with gaps.",
+      "commands": [
+        {
+          "command": "node --test (detached base worktree, then candidate worktree); node --version v24.11.0",
+          "expected": "preserved baseline",
+          "observed": "26 pass, 0 fail on each (candidate tree before commit, identical content)"
+        },
+        {
+          "command": "node docs/tools/queue-audit.mjs --self-test on base and candidate",
+          "expected": "prior checks preserved, new fixtures pass",
+          "observed": "base 23+63+18+6 pass; candidate 23+63+18+6+21 pass"
+        },
+        {
+          "command": "base vs candidate CLI output on pinned base queue (sha256 27379b04c7c9b152c1d9f8cdc4bb1dcfe8c5ce955916e6c33a8fa39dd8837feb): default, --as-of, owner-laptop route, both",
+          "expected": "byte identical",
+          "observed": "identical in all four modes"
+        },
+        {
+          "command": "candidate --report-completion-audit on pinned base queue, alone and combined with --as-of and route flags; base script given the new flag",
+          "expected": "63 reports, no fabricated gaps; flags combine; base rejects new flag",
+          "observed": "63 complete reports, 0 gaps, 0 errors; both audit blocks present when combined; base exit 1 invalid_arguments"
+        },
+        {
+          "command": "git diff --name-status / --check base..head; git status",
+          "expected": "two allowed paths, clean",
+          "observed": "only the two allowed paths; no whitespace errors; clean"
+        }
+      ],
+      "missing_evidence": [
+        "Independent R review, reproduction and fresh integration",
+        "Usage and quota counters"
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Counters not exposed to the worker session; unknown, not zero."
+      },
+      "elapsed_ms": 72030,
+      "retries": 0,
+      "intervention_count": 1,
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "harness": "Claude Code (Claude Agent SDK) 2.1.358",
+        "model": "claude-sonnet-5-6",
+        "provider": "Anthropic",
+        "routing": "native Claude Code session on macOS; subscription routing and billing not verified by this session",
+        "effort": null,
+        "contribution": "implementation, fixtures, docs, baseline/candidate checks",
+        "evidence_source": "base ce91750b519f5bfc10b47e47eb57aa37994894a9, remote candidate 57570769aae6b5fdaa1ac1fdf6287b87f0cfa28b",
+        "uncertainty": "Model ID as reported by the session; usage unobserved. Intervention was one status request with no change of direction. elapsed_ms is claim to submission."
+      },
+      "limitations": [
+        "Audit metadata is not proof that review or execution happened.",
+        "Only latest attempt and latest review are read.",
+        "Any non-null promotion value on a complete report is flagged.",
+        "Opt-in codes can double-count gaps already reported by default diagnostics."
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "reviewed_at": "2026-12-27T18:37:33.199Z",
+      "worker_id": "R-cloud-chatgpt-1227-1235-f194",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-cloud-chatgpt-1227-1235-f194",
+        "claimed_at": "2026-12-27T18:35:14.367Z",
+        "heartbeat_at": "2026-12-27T18:37:33.199Z",
+        "base_sha": "155a4f57378e7c05037a6181a8c24bf34a528358"
+      },
+      "verdict": "approve",
+      "candidate": {
+        "branch": "claude/f-194-report-review-audit-laptop01",
+        "base_sha": "ce91750b519f5bfc10b47e47eb57aa37994894a9",
+        "head_sha": "57570769aae6b5fdaa1ac1fdf6287b87f0cfa28b",
+        "changed_paths": [
+          "docs/queue-audit.md",
+          "docs/tools/queue-audit.mjs"
+        ]
+      },
+      "summary": "Exact remote candidate changes two allowed docs paths only. Fresh independent base/candidate test suites 26/26 each; prior audit cases 110 preserved, 21 added; 96 independent programmatic fixture-mode combinations and actual pinned queue CLI 4-mode byte comparison pass. Opt-in reports 63 complete, zero new gaps, default errors zero. No oracle, runtime or protected changes.",
+      "findings": [
+        {
+          "severity": "info",
+          "blocking": false,
+          "detail": "Valid latest reviewing worker and mismatched valid R heads are audited only as recorded metadata. Invalid/missing review head, wrong role and shared I/R remain default diagnostics. Report gap count intentionally excludes default-only diagnostics."
+        }
+      ],
+      "commands": [
+        {
+          "command": "GitHub REST compare and recursive trees; git hash-object on materialized tree files",
+          "expected": "exact base and candidate, only two permitted paths",
+          "observed": "remote parent matches base, 85/85 exact Git blob SHA matches per tree; candidate changes docs/queue-audit.md and docs/tools/queue-audit.mjs only; no oracle changes. Direct Git clone failed certificate validation; connector materialization used without disabling TLS."
+        },
+        {
+          "command": "Node v24.11.0 age v1.4.0 node --test in independently materialized base and candidate trees",
+          "expected": "preserve original oracle",
+          "observed": "26 tests passed, 0 failed/skipped each"
+        },
+        {
+          "command": "node docs/tools/queue-audit.mjs --self-test on base and candidate",
+          "expected": "110 previous cases and new fixtures",
+          "observed": "base 23+63+18+6; candidate adds 21; all passed"
+        },
+        {
+          "command": "Independent programmatic F194 fixture matrix 24 records x 4 option combinations",
+          "expected": "valid/malformed latest approval, worker IDs and head, promotion values, exclusions, default compatibility and sanitization",
+          "observed": "96 combinations passed; separate 4 actual queue programmatic comparisons passed"
+        },
+        {
+          "command": "CLI base vs candidate on exact pinned queue SHA256 27379b04c7c9b152c1d9f8cdc4bb1dcfe8c5ce955916e6c33a8fa39dd8837feb",
+          "expected": "default byte equality with four option combinations; opt-in combines; no fabricated gaps",
+          "observed": "all 4 default byte comparisons, 4 opt-in comparisons and base rejection of new flag passed; 63 complete reports, 0 gaps, 0 errors"
+        }
+      ],
+      "missing_checks": [
+        "Fresh integration checks after C promotion authorization pending; native provider, Docker and owner-laptop verification not in task scope."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "No actual worker consumption counters exposed; unknown, not zero. All executable checks deterministic and local."
+      },
+      "elapsed_ms": 138832,
+      "retries": 0,
+      "interventions": 0,
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-cloud-chatgpt-1227-1235-f194",
+        "harness": "ChatGPT cloud subagent",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "cloud connected GitHub and executable local materialized tree",
+        "contribution": "Independent exact F194 review",
+        "evidence_source": "remote base ce91750b519f5bfc10b47e47eb57aa37994894a9 / candidate 57570769aae6b5fdaa1ac1fdf6287b87f0cfa28b; actual Node v24.11.0 cloud checks on all 85 remote-blob-verified files per tree",
+        "uncertainty": "No owner-laptop or Docker evidence; counters and actual subscription allowance unknown."
+      },
+      "limitations": [
+        "Connector materialized exact remote blob bytes and modes, not a Git checkout; direct Git network TLS failure. No inference/provider calls for deterministic checks. No promotion before C authorization."
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27T17:51:18.040Z",
+      "reason": "Complete report acceptance is a material evidence gap in default audit. Preserve legacy behavior and add optional exact metadata diagnostic for reports such as paired-pilot contract.",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub coordinator",
+        "effort": null,
+        "contribution": "Confirm exact F-192 integration and replenish two concrete evidence tasks",
+        "evidence_source": "Current main 6bdf54bc2a3a01d56a029e2ff557b48e18f7caf0; ancestor 94a193ab838f114f9ce2ab304aa95be9b9584c1e tested tree 33b2b70fb4bd74ba305da7fb7300d8063183ea76 and two reviewed blobs 675583eabcd285ee8c66a835bf4e5d672f386c71/ba007e96847ae877089e3242ce8c66697ed9445d; R 26/26,110 audit and 45 independent cases. Owner recently reported local Factory running and age-keygen troubleshooting worked, but no independently reviewed current frozen Docker baseline receipt is on main; existing F176 measured failure. Current complete report audit only checks limited review metadata, no exact approval check/required worker IDs for reports.",
+        "uncertainty": "C confirmed remote ancestry/scope and R reported fresh checks, not executed tests. Owner local fix is an unverified report, actual image and usage unknown; no protected approval inferred."
+      }
+    },
+    {
+      "date": "2026-12-27T18:34:43.636Z",
+      "reason": "Release exact two-path ordinary candidate to independent R; review latest approval metadata cases and valid pins, defaults, overlap diagnostics; reproduce baseline and task checks.",
+      "reviewed_head": "57570769aae6b5fdaa1ac1fdf6287b87f0cfa28b",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub coordinator",
+        "effort": null,
+        "contribution": "Reconcile submission",
+        "evidence_source": "GitHub compare ce91750b519f5bfc10b47e47eb57aa37994894a9..57570769aae6b5fdaa1ac1fdf6287b87f0cfa28b; I reports 26/26 and 131 audit checks, default comparators",
+        "uncertainty": "C inspected remote diff, no test execution; independent review pending."
+      }
+    },
+    {
+      "date": "2026-12-27T18:35:14.367Z",
+      "reason": "Fresh independent cloud R claims exact F194 candidate for scoped review; no promotion authorized.",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-cloud-chatgpt-1227-1235-f194",
+        "harness": "ChatGPT cloud subagent",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub and cloud execution",
+        "contribution": "Claim exact pinned review",
+        "evidence_source": "155a4f57378e7c05037a6181a8c24bf34a528358",
+        "uncertainty": "Cloud usage counters unavailable"
+      }
+    },
+    {
+      "date": "2026-12-27T18:37:33.199Z",
+      "reason": "R independently approves exact candidate after scope inspection and executable baseline/fixture checks; integration pending C authorization.",
+      "reviewed_head": "57570769aae6b5fdaa1ac1fdf6287b87f0cfa28b",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-cloud-chatgpt-1227-1235-f194",
+        "harness": "ChatGPT cloud subagent",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "cloud connected GitHub and executable local materialized tree",
+        "contribution": "Independent exact F194 review",
+        "evidence_source": "remote base ce91750b519f5bfc10b47e47eb57aa37994894a9 / candidate 57570769aae6b5fdaa1ac1fdf6287b87f0cfa28b; actual Node v24.11.0 cloud checks on all 85 remote-blob-verified files per tree",
+        "uncertainty": "No owner-laptop or Docker evidence; counters and actual subscription allowance unknown."
+      }
+    },
+    {
+      "date": "2026-12-27T18:39:29.483Z",
+      "reason": "Authorize exact ordinary F-194 candidate after independent cloud R approval and actual baseline/candidate 26/26, 131 audit cases, 96 independent fixture-mode combinations, pinned actual queue comparators. R alone must freshly verify integration and non-force lease, no protected changes.",
+      "reviewed_head": "57570769aae6b5fdaa1ac1fdf6287b87f0cfa28b",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub coordinator",
+        "effort": null,
+        "contribution": "Authorize ordinary promotion",
+        "evidence_source": "R review ae9010599e0fd8ed5f147fd071f7b5e2f250c201, exact compare ce91750..57570769, two allowed blobs",
+        "uncertainty": "C inspected remote evidence; no C execution; R used connector exact tree, not Git checkout due TLS validation, actual quota unknown."
+      }
+    },
+    {
+      "date": "2026-12-27T18:39:48.194Z",
+      "reason": "R claims C-authorized F194 ordinary promotion; exact current main integration checks before any non-force ref update.",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-cloud-chatgpt-1227-1235-f194",
+        "harness": "ChatGPT cloud subagent",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub and cloud execution",
+        "contribution": "Claim exact pinned promotion",
+        "evidence_source": "f94da13f4b6cd27cbf903cd94108acce6114a184",
+        "uncertainty": "Cloud usage counters unavailable"
+      }
+    },
+    {
+      "date": "2026-12-27T18:42:07.564Z",
+      "reason": "R promoted exact independently reviewed ordinary F194 on fresh verified integration parent after C authorization. Confirmed main and preserved exact reviewed blobs; C terminal confirmation pending.",
+      "reviewed_head": "57570769aae6b5fdaa1ac1fdf6287b87f0cfa28b",
+      "integrated_sha": "58b8d4198f3d2bcf897808eef8a9a494a8f80e4d",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-cloud-chatgpt-1227-1235-f194",
+        "harness": "ChatGPT cloud subagent",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub plus executable exact-blob cloud materialization",
+        "contribution": "Fresh exact integration checks and non-force scoped promotion",
+        "evidence_source": "Parent b64d5f51fc1083b122dd8cfa4f258e9dd5664d61; tested tree bc664b5cae6d4be7ba971d63f555391dec0fdf01; remote integrated 58b8d4198f3d2bcf897808eef8a9a494a8f80e4d; two unchanged reviewed blobs",
+        "uncertainty": "Cloud quota and usage counters unavailable; no new paid, native, or owner laptop verification."
+      }
+    },
+    {
+      "date": "2026-12-27T18:43:08.881Z",
+      "reason": "C confirmed R-only scoped F194 integration on main: ancestor exact tested tree, same two reviewed blobs; fresh 26/26 current parent and integration, 131 audit cases, 96 independent fixtures, actual queue 65 reports zero gaps/errors; one intervening queue-only commit required rerun.",
+      "reviewed_head": "57570769aae6b5fdaa1ac1fdf6287b87f0cfa28b",
+      "integrated_sha": "58b8d4198f3d2bcf897808eef8a9a494a8f80e4d",
+      "terminal_evidence": {
+        "schema": 1,
+        "actor_role": "C",
+        "event": "task_complete",
+        "verification_outcome": "passed",
+        "pins": {
+          "code_integrated_sha": "58b8d4198f3d2bcf897808eef8a9a494a8f80e4d"
+        }
+      },
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub coordinator",
+        "effort": null,
+        "contribution": "Confirm exact integration",
+        "evidence_source": "main 9453f5a35963954c783bf00f6c077b03ba461d35, ancestor 58b8d4198f3d2bcf897808eef8a9a494a8f80e4d, tested tree bc664b5cae6d4be7ba971d63f555391dec0fdf01; exact candidate blobs f2ff38eb7aade74fb6c9c96d90f6cfbe2915d2cb/86e6bf8c981f61fbce7f4a0d9b901c4d44d05f7e",
+        "uncertainty": "C inspected actual remote ancestry/blobs and recorded R checks; no C test execution. R direct clone TLS failure, exact hash-verified connector materialization. Usage unknown."
+      }
+    }
+  ],
+  "promotion": {
+    "promoted_at": "2026-12-27T18:42:07.564Z",
+    "worker_id": "R-cloud-chatgpt-1227-1235-f194",
+    "role": "R",
+    "claim": {
+      "role": "R",
+      "worker_id": "R-cloud-chatgpt-1227-1235-f194",
+      "claimed_at": "2026-12-27T18:39:48.194Z",
+      "heartbeat_at": "2026-12-27T18:42:07.564Z",
+      "base_sha": "f94da13f4b6cd27cbf903cd94108acce6114a184"
+    },
+    "reviewed_head": "57570769aae6b5fdaa1ac1fdf6287b87f0cfa28b",
+    "reviewed_base": "ce91750b519f5bfc10b47e47eb57aa37994894a9",
+    "integration_base": "b64d5f51fc1083b122dd8cfa4f258e9dd5664d61",
+    "integrated_sha": "58b8d4198f3d2bcf897808eef8a9a494a8f80e4d",
+    "paths": [
+      "docs/queue-audit.md",
+      "docs/tools/queue-audit.mjs"
+    ],
+    "commands": [
+      {
+        "command": "Fresh GitHub current main and tree compare; verify 86 exact blob bytes/modes; materialize parent; compute actual Git tree hashes",
+        "expected": "current parent exact, reviewed two path originals unchanged, no conflicting code, only allowed reviewed changes in proposed tree",
+        "observed": "Current parent b64d5f51fc1083b122dd8cfa4f258e9dd5664d61 tree a391a003c380e235436b64a074791187de5ba21d, integration tree bc664b5cae6d4be7ba971d63f555391dec0fdf01; no scoped path interference. Earlier parent was superseded by one queue-only provenance edit; reread and reran exact current parent checks. Owner PR #2 protected image changes already on main; no protected diff in F194."
+      },
+      {
+        "command": "Node v24.11.0 and age v1.4.0 node --test in current parent and integration; original and candidate audit self-tests; independent fixture/canonical queue comparisons",
+        "expected": "26/26 each, all original/new audit cases, independent R fixture checks, 4 default/opt-in actual queue modes",
+        "observed": "26/26 each, 0 failed/skipped, base 110 audit cases and candidate 131, 96 independent fixture-mode checks, 4 default byte-identical actual CLI modes and 4 opt-in modes; current pinned queue 65 complete reports, 0 gaps, 0 errors. Original pinned queue comparator also remained 63 reports, 0 gaps."
+      },
+      {
+        "command": "GitHub create_tree using exact reviewed blob SHAs; compare server tree hash to local tested tree; create_commit and non-force update_ref expected parent; reread main and integrated commit",
+        "expected": "actual current main exact tree/parent/scope and ordinary promotion only",
+        "observed": "server tree matched bc664b5cae6d4be7ba971d63f555391dec0fdf01; non-force expected-parent update success; main reread 58b8d4198f3d2bcf897808eef8a9a494a8f80e4d; parent b64d5f51fc1083b122dd8cfa4f258e9dd5664d61; reviewed docs blobs f2ff38eb7aade74fb6c9c96d90f6cfbe2915d2cb and 86e6bf8c981f61fbce7f4a0d9b901c4d44d05f7e, no other changes."
+      }
+    ],
+    "usage": {
+      "input_tokens": null,
+      "output_tokens": null,
+      "cache_read_tokens": null,
+      "cache_write_tokens": null,
+      "reported_cost": null,
+      "subscription_coverage": null,
+      "explanation": "No cloud counters exposed. Deterministic executable checks, no new paid inference."
+    },
+    "elapsed_ms": 139370,
+    "provenance": {
+      "role": "R",
+      "worker_id": "R-cloud-chatgpt-1227-1235-f194",
+      "harness": "ChatGPT cloud subagent",
+      "model": "GPT-6.2",
+      "provider": "OpenAI",
+      "routing": "connected GitHub plus executable exact-blob cloud materialization",
+      "contribution": "Fresh exact integration checks and non-force scoped promotion",
+      "evidence_source": "Parent b64d5f51fc1083b122dd8cfa4f258e9dd5664d61; tested tree bc664b5cae6d4be7ba971d63f555391dec0fdf01; remote integrated 58b8d4198f3d2bcf897808eef8a9a494a8f80e4d; two unchanged reviewed blobs",
+      "uncertainty": "Cloud quota and usage counters unavailable; no new paid, native, or owner laptop verification."
+    },
+    "limitations": [
+      "Exact connector materialization with real Git tree hash verification, not authenticated Git clone (TLS certificate failure).",
+      "C must independently confirm integration before marking complete or releasing dependencies."
+    ]
+  }
+}

@@ -1,0 +1,615 @@
+{
+  "id": "F-051",
+  "title": "Extend read-only queue summary with delivery throughput and review latency",
+  "priority": 12,
+  "kind": "code",
+  "depends_on": [
+    "F-029"
+  ],
+  "allowed_paths": [
+    "docs/tools/queue-summary.mjs",
+    "docs/queue-summary.md"
+  ],
+  "acceptance": [
+    "Add deterministic delivery metrics to the existing F-029 docs/support utility: explicit UTC --as-of and optional interval start, completed report vs independently promoted code counts, submissions/reviews/promotion counts, known latency denominators and medians for submitted-to-reviewed matching candidate SHA, reviewed-to-integrated, integration-to-C-completion where evidence exists; omit unknown timestamps, flag invalid or inconsistent evidence. Derive claim age/last recorded heartbeat without assuming activity or authorizing reassignment.",
+    "Do not mutate queue/history or print private paths, unsanitized raw fields, logs or commands; validate task ID/status or aggregate invalid entries. Preserve existing F-029 completeness classification and checks, no quota/charge claims, no runtime/dashboard changes. Freeze separate synthetic checks before implementation for empty data, missing/invalid/out-of-order timestamps, multiple attempt/review revisions, unmatched SHA, stale claim, explicit window, known-zero usage and sanitized output. Run baseline node --test."
+  ],
+  "status": "complete",
+  "attempts": [
+    {
+      "attempt": 1,
+      "submitted_at": "2026-12-25T00:34:20Z",
+      "worker_id": "I-laptop-bc7e138b3e",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "claimed_at": "2026-12-25T00:33:28Z",
+        "heartbeat_at": "2026-12-25T00:34:20Z",
+        "base_sha": "cf857b2dec4768f1d8666d864c73186415afa6af"
+      },
+      "candidate": {
+        "branch": "cursor/f-051-queue-delivery-metrics-8ed0",
+        "base_sha": "cf857b2dec4768f1d8666d864c73186415afa6af",
+        "head_sha": "adf75f441591f4b3bfa38f160914eaf70eb290ef",
+        "changed_paths": [
+          "docs/queue-summary.md",
+          "docs/tools/queue-summary.mjs"
+        ]
+      },
+      "summary": "Extended the read-only queue summary with UTC --as-of delivery metrics: completed reports versus promoted code, windowed submission/review/promotion counts, known latency medians, and claim/heartbeat ages. F-029 completeness checks preserved. No queue mutation, quota claim, or F-002 overlap.",
+      "commands": [
+        {
+          "command": "node docs/tools/queue-summary.mjs --self-test",
+          "expected": "F-029 8 checks and F-051 11 checks",
+          "observed": "8 checks passed; 11 delivery checks passed"
+        },
+        {
+          "command": "node docs/tools/queue-summary.mjs --queue coordination/queue.json --as-of <utc>",
+          "expected": "sanitized delivery summary",
+          "observed": "delivery keys present; claim ages reported without reassignment"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline observation",
+          "observed": "26 pass, 0 fail"
+        }
+      ],
+      "missing_evidence": [
+        "No live current-queue latency audit beyond one --as-of sample.",
+        "Independent review has not run."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "No model inference ran. Cursor worker counters were not exposed. Unknown is null, not zero."
+      },
+      "elapsed_ms": 52223,
+      "provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "F-051 delivery throughput and review latency extension of the queue summary utility",
+        "evidence_source": "candidate adf75f4, frozen F-051 synthetic checks, and node --test",
+        "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+      },
+      "limitations": [
+        "Docs/support utility only; runtime and dashboard unchanged.",
+        "Claim age does not authorize reassignment."
+      ]
+    },
+    {
+      "attempt": 2,
+      "submitted_at": "2026-12-25T00:50:13Z",
+      "worker_id": "I-laptop-bc7e138b3e",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "claimed_at": "2026-12-25T00:49:49Z",
+        "heartbeat_at": "2026-12-25T00:50:13Z",
+        "base_sha": "43121dca5cd0ce56ab727db873a6bb1a7c4ebc4a"
+      },
+      "candidate": {
+        "branch": "cursor/f-051-optional-as-of-8ed0",
+        "base_sha": "43121dca5cd0ce56ab727db873a6bb1a7c4ebc4a",
+        "head_sha": "65ec5bfa731ced9d376602ba20c5c02c79923620",
+        "changed_paths": [
+          "docs/queue-summary.md",
+          "docs/tools/queue-summary.mjs"
+        ]
+      },
+      "summary": "Corrected the F-051 CLI so the F-029 invocation without --as-of still prints the completeness summary. Delivery metrics still require explicit UTC --as-of. --since without --as-of is rejected. F-029 8 checks and F-051 11 checks preserved. The F-050 documented command succeeded against this CLI.",
+      "commands": [
+        {
+          "command": "node docs/tools/queue-summary.mjs --self-test",
+          "expected": "F-029 8 checks and F-051 11 checks",
+          "observed": "8 checks passed; 11 delivery checks passed"
+        },
+        {
+          "command": "node docs/tools/queue-summary.mjs --queue coordination/queue.json",
+          "expected": "F-029 completeness summary without --as-of",
+          "observed": "exit 0; no delivery object"
+        },
+        {
+          "command": "node docs/tools/queue-summary.mjs --queue coordination/queue.json --as-of 2026-12-25T00:50:00Z",
+          "expected": "delivery metrics present",
+          "observed": "exit 0; delivery object present"
+        },
+        {
+          "command": "node docs/tools/queue-summary.mjs --queue coordination/queue.json --since 2026-12-24T00:00:00Z",
+          "expected": "reject delivery window without --as-of",
+          "observed": "exit 1; Delivery metrics require --as-of."
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline observation",
+          "observed": "26 pass, 0 fail"
+        }
+      ],
+      "missing_evidence": [
+        "Independent review of attempt 2 has not run."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "No model inference ran. Cursor worker counters were not exposed. Unknown is null, not zero."
+      },
+      "elapsed_ms": 24000,
+      "provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "F-051 bounded correction restoring the F-029 queue-summary invocation",
+        "evidence_source": "candidate 65ec5bfa731ced9d376602ba20c5c02c79923620, F-029 CLI probe, delivery CLI probe, and node --test",
+        "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+      },
+      "limitations": [
+        "Candidate is not promoted.",
+        "Current origin/main still has the F-029 CLI until gated promotion."
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "reviewed_at": "2026-12-25T00:41:58Z",
+      "worker_id": "R-laptop-d1a93f6a",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "claimed_at": "2026-12-25T00:41:04Z",
+        "heartbeat_at": "2026-12-25T00:41:58Z",
+        "base_sha": "9294b593e66a9be3facd6bb2a066751df1bb9f0d"
+      },
+      "verdict": "approve",
+      "candidate": {
+        "branch": "cursor/f-051-queue-delivery-metrics-8ed0",
+        "base_sha": "cf857b2dec4768f1d8666d864c73186415afa6af",
+        "head_sha": "adf75f441591f4b3bfa38f160914eaf70eb290ef",
+        "changed_paths": [
+          "docs/queue-summary.md",
+          "docs/tools/queue-summary.mjs"
+        ]
+      },
+      "summary": "Independent review approves F-051 delivery metrics. Candidate changes only allowed docs/support files. F-029 completeness classification is preserved: imported summarizeQueue matches the F-029 tool on the current queue, and F-029 8 self-test checks still pass. Delivery self-test 11/11. Independent recompute on origin/main matched completed reports 39, promoted code 7, submissions 52, reviews 49, promotions 7 at 2026-12-25T00:42:00Z. Claim ages reported without reassignment. Queue bytes unchanged. Output omitted private paths and commands. node --test 26/26. CLI now requires --as-of. Not promoted.",
+      "findings": [
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Diff is only docs/queue-summary.md and docs/tools/queue-summary.mjs. Runtime, dashboard, queue, and protected paths unchanged."
+        },
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Independent recompute matched delivery counts. F-046 submitted-to-reviewed latency 213000 ms and reviewed-to-promoted 425000 ms. --since 2026-12-25T00:40:00Z excluded earlier submissions. Claim ages for F-002 and F-051 were reported."
+        },
+        {
+          "severity": "limitation",
+          "material": false,
+          "detail": "CLI now requires explicit UTC --as-of; the F-029 invocation without --as-of no longer works. Invalid --as-of throws. reviewed-to-integrated uses promotion.promoted_at. promoted_code counts complete code with integrated_sha. Claim age does not authorize reassignment."
+        }
+      ],
+      "commands": [
+        {
+          "command": "git diff --name-status cf857b2..adf75f4",
+          "expected": "allowed docs/support paths only",
+          "observed": "M docs/queue-summary.md; M docs/tools/queue-summary.mjs"
+        },
+        {
+          "command": "node docs/tools/queue-summary.mjs --self-test",
+          "expected": "F-029 8 and F-051 11",
+          "observed": "8 checks passed; 11 delivery checks passed"
+        },
+        {
+          "command": "independent recompute vs candidate summary --as-of 2026-12-25T00:42:00Z",
+          "expected": "matching delivery counts",
+          "observed": "completed_reports 39; promoted_code 7; submissions 52; reviews 49; promotions 7"
+        },
+        {
+          "command": "compare imported summarizeQueue to F-029 tool on current queue",
+          "expected": "identical completeness summary",
+          "observed": "F-029 completeness summary identical"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline observation",
+          "observed": "26 pass, 0 fail"
+        }
+      ],
+      "missing_evidence": [
+        "No live current-queue latency audit beyond independent --as-of samples."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "No model inference ran. Cursor session counters were not exposed. Unknown is null, not zero."
+      },
+      "elapsed_ms": 55061,
+      "provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "independent F-051 queue delivery metrics review",
+        "evidence_source": "pinned candidate utility, F-029 baseline tool, independent queue recomputation, and node --test",
+        "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+      },
+      "limitations": [
+        "Docs/support utility only; not promoted.",
+        "Does not mutate the queue or authorize claim reassignment.",
+        "Does not claim quota or charges."
+      ]
+    },
+    {
+      "reviewed_at": "2026-12-25T00:55:38Z",
+      "worker_id": "R-laptop-d1a93f6a",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "claimed_at": "2026-12-25T00:55:15Z",
+        "heartbeat_at": "2026-12-25T00:55:38Z",
+        "base_sha": "828835fb463451dfadc2ce5964b389bbaeb11f31"
+      },
+      "verdict": "approve",
+      "candidate": {
+        "branch": "cursor/f-051-optional-as-of-8ed0",
+        "base_sha": "43121dca5cd0ce56ab727db873a6bb1a7c4ebc4a",
+        "head_sha": "65ec5bfa731ced9d376602ba20c5c02c79923620",
+        "changed_paths": [
+          "docs/queue-summary.md",
+          "docs/tools/queue-summary.mjs"
+        ]
+      },
+      "summary": "Independent review approves corrected F-051. The F-029 invocation without --as-of still prints the completeness summary and matches the current main tool. Delivery metrics still require explicit UTC --as-of. --since without --as-of is rejected. F-050 documented command succeeded against this CLI. Self-test 8+11. Independent recompute at 2026-12-25T00:56:00Z matched completed reports 41, promoted code 7, submissions 56, reviews 54, promotions 7. Queue bytes unchanged. node --test 26/26. Not promoted.",
+      "findings": [
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Diff vs attempt-2 base is only docs/queue-summary.md and docs/tools/queue-summary.mjs. The correction restores the F-029 CLI path without --as-of and keeps delivery metrics behind explicit --as-of."
+        },
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Independent confirmation: F-050 command without --as-of exit 0 and no delivery object; completeness output identical to current main F-029 tool; --as-of includes delivery; --since without --as-of exit 1. Independent recompute matched delivery counts."
+        },
+        {
+          "severity": "limitation",
+          "material": false,
+          "detail": "Docs/support utility only; not promoted. Claim age does not authorize reassignment. No quota claim."
+        }
+      ],
+      "commands": [
+        {
+          "command": "git diff --name-status 43121dc..65ec5bf",
+          "expected": "allowed docs/support paths only",
+          "observed": "M docs/queue-summary.md; M docs/tools/queue-summary.mjs"
+        },
+        {
+          "command": "node docs/tools/queue-summary.mjs --self-test",
+          "expected": "F-029 8 and F-051 11",
+          "observed": "8 checks passed; 11 delivery checks passed"
+        },
+        {
+          "command": "F-050 command without --as-of against this CLI",
+          "expected": "completeness summary",
+          "observed": "exit 0; no delivery object; identical to current main F-029 tool"
+        },
+        {
+          "command": "independent recompute vs --as-of 2026-12-25T00:56:00Z",
+          "expected": "matching delivery counts",
+          "observed": "completed_reports 41; promoted_code 7; submissions 56; reviews 54; promotions 7"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline observation",
+          "observed": "26 pass, 0 fail"
+        }
+      ],
+      "missing_evidence": [
+        "No live current-queue latency audit beyond independent --as-of samples."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "No model inference ran. Cursor session counters were not exposed. Unknown is null, not zero."
+      },
+      "elapsed_ms": 23773,
+      "provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "independent corrected F-051 queue delivery metrics review",
+        "evidence_source": "pinned candidate utility, current main F-029 tool, independent queue recomputation, and node --test",
+        "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+      },
+      "limitations": [
+        "Docs/support utility only; not promoted.",
+        "Does not mutate the queue or authorize claim reassignment."
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-25T00:32:18Z",
+      "reason": "Deliver concrete self-contained operator utility/docs rather than repeated reports; no overlap with F-002 or protected runtime.",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub coordinator",
+        "effort": null,
+        "contribution": "hourly reconciliation, candidate and promotion inspection, bounded dispatch",
+        "evidence_source": "main queue blob ab0aa450f25860a96d8fd2cad3c7a039adda69d0, GitHub exact base/head comparisons and file contents, independent laptop R records",
+        "uncertainty": "exact model variant/effort unavailable; C did not rerun laptop checks, model inference, or billing validation"
+      }
+    },
+    {
+      "date": "2026-12-25T00:39:49Z",
+      "reason": "C inspected pinned F-051 candidate adf75f441591f4b3bfa38f160914eaf70eb290ef against base cf857b2dec4768f1d8666d864c73186415afa6af. Diff limited to allowed docs/tools/queue-summary.mjs and docs/queue-summary.md. Release independent review only; no promotion. No F-002 overlap.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push of coordinator-verified F-046 completion and F-048/F-049/F-050/F-051 review_ready release after cloud GitHub write failed",
+        "evidence_source": "origin/main at e891efd16567657c558d48acf953616dc2c1d346, F-046 integrated blobs, submitted candidate SHAs, and coordinator intended queue change; coordinator commit 95edec8 was not fetchable",
+        "uncertainty": "exact coordinator queue blob cce28d7 was unavailable; reconstruction follows the coordinator intended status changes"
+      }
+    },
+    {
+      "date": "2026-12-25T00:41:04Z",
+      "reason": "R-laptop-d1a93f6a claimed F-051 for independent review of candidate adf75f441591f4b3bfa38f160914eaf70eb290ef. No promotion."
+    },
+    {
+      "date": "2026-12-25T00:41:58Z",
+      "reason": "R-laptop-d1a93f6a independently reviewed F-051 candidate adf75f441591f4b3bfa38f160914eaf70eb290ef. Verdict approve. Delivery metrics on docs/support utility; no promotion."
+    },
+    {
+      "date": "2026-12-25T00:45:20Z",
+      "reason": "Authorize promotion of independently reviewed F-051 candidate adf75f441591f4b3bfa38f160914eaf70eb290ef. Task kind is code; allowed paths are docs/tools/queue-summary.mjs and docs/queue-summary.md. R-laptop-d1a93f6a approved the docs/support delivery metrics. R must still integrate from fresh main with preserved checks and non-force push. This worker does not promote.",
+      "reviewed_head": "adf75f441591f4b3bfa38f160914eaf70eb290ef",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push of F-048/F-049 completion, F-050/F-051 promotion_ready, F-052 ready release, and F-053 ready refill; no promotion performed",
+        "evidence_source": "origin/main at 923cd72f74ce8f7d66fb0e0c60a3809d07d3a9ee, independent R approvals of pinned F-048/F-049/F-050/F-051 SHAs, and the assignment status changes; coordinator accept document was not present at publish time",
+        "uncertainty": "exact coordinator queue blob was unavailable; reconstruction follows the assignment status changes and prior remaining-gates refill shape"
+      }
+    },
+    {
+      "date": "2026-12-25T00:47:11Z",
+      "reason": "Return F-051 from promotion_ready to ready for bounded correction. The reviewed F-051 CLI requires --as-of and exits 1 for the F-029 invocation that current main and F-050 still use. Preserve attempts, reviews and history. Do not promote.",
+      "reviewed_head": "adf75f441591f4b3bfa38f160914eaf70eb290ef",
+      "required_changes": [
+        "Keep the existing F-029 invocation without --as-of working.",
+        "Require explicit UTC --as-of for delivery metrics without breaking the F-029 completeness command.",
+        "Preserve F-029 checks, prior attempts, reviews and frozen acceptance."
+      ],
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push returning F-050 and F-051 from promotion_ready to ready; no promotion performed",
+        "evidence_source": "origin/main after F-052 submit, coordinator return note c-return-f050-f051-ready.md, and R promotion blocker r-laptop-promote-f050-f051-blocker.md; coordinator local commit 1679e07 was unfetchable",
+        "uncertainty": "exact coordinator queue blob was unavailable; reconstruction follows the coordinator return note and assignment. Parent is the F-052 submit commit rather than expected 1587389 because F-052 was finished first."
+      }
+    },
+    {
+      "date": "2026-12-25T00:51:53Z",
+      "reason": "C inspected pinned F-051 attempt 2 candidate 65ec5bfa731ced9d376602ba20c5c02c79923620. Diff limited to allowed docs/tools/queue-summary.mjs and docs/queue-summary.md. F-029 invocation without --as-of works; delivery metrics still require --as-of. Release independent review only; no promotion. Prior attempt and review preserved.",
+      "reviewed_head": "65ec5bfa731ced9d376602ba20c5c02c79923620",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push of coordinator-verified F-050/F-051/F-052/F-053 review_ready release after cloud GitHub write failed; no promotion",
+        "evidence_source": "origin/main at 5de001e45e706889f299e946e6206047d6cabc74, submitted candidate SHAs, allowed-path diffs, coordinator note c-release-f050-f053-review.md; coordinator commit 68f68196cd175e33bd180a132dc8784e8eb17508 was not fetchable",
+        "uncertainty": "exact coordinator queue blob 6928bfd2b0ed2be9540b03b8304e333e5d6ab26a was unavailable; reconstruction follows the coordinator intended status changes"
+      }
+    },
+    {
+      "date": "2026-12-25T00:55:15Z",
+      "reason": "R-laptop-d1a93f6a claimed F-051 attempt 2 for independent review of candidate 65ec5bfa731ced9d376602ba20c5c02c79923620. No promotion."
+    },
+    {
+      "date": "2026-12-25T00:55:38Z",
+      "reason": "R-laptop-d1a93f6a independently reviewed F-051 candidate 65ec5bfa731ced9d376602ba20c5c02c79923620. Verdict approve. F-029 invocation without --as-of preserved; delivery metrics require --as-of; no promotion."
+    },
+    {
+      "date": "2026-12-25T00:57:08Z",
+      "reason": "Authorize promotion of independently reviewed F-051 candidate 65ec5bfa731ced9d376602ba20c5c02c79923620. Task kind is code; allowed paths are docs/tools/queue-summary.mjs and docs/queue-summary.md. R-laptop-d1a93f6a approved attempt 2. The F-029 invocation without --as-of works; delivery metrics still require --as-of. Combined F-050/F-051 trees accept the documented command in both orders. R must still integrate from fresh main with preserved checks and non-force push. This worker does not promote.",
+      "reviewed_head": "65ec5bfa731ced9d376602ba20c5c02c79923620",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push of F-053 completion, F-050/F-051/F-052 promotion_ready, and F-054/F-055 ready refill; no promotion performed",
+        "evidence_source": "origin/main at cf884466dbe953c55fae64bfa0e58e14800483ed, independent R approvals of pinned F-050/F-051/F-052/F-053 SHAs, coordinator note c-accept-f050-f053-refill.md; coordinator commit 4d521cf1fe2cb57ebdde47837d9cd2ef670dc585 was not fetchable",
+        "uncertainty": "exact coordinator queue blob fa070a8444edbf470e6a7d9417e58b2a5f6e9bc4 was unavailable; reconstruction follows the coordinator intended status changes, refill titles, dependencies, and acceptance"
+      }
+    },
+    {
+      "date": "2026-12-25T01:03:01Z",
+      "reason": "R-laptop-d1a93f6a claimed F-051 for promotion of reviewed candidate 65ec5bfa731ced9d376602ba20c5c02c79923620."
+    },
+    {
+      "date": "2026-12-25T01:03:30Z",
+      "reason": "R-laptop-d1a93f6a promoted reviewed F-051 candidate 65ec5bfa731ced9d376602ba20c5c02c79923620 as de0e95fd3ed914f38ecbc75cbfd236dc31ac2011. Reviewed diff identical; documented queue-summary command without --as-of still succeeded after F-050 and F-051 landed.",
+      "integrated_sha": "de0e95fd3ed914f38ecbc75cbfd236dc31ac2011"
+    },
+    {
+      "date": "2026-12-25T01:06:45Z",
+      "reason": "Complete F-051 after verifying integrated commit de0e95fd3ed914f38ecbc75cbfd236dc31ac2011 is on origin/main and matches reviewed candidate 65ec5bfa731ced9d376602ba20c5c02c79923620. Queue-summary blobs match candidate and main. F-029 invocation without --as-of works; delivery metrics still require --as-of.",
+      "reviewed_head": "65ec5bfa731ced9d376602ba20c5c02c79923620",
+      "integrated_sha": "de0e95fd3ed914f38ecbc75cbfd236dc31ac2011",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push of F-050/F-051/F-052 completion and F-054/F-055 review_ready release; no promotion performed",
+        "evidence_source": "origin/main at ff2cf8fc2c972baf08811352ca8321980f454d5c, verified integration SHAs and reviewed candidate blobs, coordinator note c-complete-f050-f052-release-f054-f055.md; coordinator commit 67331d007f2681a3263caf6750bc5c03ca6a6166 was not fetchable",
+        "uncertainty": "exact coordinator queue blob 5e43547f3c61dfe73b6caf4a1066519369a8b1ac was unavailable; reconstruction follows the coordinator intended status changes"
+      }
+    }
+  ],
+  "claim": null,
+  "promotion": {
+    "promoted_at": "2026-12-25T01:03:30Z",
+    "worker_id": "R-laptop-d1a93f6a",
+    "role": "R",
+    "claim": {
+      "role": "R",
+      "worker_id": "R-laptop-d1a93f6a",
+      "claimed_at": "2026-12-25T01:03:01Z",
+      "heartbeat_at": "2026-12-25T01:03:30Z",
+      "base_sha": "7299257401cabe7117d8b9d9d94fa564224a5cad"
+    },
+    "reviewed_head": "65ec5bfa731ced9d376602ba20c5c02c79923620",
+    "reviewed_base": "43121dca5cd0ce56ab727db873a6bb1a7c4ebc4a",
+    "integration_base": "8e887fc5e5bbca658d0f27692299806f29b292cc",
+    "integrated_sha": "de0e95fd3ed914f38ecbc75cbfd236dc31ac2011",
+    "paths": [
+      "docs/queue-summary.md",
+      "docs/tools/queue-summary.mjs"
+    ],
+    "commands": [
+      {
+        "command": "cherry-pick reviewed F-051 commit onto fresh main 8e887fc",
+        "expected": "clean apply; reviewed diff identical",
+        "observed": "de0e95f; two docs/support files; reviewed diff identical"
+      },
+      {
+        "command": "node docs/tools/queue-summary.mjs --queue coordination/queue.json",
+        "expected": "documented F-050 command still works without --as-of",
+        "observed": "exit 0; completeness summary; no delivery object"
+      },
+      {
+        "command": "queue-summary --self-test and --as-of plus node --test",
+        "expected": "preserved checks",
+        "observed": "8+11 checks; delivery present with --as-of; 26 pass"
+      },
+      {
+        "command": "git push origin HEAD:main (non-force)",
+        "expected": "fast-forward",
+        "observed": "8e887fc..de0e95f"
+      }
+    ],
+    "usage": {
+      "input_tokens": null,
+      "output_tokens": null,
+      "cache_read_tokens": null,
+      "cache_write_tokens": null,
+      "reported_cost": null,
+      "subscription_coverage": null,
+      "explanation": "No model inference ran. Promotion used deterministic local checks. Unknown is null, not zero."
+    },
+    "elapsed_ms": 29344,
+    "provenance": {
+      "role": "R",
+      "worker_id": "R-laptop-d1a93f6a",
+      "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+      "harness": "Cursor Agent",
+      "harness_version": null,
+      "model": "Composer",
+      "provider": "Cursor",
+      "model_version": null,
+      "routing": "cursor-native-laptop",
+      "effort": null,
+      "contribution": "independent F-051 integration verification and non-force promotion",
+      "evidence_source": "fresh main integration worktree, pinned reviewed candidate, post-push origin/main checks",
+      "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+    },
+    "limitations": [
+      "C must confirm integrated SHA before complete.",
+      "Documented completeness command does not require --as-of."
+    ]
+  }
+}

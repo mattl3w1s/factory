@@ -1,0 +1,354 @@
+{
+  "id": "F-036",
+  "priority": 32,
+  "title": "Add pending synthetic-only opaque service-scope label",
+  "kind": "code",
+  "status": "complete",
+  "depends_on": [
+    "F-035"
+  ],
+  "allowed_paths": [
+    "coordination/secrets/scopes/"
+  ],
+  "acceptance": [
+    "Add only a pending opaque service-scope label using the reviewed F-035 fields: scope_id, recipient_id, purpose, status, and created_at. Purpose must be synthetic-only. Status must remain pending.",
+    "Do not include credentials, account names, emails, or private paths. Do not authorize the scope, modify the recipient registry, change transport, publish envelopes, enroll a sender, or approve recipient trust.",
+    "Run node --test only as baseline observation. No protected runtime changes.",
+    "Document the pending synthetic-only label and sanitized checks in the candidate. Independent review and gated promotion remain required."
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "submitted_at": "2026-12-24T23:57:03Z",
+      "worker_id": "I-laptop-bc7e138b3e",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "claimed_at": "2026-12-24T23:56:39Z",
+        "heartbeat_at": "2026-12-24T23:57:03Z",
+        "base_sha": "01c6c9dc1f5c6d0fba40933a8b5e43c71d680846"
+      },
+      "candidate": {
+        "branch": "cursor/f-036-pending-scope-8ed0",
+        "base_sha": "01c6c9dc1f5c6d0fba40933a8b5e43c71d680846",
+        "head_sha": "88fd7069e79d8650a95786d2638d25955aa87874",
+        "changed_paths": [
+          "coordination/secrets/scopes/README.md",
+          "coordination/secrets/scopes/scope01.json"
+        ]
+      },
+      "summary": "Added pending synthetic-only opaque service-scope label scope01 with reviewed F-035 fields. Status remains pending. No credentials, registry, transport, envelope, sender enrollment, or recipient-trust change. node --test 26/26.",
+      "commands": [
+        {
+          "command": "validate coordination/secrets/scopes/scope01.json fields",
+          "expected": "only F-035 fields; purpose synthetic-only; status pending",
+          "observed": "scope_id scope01; recipient_id laptop7c3e91b0; purpose synthetic-only; status pending; created_at present"
+        },
+        {
+          "command": "confirm registry blob and envelopes unchanged",
+          "expected": "no registry or envelope change",
+          "observed": "registry blob eb10a2d384f4b35af1423e8b639404344005a6d2; envelopes absent"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline observation",
+          "observed": "26 pass, 0 fail"
+        }
+      ],
+      "missing_evidence": [
+        "Scope remains pending and is not authorized.",
+        "No real secret delivery or sender enrollment."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "No model inference ran. Cursor worker counters were not exposed. Unknown is null, not zero."
+      },
+      "elapsed_ms": 24295,
+      "provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "F-036 pending synthetic-only opaque service-scope label",
+        "evidence_source": "candidate scopes label, field validation, and node --test",
+        "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+      },
+      "limitations": [
+        "Pending synthetic-only label; not an authorization.",
+        "Independent review and gated promotion remain required."
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "reviewed_at": "2026-12-24T23:59:14Z",
+      "worker_id": "R-laptop-d1a93f6a",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "claimed_at": "2026-12-24T23:58:57Z",
+        "heartbeat_at": "2026-12-24T23:59:14Z",
+        "base_sha": "d6cd43de834183c0c009279ce41bcc24847797f3"
+      },
+      "verdict": "approve",
+      "candidate": {
+        "branch": "cursor/f-036-pending-scope-8ed0",
+        "base_sha": "01c6c9dc1f5c6d0fba40933a8b5e43c71d680846",
+        "head_sha": "88fd7069e79d8650a95786d2638d25955aa87874",
+        "changed_paths": [
+          "coordination/secrets/scopes/README.md",
+          "coordination/secrets/scopes/scope01.json"
+        ]
+      },
+      "summary": "Independent review approves the F-036 pending opaque service-scope label. Candidate adds only allowed scopes paths. scope01.json contains only F-035 fields: scope_id scope01, recipient_id laptop7c3e91b0, purpose synthetic-only, status pending, created_at UTC. README states the pending label is not a credential and does not authorize delivery. Registry blob eb10a2d unchanged. Envelopes absent. node --test 26/26. Pending status is not treated as a service grant. Recipient trust not approved. Not promoted.",
+      "findings": [
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Pinned parent is 01c6c9dc1f5c6d0fba40933a8b5e43c71d680846. Diff adds coordination/secrets/scopes/README.md and coordination/secrets/scopes/scope01.json only. Base had no scopes directory."
+        },
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Independent field check: only the five F-035 keys; purpose synthetic-only; status pending; created_at 2026-12-24T23:56:39Z; recipient_id matches existing public device id. No tokens, emails, hostnames, or private paths in the label. Registry blob eb10a2d384f4b35af1423e8b639404344005a6d2 unchanged. Envelopes absent. node --test 26 pass, 0 fail."
+        },
+        {
+          "severity": "limitation",
+          "material": false,
+          "detail": "Status remains pending. This review does not authorize the scope, approve recipient trust, enroll a sender, or authorize real secret delivery. Promotion waits for C promotion_ready."
+        }
+      ],
+      "commands": [
+        {
+          "command": "git diff --name-status 01c6c9d..88fd706",
+          "expected": "only coordination/secrets/scopes/",
+          "observed": "A coordination/secrets/scopes/README.md; A coordination/secrets/scopes/scope01.json"
+        },
+        {
+          "command": "validate scope01.json fields",
+          "expected": "only F-035 fields; purpose synthetic-only; status pending",
+          "observed": "scope_id scope01; recipient_id laptop7c3e91b0; purpose synthetic-only; status pending; created_at present"
+        },
+        {
+          "command": "confirm registry blob and envelopes unchanged",
+          "expected": "no registry or envelope change",
+          "observed": "registry blob eb10a2d384f4b35af1423e8b639404344005a6d2; envelopes absent"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline observation",
+          "observed": "26 pass, 0 fail"
+        }
+      ],
+      "missing_evidence": [
+        "Scope remains pending and is not authorized.",
+        "No real secret delivery or sender enrollment."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Cursor session counters were not exposed. Unknown is null, not zero."
+      },
+      "elapsed_ms": 17934,
+      "provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "independent F-036 pending scope label review",
+        "evidence_source": "pinned candidate scope label, README, registry blob, and baseline tests",
+        "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+      },
+      "limitations": [
+        "Does not authorize the pending scope.",
+        "Does not approve recipient trust or authorize real secrets.",
+        "Not promoted; task is not promotion_ready."
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-24T23:56:05Z",
+      "reason": "Refill ready I work from F-035 review: a later documentation-only pending synthetic-only scopes label is warranted. No credentials, authorization, registry, transport, or envelope change.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push of coordinator-verified F-034/F-035 completion and F-036/F-037 ready refill after cloud GitHub write failed",
+        "evidence_source": "origin/main queue, pinned reviewed F-034/F-035 SHAs, independent laptop R reviews, and coordinator intended queue change; coordinator commit 86b8d2b was not fetchable",
+        "uncertainty": "exact coordinator queue blob c629935 was unavailable; reconstruction follows the coordinator intended status changes, refill titles, dependencies, and acceptance"
+      }
+    },
+    {
+      "date": "2026-12-24T23:58:31Z",
+      "reason": "C inspected pinned F-036 candidate 88fd7069e79d8650a95786d2638d25955aa87874 against base 01c6c9dc1f5c6d0fba40933a8b5e43c71d680846. Diff limited to allowed coordination/secrets/scopes/. Submission adds a pending synthetic-only opaque service-scope label. Release independent review only; no promotion. Scope not authorized. Recipient trust not approved and real secrets not authorized.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push of coordinator-verified F-036/F-037 review_ready release",
+        "evidence_source": "origin/main at 27b037f06ddd7217133e96a86ecf94c2766b0d5e and submitted F-036/F-037 candidate SHAs",
+        "uncertainty": "cloud coordinator verification is reported by the assignment; this worker rechecked candidate SHAs and candidate diffs"
+      }
+    },
+    {
+      "date": "2026-12-24T23:59:14Z",
+      "reason": "R-laptop-d1a93f6a independently reviewed F-036 candidate 88fd7069e79d8650a95786d2638d25955aa87874. Verdict approve. Pending synthetic-only scope label; not a service grant; no promotion. Recipient trust not approved."
+    },
+    {
+      "date": "2026-12-25T00:01:44Z",
+      "reason": "Authorize promotion of independently reviewed F-036 candidate 88fd7069e79d8650a95786d2638d25955aa87874. Task kind is code; allowed paths stay under coordination/secrets/scopes/. R-laptop-d1a93f6a approved the pending synthetic-only label and README, confirmed registry blob unchanged, envelopes absent, and node --test 26/26. Current origin/main still lacks the scopes directory. Ordinary scoped public metadata; no protected paths. Promotion publishes pending metadata only. It does not authorize the scope, approve recipient trust, enroll a sender, or authorize real secrets. R must still integrate from fresh main with preserved checks and non-force push.",
+      "reviewed_head": "88fd7069e79d8650a95786d2638d25955aa87874",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push of coordinator-verified F-037 completion, F-036 promotion_ready, and F-038/F-039 ready refill after cloud GitHub write failed",
+        "evidence_source": "origin/main queue, pinned reviewed F-036/F-037 SHAs, independent laptop R reviews, and coordinator intended queue change; coordinator commit f6be20f was not fetchable",
+        "uncertainty": "exact coordinator queue blob 58f2b05 was unavailable; reconstruction follows the coordinator intended status changes, refill titles, dependencies, and acceptance"
+      }
+    },
+    {
+      "date": "2026-12-25T00:03:08Z",
+      "reason": "R-laptop-d1a93f6a promoted reviewed F-036 candidate 88fd7069e79d8650a95786d2638d25955aa87874 as e9033ca5784dd5e841276c7ebf4fe982a1e9a6fa. Integration from fresh main 350373a after a queue-only F-038 claim. Reviewed diff identical; scope remains pending synthetic-only; node --test 26/26. Queue record reconstructed after origin/main moved with F-038 submission. Pending scope not treated as a service grant. Recipient trust not approved.",
+      "integrated_sha": "e9033ca5784dd5e841276c7ebf4fe982a1e9a6fa"
+    },
+    {
+      "date": "2026-12-25T00:04:45Z",
+      "reason": "Complete F-036 after verifying integrated commit e9033ca5784dd5e841276c7ebf4fe982a1e9a6fa is on origin/main and matches reviewed candidate 88fd7069e79d8650a95786d2638d25955aa87874. Reviewed and integrated scopes blobs are identical on current main. Completion publishes pending synthetic-only metadata only. It does not authorize the scope, approve recipient trust, enroll a sender, or authorize real secrets.",
+      "reviewed_head": "88fd7069e79d8650a95786d2638d25955aa87874",
+      "integrated_sha": "e9033ca5784dd5e841276c7ebf4fe982a1e9a6fa",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push of coordinator-verified F-036 completion and F-038/F-039 review_ready release",
+        "evidence_source": "origin/main at 30766100d43472eece80a9bc1f5685e80788d35d, F-036 integrated blobs, and submitted F-038/F-039 candidate SHAs",
+        "uncertainty": "cloud coordinator verification is reported by the assignment; this worker rechecked integration ancestry, blob identity, and report-only diffs"
+      }
+    }
+  ],
+  "claim": null,
+  "promotion": {
+    "promoted_at": "2026-12-25T00:03:08Z",
+    "worker_id": "R-laptop-d1a93f6a",
+    "role": "R",
+    "reviewed_head": "88fd7069e79d8650a95786d2638d25955aa87874",
+    "reviewed_base": "01c6c9dc1f5c6d0fba40933a8b5e43c71d680846",
+    "integration_base": "350373a715c9e54fbabfafd62618f45114a9e5d7",
+    "integrated_sha": "e9033ca5784dd5e841276c7ebf4fe982a1e9a6fa",
+    "paths": [
+      "coordination/secrets/scopes/README.md",
+      "coordination/secrets/scopes/scope01.json"
+    ],
+    "commands": [
+      {
+        "command": "cherry-pick reviewed F-036 commit onto 350373a",
+        "expected": "clean apply; reviewed paths and blobs match",
+        "observed": "e9033ca; two scopes files; blobs match candidate; diffs identical"
+      },
+      {
+        "command": "validate integrated scope01.json",
+        "expected": "status pending; purpose synthetic-only",
+        "observed": "pending; synthetic-only"
+      },
+      {
+        "command": "confirm registry blob and envelopes unchanged",
+        "expected": "no registry or envelope change",
+        "observed": "registry blob eb10a2d384f4b35af1423e8b639404344005a6d2; envelopes absent"
+      },
+      {
+        "command": "mise exec -- node --test on integration",
+        "expected": "preserved oracle",
+        "observed": "26 pass, 0 fail"
+      },
+      {
+        "command": "git push origin HEAD:main (non-force)",
+        "expected": "fast-forward",
+        "observed": "350373a..e9033ca"
+      }
+    ],
+    "usage": {
+      "input_tokens": null,
+      "output_tokens": null,
+      "cache_read_tokens": null,
+      "cache_write_tokens": null,
+      "reported_cost": null,
+      "subscription_coverage": null,
+      "explanation": "Cursor session counters were not exposed. Promotion used deterministic local checks. Unknown is null, not zero."
+    },
+    "elapsed_ms": 53311,
+    "provenance": {
+      "role": "R",
+      "worker_id": "R-laptop-d1a93f6a",
+      "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+      "harness": "Cursor Agent",
+      "harness_version": null,
+      "model": "Composer",
+      "provider": "Cursor",
+      "model_version": null,
+      "routing": "cursor-native-laptop",
+      "effort": null,
+      "contribution": "independent F-036 integration verification and non-force promotion",
+      "evidence_source": "fresh main integration worktree and pinned reviewed candidate",
+      "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+    },
+    "limitations": [
+      "Pending scope is not a service grant.",
+      "Recipient registry unchanged; recipient trust not approved.",
+      "No real secrets.",
+      "C must confirm integrated SHA before complete."
+    ]
+  }
+}

@@ -1,0 +1,397 @@
+{
+  "id": "F-081",
+  "title": "Document optional task-packet usage in docs/operator-quickstart.md",
+  "kind": "code",
+  "priority": 72,
+  "depends_on": [
+    "F-065",
+    "F-073"
+  ],
+  "allowed_paths": [
+    "docs/operator-quickstart.md"
+  ],
+  "acceptance": [
+    "Update docs/operator-quickstart.md to document optional task-packet usage. Preserve the existing promoted operator-quickstart content.",
+    "Do not change task-packet.mjs, docs/task-packet.md, README, queue schema, runtime, web, or protected paths. Allowed path is docs/operator-quickstart.md only.",
+    "Confirm documented self-test and packet commands succeed and remain read-only. Run node --test as baseline observation. Independent review required. Do not promote from I."
+  ],
+  "status": "complete",
+  "attempts": [
+    {
+      "attempt": 1,
+      "submitted_at": "2026-12-25T02:28:52Z",
+      "worker_id": "I-laptop-bc7e138b3e",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "claimed_at": "2026-12-25T02:28:22Z",
+        "heartbeat_at": "2026-12-25T02:28:52Z",
+        "base_sha": "d4dabaedd74a6d90bfff82b9bf6b6b5d688558bb"
+      },
+      "candidate": {
+        "branch": "cursor/f-081-quickstart-task-packet-8ed0",
+        "base_sha": "d4dabaedd74a6d90bfff82b9bf6b6b5d688558bb",
+        "head_sha": "6e256ed9b1b42c235485b147c0f837be547716b6",
+        "changed_paths": [
+          "docs/operator-quickstart.md"
+        ]
+      },
+      "summary": "docs/operator-quickstart.md now documents optional read-only task-packet usage and preserves existing promoted operator-quickstart content. Documented self-test and packet commands succeeded and remained read-only. Claude poll dispatch could not claim because git fetch required approval; implementation completed on the laptop I worker after that failed handoff.",
+      "commands": [
+        {
+          "command": "FACTORY_WORKER_BACKEND=claude FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/poll.mjs I",
+          "expected": "dispatch F-081",
+          "observed": "Claude reported git fetch approval refusal; no claim; poll stopped"
+        },
+        {
+          "command": "node docs/tools/task-packet.mjs --self-test",
+          "expected": "documented self-test succeeds",
+          "observed": "12 checks passed"
+        },
+        {
+          "command": "node docs/tools/task-packet.mjs --queue coordination/queue.json --id F-065 --role I",
+          "expected": "bounded read-only packet",
+          "observed": "2278 packet bytes; dispatch and promotion_decision null; queue hash unchanged"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline pass",
+          "observed": "26 pass, 0 fail"
+        }
+      ],
+      "missing_evidence": [
+        "Claude dispatch did not complete the claim or implementation.",
+        "Quota not measured."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Claude dispatch ran but counters were not exposed. Cursor worker counters were not exposed. Unknown is null, not zero."
+      },
+      "elapsed_ms": 180000,
+      "provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+        "effort": null,
+        "contribution": "F-081 operator-quickstart task-packet documentation",
+        "evidence_source": "claim base d4dabae, candidate 6e256ed, and documented task-packet commands",
+        "uncertainty": "Claude dispatch token usage not exposed"
+      },
+      "limitations": [
+        "Docs only.",
+        "Not promoted."
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "reviewed_at": "2026-12-25T02:34:50Z",
+      "worker_id": "R-laptop-d1a93f6a",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "claimed_at": "2026-12-25T02:34:10Z",
+        "heartbeat_at": "2026-12-25T02:34:50Z",
+        "base_sha": "9583a25930ea65309031ed18df8f355f6691e08f"
+      },
+      "verdict": "approve",
+      "candidate": {
+        "branch": "cursor/f-081-quickstart-task-packet-8ed0",
+        "base_sha": "d4dabaedd74a6d90bfff82b9bf6b6b5d688558bb",
+        "head_sha": "6e256ed9b1b42c235485b147c0f837be547716b6",
+        "changed_paths": [
+          "docs/operator-quickstart.md"
+        ]
+      },
+      "summary": "Independent review approves F-081. Candidate changes only docs/operator-quickstart.md. The quickstart now documents optional read-only task-packet usage and preserves existing promoted operator-quickstart content, including queue-audit, completeness, and poll large-queue notes. Documented self-test and packet commands succeeded against current origin/main and remained read-only. Claude plan-only backend inspected the local candidate and also recommended approve, but could not run node checks. node --test 26/26. Not promoted.",
+      "findings": [
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Diff is only the allowed docs/operator-quickstart.md. task-packet.mjs and docs/task-packet.md blobs match current origin/main. Existing promoted quickstart content remains present. Candidate-local README is pre-F-077; the candidate did not change README."
+        },
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Independent checks: task-packet --self-test 12 checks; documented F-065 I packet 2278 bytes vs current queue 1421959 bytes; read_only true; dispatch and promotion_decision null; queue hash unchanged. Claude local inspection confirmed docs-only scope. Using the documented F-065 example ID is non-blocking because the same command is already documented in docs/task-packet.md and docs/usage.md."
+        },
+        {
+          "severity": "limitation",
+          "material": false,
+          "detail": "Docs-only; not promoted. F-062 remains blocked. F-002 claim was not stolen."
+        }
+      ],
+      "commands": [
+        {
+          "command": "git diff --name-status d4dabae..6e256ed",
+          "expected": "only docs/operator-quickstart.md",
+          "observed": "M docs/operator-quickstart.md"
+        },
+        {
+          "command": "inspect candidate docs/operator-quickstart.md",
+          "expected": "optional task-packet docs; preserve existing promoted quickstart content",
+          "observed": "packet section present; queue-audit, completeness, and poll notes preserved"
+        },
+        {
+          "command": "node docs/tools/task-packet.mjs --self-test",
+          "expected": "documented self-test succeeds",
+          "observed": "12 checks passed"
+        },
+        {
+          "command": "node docs/tools/task-packet.mjs --queue <current-queue> --id F-065 --role I",
+          "expected": "bounded read-only packet",
+          "observed": "2278 packet bytes vs 1421959 queue bytes; dispatch and promotion_decision null; queue hash unchanged"
+        },
+        {
+          "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-081 inspection",
+          "expected": "Claude reviews local candidate without git network",
+          "observed": "Claude recommended approve from static inspection; node checks not run by Claude"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline pass",
+          "observed": "26 pass, 0 fail"
+        }
+      ],
+      "missing_evidence": [
+        "Claude could not run the packet commands or node --test because those commands required approval.",
+        "Quota not measured."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Claude plan-only preflight reported first-party claude.ai Pro and Sonnet. Token usage and quota coverage were not exposed. Unknown is null, not zero."
+      },
+      "elapsed_ms": 40000,
+      "provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+        "harness_version": null,
+        "model": "sonnet",
+        "provider": "claude.ai",
+        "model_version": null,
+        "routing": "official Claude Code first-party subscription, plan-only",
+        "effort": null,
+        "contribution": "independent F-081 operator-quickstart task-packet documentation review",
+        "evidence_source": "pinned candidate operator-quickstart.md, current origin/main packet tool and queue.json, Claude local inspection, and node --test",
+        "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+      },
+      "limitations": [
+        "Docs-only; not promoted.",
+        "Does not change task-packet.mjs, docs/task-packet.md, README, queue schema, runtime, web, or protected paths."
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-25T02:27:21Z",
+      "reason": "Refill ready I work after F-079/F-080 release: document optional task-packet usage in docs/operator-quickstart.md. Depends on complete F-065 and F-073. Leave F-062 blocked.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push of F-081/F-082 ready refill; no implementation, claim, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at 9d95fb474f244f5f1cb3b9a45d56f1963c5b93d2, verified integrations and candidate diffs, coordinator note c-complete-f073-f074-release-f079-f080.md; coordinator commit cc71a2fc1b5ff70f523cd1279c5bb8a49eebfce0 was not fetchable",
+        "uncertainty": "exact coordinator queue blob 3a213e3338e32d86ed0ad2f32db92665eef813d9 was unavailable; reconstruction follows the intended status changes and preserves later F-077/F-078 review handoffs"
+      }
+    },
+    {
+      "date": "2026-12-25T02:28:22Z",
+      "reason": "Claim F-081 for laptop I implementation. Claude poll dispatch could not fetch origin and made no claim. Leave F-062 blocked. Do not steal F-002.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+        "effort": null,
+        "contribution": "atomic F-081 claim after Claude poll could not fetch origin; no implementation yet",
+        "evidence_source": "fresh origin/main d4dabaedd74a6d90bfff82b9bf6b6b5d688558bb",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T02:28:52Z",
+      "reason": "Submit F-081 at 6e256ed9b1b42c235485b147c0f837be547716b6. Diff limited to docs/operator-quickstart.md. Independent review required. No promotion.",
+      "reviewed_head": "6e256ed9b1b42c235485b147c0f837be547716b6",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+        "effort": null,
+        "contribution": "F-081 submission after laptop implementation",
+        "evidence_source": "fresh origin/main b972a73ee343a788a6043c00c2d40f43422a03ce",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T02:32:11Z",
+      "reason": "Release F-081 from submitted to review_ready at 6e256ed9b1b42c235485b147c0f837be547716b6. Diff limited to allowed docs/operator-quickstart.md. Leave F-062 blocked. No promotion.",
+      "reviewed_head": "6e256ed9b1b42c235485b147c0f837be547716b6",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at 57293a71712a68cf78da61226cb927f276cbbe59, verified F-075 integration and candidate diffs, coordinator note c-promote-f079-complete-f075-f080.md; coordinator commit 8818a4cdf24250c28bd52e82b75e0815cfa0d80b was not fetchable",
+        "uncertainty": "exact coordinator queue blob e2a5d6d405e9ee78356ad7fac5561c50bf7cd8bc was unavailable; reconstruction follows the intended status changes and preserves later claims and review handoffs"
+      }
+    },
+    {
+      "date": "2026-12-25T02:36:11Z",
+      "reason": "Set F-081 promotion_ready for independently approved candidate 6e256ed9b1b42c235485b147c0f837be547716b6. R still performs integration. Leave F-062 blocked. No promotion in this step.",
+      "reviewed_head": "6e256ed9b1b42c235485b147c0f837be547716b6",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push; preserved F-082 reviewing or later handoff; no implementation, claim, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at 16ea9e4dc5f733605482edb8b94e34c1404e4168, verified integrations and candidate diffs, coordinator note c-complete-f077-f079-release-f083-f084.md; coordinator commit de2514c175b46dfe28e7414ed487773c7c5678aa was not fetchable",
+        "uncertainty": "exact coordinator queue blob 67c080a3b791a91e62b38303f82524e2f4111897 was unavailable; reconstruction follows the intended status changes and preserves later F-082 review handoffs"
+      }
+    },
+    {
+      "date": "2026-12-25T02:38:43Z",
+      "reason": "Verified integrated 0f75ddc9a58c13d3527c5d4c0c20bafe3cc3dfc5 on main; exact reviewed candidate 6e256ed9b1b42c235485b147c0f837be547716b6 changed only docs/operator-quickstart.md, candidate and integration blob match, R independent integration recorded 12 packet checks, 26/26 baseline, non-force push. No runtime changes.",
+      "integrated_sha": "0f75ddc9a58c13d3527c5d4c0c20bafe3cc3dfc5",
+      "reviewed_head": "6e256ed9b1b42c235485b147c0f837be547716b6",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub coordinator",
+        "effort": null,
+        "contribution": "hourly reconciliation and bounded efficiency dispatch",
+        "evidence_source": "fresh main queue blob 8ef8ca42bbbcd73f01cfe3f9b315b5e303ebfd61, pinned comparisons of candidate/base and integration ancestry/blob checks, independent R records",
+        "uncertainty": "exact model variant/effort unavailable; did not rerun laptop tests, model calls or billing checks"
+      }
+    }
+  ],
+  "promotion": {
+    "promoted_at": "2026-12-25T02:37:15Z",
+    "worker_id": "R-laptop-d1a93f6a",
+    "role": "R",
+    "claim": {
+      "role": "R",
+      "worker_id": "R-laptop-d1a93f6a",
+      "claimed_at": "2026-12-25T02:36:52Z",
+      "heartbeat_at": "2026-12-25T02:37:15Z",
+      "base_sha": "eb71132b7e69bf3cc9f9ebcb1a6cf504e2a0cac1"
+    },
+    "reviewed_head": "6e256ed9b1b42c235485b147c0f837be547716b6",
+    "reviewed_base": "d4dabaedd74a6d90bfff82b9bf6b6b5d688558bb",
+    "integration_base": "9d1310c79236635873fd7676f693cd04ff8896a2",
+    "integrated_sha": "0f75ddc9a58c13d3527c5d4c0c20bafe3cc3dfc5",
+    "paths": [
+      "docs/operator-quickstart.md"
+    ],
+    "commands": [
+      {
+        "command": "cherry-pick reviewed F-081 commit onto fresh main 9d1310c",
+        "expected": "clean apply; reviewed diff identical",
+        "observed": "0f75ddc; operator-quickstart.md only; reviewed diff identical; blob fc58409"
+      },
+      {
+        "command": "node docs/tools/task-packet.mjs --self-test",
+        "expected": "12 checks passed",
+        "observed": "12 checks passed"
+      },
+      {
+        "command": "node docs/tools/task-packet.mjs --queue <current-queue> --id F-065 --role I",
+        "expected": "bounded read-only packet",
+        "observed": "2278 packet bytes vs 1446190 queue bytes; dispatch and promotion_decision null; queue hash unchanged"
+      },
+      {
+        "command": "mise exec -- node --test",
+        "expected": "baseline",
+        "observed": "26 pass, 0 fail"
+      },
+      {
+        "command": "git push origin HEAD:main (non-force)",
+        "expected": "fast-forward",
+        "observed": "9d1310c..0f75ddc"
+      }
+    ],
+    "usage": {
+      "input_tokens": null,
+      "output_tokens": null,
+      "cache_read_tokens": null,
+      "cache_write_tokens": null,
+      "reported_cost": null,
+      "subscription_coverage": null,
+      "explanation": "No model inference ran for this promotion. Unknown is null, not zero."
+    },
+    "elapsed_ms": 23000,
+    "provenance": {
+      "role": "R",
+      "worker_id": "R-laptop-d1a93f6a",
+      "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+      "harness": "Cursor Agent",
+      "harness_version": null,
+      "model": "Composer",
+      "provider": "Cursor",
+      "model_version": null,
+      "routing": "cursor-native-laptop",
+      "effort": null,
+      "contribution": "independent F-081 integration verification and non-force promotion",
+      "evidence_source": "fresh main integration worktree, pinned reviewed candidate, post-push origin/main checks",
+      "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+    },
+    "limitations": [
+      "C must confirm integrated SHA before complete.",
+      "F-062 remains blocked. F-002 claim was not stolen."
+    ]
+  },
+  "claim": null
+}

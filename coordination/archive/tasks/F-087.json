@@ -1,0 +1,1125 @@
+{
+  "id": "F-087",
+  "title": "Make task-packet eligibility hints fail closed on incomplete scope or acceptance",
+  "kind": "code",
+  "priority": 6,
+  "depends_on": [
+    "F-065"
+  ],
+  "allowed_paths": [
+    "docs/tools/task-packet.mjs",
+    "docs/task-packet.md"
+  ],
+  "acceptance": [
+    "Fix observed F-065 utility limitation: a packet must not say eligible=true for a different or unverified claim owner, unmet/missing dependency, ambiguous task, malformed or truncated scope/acceptance, or missing exact required candidate pin. Add explicit optional --worker-id and host input for advisory owned-claim check; never claim, dispatch or promote. Ready requires completed dependencies and appropriate required host; unknown information must yield false/unknown with fixed reason.",
+    "Preserve useful bounded read-only preview for historical or ineligible tasks, but explicitly mark truncated/partial acceptance as requiring fresh full authoritative task read before action; distinguish preview from complete executable packet. Bound actual emitted bytes including pretty output; validate status and timestamps; do not print raw nested commands, credential fields or private traces. Fresh origin/main and atomic claim remain mandatory; no wiring into poll or protected paths.",
+    "Freeze new synthetic acceptance before implementation; test wrong/missing worker, role/host mismatch, incomplete/missing/duplicate dep, path/acceptance truncation, invalid pin/timestamps, valid owned role, read-only preview, oversized output and no mutation. Preserve F-065 self-test intent and run baseline node --test. Independent review required."
+  ],
+  "status": "complete",
+  "attempts": [
+    {
+      "attempt": 1,
+      "submitted_at": "2026-12-25T02:42:48Z",
+      "worker_id": "I-laptop-bc7e138b3e",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "claimed_at": "2026-12-25T02:41:40Z",
+        "heartbeat_at": "2026-12-25T02:42:48Z",
+        "base_sha": "856e49ac40f61f39a8a3bb7b7f0a5368c8bcaa0a"
+      },
+      "candidate": {
+        "branch": "cursor/f-087-task-packet-fail-closed-8ed0",
+        "base_sha": "856e49ac40f61f39a8a3bb7b7f0a5368c8bcaa0a",
+        "head_sha": "bd7fe64b9ac531bdbab4aa416d13a5c380103cf8",
+        "changed_paths": [
+          "docs/tools/task-packet.mjs",
+          "docs/task-packet.md"
+        ]
+      },
+      "summary": "Task-packet eligibility now fails closed on unverified claim owner, unmet or missing or duplicate dependencies, host mismatch, truncated scope or acceptance, invalid timestamps, and missing candidate pins. Optional --worker-id and --host are advisory only. Pretty-printed output is bounded to 8192 bytes. Claude poll dispatch could not claim because git fetch required approval; implementation completed on the laptop I worker after that failed handoff.",
+      "commands": [
+        {
+          "command": "FACTORY_WORKER_BACKEND=claude FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/poll.mjs I",
+          "expected": "dispatch F-087",
+          "observed": "Claude reported git fetch approval refusal; no claim; poll stopped"
+        },
+        {
+          "command": "node docs/tools/task-packet.mjs --self-test",
+          "expected": "fail-closed self-test succeeds",
+          "observed": "25 checks passed"
+        },
+        {
+          "command": "node docs/tools/task-packet.mjs --queue coordination/queue.json --id F-065 --role I",
+          "expected": "bounded read-only packet",
+          "observed": "2697 emitted bytes; preview; truncated_acceptance; dispatch and promotion_decision null; queue hash unchanged"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline pass",
+          "observed": "26 pass, 0 fail"
+        }
+      ],
+      "missing_evidence": [
+        "Claude dispatch did not complete the claim or implementation.",
+        "Quota not measured."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Claude dispatch ran but counters were not exposed. Cursor worker counters were not exposed. Unknown is null, not zero."
+      },
+      "elapsed_ms": 300000,
+      "provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+        "effort": null,
+        "contribution": "F-087 task-packet fail-closed eligibility",
+        "evidence_source": "claim base 856e49a, candidate bd7fe64, self-test, and node --test",
+        "uncertainty": "Claude dispatch token usage not exposed"
+      },
+      "limitations": [
+        "Advisory support tool only.",
+        "Not promoted."
+      ]
+    },
+    {
+      "attempt": 2,
+      "submitted_at": "2026-12-25T02:55:17Z",
+      "worker_id": "I-laptop-bc7e138b3e",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "claimed_at": "2026-12-25T02:54:29Z",
+        "heartbeat_at": "2026-12-25T02:55:17Z",
+        "base_sha": "9b9c96e1404ea38a018c431e125b9f2d01ad9b58"
+      },
+      "candidate": {
+        "branch": "cursor/f-087-task-packet-fail-closed-a2-8ed0",
+        "base_sha": "9b9c96e1404ea38a018c431e125b9f2d01ad9b58",
+        "head_sha": "06e004ac7c1abf4c56b83939d54463a757bf85bf",
+        "changed_paths": [
+          "docs/tools/task-packet.mjs",
+          "docs/task-packet.md"
+        ]
+      },
+      "summary": "Attempt 2 stops eligible=true for leftover foreign claims, conflicting duplicate dependency rows, blank acceptance, whole-repo or absolute allowed paths, and owned claims missing a base pin. Self-test 32/32. Claude poll dispatch could not claim because git fetch required approval.",
+      "commands": [
+        {
+          "command": "FACTORY_WORKER_BACKEND=claude FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/poll.mjs I",
+          "expected": "dispatch F-087",
+          "observed": "Claude reported git fetch approval refusal; no claim; poll stopped"
+        },
+        {
+          "command": "node docs/tools/task-packet.mjs --self-test",
+          "expected": "corrected fail-closed self-test succeeds",
+          "observed": "32 checks passed"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline pass",
+          "observed": "26 pass, 0 fail"
+        }
+      ],
+      "missing_evidence": [
+        "Claude dispatch did not complete the claim or implementation.",
+        "Quota not measured."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Claude dispatch ran but counters were not exposed. Cursor worker counters were not exposed. Unknown is null, not zero."
+      },
+      "elapsed_ms": 240000,
+      "provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+        "effort": null,
+        "contribution": "F-087 attempt 2 fail-closed eligibility corrections",
+        "evidence_source": "claim base 9b9c96e, candidate 06e004a, self-test, and node --test",
+        "uncertainty": "Claude dispatch token usage not exposed"
+      },
+      "limitations": [
+        "Advisory support tool only.",
+        "Not promoted."
+      ]
+    },
+    {
+      "attempt": 3,
+      "submitted_at": "2026-12-25T03:07:48Z",
+      "worker_id": "I-laptop-bc7e138b3e",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "claimed_at": "2026-12-25T03:07:14Z",
+        "heartbeat_at": "2026-12-25T03:07:48Z",
+        "base_sha": "f1915c68cbaea9962e8fb9875b18dd133547d3f1"
+      },
+      "candidate": {
+        "branch": "cursor/f-087-task-packet-fail-closed-a3-8ed0",
+        "base_sha": "f1915c68cbaea9962e8fb9875b18dd133547d3f1",
+        "head_sha": "fb24d262d98e33a01d4cc980eeae5ecb8dfc42c9",
+        "changed_paths": [
+          "docs/tools/task-packet.mjs",
+          "docs/task-packet.md"
+        ]
+      },
+      "summary": "Attempt 3 keeps directory-prefix allowed paths such as web/ and coordination/secrets/transport/. Live F-002 packet emits allowed_paths [web/] and F-007 emits coordination/secrets/transport/. A present non-object claim or unrecognized claim role is malformed and not eligible. Earlier fail-closed checks remain. Self-test 35/35. Claude poll dispatch could not fetch origin and made no claim.",
+      "commands": [
+        {
+          "command": "FACTORY_WORKER_BACKEND=claude FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/poll.mjs I",
+          "expected": "dispatch F-087",
+          "observed": "Claude reported git fetch approval refusal; no claim; poll stopped"
+        },
+        {
+          "command": "node docs/tools/task-packet.mjs --self-test",
+          "expected": "corrected fail-closed self-test succeeds",
+          "observed": "35 checks passed"
+        },
+        {
+          "command": "node docs/tools/task-packet.mjs --queue <current origin/main queue> --id F-002 --role I --worker-id I-cursor-bc4abf3507",
+          "expected": "directory-prefix web/ remains allowed",
+          "observed": "allowed_paths [web/]; not missing_allowed_paths"
+        },
+        {
+          "command": "node docs/tools/task-packet.mjs --queue <current origin/main queue> --id F-007 --role I",
+          "expected": "directory-prefix coordination/secrets/transport/ remains allowed",
+          "observed": "allowed_paths [coordination/secrets/transport/]; not missing_allowed_paths"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline pass",
+          "observed": "26 pass, 0 fail"
+        }
+      ],
+      "missing_evidence": [
+        "Claude dispatch did not complete the claim or implementation.",
+        "Quota not measured."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Claude dispatch ran but counters were not exposed. Cursor worker counters were not exposed. Unknown is null, not zero."
+      },
+      "elapsed_ms": 180000,
+      "provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+        "effort": null,
+        "contribution": "F-087 attempt 3 directory-prefix and malformed-claim corrections",
+        "evidence_source": "claim base f1915c6, candidate fb24d26, self-test, live packets, and node --test",
+        "uncertainty": "Claude dispatch token usage not exposed"
+      },
+      "limitations": [
+        "Advisory support tool only.",
+        "Not promoted."
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "reviewed_at": "2026-12-25T02:49:50Z",
+      "worker_id": "R-laptop-d1a93f6a",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "claimed_at": "2026-12-25T02:47:42Z",
+        "heartbeat_at": "2026-12-25T02:49:50Z",
+        "base_sha": "f78c637348d9326ee2e0dd4557835d83d93e5153"
+      },
+      "verdict": "changes_required",
+      "candidate": {
+        "branch": "cursor/f-087-task-packet-fail-closed-8ed0",
+        "base_sha": "856e49ac40f61f39a8a3bb7b7f0a5368c8bcaa0a",
+        "head_sha": "bd7fe64b9ac531bdbab4aa416d13a5c380103cf8",
+        "changed_paths": [
+          "docs/tools/task-packet.mjs",
+          "docs/task-packet.md"
+        ]
+      },
+      "summary": "Independent review requires changes on F-087. Candidate changes only the allowed task-packet utility and docs. Self-test 25/25 and the documented claimed-task, host, duplicate-dep, truncation, timestamp, and candidate-pin checks hold. Independent probes still produce eligible=true and a complete packet for a leftover foreign claim on a ready or review_ready task, conflicting duplicate dependency rows, blank or whitespace acceptance, whole-repo or absolute allowed paths, and an owned claim with a missing or invalid base pin. Acceptance forbids eligible=true for a different or unverified claim owner, an ambiguous task, or malformed scope or acceptance. Claude plan-only inspection recommended changes_required after reading the candidate; independent R probes reproduced the material gaps. node --test 26/26. Not promoted.",
+      "findings": [
+        {
+          "severity": "defect",
+          "material": true,
+          "detail": "eligibility() returns ready_for_i or ready_for_r without inspecting a present claim when status is ready, review_ready, or promotion_ready. Independent fixtures with a ready task claimed by I-other, queried with or without --worker-id I-me, returned eligible=true, reason ready_for_i, packet_kind complete. The same held for review_ready with a foreign R claim. Acceptance forbids eligible=true for a different or unverified claim owner. Claim owner checks currently apply only to claimed, reviewing, and promoting."
+        },
+        {
+          "severity": "defect",
+          "material": true,
+          "detail": "Dependency lookup keeps only the first queue row for an ID. A fixture with two F-012 rows, complete then ready, returned eligible=true and reported the dependency complete. That is an ambiguous task and an unmet dependency that still yields eligible=true."
+        },
+        {
+          "severity": "defect",
+          "material": true,
+          "detail": "Blank or whitespace-only acceptance items are treated as valid untruncated criteria and yield eligible=true with packet_kind complete. Allowed path . and /etc/passwd also yield eligible=true. Acceptance forbids eligible=true for malformed scope or acceptance. Path docs/../secret is rejected because it contains '..'."
+        },
+        {
+          "severity": "defect",
+          "material": true,
+          "detail": "An owned claimed task with a missing or invalid claim.base_sha still returns eligible=true, reason owned_claim, and packet_kind complete. The packet only adds malformed_claim_pin to missing_metadata. The required claim pin is unverified, so the packet should be ineligible or unknown rather than a complete owned-claim packet."
+        },
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Diff is limited to docs/tools/task-packet.mjs and docs/task-packet.md from base 856e49a. Self-test 25/25. Current-queue F-065 I packet is a 2697-byte preview with truncated_acceptance, dispatch and promotion_decision null, and unchanged queue hash. F-002 I without --worker-id is eligible null / claim_owner_unverified. poll.mjs does not reference task-packet. node --test 26/26."
+        },
+        {
+          "severity": "limitation",
+          "material": false,
+          "detail": "promotion_ready with a well-formed candidate pin still returns eligible=true with no review, a block review, or an approval of a different head. The packet never claims or promotes. This review treats the acceptance miss as the leftover-claim, ambiguous-dependency, malformed scope/acceptance, and missing claim-pin cases. Promotion review-pin matching was not a frozen F-087 check. F-062 remains blocked. F-002 claim was not stolen."
+        }
+      ],
+      "commands": [
+        {
+          "command": "git diff --name-status 856e49a..bd7fe64",
+          "expected": "only docs/tools/task-packet.mjs and docs/task-packet.md",
+          "observed": "M docs/task-packet.md; M docs/tools/task-packet.mjs"
+        },
+        {
+          "command": "node docs/tools/task-packet.mjs --self-test",
+          "expected": "frozen fail-closed checks pass",
+          "observed": "25 checks passed"
+        },
+        {
+          "command": "node docs/tools/task-packet.mjs --queue <current-queue> --id F-065 --role I",
+          "expected": "bounded read-only packet; truncated acceptance is preview",
+          "observed": "2697 bytes; preview; truncated_acceptance; dispatch and promotion_decision null; queue hash unchanged"
+        },
+        {
+          "command": "node docs/tools/task-packet.mjs --queue <current-queue> --id F-002 --role I",
+          "expected": "claimed task without worker id is unknown",
+          "observed": "eligible null; claim_owner_unverified; preview"
+        },
+        {
+          "command": "independent fixtures: leftover foreign claim, duplicate dependency rows, blank acceptance, path . and /etc/passwd, owned claim missing base pin",
+          "expected": "eligible is not true",
+          "observed": "each case returned eligible=true and packet_kind complete"
+        },
+        {
+          "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-087 inspection",
+          "expected": "Claude reviews local candidate without git network",
+          "observed": "Claude recommended changes_required after reading the candidate; node commands required approval and were not counted as a candidate defect"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline pass",
+          "observed": "26 pass, 0 fail"
+        }
+      ],
+      "missing_evidence": [
+        "Claude could not run the self-test or independent fixtures because node commands required approval.",
+        "Quota not measured."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Claude plan-only preflight reported first-party claude.ai Pro and Sonnet. Token usage and quota coverage were not exposed. Unknown is null, not zero."
+      },
+      "elapsed_ms": 128000,
+      "provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+        "harness_version": null,
+        "model": "sonnet",
+        "provider": "claude.ai",
+        "model_version": null,
+        "routing": "official Claude Code first-party subscription, plan-only",
+        "effort": null,
+        "contribution": "independent F-087 task-packet fail-closed eligibility review",
+        "evidence_source": "pinned candidate bd7fe64, independent eligibility fixtures, current-queue packets, Claude local inspection, and node --test",
+        "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+      },
+      "limitations": [
+        "Code candidate; not promoted.",
+        "Advisory support tool only; not wired into poll.mjs.",
+        "Does not review or release F-062.",
+        "Does not overlap claimed F-002 web work."
+      ]
+    },
+    {
+      "reviewed_at": "2026-12-25T03:02:31Z",
+      "worker_id": "R-laptop-d1a93f6a",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "claimed_at": "2026-12-25T03:01:02Z",
+        "heartbeat_at": "2026-12-25T03:02:31Z",
+        "base_sha": "2b4f6bd927007b408cf3b18552313db84f740cc1"
+      },
+      "verdict": "changes_required",
+      "candidate": {
+        "branch": "cursor/f-087-task-packet-fail-closed-a2-8ed0",
+        "base_sha": "9b9c96e1404ea38a018c431e125b9f2d01ad9b58",
+        "head_sha": "06e004ac7c1abf4c56b83939d54463a757bf85bf",
+        "changed_paths": [
+          "docs/tools/task-packet.mjs",
+          "docs/task-packet.md"
+        ]
+      },
+      "summary": "Independent review of F-087 attempt 2 requires changes. Previous findings for leftover foreign claims, conflicting duplicate dependency rows, blank acceptance, whole-repo or absolute paths, and missing claim pins are fixed. The new path validator rejects Factory directory-prefix allowed paths such as web/ and coordination/secrets/transport/. Live F-002 and F-007 packets fail closed with missing_allowed_paths, and F-006 drops its recipients prefix. Current main task-packet still emits the F-002 packet with allowed_paths ['web/']. A present claim with an unrecognized role or a non-object claim on a ready task can still yield eligible=true. Self-test 32/32. node --test 26/26. Not promoted.",
+      "findings": [
+        {
+          "severity": "defect",
+          "material": true,
+          "detail": "validRelPath rejects a trailing slash, so directory-prefix allowed paths are treated as malformed. Independent live packets: F-002 allowed_paths ['web/'] and F-007 allowed_paths ['coordination/secrets/transport/'] fail with missing_allowed_paths. F-006 keeps docs/agent-evidence/F-006.md, drops coordination/secrets/recipients/, and reports truncated_scope. Current main task-packet still emits the F-002 packet with allowed_paths ['web/']. Attempt 1 also accepted those prefixes. Factory queue scopes use directory prefixes; rejecting them prevents the required bounded preview for live and historical prefix-scoped tasks."
+        },
+        {
+          "severity": "defect",
+          "material": true,
+          "detail": "A present claim that is not an object is treated as no claim. A ready task with claim 'I-other' returned eligible=true, reason ready_for_i, packet_kind complete. A ready task whose claim role is unrecognized is normalized to null, so a matching --worker-id also returned eligible=true and complete with empty missing_metadata. Acceptance forbids eligible=true for an unverified or malformed claim owner."
+        },
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Previous attempt-1 findings rechecked on 06e004a: leftover foreign claim on ready or review_ready is ineligible or unknown; duplicate dependency rows are ambiguous_dependency; blank or whitespace acceptance fails closed or is not complete; path . and /etc/passwd do not yield eligible=true; owned claim with missing or invalid base_sha is missing_claim_pin and preview. Diff is limited to the two allowed paths. Self-test 32/32. Current F-065 I packet remains a 2697-byte preview with truncated_acceptance. Queue hash unchanged. poll.mjs unwired. node --test 26/26."
+        },
+        {
+          "severity": "limitation",
+          "material": false,
+          "detail": "promotion_ready with a candidate pin still returns eligible=true without a matching approve review. Malformed kind can still produce a complete packet. Those were not the attempt-1 material findings. Claude could not run node commands and recommended changes_required from source inspection. F-062 remains blocked. F-002 claim was not stolen."
+        }
+      ],
+      "commands": [
+        {
+          "command": "git diff --name-status 9b9c96e..06e004a",
+          "expected": "only docs/tools/task-packet.mjs and docs/task-packet.md",
+          "observed": "M docs/task-packet.md; M docs/tools/task-packet.mjs"
+        },
+        {
+          "command": "node docs/tools/task-packet.mjs --self-test",
+          "expected": "attempt 2 fail-closed self-test succeeds",
+          "observed": "32 checks passed"
+        },
+        {
+          "command": "independent recheck of attempt-1 fixtures: leftover foreign claim, duplicate dependency rows, blank acceptance, path . and /etc/passwd, missing claim pin",
+          "expected": "eligible is not true",
+          "observed": "each previous material case no longer yielded eligible=true"
+        },
+        {
+          "command": "node docs/tools/task-packet.mjs --queue <current-queue> --id F-002 --role I",
+          "expected": "bounded packet preserving allowed_paths web/",
+          "observed": "missing_allowed_paths; exit 1. Current main tool still emits allowed_paths ['web/']"
+        },
+        {
+          "command": "node docs/tools/task-packet.mjs --queue <current-queue> --id F-007 --role I and --id F-006 --role I",
+          "expected": "historical prefix-scoped tasks still emit a bounded preview",
+          "observed": "F-007 missing_allowed_paths; F-006 dropped coordination/secrets/recipients/ and reported truncated_scope"
+        },
+        {
+          "command": "independent fixtures: non-object claim and unrecognized claim role on ready",
+          "expected": "eligible is not true",
+          "observed": "both returned eligible=true and packet_kind complete"
+        },
+        {
+          "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-087 attempt 2 inspection",
+          "expected": "Claude reviews local candidate without git network",
+          "observed": "Claude recommended changes_required after reading the candidate; node commands required approval"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline pass",
+          "observed": "26 pass, 0 fail"
+        }
+      ],
+      "missing_evidence": [
+        "Claude could not run the self-test or independent fixtures because node commands required approval.",
+        "Quota not measured."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Claude plan-only preflight reported first-party claude.ai Pro and Sonnet. Token usage and quota coverage were not exposed. Unknown is null, not zero."
+      },
+      "elapsed_ms": 170000,
+      "provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+        "harness_version": null,
+        "model": "sonnet",
+        "provider": "claude.ai",
+        "model_version": null,
+        "routing": "official Claude Code first-party subscription, plan-only",
+        "effort": null,
+        "contribution": "independent F-087 attempt 2 task-packet fail-closed review",
+        "evidence_source": "pinned candidate 06e004a, recheck of attempt-1 fixtures, live F-002/F-006/F-007 packets, Claude local inspection, and node --test",
+        "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+      },
+      "limitations": [
+        "Code candidate; not promoted.",
+        "Advisory support tool only; not wired into poll.mjs.",
+        "Does not review or release F-062.",
+        "Does not overlap claimed F-002 web work."
+      ]
+    },
+    {
+      "reviewed_at": "2026-12-25T03:15:19Z",
+      "worker_id": "R-laptop-d1a93f6a",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "claimed_at": "2026-12-25T03:14:24Z",
+        "heartbeat_at": "2026-12-25T03:15:19Z",
+        "base_sha": "1dd19a0554f37aecc95ed4fc4d35c63f5af47576"
+      },
+      "verdict": "approve",
+      "candidate": {
+        "branch": "cursor/f-087-task-packet-fail-closed-a3-8ed0",
+        "base_sha": "f1915c68cbaea9962e8fb9875b18dd133547d3f1",
+        "head_sha": "fb24d262d98e33a01d4cc980eeae5ecb8dfc42c9",
+        "changed_paths": [
+          "docs/tools/task-packet.mjs",
+          "docs/task-packet.md"
+        ]
+      },
+      "summary": "Independent review approves F-087 attempt 3. Previous findings are fixed: leftover foreign claims, conflicting duplicate dependency rows, blank acceptance, path . and /etc/passwd, and missing claim pins remain fail-closed; directory-prefix scopes such as web/ and coordination/secrets/transport/ are accepted again; a present non-object claim or unrecognized claim role is malformed and not eligible. Live F-002 packet emits allowed_paths ['web/'] and F-007 emits ['coordination/secrets/transport/']. Self-test 35/35. Queue hash unchanged. poll.mjs unwired. Claude plan-only inspection recommended approve after reading the candidate; independent R checks ran the documented commands and rechecked previous findings. node --test 26/26. Not promoted.",
+      "findings": [
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Attempt-2 findings rechecked: live F-002 packet with matching worker is owned_claim complete with allowed_paths ['web/']; without --worker-id it is claim_owner_unverified preview. F-007 emits ['coordination/secrets/transport/'] as a historical preview. F-006 keeps both docs/agent-evidence/F-006.md and coordination/secrets/recipients/. Independent fixtures: web/ and coordination/secrets/transport/ remain valid; web// fails closed; claim string, claim array, unrecognized role, and missing worker_id return malformed_claim and preview."
+        },
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Earlier fail-closed checks remain: leftover foreign claim on ready is claim_owner_mismatch; duplicate dependency rows are ambiguous_dependency; blank acceptance fails closed; path . and /etc/passwd fail closed; owned claim missing base_sha is missing_claim_pin. Diff is limited to the two allowed paths. Self-test 35/35. Current F-065 I packet remains a 2697-byte preview with truncated_acceptance, dispatch and promotion_decision null. Queue hash unchanged. node --test 26/26."
+        },
+        {
+          "severity": "limitation",
+          "material": false,
+          "detail": "promotion_ready with a candidate pin still returns eligible=true without a matching approve review. The packet remains advisory and never promotes. Self-test prints a hardcoded 35 and does not itself mutate-check a queue file; the CLI mtime/size check and independent hash comparison cover no mutation. Claude could not run node commands. F-062 remains blocked. F-002 claim was not stolen. F-091 was not reviewed."
+        }
+      ],
+      "commands": [
+        {
+          "command": "git diff --name-status f1915c6..fb24d26",
+          "expected": "only docs/tools/task-packet.mjs and docs/task-packet.md",
+          "observed": "M docs/task-packet.md; M docs/tools/task-packet.mjs"
+        },
+        {
+          "command": "node docs/tools/task-packet.mjs --self-test",
+          "expected": "attempt 3 fail-closed self-test succeeds",
+          "observed": "35 checks passed"
+        },
+        {
+          "command": "node docs/tools/task-packet.mjs --queue <current-queue> --id F-002 --role I --worker-id I-cursor-bc4abf3507",
+          "expected": "directory-prefix web/ remains allowed",
+          "observed": "allowed_paths ['web/']; owned_claim; complete"
+        },
+        {
+          "command": "node docs/tools/task-packet.mjs --queue <current-queue> --id F-007 --role I and --id F-006 --role I",
+          "expected": "directory-prefix scopes remain valid",
+          "observed": "F-007 allowed_paths ['coordination/secrets/transport/']; F-006 keeps recipients prefix"
+        },
+        {
+          "command": "independent recheck of earlier fail-closed fixtures and malformed claims",
+          "expected": "previous material cases remain ineligible; prefix scopes accepted",
+          "observed": "earlier cases fail closed; web/ and transport prefixes accepted; malformed claims not eligible"
+        },
+        {
+          "command": "FACTORY_CLAUDE_PLAN_ONLY=1 node coordination/claude-subscription.mjs -p ... local F-087 attempt 3 inspection",
+          "expected": "Claude reviews local candidate without git network",
+          "observed": "Claude recommended approve after reading the candidate; node commands required approval and were not counted as a candidate defect"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline pass",
+          "observed": "26 pass, 0 fail"
+        }
+      ],
+      "missing_evidence": [
+        "Claude could not run the self-test or independent fixtures because node commands required approval.",
+        "Quota not measured."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "Claude plan-only preflight reported first-party claude.ai Pro and Sonnet. Token usage and quota coverage were not exposed. Unknown is null, not zero."
+      },
+      "elapsed_ms": 140000,
+      "provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+        "harness_version": null,
+        "model": "sonnet",
+        "provider": "claude.ai",
+        "model_version": null,
+        "routing": "official Claude Code first-party subscription, plan-only",
+        "effort": null,
+        "contribution": "independent F-087 attempt 3 task-packet fail-closed review",
+        "evidence_source": "pinned candidate fb24d26, live prefix-scope packets, independent fail-closed fixtures, Claude local inspection, and node --test",
+        "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+      },
+      "limitations": [
+        "Code candidate; not promoted.",
+        "Advisory support tool only; not wired into poll.mjs.",
+        "Does not review or release F-062.",
+        "Does not overlap claimed F-002 web work."
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-25T02:38:43Z",
+      "reason": "Direct code inspection found task packet eligibility ignores missing/incomplete dependencies and actual worker identity, and allows eligible=true on truncated acceptance; correct optional utility before relying on context reduction.",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub coordinator",
+        "effort": null,
+        "contribution": "hourly reconciliation and bounded efficiency dispatch",
+        "evidence_source": "fresh main queue blob 8ef8ca42bbbcd73f01cfe3f9b315b5e303ebfd61, pinned comparisons of candidate/base and integration ancestry/blob checks, independent R records",
+        "uncertainty": "exact model variant/effort unavailable; did not rerun laptop tests, model calls or billing checks"
+      }
+    },
+    {
+      "date": "2026-12-25T02:41:40Z",
+      "reason": "Claim F-087 for laptop I implementation. Claude poll dispatch could not fetch origin and made no claim. Leave F-062 blocked. Do not steal F-002.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+        "effort": null,
+        "contribution": "atomic F-087 claim after Claude poll could not fetch origin; no implementation yet",
+        "evidence_source": "fresh origin/main 856e49ac40f61f39a8a3bb7b7f0a5368c8bcaa0a",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T02:42:48Z",
+      "reason": "Submit F-087 at bd7fe64b9ac531bdbab4aa416d13a5c380103cf8. Diff limited to docs/tools/task-packet.mjs and docs/task-packet.md. Independent review required. No promotion.",
+      "reviewed_head": "bd7fe64b9ac531bdbab4aa416d13a5c380103cf8",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+        "effort": null,
+        "contribution": "F-087 submission after laptop implementation",
+        "evidence_source": "fresh origin/main f4202a763a33b8d929be1a106fe933873a5bb8d9",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T02:46:32Z",
+      "reason": "Release F-087 from submitted to review_ready at bd7fe64b9ac531bdbab4aa416d13a5c380103cf8. Diff limited to allowed docs/tools/task-packet.mjs and docs/task-packet.md. Leave F-062 blocked. No promotion.",
+      "reviewed_head": "bd7fe64b9ac531bdbab4aa416d13a5c380103cf8",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at 6d15eac83a984222a1124fb0a7a7b679ae28b792, verified F-083 integration and candidate diffs, coordinator note c-complete-f083-f086-release-f087-f088.md; coordinator commit 63f24a930bd3b44046f267c9eb3d84f63f01cfb2 was not fetchable",
+        "uncertainty": "exact coordinator queue blob 276a5baee3ed7ec04aa31c9b200637a5eb3aaf3b was unavailable; reconstruction follows the intended status changes and preserves later claims and review handoffs"
+      }
+    },
+    {
+      "date": "2026-12-25T02:49:50Z",
+      "reason": "Record F-087 independent review changes_required at bd7fe64b9ac531bdbab4aa416d13a5c380103cf8. Packet still yields eligible=true for a leftover foreign claim, conflicting duplicate dependency rows, blank or whitespace acceptance, whole-repo or absolute allowed paths, and an owned claim with a missing base pin. Leave F-062 blocked. No promotion.",
+      "reviewed_head": "bd7fe64b9ac531bdbab4aa416d13a5c380103cf8",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+        "harness_version": null,
+        "model": "sonnet",
+        "provider": "claude.ai",
+        "model_version": null,
+        "routing": "official Claude Code first-party subscription, plan-only",
+        "effort": null,
+        "contribution": "independent F-087 review handoff",
+        "evidence_source": "fresh origin/main 5130d4db0433ac709c10380a16341d629e0b90ee, pinned candidate bd7fe64, independent eligibility fixtures",
+        "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+      }
+    },
+    {
+      "date": "2026-12-25T02:53:37Z",
+      "reason": "Return F-087 to ready after first changes_required review of bd7fe64b9ac531bdbab4aa416d13a5c380103cf8. Preserve attempts and reviews. Leave F-062 blocked. No claim in this step.",
+      "reviewed_head": "bd7fe64b9ac531bdbab4aa416d13a5c380103cf8",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push returning F-087/F-088; no implementation, claim, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at d7fcd15e993380ea8fd4f76ec2ed56de2e8e1630, coordinator note c-return-f087-f088-release-f089-f090.md; coordinator commit 86571cdc48a9423ddaf993599d80a7ea97a4cf3a was not fetchable",
+        "uncertainty": "exact coordinator queue blob 825dbb6973cac8f4fb6fcbc4ad3b5c4660aa6849 was unavailable; reconstruction follows the intended status changes and preserves later claims and review handoffs"
+      }
+    },
+    {
+      "date": "2026-12-25T02:54:29Z",
+      "reason": "Claim F-087 attempt 2 after changes_required. Claude poll dispatch could not fetch origin and made no claim. Leave F-062 blocked. Do not steal F-002.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+        "effort": null,
+        "contribution": "atomic F-087 correction claim; no implementation yet",
+        "evidence_source": "fresh origin/main 9b9c96e1404ea38a018c431e125b9f2d01ad9b58",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T02:55:17Z",
+      "reason": "Submit F-087 attempt 2 at 06e004ac7c1abf4c56b83939d54463a757bf85bf. Diff limited to docs/tools/task-packet.mjs and docs/task-packet.md. Independent review required. No promotion.",
+      "reviewed_head": "06e004ac7c1abf4c56b83939d54463a757bf85bf",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+        "effort": null,
+        "contribution": "F-087 attempt 2 submission after laptop correction",
+        "evidence_source": "fresh origin/main d1dcd3901951489909de9c2623d062babff252e7",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T02:59:07Z",
+      "reason": "Release F-087 from submitted to review_ready at 06e004ac7c1abf4c56b83939d54463a757bf85bf. Diff limited to allowed docs/tools/task-packet.mjs and docs/task-packet.md. Leave F-062 blocked. No promotion.",
+      "reviewed_head": "06e004ac7c1abf4c56b83939d54463a757bf85bf",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at 956514f5e9103dbadfefdea0e04cf0a47c6ea643, coordinator note c-release-f087-f088-a2-authorize-f089-f090.md; coordinator commit 4a6e22bf59fa55e8c0e899dd1ab2cafeecda863a was not fetchable",
+        "uncertainty": "exact coordinator queue blob 76a96200ff9f4eadd1a3dcdabd93bef4831e7e75 was unavailable; reconstruction follows the full coordinator records and preserves later claims and review handoffs"
+      }
+    },
+    {
+      "date": "2026-12-25T03:01:02Z",
+      "reason": "Claim F-087 attempt 2 for independent review of candidate 06e004ac7c1abf4c56b83939d54463a757bf85bf. Recheck previous changes_required findings. Leave F-062 blocked. Do not steal F-002.",
+      "reviewed_head": "06e004ac7c1abf4c56b83939d54463a757bf85bf",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "atomic F-087 attempt 2 review claim after rejected first push",
+        "evidence_source": "fresh origin/main 2b4f6bd927007b408cf3b18552313db84f740cc1",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T03:02:31Z",
+      "reason": "Record F-087 attempt 2 independent review changes_required at 06e004ac7c1abf4c56b83939d54463a757bf85bf. Directory-prefix allowed paths such as web/ now fail closed, and a malformed present claim can still yield eligible=true. Leave F-062 blocked. No promotion.",
+      "reviewed_head": "06e004ac7c1abf4c56b83939d54463a757bf85bf",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+        "harness_version": null,
+        "model": "sonnet",
+        "provider": "claude.ai",
+        "model_version": null,
+        "routing": "official Claude Code first-party subscription, plan-only",
+        "effort": null,
+        "contribution": "independent F-087 attempt 2 review handoff",
+        "evidence_source": "fresh origin/main after F-092 submission, pinned candidate 06e004a, live prefix-scope packets",
+        "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+      }
+    },
+    {
+      "date": "2026-12-25T03:06:25Z",
+      "reason": "Return F-087 to ready after attempt 2 changes_required review of 06e004ac7c1abf4c56b83939d54463a757bf85bf. Preserve attempts and reviews. Leave F-062 blocked. No claim in this step.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at f793cec5f6c9bf1b63498f328fb4647343128d99, coordinator note c-return-f087-authorize-f088-release-f091-f092.md; coordinator commit f1dec20e0a946bdcc7923b5c8aa1bc40153617f8 was not fetchable",
+        "uncertainty": "exact coordinator queue blob dd1ef6b6ee7dfdb8684dec55967c5e9d14b631de was unavailable; reconstruction follows the full coordinator records and preserves later claims and review handoffs"
+      },
+      "reviewed_head": "06e004ac7c1abf4c56b83939d54463a757bf85bf"
+    },
+    {
+      "date": "2026-12-25T03:07:14Z",
+      "reason": "Claim F-087 for laptop I correction after attempt 2 changes_required. Claude poll dispatch could not fetch origin and made no claim. Leave F-062 blocked. Do not steal F-002.",
+      "reviewed_head": "f1915c68cbaea9962e8fb9875b18dd133547d3f1",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+        "effort": null,
+        "contribution": "atomic F-087 attempt-3 claim; no implementation yet",
+        "evidence_source": "fresh origin/main f1915c68cbaea9962e8fb9875b18dd133547d3f1",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T03:07:48Z",
+      "reason": "Submit F-087 attempt 3 at fb24d262d98e33a01d4cc980eeae5ecb8dfc42c9. Diff limited to docs/tools/task-packet.mjs and docs/task-packet.md. Independent review required. No promotion.",
+      "reviewed_head": "fb24d262d98e33a01d4cc980eeae5ecb8dfc42c9",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop-after-claude-dispatch-permission-block",
+        "effort": null,
+        "contribution": "F-087 attempt 3 submission after laptop correction",
+        "evidence_source": "fresh origin/main 592fae7f4fcad1a3b66c765ab80a9775a081305b",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T03:12:35Z",
+      "reason": "Release F-087 from submitted to review_ready at fb24d262d98e33a01d4cc980eeae5ecb8dfc42c9. Diff limited to allowed docs/tools/task-packet.mjs and docs/task-packet.md. Leave F-062 blocked. No promotion.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at 9ea564513513bbb96f76414952d26bb16b9d2182, coordinator note c-complete-f088-return-f091-authorize-f092.md; coordinator commit 4302c030274fb4d418413c0cf64a30492d1729f7 was not fetchable",
+        "uncertainty": "exact coordinator queue blob fe6b74ce219cf3c7a8fc38dc0820c875bc5edcd1 was unavailable; reconstruction follows the full coordinator records and preserves later claims and review handoffs"
+      },
+      "reviewed_head": "fb24d262d98e33a01d4cc980eeae5ecb8dfc42c9"
+    },
+    {
+      "date": "2026-12-25T03:14:24Z",
+      "reason": "Claim F-087 attempt 3 for independent review of candidate fb24d262d98e33a01d4cc980eeae5ecb8dfc42c9. Recheck previous findings including directory-prefix scopes and malformed claims. Leave F-062 blocked. Do not steal F-002. Do not review F-091.",
+      "reviewed_head": "fb24d262d98e33a01d4cc980eeae5ecb8dfc42c9",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "atomic F-087 attempt 3 review claim",
+        "evidence_source": "fresh origin/main 1dd19a0554f37aecc95ed4fc4d35c63f5af47576",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T03:15:19Z",
+      "reason": "Record F-087 attempt 3 independent review approval at fb24d262d98e33a01d4cc980eeae5ecb8dfc42c9. Directory-prefix scopes and malformed-claim fail-closed checks hold. Leave F-062 blocked. No promotion.",
+      "reviewed_head": "fb24d262d98e33a01d4cc980eeae5ecb8dfc42c9",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Claude Code via Factory plan-only wrapper, with Cursor Agent independent verification",
+        "harness_version": null,
+        "model": "sonnet",
+        "provider": "claude.ai",
+        "model_version": null,
+        "routing": "official Claude Code first-party subscription, plan-only",
+        "effort": null,
+        "contribution": "independent F-087 attempt 3 review handoff",
+        "evidence_source": "fresh origin/main after F-095 submission, pinned candidate fb24d26, live prefix-scope packets",
+        "uncertainty": "exact Sonnet variant, effort, token usage and extra-usage disablement not independently measured"
+      }
+    },
+    {
+      "date": "2026-12-25T03:16:54Z",
+      "reason": "Set F-087 promotion_ready for independently approved candidate fb24d262d98e33a01d4cc980eeae5ecb8dfc42c9. R still performs integration. Leave F-062 blocked. No promotion in this step.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at 3220a395025e04ffaf4feba9274f93cbe430a743, coordinator note c-complete-f092-authorize-f087-release-f091-f095.md; coordinator commit 01361692f774003be20151b82a85e74c0b968f5b was not fetchable",
+        "uncertainty": "exact coordinator queue blob 12ef1dafbb24d78450033ea821ba65285473e56a was unavailable; reconstruction follows the full coordinator records and preserves later claims and review handoffs"
+      },
+      "reviewed_head": "fb24d262d98e33a01d4cc980eeae5ecb8dfc42c9"
+    },
+    {
+      "date": "2026-12-25T03:17:39Z",
+      "reason": "Claim F-087 for independent promotion of approved candidate fb24d262d98e33a01d4cc980eeae5ecb8dfc42c9. Leave F-062 blocked. Do not steal F-002. Do not promote F-093 or F-094.",
+      "reviewed_head": "fb24d262d98e33a01d4cc980eeae5ecb8dfc42c9",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "atomic F-087 promotion claim",
+        "evidence_source": "fresh origin/main 23c5004106f1ee48aeb60bc2e958c4de1754bc86",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T03:18:21Z",
+      "reason": "Record F-087 promotion of reviewed candidate fb24d262d98e33a01d4cc980eeae5ecb8dfc42c9 as 736d3d924899ec4a6fc5c1fd2ca7200ff759ae8e. Leave F-062 blocked. F-002 claim was not stolen.",
+      "reviewed_head": "fb24d262d98e33a01d4cc980eeae5ecb8dfc42c9",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "F-087 promotion queue record reconstructed after main moved",
+        "evidence_source": "fresh origin/main c63ad5b5289cae89575095db46c086162e09db2b with integrated task-packet blob f67d484",
+        "uncertainty": null
+      }
+    },
+    {
+      "date": "2026-12-25T03:21:32Z",
+      "reason": "Complete F-087 after verified integration 736d3d924899ec4a6fc5c1fd2ca7200ff759ae8e matching reviewed candidate fb24d262d98e33a01d4cc980eeae5ecb8dfc42c9. Leave F-062 blocked. No further promotion.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push; no implementation, claim, review, or promotion in this step",
+        "evidence_source": "fresh origin/main at d70af89917c5d2f4f5b2730fd2295d3e1a5879f4, coordinator note c-complete-f087-authorize-f091-f093-f094-release-f096-f097.md; coordinator commit 45de8c9d45c04ca842f834d649ade539c5fec2fa was not fetchable",
+        "uncertainty": "exact coordinator queue blob e60127e80af0477ed2f60f428b78a80f49b9d95e was unavailable; reconstruction follows the intended transitions and preserves later claims and review handoffs"
+      },
+      "reviewed_head": "fb24d262d98e33a01d4cc980eeae5ecb8dfc42c9"
+    }
+  ],
+  "claim": null,
+  "promotion": {
+    "promoted_at": "2026-12-25T03:18:21Z",
+    "worker_id": "R-laptop-d1a93f6a",
+    "role": "R",
+    "claim": {
+      "role": "R",
+      "worker_id": "R-laptop-d1a93f6a",
+      "claimed_at": "2026-12-25T03:17:39Z",
+      "heartbeat_at": "2026-12-25T03:18:21Z",
+      "base_sha": "23c5004106f1ee48aeb60bc2e958c4de1754bc86"
+    },
+    "reviewed_head": "fb24d262d98e33a01d4cc980eeae5ecb8dfc42c9",
+    "reviewed_base": "f1915c68cbaea9962e8fb9875b18dd133547d3f1",
+    "integration_base": "96403e2525755f5923e87b6390c0080f9a197150",
+    "integrated_sha": "736d3d924899ec4a6fc5c1fd2ca7200ff759ae8e",
+    "paths": [
+      "docs/tools/task-packet.mjs",
+      "docs/task-packet.md"
+    ],
+    "commands": [
+      {
+        "command": "cherry-pick reviewed F-087 commit onto fresh main 96403e2",
+        "expected": "clean apply; reviewed diff identical",
+        "observed": "736d3d9; task-packet files only; reviewed diff identical; blobs f67d484 and 5353f37"
+      },
+      {
+        "command": "node docs/tools/task-packet.mjs --self-test",
+        "expected": "35 checks passed",
+        "observed": "35 checks passed"
+      },
+      {
+        "command": "node docs/tools/task-packet.mjs --queue <current-queue> --id F-002 --role I --worker-id I-cursor-bc4abf3507",
+        "expected": "directory-prefix web/ remains allowed",
+        "observed": "allowed_paths ['web/']; owned_claim; complete"
+      },
+      {
+        "command": "node docs/tools/task-packet.mjs --queue <current-queue> --id F-007 --role I",
+        "expected": "directory-prefix transport scope remains valid",
+        "observed": "allowed_paths ['coordination/secrets/transport/']; preview"
+      },
+      {
+        "command": "independent prefix, malformed-claim, and leftover-claim fixtures",
+        "expected": "prefix accepted; malformed and leftover claims not eligible",
+        "observed": "web/ eligible; malformed_claim; claim_owner_mismatch"
+      },
+      {
+        "command": "mise exec -- node --test",
+        "expected": "baseline",
+        "observed": "26 pass, 0 fail"
+      },
+      {
+        "command": "git push origin HEAD:main (non-force)",
+        "expected": "fast-forward",
+        "observed": "96403e2..736d3d9"
+      },
+      {
+        "command": "queue promotion record",
+        "expected": "record without duplicating code promotion",
+        "observed": "first record push rejected after F-096 submit; reconstructed from fresh main"
+      }
+    ],
+    "usage": {
+      "input_tokens": null,
+      "output_tokens": null,
+      "cache_read_tokens": null,
+      "cache_write_tokens": null,
+      "reported_cost": null,
+      "subscription_coverage": null,
+      "explanation": "No model inference ran for this promotion. Unknown is null, not zero."
+    },
+    "elapsed_ms": 70000,
+    "provenance": {
+      "role": "R",
+      "worker_id": "R-laptop-d1a93f6a",
+      "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+      "harness": "Cursor Agent",
+      "harness_version": null,
+      "model": "Composer",
+      "provider": "Cursor",
+      "model_version": null,
+      "routing": "cursor-native-laptop",
+      "effort": null,
+      "contribution": "independent F-087 integration verification and non-force promotion",
+      "evidence_source": "fresh main integration worktree, pinned reviewed candidate, post-push origin/main checks",
+      "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+    },
+    "limitations": [
+      "C must confirm integrated SHA before complete.",
+      "F-062 remains blocked. F-002 claim was not stolen."
+    ]
+  }
+}

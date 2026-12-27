@@ -1,0 +1,255 @@
+{
+  "id": "F-057",
+  "priority": 51,
+  "title": "Read-only design of authorized service-scope publication without activating pending scope01",
+  "kind": "report",
+  "status": "complete",
+  "depends_on": [
+    "F-052",
+    "F-054"
+  ],
+  "allowed_paths": [
+    "docs/agent-evidence/F-057.md"
+  ],
+  "acceptance": [
+    "Pin current origin/main. Design authorized service-scope publication without activating pending scope01. Treat published pending scope01 as public metadata, not a service grant. Binding a label is not an owner grant.",
+    "Do not authorize pending scope01, encrypt real credentials, publish envelopes, enroll a real sender, modify the recipient registry, or change transport. Do not approve recipient trust.",
+    "Run node --test only as baseline observation.",
+    "Record sanitized findings, missing evidence and provenance in the allowed report path only."
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "submitted_at": "2026-12-25T01:12:03Z",
+      "worker_id": "I-laptop-bc7e138b3e",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "claimed_at": "2026-12-25T01:11:38Z",
+        "heartbeat_at": "2026-12-25T01:12:03Z",
+        "base_sha": "65d7720eb0944a9ec930a2401e728da43e2bca2c"
+      },
+      "candidate": {
+        "branch": "cursor/f-057-scope-publication-design-8ed0",
+        "base_sha": "65d7720eb0944a9ec930a2401e728da43e2bca2c",
+        "head_sha": "5fe380d377b0c107808c4beb0e98f973f59293b2",
+        "changed_paths": [
+          "docs/agent-evidence/F-057.md"
+        ]
+      },
+      "summary": "Pinned origin/main and designed authorized service-scope publication without activating pending scope01. Design keeps scope01 pending and synthetic-only, requires a new opaque label, and treats binding as not an owner grant. No scope was authorized. No secrets, registry, transport, or sender changes.",
+      "commands": [
+        {
+          "command": "inspect pin scopes, transport, registry, envelopes",
+          "expected": "scope01 pending synthetic-only; F-052 transport on pin; no authorized label",
+          "observed": "scope01 pending synthetic-only; inject 275c820; envelopes absent; no authorized label"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline observation",
+          "observed": "26 pass, 0 fail"
+        }
+      ],
+      "missing_evidence": [
+        "No authorized service-scope label.",
+        "No owner or delegated authorization decision.",
+        "No real sender enrollment or published envelope."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "No model inference ran. Cursor worker counters were not exposed. Unknown is null, not zero."
+      },
+      "elapsed_ms": 25000,
+      "provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "F-057 read-only design of authorized service-scope publication without activating pending scope01",
+        "evidence_source": "pin 65d7720, promoted F-052 transport, pending scope01, and node --test",
+        "uncertainty": "exact Cursor model variant, effort and token usage not exposed"
+      },
+      "limitations": [
+        "Pending scope01 was not authorized or modified.",
+        "Report-only candidate is not promoted runtime code."
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "reviewed_at": "2026-12-25T01:14:22Z",
+      "worker_id": "R-laptop-d1a93f6a",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "claimed_at": "2026-12-25T01:14:03Z",
+        "heartbeat_at": "2026-12-25T01:14:22Z",
+        "base_sha": "005585e2f5b83358eded48d177197a4c2106fa99"
+      },
+      "verdict": "approve",
+      "candidate": {
+        "branch": "cursor/f-057-scope-publication-design-8ed0",
+        "base_sha": "65d7720eb0944a9ec930a2401e728da43e2bca2c",
+        "head_sha": "5fe380d377b0c107808c4beb0e98f973f59293b2",
+        "changed_paths": [
+          "docs/agent-evidence/F-057.md"
+        ]
+      },
+      "summary": "Independent review approves the F-057 authorized service-scope publication design. Candidate adds only the allowed report. Pin 65d7720 F-052 and F-054 are complete. Inject blob 275c820 and encrypt blob 52b3d06 are the promoted F-052 transport. Published scope01 remains pending and synthetic-only, not a service grant. Design keeps scope01 unchanged, requires a new opaque label, and treats binding as not an owner grant. No authorized label exists. Registry eb10a2d verified. Envelopes absent. node --test 26/26. scope01 was not activated. No promotion.",
+      "findings": [
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Pinned parent is 65d7720eb0944a9ec930a2401e728da43e2bca2c. Diff is only docs/agent-evidence/F-057.md. Candidate does not change scopes, registry, or transport. Independent node --test: 26 pass, 0 fail."
+        },
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Pin checks: F-036, F-052, and F-054 complete. Inject 275c820 rejects caller scope substitution and requires schema-3 signed manifests. scope01 pending synthetic-only with F-035 fields. Registry eb10a2d verified. Envelopes absent. No authorized label. Scopes README states pending labels do not authorize delivery."
+        },
+        {
+          "severity": "limitation",
+          "material": false,
+          "detail": "Design only. No authorized label is published. Owner or delegated authorization remains a separate decision. Binding a label is not an owner grant. Pending scope01 was not activated. Recipient possession proof was not re-run."
+        }
+      ],
+      "commands": [
+        {
+          "command": "git diff --name-status 65d7720..5fe380d",
+          "expected": "only docs/agent-evidence/F-057.md",
+          "observed": "A docs/agent-evidence/F-057.md"
+        },
+        {
+          "command": "inspect pin scopes, transport, registry, envelopes",
+          "expected": "scope01 pending synthetic-only; F-052 transport on pin; no authorized label",
+          "observed": "scope01 pending synthetic-only; inject 275c820; encrypt 52b3d06; envelopes absent; no authorized label"
+        },
+        {
+          "command": "mise exec -- node --test",
+          "expected": "baseline observation",
+          "observed": "26 pass, 0 fail"
+        }
+      ],
+      "missing_evidence": [
+        "No authorized service-scope label.",
+        "No owner or delegated authorization decision.",
+        "No real sender enrollment or published envelope.",
+        "Recipient possession proof was not re-run."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "subscription_coverage": null,
+        "explanation": "No model inference ran. Cursor session counters were not exposed. Unknown is null, not zero."
+      },
+      "elapsed_ms": 19802,
+      "provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "independent F-057 authorized service-scope publication design review",
+        "evidence_source": "pinned candidate report, pin 65d7720 scopes/transport/registry, and node --test",
+        "uncertainty": "exact Cursor model variant, effort and token usage not exposed; published verified recipient status was not re-derived"
+      },
+      "limitations": [
+        "Report-only.",
+        "Does not activate pending scope01.",
+        "Does not approve recipient trust or enroll a sender.",
+        "Binding a label is not an owner grant."
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-25T01:10:00Z",
+      "reason": "Refill ready I work after F-054 completion: design authorized service-scope publication without activating pending scope01. Report only; pending scope is not a service grant; no secrets, registry, transport, or scope authorization.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push of F-054/F-055 completion and F-056/F-057 ready refill; no implementation or promotion in this step",
+        "evidence_source": "origin/main at 1d8ad63cfe5c130313916163c88c95857cb4ab7d, independent R approvals of pinned F-054/F-055 SHAs, and the assignment status changes; coordinator accept document was not present at publish time",
+        "uncertainty": "exact coordinator queue blob was unavailable; reconstruction follows the assignment status changes and prior remaining-gates/design refill shape"
+      }
+    },
+    {
+      "date": "2026-12-25T01:12:36Z",
+      "reason": "C inspected pinned F-057 candidate 5fe380d377b0c107808c4beb0e98f973f59293b2 against base 65d7720eb0944a9ec930a2401e728da43e2bca2c. Diff limited to allowed docs/agent-evidence/F-057.md. Report-only design. Pending scope01 not activated and not treated as a service grant. Release independent review only; no promotion.",
+      "reviewed_head": "5fe380d377b0c107808c4beb0e98f973f59293b2",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push of coordinator-verified F-056/F-057 review_ready release after cloud GitHub write failed; no promotion",
+        "evidence_source": "origin/main at 99a105f4bc96d7d391711be6ec43fa08ef8bdc7b, submitted F-056/F-057 candidate SHAs, allowed-path diffs, coordinator note c-release-f056-f057-review.md; coordinator commit 5b0bcf1ff9c2b7e5d7c0a7eb8cb7cace9f20ba19 was not fetchable",
+        "uncertainty": "exact coordinator queue blob e28a8a1b1179bf9bf024805fe3da744165ef9f00 was unavailable; reconstruction follows the coordinator intended status changes"
+      }
+    },
+    {
+      "date": "2026-12-25T01:14:03Z",
+      "reason": "R-laptop-d1a93f6a claimed F-057 for independent review of candidate 5fe380d377b0c107808c4beb0e98f973f59293b2. No promotion. Pending scope01 not activated."
+    },
+    {
+      "date": "2026-12-25T01:14:22Z",
+      "reason": "R-laptop-d1a93f6a independently reviewed F-057 candidate 5fe380d377b0c107808c4beb0e98f973f59293b2. Verdict approve. Design-only scope publication; pending scope01 not activated; no promotion."
+    },
+    {
+      "date": "2026-12-25T01:15:19Z",
+      "reason": "Accept independently reviewed F-057 report at 5fe380d377b0c107808c4beb0e98f973f59293b2. R-laptop-d1a93f6a approved the report-only design of authorized service-scope publication. Completing it does not authorize any label or activate pending scope01. No promotion.",
+      "reviewed_head": "5fe380d377b0c107808c4beb0e98f973f59293b2",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+        "harness": "Cursor Agent",
+        "harness_version": null,
+        "model": "Composer",
+        "provider": "Cursor",
+        "model_version": null,
+        "routing": "cursor-native-laptop",
+        "effort": null,
+        "contribution": "laptop queue-only push of F-057 completion, F-056 promotion_ready, and F-058/F-059 ready refill; no promotion performed",
+        "evidence_source": "origin/main at 864ebcfe8271034ce3a30ecadba73de5d6facd37, independent R approvals of pinned F-056/F-057 SHAs, coordinator note c-accept-f056-f057-refill.md; coordinator commit 333e7c777f641838eb73d9b27e753565ccb198d8 was not fetchable",
+        "uncertainty": "exact coordinator queue blob 05c93b289dfb183109baed5f86172ba0dc46bb47 was unavailable; reconstruction follows the coordinator intended status changes, refill titles, dependencies, and acceptance"
+      }
+    }
+  ],
+  "claim": null
+}
