@@ -78516,14 +78516,8 @@
         "Owner laptop only. Pin origin/main and reviewed F-158 attempt 3 report head e6736e04da5ec9bb5b218c2e24bd6f31dbf8726b plus private bundle job:local:f158f170trial03-private-bundle. Document sanitized measured usage for Factory run a70fcb33-335b-4ef4-8d98-2e72c37253a5 only: observed adapter/model, canonical numeric token fields when present, reported USD when present, and explicit null/unknown for subscription_coverage and actual_charges when not authoritatively observed.",
         "Include a compact table mapping private observed fields to the queue attempt usage six-field schema and a completeness label per F-029 rules (unknown not zero). Explain why F-158 attempt 3 queue submission kept usage null and what may vs may not be copied into future queue records without rewriting F-158 history or editing coordination/queue.json. No credentials, prompts, private paths, or raw logs on GitHub. Report-only docs/agent-evidence/F-197.md; independent R review. No new Factory/Claude inference unless owner separately authorizes."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-27T19:05:07.000Z",
-        "heartbeat_at": "2026-12-27T19:05:07.000Z",
-        "base_sha": "30e17e19747b725866a255394e06ba945216418e"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -78591,7 +78585,100 @@
           }
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-27T19:06:09.000Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-27T19:05:07.000Z",
+            "heartbeat_at": "2026-12-27T19:06:09.000Z",
+            "base_sha": "30e17e19747b725866a255394e06ba945216418e"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "claude/f-197-trial03-usage-8ed0",
+            "base_sha": "d346e8e0582aaca249d7f477df4ede6bbc74fd89",
+            "head_sha": "e41a0edeb584272f159021590e35460ef51a3485",
+            "changed_paths": [
+              "docs/agent-evidence/F-197.md"
+            ]
+          },
+          "summary": "Independent review approves F-197 attempt 1. Sole diff docs/agent-evidence/F-197.md. Sanitized trial03 usage for run a70fcb33-335b-4ef4-8d98-2e72c37253a5: private cli-result input/output/cacheRead/cacheWrite/usd independently match published table and F-158 reviews[0]; subscription_coverage and actual_charges stay null with partial F-029 label; no F-158 queue rewrite. Public report uses opaque job:local locator only; no credentials, prompts, or filesystem paths on GitHub. node --test 26/26 on candidate. Not merged or complete.",
+          "findings": [
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "Private cli-result contains a prompt and absolute patch path; those fields are correctly omitted from the public report."
+            },
+            {
+              "severity": "observation",
+              "material": false,
+              "detail": "F-197 submit attempt keeps top-level usage null (report task); mapped values live only in the evidence report per acceptance."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-only d346e8e..e41a0ede",
+              "expected": "report only",
+              "observed": "docs/agent-evidence/F-197.md"
+            },
+            {
+              "command": "private bundle cli-result for run a70fcb33 (local read)",
+              "expected": "token fields + usd map to queue schema",
+              "observed": "input 14 output 3707 cacheRead 300823 cacheWrite 50467 usd 0.2690483; adapter claude model sonnet; status verified"
+            },
+            {
+              "command": "cross-check queue F-158.reviews[0] usage evidence",
+              "expected": "same measured numbers",
+              "observed": "match"
+            },
+            {
+              "command": "public report sanitization regex scan",
+              "expected": "no home paths, credentials, or raw logs",
+              "observed": "pass; job:local locator only"
+            },
+            {
+              "command": "mise exec -- node --test on detached e41a0ede",
+              "expected": "26/26",
+              "observed": "26 pass, 0 fail"
+            }
+          ],
+          "missing_evidence": [
+            "subscription_coverage and actual_charges not independently observed beyond private provider fields; remain null.",
+            "Did not re-run Factory job or live billing audit."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Deterministic review only; no new inference; reviewer session counters not exposed."
+          },
+          "elapsed_ms": 480000,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Cloud Agent (self-hosted private worker execution)",
+            "model": "Grok",
+            "provider": "Cursor",
+            "model_version": "grok-4.7",
+            "routing": "cursor cloud agent on owner-connected private worker; darwin shell",
+            "contribution": "F-197 attempt 1 independent usage-snapshot report review",
+            "evidence_source": "candidate e41a0edeb584272f159021590e35460ef51a3485; local private bundle cli-result for run a70fcb33; queue F-158 review cross-check",
+            "uncertainty": "Private bundle bytes are operator-local, not tamper-evident attestation; billing authority fields remain unknown."
+          },
+          "limitations": [
+            "Not merged to main.",
+            "Not promoted or complete."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-27T19:00:53Z",
@@ -78677,6 +78764,24 @@
             "contribution": "F-197 review claim only",
             "evidence_source": "origin/main 30e17e19747b725866a255394e06ba945216418e",
             "uncertainty": null
+          }
+        },
+        {
+          "date": "2026-12-27T19:06:09.000Z",
+          "reason": "Independent review approves F-197 attempt 1 candidate e41a0edeb584272f159021590e35460ef51a3485. Sanitized usage snapshot only; not merged.",
+          "reviewed_head": "e41a0edeb584272f159021590e35460ef51a3485",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Cloud Agent (self-hosted private worker execution)",
+            "model": "Grok",
+            "provider": "Cursor",
+            "model_version": "grok-4.7",
+            "routing": "cursor cloud agent on owner-connected private worker; darwin shell",
+            "contribution": "F-197 attempt 1 independent usage-snapshot report review",
+            "evidence_source": "candidate e41a0edeb584272f159021590e35460ef51a3485; local private bundle cli-result for run a70fcb33; queue F-158 review cross-check",
+            "uncertainty": "Private bundle bytes are operator-local, not tamper-evident attestation; billing authority fields remain unknown."
           }
         }
       ]
@@ -82159,5 +82264,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-27T19:05:07.000Z"
+  "updated_at": "2026-12-27T19:06:09.000Z"
 }
