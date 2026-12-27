@@ -1,8 +1,10 @@
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { constants, closeSync, fstatSync, lstatSync, mkdirSync, openSync, readSync, realpathSync, renameSync, writeFileSync } from 'node:fs';
+import { constants, closeSync, fstatSync, lstatSync, mkdirSync, mkdtempSync, openSync, readSync, realpathSync, renameSync, rmSync, unlinkSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { basename, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import assert from 'node:assert/strict';
 
 const factory = fileURLToPath(new URL('../../', import.meta.url));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -10,6 +12,14 @@ const hex = (value, size) => typeof value === 'string' && value.length === size 
 const alias = value => typeof value === 'string' && /^[a-z0-9][a-z0-9_-]{0,39}$/.test(value);
 const fields = (value, names) => value !== null && typeof value === 'object' && !Array.isArray(value) &&
   Object.keys(value).length === names.length && names.every(name => Object.hasOwn(value, name));
+
+const GIT_ENV_KEYS = ['PATH', 'HOME', 'TMPDIR', 'LANG'];
+const CHILD_IDENTITY_KEYS = ['USER', 'LOGNAME'];
+const CHILD_FACTORY_KEYS = ['FACTORY_CLAUDE_REAL_BIN', 'FACTORY_CLAUDE_BIN'];
+export const CREDENTIAL_OVERRIDE_KEYS = [
+  'ANTHROPIC_API_KEY', 'ANTHROPIC_AUTH_TOKEN', 'ANTHROPIC_OAUTH_TOKEN', 'ANTHROPIC_BASE_URL',
+  'CLAUDE_CODE_OAUTH_TOKEN', 'CLAUDE_CODE_USE_BEDROCK', 'CLAUDE_CODE_USE_VERTEX', 'CLAUDE_CODE_USE_FOUNDRY'
+];
 
 class Rejected extends Error {}
 function need(condition, reason) {
@@ -41,9 +51,23 @@ function inside(root, target) {
   const path = relative(root, target);
   return path === '' || (!isAbsolute(path) && path !== '..' && !path.startsWith('..' + sep));
 }
-function gitEnv() {
-  return Object.fromEntries(['PATH', 'HOME', 'TMPDIR', 'LANG'].filter(key => process.env[key] !== undefined)
-    .map(key => [key, process.env[key]]));
+export function gitEnv(source = process.env) {
+  return Object.fromEntries(GIT_ENV_KEYS.filter(key => source[key] !== undefined)
+    .map(key => [key, source[key]]));
+}
+export function childEnv(source = process.env) {
+  const env = Object.fromEntries([...GIT_ENV_KEYS, ...CHILD_IDENTITY_KEYS, ...CHILD_FACTORY_KEYS]
+    .filter(key => source[key] !== undefined)
+    .map(key => [key, source[key]]));
+  for (const key of CREDENTIAL_OVERRIDE_KEYS) delete env[key];
+  return env;
+}
+export function claudeChildEnv(source = process.env) {
+  need(source.FACTORY_CLAUDE_PLAN_ONLY === '1', 'plan_only_required');
+  const env = childEnv(source);
+  env.FACTORY_CLAUDE_PLAN_ONLY = '1';
+  env.FACTORY_TRUST_NATIVE = '1';
+  return env;
 }
 function git(cwd, ...args) {
   const result = spawnSync('git', ['-c', 'core.hooksPath=/dev/null', '-c', 'protocol.file.allow=always', ...args], {
@@ -107,14 +131,12 @@ function run(descriptorPath, registryPath, statePath) {
     git(repo, 'rev-parse', 'HEAD').trim() === job.commit &&
     git(repo, 'status', '--porcelain', '--untracked-files=all') === '', 'target_not_at_clean_pin');
 
-  const env = gitEnv();
   if (job.adapter === 'claude' && !approved.cancelled) {
     need(process.platform === 'darwin' && process.env.FACTORY_EXECUTION_HOST === 'owner_laptop' &&
       process.env.FACTORY_TRUST_NATIVE === '1' && process.env.FACTORY_CLAUDE_PLAN_ONLY === '1',
     'native_execution_not_approved');
     const wrapper = join(factory, 'coordination', 'claude-subscription.mjs');
-    env.FACTORY_CLAUDE_PLAN_ONLY = '1';
-    env.FACTORY_TRUST_NATIVE = '1';
+    const env = claudeChildEnv(process.env);
     const check = spawnSync(process.execPath, [wrapper, '--check'], { env, timeout: 35000, maxBuffer: 1024 * 1024 });
     need(check.status === 0, 'plan_preflight_failed');
   }
@@ -127,6 +149,7 @@ function run(descriptorPath, registryPath, statePath) {
     throw error;
   }
 
+  const runEnv = job.adapter === 'claude' ? claudeChildEnv(process.env) : childEnv(process.env);
   let output = { jobId: job.id, status: 'failed', category: 'local_execution_failed' };
   try {
     if (approved.cancelled) {
@@ -143,7 +166,7 @@ function run(descriptorPath, registryPath, statePath) {
       const wrapper = join(root, 'claude-subscription.mjs');
       writeFileSync(wrapper, file(join(factory, 'coordination', 'claude-subscription.mjs'), 131072),
         { flag: 'wx', mode: 0o700 });
-      env.FACTORY_CLAUDE_BIN = wrapper;
+      runEnv.FACTORY_CLAUDE_BIN = wrapper;
     }
     const data = join(root, 'data');
     // The existing kernel permits its mock solver only through the built-in demo fixture.
@@ -151,7 +174,7 @@ function run(descriptorPath, registryPath, statePath) {
     const args = job.adapter === 'mock' ? [cli, 'demo', '--data', data] :
       [cli, 'run', '--repo', checkout, '--config', configPath, '--data', data, '--adapter', 'claude',
         '--model', 'sonnet', '--context', job.context, '--timeout', String(job.timeout), '--prompt=' + recipe.prompt];
-    const result = spawnSync(process.execPath, args, { env, encoding: 'utf8', maxBuffer: 4 * 1024 * 1024 });
+    const result = spawnSync(process.execPath, args, { env: runEnv, encoding: 'utf8', maxBuffer: 4 * 1024 * 1024 });
     writeFileSync(join(root, 'cli-result.json'), result.stdout ?? '', { flag: 'wx', mode: 0o600 });
     writeFileSync(join(root, 'cli-stderr.log'), result.stderr ?? '', { flag: 'wx', mode: 0o600 });
     if (result.status === 0 && !result.error) {
@@ -175,13 +198,80 @@ function run(descriptorPath, registryPath, statePath) {
   }
 }
 
+function mockClaudeRequiresUser() {
+  return `#!/bin/sh
+if [ "$1" = "auth" ] && [ "$2" = "status" ]; then
+  if [ -z "$USER" ]; then exit 1; fi
+  printf '%s\\n' '{"loggedIn":true,"authMethod":"claude.ai","apiProvider":"firstParty","subscriptionType":"pro"}'
+  exit 0
+fi
+exit 1
+`;
+}
+
+function selfTest() {
+  const results = [];
+  const check = (name, fn) => { fn(); results.push(name); };
+  const wrapper = join(factory, 'coordination', 'claude-subscription.mjs');
+  const baseSource = {
+    PATH: process.env.PATH,
+    HOME: process.env.HOME ?? '/tmp',
+    TMPDIR: process.env.TMPDIR ?? '/tmp',
+    LANG: process.env.LANG ?? 'C',
+    USER: 'bridge-fixture-user',
+    FACTORY_CLAUDE_PLAN_ONLY: '1',
+    FACTORY_TRUST_NATIVE: '1'
+  };
+  const scratch = mkdtempSync(join(tmpdir(), 'runtime-bridge-self-test-'));
+  const fake = join(scratch, 'mock-claude');
+  writeFileSync(fake, mockClaudeRequiresUser(), { mode: 0o700 });
+  try {
+    check('childEnv omits credential overrides', () => {
+      const env = childEnv({ ...baseSource, ANTHROPIC_API_KEY: 'must-not-appear', CLAUDE_CODE_OAUTH_TOKEN: 'x' });
+      for (const key of CREDENTIAL_OVERRIDE_KEYS) assert.equal(env[key], undefined);
+      assert.equal(env.USER, 'bridge-fixture-user');
+    });
+    check('claudeChildEnv requires plan-only in operator process', () => {
+      assert.throws(() => claudeChildEnv({ ...baseSource, FACTORY_CLAUDE_PLAN_ONLY: undefined }),
+        error => error instanceof Rejected && error.message === 'plan_only_required');
+    });
+    check('wrapper --check fails without USER under bridge child env', () => {
+      const env = claudeChildEnv({ ...baseSource, FACTORY_CLAUDE_REAL_BIN: fake });
+      delete env.USER;
+      delete env.LOGNAME;
+      const run = spawnSync(process.execPath, [wrapper, '--check'], { env, encoding: 'utf8' });
+      assert.notEqual(run.status, 0);
+    });
+    check('wrapper --check passes with USER and synthetic claude', () => {
+      const env = claudeChildEnv({ ...baseSource, FACTORY_CLAUDE_REAL_BIN: fake });
+      const run = spawnSync(process.execPath, [wrapper, '--check'], { env, encoding: 'utf8' });
+      assert.equal(run.status, 0, run.stderr);
+      const status = JSON.parse(run.stdout);
+      assert.equal(status.ready, true);
+    });
+    check('gitEnv stays minimal for git subprocesses', () => {
+      const env = gitEnv(baseSource);
+      assert.equal(env.USER, undefined);
+      assert.equal(env.PATH, baseSource.PATH);
+    });
+    console.log(JSON.stringify({ passed: results.length, checks: results }));
+  } finally {
+    rmSync(scratch, { recursive: true, force: true });
+  }
+}
+
 try {
-  const args = process.argv.slice(2);
-  need(args.length === 3, 'expected_descriptor_registry_state');
-  const receipt = run(...args.map(path => resolve(path)));
-  console.log(JSON.stringify(receipt));
-  if (receipt.status !== 'verified' && receipt.status !== 'cancelled') process.exitCode = 1;
+  if (process.argv.includes('--self-test')) {
+    selfTest();
+  } else {
+    const args = process.argv.slice(2);
+    need(args.length === 3, 'expected_descriptor_registry_state');
+    const receipt = run(...args.map(path => resolve(path)));
+    console.log(JSON.stringify(receipt));
+    if (receipt.status !== 'verified' && receipt.status !== 'cancelled') process.exitCode = 1;
+  }
 } catch (error) {
+  if (process.argv.includes('--self-test')) throw error;
   console.log(JSON.stringify({ status: 'rejected', category: error instanceof Rejected ? error.message : 'local_preflight_failed' }));
   process.exitCode = 1;
 }
