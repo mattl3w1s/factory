@@ -80293,7 +80293,7 @@
         "Address the three non-blocking F-002 R findings only: cross-run coverage must not claim more than /api/runs shows (e.g. \"Reported by all runs\"); a failed first /api/runs load must not leave the coverage table on Loading; at 375px the selected-run coverage column must not split words.",
         "Existing API only, escaped text, missing telemetry never zero. Verify each in a real browser before and after; run node --test."
       ],
-      "status": "promoted",
+      "status": "complete",
       "claim": null,
       "attempts": [
         {
@@ -80704,6 +80704,33 @@
             "contribution": "F-198 attempt 1 promotion",
             "evidence_source": "candidate 68b46651ad65d30e964f7b12d20521920dc023fc; integration 9c108b60ee7473e8bdd6b2b0a9406e1adef0a5ff",
             "uncertainty": "Effort from harness environment variable; billing and token counters not observed. Implementer and reviewer used the same model family in separate sessions."
+          }
+        },
+        {
+          "date": "2026-12-27T20:32:02.896Z",
+          "reason": "C confirmed 9c108b6 is on main, web/ matches reviewed head 68b4665, node --test 26/26.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-claude-owner-session",
+            "harness": "Claude Code cloud",
+            "model": "Claude Sonnet",
+            "provider": "Anthropic",
+            "routing": "owner-directed session",
+            "effort": null,
+            "contribution": "queue-only coordinator transitions",
+            "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
+            "uncertainty": "token usage not exposed"
+          },
+          "reviewed_head": "68b46651ad65d30e964f7b12d20521920dc023fc",
+          "integrated_sha": "9c108b60ee7473e8bdd6b2b0a9406e1adef0a5ff",
+          "terminal_evidence": {
+            "schema": 1,
+            "actor_role": "C",
+            "event": "task_complete",
+            "verification_outcome": "passed",
+            "pins": {
+              "code_integrated_sha": "9c108b60ee7473e8bdd6b2b0a9406e1adef0a5ff"
+            }
           }
         }
       ],
@@ -85268,6 +85295,22 @@
     {
       "date": "2026-12-27T20:24:41.761Z",
       "decision": "F-198 promotion_ready: Authorize exact reviewed head 68b46651ad65d30e964f7b12d20521920dc023fc (R approve; web/ only).",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "queue-only coordinator transitions",
+        "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
+        "uncertainty": "token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-27T20:32:02.896Z",
+      "decision": "F-198 complete: C confirmed 9c108b6 is on main, web/ matches reviewed head 68b4665, node --test 26/26.",
       "agent_provenance": {
         "role": "C",
         "worker_id": "C-claude-owner-session",
