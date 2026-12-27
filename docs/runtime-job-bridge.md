@@ -26,6 +26,35 @@ Use the actual target commit and a future UTC expiration in the illustrated mill
 
 The private registry maps job IDs to `{ "sha256": "<exact descriptor SHA-256>", "cancelled": false }` in its `jobs` object. Its `projects` object maps each project alias to `repo`, `config`, `configSha256`, and `recipes`. The repo and config are absolute local paths. Supply the SHA-256 of the approved config bytes. The recipe alias maps to `prompt`, `adapter`, `context`, and `maxTimeout` in seconds. The user controls these settings directly. Do not let inbox content generate registry approvals automatically.
 
+## Select from an exact local inbox pin
+
+The optional [inbox selector](tools/runtime-inbox-select.mjs) reads only the designated `coordination/runtime/inbox/` tree of an exact locally available Factory commit. The operator obtains the commit separately and checks it out in a dedicated clean Factory checkout with no configured Git filters (including inherited config) or submodules. Do not select against a moving branch, untracked changes, replacement objects, or a partial checkout that needs network fetches. The Factory pin is distinct from the target commit in the descriptor.
+
+The following is an operator command template, not an automatic dispatcher. Set `FACTORY_TREE` to the trusted checkout root, `PIN` to its full 40-character commit SHA, and `PRIVATE_REGISTRY` and `PRIVATE_STATE_DIR` to the same private local registry and state used by the bridge. Run from the pinned Factory root:
+
+```sh
+node docs/tools/runtime-inbox-select.mjs "$FACTORY_TREE" "$PIN" "$PRIVATE_REGISTRY" "$PRIVATE_STATE_DIR"
+```
+
+Only `selected` with category `locally_approved` is a selection; check that the reported `pin` equals the expected pin. `idle` (exit 0) means there is no eligible job; `rejected` (nonzero) means stop and inspect the category locally. The selector validates the bounded inbox, skips cancelled/unapproved/reserved IDs, and selects at most one eligible ID in deterministic order. It does not infer approval, reserve a job, launch a solver, or publish anything.
+
+For a selected job, inspect `jobId`, `blobSha` and `descriptorSha256`. Explicitly set `BLOB_SHA` and `DESCRIPTOR_SHA256` to those exact reported values (not a filename or shell expression). Set `DESCRIPTOR` to a new private local file path outside both checkouts, under an operator-owned mode-0700 directory. In a separate shell step, recover the immutable object and verify the hash of its **raw bytes** before any execution:
+
+```sh
+(
+  set -euC
+  umask 077
+  node -e 'if (!/^[a-f0-9]{40}$/.test(process.argv[1]) || !/^[a-f0-9]{64}$/.test(process.argv[2])) process.exit(1)' -- "$BLOB_SHA" "$DESCRIPTOR_SHA256"
+  GIT_NO_REPLACE_OBJECTS=1 GIT_NO_LAZY_FETCH=1 git -C "$FACTORY_TREE" \
+    -c protocol.allow=never -c protocol.file.allow=never -c protocol.ssh.allow=never \
+    -c protocol.http.allow=never -c protocol.https.allow=never -c protocol.ext.allow=never \
+    cat-file blob "$BLOB_SHA" > "$DESCRIPTOR"
+  node -e 'const b=require("node:fs").readFileSync(process.argv[1]); if (b.length<1 || b.length>8192 || require("node:crypto").createHash("sha256").update(b).digest("hex")!==process.argv[2]) process.exit(1)' -- "$DESCRIPTOR" "$DESCRIPTOR_SHA256"
+)
+```
+
+If retrieval or verification fails, discard the file and stop; do not execute it. Do not use `eval`, source descriptor contents, or rewrite the JSON (including line endings) before execution. Confirm the selected job ID matches the local approval. Selection and retrieval are advisory, not authorization to execute. For an expressly approved job, a separate operator action may invoke the bridge command under Inputs with the exact verified file; the bridge independently rechecks local approval, expiry, target/config pins and execution constraints.
+
 ## Execution and receipts
 
 The bridge requires a clean local target checkout at the requested commit. It copies the pinned target into private per-job state and uses the approved config with the existing Factory verifier. The kernel restricts mock inference to its built-in `demo` fixture. The mock route checks descriptor authorization, the target pin and config pin, then runs `demo` with private data. The `verified_mock_patch` category applies only to the built-in fixture. A real target patch requires the separately gated Claude route.
@@ -35,3 +64,15 @@ The Claude route requires Darwin, `FACTORY_EXECUTION_HOST=owner_laptop`, explici
 A job ID is reserved once with an atomic directory creation. A duplicate returns a rejection. If a worker stops before writing a receipt, that ID stays reserved and requires operator inspection. Record cancellation in the private registry before submission by setting `cancelled` to `true` for the exact approved bytes. This one-shot bridge has no mid-run remote cancellation. Inspect private state before authorizing any new ID.
 
 Stdout is a single JSON receipt with status and category, approved job ID when applicable, and a patch digest and opaque artifact locator only after Factory verifies the patch. Keep the CLI output, local inputs, cloned target and patch private. A verified receipt does not merge or publish a patch, and carrying its status to GitHub is a separate explicit publication step.
+
+## Project a terminal receipt for separate publication
+
+Read the stored local receipt at `PRIVATE_STATE_DIR/<jobId>/receipt.json`, not arbitrary stdout or raw CLI logs. The [receipt projection helper](tools/runtime-receipt-public.mjs) requires an explicitly approved public-safe job ID and a publication choice. Set `APPROVED_JOB_ID` to the locally approved ID (the same lowercase alias format as the descriptor), and `RECEIPT` to that job's stored receipt path. For a separately approved status publication, use:
+
+```sh
+node docs/tools/runtime-receipt-public.mjs "$RECEIPT" "$APPROVED_JOB_ID" --omit-artifact
+```
+
+Artifact digest and opaque locator are excluded by default in this template. Choose `--publish-artifact` instead only if those fields have been explicitly approved for publication. Inspect the bounded JSON before any separate publication action. The helper rejects unexpected fields, mismatched IDs, nonterminal/duplicate/interrupted status, and malformed artifact fields; a nonzero exit is not a publishable receipt. It projects the existing terminal receipt, not a new verification or authorization to publish a patch. Identical input and flags produce stable output for replay without executing the job again. A reserved job with no valid terminal receipt requires local inspection, not a rerun or a fabricated terminal status.
+
+The [local synthetic composition smoke](tools/runtime-bridge-smoke.mjs) can be run as `node docs/tools/runtime-bridge-smoke.mjs`. It uses disposable Git and approval/state fixtures, the built-in mock solver, duplicate/reservation rejection and receipt projection; it makes no live inbox, provider or publication calls. Its evidence does not establish actual owner-Mac Claude/subscription execution, Docker availability, or live GitHub publication. These operator templates are not evidence that a real job has run.
