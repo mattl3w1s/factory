@@ -76766,15 +76766,94 @@
         "Add opt-in report completion audit to read-only queue-audit (programmatic option + CLI flag), only complete kind report, no promotion or candidate scope policy changes. Diagnose fixed sanitized missing/nonapproving latest review verdict, absent/invalid implementer/reviewer worker IDs, absent/malformed latest attempt candidate head SHA or mismatched latest R review SHA (only compare valid pins); avoid duplicate diagnostics for existing errors or explicitly document overlap. A completed report should have no promotion object; metadata gap not execution proof. Default outputs untouched, no new approvals/authority/action or raw labels; combine with existing owner-laptop route/as-of flags. Document actual fixed codes and scope.",
         "Independent actual baseline/candidate node --test, all prior audit self-tests and fresh positive/negative fixtures (latest rejected review despite older approve, absent/invalid workers or head, promotion metadata on report, report/noncomplete exclusions, default unchanged). Pinned current actual report comparator (63 complete report metadata records at pre-work pin all approved, worker IDs present and matching heads; actual full validation may expose other anomalies, don't fabricate). No protected, native or paid change."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-01",
-        "claimed_at": "2026-12-27T17:54:45.002Z",
-        "heartbeat_at": "2026-12-27T17:54:45.002Z",
-        "base_sha": "ce91750b519f5bfc10b47e47eb57aa37994894a9"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-27T17:55:57.032Z",
+          "worker_id": "I-laptop-01",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "claimed_at": "2026-12-27T17:54:45.002Z",
+            "heartbeat_at": "2026-12-27T17:55:57.032Z",
+            "base_sha": "ce91750b519f5bfc10b47e47eb57aa37994894a9"
+          },
+          "candidate": {
+            "branch": "claude/f-194-report-review-audit-laptop01",
+            "base_sha": "ce91750b519f5bfc10b47e47eb57aa37994894a9",
+            "head_sha": "57570769aae6b5fdaa1ac1fdf6287b87f0cfa28b",
+            "changed_paths": [
+              "docs/queue-audit.md",
+              "docs/tools/queue-audit.mjs"
+            ]
+          },
+          "summary": "Adds opt-in reportCompletionAudit / --report-completion-audit for complete kind report tasks: fixed codes report_completion_{missing_approval, invalid_implementer_id, invalid_reviewer_id, invalid_attempt_head, review_head_mismatch, unexpected_promotion}. Codes are self-contained; overlap with default diagnostics is documented. Default output unchanged. On the pinned base queue: 63 complete reports, 0 with gaps.",
+          "commands": [
+            {
+              "command": "node --test (detached base worktree, then candidate worktree); node --version v24.11.0",
+              "expected": "preserved baseline",
+              "observed": "26 pass, 0 fail on each (candidate tree before commit, identical content)"
+            },
+            {
+              "command": "node docs/tools/queue-audit.mjs --self-test on base and candidate",
+              "expected": "prior checks preserved, new fixtures pass",
+              "observed": "base 23+63+18+6 pass; candidate 23+63+18+6+21 pass"
+            },
+            {
+              "command": "base vs candidate CLI output on pinned base queue (sha256 27379b04c7c9b152c1d9f8cdc4bb1dcfe8c5ce955916e6c33a8fa39dd8837feb): default, --as-of, owner-laptop route, both",
+              "expected": "byte identical",
+              "observed": "identical in all four modes"
+            },
+            {
+              "command": "candidate --report-completion-audit on pinned base queue, alone and combined with --as-of and route flags; base script given the new flag",
+              "expected": "63 reports, no fabricated gaps; flags combine; base rejects new flag",
+              "observed": "63 complete reports, 0 gaps, 0 errors; both audit blocks present when combined; base exit 1 invalid_arguments"
+            },
+            {
+              "command": "git diff --name-status / --check base..head; git status",
+              "expected": "two allowed paths, clean",
+              "observed": "only the two allowed paths; no whitespace errors; clean"
+            }
+          ],
+          "missing_evidence": [
+            "Independent R review, reproduction and fresh integration",
+            "Usage and quota counters"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Counters not exposed to the worker session; unknown, not zero."
+          },
+          "elapsed_ms": 72030,
+          "retries": 0,
+          "intervention_count": 1,
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "harness": "Claude Code (Claude Agent SDK) 2.1.358",
+            "model": "claude-sonnet-5-6",
+            "provider": "Anthropic",
+            "routing": "native Claude Code session on macOS; subscription routing and billing not verified by this session",
+            "effort": null,
+            "contribution": "implementation, fixtures, docs, baseline/candidate checks",
+            "evidence_source": "base ce91750b519f5bfc10b47e47eb57aa37994894a9, remote candidate 57570769aae6b5fdaa1ac1fdf6287b87f0cfa28b",
+            "uncertainty": "Model ID as reported by the session; usage unobserved. Intervention was one status request with no change of direction. elapsed_ms is claim to submission."
+          },
+          "limitations": [
+            "Audit metadata is not proof that review or execution happened.",
+            "Only latest attempt and latest review are read.",
+            "Any non-null promotion value on a complete report is flagged.",
+            "Opt-in codes can double-count gaps already reported by default diagnostics."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
