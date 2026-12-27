@@ -71389,6 +71389,118 @@
           "F-158 blocked."
         ]
       }
+    },
+    {
+      "id": "F-180",
+      "title": "Fail closed with sanitized queue-summary CLI input errors",
+      "kind": "code",
+      "priority": 3,
+      "depends_on": [
+        "F-178"
+      ],
+      "allowed_paths": [
+        "docs/tools/queue-summary.mjs"
+      ],
+      "acceptance": [
+        "Current main calls parseArgs/statSync/readFileSync/JSON.parse outside its fixed-error catch, so malformed JSON or missing/unreadable path can emit raw stack/file paths/input snippets; malformed task record collections may throw or silently iterate strings. Make CLI input failures bounded fixed categories (no raw error/code, arg, path, content or stack) and nonzero exit without partial summary. Reject malformed queue top-level/tasks and non-array non-null attempts/reviews/history and invalid promotion record shapes rather than treating malformed records as zero/iterable strings; preserve actual legacy valid missing/null collections and all valid pinned queue output/flags byte-identically. No change to usage, delivery or route semantics, no queue edits.",
+        "Independent child-process positive/negative fixture tests for malformed JSON containing marker, missing/unreadable file, invalid args, malformed collection/top-level and valid queue all flags; no marker/path/stack output, nonzero and bounded errors; compare valid pinned before/after, full preserved node --test and existing self-tests with real pinned tools. No protected/native/paid changes."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-27T09:30:02.960Z",
+          "reason": "C scopes concrete observed operator/observability gap; ordinary only.",
+          "agent_provenance": {
+            "role": "C",
+            "harness": "ChatGPT",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "connected GitHub coordinator",
+            "effort": null,
+            "contribution": "Reconcile F-178/F-179 integrations and stage limited diagnostics and evidence gaps",
+            "evidence_source": "Pinned main 60ee627667edcb88fd1cc6a0be8d96a96d31b887; exact F-178 4903fecdc14b336b8792d77f11997c15712510a5 and F-179 0e2ecddac975950d22d94983330da3d4b2b2d5c6 ancestor and reviewed blobs match; inspected queue-summary main raw JSON/stat error outside catch and legacy history prefix coverage 142/172 complete tasks, F-177 promoted CLI and runtime guide; queue 4a83ab92928628665dd0df4ea351a6a09e76b20e",
+            "uncertainty": "C inspected code/metadata, not executed tests; actual usage unknown; protected remediation approval absent."
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-181",
+      "title": "Expose promoted zero-inference baseline diagnostic in runtime operator guide",
+      "kind": "code",
+      "priority": 2,
+      "depends_on": [
+        "F-177",
+        "F-176"
+      ],
+      "allowed_paths": [
+        "docs/runtime-job-bridge.md"
+      ],
+      "acceptance": [
+        "Current baseline guide gives manual verifyChecks only and cites F-173 host hypothesis. Add concise exact F-177 diagnostic CLI invocation using explicit trusted-local physical clean checkout, pinned commit, config SHA256 and cached image ID placeholders with instructions to obtain/verify independently; explain stock check shape only, raw tracked bytes/index/no filters, before/after sampled identity not immutable attestation, fixed observed check outcome, blocked categories and no launch authority or runtime enforcement. Add pinned F-176 evidence (actual laptop stock 25/1 age-keygen absent, host 26/26; original trial image ID unknown); distinguish actual F-176 from F-177 cloud synthetic validation. Preserve manual gate and protected approvals, no actual job commands or image build/pull.",
+        "Verify exact CLI flags/source, tracked/pinned links and no false live evidence; full node --test and F-177 existing self-test using real pinned tools; independent R review. Only docs/runtime-job-bridge.md, no native/Docker or protected changes."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-27T09:30:02.960Z",
+          "reason": "C scopes concrete observed operator/observability gap; ordinary only.",
+          "agent_provenance": {
+            "role": "C",
+            "harness": "ChatGPT",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "connected GitHub coordinator",
+            "effort": null,
+            "contribution": "Reconcile F-178/F-179 integrations and stage limited diagnostics and evidence gaps",
+            "evidence_source": "Pinned main 60ee627667edcb88fd1cc6a0be8d96a96d31b887; exact F-178 4903fecdc14b336b8792d77f11997c15712510a5 and F-179 0e2ecddac975950d22d94983330da3d4b2b2d5c6 ancestor and reviewed blobs match; inspected queue-summary main raw JSON/stat error outside catch and legacy history prefix coverage 142/172 complete tasks, F-177 promoted CLI and runtime guide; queue 4a83ab92928628665dd0df4ea351a6a09e76b20e",
+            "uncertainty": "C inspected code/metadata, not executed tests; actual usage unknown; protected remediation approval absent."
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-182",
+      "title": "Recover explicitly confirmed coordinator completion latency without guessing",
+      "kind": "code",
+      "priority": 4,
+      "depends_on": [
+        "F-180"
+      ],
+      "allowed_paths": [
+        "docs/tools/queue-summary.mjs"
+      ],
+      "acceptance": [
+        "Current delivery latency recognizes only history reasons starting Accept or Complete; actual pinned queue contains 30/172 completed tasks without such a prefix, including independently confirmed 'C confirmed/C confirms' and 'C accepts' entries. Add conservative structured matching for explicitly completed tasks: C provenance (actual role), exact integrated SHA for code or reviewed head and evidence branch for report, explicit completion reason/terminal confirmation, valid UTC date; never count a mere review release, promotion authorization, blocked/reserved item, worker assertion, missing/mismatched pins or malformed time. Preserve legacy Accept/Complete recognition for existing valid historical entries and previous non-delivery outputs; missing remains unknown, no invented time or inferred promotion. Explain coverage/limitations only in bounded latency result/notes if needed.",
+        "Independent synthetic positives for actual recent code/report history forms and legacy, negatives for false C assertions/authorization/timestamp/pin mismatch, inclusive window/out-of-order, actual pinned queue comparator showing newly recognized exact evidence vs unknown, all prior self-tests/full node --test. No protected or native work. Do not claim actual elapsed compute or quota."
+      ],
+      "status": "blocked",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-27T09:30:02.960Z",
+          "reason": "Concrete missing completion latency evidence; await F-180 same-file completion to avoid scope collision.",
+          "agent_provenance": {
+            "role": "C",
+            "harness": "ChatGPT",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "connected GitHub coordinator",
+            "effort": null,
+            "contribution": "Reconcile F-178/F-179 integrations and stage limited diagnostics and evidence gaps",
+            "evidence_source": "Pinned main 60ee627667edcb88fd1cc6a0be8d96a96d31b887; exact F-178 4903fecdc14b336b8792d77f11997c15712510a5 and F-179 0e2ecddac975950d22d94983330da3d4b2b2d5c6 ancestor and reviewed blobs match; inspected queue-summary main raw JSON/stat error outside catch and legacy history prefix coverage 142/172 complete tasks, F-177 promoted CLI and runtime guide; queue 4a83ab92928628665dd0df4ea351a6a09e76b20e",
+            "uncertainty": "C inspected code/metadata, not executed tests; actual usage unknown; protected remediation approval absent."
+          }
+        }
+      ]
     }
   ],
   "decisions": [
@@ -74448,6 +74560,21 @@
         "contribution": "Confirm F-178 and F-179 integrations and complete after R promotion",
         "evidence_source": "origin/main e22207e06f340301a765ee6fd098c17534cc886a; integration 4903fec/0e2ecdd; candidate blobs match main; cloud node --test 26/26; queue-summary self-test all suites",
         "uncertainty": "Did not rerun laptop mise pin."
+      }
+    },
+    {
+      "date": "2026-12-27T09:30:02.960Z",
+      "decision": "Stage F-180 sanitized input guard and F-181 operator guide; F-182 depends on F-180 same path. Preserve protected runtime and existing claims.",
+      "agent_provenance": {
+        "role": "C",
+        "harness": "ChatGPT",
+        "model": "GPT-6.2",
+        "provider": "OpenAI",
+        "routing": "connected GitHub coordinator",
+        "effort": null,
+        "contribution": "Reconcile F-178/F-179 integrations and stage limited diagnostics and evidence gaps",
+        "evidence_source": "Pinned main 60ee627667edcb88fd1cc6a0be8d96a96d31b887; exact F-178 4903fecdc14b336b8792d77f11997c15712510a5 and F-179 0e2ecddac975950d22d94983330da3d4b2b2d5c6 ancestor and reviewed blobs match; inspected queue-summary main raw JSON/stat error outside catch and legacy history prefix coverage 142/172 complete tasks, F-177 promoted CLI and runtime guide; queue 4a83ab92928628665dd0df4ea351a6a09e76b20e",
+        "uncertainty": "C inspected code/metadata, not executed tests; actual usage unknown; protected remediation approval absent."
       }
     }
   ]
