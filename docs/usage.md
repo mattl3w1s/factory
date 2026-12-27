@@ -150,6 +150,22 @@ node docs/tools/queue-summary.mjs --queue coordination/queue.json --as-of 2026-1
 
 The flag requires explicit `--as-of` (optional `--since`). It adds `delivery.completion_evidence_coverage`: `window.structured` and `window.legacy` partition the existing known latency samples in the same inclusive window. Separately, `snapshot.valid_structured`, `valid_legacy`, `unknown_structured` and `unknown_legacy` count considered complete task records in the **current queue snapshot**, including valid intervals outside the window. Unknown records cannot be assigned to a window; malformed latest structured rows remain unknown structured even if older legacy evidence exists. Counts are metadata coverage, not attestation, dispatch authority or quota. Without the flag the existing summary is unchanged.
 
+## Dispatch usage ledger helpers (F-199 / F-202)
+
+Optional `docs/tools/claude-usage-shim.mjs` (see [coordination/WORKER.md](../coordination/WORKER.md)) can append **indicative** token lines to a local `FACTORY_USAGE_LEDGER` JSONL file. That ledger is telemetry the worker can write to; it is **not** authoritative billing evidence, and it does not record `subscription_coverage` or `actual_charges`.
+
+`docs/tools/dispatch-usage-queue.mjs` aggregates **all** ledger lines for an explicit `--task` and `--role` whose `ended_at` (or `started_at` when `ended_at` is missing) falls in an inclusive UTC `--since` / `--until` window. Use a window that covers the **full** dispatch or queue attempt, including multiple headless invocations in one turn. Output is labeled `indicative: true` and sums token fields only when every matched record has a valid value for that field.
+
+For **Factory runtime bridge** jobs, prefer [`docs/tools/runtime-usage-queue.mjs`](tools/runtime-usage-queue.mjs) on the private `cli-result.json` from a verified run instead of the dispatch ledger.
+
+```sh
+node docs/tools/dispatch-usage-queue.mjs --self-test
+node docs/tools/dispatch-usage-queue.mjs --ledger /absolute/local/ledger.jsonl \
+  --task F-202 --role I --since 2026-12-27T18:00:00Z --until 2026-12-27T19:00:00Z
+```
+
+Inspect bounded JSON locally before copying fields into a queue submission. Missing usage in the queue remains unknown, not zero.
+
 ## Context-relevance fixture
 
 Promoted `docs/tools/context-relevance-fixture.mjs` is a research-only support utility. It makes no model calls and is not a promotion oracle.
