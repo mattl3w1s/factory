@@ -64416,15 +64416,89 @@
         "Queue-summary currently groups usage by delivery category but does not distinguish reported cloud vs owner-laptop provenance, although current queue contains mixed sources and missing native launch evidence. Add opt-in bounded reported-routing coverage flag; default output and existing token/window/completeness metrics unchanged. For attempts, reviews, promotions separately count records and known/unknown canonical measured token snapshots by reported cloud, explicitly reported owner-laptop, and unknown/ambiguous. Conservative documented recognition of actual existing explicit routing spellings (e.g. cursor-native-laptop, claude-native-laptop, explicit owner laptop/owner_laptop, explicit cloud); conflicting, missing, uncertain or solely native/subscription wording not proof of owner host; don't classify by worker ID or provider alone. No raw routing/worker/content strings in output; never infer actual route, quota, billing, speed or performance from counts. Known zero distinct from unknown; no duplicate sums or aliases.",
         "Synthetic fixtures for explicit cloud and laptop, conflicting/ambiguous/missing, native subscription without host, cloud/laptop same provider, zero/null and role denominators; preserve existing self-test, output size bound and node --test. Fresh independent R review. No dashboard/protected changes or actual inference."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-cloud-f167-1798324609278",
-        "claimed_at": "2026-12-26T22:36:50.841Z",
-        "heartbeat_at": "2026-12-27T01:36:09.539Z",
-        "base_sha": "caf50a056ce65602dad6ba4b0abc9f53db90df02"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-27T01:37:15.526Z",
+          "worker_id": "I-cloud-f167-1798324609278",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-cloud-f167-1798324609278",
+            "claimed_at": "2026-12-26T22:36:50.841Z",
+            "heartbeat_at": "2026-12-27T01:37:15.526Z",
+            "base_sha": "caf50a056ce65602dad6ba4b0abc9f53db90df02"
+          },
+          "candidate": {
+            "branch": "cloud/f-167-routing-1798335402988",
+            "base_sha": "caf50a056ce65602dad6ba4b0abc9f53db90df02",
+            "head_sha": "5f43aa70fb5b9ed8df25e3dfe1b8e29ea327afeb",
+            "changed_paths": [
+              "docs/tools/queue-summary.mjs"
+            ]
+          },
+          "summary": "Adds opt-in --reported-routing-coverage; separate bounded reported cloud/owner laptop/unknown canonical per-role record and known/unknown token-field counts only. Conservative explicit provenance matching across both historical field spellings, conflicts/uncertainty unknown, no raw strings, alias sums or quota inference. Default, token, window and delivery output unchanged.",
+          "commands": [
+            {
+              "command": "Verified TLS clone, detach exact claim base; pinned node --version, age/age-keygen --version; node --test and queue-summary --self-test",
+              "expected": "Clean base preserved baseline and existing self-tests",
+              "observed": "Node 24.11.0; age/keygen 1.4.0; base 26/26 pass, existing completeness/delivery/token/cache alias/window self-tests pass; clean checkout."
+            },
+            {
+              "command": "git diff --check; sha256sum pinned archives; node --test and node docs/tools/queue-summary.mjs --self-test; clean local commit",
+              "expected": "Exact candidate unchanged protected baseline; previous self-tests and routing fixtures pass",
+              "observed": "Node archive 46da9a098973ab7ba4fca76945581ecb2eaf468de347173897044382f10e0a0a; age archive 63d2f666efd5456eff86c956449ecb322f2b6eb6c5a5af4714ebb318650867cd match documented pins; candidate 26/26 pass, zero failed/skipped/cancelled. Existing five self-test sections and new reported routing checks passed incl explicit/conflicting/uncertain/missing/legacy labels, same provider, zero/null/alias/invalid fields, denominators, unchanged opt-in companion metrics, 5000-task output bound and no raw routing content. Clean."
+            },
+            {
+              "command": "Compare base and candidate CLI output on exact committed queue with default and combined --token-totals --window-token-totals --as-of/--since; run combined with --reported-routing-coverage and reconcile per-role record denominators",
+              "expected": "Byte-identical old outputs, additive-only flag, bounded real queue output",
+              "observed": "Both base/default and all existing flag outputs byte-identical. Removing new coverage key restores identical parsed output. Role record totals reconcile (attempts 174; reviews 172; promotions 98); combined output 24,826 bytes under 65,536 limit. Read-only and clean."
+            },
+            {
+              "command": "Publish sole permitted file to candidate branch from exact base; fetch remote commit metadata",
+              "expected": "Remote parent/path/blob/tree match local exact tested delta",
+              "observed": "Parent caf50a056ce65602dad6ba4b0abc9f53db90df02, sole blob 06d279e1c9b65bda409f91bc095344651b4cb9ee, tree 880edb4cc8fdf8d6506d15c3294bda7559519731 equal tested local; remote 5f43aa70fb5b9ed8df25e3dfe1b8e29ea327afeb."
+            }
+          ],
+          "missing_evidence": [
+            "Fresh independent R review and integration checks.",
+            "Actual cloud or owner Mac execution route, native model activity, quota and billing not verified."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Cloud telemetry not exposed; deterministic test checks invoke no native providers."
+          },
+          "elapsed_ms": 10824685,
+          "retries": 0,
+          "interventions": 0,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-cloud-f167-1798324609278",
+            "session_id": "i167_routing",
+            "harness": "ChatGPT",
+            "harness_version": null,
+            "provider": "OpenAI",
+            "model": "GPT-6.2",
+            "model_version": null,
+            "routing": "connected GitHub and verified TLS Linux cloud Git checkout",
+            "effort": null,
+            "contribution": "Opt-in reported host-routing token snapshot coverage, scoped synthetic and current-queue compatibility checks",
+            "evidence_source": "Clean exact caf50a056ce65602dad6ba4b0abc9f53db90df02; tested commit a516d8010c12a42bad04e92f41e5649d7a47cea5 tree 880edb4cc8fdf8d6506d15c3294bda7559519731; published 5f43aa70fb5b9ed8df25e3dfe1b8e29ea327afeb exact same tree/blob; pinned Node 24.11.0 age/keygen 1.4.0 actual process tests",
+            "uncertainty": "Cloud usage and remaining allowance unavailable; claim wall time includes suspended session time, not active effort. Labels are reported not attested; no native Mac/provider execution."
+          },
+          "limitations": [
+            "Free-form routing provenance conservative reported labels only, not verified host or actual subscription routing. Generic native/Linux/subscription text and qualified/negative routing become unknown. No actual quota or billing data.",
+            "No new provider calls, credentials, native/macOS, protected changes, promotion or paid provisioning. Elapsed wall time includes suspended session interval."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -64457,6 +64531,26 @@
             "contribution": "Claim F-167 before work",
             "evidence_source": "Fresh main caf50a056ce65602dad6ba4b0abc9f53db90df02; queue 8983debf8414c02b0a469e2b14c5d96ec36ae9cc",
             "uncertainty": "Executable checks pending; cloud usage unknown."
+          }
+        },
+        {
+          "date": "2026-12-27T01:37:15.526Z",
+          "reason": "Submit exact one-file F-167 candidate after resumed claim and actual preserved baseline, self-tests, compatibility and bounded live-queue read-only checks; R required.",
+          "reviewed_head": "5f43aa70fb5b9ed8df25e3dfe1b8e29ea327afeb",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-cloud-f167-1798324609278",
+            "session_id": "i167_routing",
+            "harness": "ChatGPT",
+            "harness_version": null,
+            "provider": "OpenAI",
+            "model": "GPT-6.2",
+            "model_version": null,
+            "routing": "connected GitHub and verified TLS Linux cloud Git checkout",
+            "effort": null,
+            "contribution": "Opt-in reported host-routing token snapshot coverage, scoped synthetic and current-queue compatibility checks",
+            "evidence_source": "Clean exact caf50a056ce65602dad6ba4b0abc9f53db90df02; tested commit a516d8010c12a42bad04e92f41e5649d7a47cea5 tree 880edb4cc8fdf8d6506d15c3294bda7559519731; published 5f43aa70fb5b9ed8df25e3dfe1b8e29ea327afeb exact same tree/blob; pinned Node 24.11.0 age/keygen 1.4.0 actual process tests",
+            "uncertainty": "Cloud usage and remaining allowance unavailable; claim wall time includes suspended session time, not active effort. Labels are reported not attested; no native Mac/provider execution."
           }
         }
       ]
