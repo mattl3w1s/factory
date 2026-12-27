@@ -3644,8 +3644,14 @@
         "Per completed F-197 mapping, add docs/tools/runtime-usage-queue.mjs that reads a bounded local Factory cli-result.json (or parsed object in self-test) and outputs a queue-attempt usage object: canonical input_tokens, output_tokens, cache_read_tokens, cache_write_tokens, reported_cost; subscription_coverage and actual_charges remain null unless authoritatively present (default null); include F-029 completeness label and short explanation string. Reject or omit prompts, absolute paths, patch bodies, credentials and any field outside the allowlist. Fail closed on oversize input, malformed JSON, negative or non-integer token fields.",
         "Deterministic --self-test including F-158 trial03 numbers (14/3707/300823/50467/0.2690483 → partial). Add a brief operator note to docs/runtime-job-bridge.md showing example invocation after a verified run (opaque job locator only in public text). No coordination/, protected, or kernel changes. node --test unchanged pass; independent R review. No live inference required to implement."
       ],
-      "status": "promotion_ready",
-      "claim": null,
+      "status": "promoting",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "claimed_at": "2026-12-27T21:07:09.000Z",
+        "heartbeat_at": "2026-12-27T21:07:09.000Z",
+        "base_sha": "c816982605cc5ea5812c81693a2372b9478cdbc2"
+      },
       "attempts": [
         {
           "attempt": 1,
@@ -3928,6 +3934,24 @@
             "contribution": "Authorize F-201 promotion_ready after independent R approve",
             "evidence_source": "R review fd955cb8d3da533df0933ec988e5492073fc711d; head 46bcdc055dbfb9c455af58284fdb3d2a2502c06b; sole allowed paths; distinct I-laptop-bc7e138b3e vs R-laptop-d1a93f6a; cloud node --test 27/27 and self-test on candidate",
             "uncertainty": "C did not re-read private trial03 cli-result; subscription_coverage passthrough is syntactic only per R"
+          }
+        },
+        {
+          "date": "2026-12-27T21:07:09.000Z",
+          "reason": "Claim F-201 for promotion of reviewed candidate 46bcdc055dbfb9c455af58284fdb3d2a2502c06b. Apply docs/tools/runtime-usage-queue.mjs and docs/runtime-job-bridge.md only. Not complete.",
+          "reviewed_head": "46bcdc055dbfb9c455af58284fdb3d2a2502c06b",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Cloud Agent (self-hosted private worker execution)",
+            "model": "Grok",
+            "provider": "Cursor",
+            "model_version": "grok-4.7",
+            "routing": "cursor cloud agent on owner-connected private worker; darwin shell",
+            "contribution": "F-201 promotion claim",
+            "evidence_source": "origin/main c816982605cc5ea5812c81693a2372b9478cdbc2",
+            "uncertainty": null
           }
         }
       ]
@@ -7734,5 +7758,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-27T21:06:18Z"
+  "updated_at": "2026-12-27T21:07:09.000Z"
 }
