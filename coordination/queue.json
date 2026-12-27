@@ -77891,15 +77891,91 @@
       "acceptance": [
         "Update stale historical operator guidance with exact F-158 attempt 3 reviewed report pin, PR #2 image and original vs patched 26/26 host/container checks reported by laptop R, 14 provider turns/25, no overage reported but charges unknown, measured previous failures and distinct stock build compatibility limitation. Note R corrections and that verified receipt is not automatic publication or promotion; cite real reviewed evidence, no private data or raw logs. No changes to checks, config, runtime or deployment. Run preserved node --test plus deterministic bridge self-test and inspect exact pinned citations; independent R."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-01",
-        "claimed_at": "2026-12-27T18:36:59.202Z",
-        "heartbeat_at": "2026-12-27T18:36:59.202Z",
-        "base_sha": "5cbf54f863659e3948862c83760e6daa195875bf"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-27T18:38:07.019Z",
+          "worker_id": "I-laptop-01",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "claimed_at": "2026-12-27T18:36:59.202Z",
+            "heartbeat_at": "2026-12-27T18:38:07.019Z",
+            "base_sha": "5cbf54f863659e3948862c83760e6daa195875bf"
+          },
+          "candidate": {
+            "branch": "claude/f-196-runtime-milestone-doc",
+            "base_sha": "5cbf54f863659e3948862c83760e6daa195875bf",
+            "head_sha": "f729919f39abc9f127539ee713542bfb5ad412e5",
+            "changed_paths": [
+              "docs/runtime-job-bridge.md"
+            ]
+          },
+          "summary": "Runtime bridge guide now records the reviewed F-158 attempt 3 milestone (pins, PR #2 image, R-reported 26/26 host and container checks, 14 turns of 25, usage unknowns), prior failures, the stock build limitation, R corrections and remaining handoff gates; historical statements updated. Docs only.",
+          "commands": [
+            {
+              "command": "node --test (node 24.11.0, host, on candidate content)",
+              "expected": "26/26",
+              "observed": "26 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "node docs/tools/runtime-job-bridge.mjs --self-test",
+              "expected": "pass",
+              "observed": "passed 5"
+            },
+            {
+              "command": "git diff --check; git diff --name-only base head",
+              "expected": "clean, allowed path only",
+              "observed": "clean; docs/runtime-job-bridge.md only"
+            },
+            {
+              "command": "git cat-file on cited commits; read report and F-158 review at their pins; git ls-remote report branch; HTTP HEAD on commit, PR and blob links",
+              "expected": "citations resolve and match",
+              "observed": "4 commits present; review verdict approve at head e6736e04; branch equals e6736e04; 4 links HTTP 200"
+            }
+          ],
+          "missing_evidence": [
+            "Independent R review",
+            "Not promoted",
+            "No Factory run, container check or stock image build repeated (documentation task)"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Session counters and quota not exposed to the worker."
+          },
+          "elapsed_ms": 67817,
+          "retries": 0,
+          "interventions": 0,
+          "limitations": [
+            "The 'first' self-hosted success wording rests on the C task history.",
+            "Full-repository baseline not separately measured; documentation only."
+          ],
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "f4d0b20f-ea6f-4e7a-8825-74ac191816f0",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "Sonnet 5.6",
+            "provider": "Anthropic",
+            "model_version": "claude-sonnet-5-6",
+            "routing": "native Claude Code on owner laptop",
+            "effort": null,
+            "contribution": "F-196 documentation implementation and submission",
+            "evidence_source": "claim 471187f75cfa3c33db4f0a3f208766257e731914; candidate f729919f39abc9f127539ee713542bfb5ad412e5; F-158 report e6736e04da5ec9bb5b218c2e24bd6f31dbf8726b; R review 4da09426e8a0351fcaa1448fb2dd60c4398bd10a",
+            "uncertainty": "Runtime outcome is cited from reviewed records; not re-run. Routing as observed by harness; billing not observed."
+          }
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -77934,6 +78010,25 @@
             "contribution": "F-196 claim only",
             "evidence_source": "origin/main 5cbf54f863659e3948862c83760e6daa195875bf",
             "uncertainty": null
+          }
+        },
+        {
+          "date": "2026-12-27T18:38:07.019Z",
+          "reason": "Submit F-196 attempt 1 documentation candidate f729919; claim cleared; no promotion.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "f4d0b20f-ea6f-4e7a-8825-74ac191816f0",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "Sonnet 5.6",
+            "provider": "Anthropic",
+            "model_version": "claude-sonnet-5-6",
+            "routing": "native Claude Code on owner laptop",
+            "effort": null,
+            "contribution": "F-196 submission",
+            "evidence_source": "claim 471187f75cfa3c33db4f0a3f208766257e731914; candidate f729919f39abc9f127539ee713542bfb5ad412e5; F-158 report e6736e04da5ec9bb5b218c2e24bd6f31dbf8726b; R review 4da09426e8a0351fcaa1448fb2dd60c4398bd10a",
+            "uncertainty": "Runtime outcome is cited from reviewed records; not re-run. Routing as observed by harness; billing not observed."
           }
         }
       ]
@@ -81382,5 +81477,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-27T18:37:33.199Z"
+  "updated_at": "2026-12-27T18:38:07.019Z"
 }
