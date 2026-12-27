@@ -105,6 +105,17 @@ Artifact digest and opaque locator are excluded by default in this template. Cho
 
 The [local synthetic composition smoke](tools/runtime-bridge-smoke.mjs) can be run as `node docs/tools/runtime-bridge-smoke.mjs`. It uses disposable Git and approval/state fixtures, the built-in mock solver, duplicate/reservation rejection and receipt projection; it makes no live inbox, provider or publication calls. Its evidence does not establish actual owner-Mac Claude/subscription execution, Docker availability, or live GitHub publication. These operator templates and synthetic tests are not themselves evidence that a real job has run; the record of the one reviewed real success follows.
 
+### Optional queue usage mapping after a verified run
+
+After a terminal `verified` or `failed` receipt is written, the operator may map the job's private `cli-result.json` (for example under bundle locator `job:local:<job-id>-private-bundle`) to the queue attempt `usage` shape with [`docs/tools/runtime-usage-queue.mjs`](tools/runtime-usage-queue.mjs). The helper emits canonical token fields, `reported_cost`, default-null billing fields, an F-029 completeness label, and a short explanation. It does not read prompts, patch bodies, or absolute paths from the input file into stdout.
+
+```sh
+node docs/tools/runtime-usage-queue.mjs /absolute/local/cli-result.json
+node docs/tools/runtime-usage-queue.mjs --self-test
+```
+
+Inspect the bounded JSON locally before copying fields into a queue submission. Missing usage in the queue remains unknown, not zero.
+
 ## Verified self-host milestone and remaining handoff gates
 
 F-158 attempt 3 (2026-12-27, owner laptop) was the first self-hosted bridge job to reach `verified_patch`. Sources: the [attempt 3 report](https://github.com/mattl3w1s/factory/blob/e6736e04da5ec9bb5b218c2e24bd6f31dbf8726b/docs/agent-evidence/F-158.md) at reviewed commit `e6736e04da5ec9bb5b218c2e24bd6f31dbf8726b` (not merged to `main`) and the independent laptop R review, verdict approve with non-blocking corrections, recorded under `F-158` in [`coordination/queue.json` at `4da09426e8a0351fcaa1448fb2dd60c4398bd10a`](https://github.com/mattl3w1s/factory/blob/4da09426e8a0351fcaa1448fb2dd60c4398bd10a/coordination/queue.json). The figures below are what those records report; private run records stay on the owner laptop and are not tamper-evident attestation.
