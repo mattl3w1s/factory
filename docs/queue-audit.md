@@ -84,6 +84,24 @@ The shared queue-summary `reportedRoute` classifier recognizes explicit provenan
 
 Route diagnostics emit safe task IDs, fixed codes and severities, not raw provenance. They do not prove an actual execution host, provider, worker identity, heartbeat or worker termination, and do not establish actual quota, billing, dispatch eligibility or promotion authority. A reported mismatch is a reason to investigate; a zero mismatch count does not establish compliance. `promotion_decision` and `claim_action` remain null; use the normal queue contract and independent evidence for decisions.
 
+## F-188 promotion pin and independent promoter metadata (promoted)
+
+For **ordinary code** tasks in `promoted` or `complete` status, the audit always compares latest `promotion` metadata against the latest attempt and review rows. Report-only tasks and code still in `reviewed` / `promotion_ready` are out of scope except where existing review diagnostics already apply. This is **queue metadata only**; it does not prove integration ran, checks passed, or that the promoter acted on the actual host.
+
+| Diagnostic code | When it fires |
+| --- | --- |
+| `missing_promotion_evidence` | Missing or non-40-hex `promotion.integrated_sha` (unchanged from earlier audits). |
+| `missing_promotion_reviewed_head` | `promotion.reviewed_head` missing or not a 40-character lowercase hex SHA. |
+| `promotion_reviewed_head_mismatch` | `promotion.reviewed_head` differs from the **latest** `R` review with `verdict: approve` and a valid review candidate `head_sha`. |
+| `invalid_promotion_worker` | `promotion.role` is not `R`, or `promotion.worker_id` is missing or not a safe worker id pattern. |
+| `nonindependent_promotion` | `promotion.worker_id` equals the latest attempt `worker_id`. |
+
+**Positive path:** `complete` / `promoted` code with valid `integrated_sha`, `reviewed_head` matching the latest approved R review head, `promotion.role: R`, distinct promoter and implementer worker ids → no promotion-pin errors (review and scope diagnostics may still apply).
+
+**Suppressed mismatch:** if the latest review is missing, not `R`, not `approve`, or lacks a valid review `head_sha`, `promotion_reviewed_head_mismatch` is **not** emitted; the existing review diagnostics (`missing_review`, `missing_approval`, `review_sha_mismatch`, etc.) carry that uncertainty instead.
+
+Independent R promoter metadata in the promotion row is a **recorded claim**, not evidence of actual execution, git push success, or authority to promote. `promotion_decision` and `claim_action` stay **null**. Owner-laptop route diagnostics (`--owner-laptop-reported-route-audit`) are unchanged and optional.
+
 ## Output
 
 Print only safe task identifiers matching `F-` plus digits, counts, and fixed diagnostic codes. Do not print raw traces, commands, prompts, secret fields, private paths, or arbitrary untrusted strings. Invalid identifiers are counted and omitted.
