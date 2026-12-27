@@ -72196,15 +72196,82 @@
         "Current delivery latency recognizes only history reasons starting Accept or Complete; actual pinned queue contains 30/172 completed tasks without such a prefix, including independently confirmed 'C confirmed/C confirms' and 'C accepts' entries. Add conservative structured matching for explicitly completed tasks: C provenance (actual role), exact integrated SHA for code or reviewed head and evidence branch for report, explicit completion reason/terminal confirmation, valid UTC date; never count a mere review release, promotion authorization, blocked/reserved item, worker assertion, missing/mismatched pins or malformed time. Preserve legacy Accept/Complete recognition for existing valid historical entries and previous non-delivery outputs; missing remains unknown, no invented time or inferred promotion. Explain coverage/limitations only in bounded latency result/notes if needed.",
         "Independent synthetic positives for actual recent code/report history forms and legacy, negatives for false C assertions/authorization/timestamp/pin mismatch, inclusive window/out-of-order, actual pinned queue comparator showing newly recognized exact evidence vs unknown, all prior self-tests/full node --test. No protected or native work. Do not claim actual elapsed compute or quota."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-cloud-f182-1798375059902",
-        "claimed_at": "2026-12-27T12:37:39.902Z",
-        "heartbeat_at": "2026-12-27T12:37:39.902Z",
-        "base_sha": "933d2f92d642db965d485dc513d0bd7e4f92b54f"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-27T12:42:32.427Z",
+          "worker_id": "I-cloud-f182-1798375059902",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-cloud-f182-1798375059902",
+            "claimed_at": "2026-12-27T12:37:39.902Z",
+            "heartbeat_at": "2026-12-27T12:42:32.427Z",
+            "base_sha": "933d2f92d642db965d485dc513d0bd7e4f92b54f"
+          },
+          "candidate": {
+            "branch": "cloud/f-182-completion-latency-1798375059902",
+            "base_sha": "933d2f92d642db965d485dc513d0bd7e4f92b54f",
+            "head_sha": "1ae6b0d94b51ed9eda5b7648aa190a64b8f7d894",
+            "changed_paths": [
+              "docs/tools/queue-summary.mjs"
+            ]
+          },
+          "summary": "Preserves all valid legacy prefix latency and other summary outputs; new exact C structured terminal code/report completion matching, strict UTC date, matched report review, unknown when pins absent or chronology invalid. Bounded note explains provenance/coverage.",
+          "commands": [
+            {
+              "command": "TLS clone pinned base and fetch candidate branch, clean detached worktree; git rev-parse HEAD HEAD^ HEAD^{tree} HEAD:docs/tools/queue-summary.mjs; git diff --name-status/check HEAD^ HEAD",
+              "expected": "Sole allowed ordinary path, actual exact candidate parent and tree, clean worktree",
+              "observed": "1ae6b0d94b51ed9eda5b7648aa190a64b8f7d894, parent 933d2f92d642db965d485dc513d0bd7e4f92b54f, tree 035785185323bdd2583e1fef0c95538c1c4b7ed5, blob 2be38a6561579799fe11db60a3e6ffe42a05e967; sole M docs/tools/queue-summary.mjs and clean diff/worktree."
+            },
+            {
+              "command": "sha256sum cached Node/age archives; node --version; age --version; age-keygen --version; node --test on exact base and fetched remote candidate; node docs/tools/queue-summary.mjs --self-test on both",
+              "expected": "Pinned original baseline plus existing self-tests preserved",
+              "observed": "Node 24.11.0 / age and keygen 1.4.0 (archives 46da9a098973ab7ba4fca76945581ecb2eaf468de347173897044382f10e0a0a and 63d2f666efd5456eff86c956449ecb322f2b6eb6c5a5af4714ebb318650867cd). Exact base and candidate each 26 pass, 0 fail/skip/cancel, all 9 self-test groups pass."
+            },
+            {
+              "command": "Independent ephemeral Node assert fixture (38 groups), actual history patterns, valid legacy, report stale unrelated approval, latest matching review rejected, incorrect roles/pins/status/reasons/time, inclusive window and chronology",
+              "expected": "Only supported exact evidence yields latency; others unknown and expected invalid or out-of-order flags",
+              "observed": "38 groups passed exact fetched candidate. Fixtures not published; R should reproduce independently."
+            },
+            {
+              "command": "Pinned queue comparator via original and exact candidate summarizeQueue/summarizeDelivery at 2026-12-27T13:00:00Z, per-task legacy and output equality except completion-specific latency/flags/notes",
+              "expected": "Preserve legacy and non-delivery output; recover only explicit pin-matched, chronologically valid evidence",
+              "observed": "175 complete: 142->164 known (+22); median recorded latency 130500->111000 ms. Added F-081/146/151/154/155/157/159–169 (except 168 included)/172/175/176/177/181; 11 unknown: F-116/122 lack structured integrated SHA, F-147/149/150 lack matching C proof, F-171/174/178/179/180/183 explicitly out-of-order and flagged. Legacy per-task latency preserved; all non-completion output including non-delivery deep-equal. Initial comparator incorrectly expected no flags, corrected comparison to permit only completion-related flags."
+            }
+          ],
+          "missing_evidence": [
+            "No independent review yet; no actual usage or quota telemetry; no native runtime/owner-host work required."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No exposed cloud usage counters or quota; tests deterministic, no paid/native invocation."
+          },
+          "elapsed_ms": null,
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-cloud-f182-1798375059902",
+            "harness": "ChatGPT cloud agent",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "connected GitHub and TLS checkout",
+            "effort": null,
+            "contribution": "Conservative coordinator completion latency recovery and deterministic verification",
+            "evidence_source": "Exact candidate 1ae6b0d94b51ed9eda5b7648aa190a64b8f7d894, tree 035785185323bdd2583e1fef0c95538c1c4b7ed5, sole file 2be38a6561579799fe11db60a3e6ffe42a05e967; preserved base 933d2f92d642db965d485dc513d0bd7e4f92b54f; independent TLS checkout, pinned queue 933d2f92d642db965d485dc513d0bd7e4f92b54f",
+            "uncertainty": "Actual usage and quota unavailable; no native or Docker-on-owner-laptop checks, no protected or paid work; independent R required."
+          },
+          "limitations": [
+            "Legacy Accept/Complete prefixes retained despite historic role metadata inconsistency; new forms require actual C role and structured exact pins, narrow explicit terminal confirmation grammar. Missing/time-ordered inconsistencies remain unknown, not actual elapsed compute."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -72250,6 +72317,23 @@
             "contribution": "Claim scoped F-182 completion latency changes",
             "evidence_source": "Fresh main 933d2f92d642db965d485dc513d0bd7e4f92b54f, queue blob 4b223388101fe3251867c7f329c8c6bc71872f4e",
             "uncertainty": "Implementation/checks not yet performed; actual usage unknown"
+          }
+        },
+        {
+          "date": "2026-12-27T12:42:32.427Z",
+          "reason": "Cloud I submitted F-182 exact ordinary candidate after real checks; independent C reconciliation and R review required.",
+          "reviewed_head": "1ae6b0d94b51ed9eda5b7648aa190a64b8f7d894",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-cloud-f182-1798375059902",
+            "harness": "ChatGPT cloud agent",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "connected GitHub and TLS checkout",
+            "effort": null,
+            "contribution": "Conservative coordinator completion latency recovery and deterministic verification",
+            "evidence_source": "Exact candidate 1ae6b0d94b51ed9eda5b7648aa190a64b8f7d894, tree 035785185323bdd2583e1fef0c95538c1c4b7ed5, sole file 2be38a6561579799fe11db60a3e6ffe42a05e967; preserved base 933d2f92d642db965d485dc513d0bd7e4f92b54f; independent TLS checkout, pinned queue 933d2f92d642db965d485dc513d0bd7e4f92b54f",
+            "uncertainty": "Actual usage and quota unavailable; no native or Docker-on-owner-laptop checks, no protected or paid work; independent R required."
           }
         }
       ]
