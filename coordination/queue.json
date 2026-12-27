@@ -66816,7 +66816,7 @@
         "F-158 attempt 1 stopped with plan_preflight_failed before cli.mjs run because docs/tools/runtime-job-bridge.mjs reuses gitEnv() (PATH, HOME, TMPDIR, LANG only) for coordination/claude-subscription.mjs --check, omitting USER and breaking official claude auth status. Use a separate minimal subprocess environment for Claude wrapper and Factory cli spawns distinct from git subprocess environment. Include only non-credential identity/locale variables required by the official wrapper (at minimum USER when present in the operator process); never pass ANTHROPIC_*, CLAUDE_CODE_* override keys or weaken FACTORY_CLAUDE_PLAN_ONLY fail-closed checks.",
         "Add deterministic regression coverage: synthetic mock claude binary proves wrapper --check fails without USER and passes with USER under bridge-selected env; preserve existing runtime-bridge-smoke.mjs mock end-to-end path; negative cases still reject missing plan-only flag and credential overrides. Run node --test. Independent R review required. No paid API fallback."
       ],
-      "status": "ready",
+      "status": "claimed",
       "reviews": [],
       "history": [
         {
@@ -66835,8 +66835,32 @@
             "evidence_source": "submit 87fe8b4 candidate 47d82a0; runtime-job-bridge gitEnv; synthetic USER mock; i-f158-submission.md",
             "uncertainty": "Laptop bridge not rerun on cloud."
           }
+        },
+        {
+          "date": "2026-12-27T05:52:40Z",
+          "reason": "Claim F-172 to fix runtime bridge Claude plan preflight subprocess environment. No real inference.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "model": "Grok 4.7",
+            "provider": "Cursor",
+            "model_version": "cursor-grok-4.6",
+            "routing": "cursor-native-laptop",
+            "contribution": "F-172 claim",
+            "evidence_source": "origin/main 9ef0a65c6e52fc2bee8a3727da9e2db0ab07f0ba",
+            "uncertainty": null
+          }
         }
-      ]
+      ],
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-bc7e138b3e",
+        "claimed_at": "2026-12-27T05:52:40Z",
+        "heartbeat_at": "2026-12-27T05:52:40Z",
+        "base_sha": "9ef0a65c6e52fc2bee8a3727da9e2db0ab07f0ba"
+      }
     }
   ],
   "decisions": [
