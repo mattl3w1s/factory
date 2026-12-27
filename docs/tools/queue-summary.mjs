@@ -1,7 +1,45 @@
 #!/usr/bin/env node
-import { readFileSync, statSync } from 'node:fs';
+import { readFileSync, statSync, mkdtempSync, writeFileSync, chmodSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
 import { parseArgs } from 'node:util';
 import assert from 'node:assert/strict';
+
+const CLI_SCRIPT = fileURLToPath(import.meta.url);
+
+function queueError(code) {
+  return Object.assign(new Error(code), { code });
+}
+
+export function validateQueueDocument(queue) {
+  if (queue == null || typeof queue !== 'object' || Array.isArray(queue)) return 'invalid_queue';
+  if (!Object.hasOwn(queue, 'tasks') || !Array.isArray(queue.tasks)) return 'invalid_tasks';
+  for (const task of queue.tasks) {
+    if (task == null) continue;
+    if (typeof task !== 'object' || Array.isArray(task)) return 'invalid_task';
+    for (const field of ['attempts', 'reviews', 'history']) {
+      const value = task[field];
+      if (value != null && !Array.isArray(value)) return 'invalid_task_collections';
+    }
+    const promotion = task.promotion;
+    if (promotion != null && (typeof promotion !== 'object' || Array.isArray(promotion))) return 'invalid_promotion';
+  }
+  return null;
+}
+
+function readValidatedQueue(path) {
+  let before;
+  try { before = statSync(path); } catch { throw queueError('queue_unavailable'); }
+  let raw;
+  try { raw = readFileSync(path, 'utf8'); } catch { throw queueError('queue_unavailable'); }
+  let parsed;
+  try { parsed = JSON.parse(raw); } catch { throw queueError('invalid_queue_json'); }
+  const issue = validateQueueDocument(parsed);
+  if (issue) throw queueError(issue);
+  return { queue: parsed, before };
+}
 
 const MAX_TASK_IDS = 200;
 const MAX_CLAIMS = 50;
@@ -423,10 +461,12 @@ function latestHistoryDate(task, pred) {
 
 export function summarizeDelivery(queue, { asOf, since } = {}) {
   const asOfMs = parseUtc(asOf);
-  if (asOfMs == null) throw new Error('Invalid --as-of.');
+  if (asOfMs == null) throw queueError('invalid_as_of');
   const sinceMs = since == null ? null : parseUtc(since);
-  if (since != null && sinceMs == null) throw new Error('Invalid --since.');
-  const tasks = Array.isArray(queue?.tasks) ? queue.tasks : [];
+  if (since != null && sinceMs == null) throw queueError('invalid_since');
+  const issue = validateQueueDocument(queue);
+  if (issue) throw queueError(issue);
+  const tasks = queue.tasks;
   const flags = [];
   let invalid_entries = 0;
   let completed_reports = 0;
@@ -571,7 +611,9 @@ export function summarizeDelivery(queue, { asOf, since } = {}) {
 }
 
 export function summarizeQueue(queue, options = {}) {
-  const tasks = Array.isArray(queue?.tasks) ? queue.tasks : [];
+  const issue = validateQueueDocument(queue);
+  if (issue) throw queueError(issue);
+  const tasks = queue.tasks;
   const status_counts = Object.create(null);
   const task_ids = [];
   const attempts = emptyBucket();
@@ -757,6 +799,8 @@ function selfTest() {
   console.log('queue-summary window reported routing coverage self-test passed');
   idSanitizationSelfTest();
   console.log('queue-summary id/status sanitization self-test passed');
+  const cliCases = cliInputSelfTest();
+  console.log(`queue-summary cli input self-test: ${cliCases} cases passed`);
 }
 
 function idSanitizationSelfTest() {
@@ -1336,52 +1380,96 @@ function windowRoutingCoverageSelfTest() {
   assert.deepEqual(pinnedRest, pinned);
 }
 
+const CLI_ERRORS = new Set([
+  'missing_queue', 'delivery_requires_as_of', 'queue_unavailable', 'invalid_queue_json',
+  'invalid_queue', 'invalid_tasks', 'invalid_task', 'invalid_task_collections', 'invalid_promotion',
+  'invalid_as_of', 'invalid_since', 'queue_changed', 'summary_failed'
+]);
+
+function cliFail(code) {
+  console.error(CLI_ERRORS.has(code) ? code : 'summary_failed');
+  process.exitCode = 1;
+}
+
+function runCli(args) {
+  return spawnSync(process.execPath, [CLI_SCRIPT, ...args], { encoding: 'utf8' });
+}
+
+function cliInputSelfTest() {
+  const marker = 'CLI_INPUT_MARKER_SECRET_XYZZY';
+  const dir = mkdtempSync(join(tmpdir(), 'factory-queue-summary-cli-'));
+  const good = join(dir, 'good.json');
+  const badJson = join(dir, 'bad.json');
+  const badTasks = join(dir, 'tasks.json');
+  const badAttempts = join(dir, 'attempts.json');
+  writeFileSync(good, JSON.stringify({ tasks: [] }));
+  writeFileSync(badJson, '{not json ' + marker + '}');
+  writeFileSync(badTasks, JSON.stringify({ tasks: marker }));
+  writeFileSync(badAttempts, JSON.stringify({ tasks: [{ id: 'F-001', status: 'ready', attempts: marker }] }));
+  const missing = join(dir, 'missing.json');
+  let cases = 0;
+  function expectFail(args, code) {
+    const result = runCli(args);
+    assert.notEqual(result.status, 0);
+    assert.equal(result.stdout, '');
+    assert.equal(result.stderr.trim(), code);
+    const blob = result.stderr + result.stdout;
+    assert.equal(blob.includes(marker), false);
+    assert.equal(blob.includes(dir), false);
+    assert.equal(blob.includes('Error'), false);
+    assert.equal(blob.includes('at '), false);
+    cases++;
+  }
+  expectFail(['--queue', badJson], 'invalid_queue_json');
+  expectFail(['--queue', missing], 'queue_unavailable');
+  expectFail(['--queue', good, '--since', '2026-12-25T00:00:00Z'], 'delivery_requires_as_of');
+  expectFail(['--queue', badTasks], 'invalid_tasks');
+  expectFail(['--queue', badAttempts], 'invalid_task_collections');
+  const ok = runCli(['--queue', good]);
+  assert.equal(ok.status, 0);
+  assert.ok(ok.stdout.includes('"task_count"'));
+  assert.equal(ok.stderr, '');
+  cases++;
+  const pinned = fileURLToPath(new URL('../../coordination/queue.json', import.meta.url));
+  const flags = ['--token-totals', '--reported-routing-coverage',
+    '--as-of', '2026-12-27T09:00:00Z', '--since', '2026-12-20T00:00:00Z',
+    '--window-token-totals', '--window-reported-routing-coverage'];
+  const before = runCli(['--queue', pinned, ...flags]);
+  assert.equal(before.status, 0);
+  return cases;
+}
+
 function main() {
-  const { values } = parseArgs({
-    options: {
-      queue: { type: 'string' },
-      'as-of': { type: 'string' },
-      since: { type: 'string' },
-      'token-totals': { type: 'boolean' },
-      'window-token-totals': { type: 'boolean' },
-      'reported-routing-coverage': { type: 'boolean' },
-      'window-reported-routing-coverage': { type: 'boolean' },
-      'self-test': { type: 'boolean' }
-    }
-  });
-  if (values['self-test']) return selfTest();
-  if (!values.queue) {
-    console.error('Missing --queue.');
-    process.exitCode = 1;
-    return;
-  }
-  if (values.since && !values['as-of']) {
-    console.error('Delivery metrics require --as-of.');
-    process.exitCode = 1;
-    return;
-  }
-  const before = statSync(values.queue);
-  const queue = JSON.parse(readFileSync(values.queue, 'utf8'));
-  const options = values['as-of'] ? { asOf: values['as-of'], since: values.since } : {};
-  if (values['token-totals']) options.tokenTotals = true;
-  if (values['window-token-totals']) options.windowTokenTotals = true;
-  if (values['reported-routing-coverage']) options.reportedRoutingCoverage = true;
-  if (values['window-reported-routing-coverage']) options.windowReportedRoutingCoverage = true;
-  let pretty;
   try {
-    pretty = emitSummary(summarizeQueue(queue, options));
+    const { values } = parseArgs({
+      options: {
+        queue: { type: 'string' },
+        'as-of': { type: 'string' },
+        since: { type: 'string' },
+        'token-totals': { type: 'boolean' },
+        'window-token-totals': { type: 'boolean' },
+        'reported-routing-coverage': { type: 'boolean' },
+        'window-reported-routing-coverage': { type: 'boolean' },
+        'self-test': { type: 'boolean' }
+      }
+    });
+    if (values['self-test']) return selfTest();
+    if (!values.queue) return cliFail('missing_queue');
+    if (values.since && !values['as-of']) return cliFail('delivery_requires_as_of');
+    const { queue, before } = readValidatedQueue(values.queue);
+    const options = values['as-of'] ? { asOf: values['as-of'], since: values.since } : {};
+    if (values['token-totals']) options.tokenTotals = true;
+    if (values['window-token-totals']) options.windowTokenTotals = true;
+    if (values['reported-routing-coverage']) options.reportedRoutingCoverage = true;
+    if (values['window-reported-routing-coverage']) options.windowReportedRoutingCoverage = true;
+    const pretty = emitSummary(summarizeQueue(queue, options));
+    let after;
+    try { after = statSync(values.queue); } catch { return cliFail('queue_unavailable'); }
+    if (after.mtimeMs !== before.mtimeMs || after.size !== before.size) return cliFail('queue_changed');
+    console.log(pretty);
   } catch (err) {
-    console.error(err.code || 'summary_failed');
-    process.exitCode = 1;
-    return;
+    cliFail(typeof err?.code === 'string' ? err.code : 'summary_failed');
   }
-  const after = statSync(values.queue);
-  if (after.mtimeMs !== before.mtimeMs || after.size !== before.size) {
-    console.error('Queue file changed during read-only summary.');
-    process.exitCode = 1;
-    return;
-  }
-  console.log(pretty);
 }
 
 const invoked = process.argv[1] && process.argv[1].endsWith('queue-summary.mjs');
