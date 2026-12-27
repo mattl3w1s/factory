@@ -1,8 +1,8 @@
-# Pi-first inference and subscriptions
+# Inference and subscriptions
 
-Pi is Factory's preferred harness for providers with verified included subscription usage. For Claude Pro/Max/Ultra, use the official native Claude Code adapter rather than third-party Anthropic OAuth when billing coverage is uncertain. Cursor's official native adapter is optional if plan routing is verified; mock is for offline tests. Provider routing belongs outside the verification kernel.
+Claude Code, run through the [plan-only subscription wrapper](#claude-plan-only-setup-owner-laptop), is Factory's default solver. The dashboard preselects it in native mode; set FACTORY_CLAUDE_BIN to the installed wrapper, otherwise the plain `claude` executable runs without the plan preflight. The command line `--adapter` default is still `pi`. For Claude Pro/Max/Ultra, use this official native adapter rather than third-party Anthropic OAuth when billing coverage is uncertain. Pi remains available for other providers with verified included subscription usage. Cursor's official native adapter is optional if plan routing is verified; mock is for offline tests. Provider routing belongs outside the verification kernel.
 
-## Install and authenticate
+## Install and authenticate Pi
 
 ```sh
 mise install

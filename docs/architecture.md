@@ -50,6 +50,6 @@ Every cognitive scaffold has a hypothesis, comparator and retirement condition. 
 
 The projected profile separates the cognitive workspace from the full candidate execution workspace. Synchronization and explicit materialization are deterministic; final acceptance remains independent. This is an experimental productivity feature, not a security boundary.
 
-## Pi-first default
+## Claude Code default
 
-Pi is the preferred solver for providers with confirmed included subscription usage and is installed via mise at a pinned version. For Claude personal-plan workloads the owner chooses the official native Claude Code backend with plan-only preflight; this preserves the solver/kernel boundary. Provider authentication is delegated to official clients, never extracted or copied. Native Cursor remains an optional comparator. Configured Pi extensions load normally; isolated extension sets are available for controlled experiments. See docs/providers.md.
+The default solver is the official native Claude Code backend, run through the plan-only subscription wrapper (configured with FACTORY_CLAUDE_BIN); this preserves the solver/kernel boundary. The dashboard preselects it in native mode. The command line `--adapter` default is still `pi`. Pi remains available for other providers with confirmed included subscription usage and is installed via mise at a pinned version. Provider authentication is delegated to official clients, never extracted or copied. Native Cursor remains an optional comparator. Configured Pi extensions load normally; isolated extension sets are available for controlled experiments. See docs/providers.md.

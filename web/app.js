@@ -176,7 +176,7 @@ async function init(){
     text('mode',project.native?'Trusted native mode':'Demo / no native execution');
     text('policy','Checks: '+(project.checks.map(c=>c.id).join(', ')||'none — results will be unverified')+'. Write scope: '+JSON.stringify(project.policy||{})+'. No automatic merge.');
     for(const opt of $('adapter').options)opt.disabled=opt.value==='mock'?!project.demo:!project.native;
-    $('adapter').value=project.native?'pi':'mock';
+    $('adapter').value=project.native?'claude':'mock';
     if(project.demo)$('prompt').value='Change answer.txt to contain 42 followed by a newline.';
     await refresh();setInterval(refresh,1500);
   }catch(e){text('notice',e.message);loadFailed();}
