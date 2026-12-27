@@ -78516,15 +78516,75 @@
         "Owner laptop only. Pin origin/main and reviewed F-158 attempt 3 report head e6736e04da5ec9bb5b218c2e24bd6f31dbf8726b plus private bundle job:local:f158f170trial03-private-bundle. Document sanitized measured usage for Factory run a70fcb33-335b-4ef4-8d98-2e72c37253a5 only: observed adapter/model, canonical numeric token fields when present, reported USD when present, and explicit null/unknown for subscription_coverage and actual_charges when not authoritatively observed.",
         "Include a compact table mapping private observed fields to the queue attempt usage six-field schema and a completeness label per F-029 rules (unknown not zero). Explain why F-158 attempt 3 queue submission kept usage null and what may vs may not be copied into future queue records without rewriting F-158 history or editing coordination/queue.json. No credentials, prompts, private paths, or raw logs on GitHub. Report-only docs/agent-evidence/F-197.md; independent R review. No new Factory/Claude inference unless owner separately authorizes."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-27T19:02:15Z",
-        "heartbeat_at": "2026-12-27T19:02:15Z",
-        "base_sha": "2377cb451d7c8dfb98acbeded392dbb5bfa1fc90"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-27T19:02:42Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-27T19:02:15Z",
+            "heartbeat_at": "2026-12-27T19:02:15Z",
+            "base_sha": "2377cb451d7c8dfb98acbeded392dbb5bfa1fc90"
+          },
+          "candidate": {
+            "branch": "claude/f-197-trial03-usage-8ed0",
+            "base_sha": "d346e8e0582aaca249d7f477df4ede6bbc74fd89",
+            "head_sha": "e41a0edeb584272f159021590e35460ef51a3485",
+            "changed_paths": [
+              "docs/agent-evidence/F-197.md"
+            ]
+          },
+          "summary": "Report-only sanitized usage for Factory run a70fcb33… (trial03): adapter claude/sonnet, partial F-029 mapping from private cli-result; subscription_coverage and actual_charges unknown; explains F-158 attempt usage null.",
+          "commands": [
+            {
+              "command": "read private bundle cli-result for run a70fcb33",
+              "expected": "token fields + usd only",
+              "observed": "input 14 output 3707 cacheRead 300823 cacheWrite 50467 usd 0.2690483"
+            },
+            {
+              "command": "cross-check F-158 R review model/turns",
+              "expected": "claude-sonnet-5-6 14 turns",
+              "observed": "matches queue F-158 reviews[0]"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "26/26",
+              "observed": "26 pass"
+            },
+            {
+              "command": "git diff --name-only base head",
+              "expected": "report only",
+              "observed": "docs/agent-evidence/F-197.md only"
+            }
+          ],
+          "missing_evidence": [
+            "Independent R review",
+            "Not merged to main"
+          ],
+          "usage": null,
+          "cost": null,
+          "quota": null,
+          "elapsed_s": null,
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "model": "Grok 4.7",
+            "provider": "Cursor",
+            "model_version": "cursor-grok-4.6",
+            "routing": "cursor-native-laptop",
+            "contribution": "F-197 usage snapshot report",
+            "evidence_source": "claim d346e8e0582aaca249d7f477df4ede6bbc74fd89; candidate e41a0edeb584272f159021590e35460ef51a3485; job:local:f158f170trial03-private-bundle",
+            "uncertainty": "Billing fields not independently audited; execution host owner laptop"
+          }
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -78559,6 +78619,23 @@
             "contribution": "F-197 claim",
             "evidence_source": "origin/main 2377cb451d7c8dfb98acbeded392dbb5bfa1fc90",
             "uncertainty": null
+          }
+        },
+        {
+          "date": "2026-12-27T19:02:42Z",
+          "reason": "Submit F-197 attempt 1 usage snapshot report.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "model": "Grok 4.7",
+            "provider": "Cursor",
+            "model_version": "cursor-grok-4.6",
+            "routing": "cursor-native-laptop",
+            "contribution": "F-197 usage snapshot report",
+            "evidence_source": "claim d346e8e0582aaca249d7f477df4ede6bbc74fd89; candidate e41a0edeb584272f159021590e35460ef51a3485; job:local:f158f170trial03-private-bundle",
+            "uncertainty": "Billing fields not independently audited; execution host owner laptop"
           }
         }
       ]
