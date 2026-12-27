@@ -70598,14 +70598,8 @@
         "Current summarizeQueue copies arbitrary string task IDs and arbitrary status keys into output despite bounded sanitized contract; delivery uses only permissive pattern. Restrict displayed IDs to actual F- plus digits (bounded length; handle invalid IDs consistently in output and delivery), map unrecognized status to fixed unknown without arbitrary object keys, preserve task/record denominator semantics and accurately represent omission of malformed IDs without emitting raw markers. Prevent special keys such as __proto__, constructor and unexpected status strings. Inspect existing historical schema and preserve byte-identical ordinary valid F-ID output/old flags, including routing/window and usage semantics. No queue edits or policy/promotion changes.",
         "Independent positive/negative synthetic tests with valid IDs, invalid/raw marker IDs/status keys, special object keys, oversized values and all optional flags; update synthetic fixtures to valid IDs as needed without weakening expected behavior. Bounded actual pinned queue output and preserved full node --test with real tools; independent R; no native calls."
       ],
-      "status": "promoting",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-27T09:09:00Z",
-        "heartbeat_at": "2026-12-27T09:09:00Z",
-        "base_sha": "43c70757c10689b9ef2774b62b912601e405ebd8"
-      },
+      "status": "promoted",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -70899,8 +70893,87 @@
             "evidence_source": "origin/main 43c70757c10689b9ef2774b62b912601e405ebd8",
             "uncertainty": "usage null"
           }
+        },
+        {
+          "date": "2026-12-27T09:09:45Z",
+          "reason": "Promote F-178 a7300500b6fe69bcec3766ca32c62f3625a9c487 as 4903fecdc14b336b8792d77f11997c15712510a5.",
+          "reviewed_head": "a7300500b6fe69bcec3766ca32c62f3625a9c487",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent promotion on owner laptop",
+            "model": null,
+            "provider": "Cursor",
+            "routing": "cursor-native-laptop",
+            "contribution": "F-178 queue-summary integration promotion",
+            "evidence_source": "integration 4903fecdc14b336b8792d77f11997c15712510a5; claim d9bfd95f677661d1dbb75a991b6d90d64f2b4d92",
+            "uncertainty": "usage null"
+          }
         }
-      ]
+      ],
+      "promotion": {
+        "promoted_at": "2026-12-27T09:09:45Z",
+        "worker_id": "R-laptop-d1a93f6a",
+        "role": "R",
+        "claim": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "claimed_at": "2026-12-27T09:09:00Z",
+          "heartbeat_at": "2026-12-27T09:09:45Z",
+          "base_sha": "43c70757c10689b9ef2774b62b912601e405ebd8"
+        },
+        "reviewed_head": "a7300500b6fe69bcec3766ca32c62f3625a9c487",
+        "reviewed_base": "ba757e5b1f993d21fcdf25746906002c62e21ee9",
+        "integration_base": "d9bfd95f677661d1dbb75a991b6d90d64f2b4d92",
+        "integrated_sha": "4903fecdc14b336b8792d77f11997c15712510a5",
+        "paths": [
+          "docs/tools/queue-summary.mjs"
+        ],
+        "commands": [
+          {
+            "command": "apply queue-summary.mjs from a730050",
+            "expected": "single path blob match",
+            "observed": "4903fecdc14b336b8792d77f11997c15712510a5"
+          },
+          {
+            "command": "queue-summary --self-test",
+            "expected": "23+63 incl sanitization",
+            "observed": "passed"
+          },
+          {
+            "command": "node --test",
+            "expected": "26/26",
+            "observed": "26 pass"
+          }
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "subscription_coverage": null,
+          "explanation": "No inference. Null not zero."
+        },
+        "elapsed_ms": null,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+          "harness": "Cursor Agent promotion on owner laptop",
+          "model": null,
+          "provider": "Cursor",
+          "routing": "cursor-native-laptop",
+          "contribution": "F-178 queue-summary integration promotion",
+          "evidence_source": "integration 4903fecdc14b336b8792d77f11997c15712510a5; claim d9bfd95f677661d1dbb75a991b6d90d64f2b4d92",
+          "uncertainty": "usage null"
+        },
+        "limitations": [
+          "C confirms before complete.",
+          "F-158 blocked."
+        ]
+      }
     },
     {
       "id": "F-179",
