@@ -66905,7 +66905,7 @@
         "F-158 attempt 1 stopped with plan_preflight_failed before cli.mjs run because docs/tools/runtime-job-bridge.mjs reuses gitEnv() (PATH, HOME, TMPDIR, LANG only) for coordination/claude-subscription.mjs --check, omitting USER and breaking official claude auth status. Use a separate minimal subprocess environment for Claude wrapper and Factory cli spawns distinct from git subprocess environment. Include only non-credential identity/locale variables required by the official wrapper (at minimum USER when present in the operator process); never pass ANTHROPIC_*, CLAUDE_CODE_* override keys or weaken FACTORY_CLAUDE_PLAN_ONLY fail-closed checks.",
         "Add deterministic regression coverage: synthetic mock claude binary proves wrapper --check fails without USER and passes with USER under bridge-selected env; preserve existing runtime-bridge-smoke.mjs mock end-to-end path; negative cases still reject missing plan-only flag and credential overrides. Run node --test. Independent R review required. No paid API fallback."
       ],
-      "status": "claimed",
+      "status": "submitted",
       "reviews": [],
       "history": [
         {
@@ -66941,15 +66941,99 @@
             "evidence_source": "origin/main 9ef0a65c6e52fc2bee8a3727da9e2db0ab07f0ba",
             "uncertainty": null
           }
+        },
+        {
+          "date": "2026-12-27T05:54:22Z",
+          "reason": "Submit F-172 bridge preflight env fix. Clear claim. No real inference.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Grok 4.7",
+            "provider": "Cursor",
+            "model_version": "cursor-grok-4.6",
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-172 bridge child env fix and submission",
+            "evidence_source": "candidate bbb897627eee2655a31a8ae662c6ecfe6417f158 parent 9ef0a65c6e52fc2bee8a3727da9e2db0ab07f0ba; changed docs/tools/runtime-job-bridge.mjs docs/runtime-job-bridge.md",
+            "uncertainty": "No real Claude inference; Cursor usage null"
+          }
         }
       ],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-27T05:52:40Z",
-        "heartbeat_at": "2026-12-27T05:52:40Z",
-        "base_sha": "9ef0a65c6e52fc2bee8a3727da9e2db0ab07f0ba"
-      }
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-27T05:54:22Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-27T05:52:40Z",
+            "heartbeat_at": "2026-12-27T05:54:22Z",
+            "base_sha": "9ef0a65c6e52fc2bee8a3727da9e2db0ab07f0ba"
+          },
+          "candidate": {
+            "branch": "claude/f-172-bridge-preflight-env-8ed0",
+            "base_sha": "9ef0a65c6e52fc2bee8a3727da9e2db0ab07f0ba",
+            "head_sha": "bbb897627eee2655a31a8ae662c6ecfe6417f158",
+            "changed_paths": [
+              "docs/tools/runtime-job-bridge.mjs",
+              "docs/runtime-job-bridge.md"
+            ]
+          },
+          "summary": "Separated runtime bridge subprocess environments: git keeps PATH/HOME/TMPDIR/LANG only; wrapper and Factory CLI use childEnv with USER/LOGNAME when present, strip credential override keys, and require operator FACTORY_CLAUDE_PLAN_ONLY before claudeChildEnv. Added --self-test with synthetic claude proving USER requirement. Documented behavior in runtime-job-bridge.md.",
+          "commands": [
+            {
+              "command": "mise exec -- node docs/tools/runtime-job-bridge.mjs --self-test",
+              "expected": "5 synthetic checks",
+              "observed": "5 passed including USER fail/pass and plan-only refusal"
+            },
+            {
+              "command": "mise exec -- node docs/tools/runtime-bridge-smoke.mjs",
+              "expected": "mock composition pass",
+              "observed": "15 checks; verifiedMockRuns 1"
+            },
+            {
+              "command": "mise exec -- node --test",
+              "expected": "baseline pass",
+              "observed": "26 pass 0 fail"
+            },
+            {
+              "command": "git diff --name-only base head",
+              "expected": "allowed paths only",
+              "observed": "docs/tools/runtime-job-bridge.mjs and docs/runtime-job-bridge.md"
+            }
+          ],
+          "missing_evidence": [
+            "Independent R review not done",
+            "No real Claude runtime or F-158 retry",
+            "No promotion"
+          ],
+          "usage": null,
+          "cost": null,
+          "quota": null,
+          "elapsed_s": null,
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "harness_version": null,
+            "model": "Grok 4.7",
+            "provider": "Cursor",
+            "model_version": "cursor-grok-4.6",
+            "routing": "cursor-native-laptop",
+            "effort": null,
+            "contribution": "F-172 bridge child env fix and submission",
+            "evidence_source": "candidate bbb897627eee2655a31a8ae662c6ecfe6417f158 parent 9ef0a65c6e52fc2bee8a3727da9e2db0ab07f0ba; changed docs/tools/runtime-job-bridge.mjs docs/runtime-job-bridge.md",
+            "uncertainty": "No real Claude inference; Cursor usage null"
+          }
+        }
+      ]
     }
   ],
   "decisions": [
