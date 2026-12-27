@@ -74180,6 +74180,153 @@
           }
         }
       ]
+    },
+    {
+      "id": "F-187",
+      "title": "Read structured coordinator completion evidence instead of inferring free-text confirmations",
+      "kind": "code",
+      "priority": 4,
+      "depends_on": [
+        "F-186"
+      ],
+      "allowed_paths": [
+        "docs/tools/queue-summary.mjs"
+      ],
+      "acceptance": [
+        "Implement only a new optional structured terminal event parser for integrated_to_complete, based on F-186: history row terminal_evidence {schema:1, actor_role:'C', event:'task_complete', verification_outcome:'passed', pins:{code_integrated_sha,report_reviewed_head_sha}}; exactly kind-appropriate pin, 40 lowercase hex, explicit C provenance role, complete status, strict UTC start and completion, latest review verdict approve role R with exact latest attempt head and distinct worker IDs, nonempty review check evidence; code additionally promotion role R, distinct from I, matching reviewed_head and integrated_sha + nonempty promotion check evidence; report must not have promotion. This checks recorded metadata consistency, not actual execution. If any terminal_evidence field present, use latest such history row by array order, invalid/conflicting/latest negative or malformed stays unknown, never fall back to legacy or older positive. For absent structured field preserve valid legacy Accept/Complete behavior except strict calendar validation for start/end. No guessing from C free text, no new regex matching; reason text is not authorization. Do not migrate existing queue, change other output semantics, alter protected files or rejected F-182 candidates.",
+        "Independent fixtures for all five F-182 failures (no structured evidence), valid structured code/report, failed or pending outcome, contradictory structured rows, malformed calendar, invalid actor/pins/role/worker, missing check evidence, wrong latest review, as-of/window boundaries, legacy valid. Pinned actual queue comparator must quantify changes (valid prior values unchanged, no invented recovery), non-delivery and other metrics preserved; original node --test and all existing self-tests. Explicitly distinguish recorded outcomes from proof and usage."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-27T13:38:32.087Z",
+          "reason": "Concrete scoped evidence gap; ready for independent ordinary work.",
+          "agent_provenance": {
+            "role": "C",
+            "harness": "ChatGPT",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "connected GitHub coordinator",
+            "effort": null,
+            "contribution": "Reconcile exact F-185 integration and reviewed F-186 diagnosis; stage bounded deterministic evidence improvements",
+            "evidence_source": "Pinned main 82aef32fe55356eacb408fc907e0838a72424456; F-185 integrated ancestor 51163b8fb4e31e2c2cbdb7f3239b8ba0d64e9315 matches candidate 2dd940891b07351de9719a5fed14cd6368fb96e3 blob 2335865b06e8ff9f94ce0f16e775b667017e6507; F-186 independently reviewed report 0c7c1196a2bc22d541e8cad21e54dc35a153e610 sole evidence blob e49e70e0d469d24a895a38166176e2cd4c866ae9. Current summary legacy completion reason parser and audit only integrated SHA; 115 completed code records at pin all have matching promotion reviewed head/R role/worker.",
+            "uncertainty": "C inspected remote diffs, ancestry, actual queue metadata and report; no C test execution; actual usage and host unknown."
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-188",
+      "title": "Audit exact promotion review pins and independent R worker metadata",
+      "kind": "code",
+      "priority": 5,
+      "depends_on": [
+        "F-168",
+        "F-183"
+      ],
+      "allowed_paths": [
+        "docs/tools/queue-audit.mjs"
+      ],
+      "acceptance": [
+        "For ordinary code promoted/complete, current audit checks integrated_sha but omits exact promotion reviewed_head comparison to latest approved R review, R role and promoter worker distinct from implementation. Add fixed sanitized metadata diagnostics for missing/malformed reviewed_head, mismatched reviewed head (only when valid comparable review SHA), absent/invalid/non-R promotion role/worker and implementation/promoter identity collision. Do not require promoter == reviewer, prove actual host/termination or authorize any action. Existing integrated SHA diagnostics, nonterminal/report behavior, opt-in route audit, default fields and null decisions preserved. No raw labels, protected changes or queue edits.",
+        "Independent positive and malformed/mismatch/role/worker negative fixtures, current pinned actual queue comparator (115 complete code at 82aef32 all matching reviewed_head, R role and distinct worker), baseline node --test and all existing audit self-tests; document exact code names in result for downstream docs. Scope only audit script."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-27T13:38:32.087Z",
+          "reason": "Concrete scoped evidence gap; ready for independent ordinary work.",
+          "agent_provenance": {
+            "role": "C",
+            "harness": "ChatGPT",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "connected GitHub coordinator",
+            "effort": null,
+            "contribution": "Reconcile exact F-185 integration and reviewed F-186 diagnosis; stage bounded deterministic evidence improvements",
+            "evidence_source": "Pinned main 82aef32fe55356eacb408fc907e0838a72424456; F-185 integrated ancestor 51163b8fb4e31e2c2cbdb7f3239b8ba0d64e9315 matches candidate 2dd940891b07351de9719a5fed14cd6368fb96e3 blob 2335865b06e8ff9f94ce0f16e775b667017e6507; F-186 independently reviewed report 0c7c1196a2bc22d541e8cad21e54dc35a153e610 sole evidence blob e49e70e0d469d24a895a38166176e2cd4c866ae9. Current summary legacy completion reason parser and audit only integrated SHA; 115 completed code records at pin all have matching promotion reviewed head/R role/worker.",
+            "uncertainty": "C inspected remote diffs, ancestry, actual queue metadata and report; no C test execution; actual usage and host unknown."
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-189",
+      "title": "Document structured completion evidence and legacy coverage in usage guide",
+      "kind": "code",
+      "priority": 7,
+      "depends_on": [
+        "F-187"
+      ],
+      "allowed_paths": [
+        "docs/usage.md"
+      ],
+      "acceptance": [
+        "Describe exact promoted optional structured terminal event schema and validation/legacy precedence, strict time and missing/check evidence limitations. State that structured metadata is not independent proof, legacy is historical prefix coverage, no historical backfill, unknown not zero or quota. Verify actual source and deterministic pinned fixtures and baseline; no runtime or reserved F-170 guide edits."
+      ],
+      "status": "blocked",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-27T13:38:32.087Z",
+          "reason": "Stage dependent operator documentation; wait exact upstream integration.",
+          "agent_provenance": {
+            "role": "C",
+            "harness": "ChatGPT",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "connected GitHub coordinator",
+            "effort": null,
+            "contribution": "Reconcile exact F-185 integration and reviewed F-186 diagnosis; stage bounded deterministic evidence improvements",
+            "evidence_source": "Pinned main 82aef32fe55356eacb408fc907e0838a72424456; F-185 integrated ancestor 51163b8fb4e31e2c2cbdb7f3239b8ba0d64e9315 matches candidate 2dd940891b07351de9719a5fed14cd6368fb96e3 blob 2335865b06e8ff9f94ce0f16e775b667017e6507; F-186 independently reviewed report 0c7c1196a2bc22d541e8cad21e54dc35a153e610 sole evidence blob e49e70e0d469d24a895a38166176e2cd4c866ae9. Current summary legacy completion reason parser and audit only integrated SHA; 115 completed code records at pin all have matching promotion reviewed head/R role/worker.",
+            "uncertainty": "C inspected remote diffs, ancestry, actual queue metadata and report; no C test execution; actual usage and host unknown."
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-190",
+      "title": "Document exact promotion pin and independent promoter diagnostics",
+      "kind": "code",
+      "priority": 8,
+      "depends_on": [
+        "F-188"
+      ],
+      "allowed_paths": [
+        "docs/queue-audit.md"
+      ],
+      "acceptance": [
+        "Describe exact promoted fixed diagnostic codes and scope, positive/missing/mismatch behavior, ordinary code promoted/complete only, independent R metadata not evidence of actual execution or authority. Preserve null decisions and prior route behavior. Verify against exact source/fixture and baseline; only guide."
+      ],
+      "status": "blocked",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-27T13:38:32.087Z",
+          "reason": "Stage dependent operator documentation; wait exact upstream integration.",
+          "agent_provenance": {
+            "role": "C",
+            "harness": "ChatGPT",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "connected GitHub coordinator",
+            "effort": null,
+            "contribution": "Reconcile exact F-185 integration and reviewed F-186 diagnosis; stage bounded deterministic evidence improvements",
+            "evidence_source": "Pinned main 82aef32fe55356eacb408fc907e0838a72424456; F-185 integrated ancestor 51163b8fb4e31e2c2cbdb7f3239b8ba0d64e9315 matches candidate 2dd940891b07351de9719a5fed14cd6368fb96e3 blob 2335865b06e8ff9f94ce0f16e775b667017e6507; F-186 independently reviewed report 0c7c1196a2bc22d541e8cad21e54dc35a153e610 sole evidence blob e49e70e0d469d24a895a38166176e2cd4c866ae9. Current summary legacy completion reason parser and audit only integrated SHA; 115 completed code records at pin all have matching promotion reviewed head/R role/worker.",
+            "uncertainty": "C inspected remote diffs, ancestry, actual queue metadata and report; no C test execution; actual usage and host unknown."
+          }
+        }
+      ]
     }
   ],
   "decisions": [
