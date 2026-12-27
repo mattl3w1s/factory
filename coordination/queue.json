@@ -67901,14 +67901,8 @@
       "acceptance": [
         "Document the independently promoted --reported-routing-coverage flag, exact CLI example and all-time scope even if as-of/since supplied; distinguish reported cloud, explicitly reported owner laptop and unknown/ambiguous (complete known label allowlist, novel qualifiers unknown); per-role record and per-field known/unknown canonical token snapshot counts, including measured zero, aliases excluded. No raw route output, host attestation, consumption/quota/billing claims or actual native route implied. Preserve existing delivery and window token metric semantics, no other file. Verify example against current pinned code and actual local sanitized queue with bounded output; full node --test and independent R review. No native/paid calls."
       ],
-      "status": "promoting",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-27T18:37:22.000Z",
-        "heartbeat_at": "2026-12-27T18:37:22.000Z",
-        "base_sha": "f6a1e856c2a05df05b2e8284922f6e095b9c7055"
-      },
+      "status": "promoted",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -68261,8 +68255,100 @@
             "evidence_source": "origin/main f6a1e856c2a05df05b2e8284922f6e095b9c7055",
             "uncertainty": null
           }
+        },
+        {
+          "date": "2026-12-27T18:38:20.000Z",
+          "reason": "R-laptop-d1a93f6a promoted reviewed F-170 candidate 73cd3a56ccb0b8bea88bca0a9aac4aa9f201dd00 as 6d8f31ef19cdd449223919f6941c9a6070a9aea2. docs/queue-summary.md only. Not complete.",
+          "reviewed_head": "73cd3a56ccb0b8bea88bca0a9aac4aa9f201dd00",
+          "integrated_sha": "6d8f31ef19cdd449223919f6941c9a6070a9aea2",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Cloud Agent",
+            "model": "Grok",
+            "provider": "Cursor",
+            "model_version": "grok-4.7",
+            "routing": "cursor-cloud",
+            "contribution": "F-170 reported routing coverage documentation promotion",
+            "evidence_source": "candidate 73cd3a56ccb0b8bea88bca0a9aac4aa9f201dd00; integration 6d8f31ef19cdd449223919f6941c9a6070a9aea2",
+            "uncertainty": "Reviewer session token counters not exposed."
+          }
         }
-      ]
+      ],
+      "promotion": {
+        "promoted_at": "2026-12-27T18:38:20.000Z",
+        "worker_id": "R-laptop-d1a93f6a",
+        "role": "R",
+        "claim": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "claimed_at": "2026-12-27T18:37:22.000Z",
+          "heartbeat_at": "2026-12-27T18:38:20.000Z",
+          "base_sha": "f6a1e856c2a05df05b2e8284922f6e095b9c7055"
+        },
+        "reviewed_head": "73cd3a56ccb0b8bea88bca0a9aac4aa9f201dd00",
+        "reviewed_base": "61ee5ed7014171380526bfc1135db013ac7f29bf",
+        "integration_base": "ae9010599e0fd8ed5f147fd071f7b5e2f250c201",
+        "integrated_sha": "6d8f31ef19cdd449223919f6941c9a6070a9aea2",
+        "paths": [
+          "docs/queue-summary.md"
+        ],
+        "commands": [
+          {
+            "command": "apply reviewed F-170 docs/queue-summary.md from 73cd3a5 onto main ae90105",
+            "expected": "only docs/queue-summary.md; reviewed blob identical",
+            "observed": "6d8f31e; blob matches candidate head"
+          },
+          {
+            "command": "mise exec -- node --test on integrated tree",
+            "expected": "26/26",
+            "observed": "26 pass, 0 fail"
+          },
+          {
+            "command": "node docs/tools/queue-summary.mjs --self-test",
+            "expected": "all suites incl reported routing coverage",
+            "observed": "passed"
+          },
+          {
+            "command": "node docs/tools/queue-summary.mjs --queue coordination/queue.json --reported-routing-coverage",
+            "expected": "bounded JSON",
+            "observed": "reported_routing_coverage present"
+          },
+          {
+            "command": "git push origin HEAD:main (non-force)",
+            "expected": "fast-forward",
+            "observed": "ae90105..6d8f31e; later queue-only commits preserved on main"
+          }
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "subscription_coverage": null,
+          "explanation": "Deterministic integration only; usage null not zero."
+        },
+        "elapsed_ms": 600000,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-d1a93f6a",
+          "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+          "harness": "Cursor Cloud Agent",
+          "model": "Grok",
+          "provider": "Cursor",
+          "model_version": "grok-4.7",
+          "routing": "cursor-cloud",
+          "contribution": "F-170 reported routing coverage documentation promotion",
+          "evidence_source": "candidate 73cd3a56ccb0b8bea88bca0a9aac4aa9f201dd00; integration 6d8f31ef19cdd449223919f6941c9a6070a9aea2",
+          "uncertainty": "Reviewer session token counters not exposed."
+        },
+        "limitations": [
+          "Not complete; C must verify integration before complete.",
+          "Documentation only."
+        ]
+      }
     },
     {
       "id": "F-171",
@@ -81477,5 +81563,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-27T18:38:07.019Z"
+  "updated_at": "2026-12-27T18:38:20.000Z"
 }
