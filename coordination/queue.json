@@ -294,7 +294,7 @@
       "priority": 20,
       "title": "Dashboard: visible usage coverage and verified delivery summary",
       "kind": "code",
-      "status": "reviewing",
+      "status": "reviewed",
       "depends_on": [],
       "allowed_paths": [
         "web/"
@@ -405,7 +405,122 @@
           }
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-27T20:02:07.594Z",
+          "worker_id": "R-laptop-01",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "claimed_at": "2026-12-27T19:59:14.689Z",
+            "heartbeat_at": "2026-12-27T20:02:07.594Z",
+            "base_sha": "1c102129969c273a62e17b28bc91bb027a298463"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "claude/f-002-dashboard-coverage-laptop01",
+            "base_sha": "dbffdc6906ee1997523b5ea866a6c631a2373fb9",
+            "head_sha": "cb6ce9f3b4445250c602f4d40d08d2e9e1a3e52d",
+            "changed_paths": [
+              "web/app.js",
+              "web/index.html",
+              "web/style.css"
+            ],
+            "diff_base_sha": "dbffdc6906ee1997523b5ea866a6c631a2373fb9",
+            "commits": [
+              "cb6ce9f"
+            ]
+          },
+          "summary": "Approve. One commit, three web/ files, all allowed by project policy; dynamic values rendered with textContent; uses existing API only. Unknown, partial and known-zero usage display correctly in independent fixtures that fail on base; node --test passes on base, candidate and integration. Not promoted.",
+          "findings": [
+            {
+              "severity": "low",
+              "blocking": false,
+              "detail": "Cross-run coverage reads Known when a run that reported a field has another usage report lacking it (reproduced: total 5 shown \"Known · 1 of 1 runs reported\" while the selected run shows \"Partial · 1 of 2 usage reports\"). The /api/runs data cannot reveal this and the footnote says so; wording such as \"Reported by all runs\" would claim less. Failed or cancelled runs can likewise read Known for reports received before interruption (from code reading, not run)."
+            },
+            {
+              "severity": "low",
+              "blocking": false,
+              "detail": "If /api/project loads but the first /api/runs fails, run history says \"Could not load runs.\" but the coverage table stays \"Loading…\" (reproduced)."
+            },
+            {
+              "severity": "info",
+              "blocking": false,
+              "detail": "At 375px width the selected-run coverage column splits words (\"Unkno/wn\", \"$12.500/0\"); no page overflow."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git log/diff --stat/--check dbffdc6..cb6ce9f; diff of tests, .factory, src; compare with .factory/project.json",
+              "expected": "web/ only, clean",
+              "observed": "web/app.js, web/index.html, web/style.css; no other paths; clean"
+            },
+            {
+              "command": "node 24.11.0 node --test and node --check web/app.js on base dbffdc6, candidate cb6ce9f, and candidate applied onto main b8091f2",
+              "expected": "26/26, clean",
+              "observed": "26 pass, 0 fail, 0 skipped and syntax ok on each"
+            },
+            {
+              "command": "R-written check.mjs (real Store and dashboard server, seeded fixtures: empty, unknown, known zero, partial, in-run gap, verified, failed, running, >500 events, list failure, untrusted strings, 375/1300px; headless Chrome) on candidate; sha256 1184d81d8aaa076a519b1dc616f527de52f861b08f56db1a3f231ef071d9281a",
+              "expected": "all pass",
+              "observed": "25 passed, 0 failed"
+            },
+            {
+              "command": "same check.mjs on base dbffdc6",
+              "expected": "fails on base",
+              "observed": "3 passed, 22 failed; the passes are the two overflow checks and no page exceptions"
+            },
+            {
+              "command": "R-written real Kernel mock demo run viewed in headless Chrome, on the integration tree; demo-run.mjs sha256 b2ec253493a03236857e4e3279e966d5df7e8d3e9862dc405f035ae5b2824454",
+              "expected": "verified, patch listed, usage unknown not zero",
+              "observed": "4 passed, 0 failed"
+            },
+            {
+              "command": "visual inspection of full-page screenshots at 375px and 1300px",
+              "expected": "readable",
+              "observed": "readable; word splitting noted at 375px"
+            }
+          ],
+          "missing_checks": [
+            "No native provider run: model and usage extraction tested with synthetic events only.",
+            "Docker project check (factory-verify image) not run; node --test run on host.",
+            "Only headless Chrome; no other browser.",
+            "Check scripts are worker-local and not published."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Reviewer session counters and quota not exposed to the worker."
+          },
+          "elapsed_ms": 172905,
+          "retries": 0,
+          "interventions": 0,
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "b4692d01-0056-4e80-bd74-434d3183b603",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "Sonnet 5.6",
+            "provider": "Anthropic",
+            "model_version": "claude-sonnet-5-6",
+            "routing": "native Claude Code on owner laptop",
+            "effort": null,
+            "contribution": "Independent exact F-002 attempt 1 review",
+            "evidence_source": "candidate cb6ce9f3b4445250c602f4d40d08d2e9e1a3e52d (base dbffdc6906ee1997523b5ea866a6c631a2373fb9); integration check applying it onto main b8091f2abb7a7cb54f58ece4a7e593c7621eb0e5",
+            "uncertainty": "Effort and billing not observed. Implementer used the same model family in a separate session."
+          },
+          "limitations": [
+            "Review only. Not promoted. C decides promotion authorization."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-27T19:48:02.248Z",
@@ -465,15 +580,29 @@
             "evidence_source": "origin/main 1c102129969c273a62e17b28bc91bb027a298463",
             "uncertainty": "effort and billing not observed"
           }
+        },
+        {
+          "date": "2026-12-27T20:02:07.594Z",
+          "reason": "R submits F-002 attempt 1 review: approve (non-blocking notes). No candidate change or promotion.",
+          "reviewed_head": "cb6ce9f3b4445250c602f4d40d08d2e9e1a3e52d",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "b4692d01-0056-4e80-bd74-434d3183b603",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "Sonnet 5.6",
+            "provider": "Anthropic",
+            "model_version": "claude-sonnet-5-6",
+            "routing": "native Claude Code on owner laptop",
+            "effort": null,
+            "contribution": "Independent exact F-002 attempt 1 review",
+            "evidence_source": "candidate cb6ce9f3b4445250c602f4d40d08d2e9e1a3e52d (base dbffdc6906ee1997523b5ea866a6c631a2373fb9); integration check applying it onto main b8091f2abb7a7cb54f58ece4a7e593c7621eb0e5",
+            "uncertainty": "Effort and billing not observed. Implementer used the same model family in a separate session."
+          }
         }
       ],
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-27T19:59:14.689Z",
-        "heartbeat_at": "2026-12-27T19:59:14.689Z",
-        "base_sha": "1c102129969c273a62e17b28bc91bb027a298463"
-      }
+      "claim": null
     },
     {
       "id": "F-003",
@@ -83395,5 +83524,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-27T19:58:07.607Z"
+  "updated_at": "2026-12-27T20:02:07.594Z"
 }
