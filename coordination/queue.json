@@ -75252,14 +75252,8 @@
       "acceptance": [
         "Describe exact promoted fixed diagnostic codes and scope, positive/missing/mismatch behavior, ordinary code promoted/complete only, independent R metadata not evidence of actual execution or authority. Preserve null decisions and prior route behavior. Verify against exact source/fixture and baseline; only guide."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-d1a93f6a",
-        "claimed_at": "2026-12-27T14:07:00Z",
-        "heartbeat_at": "2026-12-27T14:07:00Z",
-        "base_sha": "695cba010a629760f12dd1eda452c3496e1a3b3b"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -75323,7 +75317,74 @@
           }
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-27T14:08:00Z",
+          "worker_id": "R-laptop-d1a93f6a",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "claimed_at": "2026-12-27T14:07:00Z",
+            "heartbeat_at": "2026-12-27T14:08:00Z",
+            "base_sha": "e32f9d97f8f91d07860bfec66d912623a3afcdee"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "claude/f-190-promotion-pin-audit-docs-8ed0",
+            "base_sha": "aea347a092c7e3a139ebf5286bab097e393857ee",
+            "head_sha": "a7c7e7156bd249df2fa735acfadd924614496fc9",
+            "changed_paths": [
+              "docs/queue-audit.md"
+            ]
+          },
+          "summary": "Independent laptop R approves F-190 docs a7c7e715. Sole path docs/queue-audit.md documents F-188 promotion pin diagnostic codes, promoted/complete scope, null promotion_decision preserved. Diff read aligns with promoted queue-audit.mjs. node --test 26/26; queue-audit --self-test 23+63+18+6 passed. Not promoted.",
+          "findings": [],
+          "commands": [
+            {
+              "command": "git diff --name-only aea347a092c7e3a139ebf5286bab097e393857ee a7c7e7156bd249df2fa735acfadd924614496fc9",
+              "expected": "queue-audit.md only",
+              "observed": "docs/queue-audit.md"
+            },
+            {
+              "command": "node --test",
+              "expected": "26/26",
+              "observed": "26 pass"
+            },
+            {
+              "command": "queue-audit.mjs --self-test",
+              "expected": "23+63+18+6",
+              "observed": "passed"
+            }
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No inference. Null not zero."
+          },
+          "elapsed_ms": null,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "model": null,
+            "provider": "Cursor",
+            "routing": "cursor-native-laptop",
+            "contribution": "F-190 promotion pin audit docs review",
+            "evidence_source": "candidate a7c7e7156bd249df2fa735acfadd924614496fc9 sole docs/queue-audit.md vs aea347a092c7e3a139ebf5286bab097e393857ee; node --test 26/26; queue-audit --self-test 23+63+18+6 on main",
+            "uncertainty": "usage null"
+          },
+          "limitations": [
+            "Not promoted.",
+            "Docs not merged to main in this step."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-27T13:38:32.087Z",
@@ -75421,6 +75482,23 @@
             "routing": "cursor-native-laptop",
             "contribution": "F-190 queue-audit promotion pin docs review claim",
             "evidence_source": "origin/main 695cba010a629760f12dd1eda452c3496e1a3b3b",
+            "uncertainty": "usage null"
+          }
+        },
+        {
+          "date": "2026-12-27T14:08:00Z",
+          "reason": "Review approve F-190 a7c7e7156bd249df2fa735acfadd924614496fc9.",
+          "reviewed_head": "a7c7e7156bd249df2fa735acfadd924614496fc9",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "model": null,
+            "provider": "Cursor",
+            "routing": "cursor-native-laptop",
+            "contribution": "F-190 promotion pin audit docs review",
+            "evidence_source": "candidate a7c7e7156bd249df2fa735acfadd924614496fc9 sole docs/queue-audit.md vs aea347a092c7e3a139ebf5286bab097e393857ee; node --test 26/26; queue-audit --self-test 23+63+18+6 on main",
             "uncertainty": "usage null"
           }
         }
