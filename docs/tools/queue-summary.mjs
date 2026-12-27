@@ -417,10 +417,53 @@ function median(values) {
   return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
 }
 
-function latestHistoryDate(task, pred) {
+const FULL_SHA = /^[a-f0-9]{40}$/;
+const LEGACY_COMPLETION = /^(Accept|Complete)\b/;
+
+// These are recorded terminal confirmations, not review or promotion authorization.
+// Keep the older prefix convention as a compatibility path; its provenance was not
+// consistently recorded. For newer forms require explicit coordinator provenance,
+// reason and structured pins matching the actual delivered revision.
+function completionEvidence(task, reviewRows) {
   const rows = Array.isArray(task.history) ? task.history : [];
-  for (let i = rows.length - 1; i >= 0; i--) {
-    if (pred(rows[i])) return rows[i] && rows[i].date;
+  const legacy = [...rows].reverse().find(row => typeof row?.reason === 'string' && LEGACY_COMPLETION.test(row.reason));
+  if (legacy) return {
+    date: legacy.date,
+    start: task.promotion ? task.promotion.promoted_at : reviewRows.at(-1)?.reviewed_at,
+    structured: false
+  };
+  for (const row of [...rows].reverse()) {
+    if (row?.agent_provenance?.role !== 'C' || typeof row.reason !== 'string') continue;
+    const reason = row.reason;
+    const terminal = /(?:^|[.;]\s+)(?:Mark complete|Complete)(?:[.;]|$)/i.test(reason);
+    const firstStatement = reason.split(/[.;]/, 1)[0];
+    if (/\b(?:not|pending|await(?:s|ing)?|unconfirmed|unverified|would|will|authorize(?:s|d)?|authorization)\b|(?:review|promotion)_ready/i.test(firstStatement)) continue;
+    if (task.kind === 'code') {
+      const promotion = task.promotion;
+      if (typeof row.integrated_sha !== 'string' || !FULL_SHA.test(row.integrated_sha) ||
+          promotion?.integrated_sha !== row.integrated_sha ||
+          (row.reviewed_head != null && (!FULL_SHA.test(row.reviewed_head) || row.reviewed_head !== promotion.reviewed_head))) continue;
+      const direct = /^(?:C )?(?:independently )?(?:confirmed|confirms|verified) (?:(?:F-\d+|R-only|R|exact|independently|tested|corrected) )*(?:integrated (?:exact corrected SHA|SHA|commit|ancestor|[a-f0-9]{40})|integration (?:commit|ancestor|on main))\b/i.test(reason);
+      const confirmedMain = /\b(?:on (?:current |inspected )?main|ancestor of (?:current |inspected )?main)\b/i.test(reason);
+      // A few confirmations start with the verified scope/blob rather than the
+      // integrated SHA. Require explicit terminal wording and integration evidence.
+      const scoped = /^(?:C confirmed exact reviewed .+ on current main, integrated ancestry\b|Exact scope and independent fresh integration .+ confirmed on main\.)/i.test(reason);
+      const statedIntegrated = reason.match(/\b(?:integrated(?: SHA| commit)?|integration commit) ([a-f0-9]{40})\b/i)?.[1];
+      if (statedIntegrated && statedIntegrated !== row.integrated_sha) continue;
+      if (!(direct && (confirmedMain || terminal)) && !(scoped && terminal)) continue;
+      return { date: row.date, start: promotion.promoted_at, structured: true };
+    }
+    if (task.kind === 'report' && !task.promotion &&
+        /^C accept(?:s|ed) independently reviewed (?:F-\d+ )?report(?:-only)?\b/i.test(reason) && terminal &&
+        typeof row.reviewed_head === 'string' && FULL_SHA.test(row.reviewed_head) &&
+        typeof row.evidence_branch === 'string' && row.evidence_branch.trim().length > 0) {
+      // Use the matching approved report review, never an unrelated last review.
+      const statedHead = reason.match(/\breport(?:-only)? candidate ([a-f0-9]{40})\b/i)?.[1];
+      if (statedHead && statedHead !== row.reviewed_head) continue;
+      const review = [...reviewRows].reverse().find(r => r?.role === 'R' &&
+        r.candidate?.head_sha === row.reviewed_head && r.candidate?.branch === row.evidence_branch);
+      if (review?.verdict === 'approve') return { date: row.date, start: review.reviewed_at, structured: true };
+    }
   }
   return null;
 }
@@ -519,9 +562,10 @@ export function summarizeDelivery(queue, { asOf, since } = {}) {
     }
 
     if (task.status === 'complete') {
-      const completeDate = latestHistoryDate(task, row => row && typeof row.reason === 'string' && /^(Accept|Complete)/.test(row.reason));
-      const completeMs = parseUtc(completeDate);
-      const startMs = task.promotion ? parseUtc(task.promotion.promoted_at) : parseUtc((reviewRows.at(-1) || {}).reviewed_at);
+      const evidence = completionEvidence(task, reviewRows);
+      const completeDate = evidence?.date;
+      const completeMs = parseWindowUtc(completeDate);
+      const startMs = evidence?.structured ? parseWindowUtc(evidence.start) : parseUtc(evidence?.start);
       if (completeDate != null && completeMs == null) {
         flags.push(displayId ? displayId + ':invalid_complete_at' : 'invalid_complete_at');
       }
@@ -568,6 +612,7 @@ export function summarizeDelivery(queue, { asOf, since } = {}) {
     flags: [...new Set(flags)].slice(0, 50),
     notes: [
       'unknown timestamps are omitted from latency',
+      'completion latency uses legacy Accept/Complete history or explicit coordinator confirmations with matching delivery pins; unknown when evidence is missing',
       'claim age does not authorize reassignment',
       'delivery counts are not quota or charges'
     ]
