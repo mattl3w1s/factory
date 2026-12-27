@@ -80368,15 +80368,104 @@
       "acceptance": [
         "Measure coordination/queue.json size by section without loading it into model context (use scripts). Propose archiving completed tasks that preserves dependency resolution in coordination/poll.mjs, history, unique IDs and the audit/summary tools, plus a deterministic way for workers to read only their task. Give migration and rollback steps and required approvals. Do not modify the queue."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-01",
-        "claimed_at": "2026-12-27T20:07:32.112Z",
-        "heartbeat_at": "2026-12-27T20:07:32.112Z",
-        "base_sha": "67787ebe7aefdbb99cfef84094aee3f0e8b837a1"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-27T20:09:28.248Z",
+          "worker_id": "I-laptop-01",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "claimed_at": "2026-12-27T20:07:32.112Z",
+            "heartbeat_at": "2026-12-27T20:09:28.248Z",
+            "base_sha": "67787ebe7aefdbb99cfef84094aee3f0e8b837a1"
+          },
+          "candidate": {
+            "branch": "claude/f-200-queue-archive-design",
+            "base_sha": "67787ebe7aefdbb99cfef84094aee3f0e8b837a1",
+            "head_sha": "d9ff5efef6050ab639f4d60df18b1c95d7a404f0",
+            "changed_paths": [
+              "docs/agent-evidence/F-200.md"
+            ]
+          },
+          "summary": "Design: stub completed tasks and archive their bodies write-once; hydrate a full queue for audit/summary tools; add a single-task reader. Simulated on the claim-base queue: 4,845,474 to 422,710 bytes (185,432 if decisions are also trimmed; decision hydration untested), hydration byte-identical, poll selection unchanged. Stubs without hydration give 1,079 audit errors. Needs owner authorization for layout, coordination rules and poll prompt.",
+          "commands": [
+            {
+              "command": "node sim.cjs (embedded in report; rerun from the report copy)",
+              "expected": "byte-identical hydration, no eligibility differences",
+              "observed": "identical; 444 comparisons, 0 differences"
+            },
+            {
+              "command": "queue-audit (both optional audits) and queue-summary (token totals, routing coverage) on original, stubbed, hydrated",
+              "expected": "hydrated equals original",
+              "observed": "equal; stubbed differs (audit 1079 errors)"
+            },
+            {
+              "command": "queue-audit, queue-summary, task-packet --self-test against stubbed queue in scratch tree",
+              "expected": "exit 0",
+              "observed": "all exit 0"
+            },
+            {
+              "command": "queue-audit, queue-summary, task-packet, poll --self-test on candidate base (before the report was added)",
+              "expected": "pass",
+              "observed": "pass"
+            },
+            {
+              "command": "node --test (host, node 24.11.0, report uncommitted in candidate worktree)",
+              "expected": "26/26",
+              "observed": "26 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "git diff --check; git diff --name-only base head",
+              "expected": "clean, allowed path only",
+              "observed": "clean; docs/agent-evidence/F-200.md only"
+            }
+          ],
+          "missing_evidence": [
+            "Independent R review",
+            "Archive/hydrate tooling not implemented",
+            "Decision trimming round-trip not tested",
+            "No container verify run (report only)",
+            "No token, quota or latency saving measured"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Session counters and quota not exposed to the worker."
+          },
+          "elapsed_ms": 116136,
+          "retries": 0,
+          "interventions": 0,
+          "limitations": [
+            "Size reduction is simulated, not deployed.",
+            "Days-to-16-MiB estimate is extrapolated from bursty growth.",
+            "Full-repository baseline not separately measured; report only."
+          ],
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "6df5008a-d518-448d-bec6-29522c64ef8d",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "Sonnet 5.6",
+            "provider": "Anthropic",
+            "model_version": "claude-sonnet-5-6",
+            "routing": "native Claude Code on owner laptop",
+            "effort": null,
+            "contribution": "F-200 measurements, scratch simulation and design report",
+            "evidence_source": "candidate d9ff5efef6050ab639f4d60df18b1c95d7a404f0 and commands run in this session",
+            "uncertainty": "Billing, token counters and subscription coverage not observed."
+          }
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -80412,6 +80501,25 @@
             "contribution": "F-200 claim",
             "evidence_source": "origin/main 67787ebe7aefdbb99cfef84094aee3f0e8b837a1",
             "uncertainty": "Billing and token counters not observed."
+          }
+        },
+        {
+          "date": "2026-12-27T20:09:28.248Z",
+          "reason": "I-laptop-01 submits F-200 attempt 1 at d9ff5efef6050ab639f4d60df18b1c95d7a404f0.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "6df5008a-d518-448d-bec6-29522c64ef8d",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "Sonnet 5.6",
+            "provider": "Anthropic",
+            "model_version": "claude-sonnet-5-6",
+            "routing": "native Claude Code on owner laptop",
+            "effort": null,
+            "contribution": "F-200 submission",
+            "evidence_source": "candidate d9ff5efef6050ab639f4d60df18b1c95d7a404f0 and commands run in this session",
+            "uncertainty": "Billing, token counters and subscription coverage not observed."
           }
         }
       ]
@@ -84071,5 +84179,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-27T20:07:32.112Z"
+  "updated_at": "2026-12-27T20:09:28.248Z"
 }
