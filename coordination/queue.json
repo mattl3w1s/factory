@@ -66345,14 +66345,8 @@
         "Read-only queue-audit currently uses symmetric pathOverlap for candidate membership (parent path can match a narrower allowed file) and checks R role/SHA but not approving verdict for promotion states. Tighten candidate scope checks directionally: exact file or descendant of explicitly allowed directory; reject parent paths, invalid paths and empty/malformed candidates in applicable states, preserving intended directory scopes. For promotion_ready/promoting/promoted/complete ordinary code, report a bounded diagnostic if latest independent review lacks actual approval; reviewed with changes_required remains valid and reversible, report-only completion treatment unchanged. Inspect current historical schema variants and preserve existing accurate records; no inferred approvals, queue edits, gate changes, or actual promotion decisions. This remains optional metadata diagnostic, not authority or oracle.",
         "Independent synthetic positive and negative cases for exact/descendant/parent/malformed scopes, approved vs changes-required/missing/nonindependent promotion metadata; preserve 23 existing self-test checks and full node --test, no protected changes. Review independently, report bounded diagnostic output and limitations."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-27T06:06:39Z",
-        "heartbeat_at": "2026-12-27T06:06:39Z",
-        "base_sha": "b7aba645111122671a274f30bcf9920b4db113b1"
-      },
+      "status": "submitted",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -66437,6 +66431,78 @@
             "Metadata only, does not inspect actual candidate changes or authorize promotion; no inference of worker termination, quota, billing, or approval.",
             "No protected changes, credentials, native execution, Docker or paid provisioning; promotion remains independent R only."
           ]
+        },
+        {
+          "attempt": 2,
+          "submitted_at": "2026-12-27T06:07:58Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-27T06:06:39Z",
+            "heartbeat_at": "2026-12-27T06:07:58Z",
+            "base_sha": "b7aba645111122671a274f30bcf9920b4db113b1"
+          },
+          "candidate": {
+            "branch": "claude/f-168-audit-8ed0",
+            "base_sha": "eddc045e87c24c4b88548fb7b25d69a1997adfb4",
+            "head_sha": "724e287d83e5beac7b145c56907f836887239a46",
+            "changed_paths": [
+              "docs/tools/queue-audit.mjs"
+            ]
+          },
+          "summary": "Laptop attempt 2: directional scope, promotion missing_approval, reserved .git rejection per R. node --test 26/26; audit self-test 23+63; historical audit unchanged on pinned queue.",
+          "commands": [
+            {
+              "command": "mise exec -- node --test",
+              "expected": "26/26",
+              "observed": "26 pass"
+            },
+            {
+              "command": "node docs/tools/queue-audit.mjs --self-test",
+              "expected": "all self-tests",
+              "observed": "23 + 63 passed"
+            },
+            {
+              "command": "cmp historical audit b7aba645 queue",
+              "expected": "identical",
+              "observed": "1250-byte outputs match"
+            },
+            {
+              "command": "git reserved .git path probes",
+              "expected": "invalid",
+              "observed": ".git variants exit 128; .gitfile ok"
+            }
+          ],
+          "missing_evidence": [
+            "Independent R review",
+            "No Factory runtime for this task"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Deterministic local tests; Cursor usage not metered in queue."
+          },
+          "elapsed_ms": 420000,
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "model": "Grok 4.7",
+            "provider": "Cursor",
+            "model_version": "cursor-grok-4.6",
+            "routing": "cursor-native-laptop",
+            "contribution": "F-168 attempt 2 .git path fix",
+            "evidence_source": "parent eddc045e87c24c4b88548fb7b25d69a1997adfb4; candidate 724e287d83e5beac7b145c56907f836887239a46",
+            "uncertainty": "Implementation via Cursor agent, not FACTORY_WORKER_BACKEND dispatch."
+          }
         }
       ],
       "reviews": [
@@ -66670,6 +66736,23 @@
             "contribution": "F-168 claim attempt 2",
             "evidence_source": "origin/main b7aba645111122671a274f30bcf9920b4db113b1",
             "uncertainty": null
+          }
+        },
+        {
+          "date": "2026-12-27T06:07:58Z",
+          "reason": "Submit F-168 attempt 2; claim cleared.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "model": "Grok 4.7",
+            "provider": "Cursor",
+            "model_version": "cursor-grok-4.6",
+            "routing": "cursor-native-laptop",
+            "contribution": "F-168 attempt 2 .git path fix",
+            "evidence_source": "parent eddc045e87c24c4b88548fb7b25d69a1997adfb4; candidate 724e287d83e5beac7b145c56907f836887239a46",
+            "uncertainty": "Implementation via Cursor agent, not FACTORY_WORKER_BACKEND dispatch."
           }
         }
       ]
