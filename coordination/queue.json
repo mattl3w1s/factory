@@ -75793,15 +75793,83 @@
         "Add opt-in --completion-evidence-coverage (with explicit --as-of, optional --since) and matching programmatic option. Do not change eligibility/precedence/time calculation from F-187. Return bounded counts for the known integrated_to_complete interval samples in the same inclusive window, split structured vs legacy; sum exactly existing known. Separately show counts of considered complete task records in the current snapshot: valid structured interval (including out-of-window), valid legacy interval, unknown structured (latest structured row present but invalid/missing metadata/time/out-of-order), unknown legacy (no structured key and no valid legacy interval). Snapshot counts are not window counts; unknown not assigned to a time window, no invented timestamps, no history migration, no claim/evidence authority. Exclude invalid task entries consistently with delivery existing filter. Without flag exact existing output including options and error behavior unchanged; flag without as-of sanitized nonzero. Add concise guide invocation/semantics.",
         "Independent fixtures for valid structured and legacy, malformed latest/no fallback, invalid/negative timestamps, out-of-window/inclusive boundaries, empty, invalid task, all five prior F-182 failures, combined options and default byte/deep equality. Actual pinned queue comparator and original node --test and all summary self-tests. Only listed paths."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-cloud-f191-resume-1798393150090",
-        "claimed_at": "2026-12-27T17:39:10.090Z",
-        "heartbeat_at": "2026-12-27T17:39:10.090Z",
-        "base_sha": "fe7e73a7b9ef61dbaf5650ab324794e0f4c2869d"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-27T17:41:34.361Z",
+          "worker_id": "I-cloud-f191-resume-1798393150090",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-cloud-f191-resume-1798393150090",
+            "claimed_at": "2026-12-27T17:39:10.090Z",
+            "heartbeat_at": "2026-12-27T17:41:34.361Z",
+            "base_sha": "fe7e73a7b9ef61dbaf5650ab324794e0f4c2869d"
+          },
+          "candidate": {
+            "branch": "cloud/f191-completion-coverage-1798393150090",
+            "base_sha": "fe7e73a7b9ef61dbaf5650ab324794e0f4c2869d",
+            "head_sha": "82124ce9a8e74b90c9fb31f937bc52b05feaaa1b",
+            "changed_paths": [
+              "docs/tools/queue-summary.mjs",
+              "docs/usage.md"
+            ]
+          },
+          "summary": "Opt-in completion-evidence coverage partitions existing known interval samples (same inclusive window) into structured/legacy, plus current-snapshot valid/unknown source counts; unchanged interval eligibility/precedence, no backfill and no inference from free text. Default outputs unchanged; explicit --as-of required. Concise operator invocation and semantics added.",
+          "commands": [
+            {
+              "command": "TLS fetch exact pinned base and published candidate; fresh clean detached worktrees; git rev-parse HEAD HEAD^ HEAD^{tree}, both path blobs; git diff --name-status/check HEAD^ HEAD",
+              "expected": "Exact two permitted paths and same tested tree; no protected or queue changes",
+              "observed": "Candidate 82124ce9a8e74b90c9fb31f937bc52b05feaaa1b parent fe7e73a7b9ef61dbaf5650ab324794e0f4c2869d tree 64f3cd8771a3c7ad6831fcbcc781721f2ae3baeb; queue-summary blob d2e33d761a4bbb50381f9acf30f598958be7c3a7, usage guide blob 233b32aceeaf2cde98b6b8eac2525074e824ce4f. Both modified only; diff clean, exact fetched checkout clean. Initial certificate error then configured CA succeeded; TLS verification not disabled."
+            },
+            {
+              "command": "sha256sum cached Node/age archives; node --version; age --version; age-keygen --version; node --test and node docs/tools/queue-summary.mjs --self-test on base and exact fetched candidate",
+              "expected": "Preserved original host baseline and all prior summary self-test groups",
+              "observed": "Node 24.11.0; age/keygen 1.4.0. Archive hashes 46da9a098973ab7ba4fca76945581ecb2eaf468de347173897044382f10e0a0a and 63d2f666efd5456eff86c956449ecb322f2b6eb6c5a5af4714ebb318650867cd. Base and exact fetched candidate 26/26, 0 fail/skip/cancel; all nine base summary self-test groups pass, plus candidate completion coverage group."
+            },
+            {
+              "command": "Reexecute 58-case ephemeral fixture/comparator suite from interrupted I draft against exact fetched candidate, compare baseline summary source byte-identical to fresh base; CLI subprocess and programmatic tests",
+              "expected": "Valid structured/legacy code/report, invalid latest and no fallback, invalid/negative times, malformed ID/status, all five F182 cases, inclusive/out-of-window, empty, combined and default output unchanged; no as-of sanitized failure",
+              "observed": "58 cases passed on exact remote commit; base/candidate default CLI byte equality and API deep equality, combined options equal when opt-in section excluded; observed no-as-of stderr delivery_requires_as_of and exit 1 without stdout. R should independently reproduce with own fixtures."
+            },
+            {
+              "command": "Pinned actual queue comparator at two explicit windows, all option combinations listed in fixture; compare baseline and candidate, ensure counts partition known and snapshot considered complete",
+              "expected": "No legacy/structured interval recovery or change; counts sum",
+              "observed": "Pinned 192 tasks/182 complete. As-of 2026-12-27T14:00:00Z known 144 = 1 structured +143 legacy. Window 2026-12-25T01:00:00Z to 2026-12-27T15:00:00Z known 95 =1 structured +94 legacy. Snapshot valid structured 1, valid legacy 143, unknown structured 2, unknown legacy 36; totals 182. All old outputs deep equal aside from opt-in field."
+            }
+          ],
+          "missing_evidence": [
+            "No fresh independent R approval yet. No actual usage counters or subscription reset evidence; no owner-host or native work required."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "No actual accounting counters exposed; no paid API/native invocation."
+          },
+          "elapsed_ms": 144271,
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-cloud-f191-resume-1798393150090",
+            "harness": "ChatGPT cloud agent",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "connected GitHub and isolated TLS cloud checkout",
+            "effort": null,
+            "contribution": "Recover previously interrupted I draft, independently inspect implementation and reexecute exact pinned base and newly published remote candidate checks",
+            "evidence_source": "Exact candidate 82124ce9a8e74b90c9fb31f937bc52b05feaaa1b parent fe7e73a7b9ef61dbaf5650ab324794e0f4c2869d tree 64f3cd8771a3c7ad6831fcbcc781721f2ae3baeb, blobs d2e33d761a4bbb50381f9acf30f598958be7c3a7 and 233b32aceeaf2cde98b6b8eac2525074e824ce4f; original interrupted local draft persisted and applied to clean new base; exact independently fetched branch checked",
+            "uncertainty": "No R verification or actual usage counters. Prior stopped agent draft/fixture content reused and inspected, but prior execution logs not relied upon. No native or paid work."
+          },
+          "limitations": [
+            "Counts describe recorded metadata coverage and current queue at pinned base, not truth of verification or authorization, billing, or time attribution for unknowns. Prior interrupted I draft reused; exact tests newly executed on current base and published candidate."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -75871,6 +75939,22 @@
             "contribution": "F-191 bounded implementation",
             "evidence_source": "Fresh pinned main fe7e73a7b9ef61dbaf5650ab324794e0f4c2869d queue 531198a33814a0f4bbab74a704cfd2b5f51a734a",
             "uncertainty": "Actual usage counters unknown; no native or paid work."
+          }
+        },
+        {
+          "date": "2026-12-27T17:41:34.361Z",
+          "reason": "I submits exact scoped candidate 82124ce9a8e74b90c9fb31f937bc52b05feaaa1b for F-191; actual pinned base/candidate checks passed. Independent R required.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-cloud-f191-resume-1798393150090",
+            "harness": "ChatGPT cloud agent",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "connected GitHub and isolated TLS cloud checkout",
+            "effort": null,
+            "contribution": "Recover previously interrupted I draft, independently inspect implementation and reexecute exact pinned base and newly published remote candidate checks",
+            "evidence_source": "Exact candidate 82124ce9a8e74b90c9fb31f937bc52b05feaaa1b parent fe7e73a7b9ef61dbaf5650ab324794e0f4c2869d tree 64f3cd8771a3c7ad6831fcbcc781721f2ae3baeb, blobs d2e33d761a4bbb50381f9acf30f598958be7c3a7 and 233b32aceeaf2cde98b6b8eac2525074e824ce4f; original interrupted local draft persisted and applied to clean new base; exact independently fetched branch checked",
+            "uncertainty": "No R verification or actual usage counters. Prior stopped agent draft/fixture content reused and inspected, but prior execution logs not relied upon. No native or paid work."
           }
         }
       ]
