@@ -74380,14 +74380,8 @@
         "For ordinary code promoted/complete, current audit checks integrated_sha but omits exact promotion reviewed_head comparison to latest approved R review, R role and promoter worker distinct from implementation. Add fixed sanitized metadata diagnostics for missing/malformed reviewed_head, mismatched reviewed head (only when valid comparable review SHA), absent/invalid/non-R promotion role/worker and implementation/promoter identity collision. Do not require promoter == reviewer, prove actual host/termination or authorize any action. Existing integrated SHA diagnostics, nonterminal/report behavior, opt-in route audit, default fields and null decisions preserved. No raw labels, protected changes or queue edits.",
         "Independent positive and malformed/mismatch/role/worker negative fixtures, current pinned actual queue comparator (115 complete code at 82aef32 all matching reviewed_head, R role and distinct worker), baseline node --test and all existing audit self-tests; document exact code names in result for downstream docs. Scope only audit script."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-cloud-f188-1798378966447",
-        "claimed_at": "2026-12-27T13:42:48.286Z",
-        "heartbeat_at": "2026-12-27T13:42:48.286Z",
-        "base_sha": "971dd84e1d76abeaf9043cc6c267065dcf3bb911"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -74458,7 +74452,74 @@
           ]
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-27T13:44:26.160Z",
+          "worker_id": "R-cloud-f188-1798378966447",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-cloud-f188-1798378966447",
+            "claimed_at": "2026-12-27T13:42:48.286Z",
+            "heartbeat_at": "2026-12-27T13:44:26.160Z",
+            "base_sha": "971dd84e1d76abeaf9043cc6c267065dcf3bb911"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "cloud/f188-promotion-audit-1798378757755",
+            "base_sha": "b2d0a99279a3901f426fd07e3b7e4bcff3b85ac9",
+            "head_sha": "1c05b4987be4826447ded1bdc5c374c3fbb0a6c2",
+            "changed_paths": [
+              "docs/tools/queue-audit.mjs"
+            ]
+          },
+          "summary": "Independent exact scoped audit patch follows acceptance; four fixed codes validate reviewed-head pin, R role/worker and latest implementation/promoter identity only for promoted/complete code, preserves prior diagnostics; all independently executed checks pass.",
+          "findings": [],
+          "commands": [
+            {
+              "command": "TLS clone, fetch exact candidate branch; git rev-parse HEAD HEAD^ HEAD^{tree} HEAD:docs/tools/queue-audit.mjs; git diff --name-status/check HEAD^ HEAD; inspect policy and candidate",
+              "expected": "Single ordinary audit file exact pin, clean checkout",
+              "observed": "Exact head 1c05b4987be4826447ded1bdc5c374c3fbb0a6c2, parent b2d0a99279a3901f426fd07e3b7e4bcff3b85ac9, tree 45fd4e545d1c812278017c7a7adb987aace98897; sole modified blob acf0084d306210dfde06e199d256245542969873, clean diff and worktree; no protected change. Code covers missing_promotion_reviewed_head, promotion_reviewed_head_mismatch, invalid_promotion_worker, nonindependent_promotion; compares only approved R valid latest review head."
+            },
+            {
+              "command": "sha256sum cached official archives; node --version; age --version; age-keygen --version; node --test and node docs/tools/queue-audit.mjs --self-test at clean exact base and candidate",
+              "expected": "Original baseline and prior audit tests preserved plus new tests",
+              "observed": "Node 24.11.0 and age/keygen 1.4.0; archive hashes 46da9a098973ab7ba4fca76945581ecb2eaf468de347173897044382f10e0a0a and 63d2f666efd5456eff86c956449ecb322f2b6eb6c5a5af4714ebb318650867cd. Both baseline and candidate 26/26 pass, 0 fail/skip/cancel; original 23+63+6 audit checks each; candidate adds 18."
+            },
+            {
+              "command": "Independent standalone Node fixture compares exact baseline vs candidate, including distinct/same reviewer-promoter, latest pin vs stale history, missing/malformed/uppercase pins, invalid/absent/overlong worker, non-R role, I/R same latest worker, no comparable review, malformed integrated SHA, nonterminal/report, sanitized labels/null decisions; pinned queue four modes",
+              "expected": "All positive/negative cases correct, original diagnostics retained, no raw labels/authority, actual pinned outputs unchanged",
+              "observed": "26 fixture cases pass; 13 newly diagnosed negative cases baseline lacks; all prior diagnostic outputs match after excluding the four new codes. Four actual pinned output modes (default/opt-in, with/without as-of) deep equal on 190 tasks, 115 completed code."
+            }
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Cloud actual counters unavailable; deterministic checks, no paid/native execution."
+          },
+          "elapsed_ms": 97874,
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-cloud-f188-1798378966447",
+            "harness": "ChatGPT cloud agent",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "connected GitHub and independent TLS cloud checkout",
+            "effort": null,
+            "contribution": "Independent exact F-188 candidate review and deterministic promotion metadata checks",
+            "evidence_source": "Exact fetched head 1c05b4987be4826447ded1bdc5c374c3fbb0a6c2 parent b2d0a99279a3901f426fd07e3b7e4bcff3b85ac9 tree 45fd4e545d1c812278017c7a7adb987aace98897 blob acf0084d306210dfde06e199d256245542969873, independent fresh base/candidate baseline, self-test and 26-case fixture; actual pinned 190-task queue",
+            "uncertainty": "Actual subscription usage and owner host unknown; no native or paid work, no actual host attestation."
+          },
+          "limitations": [
+            "Review only; C exact authorization and R fresh integration required.",
+            "Metadata diagnostics are not attestation, reassignment or promotion authority."
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-27T13:38:32.087Z",
@@ -74539,6 +74600,23 @@
             "contribution": "Claim exact independent review",
             "evidence_source": "Pinned main 971dd84e1d76abeaf9043cc6c267065dcf3bb911 queue blob 3875cad35841576dd3295b2fe04200da079b7511",
             "uncertainty": "No checks performed yet; actual usage unknown."
+          }
+        },
+        {
+          "date": "2026-12-27T13:44:26.160Z",
+          "reason": "Fresh independent cloud R approves exact F-188 candidate after preserved baseline and independent adverse tests. Await C exact promotion authorization.",
+          "reviewed_head": "1c05b4987be4826447ded1bdc5c374c3fbb0a6c2",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-cloud-f188-1798378966447",
+            "harness": "ChatGPT cloud agent",
+            "model": "GPT-6.2",
+            "provider": "OpenAI",
+            "routing": "connected GitHub and independent TLS cloud checkout",
+            "effort": null,
+            "contribution": "Independent exact F-188 candidate review and deterministic promotion metadata checks",
+            "evidence_source": "Exact fetched head 1c05b4987be4826447ded1bdc5c374c3fbb0a6c2 parent b2d0a99279a3901f426fd07e3b7e4bcff3b85ac9 tree 45fd4e545d1c812278017c7a7adb987aace98897 blob acf0084d306210dfde06e199d256245542969873, independent fresh base/candidate baseline, self-test and 26-case fixture; actual pinned 190-task queue",
+            "uncertainty": "Actual subscription usage and owner host unknown; no native or paid work, no actual host attestation."
           }
         }
       ]
