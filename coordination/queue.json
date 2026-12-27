@@ -69888,14 +69888,8 @@
         "F-176 independently reproduced cached stock container 25/1 at frozen self-host pin; F-175 runbook is manual. Implement one optional local operator diagnostic under docs/tools only; call the existing pinned kernel verifyChecks rather than reimplementing acceptance, require explicit clean local Factory target pin, original .factory/project.json SHA256 and expected locally cached image ID, verify exact path/config/hash and known self-host baseline check shape (one baseline-tests node --test docker check, fail closed on unexpected config/checks), compare image identity before/after, reject missing/mismatched pins, unsafe inputs, dirty target, missing image or check failure. Only operate on an explicitly trusted local checkout; no runtime bridge integration, dispatch authorization, image pull/build/retag, no paid/provider/native inference, no credentials, no oracle changes. Use no shell and never surface raw output, argv, local paths or arbitrary errors; bounded fixed category, actual observed check boolean and explicit limitations (tag before/after isn't immutable attestation). No solver job or registry reservation.",
         "Synthetic dependency-injected self-test for missing/mismatched pins, dirty target, absent/mismatched image, changed image, failed/unknown/throwing check, successful diagnostic and no raw error leakage; zero real Docker calls in self-test; isolated pinned full host node --test, independent R. Actual owner Docker validation remains separate, no changed config or authorization."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-cloud-f177-correction-1798361085108",
-        "claimed_at": "2026-12-27T08:44:45.108Z",
-        "heartbeat_at": "2026-12-27T08:44:45.108Z",
-        "base_sha": "0659edf2d6c3a0a20b4b138e449286f6de899f91"
-      },
+      "status": "submitted",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -69973,6 +69967,84 @@
           "limitations": [
             "Operator diagnostic only; reports actual observed check outcome, no job/registry reservation or runtime integration. Explicit trusted physical checkout and current stock image/check shape only; no immutable tag attestation/concurrent mutation claim.",
             "Actual owner Docker validation and protected remediation approval remain separate. No native or paid calls. F-158/F-170 remain blocked."
+          ]
+        },
+        {
+          "attempt": 2,
+          "submitted_at": "2026-12-27T08:48:25.714Z",
+          "worker_id": "I-cloud-f177-correction-1798361085108",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-cloud-f177-correction-1798361085108",
+            "claimed_at": "2026-12-27T08:44:45.108Z",
+            "heartbeat_at": "2026-12-27T08:48:25.714Z",
+            "base_sha": "0659edf2d6c3a0a20b4b138e449286f6de899f91"
+          },
+          "candidate": {
+            "branch": "cloud/f-177-baseline-diag-correction-1798361257885",
+            "base_sha": "0659edf2d6c3a0a20b4b138e449286f6de899f91",
+            "head_sha": "56ca84bb93769367ecc568cfd33e791fd7e38ef1",
+            "changed_paths": [
+              "docs/tools/self-host-baseline-preflight.mjs"
+            ]
+          },
+          "summary": "Replace stat/filter-sensitive git status with pinned ls-tree, exact normal stage-0 index comparison (hidden flags rejected), untracked/ignored listing without exclusion filters, directly framed SHA1 raw file hashes and physical regular/type/executable mode checks; fails closed on unsupported tree/paths, symlink aliases, excessive size. Diagnostic never invokes Git clean/process filters. Real-Git regressions reject both same-size restored-mtime and clean-normalized changed bytes before image or checker; unchanged filtered raw bytes pass without marker. Preserve prior exact config/kernel and stock baseline shape, original pinned verifyChecks call, bounded output and no authorization.",
+          "commands": [
+            {
+              "command": "Verified TLS clone/fetch and exact detaches; inspect pinned tree/index formats and original contract",
+              "expected": "Fresh base and preserved original scope",
+              "observed": "Fresh base 0659edf2d6c3a0a20b4b138e449286f6de899f91, original config hash 6eb73adc59260f151f78a22aa28aa72ab9611b3415bfe025db6bc496cea610e2, all base entries regular; no protected code or config edits."
+            },
+            {
+              "command": "Pinned Node/age/age-keygen versions; node --test on exact clean corrected base and published candidate",
+              "expected": "Real pinned host baseline preserved",
+              "observed": "Node 24.11.0, age and age-keygen 1.4.0; same real cached archives whose hashes verified in attempt 1. 26 pass, 0 fail/skipped/cancelled on each exact clean pin."
+            },
+            {
+              "command": "node docs/tools/self-host-baseline-preflight.mjs --self-test on exact fetched candidate; real Git fixture explicitly establish prior adverse conditions and invoke preflight with injected image/check only",
+              "expected": "Prior 31 synthetic cases preserved; two real Git regressions stop before checker; no arbitrary filter nor Docker diagnostic actions; normal checkout accepted",
+              "observed": "31 prior synthetic cases and 11 real-Git cases passed: clean exact tree, assume-unchanged/skip-worktree, ignored/untracked, physical mode/symlink, staged mismatch, same-length restored-mtime with core.trustctime=false and actual git status empty, clean-filter-normalized changed import with actual git status empty and raw hash mismatch. Both returned target_dirty before any image/check call; controlled fixture filter marker absent after diagnostic. Unchanged physical bytes with configured filter passed injected diagnostic and no marker. Zero Docker calls."
+            },
+            {
+              "command": "Actual inspectTarget on exact remote clean checkout; compare pinned tree/index raw physical bytes; git rev-parse HEAD HEAD^ HEAD^{tree} HEAD:file, git diff --name-status/check and status",
+              "expected": "Actual checkout accepted and exact sole file candidate matches tested tree/blob",
+              "observed": "Remote 56ca84bb93769367ecc568cfd33e791fd7e38ef1 parent 0659edf2d6c3a0a20b4b138e449286f6de899f91 tree 0f986cee897b16bd05708f4ec864e71c3c65a2b3 blob 3f2f73d2e34944aedabdeb8ba4c5120fbeca950f; sole added docs/tools/self-host-baseline-preflight.mjs; clean and exact full raw tree validation passed; published tree same as local tested prepublication."
+            }
+          ],
+          "missing_evidence": [
+            "Actual owner Docker validation and protected separate approval still required; no real operator Docker check on cloud."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Cloud counters unavailable; deterministic host/synthetic fixtures invoked no Docker or native providers."
+          },
+          "elapsed_ms": 220606,
+          "retries": 0,
+          "interventions": 0,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-cloud-f177-correction-1798361085108",
+            "session_id": "i177_baseline_diag",
+            "harness": "ChatGPT",
+            "harness_version": null,
+            "provider": "OpenAI",
+            "model": "GPT-6.2",
+            "model_version": null,
+            "routing": "connected GitHub and independently TLS-verified Linux cloud checkout",
+            "effort": null,
+            "contribution": "Bounded correction for real stat-cache and clean-filter adverse findings; validate exact physical bytes and tree/index, no diagnostic filter execution",
+            "evidence_source": "Claim a2e1b7f9a827b3d828a04b37937eefb94655b7ed; exact fresh base 0659edf2d6c3a0a20b4b138e449286f6de899f91, corrected candidate 56ca84bb93769367ecc568cfd33e791fd7e38ef1 tree 0f986cee897b16bd05708f4ec864e71c3c65a2b3 sole file blob 3f2f73d2e34944aedabdeb8ba4c5120fbeca950f; prior R review d0ae93148fa7cc2ebf4c6fd0b5ba9abcc2f72c40; real Git fixtures with injected image/check and actual host baseline; fresh queue 5d9606229af74c0e49897a24d5ea828998bfd33b",
+            "uncertainty": "Cloud usage unavailable. Docker and owner host not exercised; injected results are diagnostic gate behavior only."
+          },
+          "limitations": [
+            "Current baseline stock exact check shape only; fail closed on unsupported nonregular Git tree representation; bounded 64MiB per blob/256MiB total, exact bytes and Git executable-mode validation, not a concurrent mutation guard or host/container attestation.",
+            "No protected changes, new trial, image provisioning, credential handling, runtime integration or job reservation. F-158/F-170 remain blocked."
           ]
         }
       ],
@@ -70216,6 +70288,26 @@
             "contribution": "Bounded F-177 correction for stat-cache and clean-filter adverse findings only",
             "evidence_source": "fresh main 0659edf2d6c3a0a20b4b138e449286f6de899f91 queue 5be5cd617e850cbb9c05f5881552ef6eac313cff R exact findings d0ae93148fa7cc2ebf4c6fd0b5ba9abcc2f72c40",
             "uncertainty": "cloud usage and Docker/owner host unknown"
+          }
+        },
+        {
+          "date": "2026-12-27T08:48:25.714Z",
+          "reason": "Submit corrected F-177 with physical raw tree/index validation, fresh real Git regressions and pinned host baseline; require new independent R review.",
+          "reviewed_head": "56ca84bb93769367ecc568cfd33e791fd7e38ef1",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-cloud-f177-correction-1798361085108",
+            "session_id": "i177_baseline_diag",
+            "harness": "ChatGPT",
+            "harness_version": null,
+            "provider": "OpenAI",
+            "model": "GPT-6.2",
+            "model_version": null,
+            "routing": "connected GitHub and independently TLS-verified Linux cloud checkout",
+            "effort": null,
+            "contribution": "Bounded correction for real stat-cache and clean-filter adverse findings; validate exact physical bytes and tree/index, no diagnostic filter execution",
+            "evidence_source": "Claim a2e1b7f9a827b3d828a04b37937eefb94655b7ed; exact fresh base 0659edf2d6c3a0a20b4b138e449286f6de899f91, corrected candidate 56ca84bb93769367ecc568cfd33e791fd7e38ef1 tree 0f986cee897b16bd05708f4ec864e71c3c65a2b3 sole file blob 3f2f73d2e34944aedabdeb8ba4c5120fbeca950f; prior R review d0ae93148fa7cc2ebf4c6fd0b5ba9abcc2f72c40; real Git fixtures with injected image/check and actual host baseline; fresh queue 5d9606229af74c0e49897a24d5ea828998bfd33b",
+            "uncertainty": "Cloud usage unavailable. Docker and owner host not exercised; injected results are diagnostic gate behavior only."
           }
         }
       ]
