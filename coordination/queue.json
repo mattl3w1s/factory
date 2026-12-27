@@ -69888,15 +69888,88 @@
         "F-176 independently reproduced cached stock container 25/1 at frozen self-host pin; F-175 runbook is manual. Implement one optional local operator diagnostic under docs/tools only; call the existing pinned kernel verifyChecks rather than reimplementing acceptance, require explicit clean local Factory target pin, original .factory/project.json SHA256 and expected locally cached image ID, verify exact path/config/hash and known self-host baseline check shape (one baseline-tests node --test docker check, fail closed on unexpected config/checks), compare image identity before/after, reject missing/mismatched pins, unsafe inputs, dirty target, missing image or check failure. Only operate on an explicitly trusted local checkout; no runtime bridge integration, dispatch authorization, image pull/build/retag, no paid/provider/native inference, no credentials, no oracle changes. Use no shell and never surface raw output, argv, local paths or arbitrary errors; bounded fixed category, actual observed check boolean and explicit limitations (tag before/after isn't immutable attestation). No solver job or registry reservation.",
         "Synthetic dependency-injected self-test for missing/mismatched pins, dirty target, absent/mismatched image, changed image, failed/unknown/throwing check, successful diagnostic and no raw error leakage; zero real Docker calls in self-test; isolated pinned full host node --test, independent R. Actual owner Docker validation remains separate, no changed config or authorization."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-cloud-f177-1798360508869",
-        "claimed_at": "2026-12-27T08:35:08.869Z",
-        "heartbeat_at": "2026-12-27T08:35:08.869Z",
-        "base_sha": "673601779ffbab0239739f3ffc48266128063e4d"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-27T08:40:06.244Z",
+          "worker_id": "I-cloud-f177-1798360508869",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-cloud-f177-1798360508869",
+            "claimed_at": "2026-12-27T08:35:08.869Z",
+            "heartbeat_at": "2026-12-27T08:40:06.244Z",
+            "base_sha": "673601779ffbab0239739f3ffc48266128063e4d"
+          },
+          "candidate": {
+            "branch": "cloud/f-177-baseline-diag-1798360755909",
+            "base_sha": "673601779ffbab0239739f3ffc48266128063e4d",
+            "head_sha": "4a68f2210172dc70ce498681bbc6081b54e289aa",
+            "changed_paths": [
+              "docs/tools/self-host-baseline-preflight.mjs"
+            ]
+          },
+          "summary": "Optional single-file diagnostic checks explicit trusted target commit/config/image ID, clean physical Git checkout including hidden index flags, exact committed config and kernel bytes; requires current stock baseline-tests shape and delegates original pinned verifyChecks (no shell, raw output discarded). Before/after image identity and target checks; bounded fixed diagnostic category and actual observed boolean. Does not dispatch, reserve, authorize or modify oracle.",
+          "commands": [
+            {
+              "command": "TLS clone/fetch using provided CA, exact detach; git status; compare pinned config and kernel",
+              "expected": "Exact pin, preserved oracle and clean checkout",
+              "observed": "Initial direct mirror clone with default CA failed TLS and was not bypassed. Official GitHub URL with supplied CA succeeded; base config hash 6eb73adc59260f151f78a22aa28aa72ab9611b3415bfe025db6bc496cea610e2; exact baseline-tests node --test 120 seconds stock image; existing exported verifyChecks invoked only on operator route; no protected files changed."
+            },
+            {
+              "command": "sha256sum cached Node/age archives; node and age/keygen --version; node --test separately on clean base and fetched candidate",
+              "expected": "Real pinned host tools and full preserved baseline",
+              "observed": "Node 24.11.0 (archive 46da9a098973ab7ba4fca76945581ecb2eaf468de347173897044382f10e0a0a); age and age-keygen 1.4.0 (archive 63d2f666efd5456eff86c956449ecb322f2b6eb6c5a5af4714ebb318650867cd). 26 pass, 0 fail/skipped/cancelled each base and exact remote candidate; clean."
+            },
+            {
+              "command": "node docs/tools/self-host-baseline-preflight.mjs --self-test; invalid CLI invocation; isolated real git snapshot with injected image/check and assume-unchanged index rejection",
+              "expected": "Missing/mismatched inputs, dirty target, config/check/image shape checks, image before/after and unknown/failure/throw stop rules, successful diagnostic and no raw output; zero Docker calls",
+              "observed": "31/31 synthetic assertions on exact fetched candidate, no Docker calls; invalid CLI exits 1 fixed category; exact local checkout inspected with original config/kernel pins using real Git, injected fake image and check only; assume-unchanged index flag rejected, restored clean. Candidate test used zero actual Docker or native calls."
+            },
+            {
+              "command": "git rev-parse HEAD HEAD^ HEAD^{tree} HEAD:file; git diff --name-status/check HEAD^ HEAD on exact published branch",
+              "expected": "Matching tested tree/blob and sole allowed file",
+              "observed": "4a68f2210172dc70ce498681bbc6081b54e289aa parent 673601779ffbab0239739f3ffc48266128063e4d tree c2faf41fbd9be5f92a0261db01b4c6b9a8084663 blob a7dfc310aedfa1a97e21edb1e834b5962176859b; sole added docs/tools/self-host-baseline-preflight.mjs; clean diff and checkout; remote tree equals local tested tree."
+            }
+          ],
+          "missing_evidence": [
+            "No actual owner-laptop diagnostic execution or Docker execution in cloud. A new approved oracle config, if any, requires separate protected authorization and possibly a newly reviewed diagnostic adaptation for different image shape."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "subscription_coverage": null,
+            "explanation": "Cloud counters unavailable; deterministic probes did not invoke Docker, native providers, or paid APIs."
+          },
+          "elapsed_ms": 297375,
+          "retries": 1,
+          "interventions": 0,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-cloud-f177-1798360508869",
+            "session_id": "i177_baseline_diag",
+            "harness": "ChatGPT",
+            "harness_version": null,
+            "provider": "OpenAI",
+            "model": "GPT-6.2",
+            "model_version": null,
+            "routing": "connected GitHub and independently TLS-verified Linux cloud checkout",
+            "effort": null,
+            "contribution": "Implement explicit-pin zero-inference baseline diagnostic, synthetic injection, real checkout validation and fixed sanitized output",
+            "evidence_source": "Claim b528cc34093d7e300c74b86a163d5db817d304f3; exact base 673601779ffbab0239739f3ffc48266128063e4d, published candidate 4a68f2210172dc70ce498681bbc6081b54e289aa tree c2faf41fbd9be5f92a0261db01b4c6b9a8084663 sole file blob a7dfc310aedfa1a97e21edb1e834b5962176859b; pinned config hash 6eb73adc59260f151f78a22aa28aa72ab9611b3415bfe025db6bc496cea610e2, real host checks and synthetic probes; fresh queue 338cd7eac140104827be8373308bcd64d6c7993a",
+            "uncertainty": "Cloud usage unavailable. Actual Docker check not performed in cloud; diagnostic operator route requires trusted isolated target and local image, tag before/after samples not immutable attestation."
+          },
+          "limitations": [
+            "Operator diagnostic only; reports actual observed check outcome, no job/registry reservation or runtime integration. Explicit trusted physical checkout and current stock image/check shape only; no immutable tag attestation/concurrent mutation claim.",
+            "Actual owner Docker validation and protected remediation approval remain separate. No native or paid calls. F-158/F-170 remain blocked."
+          ]
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -69931,6 +70004,26 @@
             "contribution": "Implement optional diagnostic only, no real Docker execution",
             "evidence_source": "fresh main 673601779ffbab0239739f3ffc48266128063e4d queue f857373daf9b0a803dab538a484b0b927c99d612",
             "uncertainty": "cloud usage and Docker/owner host unknown"
+          }
+        },
+        {
+          "date": "2026-12-27T08:40:06.244Z",
+          "reason": "Submit exact one-file F-177 candidate for independent review; synthetic and preserved host checks only, no Docker/native execution.",
+          "reviewed_head": "4a68f2210172dc70ce498681bbc6081b54e289aa",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-cloud-f177-1798360508869",
+            "session_id": "i177_baseline_diag",
+            "harness": "ChatGPT",
+            "harness_version": null,
+            "provider": "OpenAI",
+            "model": "GPT-6.2",
+            "model_version": null,
+            "routing": "connected GitHub and independently TLS-verified Linux cloud checkout",
+            "effort": null,
+            "contribution": "Implement explicit-pin zero-inference baseline diagnostic, synthetic injection, real checkout validation and fixed sanitized output",
+            "evidence_source": "Claim b528cc34093d7e300c74b86a163d5db817d304f3; exact base 673601779ffbab0239739f3ffc48266128063e4d, published candidate 4a68f2210172dc70ce498681bbc6081b54e289aa tree c2faf41fbd9be5f92a0261db01b4c6b9a8084663 sole file blob a7dfc310aedfa1a97e21edb1e834b5962176859b; pinned config hash 6eb73adc59260f151f78a22aa28aa72ab9611b3415bfe025db6bc496cea610e2, real host checks and synthetic probes; fresh queue 338cd7eac140104827be8373308bcd64d6c7993a",
+            "uncertainty": "Cloud usage unavailable. Actual Docker check not performed in cloud; diagnostic operator route requires trusted isolated target and local image, tag before/after samples not immutable attestation."
           }
         }
       ]
