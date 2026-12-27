@@ -61444,7 +61444,7 @@
         "Use official Claude Code authenticated to personal subscription; confirm paid extra usage disabled, FACTORY_CLAUDE_PLAN_ONLY=1, explicit Sonnet, max 25 turns, bounded timeout, no retries/fallback or new paid usage. Run one real job via Factory runtime (not merely direct Claude developer worker); preserve deterministic independent verification and frozen trusted checks. Return sanitized run ID/status, actual adapter/model as observed, patch digest and local-only artifact pointer, actual check evidence, elapsed time and usage coverage/unknowns. Stop on quota, preflight, image, pin or verification failure; retain partial evidence privately. Owner laptop R independently verifies record; no auto-apply/push of candidate or protected code. No paired context pilot dependency.",
         "Owner-approved target: mattl3w1s/factory F-170, reserved for F-158. Pin exact clean revision and verify approved local registry before launch."
       ],
-      "status": "claimed",
+      "status": "submitted",
       "attempts": [
         {
           "attempt": 1,
@@ -61605,16 +61605,98 @@
             "uncertainty": "Factory-reported token/cost not independently audited; quota coverage null; baseline test failure may be environmental (age/secrets) not F-170 edit."
           },
           "local_artifact": "job:local:f158f170trial02-private-bundle"
+        },
+        {
+          "attempt": 3,
+          "submitted_at": "2026-12-27T18:07:24Z",
+          "worker_id": "I-laptop-bc7e138b3e",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "claimed_at": "2026-12-27T18:03:56Z",
+            "heartbeat_at": "2026-12-27T18:03:56Z",
+            "base_sha": "881813a2eac0342a4990f377e434a15bbe74248a"
+          },
+          "candidate": {
+            "branch": "claude/f-158-runtime-trial3-8ed0",
+            "base_sha": "0ac3ce1174dcd2fdda246e3dd47e013a3937e153",
+            "head_sha": "e6736e04da5ec9bb5b218c2e24bd6f31dbf8726b",
+            "changed_paths": [
+              "docs/agent-evidence/F-158.md"
+            ]
+          },
+          "summary": "Attempt 3 at 26fdae5: baseline_passed with factory-verify:node24.11.0-age1.2.1; one bridge job f158f170trial03 verified_patch digest 993b4a05… for F-170 docs/queue-summary.md; baseline-tests passed; no patch apply.",
+          "commands": [
+            {
+              "command": "verify C pins at 26fdae5",
+              "expected": "bridge/wrapper/config/kernel blobs",
+              "observed": "match c-assess-age-image-f158.md"
+            },
+            {
+              "command": "inspect private trial01/trial02 state",
+              "expected": "historical failures retained",
+              "observed": "trial01 preflight_failed; trial02 factory_run_failed baseline 25/1"
+            },
+            {
+              "command": "build factory-verify:node24.11.0-age1.2.1",
+              "expected": "local image",
+              "observed": "sha256:77ead459… linux/arm64 (labs syntax wrapper on Docker 24.0)"
+            },
+            {
+              "command": "self-host-baseline-preflight --trusted-local",
+              "expected": "baseline_passed",
+              "observed": "passed; image before/after match"
+            },
+            {
+              "command": "FACTORY_CLAUDE_PLAN_ONLY=1 subscription --check",
+              "expected": "ready sonnet",
+              "observed": "ready true pro sonnet"
+            },
+            {
+              "command": "runtime-job-bridge f158f170trial03",
+              "expected": "verified or explicit failure",
+              "observed": "verified_patch digest 993b4a05… run a70fcb33…"
+            },
+            {
+              "command": "baseline-tests via Factory verifier",
+              "expected": "pass",
+              "observed": "baseline-tests passed"
+            },
+            {
+              "command": "git diff --name-only base head",
+              "expected": "report only",
+              "observed": "docs/agent-evidence/F-158.md only"
+            }
+          ],
+          "missing_evidence": [
+            "Independent laptop R review",
+            "Report not merged to main",
+            "F-170 queue unchanged blocked",
+            "Patch not applied/pushed"
+          ],
+          "usage": null,
+          "cost": null,
+          "quota": null,
+          "elapsed_s": 41,
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "model": "Grok 4.7",
+            "provider": "Cursor",
+            "model_version": "cursor-grok-4.6",
+            "routing": "cursor-native-laptop",
+            "contribution": "F-158 attempt 3 verified Factory runtime trial",
+            "evidence_source": "claim 0ac3ce1174dcd2fdda246e3dd47e013a3937e153; candidate e6736e04da5ec9bb5b218c2e24bd6f31dbf8726b; job:local:f158f170trial03-private-bundle; factory run a70fcb33-335b-4ef4-8d98-2e72c37253a5",
+            "uncertainty": "Factory-reported token/cost in private cli-result only; queue usage null"
+          },
+          "local_artifact": "job:local:f158f170trial03-private-bundle"
         }
       ],
       "reviews": [],
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-bc7e138b3e",
-        "claimed_at": "2026-12-27T18:03:56Z",
-        "heartbeat_at": "2026-12-27T18:03:56Z",
-        "base_sha": "881813a2eac0342a4990f377e434a15bbe74248a"
-      },
+      "claim": null,
       "history": [
         {
           "date": "2026-12-25T18:58:55Z",
@@ -61824,6 +61906,23 @@
             "contribution": "F-158 claim attempt 3",
             "evidence_source": "origin/main 881813a2eac0342a4990f377e434a15bbe74248a; c-assess-age-image-f158.md",
             "uncertainty": null
+          }
+        },
+        {
+          "date": "2026-12-27T18:07:24Z",
+          "reason": "Submit F-158 attempt 3 verified runtime trial report; no patch apply.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-bc7e138b3e",
+            "session_id": "bc-7e138b3e-5504-50a4-9a47-46c873f68ed0",
+            "harness": "Cursor Agent",
+            "model": "Grok 4.7",
+            "provider": "Cursor",
+            "model_version": "cursor-grok-4.6",
+            "routing": "cursor-native-laptop",
+            "contribution": "F-158 attempt 3 verified Factory runtime trial",
+            "evidence_source": "claim 0ac3ce1174dcd2fdda246e3dd47e013a3937e153; candidate e6736e04da5ec9bb5b218c2e24bd6f31dbf8726b; job:local:f158f170trial03-private-bundle; factory run a70fcb33-335b-4ef4-8d98-2e72c37253a5",
+            "uncertainty": "Factory-reported token/cost in private cli-result only; queue usage null"
           }
         }
       ]
