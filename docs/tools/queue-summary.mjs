@@ -1,5 +1,9 @@
 #!/usr/bin/env node
-import { readFileSync, statSync } from 'node:fs';
+import { readFileSync, statSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import assert from 'node:assert/strict';
 
@@ -757,6 +761,8 @@ function selfTest() {
   console.log('queue-summary window reported routing coverage self-test passed');
   idSanitizationSelfTest();
   console.log('queue-summary id/status sanitization self-test passed');
+  cliInputSelfTest();
+  console.log('queue-summary CLI input sanitization self-test passed');
 }
 
 function idSanitizationSelfTest() {
@@ -1336,33 +1342,141 @@ function windowRoutingCoverageSelfTest() {
   assert.deepEqual(pinnedRest, pinned);
 }
 
-function main() {
-  const { values } = parseArgs({
-    options: {
-      queue: { type: 'string' },
-      'as-of': { type: 'string' },
-      since: { type: 'string' },
-      'token-totals': { type: 'boolean' },
-      'window-token-totals': { type: 'boolean' },
-      'reported-routing-coverage': { type: 'boolean' },
-      'window-reported-routing-coverage': { type: 'boolean' },
-      'self-test': { type: 'boolean' }
+function cliInputSelfTest() {
+  const marker = 'PRIVATE_CLI_INPUT_MARKER';
+  const directory = mkdtempSync(join(tmpdir(), marker + '-'));
+  const file = join(directory, 'queue.json');
+  const script = fileURLToPath(import.meta.url);
+  function invoke(args) {
+    const child = spawnSync(process.execPath, [script, ...args], {
+      encoding: 'utf8', timeout: 15_000, maxBuffer: MAX_OUTPUT_BYTES * 2
+    });
+    assert.equal(child.error, undefined);
+    assert.equal(child.signal, null);
+    return child;
+  }
+  function reject(args, category) {
+    const child = invoke(args);
+    assert.equal(child.status, 1);
+    assert.equal(child.stdout, '');
+    assert.equal(child.stderr, category + '\n');
+    assert.doesNotMatch(child.stderr, /PRIVATE_CLI_INPUT_MARKER|Error:|\bat /);
+  }
+  try {
+    reject(['--' + marker], 'invalid_arguments');
+    reject(['--queue'], 'invalid_arguments');
+    reject([], 'missing_queue');
+    reject(['--queue', join(directory, 'missing.json')], 'queue_unreadable');
+    reject(['--queue', directory], 'queue_unreadable');
+    writeFileSync(file, '{"tasks": [' + marker);
+    reject(['--queue', file], 'queue_invalid_json');
+    for (const queue of [
+      null, [], {}, { tasks: null }, { tasks: marker }, { tasks: {} },
+      { tasks: [null] }, { tasks: [[]] }, { tasks: [marker] },
+      ...['attempts', 'reviews', 'history'].flatMap(key =>
+        [marker, {}, false, 0].map(value => ({ tasks: [{ [key]: value }] }))),
+      ...[marker, [], false, 0].map(promotion => ({ tasks: [{ promotion }] }))
+    ]) {
+      writeFileSync(file, JSON.stringify(queue));
+      reject(['--queue', file], 'queue_invalid_shape');
     }
-  });
-  if (values['self-test']) return selfTest();
-  if (!values.queue) {
-    console.error('Missing --queue.');
-    process.exitCode = 1;
-    return;
+    const valid = { tasks: [
+      { id: 'F-001', status: 'ready', attempts: null, reviews: null, history: null, promotion: null },
+      { id: 'F-002', status: 'ready' },
+      { id: 'F-003', status: 'reviewed', attempts: [null, { usage: { input_tokens: 0 } }],
+        reviews: [], history: [], promotion: { usage: null } }
+    ] };
+    writeFileSync(file, JSON.stringify(valid));
+    reject(['--queue', file, '--since', marker], 'delivery_requires_as_of');
+    reject(['--queue', file, '--as-of', marker], 'summary_failed');
+    reject(['--queue', file, '--as-of', marker, '--since', marker,
+      '--window-token-totals'], 'invalid_window_timestamp');
+    reject(['--queue', file, '--window-reported-routing-coverage'],
+      'window_requires_since_and_as_of');
+    const asOf = '2026-12-27T09:00:00Z', since = '2026-12-25T00:00:00Z';
+    const args = ['--queue', file, '--as-of', asOf, '--since', since,
+      '--token-totals', '--window-token-totals', '--reported-routing-coverage',
+      '--window-reported-routing-coverage'];
+    const child = invoke(args);
+    assert.equal(child.status, 0);
+    assert.equal(child.stderr, '');
+    const expected = emitSummary(summarizeQueue(valid, {
+      asOf, since, tokenTotals: true, windowTokenTotals: true,
+      reportedRoutingCoverage: true, windowReportedRoutingCoverage: true
+    })) + '\n';
+    assert.equal(child.stdout, expected);
+    assert.doesNotMatch(child.stdout, /PRIVATE_CLI_INPUT_MARKER/);
+  } finally { rmSync(directory, { recursive: true, force: true }); }
+}
+
+function recordObject(value) {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+
+// Validate containers, not the usage/provenance of individual records. Missing
+// and null legacy collections remain empty; malformed measurements inside
+// records retain the existing unknown/flagged accounting semantics.
+function validQueueShape(queue) {
+  if (!recordObject(queue) || !Array.isArray(queue.tasks)) return false;
+  return queue.tasks.every(task => recordObject(task) &&
+    ['attempts', 'reviews', 'history'].every(key => task[key] == null || Array.isArray(task[key])) &&
+    (task.promotion == null || recordObject(task.promotion)));
+}
+
+function cliFailure(category) {
+  console.error(category);
+  process.exitCode = 1;
+}
+
+// Only exact categories raised by this module may cross the CLI boundary.
+const SAFE_SUMMARY_ERRORS = new Set([
+  'window_requires_since_and_as_of', 'invalid_window_timestamp',
+  'reversed_window', 'summary_too_large'
+]);
+
+function main() {
+  let values;
+  try {
+    ({ values } = parseArgs({
+      options: {
+        queue: { type: 'string' },
+        'as-of': { type: 'string' },
+        since: { type: 'string' },
+        'token-totals': { type: 'boolean' },
+        'window-token-totals': { type: 'boolean' },
+        'reported-routing-coverage': { type: 'boolean' },
+        'window-reported-routing-coverage': { type: 'boolean' },
+        'self-test': { type: 'boolean' }
+      }
+    }));
+  } catch {
+    return cliFailure('invalid_arguments');
   }
-  if (values.since && !values['as-of']) {
-    console.error('Delivery metrics require --as-of.');
-    process.exitCode = 1;
-    return;
+  if (values['self-test']) {
+    try { return selfTest(); }
+    catch { return cliFailure('self_test_failed'); }
   }
-  const before = statSync(values.queue);
-  const queue = JSON.parse(readFileSync(values.queue, 'utf8'));
-  const options = values['as-of'] ? { asOf: values['as-of'], since: values.since } : {};
+  if (!values.queue) return cliFailure('missing_queue');
+  if (values.since !== undefined && values['as-of'] === undefined) {
+    return cliFailure('delivery_requires_as_of');
+  }
+  if (values['as-of'] === '' || values.since === '') return cliFailure('invalid_arguments');
+
+  let before, source;
+  try {
+    before = statSync(values.queue);
+    if (!before.isFile()) return cliFailure('queue_unreadable');
+    source = readFileSync(values.queue, 'utf8');
+  } catch {
+    return cliFailure('queue_unreadable');
+  }
+
+  let queue;
+  try { queue = JSON.parse(source); }
+  catch { return cliFailure('queue_invalid_json'); }
+  if (!validQueueShape(queue)) return cliFailure('queue_invalid_shape');
+
+  const options = values['as-of'] !== undefined ? { asOf: values['as-of'], since: values.since } : {};
   if (values['token-totals']) options.tokenTotals = true;
   if (values['window-token-totals']) options.windowTokenTotals = true;
   if (values['reported-routing-coverage']) options.reportedRoutingCoverage = true;
@@ -1371,15 +1485,13 @@ function main() {
   try {
     pretty = emitSummary(summarizeQueue(queue, options));
   } catch (err) {
-    console.error(err.code || 'summary_failed');
-    process.exitCode = 1;
-    return;
+    return cliFailure(SAFE_SUMMARY_ERRORS.has(err?.code) ? err.code : 'summary_failed');
   }
-  const after = statSync(values.queue);
+  let after;
+  try { after = statSync(values.queue); }
+  catch { return cliFailure('queue_unreadable'); }
   if (after.mtimeMs !== before.mtimeMs || after.size !== before.size) {
-    console.error('Queue file changed during read-only summary.');
-    process.exitCode = 1;
-    return;
+    return cliFailure('queue_changed');
   }
   console.log(pretty);
 }
