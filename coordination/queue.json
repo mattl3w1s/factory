@@ -66924,7 +66924,7 @@
         "F-158 attempt 1 stopped with plan_preflight_failed before cli.mjs run because docs/tools/runtime-job-bridge.mjs reuses gitEnv() (PATH, HOME, TMPDIR, LANG only) for coordination/claude-subscription.mjs --check, omitting USER and breaking official claude auth status. Use a separate minimal subprocess environment for Claude wrapper and Factory cli spawns distinct from git subprocess environment. Include only non-credential identity/locale variables required by the official wrapper (at minimum USER when present in the operator process); never pass ANTHROPIC_*, CLAUDE_CODE_* override keys or weaken FACTORY_CLAUDE_PLAN_ONLY fail-closed checks.",
         "Add deterministic regression coverage: synthetic mock claude binary proves wrapper --check fails without USER and passes with USER under bridge-selected env; preserve existing runtime-bridge-smoke.mjs mock end-to-end path; negative cases still reject missing plan-only flag and credential overrides. Run node --test. Independent R review required. No paid API fallback."
       ],
-      "status": "promotion_ready",
+      "status": "promoting",
       "reviews": [
         {
           "reviewed_at": "2026-12-27T05:56:54Z",
@@ -67143,9 +67143,32 @@
             "evidence_source": "origin/main 075bbc3 R review; candidate bbb8976; cloud bridge self-test 5/5 and node --test 26/26",
             "uncertainty": "C did not rerun laptop smoke 15/15 or mise pin; R not promoted; F-158 stays blocked until F-172 complete."
           }
+        },
+        {
+          "date": "2026-12-27T05:58:15Z",
+          "reason": "Claim F-172 promotion of reviewed candidate bbb897627eee2655a31a8ae662c6ecfe6417f158. Apply bridge tool and doc only. C confirms before complete.",
+          "reviewed_head": "bbb897627eee2655a31a8ae662c6ecfe6417f158",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-d1a93f6a",
+            "session_id": "bc-d1a93f6a-5a54-512b-a8d3-b531962ba4ac",
+            "harness": "Cursor Agent",
+            "model": null,
+            "provider": "Cursor",
+            "routing": "cursor-native-laptop",
+            "contribution": "F-172 promotion claim",
+            "evidence_source": "origin/main 40f43dc9883aa2a4e82f004df4bbea9640e0a0ff",
+            "uncertainty": "usage null"
+          }
         }
       ],
-      "claim": null,
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-d1a93f6a",
+        "claimed_at": "2026-12-27T05:58:15Z",
+        "heartbeat_at": "2026-12-27T05:58:15Z",
+        "base_sha": "40f43dc9883aa2a4e82f004df4bbea9640e0a0ff"
+      },
       "attempts": [
         {
           "attempt": 1,
