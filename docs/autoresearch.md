@@ -48,7 +48,7 @@ Use the [paired-context report helper](tools/paired-context-pilot-report.mjs) to
 
 ## First self-hosting task
 
-Start the factory against its own committed checkout using the provided config. Pre-pull node:24.11.0-bookworm and verify Docker works. Ask an agent to improve the dashboard's graph rendering or docs, not the verifier. Review the resulting patch and acceptance evidence; apply manually. The starter policy protects core execution, verification, accounting, benchmark and tests. To change protected infrastructure, use a separately authorized workflow and a pinned external reference verifier, not the candidate's own modified test runner.
+Start the factory against its own committed checkout using the provided config. Run `mise run verify-image` and verify Docker works. Ask an agent to improve the dashboard's graph rendering or docs, not the verifier. Review the resulting patch and acceptance evidence; apply manually. The starter policy protects core execution, verification, accounting, benchmark and tests. To change protected infrastructure, use a separately authorized workflow and a pinned external reference verifier, not the candidate's own modified test runner.
 
 ## Suggested first experiments
 

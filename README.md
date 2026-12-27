@@ -4,7 +4,7 @@ Local, evidence-driven software engineering. **Deterministic acceptance; freedom
 
 ## Start in two minutes
 
-Requires Git. Mise installs pinned Node 24 and Pi 1.8.0 automatically. Docker/Colima is optional for the demo and required for container verification. No npm dependencies, credentials, paid inference or cloud service are needed for the demo.
+Requires Git. Mise installs pinned Node 24 and Pi 1.8.0 automatically. Docker/Colima is optional for the demo and required for container verification. Before running the self-host `baseline-tests` check, build its image once with `mise run verify-image`. No npm dependencies, credentials, paid inference or cloud service are needed for the demo.
 
 ```sh
 git clone https://github.com/mattl3w1s/factory.git

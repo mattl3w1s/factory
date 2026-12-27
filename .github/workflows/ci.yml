@@ -9,10 +9,14 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: '24.11.0'
+      - run: sudo apt-get update && sudo apt-get install -y age
       - run: node --test
+      # Same image and sandbox user as the baseline-tests check in .factory/project.json.
+      - run: docker build -t factory-verify:node24.11.0-age1.2.1 -f .factory/verify.Dockerfile .factory
+      - run: docker run --rm --pull never --network none --read-only --cap-drop ALL --security-opt no-new-privileges --user 65534:65534 --tmpfs /tmp:rw,nosuid,nodev,size=512m --mount "type=bind,source=$PWD,target=/repo,readonly" -w /repo factory-verify:node24.11.0-age1.2.1 node --test
       - run: node src/cli.mjs demo --data "$RUNNER_TEMP/factory-demo"
       - run: node src/cli.mjs benchmark --data "$RUNNER_TEMP/factory-bench" --suite benchmarks/demo.json
