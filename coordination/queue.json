@@ -294,7 +294,7 @@
       "priority": 20,
       "title": "Dashboard: visible usage coverage and verified delivery summary",
       "kind": "code",
-      "status": "promoted",
+      "status": "complete",
       "depends_on": [],
       "allowed_paths": [
         "web/"
@@ -655,6 +655,33 @@
             "contribution": "F-002 promotion",
             "evidence_source": "candidate cb6ce9f3b4445250c602f4d40d08d2e9e1a3e52d; integration 4081117b6683b16f50a5d31557337a47abcbac12",
             "uncertainty": "Effort, billing and token counters not observed. Implementer and reviewer used the same model family in separate sessions."
+          }
+        },
+        {
+          "date": "2026-12-27T20:13:21.222Z",
+          "reason": "C confirmed 4081117b6683b16f50a5d31557337a47abcbac12 is on main, web/ matches reviewed head cb6ce9f, node --test 26/26.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-claude-owner-session",
+            "harness": "Claude Code cloud",
+            "model": "Claude Sonnet",
+            "provider": "Anthropic",
+            "routing": "owner-directed session",
+            "effort": null,
+            "contribution": "queue-only coordinator transitions",
+            "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
+            "uncertainty": "token usage not exposed"
+          },
+          "reviewed_head": "cb6ce9f3b4445250c602f4d40d08d2e9e1a3e52d",
+          "integrated_sha": "4081117b6683b16f50a5d31557337a47abcbac12",
+          "terminal_evidence": {
+            "schema": 1,
+            "actor_role": "C",
+            "event": "task_complete",
+            "verification_outcome": "passed",
+            "pins": {
+              "code_integrated_sha": "4081117b6683b16f50a5d31557337a47abcbac12"
+            }
           }
         }
       ],
@@ -80266,7 +80293,7 @@
         "Address the three non-blocking F-002 R findings only: cross-run coverage must not claim more than /api/runs shows (e.g. \"Reported by all runs\"); a failed first /api/runs load must not leave the coverage table on Loading; at 375px the selected-run coverage column must not split words.",
         "Existing API only, escaped text, missing telemetry never zero. Verify each in a real browser before and after; run node --test."
       ],
-      "status": "blocked",
+      "status": "ready",
       "claim": null,
       "attempts": [],
       "reviews": [],
@@ -80290,6 +80317,22 @@
         {
           "date": "2026-12-27T20:02:58.811Z",
           "reason": "Waiting on F-002 promotion; C releases it once F-002 is complete.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-claude-owner-session",
+            "harness": "Claude Code cloud",
+            "model": "Claude Sonnet",
+            "provider": "Anthropic",
+            "routing": "owner-directed session",
+            "effort": null,
+            "contribution": "queue-only coordinator transitions",
+            "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
+            "uncertainty": "token usage not exposed"
+          }
+        },
+        {
+          "date": "2026-12-27T20:13:21.222Z",
+          "reason": "F-002 complete; release the follow-up fixes.",
           "agent_provenance": {
             "role": "C",
             "worker_id": "C-claude-owner-session",
@@ -84307,6 +84350,22 @@
     {
       "date": "2026-12-27T20:10:04.675Z",
       "decision": "F-200 review_ready: Report candidate d9ff5efef6050ab639f4d60df18b1c95d7a404f0 adds only docs/agent-evidence/F-200.md; release for independent R. Migration needs owner authorization.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "queue-only coordinator transitions",
+        "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
+        "uncertainty": "token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-27T20:13:21.222Z",
+      "decision": "F-002 complete: C confirmed 4081117b6683b16f50a5d31557337a47abcbac12 is on main, web/ matches reviewed head cb6ce9f, node --test 26/26. | F-198 ready: F-002 complete; release the follow-up fixes.",
       "agent_provenance": {
         "role": "C",
         "worker_id": "C-claude-owner-session",
