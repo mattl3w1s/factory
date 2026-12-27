@@ -7,7 +7,11 @@ const html=readFileSync(new URL('../web/index.html',import.meta.url),'utf8');
 const script=readFileSync(new URL('../web/app.js',import.meta.url),'utf8');
 const style=readFileSync(new URL('../web/style.css',import.meta.url),'utf8');
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
-export function createDashboard(kernel,{port=7310}={}){
+// publicHost allows one extra hostname, served through an authenticating proxy
+// (see docs/remote-dashboard.md). It is view-only unless remoteSubmit is set.
+// The server itself does not authenticate anyone: never set it without that proxy.
+export function createDashboard(kernel,{port=7310,publicHost=process.env.FACTORY_PUBLIC_HOST,remoteSubmit=process.env.FACTORY_REMOTE_SUBMIT==='1'}={}){
+  if(publicHost&&!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(publicHost))throw Error('Invalid public host');
   const token=randomBytes(32).toString('hex');
   const {store,project}=kernel;
   const server=createServer(async(req,res)=>{
@@ -18,8 +22,9 @@ export function createDashboard(kernel,{port=7310}={}){
     try{
       const actualPort=server.address()?.port??port;
       const validHosts=new Set(['127.0.0.1:'+actualPort,'localhost:'+actualPort]);
-      if(!validHosts.has(req.headers.host))return send(403,{error:'Invalid host'});
-      if(req.headers.origin && req.headers.origin!=='http://'+req.headers.host)return send(403,{error:'Invalid origin'});
+      const remote=Boolean(publicHost)&&req.headers.host===publicHost;
+      if(!remote&&!validHosts.has(req.headers.host))return send(403,{error:'Invalid host'});
+      if(req.headers.origin && req.headers.origin!==(remote?'https://':'http://')+req.headers.host)return send(403,{error:'Invalid origin'});
       const url=new URL(req.url,'http://127.0.0.1:'+port);
       const path=url.pathname;
       if(req.method==='GET'){
@@ -36,6 +41,7 @@ export function createDashboard(kernel,{port=7310}={}){
         }
       }
       if(req.method==='POST'){
+        if(remote&&!remoteSubmit)return send(403,{error:'Remote access is view-only'});
         if(req.headers['x-factory-token']!==token||req.headers['content-type']!=='application/json')return send(403,{error:'Missing local session token or JSON content type'});
         if(path==='/api/runs'){
           let size=0,chunks=[];
