@@ -4866,14 +4866,8 @@
       "acceptance": [
         "Read src/kernel.mjs, store.mjs, adapters.mjs and cli.mjs. Include the F-153 finding that a client can outlive an interrupted benchmark. Propose ordered minimal increments with exact files and tests; do not advertise any estimate as a hard cost cap. No implementation."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-28T00:33:30.274Z",
-        "heartbeat_at": "2026-12-28T00:33:30.274Z",
-        "base_sha": "4a351383b2e1bfe2e7ef1517a60ac9af3f3b7f43"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -5198,6 +5192,108 @@
             "evidence_source": "candidate 4af5ee2f09d9891e90792cdd563e0606a8b82025, base b271fd3947168d20b8bf7f1f0d59c026eeb7e6a1",
             "uncertainty": "Separate session from I, same model family. Billing and token counters not verified. elapsed_ms covers claim to review submission."
           }
+        },
+        {
+          "reviewed_at": "2026-12-28T00:35:27.547Z",
+          "worker_id": "R-laptop-01",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "claimed_at": "2026-12-28T00:33:30.274Z",
+            "heartbeat_at": "2026-12-28T00:35:27.547Z",
+            "base_sha": "4a351383b2e1bfe2e7ef1517a60ac9af3f3b7f43"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "claude/f-209-recovery-leases-design-laptop01-a2",
+            "base_sha": "0c84080c40fab99673eb5287e82ed71a8609a3b4",
+            "head_sha": "8370ea4ba71d2c27b9ef69d42f5e0d1e842971e9",
+            "changed_paths": [
+              "docs/agent-evidence/F-209.md"
+            ]
+          },
+          "summary": "Approve head 8370ea4 as a design report. All three prior findings are addressed, the three new client-started check outcomes reproduce, scope is clean and 28 tests pass on host and in the pinned container. Two minor notes for whoever implements the design; neither needs another report revision.",
+          "findings": [
+            {
+              "severity": "minor",
+              "path": "docs/agent-evidence/F-209.md",
+              "description": "Increment 4 says status updates an owned run only for the matching owner, yet a reconciler must mark a dead owner's run interrupted. The reconcile operation is not specified. The listed test (dead owner becomes interrupted) would catch an implementation that blocks it.",
+              "requested_change": "When implementing, give reconciliation its own conditional update (expired lease and the observed owner). No report change required."
+            },
+            {
+              "severity": "minor",
+              "path": "docs/agent-evidence/F-209.md",
+              "description": "The protected-path sentence lists context-check.mjs, but src/context-check.mjs is not in the .factory/project.json deny list. The conclusion still holds because every increment also adds tests and touches denied files.",
+              "requested_change": "Owner or C may decide whether context-check.mjs should be protected. No report change required."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --stat and --check 0c84080c 8370ea4; git diff --stat b271fd39 8370ea4 -- src extensions tests .factory",
+              "expected": "allowed path only, clean, described code unchanged",
+              "observed": "only docs/agent-evidence/F-209.md added (135 lines); clean; no changes to those paths"
+            },
+            {
+              "command": "own probe: Kernel run, context=tools, fake client running context-cli check (docker sleep 60, 8s timeout), ended by kernel.cancel, 5s solver timeout, or client exit 0 with the check in the background",
+              "expected": "match report",
+              "observed": "cancelled and failed: client gone, candidate/ removed, container alive 12s later (removed by probe). no_change: container alive at run end, gone 12s later"
+            },
+            {
+              "command": "read kernel, store, adapters, cli, server, context-check, context-cli, extensions/context.ts against causes and increments",
+              "expected": "causes, status names and caller paths match source",
+              "observed": "match; both context check callers go through invokeContextCheck"
+            },
+            {
+              "command": "mise exec -- node --test (candidate, node 24.11.0)",
+              "expected": "all pass",
+              "observed": "28 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "node --test on candidate in factory-verify:node24.11.0-age1.2.1, no network, read-only",
+              "expected": "all pass",
+              "observed": "28 pass, 0 fail, 0 skipped"
+            }
+          ],
+          "missing_evidence": [
+            "No real Claude, Pi or Cursor client interrupted; no model called by the probe",
+            "Signal, serve and process-group probes not rerun this pass; source unchanged since they were reproduced in the attempt 1 review",
+            "extensions/context.ts path from source only",
+            "Linux not checked",
+            "Proposed increments not implemented or tested"
+          ],
+          "limitations": [
+            "Approval of a design report says nothing about implemented behavior",
+            "Probe script not published"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Session counters and quota not exposed to the worker."
+          },
+          "elapsed_ms": 117273,
+          "retries": 0,
+          "interventions": 0,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "adfd59b1-b903-4383-b4c9-e22051f095c5",
+            "harness": "Claude Code (Claude Agent SDK)",
+            "harness_version": "2.1.358",
+            "model": "Sonnet 5.6",
+            "provider": "Anthropic",
+            "model_version": "claude-sonnet-5-6",
+            "routing": "native Claude Code on owner laptop",
+            "effort": "medium",
+            "contribution": "independent F-209 attempt 2 review",
+            "evidence_source": "candidate 8370ea4ba71d2c27b9ef69d42f5e0d1e842971e9, base 0c84080c40fab99673eb5287e82ed71a8609a3b4",
+            "uncertainty": "Separate session from I, same model family. Billing and token counters not verified. effort is from the session environment; harness_version is from claude --version on the host. elapsed_ms covers claim to review submission."
+          }
         }
       ],
       "history": [
@@ -5301,6 +5397,25 @@
             "contribution": "F-209 review claim only",
             "evidence_source": "origin/main 4a351383b2e1bfe2e7ef1517a60ac9af3f3b7f43",
             "uncertainty": "Token counters, billing coverage and effort setting not verified."
+          }
+        },
+        {
+          "date": "2026-12-28T00:35:27.547Z",
+          "reason": "R approve F-209 attempt 2 at 8370ea4ba71d2c27b9ef69d42f5e0d1e842971e9.",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "adfd59b1-b903-4383-b4c9-e22051f095c5",
+            "harness": "Claude Code (Claude Agent SDK)",
+            "harness_version": "2.1.358",
+            "model": "Sonnet 5.6",
+            "provider": "Anthropic",
+            "model_version": "claude-sonnet-5-6",
+            "routing": "native Claude Code on owner laptop",
+            "effort": "medium",
+            "contribution": "independent F-209 attempt 2 review",
+            "evidence_source": "candidate 8370ea4ba71d2c27b9ef69d42f5e0d1e842971e9, base 0c84080c40fab99673eb5287e82ed71a8609a3b4",
+            "uncertainty": "Separate session from I, same model family. Billing and token counters not verified. effort is from the session environment; harness_version is from claude --version on the host. elapsed_ms covers claim to review submission."
           }
         }
       ]
@@ -9790,5 +9905,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T00:34:12.853Z"
+  "updated_at": "2026-12-28T00:35:27.547Z"
 }
