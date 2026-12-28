@@ -4247,15 +4247,84 @@
         "Join a usage ledger with a hydrated queue file. Report implementer and reviewer tokens per completed task, counting every session including failed, rework and promotion sessions. Report first-review approval rate, attempts and tokens spent on unfinished tasks, with --split ISO-TIME. Missing usage makes a total unknown and is counted. Print ids and numbers only. --self-test.",
         "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-01",
-        "claimed_at": "2026-12-28T04:49:26.885Z",
-        "heartbeat_at": "2026-12-28T04:49:26.885Z",
-        "base_sha": "49049d97a9d63223f2e09867a45ac1ac4189db17"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-28T04:51:37.564Z",
+          "candidate": {
+            "branch": "factory/F-230-outcome-cost",
+            "base_sha": "49049d97a9d63223f2e09867a45ac1ac4189db17",
+            "head_sha": "ffde79ebf6d9fc4ab4eb8c4bceeccb37c487f3cc",
+            "changed_paths": [
+              "docs/tools/outcome-cost.mjs",
+              "docs/usage.md"
+            ]
+          },
+          "summary": "Added docs/tools/outcome-cost.mjs: joins the usage ledger with a hydrated queue and reports I and R tokens per completed task, unfinished spend, first-review approval, attempts and --split. Queue records without an overlapping ledger session, and missing usage, make totals unknown and are counted. Documented in docs/usage.md.",
+          "worker_id": "I-laptop-01",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "claimed_at": "2026-12-28T04:49:26.885Z",
+            "heartbeat_at": "2026-12-28T04:49:26.885Z",
+            "base_sha": "49049d97a9d63223f2e09867a45ac1ac4189db17"
+          },
+          "commands": [
+            {
+              "command": "node docs/tools/outcome-cost.mjs --self-test",
+              "expected": "pass",
+              "observed": "outcome-cost self-test passed"
+            },
+            {
+              "command": "node --test --test-reporter=dot",
+              "expected": "no failures",
+              "observed": "only passing dots, no failures"
+            },
+            {
+              "command": "node docs/tools/outcome-cost.mjs --ledger LOCAL_LEDGER --queue HYDRATED_QUEUE",
+              "expected": "exit 0, numbers",
+              "observed": "exit 0; 66 sessions, 15 unattributed; 218 completed tasks, 201 with unknown usage, 17 with known I and R output totals (means about 17075 and 16727); 6 unfinished tasks, all unknown; first review 200 of 219 approved; 249 attempts"
+            }
+          ],
+          "missing_evidence": [
+            "--split was run only in the self-test, not on the real ledger",
+            "No paid trial or model call; token values come from the worker-writable local ledger and were not checked against billing"
+          ],
+          "limitations": [
+            "Sessions that left neither a ledger line nor a queue record cannot be detected",
+            "15 real ledger sessions have no task id and are in no total",
+            "Means over covered tasks (17 of 218) may not be representative",
+            "promoted and complete are both counted as accepted",
+            "--split places a whole task by its earliest known session or claim"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 130679,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "00977f6a-4d33-4315-af8c-308f5613f60d",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "submit F-230",
+            "evidence_source": "record.json",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -4287,6 +4356,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "I claims F-230 (claimed).",
             "evidence_source": "origin/main 49049d97a9d63223f2e09867a45ac1ac4189db17",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-28T04:51:37.564Z",
+          "reason": "I recorded submit for F-230.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "00977f6a-4d33-4315-af8c-308f5613f60d",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "I recorded submit for F-230.",
+            "evidence_source": "origin/main 9730c5db7bf2894257e6b243e2b4d7449c9e78da",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -9401,5 +9486,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T04:49:26.885Z"
+  "updated_at": "2026-12-28T04:51:37.564Z"
 }
