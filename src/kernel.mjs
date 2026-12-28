@@ -144,7 +144,9 @@ export class Kernel{
     try{
       this.store.status(id,'running');
       const project=this.project, checks=structuredClone(project.checks), policy=structuredClone(project.policy||{});
-      const contract=JSON.stringify({spec,checks,policy},null,2);
+      // Recorded only when set, so runs with and without extensions can be compared.
+      const lean=spec.adapter==='claude'&&process.env.FACTORY_CLAUDE_NO_EXTENSIONS==='1';
+      const contract=JSON.stringify({spec,checks,policy,...(lean?{extensions:'off'}:{})},null,2);
       writeFileSync(join(root,'contract.json'),contract,{mode:0o600});
       emit('contract.frozen',{base:spec.base,checks:checks.map(c=>({id:c.id,kind:c.kind})),policy,contractHash:digest(contract)});
       // Record which tests pass before any candidate change exists, and before inference.

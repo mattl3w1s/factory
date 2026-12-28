@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { Store } from '../src/store.mjs';
 import { Kernel,passingTests,missingTests,removeRunContainers,verifyChecks } from '../src/kernel.mjs';
-import { runProcess } from '../src/adapters.mjs';
+import { commandFor,runProcess } from '../src/adapters.mjs';
 import { demoProject } from '../src/demo.mjs';
 
 test('test inventory ignores skips and comments and counts duplicates',()=>{
@@ -118,4 +118,15 @@ test('a check that only passes on rerun is flaky and not passed',async()=>{
   const [outcome]=await verifyChecks('/tmp',[{id:'unit',kind:'docker',image:'absent',argv:['x'],reruns:2}],(k,p)=>events.push(k),undefined,{imageId:()=>{throw Error('no');}});
   assert.equal(outcome.category,'infrastructure');
   assert.equal(events.filter(k=>k==='check.start').length,1);
+});
+
+test('Claude keeps the user extensions unless opted out',t=>{
+  const saved=process.env.FACTORY_CLAUDE_NO_EXTENSIONS;
+  t.after(()=>{if(saved===undefined)delete process.env.FACTORY_CLAUDE_NO_EXTENSIONS;else process.env.FACTORY_CLAUDE_NO_EXTENSIONS=saved;});
+  delete process.env.FACTORY_CLAUDE_NO_EXTENSIONS;
+  const flags=['--strict-mcp-config','--disable-slash-commands'];
+  assert.ok(!commandFor({adapter:'claude',prompt:'x'}).args.some(a=>flags.includes(a)));
+  process.env.FACTORY_CLAUDE_NO_EXTENSIONS='1';
+  const args=commandFor({adapter:'claude',prompt:'--x'}).args;
+  assert.ok(flags.every(f=>args.indexOf(f)>=0&&args.indexOf(f)<args.indexOf('--')));
 });
