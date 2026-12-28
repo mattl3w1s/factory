@@ -198,6 +198,22 @@ export function readRange(repo,path,start=1,count=80,column){
   }
   return {path,sha256:source.digest,start,totalLines:all.length,lines,truncated:clipped||start-1+lines.length<all.length};
 }
+// One file, same eligibility as read. Parsers cannot prove absence, so finding nothing is known:false.
+export function outline(repo,path,{limit=30,backend='auto'}={}){
+  const source=textFile(repo,path);
+  if(!source)throw Error('File missing, binary, outside repository, or over 512 KiB; native tools remain available');
+  const found=symbols(repo,[path],'',{limit,backend});
+  const matches=[];
+  let bytes=0,truncated=found.truncated;
+  for(const {line,name,kind,end,scope} of found.matches){
+    const entry={line,end,kind,name:name.slice(0,200),scope:scope?.slice(0,200),clipped:name.length>200||scope?.length>200||undefined};
+    bytes+=Buffer.byteLength(JSON.stringify(entry));
+    if(bytes>16000){truncated=true;break;}
+    matches.push(entry);
+  }
+  return {path,sha256:source.digest,totalLines:source.text.split(/\r?\n/).length,backend:found.backend,known:matches.length>0,matches,truncated,
+    ...(matches.length?{}:{note:'No declarations recognized by this backend; this does not show the file has none. Use search or read.'})};
+}
 const isTest=p=>/(?:^|\/)(?:tests?|specs?|__tests__)(?:\/|$)|(?:[._-](?:test|spec)\.[^/]+$)|(?:^|\/)test_[^/]+$/.test(p);
 const stem=p=>p.split('/').at(-1).replace(/\.[^.]+$/,'').replace(/(?:[._-](?:test|spec))$|^test_/g,'');
 export function relatedTests(graph,paths,path,{limit=30,depth=2}={}){
@@ -273,6 +289,7 @@ export function contextOperation(meta,action,args={}){
       case 'refs':return {scope,...searchFiles(repo,selected,required(args.query,'query'),{limit,word:action==='refs'})};
       case 'symbols':return {scope,...symbols(repo,selected,String(args.query||''),{limit,backend:args.backend||'auto'})};
       case 'read':return readRange(repo,required(args.path,'path'),int(args.start,1,1,1000000),int(args.lines,80,1,200),int(args.column,undefined,1,1000000));
+      case 'outline':return outline(repo,required(args.path,'path'),{limit,backend:args.backend||'auto'});
       case 'symbol':{
         const query=required(args.query,'query');
         const candidates=args.path?all.filter(p=>p===args.path):selected;

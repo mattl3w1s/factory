@@ -27,6 +27,7 @@ CTX search idempotency
 CTX search idempotency --all
 CTX symbols PaymentService --all
 CTX symbol PaymentService --path src/payment.ts --all
+CTX outline src/payment.ts
 CTX tests src/payment.ts
 CTX refs PaymentService --all
 CTX read src/payment.ts --start 10 --lines 60
@@ -44,6 +45,8 @@ CTX links CLAIM_ID_2
 ```
 
 For Pi, the same operations use factory_context with action and named arguments (all:true, path, query, depth, limit, start, lines, column, direction, statement, backend). No mandatory sequence. Direct reads work outside focus. Expand adds files or directories plus optional graph neighbors, or * for the entire repository. With no matched focus, tools mode searches the whole repository; projected mode stays narrow until an explicit expansion or all-scope query. Results are bounded and labeled when truncated. Live search includes tracked and unignored untracked files; ignored dependencies, binary files and files larger than 512 KiB are skipped. Native tools are available for larger reads or other formats.
+
+`outline PATH` lists declarations in one file with line numbers, so a caller can `read` only the ranges it needs. It accepts the same files as `read`, inside or outside the focus, and reports the answering `backend`: `universal-ctags` or `declaration-regex` (the fallback, limited to common code extensions; it also lists indented local declarations and misses forms such as class methods without a keyword). `end` is present only when Ctags reports it. The list is bounded by `--limit` (default 30, at most 100) and 16000 bytes, and labeled `truncated`. When nothing is recognized the result is `known:false`, which does not show that the file has no declarations. `node docs/tools/outline-check.mjs` compares response bytes with reading a whole fixture file; bytes are not tokens, and the effect on agent behavior or cost is not measured.
 
 Search and refs return one match per matching line, located at its first match. A line of up to 300 UTF-16 code units is returned whole in `text`. A longer line returns a snippet of at most 300 units, centered on the first match where the line edges allow; it can be a unit or two shorter so that a surrogate pair is not split, and a match longer than 300 units is cut off. `matchStart` is the match position in the original line and `matchOffset` is its position within `text`. `snippetStart` and `snippetEnd` bound the snippet in the original line, `clipped` reports whether any of the line was left out, and `units` is `utf16-code-units`. All offsets are 0-based UTF-16 code units, not bytes or visible characters.
 

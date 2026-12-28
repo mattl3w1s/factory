@@ -10,6 +10,7 @@ if(!action||action==='help'||action==='--help'){
   refs IDENTIFIER [--all]            lexical references (not resolved)
   symbols [NAME] [--all]             declaration locations
   symbol NAME [--path PATH --all]    inspect exact declaration or list ambiguities
+  outline PATH                       declarations with line numbers in one file
   tests PATH [--depth 1]             candidate related tests (heuristic)
   read PATH [--start 1 --lines 80]   line-numbered live source
     [--column N]                     window long lines around 1-based column (UTF-16 units)
@@ -29,7 +30,7 @@ Read/search outside the focus freely; native tools remain available.`);
     const {values,positionals}=parseArgs({args:process.argv.slice(3),allowPositionals:true,options:{all:{type:'boolean'},limit:{type:'string'},start:{type:'string'},lines:{type:'string'},column:{type:'string'},depth:{type:'string'},direction:{type:'string'},backend:{type:'string'},path:{type:'string'},kind:{type:'string'}}});
     const [first,...rest]=positionals;
     const args={...values};
-    if(['read','neighbors','expand','remember','tests'].includes(action))args.path=first;else args.query=positionals.join(' ');
+    if(['read','outline','neighbors','expand','remember','tests'].includes(action))args.path=first;else args.query=positionals.join(' ');
     if(action==='remember')args.statement=rest.join(' ');
     if(action==='link'){args.from=first;args.relation=rest[0];args.to=rest[1];}
     if(!process.env.FACTORY_CONTEXT_SESSION)throw Error('No active context session; launch Factory with context mode tools or projected');
