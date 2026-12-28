@@ -4259,14 +4259,8 @@
         "context check returns the last lines only, which for TAP output are mostly summary counters. For a failing TAP check return the first failing test names and diagnostics within 4 KB, falling back to the last lines for other output. Passing output is unchanged. --self-test uses recorded output with an early failure among 40 passes, and a non-TAP failure.",
         "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-28T04:58:53.710Z",
-        "heartbeat_at": "2026-12-28T04:58:53.710Z",
-        "base_sha": "b5713bb3564fa9f21492f8f8a88aa14e2576b6f6"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -4338,7 +4332,94 @@
           }
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-28T04:59:50.222Z",
+          "verdict": "approve",
+          "summary": "Meets the acceptance: failing TAP output yields the first failures with diagnostics within 4096 bytes, other failing output keeps the last 12 lines, passing output is unchanged. Only the three allowed paths changed; no tests, verifier or kernel changes. Self-test and node --test pass.",
+          "findings": [
+            {
+              "severity": "low",
+              "path": "src/context-check.mjs",
+              "description": "Non-blocking. With many failed non-TAP checks alongside a TAP one, their short ends are added first and can use the whole budget: a probe with 8 such checks omitted all 3 TAP failures (counted in omittedFailures). Non-TAP checks beyond the budget would be dropped without a count; that case was read from the code, not run.",
+              "requested_change": "None required; consider reserving budget for TAP failures in a later change."
+            }
+          ],
+          "candidate": {
+            "branch": "candidate/F-231",
+            "base_sha": "666af841586ec67ca8c717ce7156282f733bcb7a",
+            "head_sha": "d71f1c9d0448d8ed04681af45a4497320eaf42b3",
+            "changed_paths": [
+              "docs/context.md",
+              "docs/tools/check-tail.mjs",
+              "src/context-check.mjs"
+            ]
+          },
+          "worker_id": "R-laptop-01",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "claimed_at": "2026-12-28T04:58:53.710Z",
+            "heartbeat_at": "2026-12-28T04:58:53.710Z",
+            "base_sha": "b5713bb3564fa9f21492f8f8a88aa14e2576b6f6"
+          },
+          "commands": [
+            {
+              "command": "node docs/tools/check-tail.mjs --self-test",
+              "expected": "exit 0",
+              "observed": "exit 0; 274 lines; last lines 641 bytes without the failure name; selection 651 bytes with it"
+            },
+            {
+              "command": "node --test --test-reporter=dot",
+              "expected": "exit 0",
+              "observed": "exit 0, no failures (Node 24.11.0)"
+            },
+            {
+              "command": "candidate self-test run against a copy of 666af84",
+              "expected": "fails on base",
+              "observed": "fails: selectFeedback is not exported; this shows the function is absent, not a behavioral assertion failure. The self-test separately asserts the last 12 lines lack the failure name"
+            },
+            {
+              "command": "probe: real node --test --test-reporter=tap output (nested failure, long diff, message containing '...', unloadable file) through selectFeedback",
+              "expected": "failures named within 4096 bytes",
+              "observed": "2204 bytes, 0 omitted: inner, second and b.test.mjs named; subtest-only parent left out"
+            }
+          ],
+          "missing_evidence": [
+            "invokeContextCheck was not run end to end with a Docker check",
+            "No model calls or paid trials; effect on agent behavior, tokens and cost is unknown"
+          ],
+          "limitations": [
+            "Only TAP is selected; Node 24 defaults to the spec reporter, so plain node --test checks there get the last lines",
+            "A test file that fails to load is named but its load error is not in the selection; use check-log",
+            "stderr of a check with TAP failures is not in the selection"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 56512,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "28b77a2c-17aa-44b5-b880-0d6bfe2a2e5c",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "review F-231",
+            "evidence_source": "record.json",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        }
+      ],
       "history": [
         {
           "date": "2026-12-28T04:37:29.538Z",
@@ -4417,6 +4498,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "R claims F-231 (reviewing).",
             "evidence_source": "origin/main b5713bb3564fa9f21492f8f8a88aa14e2576b6f6",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-28T04:59:50.222Z",
+          "reason": "R recorded review for F-231.",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "28b77a2c-17aa-44b5-b880-0d6bfe2a2e5c",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "R recorded review for F-231.",
+            "evidence_source": "origin/main 17398c5888e28df16e81e0db6a4be175d4f4003b",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -9557,5 +9654,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T04:58:53.710Z"
+  "updated_at": "2026-12-28T04:59:50.222Z"
 }
