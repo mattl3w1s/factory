@@ -3793,14 +3793,8 @@
         "Show how long each finished run took and the elapsed time of an active one, from timestamps the API already returns. A \"Run again\" button copies the selected run prompt and settings into the form without submitting.",
         "web/ only, existing API, textContent only, no dependencies, unknown is never zero, no sideways scroll at 390px. Check in a real browser with a fixture and run node --test."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-28T03:20:39.041Z",
-        "heartbeat_at": "2026-12-28T03:20:39.041Z",
-        "base_sha": "3699ed99a900083f5008b55aa206c9d4f57e17ed"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -3873,7 +3867,90 @@
           }
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-28T03:21:44.254Z",
+          "verdict": "changes_required",
+          "summary": "One defect: a run interrupted by a server restart shows created-to-restart time as its Duration, so downtime is reported as known run time. The rest of the checked behaviour passed: web/ only, 37 tests pass, no sideways scroll, Run again sends no POST.",
+          "findings": [
+            {
+              "severity": "major",
+              "path": "web/app.js",
+              "description": "runTime() treats the run.interrupted event as the run's end. That event is written by `factory serve` at its next start (src/cli.mjs:39), not when the run stopped, so Duration includes all the time the server was down. Reproduced: a run left 'running' and reconciled 2 days later shows 'duration 48h 0m 0s'. The real end time is unknown.",
+              "requested_change": "Show Unknown for the duration of runs with status 'interrupted' (history and details), without fetching events for them."
+            }
+          ],
+          "candidate": {
+            "branch": "claude/f-214-run-duration-laptop01",
+            "base_sha": "777227730b0b801f0b62a498210f41d5182f4e99",
+            "head_sha": "dbd8d2207b29e62f5ac5eef83027a480aebf6c37",
+            "changed_paths": [
+              "web/app.js",
+              "web/index.html",
+              "web/style.css"
+            ]
+          },
+          "worker_id": "R-laptop-01",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "claimed_at": "2026-12-28T03:20:39.041Z",
+            "heartbeat_at": "2026-12-28T03:20:39.041Z",
+            "base_sha": "3699ed99a900083f5008b55aa206c9d4f57e17ed"
+          },
+          "commands": [
+            {
+              "command": "git diff --stat 7772277 dbd8d22",
+              "expected": "web/ only",
+              "observed": "web/app.js, web/index.html, web/style.css"
+            },
+            {
+              "command": "node --check web/app.js && node --test",
+              "expected": "all pass",
+              "observed": "37 pass, 0 fail (Node 24.11.0)"
+            },
+            {
+              "command": "Headless Chrome against real `factory serve` with a seeded temporary store (demo project), at 390px and 1280px",
+              "expected": "correct durations, unknown not zero, no sideways scroll, Run again fills form with no POST",
+              "observed": "1m 23s and Unknown (no end event) correct; interrupted run shows 48h 0m 0s (defect); scrollWidth 390 and 1280; form filled, 90500ms shown as 91; 0 POSTs; no exceptions or dialogs"
+            }
+          ],
+          "missing_evidence": [
+            "Live elapsed ticking was not reproduced in the browser",
+            "Runs with more than 500 events (end-time paging) were read in code only",
+            "Did not run a base comparison: the base has no duration or Run again feature",
+            "No native solver run or real stored history"
+          ],
+          "limitations": [
+            "Only Chrome",
+            "No automated test covers the dashboard time logic in this candidate"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 65213,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "e57a9763-8787-4f57-9d02-f6e8c7ff5c17",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "review F-214",
+            "evidence_source": "record.json",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        }
+      ],
       "history": [
         {
           "date": "2026-12-28T02:38:26.509Z",
@@ -3952,6 +4029,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "R claims F-214 (reviewing).",
             "evidence_source": "origin/main 3699ed99a900083f5008b55aa206c9d4f57e17ed",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-28T03:21:44.254Z",
+          "reason": "R recorded review for F-214.",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "e57a9763-8787-4f57-9d02-f6e8c7ff5c17",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "R recorded review for F-214.",
+            "evidence_source": "origin/main ba951f10ed668ecdd1741d337cb94aa7219af318",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -8449,5 +8542,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T03:20:39.041Z"
+  "updated_at": "2026-12-28T03:21:44.254Z"
 }
