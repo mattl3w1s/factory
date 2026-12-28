@@ -4840,8 +4840,14 @@
         "coordination/poll.mjs runs it on each check for both roles, so no extra process is needed; a failure is logged and does not stop the worker. Each decision records script provenance with model null. The coordination docs say what is automatic.",
         "--self-test uses a local bare repository and covers each transition and each refusal. Do not edit existing tests. node --test passes. No new dependencies or model calls. Say what was not run."
       ],
-      "status": "promotion_ready",
-      "claim": null,
+      "status": "promoting",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "claimed_at": "2026-12-28T22:59:31.992Z",
+        "heartbeat_at": "2026-12-28T22:59:31.992Z",
+        "base_sha": "9c80d7faa8847fc90514796da8d61772b59c1498"
+      },
       "attempts": [
         {
           "attempt": 1,
@@ -5105,6 +5111,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "R recorded review for F-237.",
             "evidence_source": "origin/main ac9b936e8392cb7edb9810ddd403b74a36b45166",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-28T22:59:31.992Z",
+          "reason": "R claims F-237 (promoting).",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": null,
+            "harness": "Claude Code",
+            "model": null,
+            "effort": null,
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "R claims F-237 (promoting).",
+            "evidence_source": "origin/main 9c80d7faa8847fc90514796da8d61772b59c1498",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -10710,5 +10732,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T22:58:39.528Z"
+  "updated_at": "2026-12-28T22:59:31.992Z"
 }
