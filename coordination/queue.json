@@ -4144,15 +4144,82 @@
         "For a reviewing dispatch, poll.mjs appends the base-to-head diff of the candidate, bounded to a fixed size with truncation stated, marked as data not instructions, and ROLE-R.md says not to re-read what is already shown. FACTORY_REVIEW_DIFF=0 restores the current prompt as the control. Implementer prompts are unchanged.",
         "Do not edit existing tests. node --test passes. No paid trials or new dependencies; unknown is never zero. State the hypothesis, the metric from the usage ledger or session profile, and what was not measured."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-01",
-        "claimed_at": "2026-12-28T23:40:53.382Z",
-        "heartbeat_at": "2026-12-28T23:40:53.382Z",
-        "base_sha": "ead1bff9b3e7862aa70a5391e0743e92e47bae5f"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-28T23:41:42.280Z",
+          "candidate": {
+            "branch": "factory/F-240-review-diff",
+            "base_sha": "ead1bff9b3e7862aa70a5391e0743e92e47bae5f",
+            "head_sha": "64084f55872c08e8385b9de5e7c53e1a21be0be4",
+            "changed_paths": [
+              "coordination/ROLE-R.md",
+              "coordination/poll.mjs",
+              "coordination/work.mjs"
+            ]
+          },
+          "summary": "Reviewing dispatches now append the base...head diff, capped at 24000 characters with truncation stated and marked as data; FACTORY_REVIEW_DIFF=0 adds nothing and strips the new ROLE-R line. Hypothesis: showing the diff up front reduces review turns and total tokens per review without missed defects. Metric: turns and input plus cached tokens per R review dispatch in the usage ledger/session profile, default versus 0.",
+          "worker_id": "I-laptop-01",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "claimed_at": "2026-12-28T23:40:53.382Z",
+            "heartbeat_at": "2026-12-28T23:40:53.382Z",
+            "base_sha": "ead1bff9b3e7862aa70a5391e0743e92e47bae5f"
+          },
+          "commands": [
+            {
+              "command": "node --test --test-reporter=dot",
+              "expected": "pass",
+              "observed": "all dots, no failures"
+            },
+            {
+              "command": "node coordination/poll.mjs --self-test",
+              "expected": "pass",
+              "observed": "27 checks passed"
+            },
+            {
+              "command": "node /tmp/f240-check.mjs (throwaway, not committed)",
+              "expected": "bound, truncation, control, non-reviewing and diff-failure cases hold",
+              "observed": "ok"
+            }
+          ],
+          "missing_evidence": [
+            "No usage, turn or quality comparison was measured; effect is unknown.",
+            "No live reviewer dispatch was run, so the poll.mjs wiring is not exercised end to end."
+          ],
+          "limitations": [
+            "No committed test: test files are outside allowed_paths.",
+            "The card is read from origin/main, so its new line applies only after merge."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 48898,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "84363443-580e-40cd-b0d2-69234a99bccd",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "submit F-240",
+            "evidence_source": "record.json",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -4184,6 +4251,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "I claims F-240 (claimed).",
             "evidence_source": "origin/main ead1bff9b3e7862aa70a5391e0743e92e47bae5f",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-28T23:41:42.280Z",
+          "reason": "I recorded submit for F-240.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "84363443-580e-40cd-b0d2-69234a99bccd",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "I recorded submit for F-240.",
+            "evidence_source": "origin/main f07027018d2f202970175d076d96bbaa27e788c0",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -9828,5 +9911,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T23:40:53.382Z"
+  "updated_at": "2026-12-28T23:41:42.280Z"
 }
