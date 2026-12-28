@@ -4838,261 +4838,10 @@
       "kind": "report",
       "priority": 6,
       "depends_on": [],
-      "allowed_paths": [
-        "docs/agent-evidence/F-207.md"
-      ],
-      "acceptance": [
-        "On the owner laptop use only --version and --help of installed claude, pi and agent (no inference, no auth changes). Compare with src/adapters.mjs commandFor and usageFrom: unsupported flags, exit/error and cancellation semantics, token and cost completeness. Record what could not be checked, and give one concrete follow-up task per real gap with sanitized fixture requirements."
-      ],
-      "status": "reviewed",
-      "claim": null,
-      "attempts": [
-        {
-          "attempt": 1,
-          "submitted_at": "2026-12-27T23:18:47.942Z",
-          "worker_id": "I-laptop-01",
-          "role": "I",
-          "claim": {
-            "role": "I",
-            "worker_id": "I-laptop-01",
-            "claimed_at": "2026-12-27T23:17:11.174Z",
-            "heartbeat_at": "2026-12-27T23:18:47.942Z",
-            "base_sha": "affee967e2068f405824d7d8c837909b0b839cbc"
-          },
-          "candidate": {
-            "branch": "claude/f-207-adapter-cli-check-laptop01",
-            "base_sha": "affee967e2068f405824d7d8c837909b0b839cbc",
-            "head_sha": "19f9a7f04189bd6ad667528a9b8cb39481eebdbe",
-            "changed_paths": [
-              "docs/agent-evidence/F-207.md"
-            ]
-          },
-          "summary": "Report comparing src/adapters.mjs with installed claude 2.1.358 and pi 1.8.0 (version/help only); Cursor agent CLI not installed. All pi flags listed; claude --max-turns not listed in help (unverified). Synthetic probes show a SIGTERM-ignoring descendant without pipes survives timeout, and a clean exit with a pipe-holding descendant is reported as Timeout. Pi usage can look complete when a message reports none, and zero cost with tokens is stored as usd 0. Follow-up tasks listed.",
-          "commands": [
-            {
-              "command": "claude --version; claude --help; pi --version; pi --help (pi via mise exec)",
-              "expected": "help and version text",
-              "observed": "exit 0; claude 2.1.358, pi 1.8.0; no agent or cursor-agent on PATH"
-            },
-            {
-              "command": "synthetic node probes of runProcess, usageFrom and mergeUsage (node 24.11.0; script kept outside the repository)",
-              "expected": "observe behaviour",
-              "observed": "as recorded in the report"
-            },
-            {
-              "command": "node --test (node 24.11.0, candidate content)",
-              "expected": "all pass",
-              "observed": "28 pass, 0 fail, 0 skipped"
-            },
-            {
-              "command": "git diff --check; git diff --name-only base head",
-              "expected": "clean, allowed path only",
-              "observed": "clean; docs/agent-evidence/F-207.md"
-            }
-          ],
-          "missing_evidence": [
-            "No real provider event streams, vendor exit codes or vendor signal behaviour (needs inference)",
-            "Cursor adapter not checked",
-            "Explicit cancel not probed; shares the timeout stop() path",
-            "Probe script not published",
-            "Factory factory-verify Docker check not run"
-          ],
-          "limitations": [
-            "Listed in help does not prove runtime behaviour",
-            "Follow-ups touch protected paths and need the human-reviewed external-oracle workflow",
-            "Follow-up tasks are proposed only; none added to the queue"
-          ],
-          "usage": {
-            "input_tokens": null,
-            "output_tokens": null,
-            "cache_read_tokens": null,
-            "cache_write_tokens": null,
-            "reported_cost": null,
-            "actual_charges": null,
-            "subscription_coverage": null,
-            "explanation": "Session counters and quota not exposed to the worker."
-          },
-          "elapsed_ms": 96768,
-          "retries": 0,
-          "interventions": 0,
-          "provenance": {
-            "role": "I",
-            "worker_id": "I-laptop-01",
-            "session_id": "a78cf603-2f0f-4b65-9d6c-4c7f9b7ce3c3",
-            "harness": "Claude Code (Claude Agent SDK)",
-            "harness_version": "2.1.358",
-            "model": "Sonnet 5.6",
-            "provider": "Anthropic",
-            "model_version": "claude-sonnet-5-6",
-            "routing": "native Claude Code on owner laptop",
-            "effort": null,
-            "contribution": "F-207 report",
-            "evidence_source": "candidate 19f9a7f04189bd6ad667528a9b8cb39481eebdbe",
-            "uncertainty": "Billing, token counters and effort setting not verified. harness_version is from claude --version on the host and may differ from the running session. elapsed_ms covers claim to submission only."
-          }
-        }
-      ],
-      "reviews": [
-        {
-          "reviewed_at": "2026-12-28T00:22:04.147Z",
-          "worker_id": "R-laptop-01",
-          "role": "R",
-          "claim": {
-            "role": "R",
-            "worker_id": "R-laptop-01",
-            "claimed_at": "2026-12-28T00:20:50.365Z",
-            "heartbeat_at": "2026-12-28T00:22:04.147Z",
-            "base_sha": "c6688fcaf488497ad91d7a910158c081c5fc2708"
-          },
-          "verdict": "approve",
-          "candidate": {
-            "branch": "claude/f-207-adapter-cli-check-laptop01",
-            "base_sha": "affee967e2068f405824d7d8c837909b0b839cbc",
-            "head_sha": "19f9a7f04189bd6ad667528a9b8cb39481eebdbe",
-            "changed_paths": [
-              "docs/agent-evidence/F-207.md"
-            ]
-          },
-          "summary": "Approve exact head 19f9a7f as a report. CLI versions, flag listings, process probes, usage probes and cited code behaviour reproduce independently. Unchecked items are recorded and follow-ups name synthetic fixtures. One minor omission, not blocking.",
-          "findings": [
-            {
-              "severity": "minor",
-              "path": "docs/agent-evidence/F-207.md",
-              "description": "After a clean exit 0, a descendant that holds no output pipes stays alive: runProcess never signals the group on success. The report lists descendant survival only for timeout; follow-up 1 covers timeout and cancel only.",
-              "requested_change": "Not blocking. When C queues follow-up 1, include the successful-exit case or state that survivors after success are intended."
-            },
-            {
-              "severity": "info",
-              "path": "docs/agent-evidence/F-207.md",
-              "description": "Follow-up 5 is correctly marked unverified. pi --help shows usage \"pi [options] [--] [@files...] [messages...]\", which supports checking it.",
-              "requested_change": "None."
-            }
-          ],
-          "commands": [
-            {
-              "command": "git diff --name-status affee967e 19f9a7f; git diff --check; git log affee967e..origin/main -- src web",
-              "expected": "allowed path only, clean, compared code unchanged on main",
-              "observed": "only docs/agent-evidence/F-207.md added; clean; no src or web changes on main"
-            },
-            {
-              "command": "claude --version; claude --help; mise exec -- pi --version; mise exec -- pi --help; which agent cursor-agent",
-              "expected": "match report",
-              "observed": "claude 2.1.358, pi 1.8.0, exit 0; all pi flags listed; claude --max-turns not listed; no agent or cursor-agent on PATH; Cursor.app present"
-            },
-            {
-              "command": "independent synthetic runProcess probes, node 24.11.0",
-              "expected": "match report",
-              "observed": "SIGTERM-ignoring pipe-less descendant survives timeout and also cancel (report had not probed cancel); pipe-holding descendant killed; clean exit with pipe-holding descendant reported as Timeout; pipe-less descendant survives clean exit 0; missing binary rejects ENOENT"
-            },
-            {
-              "command": "independent usageFrom/mergeUsage/commandFor probes",
-              "expected": "match report",
-              "observed": "claude result without usage gives {}; pi all-zero second message silently dropped; pi tokens with cost 0 stores usd 0; @ prompt passed verbatim after --"
-            },
-            {
-              "command": "read src/kernel.mjs exit check, src/benchmark.mjs allCost, web/app.js coverage",
-              "expected": "support report claims",
-              "observed": "supported"
-            },
-            {
-              "command": "mise exec -- node --test at head; node --test in factory-verify:node24.11.0-age1.2.1 with --network none --read-only, worktree read-only",
-              "expected": "all pass",
-              "observed": "both 28 pass, 0 fail, 0 skipped"
-            }
-          ],
-          "missing_evidence": [
-            "No real provider event streams, vendor exit codes or signal behaviour (needs inference)",
-            "Cursor CLI not checked: not installed",
-            "No vendor integration tests"
-          ],
-          "limitations": [
-            "Listed in help does not prove runtime behaviour",
-            "Reviewer is the same model family as the implementer, in a separate session and worker",
-            "Reviewer probe scripts not published"
-          ],
-          "usage": {
-            "input_tokens": null,
-            "output_tokens": null,
-            "cache_read_tokens": null,
-            "cache_write_tokens": null,
-            "reported_cost": null,
-            "actual_charges": null,
-            "subscription_coverage": null,
-            "explanation": "Session counters and quota not exposed to the worker."
-          },
-          "retries": 0,
-          "interventions": 0,
-          "elapsed_ms": 73782,
-          "provenance": {
-            "role": "R",
-            "worker_id": "R-laptop-01",
-            "session_id": "7421ed36-b252-45b4-afa4-0a1daaa7a55b",
-            "harness": "Claude Code",
-            "harness_version": "2.1.358",
-            "model": "Sonnet 5.6",
-            "provider": "Anthropic",
-            "model_version": "claude-sonnet-5-6",
-            "routing": "native Claude Code on owner laptop",
-            "effort": "medium",
-            "contribution": "F-207 independent review",
-            "evidence_source": "candidate 19f9a7f04189bd6ad667528a9b8cb39481eebdbe",
-            "uncertainty": "Token counters and billing coverage not exposed. effort is from the CLAUDE_EFFORT environment variable. elapsed_ms covers claim to submission."
-          }
-        }
-      ],
-      "history": [
-        {
-          "date": "2026-12-27T23:06:26.944Z",
-          "reason": "Owner directed implementing the docs/architecture.md roadmap.",
-          "agent_provenance": {
-            "role": "C",
-            "worker_id": "C-claude-owner-session",
-            "harness": "Claude Code cloud",
-            "model": "Claude Sonnet",
-            "provider": "Anthropic",
-            "routing": "owner-directed session",
-            "effort": null,
-            "contribution": "roadmap decomposition",
-            "evidence_source": "docs/architecture.md roadmap; owner direction to implement it; paired pilot record",
-            "uncertainty": "token usage not exposed"
-          }
-        },
-        {
-          "date": "2026-12-28T00:07:32.857Z",
-          "reason": "Changes only allowed paths from its base; C checked diff scope (and self-test where code).",
-          "agent_provenance": {
-            "role": "C",
-            "worker_id": "C-claude-owner-session",
-            "harness": "Claude Code cloud",
-            "model": "Claude Sonnet",
-            "provider": "Anthropic",
-            "routing": "owner-directed session",
-            "effort": null,
-            "contribution": "queue-only coordinator transitions",
-            "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
-            "uncertainty": "token usage not exposed"
-          }
-        },
-        {
-          "date": "2026-12-28T00:20:50.365Z",
-          "reason": "R claims F-207 attempt 1 review of head 19f9a7f04189bd6ad667528a9b8cb39481eebdbe.",
-          "agent_provenance": {
-            "role": "R",
-            "worker_id": "R-laptop-01",
-            "session_id": "7421ed36-b252-45b4-afa4-0a1daaa7a55b",
-            "harness": "Claude Code",
-            "harness_version": "2.1.358",
-            "model": "Sonnet 5.6",
-            "provider": "Anthropic",
-            "model_version": "claude-sonnet-5-6",
-            "routing": "native Claude Code on owner laptop",
-            "effort": "medium",
-            "contribution": "F-207 review claim only",
-            "evidence_source": "origin/main c6688fcaf488497ad91d7a910158c081c5fc2708",
-            "uncertainty": "Token counters and billing coverage not exposed."
-          }
-        }
-      ]
+      "status": "complete",
+      "archived": {
+        "sha256": "d758c6776cf0dbe2f944bcb4f45700d0484c8b19083306d73b9a55ae4d40932d"
+      }
     },
     {
       "id": "F-208",
@@ -9606,6 +9355,22 @@
     {
       "date": "2026-12-28T00:19:51.899Z",
       "decision": "F-206 promotion_ready: R approve of exact head dd74c22149d067b9acda3c176f89a5a8f6439ad1.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "queue-only coordinator transitions",
+        "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
+        "uncertainty": "token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-28T00:22:28.406Z",
+      "decision": "F-207 complete: R approve of exact head 19f9a7f04189bd6ad667528a9b8cb39481eebdbe.",
       "agent_provenance": {
         "role": "C",
         "worker_id": "C-claude-owner-session",
