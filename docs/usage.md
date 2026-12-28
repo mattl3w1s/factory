@@ -188,6 +188,22 @@ node docs/tools/dispatch-usage-queue.mjs --ledger /absolute/local/ledger.jsonl \
 
 Inspect bounded JSON locally before copying fields into a queue submission. Missing usage in the queue remains unknown, not zero.
 
+### Ledger summary per task and role (F-217)
+
+`docs/tools/usage-report.mjs` reads a ledger and prints JSON without changing it: for each task and role the sessions, turns, input, output, cache read and cache write tokens, and errors. One ledger line counts as one session, so repeated invocations that share a `session_id` count separately.
+
+```sh
+node docs/tools/usage-report.mjs --self-test
+node docs/tools/usage-report.mjs --ledger /absolute/local/ledger.jsonl
+node docs/tools/usage-report.mjs --ledger /absolute/local/ledger.jsonl --split 2026-12-27T18:00:00Z
+```
+
+- Each value is `{total, known_sum, missing}`. `total` is `null` (unknown) if any session in the group lacks the value; `known_sum` covers only the sessions that have it.
+- Lines without a valid task id are listed as `unattributed`; a missing or unrecognized role is `unknown`.
+- A session is an error if `is_error` is true or `exit_status` is nonzero. It is known not to be one only if both report success.
+- Lines that are not JSON records with `schema: 1` are counted in `malformed_lines` and skipped.
+- `--split` takes an ISO time with `Z` or an offset. `before` holds sessions that started earlier, `after` the rest (`ended_at` is used if `started_at` is missing), each with session counts, per-role totals and per-session means. Sessions with neither time are counted in `sessions_without_time`. The two sides may contain different tasks, so a difference does not show what caused it.
+
 ## Context-relevance fixture
 
 Promoted `docs/tools/context-relevance-fixture.mjs` is a research-only support utility. It makes no model calls and is not a promotion oracle.
