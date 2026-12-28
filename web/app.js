@@ -46,6 +46,57 @@ function reportedModels(){
   }
   return [...names].slice(0,8).join(', ')||(caughtUp?'Not reported':'Not reported yet');
 }
+// Same definitions as docs/tools/run-efficiency.mjs, from the loaded events only.
+const isObject=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
+const count=v=>known(v)&&v>=0?v:null;
+const toolName=v=>typeof v==='string'&&/^[A-Za-z0-9_.:-]{1,80}$/.test(v)?v:'unrecognized';
+function observed(adapter){
+  const calls=new Map(),usage=[];let anonymous=0,complete=false,turns=null,turnEnds=0,messages=0;
+  // Keyed by provider call ID so repeated or split events are not counted twice.
+  const call=(id,name)=>calls.set(typeof id==='string'&&id?id:Symbol(anonymous++),name);
+  for(const e of events){
+    const p=isObject(e.payload)?e.payload:{};
+    if(e.kind==='usage'){usage.push(p);continue;}
+    if(e.kind!=='provider.stdout')continue;
+    if(adapter==='claude'){
+      if(p.type==='assistant'&&Array.isArray(p.message?.content))for(const c of p.message.content)if(c?.type==='tool_use')call(c.id,toolName(c.name));
+      if(p.type==='result'){complete=true;turns=count(p.num_turns);}
+    }else if(adapter==='pi'){
+      if(p.type==='tool_execution_start')call(p.toolCallId,toolName(p.toolName));
+      if(p.type==='message_end'&&p.message?.role==='assistant')messages++;
+      if(p.type==='turn_end')turns=++turnEnds;
+      // A retry or follow-up can continue after agent_end.
+      if(p.type==='agent_start')complete=false;
+      if(p.type==='agent_settled')complete=true;
+    }else if(adapter==='cursor'){
+      if(p.type==='tool_call'&&isObject(p.tool_call)){const key=Object.keys(p.tool_call)[0];call(p.call_id,toolName(key==='function'?p.tool_call[key]?.name:key));}
+      if(p.type==='result')complete=true;
+    }
+  }
+  return {calls:[...calls.values()],complete,turns,messages,usage};
+}
+function efficiency(r){
+  const adapter=r.spec.adapter,seen=observed(adapter),running=active(r);
+  const gap=running?'run in progress':seen.complete?'':'event stream incomplete';
+  const missing=!caughtUp?'Checking events…':running?'Unknown · run in progress':'Unknown';
+  let turns=missing,tools=missing,share=missing;
+  if(caughtUp&&seen.turns!==null)turns=num(seen.turns)+(gap&&' · partial, '+gap);
+  // No calls in an unfinished stream is unknown, not zero.
+  if(caughtUp&&(seen.calls.length||seen.complete)){
+    const names=new Map();
+    for(const name of seen.calls)names.set(name,(names.get(name)||0)+1);
+    tools=([...names].sort(([a],[b])=>a<b?-1:1).map(([name,n])=>name+' × '+num(n)).join(', ')||'None observed')+(gap&&' · partial, '+gap);
+  }
+  const input=count(r.usage.input),read=count(r.usage.cacheRead),write=count(r.usage.cacheWrite);
+  const total=input===null||read===null||write===null?0:input+read+write;
+  if(caughtUp&&total>0&&(adapter==='claude'||adapter==='pi')){
+    // Pi usage is summed per message, so one unreported message makes it partial.
+    const gaps=adapter==='pi'&&(seen.usage.length<seen.messages||seen.usage.some(u=>['input','output','cacheRead','cacheWrite'].some(k=>count(u[k])===null)));
+    const why=gap||(gaps||count(r.usage.output)===null?'usage reports incomplete':'');
+    share=Math.round(read/total*10000)/100+'% of input + cache tokens'+(why&&' · partial, '+why);
+  }
+  return [['Turns',turns],['Tool calls',tools],['Cache-read share',share]];
+}
 function verification(r){
   const checks=Array.isArray(r.result?.checks)?r.result.checks:[];
   const detail=checks.length?' · '+checks.filter(c=>c.passed).length+' of '+checks.length+' checks passed ('+checks.map(c=>c.id+': '+(c.passed?'passed':'failed')).join(', ')+')':'';
@@ -86,7 +137,7 @@ function renderSummary(){
   text('run-title',r.status.toUpperCase()+' · '+r.spec.adapter);
   text('run-meta',r.id+' · '+r.spec.context+' context');
   $('cancel').disabled=!active(r);
-  const facts=[['Status',r.status],['Solver route',r.spec.adapter],['Requested model',r.spec.model||'Native default'],['Reported model',reportedModels()],['Verification',verification(r)],['Candidate',candidate(r)]];
+  const facts=[['Status',r.status],['Solver route',r.spec.adapter],['Requested model',r.spec.model||'Native default'],['Reported model',reportedModels()],['Verification',verification(r)],['Candidate',candidate(r)],...efficiency(r)];
   const usage=fields.map(f=>runCoverage(r,f));
   const raw=r.result?JSON.stringify(r.result,null,2):'';
   // Rebuild only on change so polling does not reset selection or the open result.
