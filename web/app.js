@@ -79,11 +79,11 @@ function reportedModels(){
 const isObject=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
 const count=v=>known(v)&&v>=0?v:null;
 const toolName=v=>typeof v==='string'&&/^[A-Za-z0-9_.:-]{1,80}$/.test(v)?v:'unrecognized';
-function observed(adapter){
+function observed(adapter,list=events){
   const calls=new Map(),usage=[];let anonymous=0,complete=false,turns=null,turnEnds=0,messages=0;
   // Keyed by provider call ID so repeated or split events are not counted twice.
   const call=(id,name)=>calls.set(typeof id==='string'&&id?id:Symbol(anonymous++),name);
-  for(const e of events){
+  for(const e of list){
     const p=isObject(e.payload)?e.payload:{};
     if(e.kind==='usage'){usage.push(p);continue;}
     if(e.kind!=='provider.stdout')continue;
@@ -237,6 +237,7 @@ function loadFailed(){
 }
 function renderRuns(){
   notifyFinished();
+  renderCompareChoices();
   text('metric-runs',runs.length);
   text('metric-verified',runs.filter(r=>r.status==='verified').length);
   text('metric-failed',runs.filter(r=>r.status==='failed').length);
@@ -441,6 +442,127 @@ async function showView(v){
   text('artifact',r.ok?body||'The patch is empty.':'Artifact not yet available. Select this tab again after the run finishes.');
 }
 async function select(id){selected=id;cursor=0;events=[];caughtUp=false;rawOpen=false;$('events').replaceChildren();renderRuns();renderSummary();await showView('events');await refreshEvents();}
+// Compare two runs. Values are a snapshot taken when Compare is pressed.
+let choicesShown='',comparison=0;
+function renderCompareChoices(){
+  const choices=runs.map(r=>[r.id,r.status.toUpperCase()+' · '+r.spec.adapter+' · '+new Date(r.created).toLocaleString()+' · '+r.spec.prompt.slice(0,60)]);
+  // Rebuild only on change so polling does not close an open list.
+  const signature=JSON.stringify(choices);
+  if(signature===choicesShown)return;
+  choicesShown=signature;
+  for(const id of ['compare-a','compare-b']){
+    const kept=$(id).value;
+    $(id).replaceChildren(...[['','Choose a run'],...choices].map(([value,label])=>{const o=element('option','',label);o.value=value;return o;}));
+    $(id).value=runs.some(r=>r.id===kept)?kept:'';
+  }
+}
+async function allEvents(id){
+  const list=[];let after=0;
+  for(;;){
+    const batch=await api('/api/runs/'+id+'/events?after='+after);
+    list.push(...batch);
+    if(batch.length<500)return list;
+    after=batch.at(-1).seq;
+  }
+}
+// A difference too small to show has no direction.
+const signed=(n,format)=>{const size=format(Math.abs(n));return (size===format(0)?'±':n>0?'+':'−')+size;};
+// A value is {shown, raw, partial}. raw is null when unknown; partial is the reason, or ''.
+const measured=(raw,format,partial='')=>raw===null?{shown:'Unknown',raw,partial:''}:{shown:format(raw)+(partial&&' · partial, '+partial),raw,partial};
+function numberDifference(a,b,format){
+  if(a.raw===null||b.raw===null)return 'Unknown';
+  return 'B − A: '+signed(b.raw-a.raw,format)+(a.partial||b.partial?' · partial, compares incomplete values':'');
+}
+function compareFacts(r,list){
+  const running=active(r),seen=observed(r.spec.adapter,list);
+  // The mock solver has no provider stream to complete.
+  const gap=running?'run in progress':seen.complete||r.spec.adapter==='mock'?'':'event stream incomplete';
+  const end=running?null:endEvent(list,r.status);
+  const ms=running?Date.now()-Date.parse(r.created):r.status!=='interrupted'&&end?Date.parse(end)-Date.parse(r.created):null;
+  const time=measured(known(ms)&&ms>=0?ms:null,duration,running?'still running':'');
+  const names=new Map();
+  for(const name of seen.calls)names.set(name,(names.get(name)||0)+1);
+  // No calls in an unfinished stream is unknown, not zero.
+  const toolsKnown=seen.calls.length>0||seen.complete;
+  const tools=measured(toolsKnown?seen.calls.length:null,num,running?'run in progress':seen.complete?'':'event stream incomplete');
+  tools.names=names;
+  if(names.size)tools.shown+=' ('+[...names].sort(([a],[b])=>a<b?-1:1).map(([name,n])=>name+' × '+num(n)).join(', ')+')';
+  const patch=list.find(e=>e.kind==='candidate.patch')?.payload;
+  const recorded=Array.isArray(r.result?.paths)?r.result.paths:Array.isArray(patch?.paths)?patch.paths:null;
+  const paths=recorded??(r.status==='no_change'?[]:null);
+  const files={paths,sha:r.result?.sha256??patch?.sha256??null,shown:paths===null?(running?'Unknown · not produced yet':'Unknown'):num(paths.length)+(paths.length?' · '+paths.join(', '):'')};
+  const final=Array.isArray(r.result?.checks)?r.result.checks.filter(isObject):null;
+  const results=new Map();
+  // Reruns repeat results. As in the kernel, the first attempt is the check's result.
+  for(const c of final??list.filter(e=>e.kind==='check.result'&&isObject(e.payload)).map(e=>e.payload))
+    if(!results.has(c.id))results.set(c.id,c.passed===true?'passed':c.category==='infrastructure'?'failed (infrastructure)':'failed');
+  const listed=[...results].map(([id,state])=>short(id)+': '+state).join(', ');
+  const checks={results,complete:final!==null,shown:final!==null?listed||'None configured':listed?listed+' · partial, no final check list':r.status==='no_change'?'Not run · no code changes':running?'Unknown · run in progress':'Unknown'};
+  const usage=fields.map(([key,,format])=>{
+    const reports=seen.usage.filter(u=>u.kind==='delta');
+    const having=reports.filter(u=>known(u[key])).length;
+    // Pi usage is summed per message, so one unreported message makes it partial.
+    const why=gap||(having<reports.length?having+' of '+reports.length+' usage reports':r.spec.adapter==='pi'&&seen.usage.length<seen.messages?'usage reports incomplete':'');
+    return measured(known(r.usage[key])?r.usage[key]:null,format,why);
+  });
+  return {status:r.status,solver:r.spec.adapter+' · '+(r.spec.model||'native default'),time,tools,files,checks,usage};
+}
+function toolDifference(a,b){
+  const total=numberDifference(a,b,num);
+  if(a.raw===null||b.raw===null)return total;
+  const changed=[...new Set([...a.names.keys(),...b.names.keys()])].sort().map(name=>[name,(b.names.get(name)||0)-(a.names.get(name)||0)]).filter(([,n])=>n);
+  return total+(changed.length?' · by tool: '+changed.map(([name,n])=>name+' '+signed(n,num)).join(', '):'');
+}
+function fileDifference(a,b){
+  if(a.paths===null||b.paths===null)return 'Unknown';
+  const onlyA=a.paths.filter(p=>!b.paths.includes(p)),onlyB=b.paths.filter(p=>!a.paths.includes(p));
+  const parts=[onlyA.length&&'Only in A: '+onlyA.join(', '),onlyB.length&&'Only in B: '+onlyB.join(', ')].filter(Boolean);
+  if(!parts.length)parts.push('Same file paths');
+  if(a.paths.length&&b.paths.length)parts.push(a.sha===null||b.sha===null?'whether the patches match is unknown':a.sha===b.sha?'identical patches':'patch contents differ');
+  return parts.join(' · ');
+}
+function checkDifference(a,b){
+  const ids=[...new Set([...a.results.keys(),...b.results.keys()])];
+  const changed=ids.filter(id=>a.results.get(id)!==b.results.get(id)).map(id=>short(id)+': A '+(a.results.get(id)??'not recorded')+', B '+(b.results.get(id)??'not recorded'));
+  if(!a.complete||!b.complete)return 'Unknown · a check list is missing or partial'+(changed.length?' · '+changed.join('; '):'');
+  return changed.join('; ')||(ids.length?'Same results':'No checks in either run');
+}
+const same=(a,b)=>a===b?'Same':'Different';
+function comparisonRows(a,b){
+  return [
+    ['Status',a.status,b.status,same(a.status,b.status)],
+    ['Solver and requested model',a.solver,b.solver,same(a.solver,b.solver)],
+    ['Duration',a.time.shown,b.time.shown,numberDifference(a.time,b.time,duration)],
+    ['Tool calls',a.tools.shown,b.tools.shown,toolDifference(a.tools,b.tools)],
+    ['Files changed',a.files.shown,b.files.shown,fileDifference(a.files,b.files)],
+    ...fields.map(([,label,format],i)=>[label,a.usage[i].shown,b.usage[i].shown,numberDifference(a.usage[i],b.usage[i],format)]),
+    ['Check results',a.checks.shown,b.checks.shown,checkDifference(a.checks,b.checks)]
+  ];
+}
+async function compare(){
+  const request=++comparison,ids=[$('compare-a').value,$('compare-b').value];
+  const out=$('comparison');
+  if(!ids[0]||!ids[1]||ids[0]===ids[1]){out.replaceChildren();text('compare-notice','Pick two different runs.');return;}
+  out.replaceChildren();text('compare-notice','Loading…');
+  try{
+    // Read the runs before their events, so a run that finishes meanwhile is still marked as in progress.
+    const latest=await api('/api/runs');
+    const picked=ids.map(id=>latest.find(r=>r.id===id));
+    if(picked.some(r=>!r))throw Error('A picked run is no longer listed.');
+    const lists=await Promise.all(ids.map(allEvents));
+    if(request!==comparison)return;
+    const [a,b]=picked.map((r,i)=>compareFacts(r,lists[i]));
+    out.replaceChildren(...comparisonRows(a,b).map(([label,...values])=>{
+      const item=element('div','cmp');item.append(element('h3','',label));
+      ['A','B','Difference'].forEach((name,i)=>{const cell=element('div');cell.append(element('small','',name),element('span','',values[i]));item.append(cell);});
+      return item;
+    }));
+    text('compare-notice','Compared at '+new Date().toLocaleTimeString()+'. Press Compare again to update.');
+  }catch(e){if(request===comparison)text('compare-notice','Could not compare: '+e.message);}
+}
+// A changed choice must not leave the other pair's results on screen.
+for(const id of ['compare-a','compare-b'])$(id).addEventListener('change',()=>{comparison++;$('comparison').replaceChildren();text('compare-notice','');});
+$('compare').addEventListener('click',compare);
 let queueShown='';
 function queueItem(title,state,lines){
   const item=document.createElement('div');item.className='task';
