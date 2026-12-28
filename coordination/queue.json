@@ -3807,14 +3807,8 @@
         "web/ only, existing API, textContent only, no dependencies, unknown is never zero, no sideways scroll at 390px. Check in a real browser with a fixture and run node --test.",
         "Rebase the earlier candidate (fbea2500) on current main and fix what blocked promotion. Blocked: Not promoted or pushed. fbea2500 applies cleanly and unchanged onto a2955e7 and node --test passes 39/39, but #12 (929553e, merged after review) added base:\"fail\" checks that conflict with it. web/app.js failure(): when a run fails with no candidate checks (e.g. solver error), it falls back to baseline.check.result and lists every check with passed!==true. A base:\"fail\" check that correctly failed on the base is then shown under 'Why this run failed' as a Test failure, with its expected output. Requested change: rebase on current main and exclude expected baseline failures. Also cover, from reading the kernel only (not reproduced): a base:\"fail\" check that wrongly passes or is flaky raises 'Fail-to-pass check did not fail consistently on the base for a test reason: <id>', which the baseline matching does not recognise; with check.reruns, check.result and check.output repeat per attempt. contract.frozen does not carry base:\"fail\", so web/ may need to rely on the run error and event order."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-28T03:58:30.884Z",
-        "heartbeat_at": "2026-12-28T03:58:30.884Z",
-        "base_sha": "8270e1c39ae92ad84b5d37abe12cd618eade5fe2"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -4024,6 +4018,85 @@
             "role": "R",
             "worker_id": "R-laptop-01",
             "session_id": "d3ba4e16-52e2-4412-b997-4906a4140b5b",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "review F-215",
+            "evidence_source": "record.json",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "reviewed_at": "2026-12-28T04:00:41.315Z",
+          "verdict": "approve",
+          "summary": "Approve. Changes only web/app.js and web/style.css, uses the existing API and textContent, adds no dependencies, and does not show missing values as zero. The earlier block is fixed: a correctly failing base:\"fail\" check is no longer listed. Passing and flaky base:\"fail\" rejections and a missing test list each show only the named check. The baseline error texts matched by web/ agree with src/kernel.mjs. Applies cleanly to origin/main 24a0dcb with 42/42 tests passing. No blocking defects found.",
+          "findings": [],
+          "candidate": {
+            "branch": "i-laptop-01/F-215-a2",
+            "base_sha": "ffa8932cb16ae0c27468686721f2c2b66d4ea036",
+            "head_sha": "ae8137dcde1c99f443db04b7902ee08a1fcc7f29",
+            "changed_paths": [
+              "web/app.js",
+              "web/style.css"
+            ]
+          },
+          "worker_id": "R-laptop-01",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "claimed_at": "2026-12-28T03:58:30.884Z",
+            "heartbeat_at": "2026-12-28T03:58:30.884Z",
+            "base_sha": "8270e1c39ae92ad84b5d37abe12cd618eade5fe2"
+          },
+          "commands": [
+            {
+              "command": "node --test (candidate ae8137d)",
+              "expected": "all pass",
+              "observed": "41 tests, 41 pass, 0 fail"
+            },
+            {
+              "command": "git cherry-pick ffa8932..ae8137d on origin/main 24a0dcb; node --test",
+              "expected": "clean apply, only web/ files, all pass",
+              "observed": "clean; web/app.js and web/style.css; 42 tests, 42 pass, 0 fail"
+            },
+            {
+              "command": "Own one-off fixture: real Kernel, verifyChecks and dashboard with a fake docker, headless Chrome at 390px; cases: failed candidate with missing tests and reruns, solver error after a correct base:fail, base:fail passing on base, flaky base:fail, no test list, infrastructure exit 125",
+              "expected": "only checks at fault shown with category, image ID, missing tests and output; no sideways scroll, injected markup, exceptions or rebuild on poll",
+              "observed": "as expected in all six; scrollWidth 390, no img elements, no script execution, no exceptions, section node unchanged across polls; solver error listed no check"
+            },
+            {
+              "command": "Same fixture against origin/main without the candidate",
+              "expected": "no failure section",
+              "observed": "none in any of the six cases"
+            }
+          ],
+          "missing_evidence": [
+            "No real Docker container was run; docker was a fake executable",
+            "Desktop width and other browsers were not checked",
+            "No screenshot was inspected; page text and scroll width were read",
+            "No automated test covers this UI: tests are outside allowed_paths"
+          ],
+          "limitations": [
+            "web/ matches two kernel error messages by text",
+            "With reruns, output lines are not separated by attempt"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 130431,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "8de15c6e-27c8-4bde-b7bb-1555c21ea9e4",
             "harness": "Claude Code",
             "model": null,
             "effort": "medium",
@@ -4256,6 +4329,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "R claims F-215 (reviewing).",
             "evidence_source": "origin/main 8270e1c39ae92ad84b5d37abe12cd618eade5fe2",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-28T04:00:41.315Z",
+          "reason": "R recorded review for F-215.",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "8de15c6e-27c8-4bde-b7bb-1555c21ea9e4",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "R recorded review for F-215.",
+            "evidence_source": "origin/main 24a0dcb0753b6bbdf758a8f4901ddee74ab0390f",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -8999,5 +9088,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T03:58:30.884Z"
+  "updated_at": "2026-12-28T04:00:41.315Z"
 }
