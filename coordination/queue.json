@@ -4452,15 +4452,88 @@
         "coordination/poll.mjs runs the cleanup for the just-merged task after a promotion; a cleanup failure is logged and never fails the promotion. README.md documents the tool and the one-off sweep.",
         "--self-test uses a local bare repository and covers each delete and keep case. Do not edit existing tests. node --test passes. No model calls or new dependencies. Say what was not run."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-01",
-        "claimed_at": "2026-12-28T22:03:58.991Z",
-        "heartbeat_at": "2026-12-28T22:03:58.991Z",
-        "base_sha": "e9eccdccd56e58e1c975f205a59826bd13ab3f00"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-28T22:06:02.619Z",
+          "candidate": {
+            "branch": "candidate/F-236",
+            "base_sha": "e9eccdccd56e58e1c975f205a59826bd13ab3f00",
+            "head_sha": "28bb8d7a8de4f8371f21549bcb328b11ca8a506a",
+            "changed_paths": [
+              "coordination/README.md",
+              "coordination/poll.mjs",
+              "docs/tools/branch-cleanup.mjs"
+            ]
+          },
+          "summary": "Added docs/tools/branch-cleanup.mjs (list by default, leased deletes, clean-worktree removal), run it from poll.mjs after both promotion paths with failures only logged, and documented the sweep. A list-only run on the hydrated queue would delete 156 branches and remove 17 worktrees; nothing was applied.",
+          "worker_id": "I-laptop-01",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "claimed_at": "2026-12-28T22:03:58.991Z",
+            "heartbeat_at": "2026-12-28T22:03:58.991Z",
+            "base_sha": "e9eccdccd56e58e1c975f205a59826bd13ab3f00"
+          },
+          "commands": [
+            {
+              "command": "node docs/tools/branch-cleanup.mjs --self-test",
+              "expected": "pass",
+              "observed": "branch cleanup self-test passed"
+            },
+            {
+              "command": "node coordination/poll.mjs --self-test",
+              "expected": "pass",
+              "observed": "27 checks passed (run before a final self-test-only edit to the cleanup tool)"
+            },
+            {
+              "command": "node --test --test-reporter=dot",
+              "expected": "exit 0",
+              "observed": "exit 0"
+            },
+            {
+              "command": "queue-archive.mjs hydrate, then branch-cleanup.mjs without --apply",
+              "expected": "list only, counts by reason",
+              "observed": "156 deletable, 17 worktrees; kept unknown 20, unmerged 21, report-evidence 80, blocked 2, main 1"
+            }
+          ],
+          "missing_evidence": [
+            "--apply was not run against the real remote",
+            "The poll.mjs post-promotion hook was not exercised end to end"
+          ],
+          "limitations": [
+            "The self-test covers a rejected delete but not a branch moving between listing and push; that relies on --force-with-lease",
+            "Self-test does not cover the current, missing or unreadable worktree reasons",
+            "Local branches are not deleted"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 123628,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "04860af3-0ff1-4e52-a2ee-98e3a2975219",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "submit F-236",
+            "evidence_source": "record.json",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -4492,6 +4565,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "I claims F-236 (claimed).",
             "evidence_source": "origin/main e9eccdccd56e58e1c975f205a59826bd13ab3f00",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-28T22:06:02.619Z",
+          "reason": "I recorded submit for F-236.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "04860af3-0ff1-4e52-a2ee-98e3a2975219",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "I recorded submit for F-236.",
+            "evidence_source": "origin/main bc0fb5492a03225a649f03e02b78a1ea12e20e51",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -10017,5 +10106,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T22:03:58.991Z"
+  "updated_at": "2026-12-28T22:06:02.619Z"
 }
