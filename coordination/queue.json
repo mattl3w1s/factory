@@ -4330,6 +4330,48 @@
           }
         }
       ]
+    },
+    {
+      "id": "F-236",
+      "title": "Delete candidate branches and worktrees once merged",
+      "kind": "code",
+      "priority": 6,
+      "depends_on": [
+        "F-235"
+      ],
+      "allowed_paths": [
+        "docs/tools/branch-cleanup.mjs",
+        "coordination/poll.mjs",
+        "coordination/README.md"
+      ],
+      "acceptance": [
+        "docs/tools/branch-cleanup.mjs takes a hydrated queue file, lists by default and deletes only with --apply. It deletes a remote candidate branch only when its task is a promoted or complete code task, promotion.integrated_sha is on origin/main, and the branch head equals promotion.reviewed_head. Deletion uses --force-with-lease pinned to that SHA. Unmerged, blocked, report-evidence, unknown and moved branches are kept and counted with a reason. main is never deleted.",
+        "It removes a local worktree only if it is at that reviewed head and has no changed, untracked or ignored files.",
+        "coordination/poll.mjs runs the cleanup for the just-merged task after a promotion; a cleanup failure is logged and never fails the promotion. README.md documents the tool and the one-off sweep.",
+        "--self-test uses a local bare repository and covers each delete and keep case. Do not edit existing tests. node --test passes. No model calls or new dependencies. Say what was not run."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-28T22:01:19.424Z",
+          "reason": "Owner asked for branch cleanup on merge (2026-12-28).",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-laptop-owner-session",
+            "harness": "Claude Code",
+            "model": "claude-sonnet-5-6",
+            "provider": "Anthropic",
+            "routing": "owner-directed session",
+            "effort": null,
+            "contribution": "queue F-236",
+            "evidence_source": "owner request",
+            "uncertainty": "token usage not exposed"
+          }
+        }
+      ]
     }
   ],
   "decisions": [
@@ -9835,5 +9877,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T22:00:33.258Z"
+  "updated_at": "2026-12-28T22:01:19.424Z"
 }
