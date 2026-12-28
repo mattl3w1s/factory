@@ -1,3 +1,4 @@
+import { totalTokens } from '../src/benchmark.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync,rmSync,readFileSync,existsSync } from 'node:fs';
@@ -129,4 +130,11 @@ test('Claude keeps the user extensions unless opted out',t=>{
   process.env.FACTORY_CLAUDE_NO_EXTENSIONS='1';
   const args=commandFor({adapter:'claude',prompt:'--x'}).args;
   assert.ok(flags.every(f=>args.indexOf(f)>=0&&args.indexOf(f)<args.indexOf('--')));
+});
+
+test('benchmark token totals stay unknown when any count is missing',()=>{
+  const usage={input:1,output:2,cacheRead:3,cacheWrite:4};
+  assert.equal(totalTokens([{usage},{usage}]),20);
+  assert.equal(totalTokens([{usage},{usage:{...usage,cacheRead:undefined}}]),null);
+  assert.equal(totalTokens([{usage:{}}]),null);
 });
