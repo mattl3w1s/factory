@@ -4152,6 +4152,43 @@
       "archived": {
         "sha256": "38a9ecc314079d504c7f6fdb1b2416ce6d64c57af3b153d0f0fa09633a7f3a9f"
       }
+    },
+    {
+      "id": "F-242",
+      "title": "Split the git command category in session profiles",
+      "kind": "code",
+      "priority": 10,
+      "depends_on": [],
+      "allowed_paths": [
+        "docs/tools/session-profile.mjs",
+        "docs/usage.md"
+      ],
+      "acceptance": [
+        "session-profile.mjs splits the git category into fixed subcommand categories (at least show, log, status, commit_push and other), and says how a compound command with several parts is classified. No command text, paths or contents are printed. --self-test covers each.",
+        "Do not edit existing tests. node --test passes. No paid trials or new dependencies; unknown is never zero. Say what was not measured."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-28T23:58:43.586Z",
+          "reason": "F-239 profile of 30 sessions: git commands are 247k of about 744k Bash result characters, too coarse to act on.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-laptop-owner-session",
+            "harness": "Claude Code",
+            "model": "claude-sonnet-5-6",
+            "provider": "Anthropic",
+            "routing": "owner-directed session",
+            "effort": null,
+            "contribution": "queue F-242",
+            "evidence_source": "session profile of 30 worker sessions",
+            "uncertainty": "coordinator token usage not exposed"
+          }
+        }
+      ]
     }
   ],
   "decisions": [
@@ -9753,5 +9790,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T23:58:05.110Z"
+  "updated_at": "2026-12-28T23:58:43.586Z"
 }
