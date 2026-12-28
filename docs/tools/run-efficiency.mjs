@@ -11,7 +11,7 @@ import { parseArgs } from 'node:util';
 const NOT_OBSERVABLE = [
   'Files read through shell commands, search tools or other non-read tools are not counted.',
   'Only events the provider emitted and Factory stored are counted; unreported internal activity is unknown.',
-  'When event_stream_complete is false, tool and file counts are lower bounds.',
+  'When event_stream_complete is false, turn, tool and file counts are lower bounds.',
   'Claude token counts come from the final result event; whether they include subagent calls is not verified.',
   'Cursor turns are not reported. Cursor cache-read share is null because its input token meaning is not verified.',
 ];
@@ -113,6 +113,7 @@ function summarize(row, rows, dataDir) {
     event_stream_complete: known ? seen.complete : null,
     unparsed_stdout_events: known ? seen.unparsed : null,
     turns: seen.turns,
+    turns_is_lower_bound: seen.turns === null ? null : !seen.complete,
     tool_calls: toolCalls,
     distinct_files_read_by_read_tool: filesRead,
     tokens,
@@ -184,6 +185,7 @@ async function selfTest() {
       { type: 'result', result: secret },
     ]);
     const mock = add('mock', []);
+    const piCut = add('pi', [{ type: 'agent_start' }, { type: 'turn_end' }], 'failed');
     store.close();
 
     const before = readFileSync(join(dir, 'factory.sqlite'));
@@ -192,9 +194,10 @@ async function selfTest() {
     assert.ok(!JSON.stringify(out).includes(secret), 'no untrusted content printed');
     const by = id => out.runs.find(r => r.id === id);
     const noTokens = { input: null, output: null, cache_read: null, cache_write: null };
-    assert.equal(out.runs.length, 6);
+    assert.equal(out.runs.length, 7);
 
     assert.equal(by(full).turns, 5);
+    assert.equal(by(full).turns_is_lower_bound, false);
     assert.deepEqual(by(full).tool_calls, { Bash: 1, Read: 3 });
     assert.equal(by(full).distinct_files_read_by_read_tool, 1);
     assert.deepEqual(by(full).tokens, { input: 10, output: 20, cache_read: 80, cache_write: 10 });
@@ -204,6 +207,7 @@ async function selfTest() {
     // Missing result event: observed calls remain, everything else is unknown.
     assert.equal(by(cut).event_stream_complete, false);
     assert.equal(by(cut).turns, null);
+    assert.equal(by(cut).turns_is_lower_bound, null);
     assert.deepEqual(by(cut).tool_calls, { Grep: 1 });
     assert.equal(by(cut).distinct_files_read_by_read_tool, null);
     assert.equal(by(cut).unparsed_stdout_events, 1);
@@ -214,6 +218,9 @@ async function selfTest() {
     assert.equal(by(empty).distinct_files_read_by_read_tool, null);
 
     assert.equal(by(pi).turns, 2);
+    assert.equal(by(pi).turns_is_lower_bound, false);
+    assert.equal(by(piCut).turns, 1);
+    assert.equal(by(piCut).turns_is_lower_bound, true);
     assert.deepEqual(by(pi).tool_calls, { read: 1, unrecognized: 1 });
     assert.equal(by(pi).distinct_files_read_by_read_tool, 1);
     assert.equal(by(pi).tokens_complete, false);

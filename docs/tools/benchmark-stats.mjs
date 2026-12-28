@@ -3,8 +3,11 @@
 // Launches no solver and calls no provider.
 //   node docs/tools/benchmark-stats.mjs --control ID --treatment ID [--min-pairs N] [--seed N] REPORT.json [REPORT.json ...]
 //   node docs/tools/benchmark-stats.mjs --self-test   (uses temporary files)
+// A failed or cancelled trial counts as missing usage even if it carries counts: a report does not
+// name the adapter or say why a trial failed, and an interrupted Pi trial can hold partial counts.
+// This also excludes trials that only failed verification.
 // Invalid input prints {"ok":false,"error":CODE} and exits 1. Errors never echo input text or paths.
-import { readFileSync, statSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs';
+import { readFileSync, realpathSync, statSync, symlinkSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
@@ -16,6 +19,7 @@ const COMPONENTS = ['input', 'output', 'cacheRead', 'cacheWrite'];
 const MIN_PAIRS = 5;
 const MAX_PAIRS = 2000;
 const RESAMPLES = 10000;
+const INTERRUPTIBLE = ['failed', 'cancelled'];
 const CONFIDENCE = 0.95;
 
 class Invalid extends Error {}
@@ -36,6 +40,9 @@ function tokens(usage) {
   const sum = values.includes(null) ? null : values.reduce((s, v) => s + v, 0);
   return { ...counts, total: sum !== null && sum > 0 && Number.isSafeInteger(sum) ? sum : null };
 }
+
+// Counts from a trial that may have been interrupted are not known to cover the whole trial.
+const trialTokens = trial => tokens(INTERRUPTIBLE.includes(trial.status) ? undefined : trial.usage);
 
 // Small seeded generator (mulberry32), so the same input and seed give the same interval.
 function random(seed) {
@@ -100,7 +107,7 @@ export function analyze(reports, { control, treatment, minPairs = MIN_PAIRS, see
 
   const rate = variant => {
     const group = groups.get(variant), verified = group.filter(t => t.status === 'verified').length;
-    return { variant, trials: group.length, verified, verifiedRate: verified / group.length, usageMissing: group.filter(t => tokens(t.usage).total === null).length };
+    return { variant, trials: group.length, verified, verifiedRate: verified / group.length, usageMissing: group.filter(t => trialTokens(t).total === null).length };
   };
   const variants = { control: rate(control), treatment: rate(treatment) };
 
@@ -111,7 +118,7 @@ export function analyze(reports, { control, treatment, minPairs = MIN_PAIRS, see
   let unpairedTrials = 0;
   for (const { task, repeat, report, trials } of sorted) {
     if (!trials.control || !trials.treatment) { unpairedTrials++; continue; }
-    const a = tokens(trials.control.usage), b = tokens(trials.treatment.usage);
+    const a = trialTokens(trials.control), b = trialTokens(trials.treatment);
     rows.push({
       task, repeat, report,
       controlStatus: trials.control.status,
@@ -201,9 +208,21 @@ async function selfTest() {
   const failed = analyze([edit(t => { t[1].status = 'failed'; })], options);
   assert.equal(failed.variants.control.verifiedRate, 1);
   assert.equal(failed.variants.treatment.verifiedRate, 5 / 6);
-  assert.equal(failed.completePairs, 6);
+  assert.equal(failed.completePairs, 5);
   assert.equal(failed.pairs[0].treatmentStatus, 'failed');
   assert.deepEqual(failed.caveats, ['treatment_verified_rate_lower']);
+  for (const status of ['failed', 'cancelled']) for (const index of [0, 1]) {
+    const cut = analyze([edit(t => { t[index].status = status; })], options);
+    assert.equal(cut.conclusion, 'no conclusion');
+    assert.deepEqual(cut.reasons, ['usage_missing']);
+    assert.equal(cut.pairs[0].complete, false);
+    assert.equal(cut.pairs[0].tokenDifference.total, null);
+    assert.equal(cut.pairs[0].tokenDifference.output, null);
+    assert.equal(cut.meanTokenDifference.total, null);
+    assert.equal(cut.interval, null);
+  }
+  // A solver that finished without a patch or without checks still has whole counts.
+  for (const status of ['no_change', 'unverified']) assert.equal(analyze([edit(t => { t[1].status = status; })], options).completePairs, 6);
 
   for (const broken of [{}, { ...usage(900), cacheRead: undefined }, { ...usage(900), output: null }, { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 }, { ...usage(900), input: -1 }]) {
     const missing = analyze([edit(t => { t[1].usage = broken; })], options);
@@ -258,6 +277,11 @@ async function selfTest() {
     const ok = cli('--seed', '1', good1);
     assert.equal(ok.status, 0);
     assert.deepEqual(JSON.parse(ok.stdout), good);
+    const link = join(dir, 'linked-stats.mjs');
+    symlinkSync(fileURLToPath(import.meta.url), link);
+    const linked = spawnSync(process.execPath, [link, '--control', 'plain', '--treatment', 'graph', good1], { encoding: 'utf8' });
+    assert.equal(linked.status, 0);
+    assert.deepEqual(JSON.parse(linked.stdout), good);
     for (const [args, code] of [[[bad], 'report_not_json'], [[join(dir, 'none.json')], 'report_unreadable'], [['--min-pairs', 'x', good1], 'min_pairs'], [['--unknown', good1], 'arguments']]) {
       const out = cli(...args);
       assert.equal(out.status, 1);
@@ -267,7 +291,7 @@ async function selfTest() {
   console.log('self-test passed');
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))) {
   if (process.argv[2] === '--self-test') await selfTest();
   else {
     try { console.log(JSON.stringify(run(process.argv.slice(2)), null, 2)); }

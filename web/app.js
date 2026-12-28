@@ -169,11 +169,14 @@ function appendEvent(e){
 }
 async function refreshEvents(){
   const id=selected;if(!id)return;
+  const unfinished=()=>runs.some(r=>r.id===id&&active(r));
+  const wasUnfinished=unfinished();
   const batch=await api('/api/runs/'+id+'/events?after='+cursor);
   if(id!==selected)return;
   for(const e of batch){if(e.seq<=cursor)continue;cursor=e.seq;events.push(e);if(view==='events')appendEvent(e);}
   // The events endpoint returns at most 500 rows per request.
-  caughtUp=batch.length<500;
+  // If the run finished while this request was in flight, its last events may be missing.
+  caughtUp=batch.length<500&&(!wasUnfinished||unfinished());
   renderSummary();
   if(view==='prompt')renderPrompt();
   if(view==='context')renderContext();
@@ -234,7 +237,8 @@ async function refresh(){
   try{
     runs=await api('/api/runs');renderRuns();
     if(!selected&&runs.length)await select(runs[0].id);
-    else {renderSummary();await refreshEvents();}
+    // Render only after the events: a new final status with older events looks like an incomplete stream.
+    else await refreshEvents();
   }catch(e){text('notice',e.message);if(!runs.length)loadFailed();}finally{loading=false;}
 }
 $('task').addEventListener('submit',async e=>{

@@ -56,11 +56,13 @@ Each run shows status, adapter, context, turns, tool calls by tool name, distinc
 
 - `null` means not reported or not observable, never zero.
 - `distinct_files_read_by_read_tool` counts only the provider's read tool, excluding calls reported as errors. Files read through shell commands or search tools are not observable.
-- `event_stream_complete: false` means no terminal provider event was stored (for example after a timeout), so tool and file counts are lower bounds.
+- `event_stream_complete: false` means no terminal provider event was stored (for example after a timeout), so turn, tool and file counts are lower bounds. `turns_is_lower_bound` is `true` for a turn count from such a stream and `null` when turns are unknown.
 - `tokens_complete: false` means the token counts may be partial. Pi counts are summed per message.
 - Turns are Claude's reported `num_turns` or the number of Pi `turn_end` events. These are not necessarily comparable. Cursor turns and cache-read share are `null`.
 
 Pi and Cursor parsing has been tested with synthetic events only.
+
+The [benchmark statistics helper](tools/benchmark-stats.mjs) treats every `failed` or `cancelled` trial as missing usage, whatever counts it carries, so such a pair leads to `no conclusion`. Reports do not name the adapter or the failure cause, and an interrupted Pi trial can hold partial counts. This also excludes trials that only failed verification.
 
 ## Context profiles
 
