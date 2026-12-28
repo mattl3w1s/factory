@@ -3771,14 +3771,8 @@
         "Implement the proposed increment in docs/agent-evidence/F-210.md on branch claude/f-210-context-index-choice-laptop01 (read it with git show) exactly, including its acceptance checks. No new dependencies and no paired trial.",
         "No protected path changes, no live solver trials, no new dependencies, missing telemetry is null and never zero. Run node --test."
       ],
-      "status": "promoting",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-28T01:37:26.376Z",
-        "heartbeat_at": "2026-12-28T01:37:26.376Z",
-        "base_sha": "e84610074982fed1e3f711dd1ffafffcf2100029"
-      },
+      "status": "promoted",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -4102,8 +4096,123 @@
             "evidence_source": "origin/main e84610074982fed1e3f711dd1ffafffcf2100029",
             "uncertainty": "Token counters and billing coverage not verified. effort is from the session environment."
           }
+        },
+        {
+          "date": "2026-12-28T01:38:13.700Z",
+          "reason": "R promoted F-212 to main as a6b48c5e9ecaed23f872dfddb2a65ef98df74054.",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "e42e4c51-219c-411b-944a-c7c6a10bc322",
+            "harness": "Claude Code (Claude Agent SDK)",
+            "harness_version": "2.1.358",
+            "model": "Sonnet 5.6",
+            "provider": "Anthropic",
+            "model_version": "claude-sonnet-5-6",
+            "routing": "native Claude Code on owner laptop",
+            "effort": "medium",
+            "contribution": "F-212 promotion of the reviewed candidate, unchanged",
+            "evidence_source": "candidate 20628071e181da656f8a1765416497fe41ee885b; integration a6b48c5e9ecaed23f872dfddb2a65ef98df74054",
+            "uncertainty": "Token counters and billing coverage not exposed. harness_version is from claude --version and effort from the session environment. elapsed_ms covers claim to this record. Review and promotion used the same worker ID in separate sessions."
+          }
         }
-      ]
+      ],
+      "promotion": {
+        "promoted_at": "2026-12-28T01:38:13.700Z",
+        "worker_id": "R-laptop-01",
+        "role": "R",
+        "claim": {
+          "role": "R",
+          "worker_id": "R-laptop-01",
+          "claimed_at": "2026-12-28T01:37:26.376Z",
+          "heartbeat_at": "2026-12-28T01:38:13.700Z",
+          "base_sha": "e84610074982fed1e3f711dd1ffafffcf2100029"
+        },
+        "reviewed_head": "20628071e181da656f8a1765416497fe41ee885b",
+        "reviewed_base": "2a5905b2a3802197a53fe77092185350fdf16e3e",
+        "integration_base": "78720cadf6b0dcd7b9611c4ef343032e7fa69619",
+        "integrated_sha": "a6b48c5e9ecaed23f872dfddb2a65ef98df74054",
+        "review_attempt": 1,
+        "paths": [
+          "docs/context.md",
+          "docs/tools/symbol-recall.mjs",
+          "src/context.mjs"
+        ],
+        "commands": [
+          {
+            "command": "git cherry-pick 2062807 on a detached integration worktree at 78720cadf6b0dcd7b9611c4ef343032e7fa69619; compare blobs with head; git diff --check",
+            "expected": "applies, matches reviewed head, clean",
+            "observed": "three allowed paths, all blobs identical to head, clean"
+          },
+          {
+            "command": "node --test --test-reporter=tap (node 24.11.0) on integration; candidate changes no tests",
+            "expected": "all pass",
+            "observed": "34 pass, 0 fail, 0 skipped"
+          },
+          {
+            "command": "symbol-recall.mjs --self-test, no arguments, unknown argument on integration",
+            "expected": "pass, counts with Ctags unavailable, usage error",
+            "observed": "passed; regex function 2/2, class 2/2, method 0/3, collision 1/2; universal-ctags available:false, kinds null; exit 1 with usage"
+          },
+          {
+            "command": "R-written invokeContext event probe with Ctags absent, on base 78720ca and integration",
+            "expected": "backend absent on base; copied or null on integration",
+            "observed": "base: field absent in all five events; integration: declaration-regex for symbols and symbol, null for read and a failed call"
+          },
+          {
+            "command": "head symbol-recall.mjs --self-test copied onto the base worktree",
+            "expected": "fail",
+            "observed": "AssertionError, exit 1 (backend undefined, expected universal-ctags)"
+          },
+          {
+            "command": "docker run --network none --read-only --tmpfs /tmp:exec --user 65534:65534 factory-verify:node24.11.0-age1.2.1 on a git archive of the integration tree: node --test; self-test",
+            "expected": "all pass",
+            "observed": "34 pass, 0 fail, 0 skipped; self-test passed"
+          },
+          {
+            "command": "git push origin HEAD:main (non-force)",
+            "expected": "fast-forward",
+            "observed": "78720ca..a6b48c5"
+          }
+        ],
+        "missing_evidence": [
+          "Real Universal Ctags not rerun at promotion; see the review record for the replayed Ctags 6.1.0 output",
+          "No model run, no real agent context events",
+          "No vendor integration tests"
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "actual_charges": null,
+          "subscription_coverage": null,
+          "explanation": "Session counters and quota not exposed to the worker."
+        },
+        "elapsed_ms": 47324,
+        "retries": 0,
+        "interventions": 0,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-01",
+          "session_id": "e42e4c51-219c-411b-944a-c7c6a10bc322",
+          "harness": "Claude Code (Claude Agent SDK)",
+          "harness_version": "2.1.358",
+          "model": "Sonnet 5.6",
+          "provider": "Anthropic",
+          "model_version": "claude-sonnet-5-6",
+          "routing": "native Claude Code on owner laptop",
+          "effort": "medium",
+          "contribution": "F-212 promotion of the reviewed candidate, unchanged",
+          "evidence_source": "candidate 20628071e181da656f8a1765416497fe41ee885b; integration a6b48c5e9ecaed23f872dfddb2a65ef98df74054",
+          "uncertainty": "Token counters and billing coverage not exposed. harness_version is from claude --version and effort from the session environment. elapsed_ms covers claim to this record. Review and promotion used the same worker ID in separate sessions."
+        },
+        "limitations": [
+          "Not complete; C must verify integration.",
+          "Review follow-ups stay open: the collision row does not separate the backends, and the self-test needs an executable temp directory."
+        ]
+      }
     }
   ],
   "decisions": [
@@ -8425,5 +8534,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T01:37:26.376Z"
+  "updated_at": "2026-12-28T01:38:13.700Z"
 }
