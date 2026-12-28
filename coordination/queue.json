@@ -4132,15 +4132,74 @@
         "session-profile.mjs also reports calls and result characters by a fixed, sanitized command category for Bash (for example task brief, diff, file read, search, test run, git, other). No command text, paths or file contents are ever printed. --self-test covers each category and that unknown commands stay \"other\".",
         "Do not edit existing tests. node --test passes. No paid trials or new dependencies; unknown is never zero. State the hypothesis, the metric from the usage ledger or session profile, and what was not measured."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-01",
-        "claimed_at": "2026-12-28T23:35:31.131Z",
-        "heartbeat_at": "2026-12-28T23:35:31.131Z",
-        "base_sha": "84a03e2c06104d94cfb84fceb94c1d7311e904dc"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-28T23:36:32.739Z",
+          "candidate": {
+            "branch": "factory/F-239-bash-categories",
+            "base_sha": "84a03e2c06104d94cfb84fceb94c1d7311e904dc",
+            "head_sha": "52fc0c348e6417dfae4db3df60c1589c18076892",
+            "changed_paths": [
+              "docs/tools/session-profile.mjs",
+              "docs/usage.md"
+            ]
+          },
+          "summary": "session-profile.mjs now reports Bash calls and result characters per chain in fixed bash_categories, without printing command text; --self-test covers every category and unknown commands. docs/usage.md states the hypothesis, metric and what was not measured.",
+          "worker_id": "I-laptop-01",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "claimed_at": "2026-12-28T23:35:31.131Z",
+            "heartbeat_at": "2026-12-28T23:35:31.131Z",
+            "base_sha": "84a03e2c06104d94cfb84fceb94c1d7311e904dc"
+          },
+          "commands": [
+            {
+              "command": "node docs/tools/session-profile.mjs --self-test",
+              "expected": "pass",
+              "observed": "self-test passed"
+            },
+            {
+              "command": "node --test --test-reporter=dot",
+              "expected": "all pass",
+              "observed": "dot output showed no failures"
+            }
+          ],
+          "missing_evidence": [
+            "No real worker session was profiled, so the hypothesis about which categories dominate is untested."
+          ],
+          "limitations": [
+            "Classification is lexical: a compound call counts once under its first non-setup command, and scripts, aliases and wrappers such as bash -c or timeout fall under other."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 61608,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "01b58df4-6674-4a25-8992-928fcad576f8",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "submit F-239",
+            "evidence_source": "record.json",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -4172,6 +4231,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "I claims F-239 (claimed).",
             "evidence_source": "origin/main 84a03e2c06104d94cfb84fceb94c1d7311e904dc",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-28T23:36:32.739Z",
+          "reason": "I recorded submit for F-239.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "01b58df4-6674-4a25-8992-928fcad576f8",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "I recorded submit for F-239.",
+            "evidence_source": "origin/main 8c0a9100615b8aecf6ac279ebdb73c1198b31064",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -9854,5 +9929,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T23:35:31.131Z"
+  "updated_at": "2026-12-28T23:36:32.739Z"
 }
