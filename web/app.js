@@ -207,11 +207,36 @@ function failureSection(why){
   }
   return section;
 }
+// Desktop notifications for runs this page saw active and then finished. Permission is the opt-in.
+const FINISHED=['verified','failed','unverified','no_change','cancelled','interrupted'];
+const watching=new Set(),announced=new Set();
+let notifyBroken=false;
+function renderNotify(){
+  const button=$('notify'),permission=window.Notification?.permission;
+  button.hidden=notifyBroken||!['default','granted','denied'].includes(permission);
+  button.disabled=permission!=='default';
+  button.textContent=permission==='granted'?'Notifications on':permission==='denied'?'Notifications blocked by browser':'Notify me when runs finish';
+}
+function notifyFinished(){
+  for(const r of runs){
+    if(active(r)){watching.add(r.id);continue;}
+    // An unrecognized status is not known to be finished.
+    if(!FINISHED.includes(r.status)||!watching.delete(r.id)||announced.has(r.id))continue;
+    announced.add(r.id);
+    if(window.Notification?.permission!=='granted')continue;
+    // The tag lets the browser merge the same run reported by several tabs. No prompt text.
+    try{new Notification('Factory run finished',{body:'Status: '+r.status.replaceAll('_',' ')+' · run '+r.id,tag:r.id});}
+    // Some browsers expose Notification but refuse to construct it from a page.
+    catch{notifyBroken=true;}
+  }
+  renderNotify();
+}
 function loadFailed(){
   $('runs').textContent='Could not load runs.';
   $('coverage').replaceChildren(row(['Usage','Unknown','Could not load']));
 }
 function renderRuns(){
+  notifyFinished();
   text('metric-runs',runs.length);
   text('metric-verified',runs.filter(r=>r.status==='verified').length);
   text('metric-failed',runs.filter(r=>r.status==='failed').length);
@@ -456,6 +481,8 @@ $('task').addEventListener('submit',async e=>{
   e.preventDefault();text('notice','Submitting…');
   try{
     const result=await api('/api/runs',{prompt:$('prompt').value,adapter:$('adapter').value,model:$('model').value,context:$('context').value,focusLimit:Number($('focus-limit').value),timeoutMs:Number($('timeout').value)*1000});
+    // A short run can finish before the first list request, so watch it from submission.
+    watching.add(result.id);
     text('notice','Run submitted');runs=await api('/api/runs');await select(result.id);
   }catch(e){text('notice',e.message);}
 });
@@ -477,6 +504,10 @@ $('again').addEventListener('click',()=>{
   number('timeout',known(spec.timeoutMs)?spec.timeoutMs/1000:null,'timeout');
   text('notice','Copied to the form, not submitted.'+(kept.length?' Unavailable, so left unchanged: '+kept.join(', ')+'.':''));
   $('task').scrollIntoView();$('prompt').focus({preventScroll:true});
+});
+$('notify').addEventListener('click',async()=>{
+  try{await Notification.requestPermission();}catch{}
+  renderNotify();
 });
 $('filter').addEventListener('input',()=>{$('events').replaceChildren();events.forEach(appendEvent);});
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
