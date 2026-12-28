@@ -4150,15 +4150,99 @@
         "Each --self-test passes on a read-only checkout, without network, as uid 65534 with a noexec /tmp, or exits nonzero naming the missing prerequisite. No assertion is removed; list assertions before and after.",
         "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-01",
-        "claimed_at": "2026-12-28T05:36:46.024Z",
-        "heartbeat_at": "2026-12-28T05:36:46.024Z",
-        "base_sha": "6df19d6085d78d65ebb0c7b6170d1e560a3e4565"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-28T05:39:24.243Z",
+          "candidate": {
+            "branch": "i-laptop-01/F-233",
+            "base_sha": "6df19d6085d78d65ebb0c7b6170d1e560a3e4565",
+            "head_sha": "7414e29d89d02c58a5968b4bf129bb8342388a26",
+            "changed_paths": [
+              "docs/tools/claude-usage-shim.mjs",
+              "docs/tools/paired-context-pilot-launch.mjs",
+              "docs/tools/runtime-job-bridge.mjs",
+              "docs/usage.md"
+            ]
+          },
+          "summary": "The three --self-test entry points now probe prerequisites first and exit 1 naming what is missing. Under the stated container conditions none of them runs its assertions: all three need an executable temp directory, and paired-context-pilot-launch also needs a checkout git accepts for the current uid. With those met, all three pass as uid 65534, read-only checkout, no network. docs/usage.md lists the prerequisites. No assertion removed or changed.",
+          "worker_id": "I-laptop-01",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "claimed_at": "2026-12-28T05:36:46.024Z",
+            "heartbeat_at": "2026-12-28T05:36:46.024Z",
+            "base_sha": "6df19d6085d78d65ebb0c7b6170d1e560a3e4565"
+          },
+          "commands": [
+            {
+              "command": "Base 6df19d6: the three --self-test commands in factory-verify:node24.11.0-age1.2.1 (--network none, --read-only, uid 65534, noexec /tmp, checkout mounted ro)",
+              "expected": "baseline",
+              "observed": "all exit 1: usage-shim assertion '' vs '{\"raw\":1}'; pilot-launch git dubious ownership; job-bridge wrapper --check assertion"
+            },
+            {
+              "command": "Head 7414e29, same container conditions",
+              "expected": "pass or nonzero naming prerequisite",
+              "observed": "all exit 1 with 'self-test not run; missing prerequisite: ...'; pilot-launch names both noexec temp and checkout ownership"
+            },
+            {
+              "command": "Head 7414e29, same image, exec /tmp, ro checkout volume owned by 65534, --network none",
+              "expected": "all pass",
+              "observed": "all exit 0; pilot-launch passed 17 checks, job-bridge 5, usage-shim passed"
+            },
+            {
+              "command": "Head 7414e29: the three --self-test commands on host macOS, Node 24.11.0",
+              "expected": "exit 0",
+              "observed": "all exit 0"
+            },
+            {
+              "command": "Lines matching assert[.(] in each of the three tools, base vs head",
+              "expected": "identical lists",
+              "observed": "identical text: usage-shim 13, pilot-launch 51, job-bridge 8 lines, before and after (includes non-self-test matches if any). Full lists: git show <sha>:<file> | grep -E 'assert[.(]'"
+            },
+            {
+              "command": "node --test --test-reporter=dot",
+              "expected": "exit 0",
+              "observed": "exit 0"
+            }
+          ],
+          "missing_evidence": [
+            "No self-test assertion executes under the noexec /tmp condition; that path only reports the prerequisite",
+            "The verifier's exact container invocation was not available; conditions were reproduced from the acceptance text with a local image"
+          ],
+          "limitations": [
+            "The ownership prerequisite is not worked around: relaxing git safe.directory was deliberately not done",
+            "The exec probe runs a /bin/sh script, so a host without /bin/sh would be reported as a noexec temp directory",
+            "No model calls or paid trials; this session's token usage is unknown"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 158219,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "3ac17691-e091-45c2-a087-dd87b2e016bb",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "submit F-233",
+            "evidence_source": "record.json",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -4190,6 +4274,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "I claims F-233 (claimed).",
             "evidence_source": "origin/main 6df19d6085d78d65ebb0c7b6170d1e560a3e4565",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-28T05:39:24.243Z",
+          "reason": "I recorded submit for F-233.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "3ac17691-e091-45c2-a087-dd87b2e016bb",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "I recorded submit for F-233.",
+            "evidence_source": "origin/main e17885677eb270f97aad4552efc387cbcb781ec8",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -9475,5 +9575,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T05:36:46.024Z"
+  "updated_at": "2026-12-28T05:39:24.243Z"
 }
