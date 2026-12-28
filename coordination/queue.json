@@ -4150,14 +4150,8 @@
         "Each --self-test passes on a read-only checkout, without network, as uid 65534 with a noexec /tmp, or exits nonzero naming the missing prerequisite. No assertion is removed; list assertions before and after.",
         "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not."
       ],
-      "status": "promoting",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-28T05:42:23.681Z",
-        "heartbeat_at": "2026-12-28T05:42:23.681Z",
-        "base_sha": "71ec5869387726f2602f529dad40017bed68dbb5"
-      },
+      "status": "promoted",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -4469,8 +4463,116 @@
             "evidence_source": "origin/main 71ec5869387726f2602f529dad40017bed68dbb5",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
+        },
+        {
+          "date": "2026-12-28T05:44:02.141Z",
+          "reason": "R recorded promote for F-233.",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "c27af03d-73d9-4057-8c72-00394e89a1ad",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "R recorded promote for F-233.",
+            "evidence_source": "origin/main df5794ff3e25ee4798d91d739990a9f8daef0cb1",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
         }
-      ]
+      ],
+      "promotion": {
+        "promoted_at": "2026-12-28T05:44:02.141Z",
+        "reviewed_head": "7414e29d89d02c58a5968b4bf129bb8342388a26",
+        "reviewed_base": "6df19d6085d78d65ebb0c7b6170d1e560a3e4565",
+        "integration_base": "a09d0a94080f4d9578a0b30df5aa5464973f7bd5",
+        "integrated_sha": "df5794ff3e25ee4798d91d739990a9f8daef0cb1",
+        "review_attempt": 1,
+        "paths": [
+          "docs/tools/claude-usage-shim.mjs",
+          "docs/tools/paired-context-pilot-launch.mjs",
+          "docs/tools/runtime-job-bridge.mjs",
+          "docs/usage.md"
+        ],
+        "worker_id": "R-laptop-01",
+        "role": "R",
+        "claim": {
+          "role": "R",
+          "worker_id": "R-laptop-01",
+          "claimed_at": "2026-12-28T05:42:23.681Z",
+          "heartbeat_at": "2026-12-28T05:42:23.681Z",
+          "base_sha": "71ec5869387726f2602f529dad40017bed68dbb5"
+        },
+        "commands": [
+          {
+            "command": "git cherry-pick 7414e29d on origin/main a09d0a9; compare diff with the reviewed 6df19d6..7414e29 diff",
+            "expected": "no conflicts, same changes",
+            "observed": "clean; identical apart from index and hunk header lines"
+          },
+          {
+            "command": "node --test --test-reporter=dot (host macOS, Node 24.11.0, tree df5794f)",
+            "expected": "exit 0",
+            "observed": "exit 0"
+          },
+          {
+            "command": "The three --self-test commands on host, tree df5794f",
+            "expected": "exit 0",
+            "observed": "all exit 0"
+          },
+          {
+            "command": "The three --self-test commands in factory-verify:node24.11.0-age1.2.1, --network none, --read-only, uid 65534, noexec /tmp, ro copy of df5794f owned by 65534",
+            "expected": "pass or nonzero naming prerequisite",
+            "observed": "all exit 1 naming the executable temp directory"
+          },
+          {
+            "command": "Same container with exec /tmp",
+            "expected": "exit 0",
+            "observed": "all exit 0; pilot-launch passed 17, job-bridge 5, usage-shim passed"
+          },
+          {
+            "command": "diff of lines matching assert[.(] in each tool, a09d0a9 vs df5794f",
+            "expected": "identical",
+            "observed": "identical: usage-shim 12, pilot-launch 51, job-bridge 8 lines"
+          },
+          {
+            "command": "git push origin HEAD:main",
+            "expected": "non-force fast-forward",
+            "observed": "a09d0a9..df5794f"
+          }
+        ],
+        "missing_evidence": [
+          "No self-test assertion executes under noexec /tmp; that path only reports the prerequisite",
+          "The verifier's exact container invocation was not used; conditions were reproduced from the acceptance text"
+        ],
+        "limitations": [
+          "The submission reported 13 usage-shim assert lines; this count found 12, identical before and after",
+          "Checkout-ownership failure message was not re-triggered during promotion",
+          "No model calls by the checks and no paid trials; this session's token usage is unknown"
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "actual_charges": null,
+          "subscription_coverage": null,
+          "explanation": "Not exposed to the worker."
+        },
+        "elapsed_ms": 98460,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-01",
+          "session_id": "c27af03d-73d9-4057-8c72-00394e89a1ad",
+          "harness": "Claude Code",
+          "model": null,
+          "effort": "medium",
+          "routing": "native Claude Code on owner laptop",
+          "contribution": "promote F-233",
+          "evidence_source": "record.json",
+          "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+        }
+      }
     }
   ],
   "decisions": [
@@ -9784,5 +9886,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T05:42:23.681Z"
+  "updated_at": "2026-12-28T05:44:02.141Z"
 }
