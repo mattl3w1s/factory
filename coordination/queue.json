@@ -3854,15 +3854,85 @@
         "Pick two runs and see status, duration, tool calls, files changed, token usage and check results side by side with differences, marking unknown or partial values as such. Existing API only, textContent only, no sideways scroll at 390px, checked in a real browser with a fixture.",
         "No new dependencies, unknown is never zero, node --test passes."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-01",
-        "claimed_at": "2026-12-28T04:14:58.149Z",
-        "heartbeat_at": "2026-12-28T04:14:58.149Z",
-        "base_sha": "ec4c440d66e5376111ee2ba4d47b25e89974be1f"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-28T04:17:28.789Z",
+          "candidate": {
+            "branch": "i-laptop-01/F-219",
+            "base_sha": "ec4c440d66e5376111ee2ba4d47b25e89974be1f",
+            "head_sha": "c825a11ca64dea2283d183747bdb38bdd1f848a5",
+            "changed_paths": [
+              "web/app.js",
+              "web/index.html",
+              "web/style.css"
+            ]
+          },
+          "summary": "Added a Compare two runs panel to the dashboard: status, solver/model, duration, tool calls, files changed, token usage, reported cost and check results for A and B with B minus A differences. Unknown and partial values are labelled. Existing API only, text set through textContent, web/ only, no new dependencies.",
+          "worker_id": "I-laptop-01",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "claimed_at": "2026-12-28T04:14:58.149Z",
+            "heartbeat_at": "2026-12-28T04:14:58.149Z",
+            "base_sha": "ec4c440d66e5376111ee2ba4d47b25e89974be1f"
+          },
+          "commands": [
+            {
+              "command": "node --check web/app.js",
+              "expected": "no syntax errors",
+              "observed": "passed"
+            },
+            {
+              "command": "node --test",
+              "expected": "all pass",
+              "observed": "42 tests, 42 pass, 0 fail, 0 skipped on the committed tree"
+            },
+            {
+              "command": "temporary script outside the repo: headless Google Chrome over DevTools protocol against the real dashboard server with a seeded store, at 390px and 1280px",
+              "expected": "comparison renders, unknown and partial labelled, more than 500 events paged, markup in a prompt stays text, no sideways scroll, no script exceptions",
+              "observed": "verified/failed, verified/cancelled, verified/queued and same-run pairs rendered as expected; 600 tool calls counted; scrollWidth equals viewport width at both widths; no injected element or script; no exceptions; one 390px screenshot inspected"
+            }
+          ],
+          "missing_evidence": [
+            "The browser check script and fixture are not committed because tests/ is outside allowed_paths",
+            "No real provider runs compared; fixture events only, with no Cursor fixture"
+          ],
+          "limitations": [
+            "The comparison is a snapshot; press Compare again to update",
+            "Token usage is also marked partial when the provider event stream is incomplete, which is stricter than the run detail view",
+            "Differences between partial values are shown but labelled as comparing incomplete values",
+            "Files are compared by path and whole-patch hash, not per-file content",
+            "All events of both runs are loaded into the browser"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 150640,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "c50b66c0-3f79-46d1-9248-3d30a526b666",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "submit F-219",
+            "evidence_source": "record.json",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -3894,6 +3964,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "I claims F-219 (claimed).",
             "evidence_source": "origin/main ec4c440d66e5376111ee2ba4d47b25e89974be1f",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-28T04:17:28.789Z",
+          "reason": "I recorded submit for F-219.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "c50b66c0-3f79-46d1-9248-3d30a526b666",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "I recorded submit for F-219.",
+            "evidence_source": "origin/main 439cfc49d51ebaf83e18dc54e8ec46a4fee1ae90",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -8619,5 +8705,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T04:14:58.149Z"
+  "updated_at": "2026-12-28T04:17:28.789Z"
 }
