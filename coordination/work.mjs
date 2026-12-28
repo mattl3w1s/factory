@@ -1,0 +1,186 @@
+#!/usr/bin/env node
+// Deterministic queue handoffs for I and R workers, so no model has to read the
+// queue or write its own claim and record scripts. Commits are built with git
+// plumbing and pushed without force; the checkout is never touched.
+//
+//   node coordination/work.mjs brief F-000
+//   node coordination/work.mjs claim F-000
+//   node coordination/work.mjs heartbeat F-000
+//   node coordination/work.mjs submit|review|promote|block F-000 record.json
+//
+// Needs FACTORY_WORKER_ID and FACTORY_WORKER_ROLE (I or R).
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const QUEUE = 'coordination/queue.json';
+const SHA = /^[0-9a-f]{40}$/;
+
+function git(cwd, args, { input, env, allowFail } = {}) {
+  const r = spawnSync('git', args, { cwd, input, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024, env: env ?? process.env });
+  if (r.error || r.status !== 0) {
+    if (allowFail) return null;
+    throw Error('Git operation failed: ' + args[0]);
+  }
+  return r.stdout.trim();
+}
+
+function load(cwd) {
+  git(cwd, ['fetch', '--quiet', 'origin', 'main']);
+  const head = git(cwd, ['rev-parse', 'refs/remotes/origin/main']);
+  return { head, queue: JSON.parse(git(cwd, ['show', head + ':' + QUEUE])) };
+}
+
+function push(cwd, head, queue, message) {
+  const dir = mkdtempSync(join(tmpdir(), 'factory-work-'));
+  try {
+    const env = { ...process.env, GIT_INDEX_FILE: join(dir, 'index') };
+    const blob = git(cwd, ['hash-object', '-w', '--stdin'], { input: JSON.stringify(queue, null, 2) + '\n' });
+    git(cwd, ['read-tree', head], { env });
+    git(cwd, ['update-index', '--cacheinfo', '100644,' + blob + ',' + QUEUE], { env });
+    const commit = git(cwd, ['commit-tree', git(cwd, ['write-tree'], { env }), '-p', head, '-m', message]);
+    return git(cwd, ['push', '--quiet', 'origin', commit + ':refs/heads/main'], { allowFail: true }) !== null;
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+}
+
+// Re-read and re-apply on a rejected push; `change` re-checks eligibility each time.
+export function update(cwd, id, message, change) {
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const { head, queue } = load(cwd);
+    const task = queue.tasks.find(t => t.id === id);
+    if (!task) throw Error('No such task: ' + id);
+    const now = new Date().toISOString();
+    change(task, { head, queue, now });
+    queue.updated_at = now;
+    if (push(cwd, head, queue, message)) return task;
+  }
+  throw Error('Queue push kept being rejected');
+}
+
+function provenance(who, contribution, evidence) {
+  return {
+    role: who.role, worker_id: who.worker, session_id: process.env.CLAUDE_CODE_SESSION_ID || null,
+    harness: process.env.FACTORY_WORKER_BACKEND === 'claude' ? 'Claude Code' : 'pi',
+    model: process.env.FACTORY_CLAUDE_MODEL || null, effort: process.env.CLAUDE_EFFORT || null,
+    routing: process.env.FACTORY_EXECUTION_HOST === 'owner_laptop' ? 'native Claude Code on owner laptop' : 'unknown',
+    contribution, evidence_source: evidence,
+    uncertainty: 'Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger.',
+  };
+}
+const NO_USAGE = { input_tokens: null, output_tokens: null, cache_read_tokens: null, cache_write_tokens: null,
+  reported_cost: null, actual_charges: null, subscription_coverage: null, explanation: 'Not exposed to the worker.' };
+
+function note(task, who, now, reason, evidence) {
+  (task.history ??= []).push({ date: now, reason, agent_provenance: provenance(who, reason, evidence) });
+}
+function owned(task, who, status) {
+  if (task.status !== status || task.claim?.worker_id !== who.worker || task.claim?.role !== who.role)
+    throw Error(task.id + ' is not held by ' + who.worker + ' in status ' + status);
+  return task.claim;
+}
+const list = value => Array.isArray(value) ? value : [];
+function text(record, key) {
+  if (typeof record[key] !== 'string' || !record[key].trim()) throw Error('Record needs "' + key + '"');
+  return record[key];
+}
+function commands(record) {
+  if (!list(record.commands).length || record.commands.some(c => !c?.command || c.observed === undefined))
+    throw Error('Record needs "commands": [{command, expected, observed}]');
+  return record.commands;
+}
+
+export function claim(cwd, id, who) {
+  return update(cwd, id, who.worker + ': claim ' + id, (task, { head, now }) => {
+    const mine = task.claim?.worker_id === who.worker && task.claim?.role === who.role;
+    const next = who.role === 'I' ? { ready: 'claimed' }[task.status]
+      : { review_ready: 'reviewing', promotion_ready: 'promoting' }[task.status];
+    if (!next || task.claim && !mine) throw Error(id + ' is not claimable by ' + who.role + ' (status ' + task.status + ')');
+    task.status = next;
+    task.claim = { role: who.role, worker_id: who.worker, claimed_at: now, heartbeat_at: now, base_sha: head };
+    note(task, who, now, who.role + ' claims ' + id + ' (' + next + ').', 'origin/main ' + head);
+  });
+}
+
+export function handoff(cwd, verb, id, who, record) {
+  const want = { submit: 'I', review: 'R', promote: 'R', block: who.role }[verb];
+  if (who.role !== want) throw Error(verb + ' is not a ' + who.role + ' action');
+  return update(cwd, id, who.worker + ': ' + verb + ' ' + id, (task, { head, now }) => {
+    const common = () => ({ worker_id: who.worker, role: who.role, claim: task.claim, commands: commands(record),
+      missing_evidence: list(record.missing_evidence), limitations: list(record.limitations), usage: NO_USAGE,
+      elapsed_ms: Date.parse(now) - Date.parse(task.claim.claimed_at), provenance: provenance(who, verb + ' ' + id, 'record.json') });
+    if (verb === 'block') {
+      owned(task, who, { I: 'claimed', R: task.status === 'promoting' ? 'promoting' : 'reviewing' }[who.role]);
+      note(task, who, now, 'Blocked: ' + text(record, 'reason'), 'origin/main ' + head);
+      task.status = 'blocked';
+    } else if (verb === 'submit') {
+      const held = owned(task, who, 'claimed');
+      const branch = text(record, 'branch'), sha = text(record, 'head_sha');
+      if (!SHA.test(sha)) throw Error('head_sha must be a full commit id');
+      git(cwd, ['fetch', '--quiet', 'origin', branch]);
+      if (git(cwd, ['rev-parse', 'FETCH_HEAD']) !== sha) throw Error('Pushed branch does not point at head_sha');
+      const paths = git(cwd, ['diff', '--name-only', held.base_sha + '...' + sha]).split('\n').filter(Boolean);
+      const bad = paths.filter(p => !list(task.allowed_paths).some(a => a.endsWith('/') ? p.startsWith(a) : p === a));
+      if (!paths.length || bad.length) throw Error(bad.length ? 'Paths outside allowed_paths: ' + bad.join(', ') : 'Candidate changes nothing');
+      (task.attempts ??= []).push({ attempt: task.attempts.length + 1, submitted_at: now,
+        candidate: { branch, base_sha: held.base_sha, head_sha: sha, changed_paths: paths }, summary: text(record, 'summary'), ...common() });
+      task.status = 'submitted';
+    } else if (verb === 'review') {
+      owned(task, who, 'reviewing');
+      const last = task.attempts?.at(-1);
+      if (!last) throw Error('Nothing to review');
+      if (last.worker_id === who.worker) throw Error('A worker cannot review its own candidate');
+      if (!['approve', 'changes_required', 'block'].includes(record.verdict)) throw Error('verdict must be approve, changes_required or block');
+      if (record.head_sha !== last.candidate.head_sha) throw Error('head_sha must be the reviewed candidate head');
+      (task.reviews ??= []).push({ reviewed_at: now, verdict: record.verdict, summary: text(record, 'summary'),
+        findings: list(record.findings), candidate: last.candidate, ...common() });
+      task.status = 'reviewed';
+    } else {
+      owned(task, who, 'promoting');
+      const review = task.reviews?.at(-1), last = task.attempts?.at(-1);
+      if (review?.verdict !== 'approve' || review.candidate.head_sha !== last?.candidate.head_sha) throw Error('No approval of the latest candidate');
+      if (last.worker_id === who.worker) throw Error('A worker cannot promote its own candidate');
+      const sha = text(record, 'integrated_sha'), base = text(record, 'integration_base');
+      if (!SHA.test(sha) || !SHA.test(base) || git(cwd, ['merge-base', '--is-ancestor', sha, head], { allowFail: true }) === null)
+        throw Error('integrated_sha must be a full commit id already on origin/main');
+      task.promotion = { promoted_at: now, reviewed_head: review.candidate.head_sha, reviewed_base: review.candidate.base_sha,
+        integration_base: base, integrated_sha: sha, review_attempt: task.reviews.length, paths: last.candidate.changed_paths, ...common() };
+      task.status = 'promoted';
+    }
+    if (verb !== 'block') note(task, who, now, who.role + ' recorded ' + verb + ' for ' + id + '.', 'origin/main ' + head);
+    task.claim = null;
+  });
+}
+
+export function brief(task) {
+  const attempt = task.attempts?.at(-1), review = task.reviews?.at(-1);
+  return {
+    id: task.id, title: task.title, kind: task.kind, status: task.status, base_sha: task.claim?.base_sha ?? null,
+    allowed_paths: task.allowed_paths, acceptance: task.acceptance,
+    attempt: attempt ? { candidate: attempt.candidate, summary: attempt.summary, commands: attempt.commands,
+      missing_evidence: attempt.missing_evidence, limitations: attempt.limitations } : null,
+    review: review ? { verdict: review.verdict, summary: review.summary, findings: review.findings } : null,
+  };
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  try {
+    const [verb, id, file] = process.argv.slice(2);
+    if (!/^F-\d{3,}$/.test(id ?? '')) throw Error('Usage: work.mjs brief|claim|heartbeat|submit|review|promote|block F-000 [record.json]');
+    const cwd = process.cwd();
+    if (verb === 'brief') console.log(JSON.stringify(brief(load(cwd).queue.tasks.find(t => t.id === id) ?? {}), null, 2));
+    else {
+      const who = { worker: process.env.FACTORY_WORKER_ID, role: process.env.FACTORY_WORKER_ROLE };
+      if (!/^[A-Za-z0-9_-]{1,64}$/.test(who.worker ?? '') || !['I', 'R'].includes(who.role)) throw Error('Set FACTORY_WORKER_ID and FACTORY_WORKER_ROLE');
+      let task;
+      if (verb === 'claim') task = claim(cwd, id, who);
+      else if (verb === 'heartbeat') task = update(cwd, id, who.worker + ': heartbeat ' + id, (t, { now }) => {
+        owned(t, who, t.status).heartbeat_at = now;
+      });
+      else if (['submit', 'review', 'promote', 'block'].includes(verb)) task = handoff(cwd, verb, id, who, JSON.parse(readFileSync(file, 'utf8')));
+      else throw Error('Unknown action: ' + verb);
+      console.log(id + ' is now ' + task.status);
+    }
+  } catch (e) { console.error(e.message); process.exitCode = 1; }
+}
