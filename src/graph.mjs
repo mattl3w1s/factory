@@ -40,12 +40,20 @@ function compoundTokens(text) {
 }
 
 // Whole-word path matches always rank first. Compound-part matches only fill remaining slots.
+// Each matched word counts less the more indexed paths contain it.
 function lexicalHint(graph,prompt,max,{compound=true}={}) {
   const words=new Set(prompt.toLowerCase().match(/[a-z0-9_]{3,}/g)||[]);
   const parts=compound?compoundTokens(prompt):new Set();
-  const ranked=graph.nodes.map(n=>{
-    const score=n.path.toLowerCase().split(/[^a-z0-9_]+/).filter(w=>words.has(w)).length;
-    const secondary=score?0:[...compoundTokens(n.path)].filter(w=>parts.has(w)).length;
+  const indexed=graph.nodes.map(n=>({path:n.path,whole:n.path.toLowerCase().split(/[^a-z0-9_]+/),compound:[...compoundTokens(n.path)]}));
+  const weigher=key=>{
+    const shared=new Map();
+    for(const n of indexed)for(const w of new Set(n[key]))shared.set(w,(shared.get(w)||0)+1);
+    return (found,w)=>found+Math.log((indexed.length+1)/shared.get(w));
+  };
+  const whole=weigher('whole'),part=weigher('compound');
+  const ranked=indexed.map(n=>{
+    const score=n.whole.filter(w=>words.has(w)).reduce(whole,0);
+    const secondary=score?0:n.compound.filter(w=>parts.has(w)).reduce(part,0);
     return {path:n.path,score,secondary};
   }).filter(x=>x.score>0||x.secondary>0).sort((a,b)=>b.score-a.score||b.secondary-a.secondary||a.path.localeCompare(b.path)).slice(0,max);
   return ranked.map(n=>n.path);
@@ -86,7 +94,7 @@ export function contextHint(graph,prompt,max=12,options={}) {
 
 // Focus is a working-set recommendation, never an access or write policy.
 // Start with lexical seeds, then include direct graph neighbors. No model calls.
-export function focusPlan(graph,prompt,{maxFiles=8,maxSeeds=3}={}) {
+export function focusPlan(graph,prompt,{maxFiles=8,maxSeeds=5}={}) {
   if(!Number.isInteger(maxFiles)||maxFiles<1||!Number.isInteger(maxSeeds)||maxSeeds<1)throw Error('Invalid focus limits');
   const paths=new Set(graph.nodes.map(n=>n.path));
   const query=prompt.toLowerCase();
@@ -105,5 +113,5 @@ export function focusPlan(graph,prompt,{maxFiles=8,maxSeeds=3}={}) {
       if(!selected.has(path))selected.set(path,{path,reason:'direct-neighbor',of:seed});
     }
   }
-  return {strategy:'lexical-seeds-one-hop-v1',files:[...selected.values()],indexedFiles:paths.size,maxFiles,maxSeeds,expandable:true};
+  return {strategy:'lexical-seeds-one-hop-v2',files:[...selected.values()],indexedFiles:paths.size,maxFiles,maxSeeds,expandable:true};
 }

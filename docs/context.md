@@ -8,13 +8,13 @@ Factory narrows attention, not authority. Keep minimal mode as the permanent con
 |---|---|
 | minimal | Native agent discovery, no task-specific hints or Factory context tools. |
 | graph | Hints of up to 12 tracked paths, with no model calls: full tracked paths named in the prompt rank first, keeping their one-hop import neighbors as candidates; prompts with no recognized tracked path keep lexical path ranking. |
-| focused | Up to three matched seeds and direct import neighbors, capped at the configured focus limit (default eight). |
+| focused | Up to five matched seeds (by default) and direct import neighbors, capped at the configured focus limit (default eight). |
 | tools | Scoped-first deterministic context operations and a per-run expandable working set. |
 | projected | Separate materialized cognitive workspace; irrelevant files absent from routine native discovery. Full candidate stays intact. |
 
 The tools profile works through a shared command-line interface with every native adapter; Pi also receives a registered factory_context tool. Claude and Cursor can use the CLI through their ordinary shell tools. Native tool access is unchanged. Provider integration requires local smoke testing.
 
-Graph hints and focus seeds are matched against tracked file paths without model calls. In graph hints, full tracked paths named in the prompt as whole tokens rank first. Those path spans are removed before the remaining words are scored, so a named path's directory and extension do not by themselves pull in other files. One-hop import neighbors of the named files are kept as candidates. Prompts with no recognized tracked path keep the previous lexical ranking. In that lexical ranking, whole-word matches rank first, as before: a lowercased prompt word of at least three letters, digits or underscores equals a whole piece of the path. Paths with no whole-word match can then match on compound identifier parts, split in both the prompt and the path at camelCase, PascalCase and acronym boundaries, underscores and other punctuation. For example, the prompt `retry the payment` can reach `PaymentRetry.ts`, and `http server` can reach `HTTPServer.ts`. Parts shorter than three characters are ignored, and there is no stemming or splitting of all-lowercase run-together words. The graph profile lists at most 12 hinted paths. The focused, tools and projected profiles choose their seeds from a focus plan: full paths named in the prompt come first, followed by matched paths, up to three seeds. When the prompt names a full path, compound matching is off for that plan.
+Graph hints and focus seeds are matched against tracked file paths without model calls. In graph hints, full tracked paths named in the prompt as whole tokens rank first. Those path spans are removed before the remaining words are scored, so a named path's directory and extension do not by themselves pull in other files. One-hop import neighbors of the named files are kept as candidates. Prompts with no recognized tracked path keep the previous lexical ranking. In that lexical ranking, whole-word matches rank first, as before: a lowercased prompt word of at least three letters, digits or underscores equals a whole piece of the path. Paths with no whole-word match can then match on compound identifier parts, split in both the prompt and the path at camelCase, PascalCase and acronym boundaries, underscores and other punctuation. For example, the prompt `retry the payment` can reach `PaymentRetry.ts`, and `http server` can reach `HTTPServer.ts`. Each matched word adds `log((N+1)/df)` to a path's score, where `N` is the number of indexed paths and `df` the number containing that word, so words shared by many files count for less; there is no stop-word list. Parts shorter than three characters are ignored, and there is no stemming or splitting of all-lowercase run-together words. The graph profile lists at most 12 hinted paths. The focused, tools and projected profiles choose their seeds from a focus plan: full paths named in the prompt come first, followed by matched paths, up to five seeds by default, within the same file limit. When the prompt names a full path, compound matching is off for that plan.
 
 ## Commands
 
@@ -107,9 +107,9 @@ See [docs/context-relevance-fixture.md](context-relevance-fixture.md).
 
 ## Focus hint offline evaluation
 
-`node docs/tools/focus-eval.mjs` (check: `--self-test`) replays completed code tasks from `coordination/archive/tasks`. It indexes each recorded base in a temporary clone, gives the current `focusPlan` (defaults: 3 seeds, 8 files) and `contextHint` (default 12) the task title and acceptance text, and compares their files with the changed files that existed at base. No model calls.
+`node docs/tools/focus-eval.mjs` (check: `--self-test`) replays completed code tasks from `coordination/archive/tasks`. It indexes each recorded base in a temporary clone, gives the current `focusPlan` (defaults: 5 seeds, 8 files) and `contextHint` (default 12) the task title and acceptance text, and compares their files with the changed files that existed at base. No model calls.
 
-Measured on the archive at `5e554a1`: 121 tasks evaluated, 20 skipped because no changed file existed at base. Values are per-task means.
+Measured before word weighting and the five-seed default, on the archive at `5e554a1`: 121 tasks evaluated, 20 skipped because no changed file existed at base. Values are per-task means.
 
 | Tasks | Count | focusPlan recall / precision | contextHint recall / precision |
 |---|---|---|---|
@@ -118,6 +118,19 @@ Measured on the archive at `5e554a1`: 121 tasks evaluated, 20 skipped because no
 | Text names no target path | 53 | 0.377 / 0.110 | 0.569 / 0.076 |
 
 The first subset is easier by construction: task text often names its allowed files. The two hints have different file caps, so the columns are not an equal-budget comparison. "Changed" is what the candidate recorded, not every file needed to read, so low precision does not show that the other files were useless. Archived title and acceptance text may differ from what the worker first saw. This does not measure task success, cost, tokens, agent behavior or the effect of giving a hint.
+
+### Word weighting and seed count (F-221)
+
+Archive at `3f301a4`: 127 tasks evaluated, 20 skipped because no changed file existed at base. Both hints were capped at 8 files, which needs a local copy of the tool that passes `contextHint(graph, prompt, 8)`. The rule was chosen on tasks up to F-197; later tasks were run once afterwards as held-out. Values are per-task mean recall, before → after.
+
+| Tasks | Text names a target | Count | focusPlan | contextHint |
+|---|---|---|---|---|
+| Up to F-197 | yes | 65 | 0.667 → 0.851 | 0.982 → 0.990 |
+| Up to F-197 | no | 40 | 0.494 → 0.798 | 0.623 → 0.704 |
+| Held-out | yes | 3 | 0.833 → 0.833 | 0.833 → 0.833 |
+| Held-out | no | 19 | 0.039 → 0.118 | 0.132 → 0.211 |
+
+No task lost focusPlan recall. Two lost contextHint recall: F-028 (0.75 → 0) and F-212 (0.5 → 0). The focus plan now lists more files within the limit (mean 4.46 → 6.82), so focused, tools and projected runs start with a larger working set, and its mean precision over all tasks fell from 0.159 to 0.137. At the graph profile's 12-file cap, mean contextHint recall over all tasks went from 0.774 to 0.823; per-task changes at that cap were not checked. Held-out recall stays low. Effects on task success, tokens, cost and agent behavior are not measured.
 
 ## Running the experiment
 
