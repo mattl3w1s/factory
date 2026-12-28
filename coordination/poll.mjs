@@ -165,7 +165,7 @@ async function main() {
     const before=JSON.stringify(held);
     const card=git('show','origin/main:coordination/ROLE-'+role+'.md');
     const prompt='You are Factory development worker '+worker+', role '+role+'. You already hold the claim on '+task.id+
-      ' (status '+held.status+'); do not claim it again.\n\n'+card+'\n\nTask brief:\n'+JSON.stringify(brief(held),null,1);
+      ' (status '+held.status+'); do not claim it again. Process exactly task '+task.id+'.\n\n'+card+'\n\nTask brief:\n'+JSON.stringify(brief(held),null,1);
     console.log('Dispatching '+role+' '+task.id+' ('+task.status+')');
     const r=backend==='claude'
       ? spawnSync(process.execPath,claudeDispatchArgs(host,prompt),{stdio:'inherit',env})
