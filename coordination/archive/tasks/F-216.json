@@ -1,0 +1,402 @@
+{
+  "id": "F-216",
+  "title": "Dashboard: notify when a run finishes",
+  "kind": "code",
+  "priority": 5,
+  "depends_on": [
+    "F-215"
+  ],
+  "allowed_paths": [
+    "web/"
+  ],
+  "acceptance": [
+    "An opt-in button requests browser notification permission; when a run changes from active to finished while the page is open, show one notification with its status and no prompt text. Degrade quietly where unsupported.",
+    "web/ only, existing API, textContent only, no dependencies, unknown is never zero, no sideways scroll at 390px. Check in a real browser with a fixture and run node --test."
+  ],
+  "status": "complete",
+  "claim": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "submitted_at": "2026-12-28T04:08:47.361Z",
+      "candidate": {
+        "branch": "i-laptop-01/F-216",
+        "base_sha": "997658eee19c14cfbd2fe0f954dfe951665a10f8",
+        "head_sha": "6077e1bb6b7559b52e227866d3e6f0e413715106",
+        "changed_paths": [
+          "web/app.js",
+          "web/index.html"
+        ]
+      },
+      "summary": "web/ only: an opt-in button under Run history requests notification permission. A run the page saw active (or submitted) that reaches a finished status raises one notification with status and run id, no prompt text, tagged by run id. Button is hidden where Notification is missing or its constructor throws.",
+      "worker_id": "I-laptop-01",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "claimed_at": "2026-12-28T04:06:12.772Z",
+        "heartbeat_at": "2026-12-28T04:06:12.772Z",
+        "base_sha": "997658eee19c14cfbd2fe0f954dfe951665a10f8"
+      },
+      "commands": [
+        {
+          "command": "node --check web/app.js && node --test",
+          "expected": "all tests pass",
+          "observed": "42 tests, 42 pass, 0 fail, 0 skipped"
+        },
+        {
+          "command": "one-off headless Google Chrome (DevTools protocol) script, kept outside the repo: real dashboard server, fixture runs driven through statuses, 390px viewport, Notification wrapped to record calls",
+          "expected": "no notification without permission or for already-finished runs; one per finished run without prompt text; quiet when denied or unsupported; no sideways scroll",
+          "observed": "click called requestPermission once; no permission: 0 notifications; runs finished before load: 0; verified, failed, unverified, no_change, cancelled, interrupted: exactly one each with status and run id only; mock run submitted from the form: one; horizontal overflow 0; denied: button disabled and labelled blocked; Notification deleted: button hidden, runs listed; constructor throws: button hidden, metrics updated; no page exceptions"
+        }
+      ],
+      "missing_evidence": [
+        "No OS-level notification display was observed (headless)",
+        "Accepting the real permission prompt by hand was not exercised; permission was set through DevTools",
+        "Firefox, Safari and mobile browsers were not run",
+        "No automated test added: tests are outside allowed_paths"
+      ],
+      "limitations": [
+        "Granted browser permission is the opt-in and persists; turning it off is done in browser settings",
+        "Polling in a background tab can be throttled, so a notification may arrive late",
+        "A run that starts and finishes between polls, not submitted from this page, is not notified",
+        "An active run that drops out of the latest 200 list is not notified"
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "actual_charges": null,
+        "subscription_coverage": null,
+        "explanation": "Not exposed to the worker."
+      },
+      "elapsed_ms": 154589,
+      "provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "session_id": "d5b70ad9-97db-46e4-92ab-20b5bbbc743e",
+        "harness": "Claude Code",
+        "model": null,
+        "effort": "medium",
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "submit F-216",
+        "evidence_source": "record.json",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "reviewed_at": "2026-12-28T04:11:57.706Z",
+      "verdict": "approve",
+      "summary": "Meets acceptance. Diff touches only web/app.js and web/index.html; no dependencies, existing API, textContent only, no prompt text in notifications. node --test 42/42 and an independent headless Chrome fixture check passed.",
+      "findings": [
+        {
+          "severity": "info",
+          "path": "web/app.js",
+          "description": "Where the Notification constructor throws, the button is only hidden after the first finished run attempts a notification, not at load (the submitted summary does not say this). Degradation is still quiet.",
+          "requested_change": "None required."
+        }
+      ],
+      "candidate": {
+        "branch": "i-laptop-01/F-216",
+        "base_sha": "997658eee19c14cfbd2fe0f954dfe951665a10f8",
+        "head_sha": "6077e1bb6b7559b52e227866d3e6f0e413715106",
+        "changed_paths": [
+          "web/app.js",
+          "web/index.html"
+        ]
+      },
+      "worker_id": "R-laptop-01",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "claimed_at": "2026-12-28T04:10:04.260Z",
+        "heartbeat_at": "2026-12-28T04:10:04.260Z",
+        "base_sha": "82e3d2281c372f1c8678be7f2daed92e0a157cc8"
+      },
+      "commands": [
+        {
+          "command": "node --check web/app.js && node --test (worktree at head_sha)",
+          "expected": "all pass",
+          "observed": "42 tests, 42 pass, 0 fail, 0 skipped"
+        },
+        {
+          "command": "own headless Chrome DevTools script outside the repo: real dashboard server with a stub kernel and real Store, fixture runs, 390px viewport, Notification wrapped to record calls",
+          "expected": "opt-in only; one notification per newly finished run without prompt text; none for old or unknown-status runs; quiet when denied or unsupported; no sideways scroll",
+          "observed": "click requested permission once; default and denied: 0 notifications; already finished at load: 0; granted: one each for verified, failed, unverified, no_change, cancelled, interrupted, none for an unknown status, status and run id only; form-submitted run already finished: one; Notification deleted: button hidden; constructor throws: button hidden after first finish; overflow 0; no page exceptions"
+        },
+        {
+          "command": "git diff --stat 997658e origin/main",
+          "expected": "no web/ changes on main since the candidate base",
+          "observed": "only coordination/queue.json changed"
+        }
+      ],
+      "missing_evidence": [
+        "OS-level notification display not observed (headless)",
+        "Real permission prompt not accepted by hand",
+        "Firefox, Safari and mobile browsers not run",
+        "Checks not run against the base: the feature and its button do not exist there, per the diff",
+        "No automated test added (tests outside allowed_paths)"
+      ],
+      "limitations": [
+        "Runs that start and finish between polls (not submitted from this page) or leave the latest 200 while active are not notified",
+        "Background tab throttling can delay notifications"
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "actual_charges": null,
+        "subscription_coverage": null,
+        "explanation": "Not exposed to the worker."
+      },
+      "elapsed_ms": 113446,
+      "provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": "89df6c29-cea4-48c4-b462-e95d1cbe7b99",
+        "harness": "Claude Code",
+        "model": null,
+        "effort": "medium",
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "review F-216",
+        "evidence_source": "record.json",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-28T02:38:26.509Z",
+      "reason": "Owner asked to keep building.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "dashboard round",
+        "evidence_source": "owner direction to keep building; dashboard gaps",
+        "uncertainty": "token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-28T04:06:12.772Z",
+      "reason": "I claims F-216 (claimed).",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "session_id": null,
+        "harness": "Claude Code",
+        "model": null,
+        "effort": null,
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "I claims F-216 (claimed).",
+        "evidence_source": "origin/main 997658eee19c14cfbd2fe0f954dfe951665a10f8",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    },
+    {
+      "date": "2026-12-28T04:08:47.361Z",
+      "reason": "I recorded submit for F-216.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "session_id": "d5b70ad9-97db-46e4-92ab-20b5bbbc743e",
+        "harness": "Claude Code",
+        "model": null,
+        "effort": "medium",
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "I recorded submit for F-216.",
+        "evidence_source": "origin/main b8ea1156aa99b2dc1d7479e7f27e0ee710e4099f",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    },
+    {
+      "date": "2026-12-28T04:09:00.706Z",
+      "reason": "Allowed paths only; node --test passes at head.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "queue-only coordinator transitions",
+        "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
+        "uncertainty": "token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-28T04:10:04.260Z",
+      "reason": "R claims F-216 (reviewing).",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": null,
+        "harness": "Claude Code",
+        "model": null,
+        "effort": null,
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "R claims F-216 (reviewing).",
+        "evidence_source": "origin/main 82e3d2281c372f1c8678be7f2daed92e0a157cc8",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    },
+    {
+      "date": "2026-12-28T04:11:57.706Z",
+      "reason": "R recorded review for F-216.",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": "89df6c29-cea4-48c4-b462-e95d1cbe7b99",
+        "harness": "Claude Code",
+        "model": null,
+        "effort": "medium",
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "R recorded review for F-216.",
+        "evidence_source": "origin/main 4ab54f55ff5f2efded7c12bf80588ce8c519ff8d",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    },
+    {
+      "date": "2026-12-28T04:12:08.533Z",
+      "reason": "R approve of exact head 6077e1bb6b7559b52e227866d3e6f0e413715106.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "queue-only coordinator transitions",
+        "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
+        "uncertainty": "token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-28T04:13:05.081Z",
+      "reason": "R claims F-216 (promoting).",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": null,
+        "harness": "Claude Code",
+        "model": null,
+        "effort": null,
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "R claims F-216 (promoting).",
+        "evidence_source": "origin/main 9794e9dd4780e1a9220152e5fa7e5c019b4440f0",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    },
+    {
+      "date": "2026-12-28T04:13:33.616Z",
+      "reason": "R recorded promote for F-216.",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": null,
+        "harness": "Claude Code",
+        "model": null,
+        "effort": null,
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "R recorded promote for F-216.",
+        "evidence_source": "origin/main bb3dee8f16aa861bf8fc7dbc7005d24466fe404d",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    },
+    {
+      "date": "2026-12-28T04:13:58.939Z",
+      "reason": "Integrated bb3dee8f16aa861bf8fc7dbc7005d24466fe404d is on main, matches the reviewed head, node --test passes.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "queue-only coordinator transitions",
+        "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
+        "uncertainty": "token usage not exposed"
+      },
+      "reviewed_head": "6077e1bb6b7559b52e227866d3e6f0e413715106",
+      "integrated_sha": "bb3dee8f16aa861bf8fc7dbc7005d24466fe404d",
+      "terminal_evidence": {
+        "schema": 1,
+        "actor_role": "C",
+        "event": "task_complete",
+        "verification_outcome": "passed",
+        "pins": {
+          "code_integrated_sha": "bb3dee8f16aa861bf8fc7dbc7005d24466fe404d"
+        }
+      }
+    }
+  ],
+  "promotion": {
+    "promoted_at": "2026-12-28T04:13:33.616Z",
+    "reviewed_head": "6077e1bb6b7559b52e227866d3e6f0e413715106",
+    "reviewed_base": "997658eee19c14cfbd2fe0f954dfe951665a10f8",
+    "integration_base": "1951ad08713364e919ccd24443578a6ae8cff0c5",
+    "integrated_sha": "bb3dee8f16aa861bf8fc7dbc7005d24466fe404d",
+    "review_attempt": 1,
+    "paths": [
+      "web/app.js",
+      "web/index.html"
+    ],
+    "worker_id": "R-laptop-01",
+    "role": "R",
+    "claim": {
+      "role": "R",
+      "worker_id": "R-laptop-01",
+      "claimed_at": "2026-12-28T04:13:05.081Z",
+      "heartbeat_at": "2026-12-28T04:13:05.081Z",
+      "base_sha": "9794e9dd4780e1a9220152e5fa7e5c019b4440f0"
+    },
+    "commands": [
+      {
+        "command": "node --test --test-reporter=tap (container, no network)",
+        "expected": "pass",
+        "observed": "pass"
+      }
+    ],
+    "missing_evidence": [],
+    "limitations": [
+      "Merged by coordination/promote.mjs: reviewed files are byte-identical; no model looked at the integration."
+    ],
+    "usage": {
+      "input_tokens": null,
+      "output_tokens": null,
+      "cache_read_tokens": null,
+      "cache_write_tokens": null,
+      "reported_cost": null,
+      "actual_charges": null,
+      "subscription_coverage": null,
+      "explanation": "Not exposed to the worker."
+    },
+    "elapsed_ms": 28535,
+    "provenance": {
+      "role": "R",
+      "worker_id": "R-laptop-01",
+      "session_id": null,
+      "harness": "coordination/promote.mjs",
+      "model": null,
+      "effort": null,
+      "routing": "deterministic script, no inference",
+      "contribution": "promote F-216",
+      "evidence_source": "record.json",
+      "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+    }
+  }
+}
