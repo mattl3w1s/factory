@@ -3866,14 +3866,8 @@
         "Deterministic offline evaluation: for each completed code task in coordination/archive/tasks with a recorded base and changed paths, index the repository at that base in a temporary checkout, run focusPlan and contextHint from src/graph.mjs on the task title and acceptance text, and report recall and precision of the changed files that existed at base, per task and overall, with the number of tasks skipped and why. --self-test on a fixture repository.",
         "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not."
       ],
-      "status": "promoting",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-28T04:33:36.431Z",
-        "heartbeat_at": "2026-12-28T04:33:36.431Z",
-        "base_sha": "bd131e643490a89fdadb36f277d0de3201897f72"
-      },
+      "status": "promoted",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -4165,8 +4159,84 @@
             "evidence_source": "origin/main bd131e643490a89fdadb36f277d0de3201897f72",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
+        },
+        {
+          "date": "2026-12-28T04:33:57.494Z",
+          "reason": "R recorded promote for F-220.",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": null,
+            "harness": "Claude Code",
+            "model": null,
+            "effort": null,
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "R recorded promote for F-220.",
+            "evidence_source": "origin/main f92f300b0e546d4e57fc5a5919154ed888e0a79d",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
         }
-      ]
+      ],
+      "promotion": {
+        "promoted_at": "2026-12-28T04:33:57.494Z",
+        "reviewed_head": "e9625717cb8291d2417087c46ac8322d73a9daf3",
+        "reviewed_base": "5e554a16dbceafa6bbcebebc0c4a0aab5b7a3b10",
+        "integration_base": "0e9be08275574b199abf74eeb7721eb06ed43a75",
+        "integrated_sha": "f92f300b0e546d4e57fc5a5919154ed888e0a79d",
+        "review_attempt": 1,
+        "paths": [
+          "docs/context.md",
+          "docs/tools/focus-eval.mjs"
+        ],
+        "worker_id": "R-laptop-01",
+        "role": "R",
+        "claim": {
+          "role": "R",
+          "worker_id": "R-laptop-01",
+          "claimed_at": "2026-12-28T04:33:36.431Z",
+          "heartbeat_at": "2026-12-28T04:33:36.431Z",
+          "base_sha": "bd131e643490a89fdadb36f277d0de3201897f72"
+        },
+        "commands": [
+          {
+            "command": "node --test --test-reporter=tap (container, no network)",
+            "expected": "pass",
+            "observed": "pass"
+          },
+          {
+            "command": "node docs/tools/focus-eval.mjs --self-test (container, no network)",
+            "expected": "pass",
+            "observed": "pass"
+          }
+        ],
+        "missing_evidence": [],
+        "limitations": [
+          "Merged by coordination/promote.mjs: reviewed files are byte-identical; no model looked at the integration."
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "actual_charges": null,
+          "subscription_coverage": null,
+          "explanation": "Not exposed to the worker."
+        },
+        "elapsed_ms": 21063,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-01",
+          "session_id": null,
+          "harness": "coordination/promote.mjs",
+          "model": null,
+          "effort": null,
+          "routing": "deterministic script, no inference",
+          "contribution": "promote F-220",
+          "evidence_source": "record.json",
+          "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+        }
+      }
     },
     {
       "id": "F-221",
@@ -9335,5 +9405,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T04:33:36.431Z"
+  "updated_at": "2026-12-28T04:33:57.494Z"
 }
