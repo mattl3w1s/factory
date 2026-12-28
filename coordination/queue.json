@@ -3771,15 +3771,105 @@
         "Implement the proposed increment in docs/agent-evidence/F-210.md on branch claude/f-210-context-index-choice-laptop01 (read it with git show) exactly, including its acceptance checks. No new dependencies and no paired trial.",
         "No protected path changes, no live solver trials, no new dependencies, missing telemetry is null and never zero. Run node --test."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-01",
-        "claimed_at": "2026-12-28T01:05:30.317Z",
-        "heartbeat_at": "2026-12-28T01:05:30.317Z",
-        "base_sha": "2a5905b2a3802197a53fe77092185350fdf16e3e"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-28T01:17:31.245Z",
+          "worker_id": "I-laptop-01",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "claimed_at": "2026-12-28T01:05:30.317Z",
+            "heartbeat_at": "2026-12-28T01:17:31.245Z",
+            "base_sha": "2a5905b2a3802197a53fe77092185350fdf16e3e"
+          },
+          "candidate": {
+            "branch": "claude/f-212-symbol-backend-laptop01",
+            "base_sha": "2a5905b2a3802197a53fe77092185350fdf16e3e",
+            "head_sha": "20628071e181da656f8a1765416497fe41ee885b",
+            "changed_paths": [
+              "docs/context.md",
+              "docs/tools/symbol-recall.mjs",
+              "src/context.mjs"
+            ]
+          },
+          "summary": "symbol results carry backend on both return paths; context.tool events written by src/context.mjs record backend copied from the result (null without one and for failed calls); new docs/tools/symbol-recall.mjs compares both backends on a fixture embedded in the script and reports Ctags as unavailable, with no counts, when absent; docs/context.md updated. Implements the increment in docs/agent-evidence/F-210.md at 6ad607d.",
+          "commands": [
+            {
+              "command": "mise exec -- node --test (host, candidate content before commit)",
+              "expected": "all pass",
+              "observed": "34 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "mise exec -- node docs/tools/symbol-recall.mjs --self-test (host)",
+              "expected": "pass",
+              "observed": "passed"
+            },
+            {
+              "command": "mise exec -- node docs/tools/symbol-recall.mjs (host)",
+              "expected": "regex counts; Ctags unavailable",
+              "observed": "regex: function 2/2, class 2/2, method 0/3, collision 1/2; universal-ctags available:false, kinds null"
+            },
+            {
+              "command": "candidate symbol-recall.mjs --self-test copied onto a detached base worktree",
+              "expected": "event assertions fail on base",
+              "observed": "AssertionError at the first event assertion"
+            },
+            {
+              "command": "docker run --network none --read-only --user 65534:65534 factory-verify:node24.11.0-age1.2.1 on a git archive of the head: node --test; symbol-recall.mjs --self-test",
+              "expected": "pass",
+              "observed": "34 pass, 0 fail, 0 skipped; self-test passed"
+            },
+            {
+              "command": "git diff --cached --check; git diff --name-only base head",
+              "expected": "clean, allowed paths only",
+              "observed": "clean; three allowed paths"
+            }
+          ],
+          "missing_evidence": [
+            "Not run against a real Universal Ctags: not installed on the host; an Alpine container attempt did not finish and was stopped, and a Debian container attempt failed on apt repository signature verification (not bypassed). The Ctags path was exercised only with a fake executable.",
+            "Base failure observed at the first assertion only; later assertions were not reached on base",
+            "No model run; no real agent context events"
+          ],
+          "limitations": [
+            "The acceptance names branch claude/f-210-context-index-choice-laptop01, which does not exist on origin. Used the approved attempt 2 report on claude/f-210-context-index-laptop01-a2 (6ad607d).",
+            "The recall fixture is embedded in the script (allowed_paths has no fixture file) and is a small smoke measure",
+            "check events from src/context-check.mjs have no backend field, as the design states",
+            "No paired trial, live solver trials, subagents or new dependencies; Universal Ctags installation remains an owner action"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Session counters and quota not exposed to the worker."
+          },
+          "elapsed_ms": 720928,
+          "retries": 0,
+          "interventions": 3,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "8761ed31-2c3e-468d-8f65-6ea1711fce73",
+            "harness": "Claude Code (Claude Agent SDK)",
+            "harness_version": "2.1.358",
+            "model": "Sonnet 5.6",
+            "provider": "Anthropic",
+            "model_version": "claude-sonnet-5-6",
+            "routing": "native Claude Code on owner laptop",
+            "effort": "medium",
+            "contribution": "F-212 implementation",
+            "evidence_source": "candidate 20628071e181da656f8a1765416497fe41ee885b",
+            "uncertainty": "Billing and token counters not verified. effort is from the session environment and harness_version from claude --version. interventions counts three progress requests from the session. elapsed_ms covers claim to submission only and includes a slow optional container check."
+          }
+        }
+      ],
       "reviews": [],
       "history": [
         {
