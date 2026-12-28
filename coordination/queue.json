@@ -4156,15 +4156,82 @@
         "Dispatched Claude workers get BASH_MAX_OUTPUT_LENGTH set to a stated limit between 8000 and 16000, unless the operator already set it; FACTORY_TOOL_OUTPUT_CAP=0 is the control. Confirm from the installed CLI what it does with longer output and record that. poll.mjs --self-test covers default, operator value and control.",
         "Do not edit existing tests. node --test passes. No paid trials or new dependencies; unknown is never zero. State the hypothesis, the metric from the usage ledger or session profile, and what was not measured."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-01",
-        "claimed_at": "2026-12-28T23:47:01.748Z",
-        "heartbeat_at": "2026-12-28T23:47:01.748Z",
-        "base_sha": "b9b4673ee09e4c5bc634942c0534d6baa4a5b640"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-28T23:51:50.262Z",
+          "candidate": {
+            "branch": "i/F-241-tool-output-cap",
+            "base_sha": "b9b4673ee09e4c5bc634942c0534d6baa4a5b640",
+            "head_sha": "3371dd56e57842f01296629f8a93eb8dd6f48255",
+            "changed_paths": [
+              "coordination/WORKER.md",
+              "coordination/poll.mjs"
+            ]
+          },
+          "summary": "Dispatched Claude workers now get BASH_MAX_OUTPUT_LENGTH=12000 unless the operator set it; FACTORY_TOOL_OUTPUT_CAP=0 is the control. WORKER.md records the CLI behavior, hypothesis, metric and what was not measured.",
+          "worker_id": "I-laptop-01",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "claimed_at": "2026-12-28T23:47:01.748Z",
+            "heartbeat_at": "2026-12-28T23:47:01.748Z",
+            "base_sha": "b9b4673ee09e4c5bc634942c0534d6baa4a5b640"
+          },
+          "commands": [
+            {
+              "command": "node coordination/poll.mjs --self-test",
+              "expected": "pass with default, operator and control cases",
+              "observed": "30 checks passed"
+            },
+            {
+              "command": "node --test --test-reporter=dot",
+              "expected": "pass",
+              "observed": "Dot output showed no failures (SQLite experimental warning only)"
+            },
+            {
+              "command": "claude 2.1.358 -p against a local mock API, temp config dir, fake key; Bash prints 20000 chars",
+              "expected": "capped run shows truncation, uncapped does not",
+              "observed": "Unset: 20000 chars inline. Env 12000: 2234-char persisted-output notice with 2KB preview and saved-file path. Adding the bashOutputMaxChars setting gave the same"
+            }
+          ],
+          "missing_evidence": [
+            "No token savings or quality measurement; no paid or live subscription session was run",
+            "Behavior for failed-command output and for output between the cap and 30000 other than 20000 chars was not tested"
+          ],
+          "limitations": [
+            "CLI help for bashOutputMaxChars says the env var alone only sizes the read-back window, contrary to the mock observation; server-side feature settings in a live session could differ",
+            "An operator's bashOutputMaxChars setting replaces the env var",
+            "The preview keeps the start of output, so a trailing test failure needs a read of the saved file"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 288514,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "cab187cb-ed96-4ad4-9fed-90ff285b82fe",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "submit F-241",
+            "evidence_source": "record.json",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -4196,6 +4263,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "I claims F-241 (claimed).",
             "evidence_source": "origin/main b9b4673ee09e4c5bc634942c0534d6baa4a5b640",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-28T23:51:50.262Z",
+          "reason": "I recorded submit for F-241.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "cab187cb-ed96-4ad4-9fed-90ff285b82fe",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "I recorded submit for F-241.",
+            "evidence_source": "origin/main b4eaea358919d0fab802e0a567563696478c5fa1",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -9801,5 +9884,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T23:47:01.748Z"
+  "updated_at": "2026-12-28T23:51:50.262Z"
 }
