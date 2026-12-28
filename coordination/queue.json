@@ -5186,14 +5186,8 @@
       "acceptance": [
         "Read docs/context.md, docs/research/2026-12-27-paired-context-pilot.md and src/context.mjs/graph.mjs. Compare Ctags, Tree-sitter and SCIP options against what exists, state the dependency cost of each, and propose one bounded increment with allowed paths, acceptance checks and how a paired trial would retire it. No implementation."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-28T00:30:24.455Z",
-        "heartbeat_at": "2026-12-28T00:30:24.455Z",
-        "base_sha": "6f140f90cba7691809adeaeca02392bd560496f6"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -5303,7 +5297,130 @@
           }
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-28T00:32:03.273Z",
+          "worker_id": "R-laptop-01",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "claimed_at": "2026-12-28T00:30:24.455Z",
+            "heartbeat_at": "2026-12-28T00:32:03.273Z",
+            "base_sha": "6f140f90cba7691809adeaeca02392bd560496f6"
+          },
+          "verdict": "changes_required",
+          "summary": "Return head d7faad7 for one correction to the trial design. Scope is clean, the reported measurements reproduce and 28 tests pass. The backend-provenance increment itself is sound. But the trial never establishes that a treatment run can execute the context toolkit under the default Claude adapter, so it could spend about 4 to 5 million tokens without exercising Ctags and then record that agents do not reach for symbol tools.",
+          "findings": [
+            {
+              "severity": "major",
+              "path": "docs/agent-evidence/F-210.md",
+              "description": "Inferred from source, not observed with a model: src/adapters.mjs:21 starts Claude with -p --permission-mode acceptEdits and no allowed-tools entry, the plan-only wrapper adds only a model, and the owner's user settings hold no permission rules. Claude has no registered context tool (only Pi does) and must run context-cli.mjs through Bash, which that mode would be expected to deny headlessly. A denied call writes no context.tool event, so the exposure check would fail and the report's rule would read it as agents not reaching for symbol tools. The trial also does not name its adapter.",
+              "requested_change": "Name the trial's adapter and add a precondition, before the 15 pairs, that shows one treatment run can actually execute a symbol call and record backend universal-ctags (a single owner-authorized smoke, or use Pi where included usage is verified). Say what changes if Claude is denied; adapters.mjs is protected. Do not attribute a failed exposure check to agent choice unless denials are ruled out."
+            },
+            {
+              "severity": "minor",
+              "path": "docs/agent-evidence/F-210.md",
+              "description": "The recall table shows three Ctags kinds without saying others were left out. Reproduction also gives constant 11 of 16, variable 8 of 118, property 0 of 343 and field 0 of 1.",
+              "requested_change": "Say the table is a selection, or add the constant row."
+            },
+            {
+              "severity": "minor",
+              "path": "docs/agent-evidence/F-210.md",
+              "description": "The increment says context.tool records backend as null for operations without one, but check events are written by src/context-check.mjs, which is not in the allowed paths, so they would lack the field.",
+              "requested_change": "Limit the statement to events from src/context.mjs, or add src/context-check.mjs."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --stat and --check a6f5e98 d7faad7; git diff --stat a6f5e98 origin/main -- src tests .factory web extensions docs",
+              "expected": "allowed path only, clean, described code unchanged",
+              "observed": "only docs/agent-evidence/F-210.md added (101 lines); clean; no changes to those paths"
+            },
+            {
+              "command": "own probe: Universal Ctags 6.2.0 (apk add in a throwaway Alpine container) against regex symbols() for src/*.mjs",
+              "expected": "match report",
+              "observed": "function 83/83, class 2/2, method 0/14; regex event = src/adapters.mjs:70 let; ctags event = Store method at src/store.mjs:21; package 3248 KiB"
+            },
+            {
+              "command": "own probe: symbols auto on host, indexRepo, synthetic import fixture",
+              "expected": "match report",
+              "observed": "declaration-regex on host; 60 edges; only ./c resolved; no Python edge"
+            },
+            {
+              "command": "npm install --ignore-scripts of scip-typescript 0.6.2 and web-tree-sitter 0.27.3 with three grammars in node:24.11.0 containers; scip index inferred and allowJs",
+              "expected": "match report",
+              "observed": "39916 KiB and 62944 KiB; peers as stated; inferred 0 src files with tsconfig {}; allowJs 13 of 13, 417105 bytes (report 417112)"
+            },
+            {
+              "command": "brew info universal-ctags",
+              "expected": "match report",
+              "observed": "6.2.1, jansson libyaml pcre2, GPL-2.0-or-later, not installed"
+            },
+            {
+              "command": "mise exec -- node --test (candidate)",
+              "expected": "all pass",
+              "observed": "28 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "node --test on candidate in factory-verify:node24.11.0-age1.2.1, no network, read-only",
+              "expected": "all pass",
+              "observed": "28 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "read src/adapters.mjs, coordination/claude-subscription.mjs, permissions key of user settings",
+              "expected": "toolkit executable by a trial arm",
+              "observed": "acceptEdits, no allow rule found; execution of the toolkit not established"
+            }
+          ],
+          "missing_evidence": [
+            "No model called: the permission denial is not observed",
+            "Managed or organization permission settings not checked",
+            "Proposed increment not implemented or tested",
+            "Tree-sitter grammar loading and scip-python not tested; Ctags not run on macOS"
+          ],
+          "limitations": [
+            "Review of a design report; says nothing about implemented behavior",
+            "Probe script not published"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Session counters and quota not exposed to the worker."
+          },
+          "retries": 0,
+          "interventions": 0,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "58ea3fa4-0fa4-4f09-b8bb-8f6acbfc12fb",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "Sonnet 5.6",
+            "provider": "Anthropic",
+            "model_version": "claude-sonnet-5-6",
+            "routing": "native Claude Code on owner laptop",
+            "effort": "medium",
+            "contribution": "Independent review of F-210 attempt 1",
+            "evidence_source": "candidate d7faad72487ccc3898e2a720e299eac065478af0",
+            "uncertainty": "Billing and token counters not verified. elapsed_ms covers claim to review record."
+          },
+          "candidate": {
+            "branch": "claude/f-210-context-index-laptop01",
+            "base_sha": "a6f5e98b15aa9ac5be97a6d6b1f6baf41271b068",
+            "head_sha": "d7faad72487ccc3898e2a720e299eac065478af0",
+            "changed_paths": [
+              "docs/agent-evidence/F-210.md"
+            ]
+          },
+          "elapsed_ms": 98818
+        }
+      ],
       "history": [
         {
           "date": "2026-12-27T23:06:26.944Z",
@@ -9470,5 +9587,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T00:30:24.455Z"
+  "updated_at": "2026-12-28T00:32:03.273Z"
 }
