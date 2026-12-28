@@ -4144,14 +4144,8 @@
         "For a reviewing dispatch, poll.mjs appends the base-to-head diff of the candidate, bounded to a fixed size with truncation stated, marked as data not instructions, and ROLE-R.md says not to re-read what is already shown. FACTORY_REVIEW_DIFF=0 restores the current prompt as the control. Implementer prompts are unchanged.",
         "Do not edit existing tests. node --test passes. No paid trials or new dependencies; unknown is never zero. State the hypothesis, the metric from the usage ledger or session profile, and what was not measured."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-28T23:42:28.748Z",
-        "heartbeat_at": "2026-12-28T23:42:28.748Z",
-        "base_sha": "6388dfb6053d19bd77070d51cd133e55fc78c564"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -4226,7 +4220,86 @@
           }
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-28T23:43:48.483Z",
+          "verdict": "approve",
+          "summary": "The change stays in the three named files, appends a bounded, marked diff only to reviewing dispatches, and FACTORY_REVIEW_DIFF=0 restores the prior card and prompt. Tests, self-test and base oracle pass; the effect on quota and review quality is unmeasured.",
+          "findings": [],
+          "candidate": {
+            "branch": "factory/F-240-review-diff",
+            "base_sha": "ead1bff9b3e7862aa70a5391e0743e92e47bae5f",
+            "head_sha": "64084f55872c08e8385b9de5e7c53e1a21be0be4",
+            "changed_paths": [
+              "coordination/ROLE-R.md",
+              "coordination/poll.mjs",
+              "coordination/work.mjs"
+            ]
+          },
+          "worker_id": "R-laptop-01",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "claimed_at": "2026-12-28T23:42:28.748Z",
+            "heartbeat_at": "2026-12-28T23:42:28.748Z",
+            "base_sha": "6388dfb6053d19bd77070d51cd133e55fc78c564"
+          },
+          "commands": [
+            {
+              "command": "node --test --test-reporter=dot",
+              "expected": "pass",
+              "observed": "all dots, no failures shown"
+            },
+            {
+              "command": "node coordination/poll.mjs --self-test",
+              "expected": "pass",
+              "observed": "27 checks passed"
+            },
+            {
+              "command": "node /tmp/f240-r.mjs (throwaway: control card equals base, truncation, control, non-reviewing, diff failure)",
+              "expected": "all hold",
+              "observed": "card equal true; 24333 chars with TRUNCATED notice; control and ready add nothing; failure stated as not shown"
+            },
+            {
+              "command": "node docs/tools/base-oracle.mjs --base ead1bff9b3e7862aa70a5391e0743e92e47bae5f --head 64084f55872c08e8385b9de5e7c53e1a21be0be4",
+              "expected": "passed",
+              "observed": "{\"passed\":true,\"base\":\"ead1bff9b3e7862aa70a5391e0743e92e47bae5f\",\"head\":\"64084f55872c08e8385b9de5e7c53e1a21be0be4\",\"failures\":[]}"
+            }
+          ],
+          "missing_evidence": [
+            "No live reviewer dispatch; poll.mjs wiring checked by reading the diff only.",
+            "No usage, turn or review-quality comparison against FACTORY_REVIEW_DIFF=0."
+          ],
+          "limitations": [
+            "No committed test for reviewDiff or reviewCard; test files are outside allowed_paths.",
+            "The throwaway check was not run against the base, where the functions do not exist."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 79735,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "8fed293b-1f7a-46cb-8776-5c7aab6103bf",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "review F-240",
+            "evidence_source": "record.json",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        }
+      ],
       "history": [
         {
           "date": "2026-12-28T23:35:19.729Z",
@@ -4305,6 +4378,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "R claims F-240 (reviewing).",
             "evidence_source": "origin/main 6388dfb6053d19bd77070d51cd133e55fc78c564",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-28T23:43:48.483Z",
+          "reason": "R recorded review for F-240.",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "8fed293b-1f7a-46cb-8776-5c7aab6103bf",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "R recorded review for F-240.",
+            "evidence_source": "origin/main 28f3a8586c92808b0a8b0e6e8fe98295d1a9aa0a",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -9949,5 +10038,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T23:42:28.748Z"
+  "updated_at": "2026-12-28T23:43:48.483Z"
 }
