@@ -4005,6 +4005,118 @@
           }
         }
       ]
+    },
+    {
+      "id": "F-217",
+      "title": "Summarize the usage ledger per task and role",
+      "kind": "code",
+      "priority": 6,
+      "depends_on": [],
+      "allowed_paths": [
+        "docs/tools/usage-report.mjs",
+        "docs/usage.md"
+      ],
+      "acceptance": [
+        "New read-only tool: given a usage ledger path (fields as written by docs/tools/claude-usage-shim.mjs) print per task and role the sessions, turns, and input, output, cache read and cache write tokens, plus errors. --split ISO-TIME compares sessions before and after with counts. Records without a task id are listed as unattributed, missing numbers stay unknown, malformed lines are counted and skipped. --self-test with synthetic records.",
+        "No new dependencies, unknown is never zero, node --test passes."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-28T03:35:26.494Z",
+          "reason": "Owner asked to keep building.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-claude-owner-session",
+            "harness": "Claude Code cloud",
+            "model": "Claude Sonnet",
+            "provider": "Anthropic",
+            "routing": "owner-directed session",
+            "effort": null,
+            "contribution": "next round",
+            "evidence_source": "review follow-ups and roadmap; owner direction to keep building",
+            "uncertainty": "token usage not exposed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-218",
+      "title": "Symbol recall: report which line each backend returned",
+      "kind": "code",
+      "priority": 7,
+      "depends_on": [],
+      "allowed_paths": [
+        "docs/tools/symbol-recall.mjs",
+        "docs/context.md"
+      ],
+      "acceptance": [
+        "Resolve the two open F-212 review findings: the collision row separates the backends by reporting the returned line and whether it is the method; --self-test works or fails with a clear message when the temp directory is noexec.",
+        "No new dependencies, unknown is never zero, node --test passes."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-28T03:35:26.494Z",
+          "reason": "Owner asked to keep building.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-claude-owner-session",
+            "harness": "Claude Code cloud",
+            "model": "Claude Sonnet",
+            "provider": "Anthropic",
+            "routing": "owner-directed session",
+            "effort": null,
+            "contribution": "next round",
+            "evidence_source": "review follow-ups and roadmap; owner direction to keep building",
+            "uncertainty": "token usage not exposed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-219",
+      "title": "Dashboard: compare two runs",
+      "kind": "code",
+      "priority": 8,
+      "depends_on": [
+        "F-216"
+      ],
+      "allowed_paths": [
+        "web/"
+      ],
+      "acceptance": [
+        "Pick two runs and see status, duration, tool calls, files changed, token usage and check results side by side with differences, marking unknown or partial values as such. Existing API only, textContent only, no sideways scroll at 390px, checked in a real browser with a fixture.",
+        "No new dependencies, unknown is never zero, node --test passes."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-28T03:35:26.494Z",
+          "reason": "Owner asked to keep building.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-claude-owner-session",
+            "harness": "Claude Code cloud",
+            "model": "Claude Sonnet",
+            "provider": "Anthropic",
+            "routing": "owner-directed session",
+            "effort": null,
+            "contribution": "next round",
+            "evidence_source": "review follow-ups and roadmap; owner direction to keep building",
+            "uncertainty": "token usage not exposed"
+          }
+        }
+      ]
     }
   ],
   "decisions": [
@@ -8498,6 +8610,22 @@
         "effort": null,
         "contribution": "queue-only coordinator transitions",
         "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
+        "uncertainty": "token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-28T03:35:26.494Z",
+      "decision": "Added F-217 to F-219.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "next round",
+        "evidence_source": "review follow-ups and roadmap; owner direction to keep building",
         "uncertainty": "token usage not exposed"
       }
     }
