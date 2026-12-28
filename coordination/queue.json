@@ -4456,14 +4456,8 @@
         "Resolve the two open F-212 review findings: the collision row separates the backends by reporting the returned line and whether it is the method; --self-test works or fails with a clear message when the temp directory is noexec.",
         "No new dependencies, unknown is never zero, node --test passes."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-28T03:41:09.769Z",
-        "heartbeat_at": "2026-12-28T03:41:09.769Z",
-        "base_sha": "c315ab57a18f4651cba1549a63fea2f010651ca0"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -4541,7 +4535,94 @@
           }
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-28T03:41:49.612Z",
+          "verdict": "approve",
+          "summary": "Both F-212 findings named in the acceptance are resolved. The collision row reports each returned line with isMethod, and --self-test under a noexec TMPDIR exits 1 naming the directory, EACCES and TMPDIR. Only the two allowed files changed; no dependencies added; unavailable Ctags still has null kinds; node --test passes.",
+          "findings": [],
+          "candidate": {
+            "branch": "candidate/F-218",
+            "base_sha": "a2955e790767e3e227e2781ea9df806b7fc1ffae",
+            "head_sha": "555d82400e93a6969715c5b768f015333c9068c4",
+            "changed_paths": [
+              "docs/context.md",
+              "docs/tools/symbol-recall.mjs"
+            ]
+          },
+          "worker_id": "R-laptop-01",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "claimed_at": "2026-12-28T03:41:09.769Z",
+            "heartbeat_at": "2026-12-28T03:41:09.769Z",
+            "base_sha": "c315ab57a18f4651cba1549a63fea2f010651ca0"
+          },
+          "commands": [
+            {
+              "command": "git diff --stat a2955e7 555d824",
+              "expected": "only allowed_paths",
+              "observed": "docs/context.md and docs/tools/symbol-recall.mjs; candidate base differs from origin/main at fetch time only in coordination/queue.json"
+            },
+            {
+              "command": "node --test",
+              "expected": "all pass",
+              "observed": "39 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "node docs/tools/symbol-recall.mjs --self-test",
+              "expected": "passes",
+              "observed": "passed, exit 0"
+            },
+            {
+              "command": "node docs/tools/symbol-recall.mjs",
+              "expected": "collision row lists returned line; unavailable Ctags has no counts",
+              "observed": "regex collision 1 of 2, returned line 17 isMethod false; universal-ctags available false, kinds null"
+            },
+            {
+              "command": "candidate measure/self-test code grafted onto the base scoring, --self-test",
+              "expected": "fails on base",
+              "observed": "AssertionError: base collision row has no returned field"
+            },
+            {
+              "command": "TMPDIR=<HFS+ image mounted noexec> node docs/tools/symbol-recall.mjs --self-test (candidate, then base)",
+              "expected": "candidate clear message; base unclear failure",
+              "observed": "candidate exit 1 with EACCES and TMPDIR message; base AssertionError 'declaration-regex' != 'universal-ctags'"
+            }
+          ],
+          "missing_evidence": [
+            "No run against a real Universal Ctags: the ctags on PATH is not Universal Ctags. Real-backend collision lines are unmeasured; only stand-in scripts were exercised."
+          ],
+          "limitations": [
+            "The noexec message is thrown uncaught, so a stack trace accompanies it; not considered a defect.",
+            "No vendor integration tests were run."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 39843,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "d2b9e1eb-e044-4fc5-ac7e-ef8809c6a4e1",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "review F-218",
+            "evidence_source": "record.json",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        }
+      ],
       "history": [
         {
           "date": "2026-12-28T03:35:26.494Z",
@@ -4620,6 +4701,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "R claims F-218 (reviewing).",
             "evidence_source": "origin/main c315ab57a18f4651cba1549a63fea2f010651ca0",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-28T03:41:49.612Z",
+          "reason": "R recorded review for F-218.",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "d2b9e1eb-e044-4fc5-ac7e-ef8809c6a4e1",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "R recorded review for F-218.",
+            "evidence_source": "origin/main d5388a9dfc9eb9abe5608d32a8d1ba1663dcdfc9",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -9239,5 +9336,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T03:41:09.769Z"
+  "updated_at": "2026-12-28T03:41:49.612Z"
 }
