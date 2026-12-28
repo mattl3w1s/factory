@@ -243,6 +243,9 @@ Sessions are numbered in argument order. Each has `main` and one `sidechains` en
 - `null` means unknown, never zero. A tool's `result_chars` is `null` if any result size is unknown; `known_result_chars` covers the rest. `main` is `null` if no main-chain response was found.
 - `reread_chars_estimate` is result characters times later turns in the same chain, up to a compaction. It is an estimate in characters, not tokens or cost.
 - Input characters are the length of the tool input as JSON.
+- `bash_categories` gives calls and result characters for Bash calls in the fixed categories `task_brief` (`coordination/work.mjs brief`), `diff` (`git diff`, `git show`, `diff`), `file_read` (`cat`, `head`, `tail`, `nl`, `sed -n`), `search` (`grep`, `rg`, `find`, `git grep`), `test_run` (`node --test`, `--self-test`, `npm test`), `git` (other `git`) and `other` (anything unrecognized). No command text is printed. As above, `result_chars` is `null` if any result size in the category is unknown.
+- A compound call counts once, under its first command after `cd`, `echo`, `printf`, `pwd`, `export` and `set`; its whole result goes to that category. This lexical guess does not look inside scripts, aliases or wrappers.
+- F-239 hypothesis: a few categories (diffs, file reads, task briefs) make up most Bash result characters in worker sessions. Metric: `bash_categories` result characters per session. Not measured: no real worker session was profiled for this change (only synthetic self-test records), so the hypothesis is untested, and tokens, cost and quality effects are unknown.
 - Record types other than `user` and `assistant`, including unrecognized ones, are counted in `other_record_types`; unparseable lines in `malformed_lines`.
 - System prompt, tool schemas and attachments are not broken down. Subagent transcripts stored in separate files are profiled only if you pass them.
 

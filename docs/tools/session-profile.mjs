@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Offline, read-only profile of what fills a Claude Code session.
 // Usage: node docs/tools/session-profile.mjs FILE.jsonl... | --self-test
-// Session files are untrusted private data. Only counts, sizes and sanitized
-// tool and record type names are printed: never message, command or file
+// Session files are untrusted private data. Only counts, sizes, fixed Bash
+// category names and sanitized tool and record type names are printed: never message, command or file
 // contents or paths.
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs';
@@ -17,7 +17,9 @@ const NOT_MEASURED = [
   'reread_chars_estimate is result characters times later turns in the same chain, up to a compaction. It ignores caching, trimming and pricing.',
   'Non-text results (images, tool references) and calls without a result have unknown size.',
   'Subagent transcripts in separate files are profiled only when those files are given.',
+  'Bash categories are a lexical guess from one command of each call; scripts, aliases and later commands in a compound call are not inspected.',
 ];
+const BASH_CATEGORIES = ['task_brief', 'diff', 'file_read', 'search', 'test_run', 'git', 'other'];
 const FIELDS = { input: 'input_tokens', output: 'output_tokens', cache_read: 'cache_read_input_tokens', cache_write: 'cache_creation_input_tokens' };
 
 const isObject = v => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -29,6 +31,41 @@ function resultChars(content) {
   if (typeof content === 'string') return content.length;
   if (!Array.isArray(content)) return null;
   return sum(content.map(b => b?.type === 'text' && typeof b.text === 'string' ? b.text.length : null));
+}
+
+// Returns only a member of BASH_CATEGORIES, never any part of the command.
+// The first command that is not mere setup or printing decides the whole call.
+function bashCategory(command) {
+  if (typeof command !== 'string') return 'other';
+  const segments = [''];
+  for (const [part] of command.matchAll(/\\[\s\S]|"(?:\\[\s\S]|[^"\\])*"|'[^']*'|&&|\|\||[;|\n]|[\s\S]/g)) {
+    if (['&&', '||', ';', '|', '\n'].includes(part)) segments.push('');
+    else segments[segments.length - 1] += part;
+  }
+  for (const segment of segments) {
+    const words = segment.trim().split(/\s+/);
+    while (/^[A-Za-z_]\w*=/.test(words[0])) words.shift();
+    const [path = '', ...args] = words;
+    const program = path.slice(path.lastIndexOf('/') + 1);
+    if (['', 'cd', 'echo', 'printf', 'pwd', 'export', 'set'].includes(program) || program.startsWith('#')) continue;
+    if (program === 'git') {
+      while (args[0]?.startsWith('-')) args.splice(0, ['-C', '-c'].includes(args[0]) ? 2 : 1);
+      if (args[0] === 'diff' || args[0] === 'show') return 'diff';
+      return args[0] === 'grep' ? 'search' : 'git';
+    }
+    if (program === 'node') {
+      if (args.includes('--test') || args.includes('--self-test')) return 'test_run';
+      return /(^|\/)coordination\/work\.mjs$/.test(args[0]) && args[1] === 'brief' ? 'task_brief' : 'other';
+    }
+    if (program === 'npm') return args[0] === 'test' || (args[0] === 'run' && args[1] === 'test') ? 'test_run' : 'other';
+    if (program === 'diff') return 'diff';
+    if (['grep', 'rg', 'find'].includes(program)) return 'search';
+    // Writing through cat or editing through sed is not a read.
+    if (['cat', 'head', 'tail', 'nl'].includes(program)) return /(^|[^0-9&])>|<</.test(segment) ? 'other' : 'file_read';
+    if (program === 'sed') return args.includes('-n') ? 'file_read' : 'other';
+    return 'other';
+  }
+  return 'other';
 }
 
 const newChain = () => ({ messages: new Map(), calls: new Map(), turns: 0, compactions: [], noId: 0, synthetic: 0 });
@@ -54,7 +91,7 @@ function profile(text) {
     const c = chain();
     const call = id => {
       const k = typeof id === 'string' && id ? id : Symbol(anonymous++);
-      return c.calls.get(k) ?? c.calls.set(k, { tool: 'unrecognized', used: false, input: null, result: null, seen: false, at: 0 }).get(k);
+      return c.calls.get(k) ?? c.calls.set(k, { tool: 'unrecognized', used: false, category: null, input: null, result: null, seen: false, at: 0 }).get(k);
     };
     if (r.type === 'assistant') {
       // Locally generated notices are not model calls.
@@ -69,7 +106,8 @@ function profile(text) {
       }
       for (const b of blocks) if (b.type === 'tool_use') {
         const input = b.input === undefined ? null : JSON.stringify(b.input).length;
-        Object.assign(call(b.id), { tool: label(b.name), used: true, input });
+        const category = b.name === 'Bash' ? bashCategory(b.input?.command) : null;
+        Object.assign(call(b.id), { tool: label(b.name), used: true, category, input });
       }
     } else for (const b of blocks) if (b.type === 'tool_result') {
       const entry = call(b.tool_use_id);
@@ -107,12 +145,22 @@ function summarize(c) {
       reread_chars_estimate: sum(own.map(e => e.reread)),
     };
   }
+  const bash_categories = Object.fromEntries(BASH_CATEGORIES.map(category => {
+    const own = calls.filter(e => e.category === category);
+    return [category, {
+      calls: own.length,
+      result_chars: sum(own.map(e => e.result)),
+      known_result_chars: own.reduce((a, e) => a + (e.result ?? 0), 0),
+      unknown_results: own.filter(e => e.result === null).length,
+    }];
+  }));
   return {
     first_call_tokens: { ...first, prompt_total: sum([first.input, first.cache_read, first.cache_write]) },
     turns: c.turns,
     tokens: totals,
     tool_calls: calls.filter(e => e.used).length,
     tools,
+    bash_categories,
     largest_results: calls.filter(e => e.result !== null).sort((a, b) => b.result - a.result).slice(0, 5)
       .map(e => ({ tool: e.tool, chars: e.result })),
     compactions: c.compactions.length,
@@ -137,6 +185,19 @@ function selfTest() {
   const use = (id, name) => ({ type: 'tool_use', id, name, input: { command: secret } });
   const result = (id, content, extra = {}) => ({ type: 'user', message: { content: [{ type: 'tool_result', tool_use_id: id, content }] }, ...extra });
   const side = { isSidechain: true, agentId: 'a' };
+  const commands = {
+    task_brief: ['node coordination/work.mjs brief F-000'],
+    diff: ['git diff HEAD', 'cd /x && git -C /y --no-pager show HEAD', 'diff a b'],
+    file_read: ['cat a', "sed -n '1,9p' a", 'echo "; git diff"; head -5 a 2>/dev/null'],
+    search: ['grep -rn x . | head', 'A=1 /usr/bin/rg x', 'git grep x', 'find . -name x'],
+    test_run: ['node --test --test-reporter=dot', 'node a.mjs --self-test', 'npm test'],
+    git: ['git status --short', 'git log -1 && cat a'],
+    other: ['unknown-tool SECRET', 'cat > a <<EOF\ngit diff\nEOF', 'sed -i s/a/b/ a', 'node coordination/work.mjs submit F-000 r.json', 'bash -c "cat a"', 'echo hi', '', 7, undefined],
+  };
+  const shell = Object.values(commands).flat().flatMap((command, i) => [
+    say(`c${i}`, [{ type: 'tool_use', id: `b${i}`, name: 'Bash', input: { command } }]),
+    result(`b${i}`, 'ab'),
+  ]);
   const records = [
     say('m1', [{ type: 'text', text: secret }]),
     say('m1', [use('t1', 'Bash')]),
@@ -160,6 +221,15 @@ function selfTest() {
     writeFileSync(file, records.map(r => JSON.stringify(r)).join('\n') + '\nnot json\n');
     writeFileSync(bare, JSON.stringify({ type: 'assistant', message: { content: [] } }));
     const run = args => execFileSync(process.execPath, [fileURLToPath(import.meta.url), ...args], { encoding: 'utf8', stdio: 'pipe' });
+    const mixed = join(dir, 'c.jsonl');
+    writeFileSync(mixed, shell.map(r => JSON.stringify(r)).join('\n'));
+    const categorized = run([mixed]);
+    assert.ok(!categorized.includes('SECRET') && !categorized.includes('git diff'), 'no command text printed');
+    const { bash_categories } = JSON.parse(categorized).sessions[0].main;
+    for (const [category, list] of Object.entries(commands)) {
+      assert.deepEqual(bash_categories[category], { calls: list.length, result_chars: list.length * 2, known_result_chars: list.length * 2, unknown_results: 0 }, category);
+    }
+    assert.deepEqual(Object.keys(bash_categories), BASH_CATEGORIES);
     const printed = run([file, bare]);
     assert.ok(!printed.includes('SECRET') && !printed.includes(dir), 'no content or paths printed');
     const [full, unknown] = JSON.parse(printed).sessions;
@@ -175,6 +245,8 @@ function selfTest() {
     assert.equal(m.tools.Read.reread_chars_estimate, null);
     assert.equal(m.tools.unrecognized.result_chars, null, 'call without a result');
     assert.deepEqual(m.largest_results[0], { tool: 'Bash', chars: secret.length });
+    assert.equal(m.bash_categories.other.calls, 2);
+    assert.deepEqual(m.bash_categories.git, { calls: 0, result_chars: 0, known_result_chars: 0, unknown_results: 0 });
     assert.equal(full.sidechains.length, 1);
     assert.equal(full.sidechains[0].tools.Grep.result_chars, 0);
     assert.deepEqual(full.other_record_types, { system: 1, 'brand-new-type': 2, unrecognized: 1 });
