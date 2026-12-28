@@ -12,6 +12,33 @@ const usd=n=>!known(n)?'Unknown':n>0&&n<0.0001?'<$0.0001':'$'+n.toFixed(4);
 const num=n=>known(n)?n.toLocaleString():'Unknown';
 const fields=[['input','Input tokens',num],['output','Output tokens',num],['cacheRead','Cache read tokens',num],['cacheWrite','Cache write tokens',num],['usd','Reported cost (not a subscription charge)',usd]];
 const active=r=>['queued','running','verifying'].includes(r.status);
+// End time of each finished run, from its final status event; null when none was found.
+const endTimes=new Map(),endCursors=new Map();
+const endEvent=(list,status)=>list.find(e=>e.kind==='run.'+status)?.ts;
+function duration(ms){
+  if(!known(ms)||ms<0)return 'Unknown';
+  if(ms<10000)return (Math.floor(ms/100)/10).toFixed(1)+'s';
+  const s=Math.floor(ms/1000),m=Math.floor(s/60),h=Math.floor(m/60);
+  return (h?h+'h ':'')+(m?m%60+'m ':'')+s%60+'s';
+}
+function runTime(r){
+  if(active(r))return ['Elapsed',duration(Date.now()-Date.parse(r.created))];
+  return ['Duration',endTimes.has(r.id)?duration(Date.parse(endTimes.get(r.id))-Date.parse(r.created)):'Checking…'];
+}
+// Runs have no end time of their own, so read their events: a few pages per refresh, newest first.
+async function loadEndTimes(){
+  let found=false;
+  for(let requests=0;requests<5;requests++){
+    const r=runs.find(x=>x.id!==selected&&!active(x)&&!endTimes.has(x.id));
+    if(!r)break;
+    let batch=[];
+    try{batch=await api('/api/runs/'+r.id+'/events?after='+(endCursors.get(r.id)||0));}catch{}
+    const end=endEvent(batch,r.status);
+    if(end||batch.length<500){endTimes.set(r.id,end??null);found=true;}
+    else endCursors.set(r.id,batch.at(-1).seq);
+  }
+  return found;
+}
 function row(cells){
   const tr=document.createElement('tr');
   for(const value of cells){const td=document.createElement('td');td.textContent=value;tr.append(td);}
@@ -128,7 +155,8 @@ function renderRuns(){
     const b=document.createElement('button');b.type='button';b.className='run'+(r.id===selected?' selected':'');
     const status=document.createElement('small');status.className='state '+r.status;status.textContent=r.status.toUpperCase()+' · '+r.spec.adapter;
     const title=document.createElement('span');title.textContent=r.spec.prompt;
-    const date=document.createElement('small');date.textContent=new Date(r.created).toLocaleString();
+    const date=document.createElement('small');const [label,time]=runTime(r);
+    date.textContent=new Date(r.created).toLocaleString()+' · '+label.toLowerCase()+' '+time;
     b.append(status,title,date);b.addEventListener('click',()=>select(r.id));$('runs').append(b);
   }
 }
@@ -136,16 +164,20 @@ function renderSummary(){
   const r=runs.find(x=>x.id===selected);if(!r)return;
   text('run-title',r.status.toUpperCase()+' · '+r.spec.adapter);
   text('run-meta',r.id+' · '+r.spec.context+' context');
-  $('cancel').disabled=!active(r);
+  $('cancel').disabled=!active(r);$('again').disabled=false;
   const facts=[['Status',r.status],['Solver route',r.spec.adapter],['Requested model',r.spec.model||'Native default'],['Reported model',reportedModels()],['Verification',verification(r)],['Candidate',candidate(r)],...efficiency(r)];
   const usage=fields.map(f=>runCoverage(r,f));
   const raw=r.result?JSON.stringify(r.result,null,2):'';
   // Rebuild only on change so polling does not reset selection or the open result.
   const signature=JSON.stringify([r.id,facts,usage,raw]);
-  if(signature===summaryShown)return;
+  const [timeLabel,time]=runTime(r);
+  // The clock changes on every poll, so update it in place instead of rebuilding.
+  if(signature===summaryShown){text('time-label',timeLabel);text('time',time);return;}
   summaryShown=signature;
   const list=document.createElement('dl');
   for(const [name,value] of facts){const dt=document.createElement('dt');dt.textContent=name;const dd=document.createElement('dd');dd.textContent=value;list.append(dt,dd);}
+  const clockName=element('dt','',timeLabel),clock=element('dd','',time);clockName.id='time-label';clock.id='time';
+  list.children[1].after(clockName,clock);
   const table=document.createElement('table');const body=document.createElement('tbody');
   body.append(...usage.map(row));table.append(body);
   const wrap=document.createElement('div');wrap.className='tablewrap';wrap.append(table);
@@ -177,6 +209,8 @@ async function refreshEvents(){
   // The events endpoint returns at most 500 rows per request.
   // If the run finished while this request was in flight, its last events may be missing.
   caughtUp=batch.length<500&&(!wasUnfinished||unfinished());
+  const r=runs.find(x=>x.id===id);
+  if(r&&!active(r)){const end=endEvent(events,r.status);if(end||caughtUp)endTimes.set(id,end??null);}
   renderSummary();
   if(view==='prompt')renderPrompt();
   if(view==='context')renderContext();
@@ -347,6 +381,7 @@ async function refresh(){
     if(!selected&&runs.length)await select(runs[0].id);
     // Render only after the events: a new final status with older events looks like an incomplete stream.
     else await refreshEvents();
+    if(await loadEndTimes())renderRuns();
   }catch(e){text('notice',e.message);if(!runs.length)loadFailed();}finally{loading=false;}
 }
 $('task').addEventListener('submit',async e=>{
@@ -357,6 +392,24 @@ $('task').addEventListener('submit',async e=>{
   }catch(e){text('notice',e.message);}
 });
 $('cancel').addEventListener('click',async()=>{try{await api('/api/runs/'+selected+'/cancel',{});}catch(e){text('notice',e.message);}});
+// Fills the form only; the user still has to press Start run.
+$('again').addEventListener('click',()=>{
+  const spec=runs.find(x=>x.id===selected)?.spec;if(!spec)return;
+  const kept=[];
+  const choose=(id,value,name)=>{
+    const option=[...$(id).options].find(o=>o.value===value);
+    if(option&&!option.disabled)$(id).value=value;else kept.push(name);
+  };
+  const number=(id,value,name)=>{if(known(value))$(id).value=Math.ceil(value);else kept.push(name);};
+  $('prompt').value=spec.prompt;
+  $('model').value=spec.model||'';
+  choose('adapter',spec.adapter,'solver');
+  choose('context',spec.context,'context');
+  number('focus-limit',spec.focusLimit,'initial focus files');
+  number('timeout',known(spec.timeoutMs)?spec.timeoutMs/1000:null,'timeout');
+  text('notice','Copied to the form, not submitted.'+(kept.length?' Unavailable, so left unchanged: '+kept.join(', ')+'.':''));
+  $('task').scrollIntoView();$('prompt').focus({preventScroll:true});
+});
 $('filter').addEventListener('input',()=>{$('events').replaceChildren();events.forEach(appendEvent);});
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
 async function init(){
