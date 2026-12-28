@@ -3854,14 +3854,8 @@
         "Pick two runs and see status, duration, tool calls, files changed, token usage and check results side by side with differences, marking unknown or partial values as such. Existing API only, textContent only, no sideways scroll at 390px, checked in a real browser with a fixture.",
         "No new dependencies, unknown is never zero, node --test passes."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-28T04:18:38.503Z",
-        "heartbeat_at": "2026-12-28T04:18:38.503Z",
-        "base_sha": "25f83bea22b674166be854069865e92bba14b760"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -3939,7 +3933,88 @@
           }
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-28T04:19:53.990Z",
+          "verdict": "approve",
+          "summary": "Meets acceptance. Only web/app.js, index.html and style.css change. Existing API only, DOM text via textContent, no dependencies. Unknown and partial values stayed unknown or labelled in an independent real-browser run; event paging past 500 works; no sideways scroll at 390px.",
+          "findings": [],
+          "candidate": {
+            "branch": "i-laptop-01/F-219",
+            "base_sha": "ec4c440d66e5376111ee2ba4d47b25e89974be1f",
+            "head_sha": "c825a11ca64dea2283d183747bdb38bdd1f848a5",
+            "changed_paths": [
+              "web/app.js",
+              "web/index.html",
+              "web/style.css"
+            ]
+          },
+          "worker_id": "R-laptop-01",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "claimed_at": "2026-12-28T04:18:38.503Z",
+            "heartbeat_at": "2026-12-28T04:18:38.503Z",
+            "base_sha": "25f83bea22b674166be854069865e92bba14b760"
+          },
+          "commands": [
+            {
+              "command": "git diff ec4c440d c825a11 (full diff read; web/ on origin/main 068a912 unchanged since the candidate base)",
+              "expected": "only web/ paths",
+              "observed": "3 web files, +129/-3"
+            },
+            {
+              "command": "node --check web/app.js",
+              "expected": "no syntax errors",
+              "observed": "passed"
+            },
+            {
+              "command": "node --test on the candidate head",
+              "expected": "all pass",
+              "observed": "42 tests, 42 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "reviewer-written temporary script: headless Chrome over DevTools against the real dashboard server with a seeded store (claude complete, pi cancelled with 600 tool calls and partial usage, cursor queued), at 390px and 1280px",
+              "expected": "comparison renders, unknown/partial labelled, markup stays text, no sideways scroll, no script exceptions",
+              "observed": "as expected; same-run pair rejected; 600 calls counted; scrollWidth 390 and 1280; no img element or script execution; no exceptions; one 390px screenshot inspected"
+            }
+          ],
+          "missing_evidence": [
+            "No real provider runs compared; fixture events only",
+            "No committed browser test (tests/ outside allowed_paths)",
+            "The feature was not run against the base: the panel does not exist there, as the diff shows"
+          ],
+          "limitations": [
+            "Comparison is a snapshot",
+            "Run choice lists are rebuilt when any run's status or the run list changes, which may close an open list",
+            "All events of both runs are loaded into the browser"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 75487,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "ab4e617f-415e-4d09-9b90-05678f619837",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "review F-219",
+            "evidence_source": "record.json",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        }
+      ],
       "history": [
         {
           "date": "2026-12-28T03:35:26.494Z",
@@ -4018,6 +4093,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "R claims F-219 (reviewing).",
             "evidence_source": "origin/main 25f83bea22b674166be854069865e92bba14b760",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-28T04:19:53.990Z",
+          "reason": "R recorded review for F-219.",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "ab4e617f-415e-4d09-9b90-05678f619837",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "R recorded review for F-219.",
+            "evidence_source": "origin/main 85a565705120f87d41e1168e01d01f2dde5aa19c",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -8759,5 +8850,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T04:18:38.503Z"
+  "updated_at": "2026-12-28T04:19:53.990Z"
 }
