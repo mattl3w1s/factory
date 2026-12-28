@@ -1,0 +1,384 @@
+{
+  "id": "F-239",
+  "title": "Show which commands fill worker sessions",
+  "kind": "code",
+  "priority": 10,
+  "depends_on": [],
+  "allowed_paths": [
+    "docs/tools/session-profile.mjs",
+    "docs/usage.md"
+  ],
+  "acceptance": [
+    "session-profile.mjs also reports calls and result characters by a fixed, sanitized command category for Bash (for example task brief, diff, file read, search, test run, git, other). No command text, paths or file contents are ever printed. --self-test covers each category and that unknown commands stay \"other\".",
+    "Do not edit existing tests. node --test passes. No paid trials or new dependencies; unknown is never zero. State the hypothesis, the metric from the usage ledger or session profile, and what was not measured."
+  ],
+  "status": "complete",
+  "claim": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "submitted_at": "2026-12-28T23:36:32.739Z",
+      "candidate": {
+        "branch": "factory/F-239-bash-categories",
+        "base_sha": "84a03e2c06104d94cfb84fceb94c1d7311e904dc",
+        "head_sha": "52fc0c348e6417dfae4db3df60c1589c18076892",
+        "changed_paths": [
+          "docs/tools/session-profile.mjs",
+          "docs/usage.md"
+        ]
+      },
+      "summary": "session-profile.mjs now reports Bash calls and result characters per chain in fixed bash_categories, without printing command text; --self-test covers every category and unknown commands. docs/usage.md states the hypothesis, metric and what was not measured.",
+      "worker_id": "I-laptop-01",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "claimed_at": "2026-12-28T23:35:31.131Z",
+        "heartbeat_at": "2026-12-28T23:35:31.131Z",
+        "base_sha": "84a03e2c06104d94cfb84fceb94c1d7311e904dc"
+      },
+      "commands": [
+        {
+          "command": "node docs/tools/session-profile.mjs --self-test",
+          "expected": "pass",
+          "observed": "self-test passed"
+        },
+        {
+          "command": "node --test --test-reporter=dot",
+          "expected": "all pass",
+          "observed": "dot output showed no failures"
+        }
+      ],
+      "missing_evidence": [
+        "No real worker session was profiled, so the hypothesis about which categories dominate is untested."
+      ],
+      "limitations": [
+        "Classification is lexical: a compound call counts once under its first non-setup command, and scripts, aliases and wrappers such as bash -c or timeout fall under other."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "actual_charges": null,
+        "subscription_coverage": null,
+        "explanation": "Not exposed to the worker."
+      },
+      "elapsed_ms": 61608,
+      "provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "session_id": "01b58df4-6674-4a25-8992-928fcad576f8",
+        "harness": "Claude Code",
+        "model": null,
+        "effort": "medium",
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "submit F-239",
+        "evidence_source": "record.json",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "reviewed_at": "2026-12-28T23:38:38.982Z",
+      "verdict": "approve",
+      "summary": "session-profile.mjs adds per-chain Bash call and result-character counts under seven fixed category names, and only those names are output. Changes stay within allowed_paths, self-test assertions are only added, and docs/usage.md states the hypothesis, metric and what was not measured.",
+      "findings": [],
+      "candidate": {
+        "branch": "factory/F-239-bash-categories",
+        "base_sha": "84a03e2c06104d94cfb84fceb94c1d7311e904dc",
+        "head_sha": "52fc0c348e6417dfae4db3df60c1589c18076892",
+        "changed_paths": [
+          "docs/tools/session-profile.mjs",
+          "docs/usage.md"
+        ]
+      },
+      "worker_id": "R-laptop-01",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "claimed_at": "2026-12-28T23:37:37.690Z",
+        "heartbeat_at": "2026-12-28T23:37:37.690Z",
+        "base_sha": "da34d618c62852bef2a6c086657c2567d7543b57"
+      },
+      "commands": [
+        {
+          "command": "node docs/tools/session-profile.mjs --self-test",
+          "expected": "pass",
+          "observed": "self-test passed, exit 0"
+        },
+        {
+          "command": "node --test --test-reporter=dot",
+          "expected": "all pass",
+          "observed": "exit 0, only passing dots in the output shown"
+        },
+        {
+          "command": "timing probe of bashCategory on large quoted, unterminated-quote and escape-heavy commands",
+          "expected": "a fixed category without error or hang",
+          "observed": "all returned a category, slowest 168 ms"
+        },
+        {
+          "command": "git log 84a03e2..origin/main -- docs/tools/session-profile.mjs docs/usage.md",
+          "expected": "no conflicting changes",
+          "observed": "no commits"
+        }
+      ],
+      "missing_evidence": [
+        "No real worker session was profiled, so the hypothesis about which categories dominate is untested."
+      ],
+      "limitations": [
+        "The new self-test was not run against the base; the base diff shows bash_categories is absent there.",
+        "base-oracle was not run: both paths are under docs, which the project policy does not protect.",
+        "Classification is lexical, as documented; for example git show of a file counts as diff."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "actual_charges": null,
+        "subscription_coverage": null,
+        "explanation": "Not exposed to the worker."
+      },
+      "elapsed_ms": 61292,
+      "provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": "cd052564-14b3-4e61-ae04-cafc7cc341e9",
+        "harness": "Claude Code",
+        "model": null,
+        "effort": "medium",
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "review F-239",
+        "evidence_source": "record.json",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-28T23:35:19.729Z",
+      "reason": "In 16 recent sessions Bash results were about 468k characters over 100 calls, against 77k cache-write tokens of first prompt out of 377k; the profile cannot say which commands.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-laptop-owner-session",
+        "harness": "Claude Code",
+        "model": "claude-sonnet-5-6",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "queue optimization tasks",
+        "evidence_source": "usage ledger (99 sessions) and session profile of 16 recent worker sessions",
+        "uncertainty": "coordinator token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-28T23:35:31.131Z",
+      "reason": "I claims F-239 (claimed).",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "session_id": null,
+        "harness": "Claude Code",
+        "model": null,
+        "effort": null,
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "I claims F-239 (claimed).",
+        "evidence_source": "origin/main 84a03e2c06104d94cfb84fceb94c1d7311e904dc",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    },
+    {
+      "date": "2026-12-28T23:36:32.739Z",
+      "reason": "I recorded submit for F-239.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "session_id": "01b58df4-6674-4a25-8992-928fcad576f8",
+        "harness": "Claude Code",
+        "model": null,
+        "effort": "medium",
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "I recorded submit for F-239.",
+        "evidence_source": "origin/main 8c0a9100615b8aecf6ac279ebdb73c1198b31064",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    },
+    {
+      "date": "2026-12-28T23:37:33.914Z",
+      "reason": "Automatic submitted -> review_ready: checks passed for head 52fc0c348e6417dfae4db3df60c1589c18076892.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "R-laptop-01",
+        "session_id": null,
+        "harness": "coordination/coordinate.mjs",
+        "model": null,
+        "effort": null,
+        "routing": "deterministic script, no inference",
+        "contribution": "Automatic submitted -> review_ready: checks passed for head 52fc0c348e6417dfae4db3df60c1589c18076892.",
+        "evidence_source": "origin/main ff073f44c58710310ce4f9c37b23b0b1f47360f4",
+        "uncertainty": "Checks refs, paths and recorded fields only; command results are as recorded by the workers."
+      }
+    },
+    {
+      "date": "2026-12-28T23:37:37.690Z",
+      "reason": "R claims F-239 (reviewing).",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": null,
+        "harness": "Claude Code",
+        "model": null,
+        "effort": null,
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "R claims F-239 (reviewing).",
+        "evidence_source": "origin/main da34d618c62852bef2a6c086657c2567d7543b57",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    },
+    {
+      "date": "2026-12-28T23:38:38.982Z",
+      "reason": "R recorded review for F-239.",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": "cd052564-14b3-4e61-ae04-cafc7cc341e9",
+        "harness": "Claude Code",
+        "model": null,
+        "effort": "medium",
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "R recorded review for F-239.",
+        "evidence_source": "origin/main 4252440ac4f3357874e3381e156d4200e059ac6c",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    },
+    {
+      "date": "2026-12-28T23:39:40.869Z",
+      "reason": "Automatic reviewed -> promotion_ready: checks passed for head 52fc0c348e6417dfae4db3df60c1589c18076892.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "I-laptop-01",
+        "session_id": null,
+        "harness": "coordination/coordinate.mjs",
+        "model": null,
+        "effort": null,
+        "routing": "deterministic script, no inference",
+        "contribution": "Automatic reviewed -> promotion_ready: checks passed for head 52fc0c348e6417dfae4db3df60c1589c18076892.",
+        "evidence_source": "origin/main c5fbc9da97b9e1b601c48e16b7389744aa2c2868",
+        "uncertainty": "Checks refs, paths and recorded fields only; command results are as recorded by the workers."
+      }
+    },
+    {
+      "date": "2026-12-28T23:39:49.088Z",
+      "reason": "R claims F-239 (promoting).",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": null,
+        "harness": "Claude Code",
+        "model": null,
+        "effort": null,
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "R claims F-239 (promoting).",
+        "evidence_source": "origin/main 4062e2bacacce98b87bc786cb2aa4970d1fdbb68",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    },
+    {
+      "date": "2026-12-28T23:40:17.269Z",
+      "reason": "R recorded promote for F-239.",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": null,
+        "harness": "Claude Code",
+        "model": null,
+        "effort": null,
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "R recorded promote for F-239.",
+        "evidence_source": "origin/main 1cdfa83e25c62189fe351dc9b61dc73a3dc6bed8",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    },
+    {
+      "date": "2026-12-28T23:40:48.163Z",
+      "reason": "Automatic promoted -> complete: integrated_sha 1cdfa83e25c62189fe351dc9b61dc73a3dc6bed8 is on origin/main.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "I-laptop-01",
+        "session_id": null,
+        "harness": "coordination/coordinate.mjs",
+        "model": null,
+        "effort": null,
+        "routing": "deterministic script, no inference",
+        "contribution": "Automatic promoted -> complete: integrated_sha 1cdfa83e25c62189fe351dc9b61dc73a3dc6bed8 is on origin/main.",
+        "evidence_source": "origin/main 0df5fa8c1859f465025b63918d10e537acdc342c",
+        "uncertainty": "Checks refs, paths and recorded fields only; command results are as recorded by the workers."
+      }
+    }
+  ],
+  "promotion": {
+    "promoted_at": "2026-12-28T23:40:17.269Z",
+    "reviewed_head": "52fc0c348e6417dfae4db3df60c1589c18076892",
+    "reviewed_base": "84a03e2c06104d94cfb84fceb94c1d7311e904dc",
+    "integration_base": "80839896fd19e8c0e1de39bef3ca5f845e697b79",
+    "integrated_sha": "1cdfa83e25c62189fe351dc9b61dc73a3dc6bed8",
+    "review_attempt": 1,
+    "paths": [
+      "docs/tools/session-profile.mjs",
+      "docs/usage.md"
+    ],
+    "worker_id": "R-laptop-01",
+    "role": "R",
+    "claim": {
+      "role": "R",
+      "worker_id": "R-laptop-01",
+      "claimed_at": "2026-12-28T23:39:49.088Z",
+      "heartbeat_at": "2026-12-28T23:39:49.088Z",
+      "base_sha": "4062e2bacacce98b87bc786cb2aa4970d1fdbb68"
+    },
+    "commands": [
+      {
+        "command": "node --test --test-reporter=tap (container, no network)",
+        "expected": "pass",
+        "observed": "pass"
+      },
+      {
+        "command": "node docs/tools/session-profile.mjs --self-test (container, no network)",
+        "expected": "pass",
+        "observed": "pass"
+      }
+    ],
+    "missing_evidence": [],
+    "limitations": [
+      "Merged by coordination/promote.mjs: reviewed files are byte-identical; no model looked at the integration."
+    ],
+    "usage": {
+      "input_tokens": null,
+      "output_tokens": null,
+      "cache_read_tokens": null,
+      "cache_write_tokens": null,
+      "reported_cost": null,
+      "actual_charges": null,
+      "subscription_coverage": null,
+      "explanation": "Not exposed to the worker."
+    },
+    "elapsed_ms": 28181,
+    "provenance": {
+      "role": "R",
+      "worker_id": "R-laptop-01",
+      "session_id": null,
+      "harness": "coordination/promote.mjs",
+      "model": null,
+      "effort": null,
+      "routing": "deterministic script, no inference",
+      "contribution": "promote F-239",
+      "evidence_source": "record.json",
+      "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+    }
+  }
+}
