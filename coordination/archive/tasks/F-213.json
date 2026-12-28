@@ -1,0 +1,480 @@
+{
+  "id": "F-213",
+  "title": "Dashboard: readable patch view grouped by file",
+  "kind": "code",
+  "priority": 2,
+  "depends_on": [],
+  "allowed_paths": [
+    "web/"
+  ],
+  "acceptance": [
+    "The Patch tab groups the diff by file with added and removed counts, colors added and removed lines, lets each file collapse, and keeps a way to see the raw patch. Large patches must not freeze the page.",
+    "web/ only, existing API, textContent only, no dependencies, unknown is never zero, no sideways scroll at 390px. Check in a real browser with a fixture and run node --test."
+  ],
+  "status": "complete",
+  "claim": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "submitted_at": "2026-12-28T02:41:32.077Z",
+      "worker_id": "I-laptop-01",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "claimed_at": "2026-12-28T02:39:43.312Z",
+        "heartbeat_at": "2026-12-28T02:41:32.077Z",
+        "base_sha": "69c50a6c93da14bd9f6b8eaa4d9355f11c9bad81"
+      },
+      "candidate": {
+        "branch": "claude/f-213-patch-view-laptop01",
+        "base_sha": "69c50a6c93da14bd9f6b8eaa4d9355f11c9bad81",
+        "head_sha": "8e3ecefd07492b5a550d088a37e999db5c8241dd",
+        "changed_paths": [
+          "web/app.js",
+          "web/index.html",
+          "web/style.css"
+        ]
+      },
+      "summary": "Patch tab groups the diff by file with added and removed counts, colored lines and collapsible files, plus a paged raw view and a link to the raw patch file. File bodies are built when opened, 500 lines per page, 200 files per page, raw view 100,000 characters per page, lines over 2,000 characters shortened in the grouped view. Binary files show unknown line counts, not zero. textContent/text nodes only; existing API; no dependencies.",
+      "commands": [
+        {
+          "command": "node --test (node 24.11.0, host, candidate tree before commit; same content as head)",
+          "expected": "all pass",
+          "observed": "36 pass, 0 fail, 0 skipped"
+        },
+        {
+          "command": "node --check web/app.js; git diff --check",
+          "expected": "clean",
+          "observed": "clean"
+        },
+        {
+          "command": "local script: real git diff fixture (460 files, 5.5 MB: 200,000-line file, 3,000,000-character line, binary, delete, mode change, empty file, spaced and non-ASCII names, HTML and ++/-- content) served by createDashboard with a stub store; headless Google Chrome over DevTools protocol at 390px",
+          "expected": "per-file counts equal git numstat; no sideways scroll; no injection; bounded rendering",
+          "observed": "460 of 460 files match numstat, binary shown as unknown; scrollWidth 390 = clientWidth grouped, open and raw, no horizontally scrolling code block; no img element or script effect; Patch tab ready in 61 ms; 500 spans for first page of the large file, 1000 after Show more; add and del backgrounds differ; collapse and reopen work; fully paged raw text equals the patch; only console errors were 404 for favicon.ico and /api/queue (no queue in fixture)"
+        },
+        {
+          "command": "screenshots of grouped, open-file and raw views inspected",
+          "expected": "readable",
+          "observed": "readable"
+        }
+      ],
+      "missing_evidence": [
+        "The fixture script and screenshots are local and not published",
+        "Not checked in Safari, Firefox or on a physical phone; desktop width not visually checked",
+        "No baseline-versus-candidate assertion run",
+        "Show more files button, paging by mouse and the Open raw file link were exercised only by script or not at all (the link was not followed)",
+        "No patch from a real provider run"
+      ],
+      "limitations": [
+        "File names that git quotes (non-ASCII, control characters) are shown in git escaped form",
+        "Paging all the way through a very large patch grows the DOM without bound; only user clicks do that",
+        "The whole patch is still downloaded and split in the browser before display",
+        "No unit test added: tests/ is outside allowed_paths"
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "actual_charges": null,
+        "subscription_coverage": null,
+        "explanation": "Session counters and quota not exposed to the worker."
+      },
+      "elapsed_ms": 108765,
+      "retries": 0,
+      "interventions": 2,
+      "provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "session_id": "c159cbbf-c71a-409f-bbbb-516eaa2e0a20",
+        "harness": "Claude Code (Claude Agent SDK)",
+        "harness_version": "2.1.358",
+        "model": "Sonnet 5.6",
+        "provider": "Anthropic",
+        "model_version": "claude-sonnet-5-6",
+        "routing": "native Claude Code on owner laptop",
+        "effort": "medium",
+        "contribution": "F-213 implementation",
+        "evidence_source": "candidate 8e3ecefd07492b5a550d088a37e999db5c8241dd",
+        "uncertainty": "Billing and token counters not verified. effort is from the session environment and harness_version from claude --version. elapsed_ms covers claim to submission only."
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "reviewed_at": "2026-12-28T02:45:12.291Z",
+      "worker_id": "R-laptop-01",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "claimed_at": "2026-12-28T02:43:10.034Z",
+        "heartbeat_at": "2026-12-28T02:45:12.291Z",
+        "base_sha": "ccc77c08d89ff7711a6e49e3d47d2f4eb71619c6"
+      },
+      "verdict": "approve",
+      "summary": "Approve head 8e3ecef. The Patch tab groups the diff by file with added/removed counts, colored lines, collapsible files and a paged raw view. Changes are in web/ only, use the existing API and text-only DOM writes, and add no dependencies. Independent browser fixtures: added/removed totals match git numstat, binary counts are unknown, no sideways scroll at 390px, no injection, and patches near the 4 MiB cap render a first page without freezing. Two minor or note items do not block.",
+      "findings": [
+        {
+          "severity": "minor",
+          "path": "web/app.js",
+          "description": "A type change (file replaced by symlink) is two diff sections for one path, so the header counts it as two files: the fixture shows 14 files where git numstat lists 13. The entries read deleted and new file, and line totals are correct.",
+          "requested_change": "Optional follow-up: count unique paths in the header."
+        },
+        {
+          "severity": "note",
+          "path": "web/app.js",
+          "description": "Non-ASCII file names appear in git's quoted escape form. Already disclosed by the implementer.",
+          "requested_change": null
+        },
+        {
+          "severity": "note",
+          "path": "web/app.js",
+          "description": "No automated test covers the patch parser; tests/ is outside allowed_paths.",
+          "requested_change": null
+        }
+      ],
+      "commands": [
+        {
+          "command": "git diff 69c50a6..8e3ecef (full read), git diff --check, compare with origin/main ccc77c0",
+          "expected": "web/ only, clean",
+          "observed": "one commit, web/app.js, web/index.html, web/style.css; clean; main differs from base only in coordination/"
+        },
+        {
+          "command": "node --test --test-reporter=tap (node 24.11.0, host, head); node --check web/app.js",
+          "expected": "all pass",
+          "observed": "36 pass, 0 fail, 0 skipped; syntax ok; tests unchanged from base"
+        },
+        {
+          "command": "docker --network none --read-only --user 65534 factory-verify:node24.11.0-age1.2.1 on git archive of head: node --test",
+          "expected": "all pass",
+          "observed": "36 pass, 0 fail, 0 skipped"
+        },
+        {
+          "command": "reviewer's own script: createDashboard with stub store, real git diffs, headless Chrome over DevTools at 390px; mixed fixture (spaced, non-ASCII, markup names, binary, delete, mode change, type change, CRLF, empty, long line, 1,700 lines, emoji)",
+          "expected": "grouped, counts match numstat, collapse works, colors differ, no injection, no sideways scroll, raw retained",
+          "observed": "line totals +1712 -8 match numstat; binary unknown; collapse and reopen by mouse; add/del/hunk colors differ; 1,700-line file paged 500/1000/1500/1701 by mouse; no img, b or script effect; scrollWidth 390=390 grouped, open and raw; 1280px no overflow; fully paged raw text equals patch; tab switching clears the view; Open raw file link opens the patch (identical ignoring CR, which the browser text viewer drops)"
+        },
+        {
+          "command": "same script, 3.9 MB patches (1,300,000 lines; one 3,900,000-character line) and 14,000-file patch",
+          "expected": "no freeze, bounded rendering",
+          "observed": "first view ready in 249, 156 and 142 ms; longest task 75 ms; 500 lines per page; 200 files per page, Show more files reaches 400 with button last"
+        },
+        {
+          "command": "same script against base 69c50a6 (mixed and 1,300,000-line fixtures)",
+          "expected": "base lacks grouping",
+          "observed": "base shows one raw text block, no grouping; 1,300,000-line patch took 1975 ms to show (single run each, not a controlled timing comparison)"
+        },
+        {
+          "command": "inspect screenshots: grouped, open, raw, 1280px",
+          "expected": "readable",
+          "observed": "readable"
+        }
+      ],
+      "missing_evidence": [
+        "Not checked in Safari, Firefox or on a physical phone; mobile is Chrome emulation",
+        "No patch from a real provider run",
+        "Fixture script and screenshots are local and not published",
+        "No vendor integration tests"
+      ],
+      "limitations": [
+        "Approval covers only head 8e3ecefd07492b5a550d088a37e999db5c8241dd",
+        "Browser used a stub store and a 404 queue endpoint; the only console errors were favicon and /api/queue 404s"
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "actual_charges": null,
+        "subscription_coverage": null,
+        "explanation": "Session counters and quota not exposed to the worker."
+      },
+      "elapsed_ms": 122257,
+      "retries": 1,
+      "interventions": 2,
+      "provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": "90643358-3896-4f4e-b3ae-50818a06c8b8",
+        "harness": "Claude Code (Claude Agent SDK)",
+        "harness_version": "2.1.358",
+        "model": "Sonnet 5.6",
+        "provider": "Anthropic",
+        "model_version": "claude-sonnet-5-6",
+        "routing": "native Claude Code on owner laptop",
+        "effort": "medium",
+        "contribution": "Independent review of F-213 attempt 1",
+        "evidence_source": "candidate 8e3ecefd07492b5a550d088a37e999db5c8241dd",
+        "uncertainty": "Token counters and billing coverage not exposed. effort is from the session environment and harness_version from claude --version. elapsed_ms covers claim to review record. retries counts one repeated browser fixture run to diagnose the raw-link comparison. interventions counts progress requests from the session."
+      },
+      "candidate": {
+        "branch": "claude/f-213-patch-view-laptop01",
+        "base_sha": "69c50a6c93da14bd9f6b8eaa4d9355f11c9bad81",
+        "head_sha": "8e3ecefd07492b5a550d088a37e999db5c8241dd",
+        "changed_paths": [
+          "web/app.js",
+          "web/index.html",
+          "web/style.css"
+        ]
+      }
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-28T02:38:26.509Z",
+      "reason": "Owner asked to keep building.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "dashboard round",
+        "evidence_source": "owner direction to keep building; dashboard gaps",
+        "uncertainty": "token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-28T02:39:43.312Z",
+      "reason": "I claims F-213.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "session_id": "c159cbbf-c71a-409f-bbbb-516eaa2e0a20",
+        "harness": "Claude Code (Claude Agent SDK)",
+        "harness_version": "2.1.358",
+        "model": "Sonnet 5.6",
+        "provider": "Anthropic",
+        "model_version": "claude-sonnet-5-6",
+        "routing": "native Claude Code on owner laptop",
+        "effort": "medium",
+        "contribution": "F-213 claim",
+        "evidence_source": "origin/main 69c50a6c93da14bd9f6b8eaa4d9355f11c9bad81",
+        "uncertainty": "Token counters and billing coverage not verified."
+      }
+    },
+    {
+      "date": "2026-12-28T02:41:32.077Z",
+      "reason": "I submits F-213 attempt 1, head 8e3ecefd07492b5a550d088a37e999db5c8241dd.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "session_id": "c159cbbf-c71a-409f-bbbb-516eaa2e0a20",
+        "harness": "Claude Code (Claude Agent SDK)",
+        "harness_version": "2.1.358",
+        "model": "Sonnet 5.6",
+        "provider": "Anthropic",
+        "model_version": "claude-sonnet-5-6",
+        "routing": "native Claude Code on owner laptop",
+        "effort": "medium",
+        "contribution": "F-213 implementation",
+        "evidence_source": "candidate 8e3ecefd07492b5a550d088a37e999db5c8241dd",
+        "uncertainty": "Billing and token counters not verified. effort is from the session environment and harness_version from claude --version. elapsed_ms covers claim to submission only."
+      }
+    },
+    {
+      "date": "2026-12-28T02:42:09.195Z",
+      "reason": "Allowed paths only; node --test passes at head.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "queue-only coordinator transitions",
+        "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
+        "uncertainty": "token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-28T02:43:10.034Z",
+      "reason": "R claims F-213 review of head 8e3ecefd07492b5a550d088a37e999db5c8241dd.",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": "90643358-3896-4f4e-b3ae-50818a06c8b8",
+        "harness": "Claude Code (Claude Agent SDK)",
+        "harness_version": "2.1.358",
+        "model": "Sonnet 5.6",
+        "provider": "Anthropic",
+        "model_version": "claude-sonnet-5-6",
+        "routing": "native Claude Code on owner laptop",
+        "effort": "medium",
+        "contribution": "F-213 review claim only",
+        "evidence_source": "origin/main ccc77c08d89ff7711a6e49e3d47d2f4eb71619c6",
+        "uncertainty": "Token counters and billing coverage not verified. effort is from the session environment."
+      }
+    },
+    {
+      "date": "2026-12-28T02:45:15.957Z",
+      "reason": "R approve of exact head 8e3ecefd07492b5a550d088a37e999db5c8241dd.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "queue-only coordinator transitions",
+        "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
+        "uncertainty": "token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-28T02:46:41.338Z",
+      "reason": "R claims F-213 (promoting).",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": "4d1720ad-ea3c-48d0-9d01-85a5d6a84445",
+        "harness": "Claude Code",
+        "model": "claude-sonnet-5-6",
+        "effort": "medium",
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "R claims F-213 (promoting).",
+        "evidence_source": "origin/main 38645f7de3f2b12e73bc924fc8db8a8ddbf1274f",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    },
+    {
+      "date": "2026-12-28T02:48:20.156Z",
+      "reason": "R recorded promote for F-213.",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": "4d1720ad-ea3c-48d0-9d01-85a5d6a84445",
+        "harness": "Claude Code",
+        "model": "claude-sonnet-5-6",
+        "effort": "medium",
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "R recorded promote for F-213.",
+        "evidence_source": "origin/main 20e65acaaedb0d94514d4576c71af06fb6acc089",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    },
+    {
+      "date": "2026-12-28T02:48:28.403Z",
+      "reason": "Integrated 20e65acaaedb0d94514d4576c71af06fb6acc089 is on main, matches the reviewed head, node --test passes.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "queue-only coordinator transitions",
+        "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
+        "uncertainty": "token usage not exposed"
+      },
+      "reviewed_head": "8e3ecefd07492b5a550d088a37e999db5c8241dd",
+      "integrated_sha": "20e65acaaedb0d94514d4576c71af06fb6acc089",
+      "terminal_evidence": {
+        "schema": 1,
+        "actor_role": "C",
+        "event": "task_complete",
+        "verification_outcome": "passed",
+        "pins": {
+          "code_integrated_sha": "20e65acaaedb0d94514d4576c71af06fb6acc089"
+        }
+      }
+    }
+  ],
+  "promotion": {
+    "promoted_at": "2026-12-28T02:48:20.156Z",
+    "reviewed_head": "8e3ecefd07492b5a550d088a37e999db5c8241dd",
+    "reviewed_base": "69c50a6c93da14bd9f6b8eaa4d9355f11c9bad81",
+    "integration_base": "be360d7357fee474d63f11f899a32bc8c91231c4",
+    "integrated_sha": "20e65acaaedb0d94514d4576c71af06fb6acc089",
+    "review_attempt": 1,
+    "paths": [
+      "web/app.js",
+      "web/index.html",
+      "web/style.css"
+    ],
+    "worker_id": "R-laptop-01",
+    "role": "R",
+    "claim": {
+      "role": "R",
+      "worker_id": "R-laptop-01",
+      "claimed_at": "2026-12-28T02:46:41.338Z",
+      "heartbeat_at": "2026-12-28T02:46:41.338Z",
+      "base_sha": "38645f7de3f2b12e73bc924fc8db8a8ddbf1274f"
+    },
+    "commands": [
+      {
+        "command": "cherry-pick 8e3ecef onto fresh origin/main be360d7; compare git diff 69c50a6..8e3ecef with HEAD~1..HEAD; git diff --check; node --check web/app.js",
+        "expected": "no conflict, identical diff, clean",
+        "observed": "no conflict; identical; web/app.js, web/index.html, web/style.css only; clean"
+      },
+      {
+        "command": "node --test --test-reporter=tap (node 24.11.0, host, integration tree 20e65ac)",
+        "expected": "all pass",
+        "observed": "37 pass, 0 fail, 0 skipped; candidate changes no tests (main gained tests/dispatch.test.mjs since the candidate base)"
+      },
+      {
+        "command": "docker --network none --read-only --tmpfs /tmp --user 65534 factory-verify:node24.11.0-age1.2.1 on git archive of 20e65ac: node --test",
+        "expected": "all pass",
+        "observed": "37 pass, 0 fail, 0 skipped"
+      },
+      {
+        "command": "new local script: createDashboard from the integration tree with a stub store, real git diff fixture plus 1,300,000-line, 3,900,000-character-line and 14,000-file patches, headless Chrome over DevTools at 390px",
+        "expected": "grouped, counts match numstat, collapse, add/del colors, raw equals patch, no injection, no sideways scroll, bounded rendering",
+        "observed": "8 of 8 files match numstat with binary unknown; collapse and reopen work; add and del backgrounds differ; 1,200-line file paged 500/1000/1201; no injected element or script effect; scrollWidth 390=390 grouped, open, raw and large; fully paged raw text equals the patch; large first views 104, 25 and 20 ms; 200 files on first page; no uncaught exceptions"
+      },
+      {
+        "command": "same script against base 69c50a6",
+        "expected": "no grouped view",
+        "observed": "no .file sections; 1,300,000-line patch took 2091 ms to show (single run, not a controlled comparison)"
+      },
+      {
+        "command": "git push origin HEAD:main (no force)",
+        "expected": "fast-forward",
+        "observed": "be360d7..20e65ac"
+      }
+    ],
+    "missing_evidence": [
+      "Not checked in Safari, Firefox or on a physical phone; 390px is Chrome emulation",
+      "No patch from a real provider run",
+      "Fixture script is local and was removed after the run; screenshots and console logs not collected in this pass",
+      "Show more files button not clicked in this pass",
+      "No vendor integration tests"
+    ],
+    "limitations": [
+      "Provenance harness version 2.1.358 (claude --version); retries 0, interventions 0 in this promotion session",
+      "Header counts a file-to-symlink type change as two files (minor review finding, open)"
+    ],
+    "usage": {
+      "input_tokens": null,
+      "output_tokens": null,
+      "cache_read_tokens": null,
+      "cache_write_tokens": null,
+      "reported_cost": null,
+      "actual_charges": null,
+      "subscription_coverage": null,
+      "explanation": "Not exposed to the worker."
+    },
+    "elapsed_ms": 98818,
+    "provenance": {
+      "role": "R",
+      "worker_id": "R-laptop-01",
+      "session_id": "4d1720ad-ea3c-48d0-9d01-85a5d6a84445",
+      "harness": "Claude Code",
+      "model": "claude-sonnet-5-6",
+      "effort": "medium",
+      "routing": "native Claude Code on owner laptop",
+      "contribution": "promote F-213",
+      "evidence_source": "record.json",
+      "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+    }
+  }
+}
