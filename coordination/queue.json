@@ -4184,14 +4184,8 @@
         "searchFiles stops at the limit in path order, so all-scope searches can return no hits from src or web. Cap hits per file when more files match, and report matching files and omitted hits per file. The same limit covers at least as many files on every fixture query. A --path search returns all hits up to the limit. Order is deterministic; no repository-specific directories.",
         "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-28T05:26:21.990Z",
-        "heartbeat_at": "2026-12-28T05:26:21.990Z",
-        "base_sha": "8af28b47beab3afc05558973f2d7c9f074296806"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -4279,7 +4273,109 @@
           }
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-28T05:27:38.642Z",
+          "verdict": "approve",
+          "summary": "Meets acceptance. searchFiles scans all eligible files and spreads hits across files and top-level directories in a deterministic order, reports matchingFiles and omitted hits, and search/refs honor --path. Only allowed, unprotected paths changed; no tests, verifier, kernel, policy or benchmark edits. The omitted-file list is capped at `limit`, with the remainder counted in unlistedOmittedFiles.",
+          "findings": [
+            {
+              "severity": "low",
+              "path": "src/context.mjs",
+              "description": "A --path written as ./src or . matches nothing and returns eligible 0 with no error. The result is visible, not silently wrong.",
+              "requested_change": "None required; a later task could normalize a leading ./."
+            },
+            {
+              "severity": "low",
+              "path": "src/context-cli.mjs",
+              "description": "Help text does not mention --path for search/refs (outside this task's allowed_paths, declared by the author).",
+              "requested_change": "None for this candidate."
+            }
+          ],
+          "candidate": {
+            "branch": "i-laptop-01/F-232",
+            "base_sha": "e6fbdf9c18093ae76d64d5cb4b8d46855fa13346",
+            "head_sha": "21c78d2d14f623983afadb653868650c05a00c28",
+            "changed_paths": [
+              "docs/context.md",
+              "docs/tools/search-spread.mjs",
+              "src/context.mjs"
+            ]
+          },
+          "worker_id": "R-laptop-01",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "claimed_at": "2026-12-28T05:26:21.990Z",
+            "heartbeat_at": "2026-12-28T05:26:21.990Z",
+            "base_sha": "8af28b47beab3afc05558973f2d7c9f074296806"
+          },
+          "commands": [
+            {
+              "command": "node --test --test-reporter=dot (at head)",
+              "expected": "all pass",
+              "observed": "all dots, no failures reported"
+            },
+            {
+              "command": "node docs/tools/search-spread.mjs and --self-test (at head)",
+              "expected": "coverage never below first-N in path order; deterministic",
+              "observed": "passed; queue at limit 30 covers 2 -> 30 files"
+            },
+            {
+              "command": "candidate search-spread.mjs --self-test against e6fbdf9",
+              "expected": "fail on base",
+              "observed": "AssertionError (base has no matchingFiles field)"
+            },
+            {
+              "command": "ad hoc base vs head searchFiles on the head checkout (333 paths), limit 30, queries token/searchFiles/verifier/usage/e",
+              "expected": "files covered not fewer",
+              "observed": "4->30, 9->9, 21->22, 6->30, 2->30; head calls 41-114 ms, base 0-48 ms; single run each"
+            },
+            {
+              "command": "ad hoc temp repo: search and refs via invokeContext with no args, all, file path, directory path, unknown, ../x, empty; context-cli search --path",
+              "expected": "path returns up to limit, outside focus too; sibling prefix srcx excluded; invalid paths return nothing or error",
+              "observed": "file and directory paths: 30 hits, 20 omitted, scope path; srcx excluded; nope and ../x: 0 eligible; empty: error; CLI: 30 hits, 20 omitted"
+            },
+            {
+              "command": "context-relevance-fixture at e6fbdf9 and head (wall_time_ms removed); self-tests of context-relevance-fixture, context-relevance-deck, outline-check",
+              "expected": "same fixture output; self-tests pass",
+              "observed": "identical hash; 14 and 39 checks passed; outline-check ok"
+            }
+          ],
+          "missing_evidence": [
+            "No model calls or paid trials: effect on agent behavior, tokens or cost is unmeasured.",
+            "No committed tests/ case for the new behavior (tests are outside allowed_paths)."
+          ],
+          "limitations": [
+            "Docker baseline check from .factory/project.json and a live Pi factory_context session were not run; extensions/context.ts was read only (it already passes path through).",
+            "Latency was a single ad hoc timing on a small repository; memory and large-repository cost not measured."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 76652,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "580e4988-e265-4eb7-ab70-7f1646c12e2f",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "review F-232",
+            "evidence_source": "record.json",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        }
+      ],
       "history": [
         {
           "date": "2026-12-28T04:37:29.538Z",
@@ -4358,6 +4454,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "R claims F-232 (reviewing).",
             "evidence_source": "origin/main 8af28b47beab3afc05558973f2d7c9f074296806",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-28T05:27:38.642Z",
+          "reason": "R recorded review for F-232.",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "580e4988-e265-4eb7-ab70-7f1646c12e2f",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "R recorded review for F-232.",
+            "evidence_source": "origin/main 8ee232095bb89abebc3462ab621793f08be375e2",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -9602,5 +9714,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T05:26:21.990Z"
+  "updated_at": "2026-12-28T05:27:38.642Z"
 }
