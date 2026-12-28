@@ -193,17 +193,125 @@ function renderContext(){
   const metrics={uniqueReturnedPaths:new Set(returnedPaths).size,repeatedReturnedPaths:returnedPaths.length-new Set(returnedPaths).size,calls:calls.length,expansions:calls.filter(c=>c.action==='expand'&&!c.error).length,queryMs:calls.reduce((s,c)=>s+c.ms,0),resultBytes:calls.reduce((s,c)=>s+c.resultBytes,0)};
   text('artifact',JSON.stringify({note:'Only Factory context tool calls are counted. Native tool reads are not included.',initialFocus:focus??null,projection:events.filter(e=>e.kind.startsWith('projection.')).map(e=>e.payload),metrics,calls},null,2));
 }
+// The patch is untrusted text. Lines are built on demand, in pages, so a large patch does not freeze the page.
+const PAGE_LINES=500,PAGE_FILES=200,PAGE_CHARS=100000,LINE_CHARS=2000;
+function parsePatch(patch){
+  const files=[];let file=null,hunk=false;
+  const lines=patch.split('\n');if(lines.at(-1)==='')lines.pop();
+  for(const line of lines){
+    if(line.startsWith('diff --git ')){
+      // Renames are disabled, so both names match; git quotes unusual ones.
+      const names=line.slice(11),half=names.slice(0,(names.length-1)/2);
+      file={path:half.startsWith('"')?'"'+half.slice(3):half.slice(2),lines:[line],start:0,added:0,removed:0,binary:false,change:''};
+      files.push(file);hunk=false;continue;
+    }
+    if(!file)continue;
+    file.lines.push(line);
+    if(line.startsWith('@@')){if(!file.start)file.start=file.lines.length-1;hunk=true;}
+    else if(hunk){if(line[0]==='+')file.added++;else if(line[0]==='-')file.removed++;}
+    else if(line.startsWith('new file mode '))file.change='new file';
+    else if(line.startsWith('deleted file mode '))file.change='deleted';
+    else if(line.startsWith('new mode '))file.change='mode changed';
+    else if(line==='GIT binary patch'||line.startsWith('Binary files '))file.binary=true;
+  }
+  return files;
+}
+function element(tag,className,content){
+  const el=document.createElement(tag);
+  if(className)el.className=className;
+  if(content!==undefined)el.textContent=content;
+  return el;
+}
+// Appends one page now and the next on each request.
+function paged(parent,total,append,label){
+  let shown=0;
+  const more=element('button','secondary more');more.type='button';
+  const next=()=>{shown=append(shown);if(shown<total){more.textContent=label(total-shown);parent.append(more);}else more.remove();};
+  more.addEventListener('click',next);next();
+}
+function fileCounts(f){
+  const counts=element('span','counts');
+  if(f.binary)counts.append('binary · line counts unknown');
+  else counts.append(element('span','add','+'+num(f.added)),' ',element('span','del','−'+num(f.removed)));
+  if(f.change)counts.append(' · '+f.change);
+  return counts;
+}
+function fileBody(f,parent){
+  // A binary payload is unreadable here; the raw patch still has it.
+  if(f.binary){parent.append(element('p','','Binary content is shown only in the raw patch.'));return;}
+  const code=element('div','code');parent.append(code);
+  const first=f.start||1;
+  paged(parent,f.lines.length-first,shown=>{
+    const end=Math.min(f.lines.length-first,shown+PAGE_LINES),part=document.createDocumentFragment();
+    for(const line of f.lines.slice(first+shown,first+end)){
+      const kind=!f.start?'':line.startsWith('@@')?'hunk':line[0]==='+'?'add':line[0]==='-'?'del':'';
+      const long=line.length>LINE_CHARS;
+      part.append(element('span',kind,long?line.slice(0,LINE_CHARS)+' … line shortened, see the raw patch':line||' '));
+    }
+    code.append(part);return end;
+  },left=>'Show more lines ('+num(left)+' left)');
+}
+function patchFile(f,open){
+  const details=element('details','file'),summary=element('summary');
+  summary.append(element('span','path',f.path),fileCounts(f));details.append(summary);
+  let built=false;
+  const build=()=>{if(details.open&&!built){built=true;fileBody(f,details);}};
+  details.addEventListener('toggle',build);details.open=open;build();
+  return details;
+}
+function rawPatch(patch,parent){
+  const pre=element('pre');parent.append(pre);
+  paged(parent,patch.length,shown=>{
+    let end=Math.min(patch.length,shown+PAGE_CHARS);
+    // Do not split a surrogate pair between pages.
+    const last=patch.charCodeAt(end-1);if(end<patch.length&&last>=0xd800&&last<0xdc00)end++;
+    pre.append(patch.slice(shown,end));return end;
+  },left=>'Show more of the raw patch ('+num(left)+' characters left)');
+}
+function renderPatch(patch,url){
+  const files=parsePatch(patch),bar=element('div','patchbar'),body=element('div');
+  const toggle=element('button','secondary','Raw patch');toggle.type='button';
+  const link=element('a','','Open raw file');link.href=url;link.target='_blank';link.rel='noopener';
+  const sum=list=>list.reduce((s,f)=>({added:s.added+f.added,removed:s.removed+f.removed}),{added:0,removed:0});
+  const textFiles=files.filter(f=>!f.binary),binary=files.length-textFiles.length,total=sum(textFiles);
+  const label=!files.length?'No file sections recognized':num(files.length)+(files.length===1?' file':' files')+
+    (textFiles.length?' · +'+num(total.added)+' −'+num(total.removed):'')+(binary?' · '+num(binary)+' binary, line counts unknown':'');
+  bar.append(element('span','',label),toggle,link);
+  const grouped=element('div'),raw=element('div');
+  // Open files while they fit, together, in one page of lines.
+  let budget=PAGE_LINES;
+  paged(grouped,files.length,shown=>{
+    const end=Math.min(files.length,shown+PAGE_FILES);
+    for(const f of files.slice(shown,end)){
+      const fits=f.lines.length<=budget;if(fits)budget-=f.lines.length;
+      grouped.append(patchFile(f,fits||files.length===1));
+    }
+    return end;
+  },left=>'Show more files ('+num(left)+' left)');
+  const show=asRaw=>{
+    if(asRaw&&!raw.firstChild)rawPatch(patch,raw);
+    body.replaceChildren(asRaw?raw:grouped);
+    toggle.textContent=asRaw?'Grouped by file':'Raw patch';
+  };
+  toggle.addEventListener('click',()=>show(body.firstChild!==raw));
+  show(!files.length);toggle.hidden=!files.length;
+  $('patch').replaceChildren(bar,body);
+}
 async function showView(v){
   view=v;
   document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.view===v));
-  $('events').hidden=v!=='events';$('event-controls').hidden=v!=='events';$('artifact').hidden=v==='events';
+  $('events').hidden=v!=='events';$('event-controls').hidden=v!=='events';$('artifact').hidden=v==='events';$('patch').hidden=true;$('patch').replaceChildren();
   if(v==='events'){$('events').replaceChildren();events.forEach(appendEvent);return;}
   if(v==='prompt'){renderPrompt();return;}
   if(v==='context'){renderContext();return;}
   const id=selected;if(!id)return text('artifact','Select a run');
   text('artifact','Loading…');
-  const r=await fetch('/api/runs/'+id+'/'+v);
-  const body=await r.text();if(selected===id&&view===v)text('artifact',r.ok?body:'Artifact not yet available. Select this tab again after the run finishes.');
+  const url='/api/runs/'+id+'/'+v;
+  const r=await fetch(url);
+  const body=await r.text();
+  if(selected!==id||view!==v)return;
+  if(r.ok&&v==='patch'&&body){$('artifact').hidden=true;$('patch').hidden=false;renderPatch(body,url);return;}
+  text('artifact',r.ok?body||'The patch is empty.':'Artifact not yet available. Select this tab again after the run finishes.');
 }
 async function select(id){selected=id;cursor=0;events=[];caughtUp=false;rawOpen=false;$('events').replaceChildren();renderRuns();renderSummary();await showView('events');await refreshEvents();}
 let queueShown='';
