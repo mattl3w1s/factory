@@ -4156,14 +4156,8 @@
         "New read-only tool: given a usage ledger path (fields as written by docs/tools/claude-usage-shim.mjs) print per task and role the sessions, turns, and input, output, cache read and cache write tokens, plus errors. --split ISO-TIME compares sessions before and after with counts. Records without a task id are listed as unattributed, missing numbers stay unknown, malformed lines are counted and skipped. --self-test with synthetic records.",
         "No new dependencies, unknown is never zero, node --test passes."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-28T03:39:27.581Z",
-        "heartbeat_at": "2026-12-28T03:39:27.581Z",
-        "base_sha": "2d95da8ce6c3b39ee17cd930b9133a3c8ca02391"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -4238,7 +4232,101 @@
           }
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-28T03:40:02.541Z",
+          "verdict": "approve",
+          "summary": "Single commit on 1e0b6d0 changes only the two allowed paths. The tool is read-only, reads the fields the shim writes, reports per task and role, supports --split with session counts, lists unattributed records, keeps missing values unknown, and counts and skips malformed lines. No new dependencies. No blocking defects found.",
+          "findings": [],
+          "candidate": {
+            "branch": "i/F-217-usage-report",
+            "base_sha": "1e0b6d09c174a00f225db9249ab261229adaaa0a",
+            "head_sha": "148e1216c81652041cdbb408a38bc9ba79147d9b",
+            "changed_paths": [
+              "docs/tools/usage-report.mjs",
+              "docs/usage.md"
+            ]
+          },
+          "worker_id": "R-laptop-01",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "claimed_at": "2026-12-28T03:39:27.581Z",
+            "heartbeat_at": "2026-12-28T03:39:27.581Z",
+            "base_sha": "2d95da8ce6c3b39ee17cd930b9133a3c8ca02391"
+          },
+          "commands": [
+            {
+              "command": "node docs/tools/usage-report.mjs --self-test",
+              "expected": "passes",
+              "observed": "passed, exit 0"
+            },
+            {
+              "command": "node --test",
+              "expected": "all pass",
+              "observed": "37 tests, 37 pass, 0 fail, 0 skipped (node v24.11.0)"
+            },
+            {
+              "command": "node docs/tools/claude-usage-shim.mjs --self-test",
+              "expected": "passes",
+              "observed": "passed"
+            },
+            {
+              "command": "git diff --check HEAD~1 HEAD; git diff --name-status HEAD~1 HEAD",
+              "expected": "clean; allowed paths only",
+              "observed": "clean; A docs/tools/usage-report.mjs, M docs/usage.md"
+            },
+            {
+              "command": "probe: feed records built by the shim's record() (with CRLF and a truncated line) to report(), --split with a +02:00 offset",
+              "expected": "missing usage stays null, unattributed listed, truncated line counted",
+              "observed": "as expected; malformed_lines 1, split at normalised to UTC"
+            },
+            {
+              "command": "git cat-file of the tool on the base commit",
+              "expected": "absent, so the task check cannot pass on base",
+              "observed": "absent"
+            },
+            {
+              "command": "git merge-tree --write-tree origin/main 148e1216",
+              "expected": "no conflicts",
+              "observed": "clean at origin/main 362af88"
+            }
+          ],
+          "missing_evidence": [
+            "Not run against a real usage ledger; only synthetic and shim-constructed records",
+            "No vendor integration tests run"
+          ],
+          "limitations": [
+            "One ledger line counts as one session; shared session_id is not deduplicated (documented)",
+            "Ledger is worker-writable telemetry, so output is indicative only",
+            "Tests were not rerun on the merged tree; that belongs to promotion"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 34960,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "dc48a437-fae7-4af4-8cd4-5c14f0eec476",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "review F-217",
+            "evidence_source": "record.json",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        }
+      ],
       "history": [
         {
           "date": "2026-12-28T03:35:26.494Z",
@@ -4317,6 +4405,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "R claims F-217 (reviewing).",
             "evidence_source": "origin/main 2d95da8ce6c3b39ee17cd930b9133a3c8ca02391",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-28T03:40:02.541Z",
+          "reason": "R recorded review for F-217.",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "dc48a437-fae7-4af4-8cd4-5c14f0eec476",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "R recorded review for F-217.",
+            "evidence_source": "origin/main 362af887ec6e00a39ee95c8cab9aaab84f2e65fe",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -9081,5 +9185,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T03:39:27.581Z"
+  "updated_at": "2026-12-28T03:40:02.541Z"
 }
