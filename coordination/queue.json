@@ -3854,14 +3854,8 @@
         "Pick two runs and see status, duration, tool calls, files changed, token usage and check results side by side with differences, marking unknown or partial values as such. Existing API only, textContent only, no sideways scroll at 390px, checked in a real browser with a fixture.",
         "No new dependencies, unknown is never zero, node --test passes."
       ],
-      "status": "promoting",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-28T04:21:01.515Z",
-        "heartbeat_at": "2026-12-28T04:21:01.515Z",
-        "base_sha": "1415112a207ec8cb1364d1a829a1c805b2c32718"
-      },
+      "status": "promoted",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -4149,8 +4143,104 @@
             "evidence_source": "origin/main 1415112a207ec8cb1364d1a829a1c805b2c32718",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
+        },
+        {
+          "date": "2026-12-28T04:22:40.628Z",
+          "reason": "R recorded promote for F-219.",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "c3f116db-3854-44b0-9923-d5295819ea6f",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "R recorded promote for F-219.",
+            "evidence_source": "origin/main 5158ba2067b985c792ec89d96ee028fb5c708b3e",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
         }
-      ]
+      ],
+      "promotion": {
+        "promoted_at": "2026-12-28T04:22:40.628Z",
+        "reviewed_head": "c825a11ca64dea2283d183747bdb38bdd1f848a5",
+        "reviewed_base": "ec4c440d66e5376111ee2ba4d47b25e89974be1f",
+        "integration_base": "f5de3daa1b54b135be8fbd1215e728de2813b7ab",
+        "integrated_sha": "5158ba2067b985c792ec89d96ee028fb5c708b3e",
+        "review_attempt": 1,
+        "paths": [
+          "web/app.js",
+          "web/index.html",
+          "web/style.css"
+        ],
+        "worker_id": "R-laptop-01",
+        "role": "R",
+        "claim": {
+          "role": "R",
+          "worker_id": "R-laptop-01",
+          "claimed_at": "2026-12-28T04:21:01.515Z",
+          "heartbeat_at": "2026-12-28T04:21:01.515Z",
+          "base_sha": "1415112a207ec8cb1364d1a829a1c805b2c32718"
+        },
+        "commands": [
+          {
+            "command": "git cherry-pick c825a11c on fresh origin/main; git patch-id --stable of both commits",
+            "expected": "no conflicts, identical patch",
+            "observed": "clean; patch-id 43b33ffa14eda89414987263655d1e9edbbdeea2 for both"
+          },
+          {
+            "command": "node --check web/app.js && node --test (Node v24.11.0, tests unchanged)",
+            "expected": "all pass",
+            "observed": "44 tests, 44 pass, 0 fail, 0 skipped"
+          },
+          {
+            "command": "temporary script outside the repo: headless Chrome against the real dashboard server with a seeded mock/claude/pi fixture, 390px and 1280px",
+            "expected": "comparison renders, unknown and partial labelled, events past 500 read, markup stays text, no sideways scroll, no script exceptions",
+            "observed": "rows rendered for both pairs, same-run pick rejected; calls after 505 and 600 filler events handled; scrollWidth equals clientWidth at both widths; no injected img; no script exceptions; only 404s for favicon.ico and api/queue; 390px screenshot inspected"
+          },
+          {
+            "command": "same browser script against f5de3da web/ and src/",
+            "expected": "fails",
+            "observed": "TypeError: compare controls do not exist"
+          },
+          {
+            "command": "git push origin HEAD:main",
+            "expected": "non-forced update",
+            "observed": "f5de3da..5158ba2"
+          }
+        ],
+        "missing_evidence": [
+          "No real provider runs compared; fixture events only, no Cursor fixture",
+          "Browser check script and fixture are not committed"
+        ],
+        "limitations": [
+          "Comparison is a snapshot",
+          "api/queue returned 404 in the demo fixture, so the queue panel was not exercised"
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "actual_charges": null,
+          "subscription_coverage": null,
+          "explanation": "Not exposed to the worker."
+        },
+        "elapsed_ms": 99113,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-01",
+          "session_id": "c3f116db-3854-44b0-9923-d5295819ea6f",
+          "harness": "Claude Code",
+          "model": null,
+          "effort": "medium",
+          "routing": "native Claude Code on owner laptop",
+          "contribution": "promote F-219",
+          "evidence_source": "record.json",
+          "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+        }
+      }
     }
   ],
   "decisions": [
@@ -8904,5 +8994,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T04:21:01.515Z"
+  "updated_at": "2026-12-28T04:22:40.628Z"
 }
