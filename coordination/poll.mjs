@@ -78,6 +78,15 @@ function claudeDispatchArgs(host, prompt) {
   return [fileURLToPath(new URL('./claude-subscription.mjs',import.meta.url)),
     '-p',...permissions,...LEAN,'--max-turns','25','--',prompt];
 }
+// Tidying after a merge. A failure is logged and never undoes or fails the promotion.
+async function tidy(id) {
+  try {
+    const { cleanup } = await import('../docs/tools/branch-cleanup.mjs');
+    const r = cleanup(process.cwd(), readQueue(), { apply: true, only: id });
+    console.log('Cleanup '+id+': '+r.branches.delete.length+' branches, '+r.worktrees.remove.length+' worktrees removed; kept '+
+      JSON.stringify([...Object.keys(r.branches.kept),...Object.keys(r.worktrees.kept)]));
+  } catch(e) { console.error('Cleanup failed for '+id+': '+e.message); }
+}
 function selfTest() {
   const sha='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
   const ts='2026-12-25T00:00:00Z';
@@ -183,6 +192,7 @@ async function main() {
       catch(e){result={done:false,reason:e.message};}
       if(result.done){
         console.log('Promoted '+held.id+' as '+result.sha+' without inference');
+        await tidy(held.id);
         if(!watch) return;
         await sleep(60000);continue;
       }
@@ -208,6 +218,7 @@ async function main() {
     if(!after||JSON.stringify(after)===before||['claimed','reviewing','promoting'].includes(after.status)&&after.claim?.worker_id===worker)
       throw Error('No completed handoff or claim remains owned; stopped to avoid repeated inference. Inspect queue/worktree.');
     if(ready) discard(process.cwd(),ready.dir);
+    if(role==='R' && after.status==='promoted') await tidy(task.id);
     if(!watch) return;
     await sleep(60000);
   }

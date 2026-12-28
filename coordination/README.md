@@ -36,6 +36,17 @@ For ordinary code, R independently inspects the exact candidate diff against pin
 
 All submissions and review/coordination records require actual agent provenance: worker/session ID, role, harness/version, model/provider/version or alias, routing mode, effort, scope of contribution, evidence source and uncertainty. Include measured usage (input/output/cache when exposed), wall time, retries, intervention count, verification commands and results, and subscription/usage coverage; unavailable values are null, not zero. No claimed performance gain without comparator, controlled measurement and uncertainty. Public evidence is sanitized; full traces stay local.
 
+## Cleanup after merge
+`docs/tools/branch-cleanup.mjs` deletes remote candidate branches and clean local worktrees of code tasks that are `promoted` or `complete`, whose `integrated_sha` is on origin/main and whose head is still the reviewed head. Everything else is kept and counted by reason; `main` is never deleted. Ignored files count as unclean, and locked worktrees stay. `poll.mjs` runs it for the just-merged task after a promotion; a failure is only logged.
+
+One-off sweep, from a checkout on the laptop (list first, then apply):
+
+    node docs/tools/queue-archive.mjs hydrate /tmp/factory-queue.json
+    node docs/tools/branch-cleanup.mjs /tmp/factory-queue.json
+    node docs/tools/branch-cleanup.mjs /tmp/factory-queue.json --apply
+
+`hydrate` reads the checkout's queue, so update the checkout to origin/main first.
+
 ## Initial priorities
 1. Reliable local Pi/subscription usage accounting and observability baseline. No vendor quota claim without evidence.
 2. Dashboard visibility: deliverable evidence, run status, model/routing, usage completeness, time and verification status.
