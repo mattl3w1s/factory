@@ -146,3 +146,7 @@ Real secret delivery still requires verified recipient metadata, independently v
 ## Safe checks used for this runbook
 
 On the claim pin, these offline commands succeeded: `mise run test` (26 pass), `mise run demo`, `node docs/tools/queue-summary.mjs --self-test` (8 F-029 checks and 11 delivery checks), `node docs/tools/queue-summary.mjs --queue coordination/queue.json`, `node coordination/poll.mjs --self-test` (7 checks), and Claude plan-only `--check`. The documented queue-summary command does not pass `--as-of`. Current `origin/main` accepts `--as-of` for optional delivery metrics. Promoted poll can read the current queue file larger than 1 MiB. No live model smoke was run.
+
+## Test inventory
+
+A Docker check with `"inventory": "tap"` (and `--test-reporter=tap`) is first run on the untouched base. The candidate must exit zero and pass every test name the base passed, so an early `process.exit(0)` or a lost test fails the run. It does not stop candidate code that deliberately forges reporter output. Feedback from `context check` does not apply the inventory.

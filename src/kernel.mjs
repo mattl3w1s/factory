@@ -49,40 +49,69 @@ function verifyFile(root,check){
   assertRegularPath(root,check.path);
   return readFileSync(join(root,check.path),'utf8')===check.equals;
 }
+// Names of passing tests in TAP output; skipped and todo tests do not count.
+// Candidate code runs in the test process, so this catches lost tests and early
+// exits, not deliberately forged reporter output.
+export function passingTests(lines){
+  const names=[];
+  for(const line of lines){
+    const m=/^\s*ok \d+ - (.*)$/.exec(line);
+    if(m&&!/(?<!\\)# (SKIP|TODO)\b/i.test(m[1]))names.push(m[1].trim());
+  }
+  return names;
+}
+export function missingTests(base,candidate){
+  const left=new Map();
+  for(const name of candidate)left.set(name,(left.get(name)||0)+1);
+  return base.filter(name=>{const n=left.get(name)||0;left.set(name,n-1);return n<1;});
+}
 export async function verifyChecks(root,checks,emit,signal){
   const outcomes=[];
   for(const check of checks) {
     if(signal?.aborted)throw Error('Cancelled');
-    let passed=false,error;
+    let passed=false,error;const stdout=[];
     emit('check.start',{id:check.id,kind:check.kind});
     try{
       if(check.kind==='fileEquals')passed=verifyFile(root,check);
       else if(check.kind==='docker'){
-        if(typeof check.image!=='string'||!Array.isArray(check.argv)||!check.argv.length||!check.argv.every(x=>typeof x==='string'))throw Error('Invalid docker check');
+        if(typeof check.image!=='string'||check.image.startsWith('-')||!Array.isArray(check.argv)||!check.argv.length||!check.argv.every(x=>typeof x==='string'))throw Error('Invalid docker check');
         // No host shell, no network, no credentials, read-only source mount.
         const name='factory-check-'+digest(root+check.id+Date.now()).slice(0,20);
         const args=['run','--rm','--pull','never','--name',name,'--network','none','--read-only','--cap-drop','ALL','--security-opt','no-new-privileges','--pids-limit','256','--memory','2g','--cpus','2','--user','65534:65534','--tmpfs','/tmp:rw,nosuid,nodev,size=512m','--mount','type=bind,source='+root+',target=/repo,readonly','-w','/repo',check.image,...check.argv];
         try{
-          const result=await runProcess('docker',args,{signal,timeoutMs:check.timeoutMs||120000,onLine:(channel,line)=>emit('check.output',{id:check.id,channel,line})});
+          const result=await runProcess('docker',args,{signal,timeoutMs:check.timeoutMs||120000,onLine:(channel,line)=>{if(check.inventory&&channel==='stdout')stdout.push(line);emit('check.output',{id:check.id,channel,line});}});
           passed=result.code===0;
         }finally{try{execFileSync('docker',['rm','-f',name],{stdio:'ignore',timeout:5000});}catch{}}
       }else throw Error('Unknown check kind');
     }catch(e){error=e.message;}
-    outcomes.push({id:check.id,passed,error});emit('check.result',outcomes.at(-1));
+    const outcome={id:check.id,passed,error};
+    emit('check.result',{...outcome});
+    // Not serialized into events or results: the list can be long.
+    if(check.inventory)Object.defineProperty(outcome,'tests',{value:passingTests(stdout)});
+    outcomes.push(outcome);
   }
   return outcomes;
 }
 export class Kernel{
-  constructor(store,project){this.store=store;this.project=project;this.active=new Map();}
+  constructor(store,project,{verify=verifyChecks}={}){this.store=store;this.project=project;this.verify=verify;this.active=new Map();this.closing=false;}
   submit(input){
+    if(this.closing)throw Error('Factory is shutting down');
     const spec=validateSpec(input,this.project);
     if(this.active.size>=1)throw Error('One active run at a time in this release');
     const id=this.store.create(spec),controller=new AbortController();
-    this.active.set(id,controller);
-    const done=this.execute(id,spec,controller.signal).finally(()=>this.active.delete(id));
+    const entry={controller};
+    this.active.set(id,entry);
+    const done=entry.done=this.execute(id,spec,controller.signal).finally(()=>this.active.delete(id));
     return {id,done};
   }
-  cancel(id){const controller=this.active.get(id);if(!controller)return false;controller.abort();return true;}
+  cancel(id){const entry=this.active.get(id);if(!entry)return false;entry.controller.abort();return true;}
+  // Refuse new work, abort every run and wait until each has recorded its end.
+  shutdown(){
+    this.closing=true;
+    const running=[...this.active.values()];
+    for(const {controller} of running)controller.abort();
+    return Promise.allSettled(running.map(r=>r.done));
+  }
   async execute(id,spec,signal){
     const emit=(kind,payload)=>this.store.event(id,kind,payload);
     const root=join(this.store.root,'runs',id),candidate=join(root,'candidate'),verified=join(root,'verified');
@@ -94,6 +123,17 @@ export class Kernel{
       const contract=JSON.stringify({spec,checks,policy},null,2);
       writeFileSync(join(root,'contract.json'),contract,{mode:0o600});
       emit('contract.frozen',{base:spec.base,checks:checks.map(c=>({id:c.id,kind:c.kind})),policy,contractHash:digest(contract)});
+      // Record which tests pass before any candidate change exists, and before inference.
+      const baseline=new Map(),inventoried=checks.filter(c=>c.inventory);
+      if(inventoried.length){
+        const pristine=join(root,'base');
+        clone(project.repo,spec.base,pristine);
+        for(const outcome of await this.verify(pristine,inventoried,(kind,payload)=>emit('baseline.'+kind,payload),signal)){
+          if(!outcome.passed||!outcome.tests?.length)throw Error('Baseline check did not pass with a test list: '+outcome.id);
+          baseline.set(outcome.id,outcome.tests);
+        }
+        if(signal.aborted)throw Error('Cancelled');
+      }
       clone(project.repo,spec.base,candidate);
       const graph=indexRepo(candidate);
       writeFileSync(join(root,'graph.json'),JSON.stringify(graph,null,2));
@@ -139,10 +179,18 @@ export class Kernel{
       if(!patch){result={reason:'No code changes',paths};this.store.status(id,'no_change',result);return result;}
       this.store.status(id,'verifying');
       clone(project.repo,spec.base,verified);
+      if(digest(readFileSync(join(root,'candidate.patch'),'utf8'))!==digest(patch))throw Error('Candidate patch changed on disk');
       git(verified,'apply','--index',join(root,'candidate.patch'));
       const actual=git(verified,'diff','--cached','--name-only','--no-renames','-z',spec.base).split('\0').filter(Boolean);
       checkScope(actual,policy);
-      const outcomes=await verifyChecks(verified,checks,emit,signal);
+      const outcomes=await this.verify(verified,checks,emit,signal);
+      for(const outcome of outcomes){
+        if(!baseline.has(outcome.id))continue;
+        const missing=missingTests(baseline.get(outcome.id),outcome.tests||[]);
+        if(!missing.length)continue;
+        outcome.passed=false;outcome.error=missing.length+' baseline tests did not pass';
+        emit('check.inventory',{id:outcome.id,missing:missing.length,examples:missing.slice(0,10)});
+      }
       if(signal.aborted)throw Error('Cancelled');
       result={base:spec.base,paths,checks:outcomes,patch:join(root,'candidate.patch'),sha256:digest(patch)};
       this.store.status(id,!outcomes.length?'unverified':outcomes.every(c=>c.passed)?'verified':'failed',result);
@@ -150,7 +198,7 @@ export class Kernel{
     }catch(e){result={error:e.message};this.store.status(id,signal.aborted?'cancelled':'failed',result);return result;}
     finally{
       // Keep evidence and patch, but remove duplicated working trees.
-      for(const dir of [candidate,verified,join(root,'view')]){try{rmSync(dir,{recursive:true,force:true});}catch{}}
+      for(const dir of [candidate,verified,join(root,'view'),join(root,'base')]){try{rmSync(dir,{recursive:true,force:true});}catch{}}
     }
   }
 }
@@ -159,6 +207,7 @@ export function loadProject(repo,configPath) {
   const config=JSON.parse(readFileSync(configPath||join(repo,'.factory','project.json'),'utf8'));
   if(!Array.isArray(config.checks)||config.checks.some(c=>!c.id||!['fileEquals','docker'].includes(c.kind)))throw Error('Invalid checks');
   if(new Set(config.checks.map(c=>c.id)).size!==config.checks.length)throw Error('Duplicate check IDs');
+  if(config.checks.some(c=>c.inventory!==undefined&&(c.inventory!=='tap'||c.kind!=='docker')))throw Error('Invalid check inventory');
   for(const p of [...(config.policy?.allow||[]),...(config.policy?.deny||[])])if(!safePath(p))throw Error('Invalid policy path');
   return {...config,repo,base:git(repo,'rev-parse','HEAD').trim(),demo:false,name:config.name||repo.split('/').at(-1)};
 }

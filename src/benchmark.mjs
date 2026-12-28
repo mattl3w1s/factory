@@ -6,6 +6,7 @@ export async function benchmark(kernel,{tasks,variants,repeats=1}){
   for(let repeat=0;repeat<repeats;repeat++){
     for(const task of tasks){
       for(const variant of (repeat%2?[...variants].reverse():variants)){
+        if(kernel.closing)break;
         const start=Date.now();
         const {id,done}=kernel.submit({prompt:task.prompt,adapter:variant.adapter,model:variant.model,context:variant.context,focusLimit:variant.focusLimit,timeoutMs:variant.timeoutMs});
         await done;
@@ -27,5 +28,5 @@ export async function benchmark(kernel,{tasks,variants,repeats=1}){
     const cost=allCost?group.reduce((s,t)=>s+t.usage.usd,0):null;
     return {variant:v.id,trials:group.length,verified,verifiedRate:verified/group.length,reportedUsd:cost,reportedUsdPerVerified:verified&&cost!==null?cost/verified:null,meanMs:group.reduce((s,t)=>s+t.ms,0)/group.length,contextToolCalls:group.reduce((s,t)=>s+t.contextMetrics.calls,0),contextToolResultBytes:group.reduce((s,t)=>s+t.contextMetrics.resultBytes,0)};
   });
-  return {schema:1,base:kernel.project.base,created:new Date().toISOString(),trials,summary};
+  return {schema:1,...(kernel.closing?{aborted:true}:{}),base:kernel.project.base,created:new Date().toISOString(),trials,summary};
 }

@@ -36,9 +36,13 @@ async function main(){
     for(const r of store.list())if(['queued','running','verifying'].includes(r.status))store.status(r.id,'interrupted',{reason:'Server restarted; inspect any remaining native processes'});
     const server=createDashboard(kernel,{port});
     server.listen(port,'127.0.0.1',()=>console.log('Factory: http://127.0.0.1:'+port+' ('+project.name+')'));
-    const stop=()=>{for(const id of kernel.active.keys())kernel.cancel(id);server.close();};
-    process.once('SIGINT',stop);process.once('SIGTERM',stop);return;
+    const stop=()=>kernel.shutdown().then(()=>{server.close();server.closeAllConnections();store.close();process.exit(0);});
+    let stopping;
+    for(const s of ['SIGINT','SIGTERM','SIGHUP'])process.on(s,()=>stopping??=stop());
+    return;
   }
+  // `on`, not `once`: a second Ctrl-C must not skip cleanup.
+  for(const s of ['SIGINT','SIGTERM','SIGHUP'])process.on(s,()=>{process.exitCode=1;kernel.shutdown();});
   try{
     if(command==='demo'||command==='run'){
       const spec=command==='demo'?{prompt:'Set answer.txt to 42 and preserve newline',adapter:'mock',context:'graph'}:{prompt:values.prompt,adapter:values.adapter,model:values.model,context:values.context,focusLimit:Number(values['focus-limit']),timeoutMs:Number(values.timeout)*1000};
