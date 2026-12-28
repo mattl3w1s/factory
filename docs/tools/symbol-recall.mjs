@@ -56,8 +56,25 @@ function withRepo(run) {
 
 function score(matches) {
   const found = new Set(matches.map(m => m.name + ':' + m.line));
-  return Object.fromEntries(Object.entries(EXPECTED).map(([kind, expected]) =>
+  const kinds = Object.fromEntries(Object.entries(EXPECTED).map(([kind, expected]) =>
     [kind, { found: expected.filter(([name, line]) => found.has(name + ':' + line)).length, total: expected.length }]));
+  // Equal counts can hide which same-named declaration answered, so list the lines.
+  const [name] = EXPECTED.collision[0];
+  const methodLine = EXPECTED.method.find(([method]) => method === name)[1];
+  kinds.collision.returned = matches.filter(m => m.name === name).map(m => m.line).sort((a, b) => a - b)
+    .map(line => ({ line, isMethod: line === methodLine }));
+  return kinds;
+}
+
+// The self-test runs stand-in Ctags scripts, which a noexec temp directory refuses.
+// Without this check the backend would silently fall back and an assertion would fail.
+function assertRunnable(file) {
+  try {
+    execFileSync(file, { input: '', stdio: ['pipe', 'ignore', 'ignore'] });
+  } catch (error) {
+    throw new Error(`self-test cannot execute scripts in the temp directory ${tmpdir()} (${error.code ?? 'exit ' + error.status}); ` +
+      'set TMPDIR to a directory that allows execution (not mounted noexec)');
+  }
 }
 
 export function measure() {
@@ -88,6 +105,7 @@ function selfTest() {
       };
       const tag = JSON.stringify({ _type: 'tag', name: 'settle', path: './' + PATH, line: 11, end: 13, kind: 'method' });
       const good = fake('ctags-good', `printf '%s\\n' '${tag}'`);
+      assertRunnable(good);
       const broken = [join(root, 'ctags-missing'), fake('ctags-exit', 'exit 1'), fake('ctags-json', 'echo not-json')];
 
       const store = new Store(dataRoot);
@@ -127,10 +145,16 @@ function selfTest() {
       assert.deepEqual(absent['universal-ctags'], { available: false, kinds: null });
       assert.deepEqual(absent['declaration-regex'].kinds, {
         function: { found: 2, total: 2 }, class: { found: 2, total: 2 },
-        method: { found: 0, total: 3 }, collision: { found: 1, total: 2 }
+        method: { found: 0, total: 3 },
+        collision: { found: 1, total: 2, returned: [{ line: 17, isMethod: false }] }
       });
       process.env.FACTORY_CTAGS_BIN = good;
-      assert.deepEqual(measure()['universal-ctags'].kinds.method, { found: 1, total: 3 });
+      const stubbed = measure()['universal-ctags'].kinds;
+      assert.deepEqual(stubbed.method, { found: 1, total: 3 });
+      // Same count as the regex, told apart by the returned line.
+      assert.deepEqual(stubbed.collision, { found: 1, total: 2, returned: [{ line: 11, isMethod: true }] });
+      process.env.FACTORY_CTAGS_BIN = fake('ctags-empty', 'exit 0');
+      assert.deepEqual(measure()['universal-ctags'].kinds.collision, { found: 0, total: 2, returned: [] });
     });
   } finally {
     if (saved === undefined) delete process.env.FACTORY_CTAGS_BIN;
