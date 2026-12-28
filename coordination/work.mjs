@@ -113,7 +113,9 @@ export function handoff(cwd, verb, id, who, record) {
   return update(cwd, id, who.worker + ': ' + verb + ' ' + id, (task, { head, now }) => {
     const common = () => ({ worker_id: who.worker, role: who.role, claim: task.claim, commands: commands(record),
       missing_evidence: list(record.missing_evidence), limitations: list(record.limitations), usage: NO_USAGE,
-      elapsed_ms: Date.parse(now) - Date.parse(task.claim.claimed_at), provenance: provenance(who, verb + ' ' + id, 'record.json') });
+      elapsed_ms: Date.parse(now) - Date.parse(task.claim.claimed_at),
+      provenance: { ...provenance(who, verb + ' ' + id, 'record.json'),
+        ...(record.deterministic === true ? { harness: 'coordination/promote.mjs', model: null, effort: null, routing: 'deterministic script, no inference' } : {}) } });
     if (verb === 'block') {
       owned(task, who, { I: 'claimed', R: task.status === 'promoting' ? 'promoting' : 'reviewing' }[who.role]);
       note(task, who, now, 'Blocked: ' + text(record, 'reason'), 'origin/main ' + head);

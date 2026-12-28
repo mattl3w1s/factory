@@ -6,6 +6,7 @@ import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { brief, claim } from './work.mjs';
+import { promote } from './promote.mjs';
 
 const GIT_MAX_BUFFER = 16 * 1024 * 1024;
 const INVALID_OWNED_CLAIM = 'Owned claim has invalid timestamps or base pin; reconcile.';
@@ -61,13 +62,17 @@ function readQueue() {
   git('fetch','--quiet','origin','main');
   return JSON.parse(git('show','origin/main:coordination/queue.json'));
 }
+const LEAN=['--strict-mcp-config','--disable-slash-commands','--tools','Bash,Read,Edit,Write,Glob,Grep,TaskStop'];
 // Owner-authorized exception for unattended Claude work on the actual owner laptop.
 function claudeDispatchArgs(host, prompt) {
   const permissions = host === 'owner_laptop'
     ? ['--dangerously-skip-permissions']
     : ['--permission-mode','acceptEdits'];
+  // Workers need shell and file tools only. Leaving out the owner's connectors
+  // and skills keeps mail and documents out of reach of an unattended session
+  // and cuts the context carried on every turn.
   return [fileURLToPath(new URL('./claude-subscription.mjs',import.meta.url)),
-    '-p',...permissions,'--max-turns','25','--',prompt];
+    '-p',...permissions,...LEAN,'--max-turns','25','--',prompt];
 }
 function selfTest() {
   const sha='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
@@ -130,9 +135,9 @@ function selfTest() {
   }
 
   const localArgs=claudeDispatchArgs('owner_laptop','fixture prompt');
-  assert.deepEqual(localArgs.slice(1), ['-p','--dangerously-skip-permissions','--max-turns','25','--','fixture prompt']);
+  assert.deepEqual(localArgs.slice(1), ['-p','--dangerously-skip-permissions',...LEAN,'--max-turns','25','--','fixture prompt']);
   assert.deepEqual(claudeDispatchArgs('unspecified','fixture prompt').slice(1),
-    ['-p','--permission-mode','acceptEdits','--max-turns','25','--','fixture prompt']);
+    ['-p','--permission-mode','acceptEdits',...LEAN,'--max-turns','25','--','fixture prompt']);
   console.log('poll selector self-test: 24 checks passed');
 }
 async function main() {
@@ -155,12 +160,24 @@ async function main() {
     }
     if(git('status','--porcelain')) throw Error('Dispatch checkout is dirty; inspect before restarting.');
     // Claim without inference, then hand the worker a brief and a one-page card.
-    const env={...process.env,FACTORY_WORKER_ROLE:role};
+    const env={...process.env,FACTORY_WORKER_ROLE:role,ENABLE_CLAUDEAI_MCP_SERVERS:'false'};
     let held=task;
     if(task.claim?.worker_id!==worker){
       // A lost race or rejected push costs no inference; try again later.
       try{held=claim(process.cwd(),task.id,{worker,role});}
       catch(e){if(!watch)throw e;console.error(e.message);await sleep(60000);continue;}
+    }
+    if(held.status==='promoting'){
+      let result;
+      try{result=await promote(process.cwd(),held,{worker,role});}
+      catch(e){result={done:false,reason:e.message};}
+      if(result.done){
+        console.log('Promoted '+held.id+' as '+result.sha+' without inference');
+        if(!watch) return;
+        await sleep(60000);continue;
+      }
+      // A push may have landed even if recording failed; the model checks main first.
+      console.log('Deterministic promotion stopped ('+result.reason+'); dispatching a worker.');
     }
     const before=JSON.stringify(held);
     const card=git('show','origin/main:coordination/ROLE-'+role+'.md');
