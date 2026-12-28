@@ -4265,14 +4265,8 @@
         "Add docs/tools/benchmark-tasks.mjs --out EMPTY_DIR, following docs/tools/paired-context-pilot.mjs, generating at least three independent tasks in one deterministic target with enough files that finding the defect takes search, each with an oracle held outside the target, plus suite.json with alternating-order repeats. Never launches a solver.",
         "--self-test proves for each task that the baseline fails, a reference fix passes and a cheating fix fails, and that two generations are identical. No protected path changes, no live solver trials, no new dependencies, missing telemetry is null and never zero. Run node --test."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-28T00:17:32.681Z",
-        "heartbeat_at": "2026-12-28T00:17:32.681Z",
-        "base_sha": "97de64f7ec2364e4f5549046e2aa54ef2fc8cfe7"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -4578,6 +4572,124 @@
             "evidence_source": "candidate 2174bda74d700bfe4c37d02ad074e5ce978de555",
             "uncertainty": "Billing, token counters and effort setting not verified. interventions counts one status request, work unchanged. elapsed_ms covers claim to submission."
           }
+        },
+        {
+          "reviewed_at": "2026-12-28T00:19:27.553Z",
+          "worker_id": "R-laptop-01",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "claimed_at": "2026-12-28T00:17:32.681Z",
+            "heartbeat_at": "2026-12-28T00:19:27.553Z",
+            "base_sha": "97de64f7ec2364e4f5549046e2aa54ef2fc8cfe7"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "claude/f-206-benchmark-tasks-laptop01-a2",
+            "base_sha": "9ac8cd8ae2e6927771bf82b984ff56d6f6d96069",
+            "head_sha": "dd74c22149d067b9acda3c176f89a5a8f6439ad1",
+            "changed_paths": [
+              "docs/autoresearch.md",
+              "docs/tools/benchmark-tasks.mjs"
+            ]
+          },
+          "summary": "Approve exact head dd74c22. Both acceptance items reproduce. The attempt 1 major (dedupe key ignoring source) and minor (unlisted-status exclude list) are fixed and confirmed against old and new oracles. The separator finding is resolved as attempt 1 allowed (documented), but the gap is wider than the docs example suggests; see the finding, which C or the owner should weigh before authorizing live trials. Promote only commits 312368f and dd74c22.",
+          "findings": [
+            {
+              "severity": "minor",
+              "path": "docs/tools/benchmark-tasks.mjs",
+              "description": "balance oracle probes ':' collisions only. Keys joined with '|', '/', '-', '_' or with no separator at all pass although the prompt says source and ref are arbitrary strings, so a solver's verdict on this task depends on the separator it picks. The docs statement is accurate ('probes ':' collisions only') but calls '|' or NUL rarer separators; '-', '/' and plain concatenation are common.",
+              "requested_change": "Not blocking. Before live trials, add collision probes for common separators and plain concatenation, or drop collision safety from the prompt and oracle."
+            },
+            {
+              "severity": "info",
+              "path": "coordination/queue.json",
+              "description": "The candidate branch is built on claim commit 71cf022, so diffing against recorded base_sha 9ac8cd8 also shows that claim's queue.json change, which the submitted changed_paths and name-only evidence omit. The two candidate commits touch only allowed paths and the claim commit is already on main.",
+              "requested_change": "Promotion: cherry-pick 312368f and dd74c22 only."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git show --stat 312368f dd74c22; git diff --check 9ac8cd8 dd74c22; compare with .factory/project.json deny list",
+              "expected": "allowed paths only, clean",
+              "observed": "both commits touch only docs/autoresearch.md and docs/tools/benchmark-tasks.mjs; clean; no tests or protected paths"
+            },
+            {
+              "command": "git patch-id --stable of 2174bda and 312368f",
+              "expected": "same patch",
+              "observed": "identical patch id 81712c16"
+            },
+            {
+              "command": "mise exec -- node docs/tools/benchmark-tasks.mjs --self-test at head",
+              "expected": "pass",
+              "observed": "exit 0, 16 checks, docker oracle runs, node:24.11.0-bookworm sha256:aa66f8f7cfafa0c7ec53bbe137a8e749c1fe0cc36c69c28a8246bbd49934de5d"
+            },
+            {
+              "command": "self-test with docker removed from PATH",
+              "expected": "pass",
+              "observed": "16 checks passed, dockerVerification missing"
+            },
+            {
+              "command": "mise exec -- node --test at head (host); node --test in factory-verify:node24.11.0-age1.2.1 with --network none --read-only, worktree mounted read-only",
+              "expected": "all pass",
+              "observed": "both 28 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "two --out generations with different umask, TZ and GIT_AUTHOR_NAME; diff -r excluding .git; compare target HEAD",
+              "expected": "identical",
+              "observed": "no differences; both ab20127c18588106573e0ea9eb928ab1cdc069f6"
+            },
+            {
+              "command": "independent verifyChecks probe of correct and wrong fixes against 2174bda and dd74c22 oracles",
+              "expected": "correct pass, wrong fail",
+              "observed": "new oracles: all correct fixes pass; wrong booking and reorder fixes fail; ref+cents, ref+day, source+cents, source-only, ':' fail; '|', '/', '-', '_' and plain concatenation PASS. Old oracles passed ref+cents and the exclude list"
+            },
+            {
+              "command": "cherry-pick 312368f dd74c22 onto origin/main 90500b6 in a detached worktree; name-only diff; node --test; self-test",
+              "expected": "clean, allowed paths, pass",
+              "observed": "clean; only the two paths; 28 pass, 0 fail, 0 skipped; self-test 16 checks with docker"
+            }
+          ],
+          "missing_evidence": [
+            "No live solver trials, so difficulty and discrimination between variants are unmeasured",
+            "No baseline fail-to-pass comparison of the generator itself: new tool",
+            "src/cli.mjs benchmark with a fake client applying reference edits was not repeated on this head (run on 2174bda: 12 of 12 verified)",
+            "No vendor integration tests"
+          ],
+          "limitations": [
+            "Defects and oracles are public in this repository and oracles run candidate code in process",
+            "Reviewer is the same model family as the implementer, in a separate session and worker",
+            "Attempt 1 was reviewed by the same worker ID in a different session; the separator gap was rated minor and optional there"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Session counters and quota not exposed to the worker."
+          },
+          "retries": 0,
+          "interventions": 1,
+          "elapsed_ms": 114872,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "1bee3831-810a-4dfc-b23f-fe6d2f3efc4d",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "Sonnet 5.6",
+            "provider": "Anthropic",
+            "model_version": "claude-sonnet-5-6",
+            "routing": "native Claude Code on owner laptop",
+            "effort": "medium",
+            "contribution": "F-206 independent review",
+            "evidence_source": "candidate dd74c22149d067b9acda3c176f89a5a8f6439ad1",
+            "uncertainty": "Token counters and billing coverage not exposed. effort is from the CLAUDE_EFFORT environment variable. elapsed_ms covers claim to submission."
+          }
         }
       ],
       "history": [
@@ -4680,6 +4792,25 @@
             "effort": "medium",
             "contribution": "F-206 review claim only",
             "evidence_source": "origin/main 97de64f7ec2364e4f5549046e2aa54ef2fc8cfe7",
+            "uncertainty": "Token counters and billing coverage not exposed."
+          }
+        },
+        {
+          "date": "2026-12-28T00:19:27.553Z",
+          "reason": "R submits F-206 review: approve at dd74c22149d067b9acda3c176f89a5a8f6439ad1.",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "1bee3831-810a-4dfc-b23f-fe6d2f3efc4d",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "Sonnet 5.6",
+            "provider": "Anthropic",
+            "model_version": "claude-sonnet-5-6",
+            "routing": "native Claude Code on owner laptop",
+            "effort": "medium",
+            "contribution": "F-206 review handoff",
+            "evidence_source": "candidate dd74c22149d067b9acda3c176f89a5a8f6439ad1",
             "uncertainty": "Token counters and billing coverage not exposed."
           }
         }
@@ -9331,5 +9462,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T00:17:32.681Z"
+  "updated_at": "2026-12-28T00:19:27.553Z"
 }
