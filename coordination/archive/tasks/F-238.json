@@ -1,0 +1,399 @@
+{
+  "id": "F-238",
+  "title": "Hold protected changes whose approval shows no base-oracle run",
+  "kind": "code",
+  "priority": 5,
+  "depends_on": [],
+  "allowed_paths": [
+    "coordination/coordinate.mjs",
+    "coordination/ROLE-R.md"
+  ],
+  "acceptance": [
+    "For a candidate that changes a protected path, coordinate.mjs moves reviewed to promotion_ready only when the approving review records a base-tree oracle run (docs/tools/base-oracle.mjs) for exactly the reviewed base and head SHAs with a passing observed result; otherwise it leaves the task and logs why. Ordinary candidates behave as before. ROLE-R.md says how to record that run so the script can read it (a structured form, not free-text guessing).",
+    "It does not log a refusal when another worker already made the transition (seen on F-237: \"no automatic transition from complete\").",
+    "--self-test covers protected with and without a valid record, wrong SHAs and failed result, plus the non-ancestor base_sha, unknown kind, missing policy and missing allowed_paths refusals. Do not edit existing tests. node --test passes. No new dependencies or model calls. Say what was not run."
+  ],
+  "status": "complete",
+  "claim": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "submitted_at": "2026-12-28T23:04:33.385Z",
+      "candidate": {
+        "branch": "candidate/F-238",
+        "base_sha": "ece13b898dfd4c858e3e72b5478b2f4a5bdcc859",
+        "head_sha": "46b9d5229f8579cd9d410d72043e4e30ae1476bf",
+        "changed_paths": [
+          "coordination/ROLE-R.md",
+          "coordination/coordinate.mjs"
+        ]
+      },
+      "summary": "coordinate.mjs now holds a protected code candidate in reviewed unless the approval's commands include a base-oracle.mjs entry whose observed JSON line shows a pass for the exact base and head; ROLE-R.md documents the form. A transition already made by another worker is now skipped without logging, and --self-test covers the listed cases and that race.",
+      "worker_id": "I-laptop-01",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "claimed_at": "2026-12-28T23:02:40.304Z",
+        "heartbeat_at": "2026-12-28T23:02:40.304Z",
+        "base_sha": "ece13b898dfd4c858e3e72b5478b2f4a5bdcc859"
+      },
+      "commands": [
+        {
+          "command": "node coordination/coordinate.mjs --self-test",
+          "expected": "pass",
+          "observed": "coordinate self-test passed"
+        },
+        {
+          "command": "node --test --test-reporter=tap",
+          "expected": "all pass",
+          "observed": "48 tests, 48 pass, 0 fail, 0 skipped"
+        }
+      ],
+      "missing_evidence": [
+        "base-oracle.mjs was not run (needs Docker and a trusted checkout; reviewer's step).",
+        "The new self-test cases were not run against the base revision."
+      ],
+      "limitations": [
+        "Protected means any changed path kernel checkScope rejects (denied or outside policy allow), including added tests and coordination docs.",
+        "The script checks the recorded oracle output, not that the run really happened.",
+        "Approvals that record the oracle as free text or with short SHAs are now held, including any already in reviewed."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "actual_charges": null,
+        "subscription_coverage": null,
+        "explanation": "Not exposed to the worker."
+      },
+      "elapsed_ms": 113081,
+      "provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "session_id": "47e1fc2d-edf7-4624-a6cc-88d4ae757902",
+        "harness": "Claude Code",
+        "model": null,
+        "effort": "medium",
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "submit F-238",
+        "evidence_source": "record.json",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "reviewed_at": "2026-12-28T23:06:58.957Z",
+      "verdict": "approve",
+      "summary": "Protected code candidates now stay in reviewed unless the approval records a passing base-oracle run for the exact base and head, and transitions already made by another worker are skipped silently. Diff is within allowed_paths, edits no test files, and the base-tree oracle passed.",
+      "findings": [],
+      "candidate": {
+        "branch": "candidate/F-238",
+        "base_sha": "ece13b898dfd4c858e3e72b5478b2f4a5bdcc859",
+        "head_sha": "46b9d5229f8579cd9d410d72043e4e30ae1476bf",
+        "changed_paths": [
+          "coordination/ROLE-R.md",
+          "coordination/coordinate.mjs"
+        ]
+      },
+      "worker_id": "R-laptop-01",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "claimed_at": "2026-12-28T23:04:46.741Z",
+        "heartbeat_at": "2026-12-28T23:04:46.741Z",
+        "base_sha": "99502c37bde3ea19d5946e51e871c3ff1df74e97"
+      },
+      "commands": [
+        {
+          "command": "node docs/tools/base-oracle.mjs --base ece13b898dfd4c858e3e72b5478b2f4a5bdcc859 --head 46b9d5229f8579cd9d410d72043e4e30ae1476bf",
+          "expected": "passed",
+          "observed": "{\"passed\":true,\"base\":\"ece13b898dfd4c858e3e72b5478b2f4a5bdcc859\",\"head\":\"46b9d5229f8579cd9d410d72043e4e30ae1476bf\",\"failures\":[]}"
+        },
+        {
+          "command": "node coordination/coordinate.mjs --self-test",
+          "expected": "pass",
+          "observed": "coordinate self-test passed"
+        },
+        {
+          "command": "node --test --test-reporter=tap",
+          "expected": "all pass",
+          "observed": "48 tests, 48 pass, 0 fail, 0 skipped"
+        },
+        {
+          "command": "candidate selfTest() spliced into the base coordinate.mjs, --self-test",
+          "expected": "fail on base",
+          "observed": "failed on the moved-count assertion (14 !== 8)"
+        }
+      ],
+      "missing_evidence": [
+        "On base, only the first failing self-test assertion was observed; the later cases, including the race, were not exercised there."
+      ],
+      "limitations": [
+        "The script checks the recorded oracle output, not that the run happened.",
+        "A held task stays in reviewed; an approval without the structured record needs manual follow-up."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "actual_charges": null,
+        "subscription_coverage": null,
+        "explanation": "Not exposed to the worker."
+      },
+      "elapsed_ms": 132216,
+      "provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": "d2659b59-804f-4714-bf7e-c7223c671c73",
+        "harness": "Claude Code",
+        "model": null,
+        "effort": "medium",
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "review F-238",
+        "evidence_source": "record.json",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-28T23:02:31.339Z",
+      "reason": "F-237 review follow-up; protects the owner-approved protected-change rule.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-laptop-owner-session",
+        "harness": "Claude Code",
+        "model": "claude-sonnet-5-6",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "queue F-238",
+        "evidence_source": "F-237 review findings",
+        "uncertainty": "token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-28T23:02:40.304Z",
+      "reason": "I claims F-238 (claimed).",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "session_id": null,
+        "harness": "Claude Code",
+        "model": null,
+        "effort": null,
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "I claims F-238 (claimed).",
+        "evidence_source": "origin/main ece13b898dfd4c858e3e72b5478b2f4a5bdcc859",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    },
+    {
+      "date": "2026-12-28T23:04:33.385Z",
+      "reason": "I recorded submit for F-238.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "session_id": "47e1fc2d-edf7-4624-a6cc-88d4ae757902",
+        "harness": "Claude Code",
+        "model": null,
+        "effort": "medium",
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "I recorded submit for F-238.",
+        "evidence_source": "origin/main 25ceb266b519d4d277d81b91864dd9ab33d16b30",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    },
+    {
+      "date": "2026-12-28T23:04:43.243Z",
+      "reason": "Automatic submitted -> review_ready: checks passed for head 46b9d5229f8579cd9d410d72043e4e30ae1476bf.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "R-laptop-01",
+        "session_id": null,
+        "harness": "coordination/coordinate.mjs",
+        "model": null,
+        "effort": null,
+        "routing": "deterministic script, no inference",
+        "contribution": "Automatic submitted -> review_ready: checks passed for head 46b9d5229f8579cd9d410d72043e4e30ae1476bf.",
+        "evidence_source": "origin/main 3a58b7577728f8270407e7a8a5d33ec0c983d060",
+        "uncertainty": "Checks refs, paths and recorded fields only; command results are as recorded by the workers."
+      }
+    },
+    {
+      "date": "2026-12-28T23:04:46.741Z",
+      "reason": "R claims F-238 (reviewing).",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": null,
+        "harness": "Claude Code",
+        "model": null,
+        "effort": null,
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "R claims F-238 (reviewing).",
+        "evidence_source": "origin/main 99502c37bde3ea19d5946e51e871c3ff1df74e97",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    },
+    {
+      "date": "2026-12-28T23:06:58.957Z",
+      "reason": "R recorded review for F-238.",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": "d2659b59-804f-4714-bf7e-c7223c671c73",
+        "harness": "Claude Code",
+        "model": null,
+        "effort": "medium",
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "R recorded review for F-238.",
+        "evidence_source": "origin/main 8735e5ce5da714720b28b9b72e941d226f58866b",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    },
+    {
+      "date": "2026-12-28T23:07:41.396Z",
+      "reason": "Automatic reviewed -> promotion_ready: checks passed for head 46b9d5229f8579cd9d410d72043e4e30ae1476bf.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "I-laptop-01",
+        "session_id": null,
+        "harness": "coordination/coordinate.mjs",
+        "model": null,
+        "effort": null,
+        "routing": "deterministic script, no inference",
+        "contribution": "Automatic reviewed -> promotion_ready: checks passed for head 46b9d5229f8579cd9d410d72043e4e30ae1476bf.",
+        "evidence_source": "origin/main b833dec1ae7dc4bed2ad906f4ac8a83419d85043",
+        "uncertainty": "Checks refs, paths and recorded fields only; command results are as recorded by the workers."
+      }
+    },
+    {
+      "date": "2026-12-28T23:08:04.607Z",
+      "reason": "R claims F-238 (promoting).",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": null,
+        "harness": "Claude Code",
+        "model": null,
+        "effort": null,
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "R claims F-238 (promoting).",
+        "evidence_source": "origin/main 318135a787a9af61a04b3b661057d4e17441b6de",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    },
+    {
+      "date": "2026-12-28T23:09:50.283Z",
+      "reason": "R recorded promote for F-238.",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": "3822273e-edbe-4dc9-b629-c61e204d2ee9",
+        "harness": "Claude Code",
+        "model": null,
+        "effort": "medium",
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "R recorded promote for F-238.",
+        "evidence_source": "origin/main 12f3e4fc4e4bca355b6c63a78f42c77280851fd1",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    },
+    {
+      "date": "2026-12-28T23:10:48.418Z",
+      "reason": "Automatic promoted -> complete: integrated_sha 12f3e4fc4e4bca355b6c63a78f42c77280851fd1 is on origin/main.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "I-laptop-01",
+        "session_id": null,
+        "harness": "coordination/coordinate.mjs",
+        "model": null,
+        "effort": null,
+        "routing": "deterministic script, no inference",
+        "contribution": "Automatic promoted -> complete: integrated_sha 12f3e4fc4e4bca355b6c63a78f42c77280851fd1 is on origin/main.",
+        "evidence_source": "origin/main a332472cdb7cccbd354deaf4174a7efd57982821",
+        "uncertainty": "Checks refs, paths and recorded fields only; command results are as recorded by the workers."
+      }
+    }
+  ],
+  "promotion": {
+    "promoted_at": "2026-12-28T23:09:50.283Z",
+    "reviewed_head": "46b9d5229f8579cd9d410d72043e4e30ae1476bf",
+    "reviewed_base": "ece13b898dfd4c858e3e72b5478b2f4a5bdcc859",
+    "integration_base": "782a18c2d6554318c156ea1153c9123cfa14a80a",
+    "integrated_sha": "12f3e4fc4e4bca355b6c63a78f42c77280851fd1",
+    "review_attempt": 1,
+    "paths": [
+      "coordination/ROLE-R.md",
+      "coordination/coordinate.mjs"
+    ],
+    "worker_id": "R-laptop-01",
+    "role": "R",
+    "claim": {
+      "role": "R",
+      "worker_id": "R-laptop-01",
+      "claimed_at": "2026-12-28T23:08:04.607Z",
+      "heartbeat_at": "2026-12-28T23:08:04.607Z",
+      "base_sha": "318135a787a9af61a04b3b661057d4e17441b6de"
+    },
+    "commands": [
+      {
+        "command": "git cherry-pick 46b9d5229f8579cd9d410d72043e4e30ae1476bf, then compare diff with the reviewed diff",
+        "expected": "no conflicts, identical diff",
+        "observed": "applied cleanly; diff identical apart from index lines"
+      },
+      {
+        "command": "node coordination/coordinate.mjs --self-test",
+        "expected": "pass",
+        "observed": "coordinate self-test passed, exit 0"
+      },
+      {
+        "command": "node --test --test-reporter=dot",
+        "expected": "all pass",
+        "observed": "all dots, exit 0"
+      },
+      {
+        "command": "node docs/tools/base-oracle.mjs --base 782a18c2d6554318c156ea1153c9123cfa14a80a --head 12f3e4fc4e4bca355b6c63a78f42c77280851fd1",
+        "expected": "passed",
+        "observed": "{\"passed\":true,\"base\":\"782a18c2d6554318c156ea1153c9123cfa14a80a\",\"head\":\"12f3e4fc4e4bca355b6c63a78f42c77280851fd1\",\"failures\":[]}"
+      }
+    ],
+    "missing_evidence": [
+      "New self-test cases were not run against the base revision."
+    ],
+    "limitations": [
+      "The coordinator checks the recorded oracle output, not that the run happened."
+    ],
+    "usage": {
+      "input_tokens": null,
+      "output_tokens": null,
+      "cache_read_tokens": null,
+      "cache_write_tokens": null,
+      "reported_cost": null,
+      "actual_charges": null,
+      "subscription_coverage": null,
+      "explanation": "Not exposed to the worker."
+    },
+    "elapsed_ms": 105676,
+    "provenance": {
+      "role": "R",
+      "worker_id": "R-laptop-01",
+      "session_id": "3822273e-edbe-4dc9-b629-c61e204d2ee9",
+      "harness": "Claude Code",
+      "model": null,
+      "effort": "medium",
+      "routing": "native Claude Code on owner laptop",
+      "contribution": "promote F-238",
+      "evidence_source": "record.json",
+      "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+    }
+  }
+}
