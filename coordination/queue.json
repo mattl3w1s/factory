@@ -4124,15 +4124,82 @@
         "New read-only tool: given a usage ledger path (fields as written by docs/tools/claude-usage-shim.mjs) print per task and role the sessions, turns, and input, output, cache read and cache write tokens, plus errors. --split ISO-TIME compares sessions before and after with counts. Records without a task id are listed as unattributed, missing numbers stay unknown, malformed lines are counted and skipped. --self-test with synthetic records.",
         "No new dependencies, unknown is never zero, node --test passes."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-01",
-        "claimed_at": "2026-12-28T03:36:17.344Z",
-        "heartbeat_at": "2026-12-28T03:36:17.344Z",
-        "base_sha": "1e0b6d09c174a00f225db9249ab261229adaaa0a"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-28T03:37:10.086Z",
+          "candidate": {
+            "branch": "i/F-217-usage-report",
+            "base_sha": "1e0b6d09c174a00f225db9249ab261229adaaa0a",
+            "head_sha": "148e1216c81652041cdbb408a38bc9ba79147d9b",
+            "changed_paths": [
+              "docs/tools/usage-report.mjs",
+              "docs/usage.md"
+            ]
+          },
+          "summary": "New read-only docs/tools/usage-report.mjs prints JSON per task and role (sessions, turns, input/output/cache read/cache write tokens, errors), with --split before/after and --self-test; documented in docs/usage.md.",
+          "worker_id": "I-laptop-01",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "claimed_at": "2026-12-28T03:36:17.344Z",
+            "heartbeat_at": "2026-12-28T03:36:17.344Z",
+            "base_sha": "1e0b6d09c174a00f225db9249ab261229adaaa0a"
+          },
+          "commands": [
+            {
+              "command": "node docs/tools/usage-report.mjs --self-test",
+              "expected": "passes",
+              "observed": "usage-report self-test passed"
+            },
+            {
+              "command": "node --test",
+              "expected": "all pass",
+              "observed": "37 tests, 37 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "git diff --check",
+              "expected": "no output",
+              "observed": "no output"
+            }
+          ],
+          "missing_evidence": [
+            "Not run against a real usage ledger; only synthetic records",
+            "No vendor integration tests run"
+          ],
+          "limitations": [
+            "One ledger line counts as one session; a shared session_id is not deduplicated",
+            "Ledger is worker-writable telemetry, so output is indicative only",
+            "The ledger file is read into memory whole"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 52742,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "602136bc-e3bd-4dc0-804d-6bb8d2e3a074",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "submit F-217",
+            "evidence_source": "record.json",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -4164,6 +4231,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "I claims F-217 (claimed).",
             "evidence_source": "origin/main 1e0b6d09c174a00f225db9249ab261229adaaa0a",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-28T03:37:10.086Z",
+          "reason": "I recorded submit for F-217.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "602136bc-e3bd-4dc0-804d-6bb8d2e3a074",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "I recorded submit for F-217.",
+            "evidence_source": "origin/main 4a50145039cf6a3906ab78b402f3449850889514",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -8772,5 +8855,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T03:36:37.491Z"
+  "updated_at": "2026-12-28T03:37:10.086Z"
 }
