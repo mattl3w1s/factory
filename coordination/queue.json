@@ -4184,15 +4184,95 @@
         "searchFiles stops at the limit in path order, so all-scope searches can return no hits from src or web. Cap hits per file when more files match, and report matching files and omitted hits per file. The same limit covers at least as many files on every fixture query. A --path search returns all hits up to the limit. Order is deterministic; no repository-specific directories.",
         "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-01",
-        "claimed_at": "2026-12-28T05:23:02.252Z",
-        "heartbeat_at": "2026-12-28T05:23:02.252Z",
-        "base_sha": "e6fbdf9c18093ae76d64d5cb4b8d46855fa13346"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-28T05:25:06.537Z",
+          "candidate": {
+            "branch": "i-laptop-01/F-232",
+            "base_sha": "e6fbdf9c18093ae76d64d5cb4b8d46855fa13346",
+            "head_sha": "21c78d2d14f623983afadb653868650c05a00c28",
+            "changed_paths": [
+              "docs/context.md",
+              "docs/tools/search-spread.mjs",
+              "src/context.mjs"
+            ]
+          },
+          "summary": "search/refs now scan every eligible file and, past the limit, give one hit per file per turn, taking files from each top-level directory in turn. Results add matchingFiles, omitted hits per file (first `limit` files), omittedHits and unlistedOmittedFiles. search/refs now honor --path (file or directory, also outside focus; scope 'path'). Documented; added docs/tools/search-spread.mjs.",
+          "worker_id": "I-laptop-01",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "claimed_at": "2026-12-28T05:23:02.252Z",
+            "heartbeat_at": "2026-12-28T05:23:02.252Z",
+            "base_sha": "e6fbdf9c18093ae76d64d5cb4b8d46855fa13346"
+          },
+          "commands": [
+            {
+              "command": "node --test --test-reporter=dot",
+              "expected": "exit 0",
+              "observed": "exit 0"
+            },
+            {
+              "command": "node docs/tools/search-spread.mjs",
+              "expected": "files covered never fewer than first-N in path order; equals min(limit, matching files); same result for reversed input",
+              "observed": "all assertions held over 4 queries x limits 1,5,30; e.g. queue at limit 30: 2 -> 30 files, JSON bytes 4971 -> 5244"
+            },
+            {
+              "command": "searchFiles on this checkout at limit 30, first-N in path order vs new (ad hoc)",
+              "expected": "at least as many files",
+              "observed": "token 4 -> 30 files, 7171 -> 10864 bytes; searchFiles 9 -> 9, 9541 -> 9658; verifier 21 -> 22, 12636 -> 12480; usage 6 -> 30, 11035 -> 11835. token and usage now include src, tests and web"
+            },
+            {
+              "command": "contextOperation search/refs with and without path on a temp repo (ad hoc)",
+              "expected": "a file path returns hits up to the limit",
+              "observed": "50 hits in one file: 30 returned, 20 omitted; directory the same; unknown path: 0 eligible, 0 matches"
+            },
+            {
+              "command": "node docs/tools/context-relevance-fixture.mjs at base and head; self-tests of context-relevance-fixture and context-relevance-deck; outline-check",
+              "expected": "pass; fixture output unchanged",
+              "observed": "fixture output identical apart from wall_time_ms; self-tests 14 and 39 checks passed; outline-check ok"
+            }
+          ],
+          "missing_evidence": [
+            "No model calls or paid trials: effect on agent behavior, tokens or cost is unmeasured.",
+            "No committed tests/ case for the new behavior, since tests are outside allowed_paths."
+          ],
+          "limitations": [
+            "Every search now reads all eligible files and can hold their matching content in memory; latency and memory not measured.",
+            "When matching files exceed the limit, some still get no hit; only the first `limit` omitted files are listed, the rest counted.",
+            "A truncated response can be larger than before because of the omitted list; bytes are not tokens.",
+            "Which hits are returned differs from before for truncated searches.",
+            "context-cli help text does not mention --path for search (context-cli.mjs is outside allowed_paths)."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 124285,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "3b8cb905-eeb3-4d0a-a18a-4c19375b1e3a",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "submit F-232",
+            "evidence_source": "record.json",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -4224,6 +4304,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "I claims F-232 (claimed).",
             "evidence_source": "origin/main e6fbdf9c18093ae76d64d5cb4b8d46855fa13346",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-28T05:25:06.537Z",
+          "reason": "I recorded submit for F-232.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "3b8cb905-eeb3-4d0a-a18a-4c19375b1e3a",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "I recorded submit for F-232.",
+            "evidence_source": "origin/main b0831e852c671ea004bdd3ceff82d6f0b54209b7",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -9452,5 +9548,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T05:23:02.252Z"
+  "updated_at": "2026-12-28T05:25:06.537Z"
 }
