@@ -3867,7 +3867,7 @@
       "id": "F-221",
       "title": "Improve focus ranking against the measured baseline",
       "kind": "code",
-      "priority": 11,
+      "priority": 14,
       "depends_on": [
         "F-220"
       ],
@@ -3877,7 +3877,8 @@
       ],
       "acceptance": [
         "Using docs/tools/focus-eval.mjs, improve recall of the focus plan at the same file limit. Report before and after on all tasks, list any task that got worse, and do not tune to individual task ids or paths of this repository. If no general change helps, change nothing in src and report that.",
-        "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not."
+        "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not.",
+        "Compare at 8 files, including contextHint(max=8). Report tasks whose text names a target and tasks whose text does not separately; the second group must improve and neither may fall. Choose the rule on tasks up to F-197 and report later tasks once as held-out. Down-weight path words shared by many files; no stop-word list or directory names from this repository."
       ],
       "status": "ready",
       "claim": null,
@@ -3897,6 +3898,22 @@
             "effort": null,
             "contribution": "optimization roadmap",
             "evidence_source": "docs/architecture.md roadmap 2, 4 and 5; F-210 measurements; review follow-ups; owner direction",
+            "uncertainty": "token usage not exposed"
+          }
+        },
+        {
+          "date": "2026-12-28T04:37:29.538Z",
+          "reason": "C revises after review.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-claude-owner-session",
+            "harness": "Claude Code cloud",
+            "model": "Claude Sonnet",
+            "provider": "Anthropic",
+            "routing": "owner-directed session; review by a Claude Opus subagent",
+            "effort": null,
+            "contribution": "revise and extend the optimization queue",
+            "evidence_source": "read-only Opus review of origin/main",
             "uncertainty": "token usage not exposed"
           }
         }
@@ -4210,18 +4227,20 @@
       "id": "F-223",
       "title": "Find class methods in the fallback symbol lookup",
       "kind": "code",
-      "priority": 13,
+      "priority": 16,
       "depends_on": [
         "F-222"
       ],
       "allowed_paths": [
         "src/context.mjs",
         "docs/context.md",
-        "docs/tools/symbol-recall.mjs"
+        "docs/tools/symbol-recall.mjs",
+        "docs/tools/outline-check.mjs"
       ],
       "acceptance": [
         "The declaration-regex fallback finds JavaScript and TypeScript class and object methods without matching control statements or calls. docs/tools/symbol-recall.mjs shows method recall improved and no other kind worse.",
-        "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not."
+        "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not.",
+        "Fixture includes if/for/while/switch/catch, calls, object methods, get/set, static, async, #private and multi-line signatures; report false positives, which must be zero. outline omits function-local declarations by default and says so; on src/context.mjs it is not truncated at limit 100. symbol-recall --self-test passes with a noexec temp directory."
       ],
       "status": "ready",
       "claim": null,
@@ -4241,6 +4260,22 @@
             "effort": null,
             "contribution": "optimization roadmap",
             "evidence_source": "docs/architecture.md roadmap 2, 4 and 5; F-210 measurements; review follow-ups; owner direction",
+            "uncertainty": "token usage not exposed"
+          }
+        },
+        {
+          "date": "2026-12-28T04:37:29.538Z",
+          "reason": "C revises after review.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-claude-owner-session",
+            "harness": "Claude Code cloud",
+            "model": "Claude Sonnet",
+            "provider": "Anthropic",
+            "routing": "owner-directed session; review by a Claude Opus subagent",
+            "effort": null,
+            "contribution": "revise and extend the optimization queue",
+            "evidence_source": "read-only Opus review of origin/main",
             "uncertainty": "token usage not exposed"
           }
         }
@@ -4263,7 +4298,7 @@
         "Relative imports written as .js resolve to a .ts or .tsx file, and .mjs to .mts, only when the written file is not tracked. Self-test fixture covers precedence and missing files. Report edge counts before and after.",
         "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not."
       ],
-      "status": "ready",
+      "status": "blocked",
       "claim": null,
       "attempts": [],
       "reviews": [],
@@ -4281,6 +4316,22 @@
             "effort": null,
             "contribution": "optimization roadmap",
             "evidence_source": "docs/architecture.md roadmap 2, 4 and 5; F-210 measurements; review follow-ups; owner direction",
+            "uncertainty": "token usage not exposed"
+          }
+        },
+        {
+          "date": "2026-12-28T04:37:29.538Z",
+          "reason": "Blocked: dropped by C. This repository has one TypeScript file, so the change would measure about zero here. Revive for a TypeScript target.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-claude-owner-session",
+            "harness": "Claude Code cloud",
+            "model": "Claude Sonnet",
+            "provider": "Anthropic",
+            "routing": "owner-directed session; review by a Claude Opus subagent",
+            "effort": null,
+            "contribution": "revise and extend the optimization queue",
+            "evidence_source": "read-only Opus review of origin/main",
             "uncertainty": "token usage not exposed"
           }
         }
@@ -4290,7 +4341,7 @@
       "id": "F-225",
       "title": "Measure and shrink context operation responses",
       "kind": "code",
-      "priority": 15,
+      "priority": 17,
       "depends_on": [
         "F-223"
       ],
@@ -4298,11 +4349,13 @@
         "src/context.mjs",
         "src/context-cli.mjs",
         "docs/context.md",
-        "docs/tools/context-bytes.mjs"
+        "docs/tools/context-bytes.mjs",
+        "extensions/context.ts"
       ],
       "acceptance": [
         "New tool that reports response bytes for each context operation on a fixed fixture. Then reduce bytes, for example by not repeating per-result fields that are the same for all results, without removing any documented information. Report before and after per operation.",
-        "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not."
+        "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not.",
+        "Compact at the CLI and Pi output boundary; keep invokeContext return fields, which tests pin. Record emitted bytes separately from resultBytes. A check shows every documented field is still recoverable. Report read, search, symbols, outline and neighbors; read and search fall at least 25%."
       ],
       "status": "ready",
       "claim": null,
@@ -4322,6 +4375,22 @@
             "effort": null,
             "contribution": "optimization roadmap",
             "evidence_source": "docs/architecture.md roadmap 2, 4 and 5; F-210 measurements; review follow-ups; owner direction",
+            "uncertainty": "token usage not exposed"
+          }
+        },
+        {
+          "date": "2026-12-28T04:37:29.538Z",
+          "reason": "C revises after review.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-claude-owner-session",
+            "harness": "Claude Code cloud",
+            "model": "Claude Sonnet",
+            "provider": "Anthropic",
+            "routing": "owner-directed session; review by a Claude Opus subagent",
+            "effort": null,
+            "contribution": "revise and extend the optimization queue",
+            "evidence_source": "read-only Opus review of origin/main",
             "uncertainty": "token usage not exposed"
           }
         }
@@ -4331,7 +4400,7 @@
       "id": "F-226",
       "title": "Profile what fills a worker session",
       "kind": "code",
-      "priority": 16,
+      "priority": 10,
       "depends_on": [],
       "allowed_paths": [
         "docs/tools/session-profile.mjs",
@@ -4339,7 +4408,8 @@
       ],
       "acceptance": [
         "Read-only tool: given Claude Code session JSONL files, print per session the first-call tokens, turns, tool calls, and result and input characters by tool, plus the largest results identified only by tool name and size. Never print message, command or file contents or paths. --self-test on synthetic records.",
-        "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not."
+        "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not.",
+        "Count usage once per message id, since one response can span several records. Report sidechains separately. Report result characters multiplied by later turns as an estimate of re-read cost. Unknown record types are counted, not dropped."
       ],
       "status": "ready",
       "claim": null,
@@ -4359,6 +4429,22 @@
             "effort": null,
             "contribution": "optimization roadmap",
             "evidence_source": "docs/architecture.md roadmap 2, 4 and 5; F-210 measurements; review follow-ups; owner direction",
+            "uncertainty": "token usage not exposed"
+          }
+        },
+        {
+          "date": "2026-12-28T04:37:29.538Z",
+          "reason": "C revises after review.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-claude-owner-session",
+            "harness": "Claude Code cloud",
+            "model": "Claude Sonnet",
+            "provider": "Anthropic",
+            "routing": "owner-directed session; review by a Claude Opus subagent",
+            "effort": null,
+            "contribution": "revise and extend the optimization queue",
+            "evidence_source": "read-only Opus review of origin/main",
             "uncertainty": "token usage not exposed"
           }
         }
@@ -4368,14 +4454,15 @@
       "id": "F-227",
       "title": "Dashboard: stay fast with large runs",
       "kind": "code",
-      "priority": 17,
+      "priority": 20,
       "depends_on": [],
       "allowed_paths": [
         "web/"
       ],
       "acceptance": [
         "With a fixture run of at least 3000 events and a 1 MB patch, measure load and refresh time and DOM node count in a real browser, then reduce them (bounded rendering with a way to show more, no repeated full re-render). Report before and after. textContent only, no sideways scroll at 390px.",
-        "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not."
+        "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not.",
+        "Commit a DOM-free check at web/checks/render-check.mjs with --self-test that asserts bounded node counts; browser timings are reported as host-only evidence. The reviewer runs that self-test."
       ],
       "status": "ready",
       "claim": null,
@@ -4395,6 +4482,22 @@
             "effort": null,
             "contribution": "optimization roadmap",
             "evidence_source": "docs/architecture.md roadmap 2, 4 and 5; F-210 measurements; review follow-ups; owner direction",
+            "uncertainty": "token usage not exposed"
+          }
+        },
+        {
+          "date": "2026-12-28T04:37:29.538Z",
+          "reason": "C revises after review.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-claude-owner-session",
+            "harness": "Claude Code cloud",
+            "model": "Claude Sonnet",
+            "provider": "Anthropic",
+            "routing": "owner-directed session; review by a Claude Opus subagent",
+            "effort": null,
+            "contribution": "revise and extend the optimization queue",
+            "evidence_source": "read-only Opus review of origin/main",
             "uncertainty": "token usage not exposed"
           }
         }
@@ -4404,16 +4507,15 @@
       "id": "F-228",
       "title": "Dashboard: count a type-changed file once in the patch view",
       "kind": "code",
-      "priority": 18,
-      "depends_on": [
-        "F-227"
-      ],
+      "priority": 19,
+      "depends_on": [],
       "allowed_paths": [
         "web/"
       ],
       "acceptance": [
         "Resolve the open F-213 finding: a file replaced by a symlink is listed and counted once, with totals matching git numstat for that fixture.",
-        "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not."
+        "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not.",
+        "The fault is parsePatch in web/app.js, which pushes one entry per diff section. Delete plus add of one path shows 'type changed' with summed lines."
       ],
       "status": "ready",
       "claim": null,
@@ -4435,6 +4537,22 @@
             "evidence_source": "docs/architecture.md roadmap 2, 4 and 5; F-210 measurements; review follow-ups; owner direction",
             "uncertainty": "token usage not exposed"
           }
+        },
+        {
+          "date": "2026-12-28T04:37:29.538Z",
+          "reason": "C revises after review.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-claude-owner-session",
+            "harness": "Claude Code cloud",
+            "model": "Claude Sonnet",
+            "provider": "Anthropic",
+            "routing": "owner-directed session; review by a Claude Opus subagent",
+            "effort": null,
+            "contribution": "revise and extend the optimization queue",
+            "evidence_source": "read-only Opus review of origin/main",
+            "uncertainty": "token usage not exposed"
+          }
         }
       ]
     },
@@ -4442,17 +4560,16 @@
       "id": "F-229",
       "title": "Cache hit share and per-turn averages in the usage report",
       "kind": "code",
-      "priority": 19,
-      "depends_on": [
-        "F-226"
-      ],
+      "priority": 11,
+      "depends_on": [],
       "allowed_paths": [
         "docs/tools/usage-report.mjs",
         "docs/usage.md"
       ],
       "acceptance": [
         "usage-report adds per role the share of input tokens served from cache and average tokens per turn, and prints them for both sides of --split with session counts. Missing fields stay unknown.",
-        "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not."
+        "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not.",
+        "Cache share is cache_read / (input + cache_read + cache_write), as in run-efficiency. Per-turn values use only sessions with both fields, and that count is printed."
       ],
       "status": "ready",
       "claim": null,
@@ -4472,6 +4589,178 @@
             "effort": null,
             "contribution": "optimization roadmap",
             "evidence_source": "docs/architecture.md roadmap 2, 4 and 5; F-210 measurements; review follow-ups; owner direction",
+            "uncertainty": "token usage not exposed"
+          }
+        },
+        {
+          "date": "2026-12-28T04:37:29.538Z",
+          "reason": "C revises after review.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-claude-owner-session",
+            "harness": "Claude Code cloud",
+            "model": "Claude Sonnet",
+            "provider": "Anthropic",
+            "routing": "owner-directed session; review by a Claude Opus subagent",
+            "effort": null,
+            "contribution": "revise and extend the optimization queue",
+            "evidence_source": "read-only Opus review of origin/main",
+            "uncertainty": "token usage not exposed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-230",
+      "title": "Report tokens per accepted task",
+      "kind": "code",
+      "priority": 12,
+      "depends_on": [
+        "F-229"
+      ],
+      "allowed_paths": [
+        "docs/tools/outcome-cost.mjs",
+        "docs/usage.md"
+      ],
+      "acceptance": [
+        "Join a usage ledger with a hydrated queue file. Report implementer and reviewer tokens per completed task, counting every session including failed, rework and promotion sessions. Report first-review approval rate, attempts and tokens spent on unfinished tasks, with --split ISO-TIME. Missing usage makes a total unknown and is counted. Print ids and numbers only. --self-test.",
+        "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-28T04:37:29.538Z",
+          "reason": "Extension from review.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-claude-owner-session",
+            "harness": "Claude Code cloud",
+            "model": "Claude Sonnet",
+            "provider": "Anthropic",
+            "routing": "owner-directed session; review by a Claude Opus subagent",
+            "effort": null,
+            "contribution": "revise and extend the optimization queue",
+            "evidence_source": "read-only Opus review of origin/main",
+            "uncertainty": "token usage not exposed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-231",
+      "title": "Show the failing tests in check feedback",
+      "kind": "code",
+      "priority": 13,
+      "depends_on": [],
+      "allowed_paths": [
+        "src/context-check.mjs",
+        "docs/context.md",
+        "docs/tools/check-tail.mjs"
+      ],
+      "acceptance": [
+        "context check returns the last lines only, which for TAP output are mostly summary counters. For a failing TAP check return the first failing test names and diagnostics within 4 KB, falling back to the last lines for other output. Passing output is unchanged. --self-test uses recorded output with an early failure among 40 passes, and a non-TAP failure.",
+        "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-28T04:37:29.538Z",
+          "reason": "Extension from review.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-claude-owner-session",
+            "harness": "Claude Code cloud",
+            "model": "Claude Sonnet",
+            "provider": "Anthropic",
+            "routing": "owner-directed session; review by a Claude Opus subagent",
+            "effort": null,
+            "contribution": "revise and extend the optimization queue",
+            "evidence_source": "read-only Opus review of origin/main",
+            "uncertainty": "token usage not exposed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-232",
+      "title": "Stop early paths from filling search results",
+      "kind": "code",
+      "priority": 15,
+      "depends_on": [
+        "F-223"
+      ],
+      "allowed_paths": [
+        "src/context.mjs",
+        "docs/context.md",
+        "docs/tools/search-spread.mjs"
+      ],
+      "acceptance": [
+        "searchFiles stops at the limit in path order, so all-scope searches can return no hits from src or web. Cap hits per file when more files match, and report matching files and omitted hits per file. The same limit covers at least as many files on every fixture query. A --path search returns all hits up to the limit. Order is deterministic; no repository-specific directories.",
+        "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-28T04:37:29.538Z",
+          "reason": "Extension from review.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-claude-owner-session",
+            "harness": "Claude Code cloud",
+            "model": "Claude Sonnet",
+            "provider": "Anthropic",
+            "routing": "owner-directed session; review by a Claude Opus subagent",
+            "effort": null,
+            "contribution": "revise and extend the optimization queue",
+            "evidence_source": "read-only Opus review of origin/main",
+            "uncertainty": "token usage not exposed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-233",
+      "title": "Make tool self-tests pass in the verification container",
+      "kind": "code",
+      "priority": 18,
+      "depends_on": [],
+      "allowed_paths": [
+        "docs/tools/claude-usage-shim.mjs",
+        "docs/tools/paired-context-pilot-launch.mjs",
+        "docs/tools/runtime-job-bridge.mjs",
+        "docs/usage.md"
+      ],
+      "acceptance": [
+        "Each --self-test passes on a read-only checkout, without network, as uid 65534 with a noexec /tmp, or exits nonzero naming the missing prerequisite. No assertion is removed; list assertions before and after.",
+        "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-28T04:37:29.538Z",
+          "reason": "Extension from review.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-claude-owner-session",
+            "harness": "Claude Code cloud",
+            "model": "Claude Sonnet",
+            "provider": "Anthropic",
+            "routing": "owner-directed session; review by a Claude Opus subagent",
+            "effort": null,
+            "contribution": "revise and extend the optimization queue",
+            "evidence_source": "read-only Opus review of origin/main",
             "uncertainty": "token usage not exposed"
           }
         }
@@ -9339,7 +9628,23 @@
         "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
         "uncertainty": "token usage not exposed"
       }
+    },
+    {
+      "date": "2026-12-28T04:37:29.538Z",
+      "decision": "Revised F-221 to F-229, dropped F-224, added F-230 to F-233 after an Opus review.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session; review by a Claude Opus subagent",
+        "effort": null,
+        "contribution": "revise and extend the optimization queue",
+        "evidence_source": "read-only Opus review of origin/main",
+        "uncertainty": "token usage not exposed"
+      }
     }
   ],
-  "updated_at": "2026-12-28T04:36:49.643Z"
+  "updated_at": "2026-12-28T04:37:29.538Z"
 }
