@@ -22,6 +22,7 @@ const BRANCH = /^[A-Za-z0-9][A-Za-z0-9._/-]*$/;
 const TEST_FILE = /(^|\/)(tests?|__tests__)\/|\.(test|spec)\.[cm]?[jt]s$/i;
 const PENDING = ['submitted', 'reviewed', 'promoted'];
 const logged = new Set();
+const MOVED = Error('already moved');
 
 function git(cwd, args, allowFail) {
   const r = spawnSync('git', args, { cwd, stdio: ['ignore', 'pipe', 'pipe'], timeout: 120000, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 });
@@ -35,8 +36,23 @@ const ancestor = (cwd, older, newer) => git(cwd, ['merge-base', '--is-ancestor',
 const recorded = commands => Array.isArray(commands) && commands.length > 0 && commands.every(c => c?.command && c.observed !== undefined);
 const complete = record => Boolean(record?.worker_id && (record.provenance || record.agent_provenance) && recorded(record.commands));
 
-// Why the candidate's real diff is not acceptable, or null.
-function diffProblem(cwd, task, candidate, head) {
+// The review records docs/tools/base-oracle.mjs as a command whose observed value
+// is the JSON line the tool printed. Every run of this exact pair must have passed.
+function oracleRecorded(review, { base_sha: base, head_sha: sha }) {
+  if (review.candidate.base_sha !== base) return false;
+  const runs = review.commands.flatMap(({ command, observed }) => {
+    if (!String(command).includes('docs/tools/base-oracle.mjs')) return [];
+    try {
+      const result = JSON.parse(observed);
+      return result?.base === base && result.head === sha ? [result] : [];
+    } catch { return []; }
+  });
+  return runs.length > 0 && runs.every(r => r.passed === true && Array.isArray(r.failures) && !r.failures.length);
+}
+
+// Why the candidate's real diff is not acceptable, or null. With a review, a
+// protected change also needs that review's base-oracle run.
+function diffProblem(cwd, task, candidate, head, review) {
   const { branch, base_sha: base, head_sha: sha } = candidate ?? {};
   if (!BRANCH.test(branch ?? '') || !SHA.test(base ?? '') || !SHA.test(sha ?? '')) return 'missing candidate fields';
   if (!Array.isArray(task.allowed_paths) || !task.allowed_paths.length) return 'missing allowed_paths';
@@ -52,15 +68,19 @@ function diffProblem(cwd, task, candidate, head) {
   const policy = JSON.parse(policyText).policy;
   if (!policy) return 'project policy is missing on main';
   if (fields.length < 2) return 'candidate changes nothing';
+  let guarded = false;
   for (let i = 0; i + 1 < fields.length; i += 2) {
     const status = fields[i], path = fields[i + 1];
     const named = task.allowed_paths.includes(path);
     if (!named && !task.allowed_paths.some(a => a.endsWith('/') && path.startsWith(a))) return 'path outside the task: ' + path;
     if (status !== 'A' && TEST_FILE.test(path)) return 'existing test edited, deleted or renamed: ' + path;
-    if (!named) {
-      try { checkScope([path], policy); } catch { return 'protected path not named file by file: ' + path; }
+    try { checkScope([path], policy); } catch {
+      if (!named) return 'protected path not named file by file: ' + path;
+      guarded = true;
     }
   }
+  if (guarded && review && !oracleRecorded(review, candidate))
+    return 'protected change: approval records no passing base-oracle run for base ' + base + ' head ' + sha;
   return null;
 }
 
@@ -83,9 +103,9 @@ export function decide(cwd, task, head) {
     if (review.candidate?.head_sha !== attempt.candidate?.head_sha) return { reason: 'approval is not for the latest head_sha' };
     if (review.worker_id === attempt.worker_id) return { reason: 'review is not independent' };
   } else if (task.status !== 'submitted') return { reason: 'no automatic transition from ' + task.status };
-  const problem = diffProblem(cwd, task, attempt.candidate, head);
-  if (problem) return { reason: problem };
   const next = task.status === 'submitted' ? 'review_ready' : task.kind === 'report' ? 'complete' : 'promotion_ready';
+  const problem = diffProblem(cwd, task, attempt.candidate, head, next === 'promotion_ready' ? task.reviews.at(-1) : null);
+  if (problem) return { reason: problem };
   return { next, why: 'checks passed for head ' + attempt.candidate.head_sha };
 }
 
@@ -128,6 +148,8 @@ export function coordinate(cwd, { worker, log = console.log }) {
       if (!first.next) { once(task, first.reason); continue; }
       let applied;
       update(cwd, task.id, worker + ': ' + first.next + ' ' + task.id + ' (script)', (fresh, context) => {
+        // Another worker made the transition first: nothing to do or report.
+        if (fresh.status !== task.status) throw MOVED;
         // Decide again on what is actually being replaced.
         applied = decide(cwd, fresh, context.head);
         if (!applied.next) throw Error(applied.reason);
@@ -140,7 +162,7 @@ export function coordinate(cwd, { worker, log = console.log }) {
       });
       log('Coordinator moved ' + task.id + ' to ' + applied.next);
       moved.push(task.id + ':' + applied.next);
-    } catch (e) { once(task, e.message); }
+    } catch (e) { if (e !== MOVED) once(task, e.message); }
   }
   const archived = archiveCompleted(cwd, worker);
   if (archived) log('Coordinator archived ' + archived + ' completed tasks');
@@ -195,7 +217,22 @@ function selfTest() {
     const reviewed = (candidate, r, extra, want, why) => add('reviewed', { attempts: [attempt(candidate)], reviews: [r], ...extra }, want, why);
     submitted(good, {}, 'review_ready');
     submitted(added, {}, 'review_ready');
-    submitted(kernel, { allowed_paths: ['src/kernel.mjs'] }, 'review_ready');
+    const only = { allowed_paths: ['src/kernel.mjs'] };
+    submitted(kernel, only, 'review_ready');
+    const oracle = (candidate, result) => ({ command: 'node docs/tools/base-oracle.mjs --base ' + candidate.base_sha + ' --head ' + candidate.head_sha,
+      observed: JSON.stringify({ passed: true, base: candidate.base_sha, head: candidate.head_sha, failures: [], ...result }) });
+    const withRuns = (...runs) => review(kernel, { commands: [...commands, ...runs] });
+    reviewed(kernel, withRuns(oracle(kernel)), only, 'promotion_ready');
+    reviewed(kernel, review(kernel), only, null, /no passing base-oracle/);
+    reviewed(kernel, review(kernel), { ...only, kind: 'report' }, 'complete');
+    reviewed(kernel, withRuns(oracle(kernel, { base: good.head_sha })), only, null, /no passing base-oracle/);
+    reviewed(kernel, withRuns(oracle(kernel, { head: good.head_sha })), only, null, /no passing base-oracle/);
+    reviewed(kernel, withRuns(oracle(kernel, { passed: false, failures: ['x'] })), only, null, /no passing base-oracle/);
+    reviewed(kernel, withRuns(oracle(kernel), oracle(kernel, { passed: false })), only, null, /no passing base-oracle/);
+    reviewed(kernel, withRuns({ ...oracle(kernel), observed: 'passed' }), only, null, /no passing base-oracle/);
+    submitted({ ...good, base_sha: kernel.head_sha }, {}, null, /not an ancestor/);
+    submitted(good, { kind: 'other' }, null, /unknown task kind/);
+    submitted(good, { allowed_paths: [] }, null, /missing allowed_paths/);
     reviewed(good, review(good), {}, 'promotion_ready');
     reviewed(good, review(good), { kind: 'report' }, 'complete');
     add('promoted', { promotion: { integrated_sha: base } }, 'complete');
@@ -225,8 +262,8 @@ function selfTest() {
     const lines = [];
     const options = { worker: 'w', log: line => lines.push(line) };
     const first = coordinate(work, options);
-    assert.equal(first.moved.length, 6);
-    assert.equal(first.archived, 2);
+    assert.equal(first.moved.length, 8);
+    assert.equal(first.archived, 3);
     const read = () => { run('fetch', '--quiet', 'origin', 'main'); return JSON.parse(run('show', 'origin/main:coordination/queue.json')); };
     for (const task of read().tasks) {
       assert.equal(task.status, expected[task.id], task.id);
@@ -244,6 +281,28 @@ function selfTest() {
     assert.equal(lines.length, count);
     read();
     assert.equal(run('rev-parse', 'origin/main'), head);
+
+    const publish = queued => {
+      run('checkout', '--quiet', '--detach', 'origin/main');
+      put('coordination/queue.json', JSON.stringify({ tasks: queued }, null, 2) + '\n');
+      commit();
+      run('push', '--quiet', 'origin', 'HEAD:main');
+    };
+    // Another worker moves the second task while the first is being moved.
+    const pair = ['F-901', 'F-902'].map(id => ({ id, title: 't', kind: 'code', priority: 1, depends_on: [], status: 'submitted',
+      claim: null, allowed_paths: paths, attempts: [attempt(good)] }));
+    publish(pair);
+    const raced = [];
+    const race = coordinate(work, { worker: 'w', log: line => {
+      raced.push(line);
+      if (line.includes('moved F-901')) publish(read().tasks.map(t => t.id === 'F-902' ? { ...t, status: 'review_ready' } : t));
+    } });
+    assert.deepEqual(race.moved, ['F-901:review_ready']);
+    assert.equal(raced.length, 1, raced.join('; '));
+
+    run('checkout', '--quiet', '--detach', 'origin/main');
+    rmSync(join(work, '.factory/project.json'));
+    assert.match(decide(work, pair[0], commit()).reason, /policy is missing/);
     console.log('coordinate self-test passed');
   } finally { rmSync(root, { recursive: true, force: true }); }
 }
