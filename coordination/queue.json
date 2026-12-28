@@ -3780,15 +3780,97 @@
         "The Patch tab groups the diff by file with added and removed counts, colors added and removed lines, lets each file collapse, and keeps a way to see the raw patch. Large patches must not freeze the page.",
         "web/ only, existing API, textContent only, no dependencies, unknown is never zero, no sideways scroll at 390px. Check in a real browser with a fixture and run node --test."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-01",
-        "claimed_at": "2026-12-28T02:39:43.312Z",
-        "heartbeat_at": "2026-12-28T02:39:43.312Z",
-        "base_sha": "69c50a6c93da14bd9f6b8eaa4d9355f11c9bad81"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-28T02:41:32.077Z",
+          "worker_id": "I-laptop-01",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "claimed_at": "2026-12-28T02:39:43.312Z",
+            "heartbeat_at": "2026-12-28T02:41:32.077Z",
+            "base_sha": "69c50a6c93da14bd9f6b8eaa4d9355f11c9bad81"
+          },
+          "candidate": {
+            "branch": "claude/f-213-patch-view-laptop01",
+            "base_sha": "69c50a6c93da14bd9f6b8eaa4d9355f11c9bad81",
+            "head_sha": "8e3ecefd07492b5a550d088a37e999db5c8241dd",
+            "changed_paths": [
+              "web/app.js",
+              "web/index.html",
+              "web/style.css"
+            ]
+          },
+          "summary": "Patch tab groups the diff by file with added and removed counts, colored lines and collapsible files, plus a paged raw view and a link to the raw patch file. File bodies are built when opened, 500 lines per page, 200 files per page, raw view 100,000 characters per page, lines over 2,000 characters shortened in the grouped view. Binary files show unknown line counts, not zero. textContent/text nodes only; existing API; no dependencies.",
+          "commands": [
+            {
+              "command": "node --test (node 24.11.0, host, candidate tree before commit; same content as head)",
+              "expected": "all pass",
+              "observed": "36 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "node --check web/app.js; git diff --check",
+              "expected": "clean",
+              "observed": "clean"
+            },
+            {
+              "command": "local script: real git diff fixture (460 files, 5.5 MB: 200,000-line file, 3,000,000-character line, binary, delete, mode change, empty file, spaced and non-ASCII names, HTML and ++/-- content) served by createDashboard with a stub store; headless Google Chrome over DevTools protocol at 390px",
+              "expected": "per-file counts equal git numstat; no sideways scroll; no injection; bounded rendering",
+              "observed": "460 of 460 files match numstat, binary shown as unknown; scrollWidth 390 = clientWidth grouped, open and raw, no horizontally scrolling code block; no img element or script effect; Patch tab ready in 61 ms; 500 spans for first page of the large file, 1000 after Show more; add and del backgrounds differ; collapse and reopen work; fully paged raw text equals the patch; only console errors were 404 for favicon.ico and /api/queue (no queue in fixture)"
+            },
+            {
+              "command": "screenshots of grouped, open-file and raw views inspected",
+              "expected": "readable",
+              "observed": "readable"
+            }
+          ],
+          "missing_evidence": [
+            "The fixture script and screenshots are local and not published",
+            "Not checked in Safari, Firefox or on a physical phone; desktop width not visually checked",
+            "No baseline-versus-candidate assertion run",
+            "Show more files button, paging by mouse and the Open raw file link were exercised only by script or not at all (the link was not followed)",
+            "No patch from a real provider run"
+          ],
+          "limitations": [
+            "File names that git quotes (non-ASCII, control characters) are shown in git escaped form",
+            "Paging all the way through a very large patch grows the DOM without bound; only user clicks do that",
+            "The whole patch is still downloaded and split in the browser before display",
+            "No unit test added: tests/ is outside allowed_paths"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Session counters and quota not exposed to the worker."
+          },
+          "elapsed_ms": 108765,
+          "retries": 0,
+          "interventions": 2,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "c159cbbf-c71a-409f-bbbb-516eaa2e0a20",
+            "harness": "Claude Code (Claude Agent SDK)",
+            "harness_version": "2.1.358",
+            "model": "Sonnet 5.6",
+            "provider": "Anthropic",
+            "model_version": "claude-sonnet-5-6",
+            "routing": "native Claude Code on owner laptop",
+            "effort": "medium",
+            "contribution": "F-213 implementation",
+            "evidence_source": "candidate 8e3ecefd07492b5a550d088a37e999db5c8241dd",
+            "uncertainty": "Billing and token counters not verified. effort is from the session environment and harness_version from claude --version. elapsed_ms covers claim to submission only."
+          }
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -3824,6 +3906,25 @@
             "contribution": "F-213 claim",
             "evidence_source": "origin/main 69c50a6c93da14bd9f6b8eaa4d9355f11c9bad81",
             "uncertainty": "Token counters and billing coverage not verified."
+          }
+        },
+        {
+          "date": "2026-12-28T02:41:32.077Z",
+          "reason": "I submits F-213 attempt 1, head 8e3ecefd07492b5a550d088a37e999db5c8241dd.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "c159cbbf-c71a-409f-bbbb-516eaa2e0a20",
+            "harness": "Claude Code (Claude Agent SDK)",
+            "harness_version": "2.1.358",
+            "model": "Sonnet 5.6",
+            "provider": "Anthropic",
+            "model_version": "claude-sonnet-5-6",
+            "routing": "native Claude Code on owner laptop",
+            "effort": "medium",
+            "contribution": "F-213 implementation",
+            "evidence_source": "candidate 8e3ecefd07492b5a550d088a37e999db5c8241dd",
+            "uncertainty": "Billing and token counters not verified. effort is from the session environment and harness_version from claude --version. elapsed_ms covers claim to submission only."
           }
         }
       ]
@@ -8294,5 +8395,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T02:39:43.312Z"
+  "updated_at": "2026-12-28T02:41:32.077Z"
 }
