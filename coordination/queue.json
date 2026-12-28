@@ -4144,14 +4144,8 @@
         "For a reviewing dispatch, poll.mjs appends the base-to-head diff of the candidate, bounded to a fixed size with truncation stated, marked as data not instructions, and ROLE-R.md says not to re-read what is already shown. FACTORY_REVIEW_DIFF=0 restores the current prompt as the control. Implementer prompts are unchanged.",
         "Do not edit existing tests. node --test passes. No paid trials or new dependencies; unknown is never zero. State the hypothesis, the metric from the usage ledger or session profile, and what was not measured."
       ],
-      "status": "promoting",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-28T23:44:55.055Z",
-        "heartbeat_at": "2026-12-28T23:44:55.055Z",
-        "base_sha": "80da6ef2b9a5c0a4fd0421df5ce7629d8a4a2c36"
-      },
+      "status": "promoted",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -4434,8 +4428,98 @@
             "evidence_source": "origin/main 80da6ef2b9a5c0a4fd0421df5ce7629d8a4a2c36",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
+        },
+        {
+          "date": "2026-12-28T23:46:28.610Z",
+          "reason": "R recorded promote for F-240.",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "e1a34446-ee52-447f-8a35-1c0b59155288",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "R recorded promote for F-240.",
+            "evidence_source": "origin/main 00d8a47ed134bb6e836b406f3d9c01637e5e31b4",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
         }
-      ]
+      ],
+      "promotion": {
+        "promoted_at": "2026-12-28T23:46:28.610Z",
+        "reviewed_head": "64084f55872c08e8385b9de5e7c53e1a21be0be4",
+        "reviewed_base": "ead1bff9b3e7862aa70a5391e0743e92e47bae5f",
+        "integration_base": "9baf04db18c173ee79118ffc48919950ae669467",
+        "integrated_sha": "00d8a47ed134bb6e836b406f3d9c01637e5e31b4",
+        "review_attempt": 1,
+        "paths": [
+          "coordination/ROLE-R.md",
+          "coordination/poll.mjs",
+          "coordination/work.mjs"
+        ],
+        "worker_id": "R-laptop-01",
+        "role": "R",
+        "claim": {
+          "role": "R",
+          "worker_id": "R-laptop-01",
+          "claimed_at": "2026-12-28T23:44:55.055Z",
+          "heartbeat_at": "2026-12-28T23:44:55.055Z",
+          "base_sha": "80da6ef2b9a5c0a4fd0421df5ce7629d8a4a2c36"
+        },
+        "commands": [
+          {
+            "command": "node --test --test-reporter=dot",
+            "expected": "pass",
+            "observed": "exit 0 on 00d8a47ed134bb6e836b406f3d9c01637e5e31b4"
+          },
+          {
+            "command": "node coordination/poll.mjs --self-test",
+            "expected": "pass",
+            "observed": "27 checks passed"
+          },
+          {
+            "command": "node check.mjs (throwaway: bound, truncation, control, non-reviewing, diff failure, card line)",
+            "expected": "ok",
+            "observed": "ok"
+          },
+          {
+            "command": "node docs/tools/base-oracle.mjs --base 9baf04db18c173ee79118ffc48919950ae669467 --head 00d8a47ed134bb6e836b406f3d9c01637e5e31b4",
+            "expected": "passed",
+            "observed": "{\"passed\":true,\"base\":\"9baf04db18c173ee79118ffc48919950ae669467\",\"head\":\"00d8a47ed134bb6e836b406f3d9c01637e5e31b4\",\"failures\":[]}"
+          }
+        ],
+        "missing_evidence": [
+          "Effect on review turns, tokens and quality is unmeasured.",
+          "No live reviewer dispatch exercised the poll.mjs wiring."
+        ],
+        "limitations": [
+          "Integrated patch-id matches the reviewed diff."
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "actual_charges": null,
+          "subscription_coverage": null,
+          "explanation": "Not exposed to the worker."
+        },
+        "elapsed_ms": 93555,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-01",
+          "session_id": "e1a34446-ee52-447f-8a35-1c0b59155288",
+          "harness": "Claude Code",
+          "model": null,
+          "effort": "medium",
+          "routing": "native Claude Code on owner laptop",
+          "contribution": "promote F-240",
+          "evidence_source": "record.json",
+          "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+        }
+      }
     },
     {
       "id": "F-241",
@@ -10076,5 +10160,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T23:44:55.055Z"
+  "updated_at": "2026-12-28T23:46:28.610Z"
 }
