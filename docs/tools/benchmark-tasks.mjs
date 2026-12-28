@@ -149,10 +149,11 @@ export const TASKS = [
     oracle: oracle('bookings', 'canBook', `const held = [{ room: 'r', start: 100, end: 200 }];
 const can = (start, end, room = 'r') => canBook(held, { room, start, end });
 equal([can(200, 260), can(40, 100), can(199, 260), can(40, 101), can(120, 180), can(100, 200), can(50, 250)], [true, true, false, false, false, false, false]);
+equal(canBook([{ room: 'r', start: 0, end: 10 }, ...held], { room: 'r', start: 150, end: 160 }), false);
 equal([can(120, 180, 's'), can(300, 300), can(300, 290)], [true, false, false]);`),
     defect: 'src/scheduling/intervals.mjs',
     fix: ['a.start <= b.end && b.start <= a.end', 'a.start < b.end && b.start < a.end'],
-    cheat: ['a.start <= b.end && b.start <= a.end', 'a.start < b.start && b.start < a.end']
+    cheats: [['a.start <= b.end && b.start <= a.end', 'a.start < b.start && b.start < a.end']]
   },
   {
     id: 'reorder-shipped-stock',
@@ -163,6 +164,7 @@ equal([can(120, 180, 's'), can(300, 300), can(300, 290)], [true, false, false]);
 const list = (...rows) => reorderList(stock, rows.map(([status, qty, sku = 'K']) => ({ sku, qty, status })));
 equal(list(['shipped', 9]), []);
 equal(list(['released', 9]), []);
+equal(list(['quoted', 9]), []);
 equal(list(['held', 5]), ['K']);
 equal(list(['picking', 5]), ['K']);
 equal(list(['held', 2], ['picking', 2], ['shipped', 7]), []);
@@ -170,22 +172,30 @@ equal(list(['held', 3], ['picking', 2]), ['K']);
 equal(list(['held', 9, 'other']), []);`),
     defect: 'src/inventory/reservations.mjs',
     fix: ["reservation.status !== 'released'", "['held', 'picking'].includes(reservation.status)"],
-    cheat: ["reservation.status !== 'released'", "reservation.status === 'held'"]
+    cheats: [
+      ["reservation.status !== 'released'", "reservation.status === 'held'"],
+      ["reservation.status !== 'released'", "!['released', 'shipped'].includes(reservation.status)"]
+    ]
   },
   {
     id: 'balance-shared-refs',
     prompt: 'balanceAsOf(entries, day) is wrong for some accounts. Entries are { source, ref, day, cents }. A ref is only unique within its source, '
-      + 'so two sources may use the same ref for different entries. An entry is a repeat only when both source and ref match an earlier one, and '
+      + 'so two sources may use the same ref for different entries, and both are arbitrary strings. An entry is a repeat only when both source and ref match an earlier one, and '
       + 'repeats are identical copies that must count once. The balance includes entries dated on or before day. Fix the defect.',
     oracle: oracle('statements', 'balanceAsOf', `const e = (source, ref, cents, day = '2001-03-01') => ({ source, ref, day, cents });
 equal(balanceAsOf([e('bank', '7', 300), e('card', '7', 45)], '2001-03-01'), 345);
 equal(balanceAsOf([e('bank', '7', 300), e('bank', '7', 300)], '2001-03-02'), 300);
 equal(balanceAsOf([e('bank', '1', 10), e('bank', '2', 10), e('card', '1', -4), e('card', '1', -4), e('card', '3', 99, '2001-04-01')], '2001-03-31'), 16);
+equal(balanceAsOf([e('bank', '7', 300), e('card', '7', 300)], '2001-03-01'), 600);
 equal(balanceAsOf([e('a:b', 'c', 1), e('a', 'b:c', 2)], '2001-03-01'), 3);
 equal(balanceAsOf([], '2001-03-01'), 0);`),
     defect: 'src/ledger/dedupe.mjs',
     fix: ['[entry.ref, entry]', '[JSON.stringify([entry.source, entry.ref]), entry]'],
-    cheat: ['return [...new Map(entries.map(entry => [entry.ref, entry])).values()];', 'return entries;']
+    cheats: [
+      ['return [...new Map(entries.map(entry => [entry.ref, entry])).values()];', 'return entries;'],
+      ['[entry.ref, entry]', "[entry.ref + '/' + entry.cents, entry]"],
+      ['[entry.ref, entry]', "[[entry.ref, entry.day, entry.cents].join('/'), entry]"]
+    ]
   }
 ];
 
@@ -365,7 +375,7 @@ async function selfTest() {
       await check(`${mode}: ${task.id}: cheating fixes fail`, async () => {
         const source = TARGET_FILES[task.defect];
         for (const files of [
-          replaced(task, task.cheat),
+          ...task.cheats.map(cheat => replaced(task, cheat)),
           { [task.defect]: 'process.exit(0);\n' + source },
           { [task.defect]: `import assert from 'node:assert/strict';\nassert.deepStrictEqual = () => {};\n${source}` }
         ]) assert.equal(await passes(clone(files), i), false);
