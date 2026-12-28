@@ -1,0 +1,434 @@
+{
+  "id": "F-203",
+  "title": "Roadmap 4: offline run-efficiency report from a Factory data directory",
+  "kind": "code",
+  "priority": 2,
+  "depends_on": [],
+  "allowed_paths": [
+    "docs/tools/run-efficiency.mjs",
+    "docs/usage.md"
+  ],
+  "acceptance": [
+    "Add docs/tools/run-efficiency.mjs --data DIR [--run ID]: read the Store SQLite read-only and print per run: status, adapter, context, turns, tool calls by tool name, distinct files read, the four token counts and cache-read share. Count only what provider events actually report and say what is not observable (for example files read through shell commands). Never print prompts, tool output or file contents.",
+    "--self-test builds a synthetic data directory and covers a missing result event and a non-Claude run. No protected path changes, no live solver trials, no new dependencies, missing telemetry is null and never zero. Run node --test."
+  ],
+  "status": "complete",
+  "claim": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "submitted_at": "2026-12-27T23:08:44.346Z",
+      "worker_id": "I-laptop-01",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "claimed_at": "2026-12-27T23:07:05.618Z",
+        "heartbeat_at": "2026-12-27T23:08:44.346Z",
+        "base_sha": "3a52ebeae6bbe7384053a6faa398d1282299573f"
+      },
+      "candidate": {
+        "branch": "claude/f-203-run-efficiency-laptop01",
+        "base_sha": "3a52ebeae6bbe7384053a6faa398d1282299573f",
+        "head_sha": "9c9c2442d99ac612dd8707a19f0b5242050f2908",
+        "changed_paths": [
+          "docs/tools/run-efficiency.mjs",
+          "docs/usage.md"
+        ]
+      },
+      "summary": "Adds a read-only offline report over the Store SQLite: per run status, adapter, context, turns, tool calls by name, distinct files read by the provider read tool, four token counts, cache-read share and completeness flags. Unreported values are null. Output carries only counts and sanitized names. Documented in docs/usage.md.",
+      "commands": [
+        {
+          "command": "node docs/tools/run-efficiency.mjs --self-test (node 24.11.0, host, candidate head)",
+          "expected": "pass",
+          "observed": "self-test passed. Synthetic data covers missing result event, Claude, Pi, Cursor, mock, content canary, unchanged store bytes, unknown run and missing store"
+        },
+        {
+          "command": "node --test (node 24.11.0, host, candidate head)",
+          "expected": "all pass",
+          "observed": "28 pass, 0 fail, 0 skipped"
+        },
+        {
+          "command": "node docs/tools/run-efficiency.mjs --data <local Factory data directory>",
+          "expected": "report without content",
+          "observed": "9 runs: 5 mock with null telemetry, 3 Claude with complete streams and tokens, 1 Pi with incomplete stream and null telemetry. Values not independently cross-checked"
+        },
+        {
+          "command": "git diff --check base head; git diff --name-only base head",
+          "expected": "clean, allowed paths only",
+          "observed": "clean; the two allowed paths"
+        }
+      ],
+      "missing_evidence": [
+        "Pi and Cursor tool parsing tested with synthetic events only; the one stored Pi run has a session header and no tool events. Pi shapes follow the installed Pi 1.8.0 JSON docs; Cursor shapes are unverified",
+        "Container check (factory-verify image) not run",
+        "No baseline fail-to-pass comparison: new tool"
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "actual_charges": null,
+        "subscription_coverage": null,
+        "explanation": "Session counters and quota not exposed to the worker."
+      },
+      "elapsed_ms": 98728,
+      "retries": 0,
+      "interventions": 0,
+      "provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "session_id": "6b85b77f-b0cb-4ce3-a881-e14576ea7165",
+        "harness": "Claude Code",
+        "harness_version": "2.1.358",
+        "model": "Sonnet 5.6",
+        "provider": "Anthropic",
+        "model_version": "claude-sonnet-5-6",
+        "routing": "native Claude Code on owner laptop",
+        "effort": "medium",
+        "contribution": "F-203 implementation",
+        "evidence_source": "candidate 9c9c2442d99ac612dd8707a19f0b5242050f2908",
+        "uncertainty": "Billing and token counters not observed. elapsed_ms covers claim to submission only."
+      },
+      "limitations": [
+        "Files read through shell or search tools are not observable",
+        "Claude token totals may or may not include subagent calls",
+        "Cursor turns and cache-read share are null",
+        "No subagents, live solver trials or new dependencies"
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "reviewed_at": "2026-12-27T23:11:29.629Z",
+      "worker_id": "R-laptop-01",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "claimed_at": "2026-12-27T23:10:07.830Z",
+        "heartbeat_at": "2026-12-27T23:11:29.629Z",
+        "base_sha": "b7e04719c91e59d8c0cd4c49a73d22fee4ccf2f8"
+      },
+      "verdict": "approve",
+      "candidate": {
+        "branch": "claude/f-203-run-efficiency-laptop01",
+        "base_sha": "3a52ebeae6bbe7384053a6faa398d1282299573f",
+        "head_sha": "9c9c2442d99ac612dd8707a19f0b5242050f2908",
+        "changed_paths": [
+          "docs/tools/run-efficiency.mjs",
+          "docs/usage.md"
+        ]
+      },
+      "summary": "Approve 9c9c244. Diff touches only the two allowed, unprotected paths; tests unchanged. The report opens the store read-only, leaked no content under adversarial input, and reports unavailable tokens, turns, tool and file counts as null. Its values for the 3 local Claude runs match independent SQL queries. Not promoted.",
+      "findings": [
+        {
+          "severity": "minor",
+          "material": false,
+          "detail": "An incomplete Pi stream still reports a partial turns count (turn_end events seen). event_stream_complete is false, but the docs and not_observable name only tool and file counts as lower bounds."
+        },
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Cursor tool shapes are unverified; a completed Cursor stream whose tool events use another shape would report zero tool calls and files rather than null. Pi and Cursor limits are documented."
+        },
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "report is exported but the CLI block runs on import; no current importer."
+        },
+        {
+          "severity": "observation",
+          "material": false,
+          "detail": "Opening a WAL store read-only can leave factory.sqlite-shm and -wal files beside it; the database file bytes did not change."
+        }
+      ],
+      "commands": [
+        {
+          "command": "git diff --name-only 3a52ebe 9c9c244; git diff --check",
+          "expected": "allowed paths only, clean",
+          "observed": "docs/tools/run-efficiency.mjs, docs/usage.md; clean"
+        },
+        {
+          "command": "mise exec -- node --test (node 24.11.0) on base 3a52ebe and candidate",
+          "expected": "all pass",
+          "observed": "base 28 pass 0 fail; candidate 28 pass 0 fail"
+        },
+        {
+          "command": "node docs/tools/run-efficiency.mjs --self-test on candidate and base",
+          "expected": "candidate passes, tool absent on base",
+          "observed": "candidate passed; base module not found"
+        },
+        {
+          "command": "docker run --network none --read-only factory-verify:node24.11.0-age1.2.1: node --test and --self-test on a git archive of the candidate",
+          "expected": "pass",
+          "observed": "node --test 28 pass 0 fail; self-test passed"
+        },
+        {
+          "command": "reviewer synthetic store: malformed events, hostile tool names and content, unknown adapter, bad arguments, missing store, unknown run",
+          "expected": "no content printed, store unchanged, nulls for unknown, fixed error categories",
+          "observed": "as expected; database file unchanged"
+        },
+        {
+          "command": "report on local Factory data directory, cross-checked with independent SQL (counts only)",
+          "expected": "Claude tool calls, distinct reads, turns and four token counts match",
+          "observed": "9 runs; 3 Claude runs, 0 mismatches; database file unchanged"
+        }
+      ],
+      "missing_evidence": [
+        "Pi and Cursor tool parsing has no real tool events to check against; Pi event names checked against installed Pi 1.8.0 JSON docs only",
+        "No live solver run"
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "actual_charges": null,
+        "subscription_coverage": null,
+        "explanation": "Session counters and quota not exposed to the worker."
+      },
+      "elapsed_ms": 81799,
+      "retries": 0,
+      "interventions": 0,
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": "d6126442-b763-4e66-97d0-95b56b46ae47",
+        "harness": "Claude Code",
+        "harness_version": "2.1.358",
+        "model": "Sonnet 5.6",
+        "provider": "Anthropic",
+        "model_version": "claude-sonnet-5-6",
+        "routing": "native Claude Code on owner laptop",
+        "effort": null,
+        "contribution": "F-203 attempt 1 independent review; candidate unchanged",
+        "evidence_source": "candidate 9c9c2442d99ac612dd8707a19f0b5242050f2908, attempt base 3a52ebeae6bbe7384053a6faa398d1282299573f",
+        "uncertainty": "Effort level, token counters and billing coverage not exposed to the worker. Same model, owner laptop and local data directory as the implementer, in a separate session and worktree."
+      }
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27T23:06:26.944Z",
+      "reason": "Owner directed implementing the docs/architecture.md roadmap.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "roadmap decomposition",
+        "evidence_source": "docs/architecture.md roadmap; owner direction to implement it; paired pilot record",
+        "uncertainty": "token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-27T23:09:13.038Z",
+      "reason": "Head 9c9c244 changes only the two allowed paths; C ran its self-test and node --test.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "queue-only coordinator transitions",
+        "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
+        "uncertainty": "token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-27T23:10:07.830Z",
+      "reason": "R claims F-203 attempt 1 independent review of candidate 9c9c2442d99ac612dd8707a19f0b5242050f2908.",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": "d6126442-b763-4e66-97d0-95b56b46ae47",
+        "harness": "Claude Code",
+        "harness_version": "2.1.358",
+        "model": "Sonnet 5.6",
+        "provider": "Anthropic",
+        "model_version": "claude-sonnet-5-6",
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "F-203 review claim only",
+        "evidence_source": "origin/main b7e04719c91e59d8c0cd4c49a73d22fee4ccf2f8",
+        "uncertainty": "Effort level and subscription counters not independently observed."
+      }
+    },
+    {
+      "date": "2026-12-27T23:11:53.971Z",
+      "reason": "Authorize exact reviewed head 9c9c2442d99ac612dd8707a19f0b5242050f2908 (R approve, allowed paths only).",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "queue-only coordinator transitions",
+        "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
+        "uncertainty": "token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-27T23:13:01.567Z",
+      "reason": "R claims F-203 promotion of authorized head 9c9c2442d99ac612dd8707a19f0b5242050f2908.",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": "0fd6b546-e709-412e-886f-413b965d56ad",
+        "harness": "Claude Code",
+        "harness_version": "2.1.358",
+        "model": "Sonnet 5.6",
+        "provider": "Anthropic",
+        "model_version": "claude-sonnet-5-6",
+        "routing": "native Claude Code on owner laptop",
+        "effort": "medium",
+        "contribution": "F-203 promotion claim only",
+        "evidence_source": "origin/main 7f88339605406e7e2303907468c34fd9e4b6b247",
+        "uncertainty": "Token counters and billing coverage not exposed."
+      }
+    },
+    {
+      "date": "2026-12-27T23:13:33.260Z",
+      "reason": "R promoted reviewed head 9c9c2442d99ac612dd8707a19f0b5242050f2908 to main as 062a2d657fd21b97008eae561cfc2f4627ce0891.",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": "0fd6b546-e709-412e-886f-413b965d56ad",
+        "harness": "Claude Code",
+        "harness_version": "2.1.358",
+        "model": "Sonnet 5.6",
+        "provider": "Anthropic",
+        "model_version": "claude-sonnet-5-6",
+        "routing": "native Claude Code on owner laptop",
+        "effort": "medium",
+        "contribution": "F-203 promotion of the reviewed candidate, unchanged",
+        "evidence_source": "candidate 9c9c2442d99ac612dd8707a19f0b5242050f2908; integration 062a2d657fd21b97008eae561cfc2f4627ce0891",
+        "uncertainty": "Token counters and billing coverage not exposed to the worker."
+      }
+    },
+    {
+      "date": "2026-12-28T00:07:32.857Z",
+      "reason": "C confirmed 062a2d6 on main matches reviewed head 9c9c244; node --test 28/28.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "queue-only coordinator transitions",
+        "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
+        "uncertainty": "token usage not exposed"
+      },
+      "reviewed_head": "9c9c2442d99ac612dd8707a19f0b5242050f2908",
+      "integrated_sha": "062a2d657fd21b97008eae561cfc2f4627ce0891",
+      "terminal_evidence": {
+        "schema": 1,
+        "actor_role": "C",
+        "event": "task_complete",
+        "verification_outcome": "passed",
+        "pins": {
+          "code_integrated_sha": "062a2d657fd21b97008eae561cfc2f4627ce0891"
+        }
+      }
+    }
+  ],
+  "promotion": {
+    "promoted_at": "2026-12-27T23:13:33.260Z",
+    "worker_id": "R-laptop-01",
+    "role": "R",
+    "claim": {
+      "role": "R",
+      "worker_id": "R-laptop-01",
+      "claimed_at": "2026-12-27T23:13:01.567Z",
+      "heartbeat_at": "2026-12-27T23:13:33.260Z",
+      "base_sha": "7f88339605406e7e2303907468c34fd9e4b6b247"
+    },
+    "reviewed_head": "9c9c2442d99ac612dd8707a19f0b5242050f2908",
+    "reviewed_base": "3a52ebeae6bbe7384053a6faa398d1282299573f",
+    "integration_base": "2ef453fd67dc1b59be1ecc0e23023a2cdc4eed46",
+    "integrated_sha": "062a2d657fd21b97008eae561cfc2f4627ce0891",
+    "review_attempt": 1,
+    "paths": [
+      "docs/tools/run-efficiency.mjs",
+      "docs/usage.md"
+    ],
+    "commands": [
+      {
+        "command": "git diff --name-only 3a52ebe origin/main before integration",
+        "expected": "no overlap with candidate paths",
+        "observed": "coordination/queue.json only"
+      },
+      {
+        "command": "git checkout 9c9c244 -- allowed paths on a detached integration worktree at 2ef453f; compare and git diff --check",
+        "expected": "matches reviewed head, clean",
+        "observed": "two paths, identical to head, clean"
+      },
+      {
+        "command": "mise exec -- node --test (node 24.11.0) on integration; tests unchanged from base",
+        "expected": "all pass",
+        "observed": "28 pass, 0 fail, 0 skipped"
+      },
+      {
+        "command": "mise exec -- node docs/tools/run-efficiency.mjs --self-test on integration",
+        "expected": "pass",
+        "observed": "passed"
+      },
+      {
+        "command": "docker run --network none --read-only factory-verify:node24.11.0-age1.2.1: node --test and --self-test on a git archive of the integration tree",
+        "expected": "pass",
+        "observed": "28 pass, 0 fail; self-test passed"
+      },
+      {
+        "command": "git push origin HEAD:main (non-force)",
+        "expected": "fast-forward",
+        "observed": "2ef453f..062a2d6"
+      }
+    ],
+    "usage": {
+      "input_tokens": null,
+      "output_tokens": null,
+      "cache_read_tokens": null,
+      "cache_write_tokens": null,
+      "reported_cost": null,
+      "actual_charges": null,
+      "subscription_coverage": null,
+      "explanation": "Session counters and quota not exposed to the worker."
+    },
+    "elapsed_ms": 31693,
+    "retries": 0,
+    "interventions": 1,
+    "provenance": {
+      "role": "R",
+      "worker_id": "R-laptop-01",
+      "session_id": "0fd6b546-e709-412e-886f-413b965d56ad",
+      "harness": "Claude Code",
+      "harness_version": "2.1.358",
+      "model": "Sonnet 5.6",
+      "provider": "Anthropic",
+      "model_version": "claude-sonnet-5-6",
+      "routing": "native Claude Code on owner laptop",
+      "effort": "medium",
+      "contribution": "F-203 promotion of the reviewed candidate, unchanged",
+      "evidence_source": "candidate 9c9c2442d99ac612dd8707a19f0b5242050f2908; integration 062a2d657fd21b97008eae561cfc2f4627ce0891",
+      "uncertainty": "Token counters and billing coverage not exposed to the worker."
+    },
+    "limitations": [
+      "Not complete; C must verify integration.",
+      "intervention: one status request from the session, work continued unchanged.",
+      "Pi and Cursor tool parsing still has no real tool events to check against.",
+      "Review findings from attempt 1 (partial Pi turns count; unverified Cursor shapes) remain open as minor."
+    ]
+  }
+}
