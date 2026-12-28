@@ -199,6 +199,7 @@ node docs/tools/usage-report.mjs --ledger /absolute/local/ledger.jsonl --split 2
 ```
 
 - Each value is `{total, known_sum, missing}`. `total` is `null` (unknown) if any session in the group lacks the value; `known_sum` covers only the sessions that have it.
+- `roles` (also inside each `--split` side) adds per role `cache_read_share`, which is `cache_read / (input + cache_read + cache_write)` as in the run efficiency report, and `per_turn` averages for the four token fields. Each is `{value, sessions}`: a ratio of sums over only the `sessions` that have every field used (all three token fields for the share; the token field and turns for an average). `value` is `null` if there are none or the denominator is zero. Compare `sessions` with the role's session count to see coverage.
 - Lines without a valid task id are listed as `unattributed`; a missing or unrecognized role is `unknown`.
 - A session is an error if `is_error` is true or `exit_status` is nonzero. It is known not to be one only if both report success.
 - Lines that are not JSON records with `schema: 1` are counted in `malformed_lines` and skipped.
