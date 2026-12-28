@@ -4247,14 +4247,8 @@
         "Join a usage ledger with a hydrated queue file. Report implementer and reviewer tokens per completed task, counting every session including failed, rework and promotion sessions. Report first-review approval rate, attempts and tokens spent on unfinished tasks, with --split ISO-TIME. Missing usage makes a total unknown and is counted. Print ids and numbers only. --self-test.",
         "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not."
       ],
-      "status": "promoting",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-28T04:54:19.518Z",
-        "heartbeat_at": "2026-12-28T04:54:19.518Z",
-        "base_sha": "09910262d6287ba00b262fb6095dd444e5d6bd58"
-      },
+      "status": "promoted",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -4539,8 +4533,84 @@
             "evidence_source": "origin/main 09910262d6287ba00b262fb6095dd444e5d6bd58",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
+        },
+        {
+          "date": "2026-12-28T04:54:49.658Z",
+          "reason": "R recorded promote for F-230.",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": null,
+            "harness": "Claude Code",
+            "model": null,
+            "effort": null,
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "R recorded promote for F-230.",
+            "evidence_source": "origin/main 86c7eef66df89f0629872ed6213aff2afd2194a0",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
         }
-      ]
+      ],
+      "promotion": {
+        "promoted_at": "2026-12-28T04:54:49.658Z",
+        "reviewed_head": "ffde79ebf6d9fc4ab4eb8c4bceeccb37c487f3cc",
+        "reviewed_base": "49049d97a9d63223f2e09867a45ac1ac4189db17",
+        "integration_base": "f0e562901ee2d6d565dafb43dcfa6244b7401f10",
+        "integrated_sha": "86c7eef66df89f0629872ed6213aff2afd2194a0",
+        "review_attempt": 1,
+        "paths": [
+          "docs/tools/outcome-cost.mjs",
+          "docs/usage.md"
+        ],
+        "worker_id": "R-laptop-01",
+        "role": "R",
+        "claim": {
+          "role": "R",
+          "worker_id": "R-laptop-01",
+          "claimed_at": "2026-12-28T04:54:19.518Z",
+          "heartbeat_at": "2026-12-28T04:54:19.518Z",
+          "base_sha": "09910262d6287ba00b262fb6095dd444e5d6bd58"
+        },
+        "commands": [
+          {
+            "command": "node --test --test-reporter=tap (container, no network)",
+            "expected": "pass",
+            "observed": "pass"
+          },
+          {
+            "command": "node docs/tools/outcome-cost.mjs --self-test (container, no network)",
+            "expected": "pass",
+            "observed": "pass"
+          }
+        ],
+        "missing_evidence": [],
+        "limitations": [
+          "Merged by coordination/promote.mjs: reviewed files are byte-identical; no model looked at the integration."
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "actual_charges": null,
+          "subscription_coverage": null,
+          "explanation": "Not exposed to the worker."
+        },
+        "elapsed_ms": 30140,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-01",
+          "session_id": null,
+          "harness": "coordination/promote.mjs",
+          "model": null,
+          "effort": null,
+          "routing": "deterministic script, no inference",
+          "contribution": "promote F-230",
+          "evidence_source": "record.json",
+          "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+        }
+      }
     },
     {
       "id": "F-231",
@@ -9683,5 +9753,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T04:54:19.518Z"
+  "updated_at": "2026-12-28T04:54:49.658Z"
 }
