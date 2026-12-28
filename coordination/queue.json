@@ -4060,6 +4060,43 @@
       "archived": {
         "sha256": "f772c1c87825194913058568c2f36efdce0d5ae18298f28e245a86ca277143f8"
       }
+    },
+    {
+      "id": "F-234",
+      "title": "Show where estimated token cost goes",
+      "kind": "code",
+      "priority": 10,
+      "depends_on": [],
+      "allowed_paths": [
+        "docs/tools/usage-report.mjs",
+        "docs/usage.md"
+      ],
+      "acceptance": [
+        "usage-report accepts --weights input=N,output=N,cache_write=N,cache_read=N supplied by the caller and reports, per role and overall, each field as a weighted share and the mean turns per session. There are no built-in prices or default weights; without --weights the output is unchanged. Sessions missing any count or weight are excluded from shares and counted, never treated as zero. --self-test covers invalid weights and missing counts.",
+        "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-28T21:36:51.991Z",
+          "reason": "C queues it to measure the output share and the effect of the card change.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-claude-owner-session",
+            "harness": "Claude Code cloud",
+            "model": "Claude Sonnet",
+            "provider": "Anthropic",
+            "routing": "owner-directed session",
+            "effort": null,
+            "contribution": "queue a measurement task",
+            "evidence_source": "usage ledger token counts",
+            "uncertainty": "price ratios are an assumption"
+          }
+        }
+      ]
     }
   ],
   "decisions": [
@@ -9485,5 +9522,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T05:56:57.205Z"
+  "updated_at": "2026-12-28T21:36:51.991Z"
 }
