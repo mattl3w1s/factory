@@ -16,7 +16,7 @@ export async function invokeContextCheck(session,query='',signal){
     const outcomes=await verifyChecks(meta.repo,checks,(kind,payload)=>{
       store.event(meta.id,'feedback.'+kind,payload);
       if(kind==='check.output')lines.push({id:payload.id,channel:payload.channel,line:payload.line});
-    },signal);
+    },signal,{runId:meta.id});
     writeFileSync(join(meta.runRoot,'feedback-'+logId+'.json'),JSON.stringify(lines),{mode:0o600});
     result={outcomes,logId,totalLines:lines.length,tail:outcomes.every(c=>c.passed)?[]:lines.slice(-12).map(l=>({...l,line:l.line.slice(0,400)})),note:'Candidate feedback only. Final acceptance uses a fresh checkout. Use check-log LOG_ID for more output.'};
     return result;

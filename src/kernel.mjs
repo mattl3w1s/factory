@@ -65,11 +65,23 @@ export function missingTests(base,candidate){
   for(const name of candidate)left.set(name,(left.get(name)||0)+1);
   return base.filter(name=>{const n=left.get(name)||0;left.set(name,n-1);return n<1;});
 }
-export async function verifyChecks(root,checks,emit,signal){
+const dockerImageId=image=>{
+  const id=execFileSync('docker',['image','inspect','--format','{{.Id}}',image],{encoding:'utf8',timeout:20000,stdio:['ignore','pipe','ignore']}).trim();
+  if(!/^sha256:[a-f0-9]{64}$/.test(id))throw Error('Invalid image ID');
+  return id;
+};
+// Containers started by a run carry its label, including ones a client started
+// through `context check`, which die with neither the client nor the parent.
+export function removeRunContainers(runId,docker=args=>execFileSync('docker',args,{encoding:'utf8',timeout:20000,stdio:['ignore','pipe','ignore']})){
+  const ids=docker(['ps','-aq','--filter','label=factory.run='+runId]).split('\n').filter(Boolean);
+  if(ids.length)docker(['rm','-f',...ids]);
+  return ids.length;
+}
+export async function verifyChecks(root,checks,emit,signal,{runId,imageId=dockerImageId}={}){
   const outcomes=[];
   for(const check of checks) {
     if(signal?.aborted)throw Error('Cancelled');
-    let passed=false,error;const stdout=[];
+    let passed=false,error,category,image;const stdout=[];
     emit('check.start',{id:check.id,kind:check.kind});
     try{
       if(check.kind==='fileEquals')passed=verifyFile(root,check);
@@ -77,14 +89,18 @@ export async function verifyChecks(root,checks,emit,signal){
         if(typeof check.image!=='string'||check.image.startsWith('-')||!Array.isArray(check.argv)||!check.argv.length||!check.argv.every(x=>typeof x==='string'))throw Error('Invalid docker check');
         // No host shell, no network, no credentials, read-only source mount.
         const name='factory-check-'+digest(root+check.id+Date.now()).slice(0,20);
-        const args=['run','--rm','--pull','never','--name',name,'--network','none','--read-only','--cap-drop','ALL','--security-opt','no-new-privileges','--pids-limit','256','--memory','2g','--cpus','2','--user','65534:65534','--tmpfs','/tmp:rw,nosuid,nodev,size=512m','--mount','type=bind,source='+root+',target=/repo,readonly','-w','/repo',check.image,...check.argv];
+        // Resolve the tag once so the recorded ID is the image that runs.
+        try{image=imageId(check.image);}catch{category='infrastructure';throw Error('Check image is not available: '+check.image);}
+        const args=['run','--rm','--pull','never','--name',name,...(runId?['--label','factory.run='+runId]:[]),'--network','none','--read-only','--cap-drop','ALL','--security-opt','no-new-privileges','--pids-limit','256','--memory','2g','--cpus','2','--user','65534:65534','--tmpfs','/tmp:rw,nosuid,nodev,size=512m','--mount','type=bind,source='+root+',target=/repo,readonly','-w','/repo',image,...check.argv];
         try{
           const result=await runProcess('docker',args,{signal,timeoutMs:check.timeoutMs||120000,onLine:(channel,line)=>{if(check.inventory&&channel==='stdout')stdout.push(line);emit('check.output',{id:check.id,channel,line});}});
           passed=result.code===0;
-        }finally{try{execFileSync('docker',['rm','-f',name],{stdio:'ignore',timeout:5000});}catch{}}
+          if([125,126,127].includes(result.code))category='infrastructure';
+        }catch(e){category='infrastructure';throw e;}
+        finally{try{execFileSync('docker',['rm','-f',name],{stdio:'ignore',timeout:5000});}catch{}}
       }else throw Error('Unknown check kind');
     }catch(e){error=e.message;}
-    const outcome={id:check.id,passed,error};
+    const outcome={id:check.id,passed,error,...(image?{image}:{}),...(category?{category}:{})};
     emit('check.result',{...outcome});
     // Not serialized into events or results: the list can be long.
     if(check.inventory)Object.defineProperty(outcome,'tests',{value:passingTests(stdout)});
@@ -92,6 +108,7 @@ export async function verifyChecks(root,checks,emit,signal){
   }
   return outcomes;
 }
+const hasDockerCheck=p=>(p.checks||[]).some(c=>c.kind==='docker');
 export class Kernel{
   constructor(store,project,{verify=verifyChecks}={}){this.store=store;this.project=project;this.verify=verify;this.active=new Map();this.closing=false;}
   submit(input){
@@ -128,7 +145,7 @@ export class Kernel{
       if(inventoried.length){
         const pristine=join(root,'base');
         clone(project.repo,spec.base,pristine);
-        for(const outcome of await this.verify(pristine,inventoried,(kind,payload)=>emit('baseline.'+kind,payload),signal)){
+        for(const outcome of await this.verify(pristine,inventoried,(kind,payload)=>emit('baseline.'+kind,payload),signal,{runId:id})){
           if(!outcome.passed||!outcome.tests?.length)throw Error('Baseline check did not pass with a test list: '+outcome.id);
           baseline.set(outcome.id,outcome.tests);
         }
@@ -183,7 +200,7 @@ export class Kernel{
       git(verified,'apply','--index',join(root,'candidate.patch'));
       const actual=git(verified,'diff','--cached','--name-only','--no-renames','-z',spec.base).split('\0').filter(Boolean);
       checkScope(actual,policy);
-      const outcomes=await this.verify(verified,checks,emit,signal);
+      const outcomes=await this.verify(verified,checks,emit,signal,{runId:id});
       for(const outcome of outcomes){
         if(!baseline.has(outcome.id))continue;
         const missing=missingTests(baseline.get(outcome.id),outcome.tests||[]);
@@ -197,6 +214,7 @@ export class Kernel{
       return result;
     }catch(e){result={error:e.message};this.store.status(id,signal.aborted?'cancelled':'failed',result);return result;}
     finally{
+      if(hasDockerCheck(this.project))try{const removed=removeRunContainers(id);if(removed)emit('containers.removed',{count:removed});}catch{emit('containers.cleanup_failed',{});}
       // Keep evidence and patch, but remove duplicated working trees.
       for(const dir of [candidate,verified,join(root,'view'),join(root,'base')]){try{rmSync(dir,{recursive:true,force:true});}catch{}}
     }

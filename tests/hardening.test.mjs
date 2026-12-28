@@ -4,7 +4,7 @@ import { mkdtempSync,rmSync,readFileSync,existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { Store } from '../src/store.mjs';
-import { Kernel,passingTests,missingTests } from '../src/kernel.mjs';
+import { Kernel,passingTests,missingTests,removeRunContainers,verifyChecks } from '../src/kernel.mjs';
 import { runProcess } from '../src/adapters.mjs';
 import { demoProject } from '../src/demo.mjs';
 
@@ -78,4 +78,16 @@ test('a clean exit is not reported as a timeout when a child holds the pipes',{s
   const result=await runProcess(process.execPath,['-e',parent("['ignore','inherit','inherit','ipc']",'process.exit(0)')],{timeoutMs:5000,onLine:(c,l)=>{pid=Number(l);}});
   assert.equal(result.code,0);
   assert.ok(await gone(pid));
+});
+
+test('only the run\'s labelled containers are removed',()=>{
+  const calls=[];
+  const docker=args=>{calls.push(args);return args[0]==='ps'?'abc\ndef\n':'';};
+  assert.equal(removeRunContainers('run-1',docker),2);
+  assert.deepEqual(calls,[['ps','-aq','--filter','label=factory.run=run-1'],['rm','-f','abc','def']]);
+});
+
+test('a missing check image is reported as infrastructure, not a test failure',async()=>{
+  const [outcome]=await verifyChecks('/tmp',[{id:'unit',kind:'docker',image:'absent',argv:['x']}],()=>{},undefined,{imageId:()=>{throw Error('no');}});
+  assert.deepEqual([outcome.passed,outcome.category],[false,'infrastructure']);
 });
