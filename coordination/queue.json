@@ -3851,6 +3851,394 @@
       "archived": {
         "sha256": "de19ffe982cb26e277b9c20e1b7fd3a67693494e0ea1f685c5e15e08287fdd1a"
       }
+    },
+    {
+      "id": "F-220",
+      "title": "Measure how well focus hints predict the files a task changed",
+      "kind": "code",
+      "priority": 10,
+      "depends_on": [],
+      "allowed_paths": [
+        "docs/tools/focus-eval.mjs",
+        "docs/context.md"
+      ],
+      "acceptance": [
+        "Deterministic offline evaluation: for each completed code task in coordination/archive/tasks with a recorded base and changed paths, index the repository at that base in a temporary checkout, run focusPlan and contextHint from src/graph.mjs on the task title and acceptance text, and report recall and precision of the changed files that existed at base, per task and overall, with the number of tasks skipped and why. --self-test on a fixture repository.",
+        "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-28T04:28:37.827Z",
+          "reason": "Optimization roadmap requested by the owner.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-claude-owner-session",
+            "harness": "Claude Code cloud",
+            "model": "Claude Sonnet",
+            "provider": "Anthropic",
+            "routing": "owner-directed session",
+            "effort": null,
+            "contribution": "optimization roadmap",
+            "evidence_source": "docs/architecture.md roadmap 2, 4 and 5; F-210 measurements; review follow-ups; owner direction",
+            "uncertainty": "token usage not exposed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-221",
+      "title": "Improve focus ranking against the measured baseline",
+      "kind": "code",
+      "priority": 11,
+      "depends_on": [
+        "F-220"
+      ],
+      "allowed_paths": [
+        "src/graph.mjs",
+        "docs/context.md"
+      ],
+      "acceptance": [
+        "Using docs/tools/focus-eval.mjs, improve recall of the focus plan at the same file limit. Report before and after on all tasks, list any task that got worse, and do not tune to individual task ids or paths of this repository. If no general change helps, change nothing in src and report that.",
+        "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-28T04:28:37.827Z",
+          "reason": "Optimization roadmap requested by the owner.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-claude-owner-session",
+            "harness": "Claude Code cloud",
+            "model": "Claude Sonnet",
+            "provider": "Anthropic",
+            "routing": "owner-directed session",
+            "effort": null,
+            "contribution": "optimization roadmap",
+            "evidence_source": "docs/architecture.md roadmap 2, 4 and 5; F-210 measurements; review follow-ups; owner direction",
+            "uncertainty": "token usage not exposed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-222",
+      "title": "Add an outline operation so agents read ranges, not whole files",
+      "kind": "code",
+      "priority": 12,
+      "depends_on": [],
+      "allowed_paths": [
+        "src/context.mjs",
+        "src/context-cli.mjs",
+        "src/context-check.mjs",
+        "extensions/context.ts",
+        "docs/context.md",
+        "docs/tools/outline-check.mjs"
+      ],
+      "acceptance": [
+        "New context operation outline <path>: bounded list of declarations with line numbers for one eligible file, with the answering backend, respecting the same scope rules as read. Self-test comparing response bytes with reading the whole file on a fixture.",
+        "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-28T04:28:37.827Z",
+          "reason": "Optimization roadmap requested by the owner.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-claude-owner-session",
+            "harness": "Claude Code cloud",
+            "model": "Claude Sonnet",
+            "provider": "Anthropic",
+            "routing": "owner-directed session",
+            "effort": null,
+            "contribution": "optimization roadmap",
+            "evidence_source": "docs/architecture.md roadmap 2, 4 and 5; F-210 measurements; review follow-ups; owner direction",
+            "uncertainty": "token usage not exposed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-223",
+      "title": "Find class methods in the fallback symbol lookup",
+      "kind": "code",
+      "priority": 13,
+      "depends_on": [
+        "F-222"
+      ],
+      "allowed_paths": [
+        "src/context.mjs",
+        "docs/context.md",
+        "docs/tools/symbol-recall.mjs"
+      ],
+      "acceptance": [
+        "The declaration-regex fallback finds JavaScript and TypeScript class and object methods without matching control statements or calls. docs/tools/symbol-recall.mjs shows method recall improved and no other kind worse.",
+        "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-28T04:28:37.827Z",
+          "reason": "Optimization roadmap requested by the owner.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-claude-owner-session",
+            "harness": "Claude Code cloud",
+            "model": "Claude Sonnet",
+            "provider": "Anthropic",
+            "routing": "owner-directed session",
+            "effort": null,
+            "contribution": "optimization roadmap",
+            "evidence_source": "docs/architecture.md roadmap 2, 4 and 5; F-210 measurements; review follow-ups; owner direction",
+            "uncertainty": "token usage not exposed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-224",
+      "title": "Resolve TypeScript-style import paths in the graph",
+      "kind": "code",
+      "priority": 14,
+      "depends_on": [
+        "F-221"
+      ],
+      "allowed_paths": [
+        "src/graph.mjs",
+        "docs/context.md",
+        "docs/tools/import-edges-check.mjs"
+      ],
+      "acceptance": [
+        "Relative imports written as .js resolve to a .ts or .tsx file, and .mjs to .mts, only when the written file is not tracked. Self-test fixture covers precedence and missing files. Report edge counts before and after.",
+        "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-28T04:28:37.827Z",
+          "reason": "Optimization roadmap requested by the owner.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-claude-owner-session",
+            "harness": "Claude Code cloud",
+            "model": "Claude Sonnet",
+            "provider": "Anthropic",
+            "routing": "owner-directed session",
+            "effort": null,
+            "contribution": "optimization roadmap",
+            "evidence_source": "docs/architecture.md roadmap 2, 4 and 5; F-210 measurements; review follow-ups; owner direction",
+            "uncertainty": "token usage not exposed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-225",
+      "title": "Measure and shrink context operation responses",
+      "kind": "code",
+      "priority": 15,
+      "depends_on": [
+        "F-223"
+      ],
+      "allowed_paths": [
+        "src/context.mjs",
+        "src/context-cli.mjs",
+        "docs/context.md",
+        "docs/tools/context-bytes.mjs"
+      ],
+      "acceptance": [
+        "New tool that reports response bytes for each context operation on a fixed fixture. Then reduce bytes, for example by not repeating per-result fields that are the same for all results, without removing any documented information. Report before and after per operation.",
+        "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-28T04:28:37.827Z",
+          "reason": "Optimization roadmap requested by the owner.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-claude-owner-session",
+            "harness": "Claude Code cloud",
+            "model": "Claude Sonnet",
+            "provider": "Anthropic",
+            "routing": "owner-directed session",
+            "effort": null,
+            "contribution": "optimization roadmap",
+            "evidence_source": "docs/architecture.md roadmap 2, 4 and 5; F-210 measurements; review follow-ups; owner direction",
+            "uncertainty": "token usage not exposed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-226",
+      "title": "Profile what fills a worker session",
+      "kind": "code",
+      "priority": 16,
+      "depends_on": [],
+      "allowed_paths": [
+        "docs/tools/session-profile.mjs",
+        "docs/usage.md"
+      ],
+      "acceptance": [
+        "Read-only tool: given Claude Code session JSONL files, print per session the first-call tokens, turns, tool calls, and result and input characters by tool, plus the largest results identified only by tool name and size. Never print message, command or file contents or paths. --self-test on synthetic records.",
+        "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-28T04:28:37.827Z",
+          "reason": "Optimization roadmap requested by the owner.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-claude-owner-session",
+            "harness": "Claude Code cloud",
+            "model": "Claude Sonnet",
+            "provider": "Anthropic",
+            "routing": "owner-directed session",
+            "effort": null,
+            "contribution": "optimization roadmap",
+            "evidence_source": "docs/architecture.md roadmap 2, 4 and 5; F-210 measurements; review follow-ups; owner direction",
+            "uncertainty": "token usage not exposed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-227",
+      "title": "Dashboard: stay fast with large runs",
+      "kind": "code",
+      "priority": 17,
+      "depends_on": [],
+      "allowed_paths": [
+        "web/"
+      ],
+      "acceptance": [
+        "With a fixture run of at least 3000 events and a 1 MB patch, measure load and refresh time and DOM node count in a real browser, then reduce them (bounded rendering with a way to show more, no repeated full re-render). Report before and after. textContent only, no sideways scroll at 390px.",
+        "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-28T04:28:37.827Z",
+          "reason": "Optimization roadmap requested by the owner.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-claude-owner-session",
+            "harness": "Claude Code cloud",
+            "model": "Claude Sonnet",
+            "provider": "Anthropic",
+            "routing": "owner-directed session",
+            "effort": null,
+            "contribution": "optimization roadmap",
+            "evidence_source": "docs/architecture.md roadmap 2, 4 and 5; F-210 measurements; review follow-ups; owner direction",
+            "uncertainty": "token usage not exposed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-228",
+      "title": "Dashboard: count a type-changed file once in the patch view",
+      "kind": "code",
+      "priority": 18,
+      "depends_on": [
+        "F-227"
+      ],
+      "allowed_paths": [
+        "web/"
+      ],
+      "acceptance": [
+        "Resolve the open F-213 finding: a file replaced by a symlink is listed and counted once, with totals matching git numstat for that fixture.",
+        "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-28T04:28:37.827Z",
+          "reason": "Optimization roadmap requested by the owner.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-claude-owner-session",
+            "harness": "Claude Code cloud",
+            "model": "Claude Sonnet",
+            "provider": "Anthropic",
+            "routing": "owner-directed session",
+            "effort": null,
+            "contribution": "optimization roadmap",
+            "evidence_source": "docs/architecture.md roadmap 2, 4 and 5; F-210 measurements; review follow-ups; owner direction",
+            "uncertainty": "token usage not exposed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-229",
+      "title": "Cache hit share and per-turn averages in the usage report",
+      "kind": "code",
+      "priority": 19,
+      "depends_on": [
+        "F-226"
+      ],
+      "allowed_paths": [
+        "docs/tools/usage-report.mjs",
+        "docs/usage.md"
+      ],
+      "acceptance": [
+        "usage-report adds per role the share of input tokens served from cache and average tokens per turn, and prints them for both sides of --split with session counts. Missing fields stay unknown.",
+        "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-28T04:28:37.827Z",
+          "reason": "Optimization roadmap requested by the owner.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-claude-owner-session",
+            "harness": "Claude Code cloud",
+            "model": "Claude Sonnet",
+            "provider": "Anthropic",
+            "routing": "owner-directed session",
+            "effort": null,
+            "contribution": "optimization roadmap",
+            "evidence_source": "docs/architecture.md roadmap 2, 4 and 5; F-210 measurements; review follow-ups; owner direction",
+            "uncertainty": "token usage not exposed"
+          }
+        }
+      ]
     }
   ],
   "decisions": [
@@ -8618,7 +9006,23 @@
         "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
         "uncertainty": "token usage not exposed"
       }
+    },
+    {
+      "date": "2026-12-28T04:28:37.827Z",
+      "decision": "Added optimization tasks F-220 to F-229.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "optimization roadmap",
+        "evidence_source": "docs/architecture.md roadmap 2, 4 and 5; F-210 measurements; review follow-ups; owner direction",
+        "uncertainty": "token usage not exposed"
+      }
     }
   ],
-  "updated_at": "2026-12-28T04:22:40.628Z"
+  "updated_at": "2026-12-28T04:28:37.827Z"
 }
