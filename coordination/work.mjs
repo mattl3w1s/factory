@@ -18,8 +18,10 @@ import { fileURLToPath } from 'node:url';
 const QUEUE = 'coordination/queue.json';
 const SHA = /^[0-9a-f]{40}$/;
 
-function git(cwd, args, { input, env, allowFail } = {}) {
-  const r = spawnSync('git', args, { cwd, input, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024, env: env ?? process.env });
+// No piped input and a time limit: a macOS worker once hung for minutes in
+// `git hash-object --stdin`, and a stuck child must never stall a worker.
+function git(cwd, args, { env, allowFail } = {}) {
+  const r = spawnSync('git', args, { cwd, stdio: ['ignore', 'pipe', 'pipe'], timeout: 120000, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024, env: env ?? process.env });
   if (r.error || r.status !== 0) {
     if (allowFail) return null;
     throw Error('Git operation failed: ' + args[0]);
@@ -37,7 +39,9 @@ function push(cwd, head, queue, message) {
   const dir = mkdtempSync(join(tmpdir(), 'factory-work-'));
   try {
     const env = { ...process.env, GIT_INDEX_FILE: join(dir, 'index') };
-    const blob = git(cwd, ['hash-object', '-w', '--stdin'], { input: JSON.stringify(queue, null, 2) + '\n' });
+    const file = join(dir, 'queue.json');
+    writeFileSync(file, JSON.stringify(queue, null, 2) + '\n');
+    const blob = git(cwd, ['hash-object', '-w', '--no-filters', file]);
     git(cwd, ['read-tree', head], { env });
     git(cwd, ['update-index', '--cacheinfo', '100644,' + blob + ',' + QUEUE], { env });
     const commit = git(cwd, ['commit-tree', git(cwd, ['write-tree'], { env }), '-p', head, '-m', message]);

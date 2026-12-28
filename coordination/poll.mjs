@@ -53,7 +53,7 @@ function eligible(queue, role, worker, host='unspecified') {
 }
 function git(...args) {
   // Default spawnSync maxBuffer is 1 MiB; origin/main queue.json is already larger.
-  const r=spawnSync('git',args,{encoding:'utf8',maxBuffer:GIT_MAX_BUFFER});
+  const r=spawnSync('git',args,{stdio:['ignore','pipe','pipe'],timeout:120000,encoding:'utf8',maxBuffer:GIT_MAX_BUFFER});
   if(r.error||r.status!==0) throw Error('Git operation failed: '+args[0]);
   return r.stdout.trim();
 }
@@ -145,7 +145,10 @@ async function main() {
   if(git('status','--porcelain')) throw Error('Use a dedicated clean dispatch checkout.');
   const watch=process.argv.includes('--watch');
   for(;;) {
-    const queue=readQueue(), task=eligible(queue,role,worker,host);
+    let queue;
+    try{queue=readQueue();}
+    catch(e){if(!watch)throw e;console.error(e.message);await sleep(60000);continue;}
+    const task=eligible(queue,role,worker,host);
     if(!task) {
       if(!watch) return console.log('No eligible work; no inference invoked.');
       await sleep(60000);continue;
