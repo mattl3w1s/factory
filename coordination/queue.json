@@ -3804,9 +3804,10 @@
       ],
       "acceptance": [
         "For a failed run show which check failed, its category (infrastructure or test), the image ID when reported, and from check.inventory events how many baseline tests went missing with examples, plus the last check output lines.",
-        "web/ only, existing API, textContent only, no dependencies, unknown is never zero, no sideways scroll at 390px. Check in a real browser with a fixture and run node --test."
+        "web/ only, existing API, textContent only, no dependencies, unknown is never zero, no sideways scroll at 390px. Check in a real browser with a fixture and run node --test.",
+        "Rebase the earlier candidate (fbea2500) on current main and fix what blocked promotion. Blocked: Not promoted or pushed. fbea2500 applies cleanly and unchanged onto a2955e7 and node --test passes 39/39, but #12 (929553e, merged after review) added base:\"fail\" checks that conflict with it. web/app.js failure(): when a run fails with no candidate checks (e.g. solver error), it falls back to baseline.check.result and lists every check with passed!==true. A base:\"fail\" check that correctly failed on the base is then shown under 'Why this run failed' as a Test failure, with its expected output. Requested change: rebase on current main and exclude expected baseline failures. Also cover, from reading the kernel only (not reproduced): a base:\"fail\" check that wrongly passes or is flaky raises 'Fail-to-pass check did not fail consistently on the base for a test reason: <id>', which the baseline matching does not recognise; with check.reruns, check.result and check.output repeat per attempt. contract.frozen does not carry base:\"fail\", so web/ may need to rely on the run error and event order."
       ],
-      "status": "blocked",
+      "status": "ready",
       "claim": null,
       "attempts": [
         {
@@ -4100,6 +4101,22 @@
             "contribution": "Blocked: Not promoted or pushed. fbea2500 applies cleanly and unchanged onto a2955e7 and node --test passes 39/39, but #12 (929553e, merged after review) added base:\"fail\" checks that conflict with it. web/app.js failure(): when a run fails with no candidate checks (e.g. solver error), it falls back to baseline.check.result and lists every check with passed!==true. A base:\"fail\" check that correctly failed on the base is then shown under 'Why this run failed' as a Test failure, with its expected output. Requested change: rebase on current main and exclude expected baseline failures. Also cover, from reading the kernel only (not reproduced): a base:\"fail\" check that wrongly passes or is flaky raises 'Fail-to-pass check did not fail consistently on the base for a test reason: <id>', which the baseline matching does not recognise; with check.reruns, check.result and check.output repeat per attempt. contract.frozen does not carry base:\"fail\", so web/ may need to rely on the run error and event order.",
             "evidence_source": "origin/main b00a83cc4b7966fed97f236de0266a69d7f017b7",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-28T03:55:50.282Z",
+          "reason": "C releases F-215: fix the interference with fail-before-pass checks.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-claude-owner-session",
+            "harness": "Claude Code cloud",
+            "model": "Claude Sonnet",
+            "provider": "Anthropic",
+            "routing": "owner-directed session",
+            "effort": null,
+            "contribution": "release blocked task",
+            "evidence_source": "R block record",
+            "uncertainty": "token usage not exposed"
           }
         }
       ]
@@ -8826,5 +8843,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T03:45:18.924Z"
+  "updated_at": "2026-12-28T03:55:50.282Z"
 }
