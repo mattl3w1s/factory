@@ -150,3 +150,7 @@ On the claim pin, these offline commands succeeded: `mise run test` (26 pass), `
 ## Test inventory
 
 A Docker check with `"inventory": "tap"` (and `--test-reporter=tap`) is first run on the untouched base. The candidate must exit zero and pass every test name the base passed, so an early `process.exit(0)` or a lost test fails the run. It does not stop candidate code that deliberately forges reporter output. Feedback from `context check` does not apply the inventory.
+
+## Fail-before-pass and reruns
+
+For a check that should prove a specific change, set `"base": "fail"` on a Docker check in an operator `--config` file outside the repository. It must fail on the untouched base for a test reason and pass on the candidate; otherwise the run stops before inference. It cannot be combined with `inventory`. `"reruns": 1` or `2` reruns a failed check in a fresh container to label flakiness. A check that passes only on a rerun is marked `flaky` and still fails.
