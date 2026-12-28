@@ -3920,14 +3920,8 @@
         "New context operation outline <path>: bounded list of declarations with line numbers for one eligible file, with the answering backend, respecting the same scope rules as read. Self-test comparing response bytes with reading the whole file on a fixture.",
         "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-28T04:36:00.707Z",
-        "heartbeat_at": "2026-12-28T04:36:00.707Z",
-        "base_sha": "dd5ca4a8f787374bb9f28fc18ca1285adb658f62"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -4007,7 +4001,96 @@
           }
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-28T04:36:49.643Z",
+          "verdict": "approve",
+          "summary": "outline <path> meets acceptance: bounded declarations with line numbers for one file, reports backend, uses the same textFile eligibility as read, and has a self-test comparing response bytes. Only allowed paths changed; no dependencies or protected paths. No blocking defects found.",
+          "findings": [],
+          "candidate": {
+            "branch": "i-laptop-01/F-222",
+            "base_sha": "c16e8a045356cbac1be247cc28aebb075707108b",
+            "head_sha": "35972fc9b668c6f066a8f95d2562960b2c425846",
+            "changed_paths": [
+              "docs/context.md",
+              "docs/tools/outline-check.mjs",
+              "extensions/context.ts",
+              "src/context-cli.mjs",
+              "src/context.mjs"
+            ]
+          },
+          "worker_id": "R-laptop-01",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "claimed_at": "2026-12-28T04:36:00.707Z",
+            "heartbeat_at": "2026-12-28T04:36:00.707Z",
+            "base_sha": "dd5ca4a8f787374bb9f28fc18ca1285adb658f62"
+          },
+          "commands": [
+            {
+              "command": "node docs/tools/outline-check.mjs (head)",
+              "expected": "pass",
+              "observed": "ok; file 6413 bytes, whole read response 14055, outline response 1103, backend declaration-regex"
+            },
+            {
+              "command": "node --test (head)",
+              "expected": "all pass",
+              "observed": "45 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "head's outline-check.mjs run in a worktree of c16e8a0",
+              "expected": "fail",
+              "observed": "Error: Unknown context action: outline"
+            },
+            {
+              "command": "outline() with a stub FACTORY_CTAGS_BIN emitting JSON tags",
+              "expected": "universal-ctags mapping, sorted by line, limit truncates",
+              "observed": "as expected; end and scope kept; limit 1 gives truncated true"
+            },
+            {
+              "command": "git merge-tree --write-tree origin/main 35972fc",
+              "expected": "no conflicts",
+              "observed": "clean tree; main differs from candidate base only in coordination/queue.json"
+            }
+          ],
+          "missing_evidence": [
+            "Real Universal Ctags not run (stub only)",
+            "Pi extension not loaded or run",
+            "Effect on agent reads, tokens, quota, cost or quality not measured"
+          ],
+          "limitations": [
+            "Regex fallback lists indented locals and misses keyword-less class methods; documented",
+            "known:false does not distinguish unsupported language from no declarations; documented",
+            "Byte comparison is one synthetic fixture; bytes are not tokens",
+            "The self-test is not part of node --test"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 48936,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "e78380cb-6473-457b-9357-7fbba27d8e3d",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "review F-222",
+            "evidence_source": "record.json",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        }
+      ],
       "history": [
         {
           "date": "2026-12-28T04:28:37.827Z",
@@ -4086,6 +4169,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "R claims F-222 (reviewing).",
             "evidence_source": "origin/main dd5ca4a8f787374bb9f28fc18ca1285adb658f62",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-28T04:36:49.643Z",
+          "reason": "R recorded review for F-222.",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "e78380cb-6473-457b-9357-7fbba27d8e3d",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "R recorded review for F-222.",
+            "evidence_source": "origin/main b87c7120ef593ac5a0f87f73ed965b7df55ce88b",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -9210,5 +9309,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T04:36:00.707Z"
+  "updated_at": "2026-12-28T04:36:49.643Z"
 }
