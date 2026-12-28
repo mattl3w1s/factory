@@ -1,0 +1,439 @@
+{
+  "id": "F-227",
+  "title": "Dashboard: stay fast with large runs",
+  "kind": "code",
+  "priority": 20,
+  "depends_on": [],
+  "allowed_paths": [
+    "web/"
+  ],
+  "acceptance": [
+    "With a fixture run of at least 3000 events and a 1 MB patch, measure load and refresh time and DOM node count in a real browser, then reduce them (bounded rendering with a way to show more, no repeated full re-render). Report before and after. textContent only, no sideways scroll at 390px.",
+    "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not.",
+    "Commit a DOM-free check at web/checks/render-check.mjs with --self-test that asserts bounded node counts; browser timings are reported as host-only evidence. The reviewer runs that self-test."
+  ],
+  "status": "complete",
+  "claim": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "submitted_at": "2026-12-28T05:52:55.328Z",
+      "candidate": {
+        "branch": "candidate/F-227",
+        "base_sha": "314a8705c2cd043e06998c362c4adeb2424710ca",
+        "head_sha": "6b44ad228db6becef7dcfc65e9954af49a90c804",
+        "changed_paths": [
+          "web/app.js",
+          "web/checks/render-check.mjs",
+          "web/index.html"
+        ]
+      },
+      "summary": "Dashboard stays bounded on large runs: the event log shows the newest 200 matches with a button for earlier ones; payloads are formatted only when opened; all full event pages are read in one refresh (up to 20); the run list and coverage table rebuild only on change; prompt and context views re-render only on new events. The patch view was already paged and is unchanged. Host-only headless Chrome at 390px, 3000 events, 200 runs, 1 MB patch, base -> candidate: load 7752 -> 121 ms; DOM nodes after load 23527 -> 3530; idle refresh (median of 9) 24.7 -> 12.3 ms; elements added per idle poll 1654 -> 15; filter keystroke 76 -> 6.3 ms; patch open 29.5 -> 15 ms; nodes with patch open (event rows still in page) 25493 -> 5496; scrollWidth 390 before and after.",
+      "worker_id": "I-laptop-01",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "claimed_at": "2026-12-28T05:50:20.124Z",
+        "heartbeat_at": "2026-12-28T05:50:20.124Z",
+        "base_sha": "314a8705c2cd043e06998c362c4adeb2424710ca"
+      },
+      "commands": [
+        {
+          "command": "node web/checks/render-check.mjs --self-test",
+          "expected": "pass, exit 0",
+          "observed": "passed, exit 0"
+        },
+        {
+          "command": "node web/checks/render-check.mjs --self-test with EVENT_PAGE temporarily set to 100000",
+          "expected": "fail",
+          "observed": "AssertionError 3000 !== 200, exit 1; bound restored afterwards"
+        },
+        {
+          "command": "node --test --test-reporter=dot",
+          "expected": "pass, exit 0",
+          "observed": "exit 0, no failures"
+        },
+        {
+          "command": "host-only CDP harness in headless Chrome against a synthetic fixture server, run on base and candidate (not committed)",
+          "expected": "candidate faster with fewer nodes, scrollWidth 390, no page errors",
+          "observed": "figures in summary; scrollWidth 390 on events, patch and after show-earlier; no page exceptions"
+        }
+      ],
+      "missing_evidence": [
+        "Browser timings are one host and one run each for load, filter and patch open; not independently reproduced",
+        "No measurement in Firefox or Safari, on a real mobile device, against the real server with a real run, or of a run still in progress",
+        "No visual inspection of screenshots"
+      ],
+      "limitations": [
+        "Rows older than the shown limit drop out of the page as new events arrive, including one the user had opened",
+        "Browser find-in-page no longer matches payloads of unopened events; the filter box still searches all events",
+        "All events stay in memory and the summary is still computed over all of them; clicking show earlier repeatedly grows the DOM",
+        "The context activity view is still one unpaged text block",
+        "The DOM-free check uses a stand-in DOM, so it covers node counts and not layout or timing"
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "actual_charges": null,
+        "subscription_coverage": null,
+        "explanation": "Not exposed to the worker."
+      },
+      "elapsed_ms": 155204,
+      "provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "session_id": "15512e43-ccbe-411a-9116-a5db46e268c5",
+        "harness": "Claude Code",
+        "model": null,
+        "effort": "medium",
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "submit F-227",
+        "evidence_source": "record.json",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "reviewed_at": "2026-12-28T05:55:18.591Z",
+      "verdict": "approve",
+      "summary": "Meets acceptance. Changes are confined to web/. The event log is bounded to 200 rows with show-earlier, payloads are formatted on open as textContent, and run list and coverage are not rebuilt when unchanged. Self-test and node --test pass, and an independent headless Chrome run at 390px confirmed fewer nodes, faster idle refresh and no sideways scroll.",
+      "findings": [
+        {
+          "severity": "info",
+          "path": "web/app.js",
+          "description": "The submitted load figure 7752 -> 121 ms is not a rendering speedup of that size. Base reads one 500-event page per refresh, so loading 3000 events waits for several polls; the candidate reads all pages in one refresh. In the reviewer's run base showed its first 500 events in 149 ms and the candidate all 3000 in 171 ms.",
+          "requested_change": "None. Quote the load figure as time until all events are loaded."
+        }
+      ],
+      "candidate": {
+        "branch": "candidate/F-227",
+        "base_sha": "314a8705c2cd043e06998c362c4adeb2424710ca",
+        "head_sha": "6b44ad228db6becef7dcfc65e9954af49a90c804",
+        "changed_paths": [
+          "web/app.js",
+          "web/checks/render-check.mjs",
+          "web/index.html"
+        ]
+      },
+      "worker_id": "R-laptop-01",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "claimed_at": "2026-12-28T05:53:52.650Z",
+        "heartbeat_at": "2026-12-28T05:53:52.650Z",
+        "base_sha": "aca4b207187691052d217cd1a7ef8a2c871ea6b3"
+      },
+      "commands": [
+        {
+          "command": "node web/checks/render-check.mjs --self-test",
+          "expected": "pass",
+          "observed": "passed, exit 0"
+        },
+        {
+          "command": "self-test against a copy with EVENT_PAGE=100000",
+          "expected": "fail",
+          "observed": "AssertionError 3000 !== 200"
+        },
+        {
+          "command": "self-test against base web/ (314a870)",
+          "expected": "fail",
+          "observed": "failed with TypeError: base has no event-rows element, so this is a structural failure, not a node-count assertion"
+        },
+        {
+          "command": "node --test --test-reporter=dot",
+          "expected": "exit 0",
+          "observed": "exit 0, only passing dots in the tail shown"
+        },
+        {
+          "command": "reviewer's own uncommitted CDP harness, headless Chrome 390px, 3000 events, 200 runs, 1 MB patch, base then candidate, one run each",
+          "expected": "fewer nodes, scrollWidth 390, no page exceptions",
+          "observed": "elements after all events 13389 -> 1991; idle refresh median of 9 24.5 -> 15.4 ms; patch open 25 -> 11.9 ms; elements with patch open 14123 -> 3326; scrollWidth 390; opened payload rendered as text; show earlier gave 400 rows; no exceptions"
+        }
+      ],
+      "missing_evidence": [
+        "Submitted figures for filter keystroke time and elements added per idle poll were not reproduced in a browser",
+        "No Firefox, Safari, real device, real server or in-progress run measurement",
+        "No visual screenshot inspection"
+      ],
+      "limitations": [
+        "Reviewer's fixture differs from the author's, so absolute numbers differ",
+        "Timings are one host and are host-only evidence",
+        "Rows beyond the shown limit drop out as new events arrive, including opened ones"
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "actual_charges": null,
+        "subscription_coverage": null,
+        "explanation": "Not exposed to the worker."
+      },
+      "elapsed_ms": 85941,
+      "provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": "96f9dbd7-e036-42db-ac25-4d79015b4325",
+        "harness": "Claude Code",
+        "model": null,
+        "effort": "medium",
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "review F-227",
+        "evidence_source": "record.json",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-28T04:28:37.827Z",
+      "reason": "Optimization roadmap requested by the owner.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "optimization roadmap",
+        "evidence_source": "docs/architecture.md roadmap 2, 4 and 5; F-210 measurements; review follow-ups; owner direction",
+        "uncertainty": "token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-28T04:37:29.538Z",
+      "reason": "C revises after review.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session; review by a Claude Opus subagent",
+        "effort": null,
+        "contribution": "revise and extend the optimization queue",
+        "evidence_source": "read-only Opus review of origin/main",
+        "uncertainty": "token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-28T05:50:20.124Z",
+      "reason": "I claims F-227 (claimed).",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "session_id": null,
+        "harness": "Claude Code",
+        "model": null,
+        "effort": null,
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "I claims F-227 (claimed).",
+        "evidence_source": "origin/main 314a8705c2cd043e06998c362c4adeb2424710ca",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    },
+    {
+      "date": "2026-12-28T05:52:55.328Z",
+      "reason": "I recorded submit for F-227.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "session_id": "15512e43-ccbe-411a-9116-a5db46e268c5",
+        "harness": "Claude Code",
+        "model": null,
+        "effort": "medium",
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "I recorded submit for F-227.",
+        "evidence_source": "origin/main 1fd69c0cf90bb23e3a5303ad61e9556d914553f9",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    },
+    {
+      "date": "2026-12-28T05:53:09.137Z",
+      "reason": "Allowed paths only; node --test passes at head.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "queue-only coordinator transitions",
+        "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
+        "uncertainty": "token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-28T05:53:52.650Z",
+      "reason": "R claims F-227 (reviewing).",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": null,
+        "harness": "Claude Code",
+        "model": null,
+        "effort": null,
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "R claims F-227 (reviewing).",
+        "evidence_source": "origin/main aca4b207187691052d217cd1a7ef8a2c871ea6b3",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    },
+    {
+      "date": "2026-12-28T05:55:18.591Z",
+      "reason": "R recorded review for F-227.",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": "96f9dbd7-e036-42db-ac25-4d79015b4325",
+        "harness": "Claude Code",
+        "model": null,
+        "effort": "medium",
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "R recorded review for F-227.",
+        "evidence_source": "origin/main 42d42ac0c2fce0032a74c6866f8dc3541c8e1d71",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    },
+    {
+      "date": "2026-12-28T05:55:45.995Z",
+      "reason": "R approve of exact head 6b44ad228db6becef7dcfc65e9954af49a90c804.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "queue-only coordinator transitions",
+        "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
+        "uncertainty": "token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-28T05:56:26.558Z",
+      "reason": "R claims F-227 (promoting).",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": null,
+        "harness": "Claude Code",
+        "model": null,
+        "effort": null,
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "R claims F-227 (promoting).",
+        "evidence_source": "origin/main b19c95b1d0ee706029cbeaebc0b2065770d93bf8",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    },
+    {
+      "date": "2026-12-28T05:56:57.205Z",
+      "reason": "R recorded promote for F-227.",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": null,
+        "harness": "Claude Code",
+        "model": null,
+        "effort": null,
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "R recorded promote for F-227.",
+        "evidence_source": "origin/main 9b40ab254952f1cc2252bcd0f6971e99f0febbbb",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    },
+    {
+      "date": "2026-12-28T05:57:30.677Z",
+      "reason": "Integrated 9b40ab254952f1cc2252bcd0f6971e99f0febbbb is on main, matches the reviewed head, node --test passes.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "queue-only coordinator transitions",
+        "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
+        "uncertainty": "token usage not exposed"
+      },
+      "reviewed_head": "6b44ad228db6becef7dcfc65e9954af49a90c804",
+      "integrated_sha": "9b40ab254952f1cc2252bcd0f6971e99f0febbbb",
+      "terminal_evidence": {
+        "schema": 1,
+        "actor_role": "C",
+        "event": "task_complete",
+        "verification_outcome": "passed",
+        "pins": {
+          "code_integrated_sha": "9b40ab254952f1cc2252bcd0f6971e99f0febbbb"
+        }
+      }
+    }
+  ],
+  "promotion": {
+    "promoted_at": "2026-12-28T05:56:57.205Z",
+    "reviewed_head": "6b44ad228db6becef7dcfc65e9954af49a90c804",
+    "reviewed_base": "314a8705c2cd043e06998c362c4adeb2424710ca",
+    "integration_base": "75b180f90b041ad8a60c81dae2ac070e848b47cb",
+    "integrated_sha": "9b40ab254952f1cc2252bcd0f6971e99f0febbbb",
+    "review_attempt": 1,
+    "paths": [
+      "web/app.js",
+      "web/checks/render-check.mjs",
+      "web/index.html"
+    ],
+    "worker_id": "R-laptop-01",
+    "role": "R",
+    "claim": {
+      "role": "R",
+      "worker_id": "R-laptop-01",
+      "claimed_at": "2026-12-28T05:56:26.558Z",
+      "heartbeat_at": "2026-12-28T05:56:26.558Z",
+      "base_sha": "b19c95b1d0ee706029cbeaebc0b2065770d93bf8"
+    },
+    "commands": [
+      {
+        "command": "node --test --test-reporter=tap (container, no network)",
+        "expected": "pass",
+        "observed": "pass"
+      }
+    ],
+    "missing_evidence": [],
+    "limitations": [
+      "Merged by coordination/promote.mjs: reviewed files are byte-identical; no model looked at the integration."
+    ],
+    "usage": {
+      "input_tokens": null,
+      "output_tokens": null,
+      "cache_read_tokens": null,
+      "cache_write_tokens": null,
+      "reported_cost": null,
+      "actual_charges": null,
+      "subscription_coverage": null,
+      "explanation": "Not exposed to the worker."
+    },
+    "elapsed_ms": 30647,
+    "provenance": {
+      "role": "R",
+      "worker_id": "R-laptop-01",
+      "session_id": null,
+      "harness": "coordination/promote.mjs",
+      "model": null,
+      "effort": null,
+      "routing": "deterministic script, no inference",
+      "contribution": "promote F-227",
+      "evidence_source": "record.json",
+      "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+    }
+  }
+}
