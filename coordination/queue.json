@@ -4247,14 +4247,8 @@
         "Join a usage ledger with a hydrated queue file. Report implementer and reviewer tokens per completed task, counting every session including failed, rework and promotion sessions. Report first-review approval rate, attempts and tokens spent on unfinished tasks, with --split ISO-TIME. Missing usage makes a total unknown and is counted. Print ids and numbers only. --self-test.",
         "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-28T04:52:04.621Z",
-        "heartbeat_at": "2026-12-28T04:52:04.621Z",
-        "base_sha": "fc7738399827e68a9de0e764834bb019bc1ad970"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -4331,7 +4325,86 @@
           }
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-28T04:53:12.597Z",
+          "verdict": "approve",
+          "summary": "Meets acceptance. Only the two allowed paths change (new read-only tool plus a docs section); no tests, verifier, kernel, policy or benchmark touched; no new dependencies or model calls. Missing or unrecorded usage gives null totals and is counted. Self-test and node --test pass, and a real-ledger run including --split reproduces the submitted figures.",
+          "findings": [],
+          "candidate": {
+            "branch": "factory/F-230-outcome-cost",
+            "base_sha": "49049d97a9d63223f2e09867a45ac1ac4189db17",
+            "head_sha": "ffde79ebf6d9fc4ab4eb8c4bceeccb37c487f3cc",
+            "changed_paths": [
+              "docs/tools/outcome-cost.mjs",
+              "docs/usage.md"
+            ]
+          },
+          "worker_id": "R-laptop-01",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "claimed_at": "2026-12-28T04:52:04.621Z",
+            "heartbeat_at": "2026-12-28T04:52:04.621Z",
+            "base_sha": "fc7738399827e68a9de0e764834bb019bc1ad970"
+          },
+          "commands": [
+            {
+              "command": "node docs/tools/outcome-cost.mjs --self-test",
+              "expected": "pass",
+              "observed": "outcome-cost self-test passed"
+            },
+            {
+              "command": "node --test --test-reporter=dot",
+              "expected": "no failures",
+              "observed": "passing dots only, no failures shown"
+            },
+            {
+              "command": "git show 49049d97:docs/tools/outcome-cost.mjs",
+              "expected": "absent on base, so the task check cannot pass there",
+              "observed": "absent on base"
+            },
+            {
+              "command": "queue-archive.mjs hydrate TMP; outcome-cost.mjs --ledger LOCAL_LEDGER --queue TMP --split 2026-12-27T00:00:00Z",
+              "expected": "exit 0, ids and numbers, unknown totals null",
+              "observed": "exit 0; 67 sessions, 15 unattributed; 218 completed, 201 unknown usage; mean output tokens over 17 covered tasks I about 17075, R about 16727; 7 unfinished; first review 200 of 219; 249 attempts; split 161 before (all unknown), 57 after, 3 tasks without time"
+            }
+          ],
+          "missing_evidence": [
+            "Token values come from the worker-writable local ledger; not checked against billing",
+            "The overlap rule was not audited task by task against real sessions"
+          ],
+          "limitations": [
+            "Sessions with neither a ledger line nor a queue record cannot be detected (documented)",
+            "15 unattributed ledger sessions are in no total, so per-task totals may be too low",
+            "Means cover 17 of 218 completed tasks and may not be representative"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 67976,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "bf1b6257-7465-4960-91a5-bffbb186ebdd",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "review F-230",
+            "evidence_source": "record.json",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        }
+      ],
       "history": [
         {
           "date": "2026-12-28T04:37:29.538Z",
@@ -4410,6 +4483,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "R claims F-230 (reviewing).",
             "evidence_source": "origin/main fc7738399827e68a9de0e764834bb019bc1ad970",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-28T04:53:12.597Z",
+          "reason": "R recorded review for F-230.",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "bf1b6257-7465-4960-91a5-bffbb186ebdd",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "R recorded review for F-230.",
+            "evidence_source": "origin/main 0e37fd34c8dee98fb918d3658d647c4f5fbca1af",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -9540,5 +9629,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T04:52:04.621Z"
+  "updated_at": "2026-12-28T04:53:12.597Z"
 }
