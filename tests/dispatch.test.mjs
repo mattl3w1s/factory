@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { brief, claim, handoff } from '../coordination/work.mjs';
+import { brief, claim, handoff, outline } from '../coordination/work.mjs';
 import { promote } from '../coordination/promote.mjs';
 
 function fixture(t) {
@@ -125,4 +125,13 @@ test('other code merged since review is left for a model', async t => {
   const result = await promote(f.cwd, task, f.R, { verify: async () => { throw Error('must not run'); } });
   assert.match(result.reason, /code on main changed/);
   assert.equal(main(f), before);
+});
+
+test('the outline lists top-level names with line numbers and is bounded', () => {
+  const read = () => ['const a = 1;', '  const inner = 2;', 'export async function run() {}', 'class Store {}'].join('\n');
+  const text = outline(['web/', 'docs/x.md'], p => p === 'web/' ? ['web/app.js', 'web/style.css'] : [p], read);
+  assert.match(text, /web\/app\.js \(4 lines\) a:1 run:3 Store:4$/);
+  assert.doesNotMatch(text, /inner|style|x\.md/);
+  assert.equal(outline(['docs/x.md'], p => [p], read), '');
+  assert.ok(outline(['web/'], () => Array.from({ length: 12 }, (_, i) => i + '.js'), read, 100).length < 140);
 });

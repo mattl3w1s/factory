@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { brief, claim } from './work.mjs';
+import { brief, claim, outline } from './work.mjs';
 import { promote } from './promote.mjs';
 
 const GIT_MAX_BUFFER = 16 * 1024 * 1024;
@@ -37,7 +37,10 @@ function validUtc(value) {
 function ownedClaimValid(claim) {
   return Boolean(claim) && validUtc(claim.claimed_at) && validUtc(claim.heartbeat_at) && typeof claim.base_sha === 'string' && SAFE_SHA.test(claim.base_sha);
 }
-function eligible(queue, role, worker, host='unspecified') {
+// Code waiting to be merged. Starting another code task now would move main under
+// its review and force a model to do the merge.
+const IN_FLIGHT=['submitted','review_ready','reviewing','reviewed','promotion_ready','promoting'];
+function eligible(queue, role, worker, host='unspecified', parallel=false) {
   const tasks = queue.tasks;
   const done = new Set(tasks.filter(t=>t.status==='complete').map(t=>t.id));
   const owned = tasks.filter(t=>t.claim?.worker_id===worker && t.claim?.role===role &&
@@ -49,7 +52,8 @@ function eligible(queue, role, worker, host='unspecified') {
     return owned[0];
   }
   const rank = role==='I' ? ['ready'] : ['review_ready','promotion_ready'];
-  return tasks.filter(t=>rank.includes(t.status) && (!t.requires_host||t.requires_host===host) && (t.depends_on??[]).every(d=>done.has(d)))
+  const wait=role==='I' && !parallel && tasks.some(t=>t.kind==='code' && IN_FLIGHT.includes(t.status));
+  return tasks.filter(t=>rank.includes(t.status) && !(wait && t.kind==='code') && (!t.requires_host||t.requires_host===host) && (t.depends_on??[]).every(d=>done.has(d)))
     .sort((a,b)=>rank.indexOf(a.status)-rank.indexOf(b.status)||a.priority-b.priority||a.id.localeCompare(b.id))[0];
 }
 function git(...args) {
@@ -110,6 +114,12 @@ function selfTest() {
   assert.throws(() => eligible(hostOwned,'I','i'), /another execution host/);
   assert.equal(eligible(hostOwned,'I','i','owner_laptop').id,'b');
 
+  const busy={tasks:[{id:'a',kind:'code',priority:1,status:'ready'},{id:'b',kind:'report',priority:2,status:'ready'},{id:'c',kind:'code',priority:3,status:'review_ready'}]};
+  assert.equal(eligible(busy,'I','i').id,'b');
+  assert.equal(eligible(busy,'I','i','unspecified',true).id,'a');
+  busy.tasks[2].status='promoted';
+  assert.equal(eligible(busy,'I','i').id,'a');
+
   assert.ok(GIT_MAX_BUFFER > 1024 * 1024);
   const dir=mkdtempSync(join(tmpdir(),'factory-poll-large-'));
   try {
@@ -138,7 +148,7 @@ function selfTest() {
   assert.deepEqual(localArgs.slice(1), ['-p','--dangerously-skip-permissions',...LEAN,'--max-turns','25','--','fixture prompt']);
   assert.deepEqual(claudeDispatchArgs('unspecified','fixture prompt').slice(1),
     ['-p','--permission-mode','acceptEdits',...LEAN,'--max-turns','25','--','fixture prompt']);
-  console.log('poll selector self-test: 24 checks passed');
+  console.log('poll selector self-test: 27 checks passed');
 }
 async function main() {
   if(process.argv.includes('--self-test')) return selfTest();
@@ -153,7 +163,7 @@ async function main() {
     let queue;
     try{queue=readQueue();}
     catch(e){if(!watch)throw e;console.error(e.message);await sleep(60000);continue;}
-    const task=eligible(queue,role,worker,host);
+    const task=eligible(queue,role,worker,host,process.env.FACTORY_PARALLEL==='1');
     if(!task) {
       if(!watch) return console.log('No eligible work; no inference invoked.');
       await sleep(60000);continue;
@@ -182,7 +192,10 @@ async function main() {
     const before=JSON.stringify(held);
     const card=git('show','origin/main:coordination/ROLE-'+role+'.md');
     const prompt='You are Factory development worker '+worker+', role '+role+'. You already hold the claim on '+task.id+
-      ' (status '+held.status+'); do not claim it again. Process exactly task '+task.id+'.\n\n'+card+'\n\nTask brief:\n'+JSON.stringify(brief(held),null,1);
+      ' (status '+held.status+'); do not claim it again. Process exactly task '+task.id+'.\n\n'+card+'\n\nTask brief:\n'+JSON.stringify(brief(held),null,1)+
+      outline(held.attempts?.at(-1)?.candidate?.changed_paths??held.allowed_paths??[],
+        path=>git('ls-tree','-r','--name-only','origin/main','--',path).split('\n').filter(Boolean),
+        file=>git('show','origin/main:'+file));
     console.log('Dispatching '+role+' '+task.id+' ('+task.status+')');
     const r=backend==='claude'
       ? spawnSync(process.execPath,claudeDispatchArgs(host,prompt),{stdio:'inherit',env})
