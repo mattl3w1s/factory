@@ -4075,15 +4075,81 @@
         "usage-report accepts --weights input=N,output=N,cache_write=N,cache_read=N supplied by the caller and reports, per role and overall, each field as a weighted share and the mean turns per session. There are no built-in prices or default weights; without --weights the output is unchanged. Sessions missing any count or weight are excluded from shares and counted, never treated as zero. --self-test covers invalid weights and missing counts.",
         "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-01",
-        "claimed_at": "2026-12-28T21:37:53.497Z",
-        "heartbeat_at": "2026-12-28T21:37:53.497Z",
-        "base_sha": "2336fd92b4d48fe37f7cc7836aecd32163c07655"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-28T21:38:58.307Z",
+          "candidate": {
+            "branch": "candidate/F-234",
+            "base_sha": "2336fd92b4d48fe37f7cc7836aecd32163c07655",
+            "head_sha": "0022113308bb5c86b32f92fa9f6d7e211fb02542",
+            "changed_paths": [
+              "docs/tools/usage-report.mjs",
+              "docs/usage.md"
+            ]
+          },
+          "summary": "usage-report now accepts caller-supplied --weights and adds overall and per-role weighted token shares and mean turns per session, excluding and counting incomplete sessions. There are no default weights; unweighted output matched the base on a one-record sample with --split.",
+          "worker_id": "I-laptop-01",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "claimed_at": "2026-12-28T21:37:53.497Z",
+            "heartbeat_at": "2026-12-28T21:37:53.497Z",
+            "base_sha": "2336fd92b4d48fe37f7cc7836aecd32163c07655"
+          },
+          "commands": [
+            {
+              "command": "node docs/tools/usage-report.mjs --self-test",
+              "expected": "passes, including invalid weights and missing counts",
+              "observed": "usage-report self-test passed"
+            },
+            {
+              "command": "node --test --test-reporter=dot",
+              "expected": "exit 0",
+              "observed": "47 dots, exit 0"
+            },
+            {
+              "command": "compare shasum of base and candidate output for a synthetic ledger with --split, no --weights",
+              "expected": "identical",
+              "observed": "identical (run before a self-test-only assertion edit)"
+            }
+          ],
+          "missing_evidence": [
+            "Not run against a real usage ledger; no model calls or paid trials."
+          ],
+          "limitations": [
+            "All four weights are required; a partial set is rejected.",
+            "Weighted results cover the whole ledger, not each --split side.",
+            "Shares are estimates under caller weights, not billed cost."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 64810,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "823cd776-9619-4a5d-8705-1babbee2ca99",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "submit F-234",
+            "evidence_source": "record.json",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -4115,6 +4181,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "I claims F-234 (claimed).",
             "evidence_source": "origin/main 2336fd92b4d48fe37f7cc7836aecd32163c07655",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-28T21:38:58.307Z",
+          "reason": "I recorded submit for F-234.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "823cd776-9619-4a5d-8705-1babbee2ca99",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "I recorded submit for F-234.",
+            "evidence_source": "origin/main c23451ad8322f76148169ee0e30661733666eb3a",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -9544,5 +9626,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T21:37:53.497Z"
+  "updated_at": "2026-12-28T21:38:58.307Z"
 }
