@@ -4118,14 +4118,8 @@
         "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not.",
         "Count usage once per message id, since one response can span several records. Report sidechains separately. Report result characters multiplied by later turns as an estimate of re-read cost. Unknown record types are counted, not dropped."
       ],
-      "status": "promoting",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-28T04:42:27.061Z",
-        "heartbeat_at": "2026-12-28T04:42:27.061Z",
-        "base_sha": "affbd37d5de5df6172999db2adf22d26332b1744"
-      },
+      "status": "promoted",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -4436,8 +4430,97 @@
             "evidence_source": "origin/main affbd37d5de5df6172999db2adf22d26332b1744",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
+        },
+        {
+          "date": "2026-12-28T04:43:19.379Z",
+          "reason": "R recorded promote for F-226.",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "75895fc6-06b4-4be5-98b2-19c54a1ab745",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "R recorded promote for F-226.",
+            "evidence_source": "origin/main 0fad36afec345bb06c39fd2d2f69c2bf30792444",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
         }
-      ]
+      ],
+      "promotion": {
+        "promoted_at": "2026-12-28T04:43:19.379Z",
+        "reviewed_head": "c375346ab8e2dff5b13f101bf4009d0f03ca8be3",
+        "reviewed_base": "e01f10b8577ca0083551c42d49fd1e3393acfae8",
+        "integration_base": "6f4aca96ab61dce3a745174b430ab04b5390cafa",
+        "integrated_sha": "0fad36afec345bb06c39fd2d2f69c2bf30792444",
+        "review_attempt": 1,
+        "paths": [
+          "docs/tools/session-profile.mjs",
+          "docs/usage.md"
+        ],
+        "worker_id": "R-laptop-01",
+        "role": "R",
+        "claim": {
+          "role": "R",
+          "worker_id": "R-laptop-01",
+          "claimed_at": "2026-12-28T04:42:27.061Z",
+          "heartbeat_at": "2026-12-28T04:42:27.061Z",
+          "base_sha": "affbd37d5de5df6172999db2adf22d26332b1744"
+        },
+        "commands": [
+          {
+            "command": "git cherry-pick c375346ab8e2dff5b13f101bf4009d0f03ca8be3 on fresh origin/main; compare git patch-id with reviewed diff",
+            "expected": "no conflicts, identical diff, only the two allowed paths",
+            "observed": "applied cleanly; patch ids identical (37f5c804741f); 2 files, 220 insertions"
+          },
+          {
+            "command": "node --test --test-reporter=dot",
+            "expected": "pass",
+            "observed": "exit 0, all dots, no failures"
+          },
+          {
+            "command": "node docs/tools/session-profile.mjs --self-test",
+            "expected": "pass",
+            "observed": "self-test passed, exit 0"
+          },
+          {
+            "command": "git push origin HEAD:main",
+            "expected": "non-force fast-forward",
+            "observed": "6f4aca9..0fad36a pushed"
+          }
+        ],
+        "missing_evidence": [
+          "The tool was not rerun on real session files during promotion.",
+          "No model calls or paid trials; no effect on quota or quality was measured."
+        ],
+        "limitations": [
+          "Review's low finding (a __proto__ record type or tool name is silently omitted) remains as an optional follow-up."
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "actual_charges": null,
+          "subscription_coverage": null,
+          "explanation": "Not exposed to the worker."
+        },
+        "elapsed_ms": 52318,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-01",
+          "session_id": "75895fc6-06b4-4be5-98b2-19c54a1ab745",
+          "harness": "Claude Code",
+          "model": null,
+          "effort": "medium",
+          "routing": "native Claude Code on owner laptop",
+          "contribution": "promote F-226",
+          "evidence_source": "record.json",
+          "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+        }
+      }
     },
     {
       "id": "F-227",
@@ -9683,5 +9766,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T04:42:27.061Z"
+  "updated_at": "2026-12-28T04:43:19.379Z"
 }
