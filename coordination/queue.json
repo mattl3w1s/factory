@@ -3806,15 +3806,78 @@
         "For a failed run show which check failed, its category (infrastructure or test), the image ID when reported, and from check.inventory events how many baseline tests went missing with examples, plus the last check output lines.",
         "web/ only, existing API, textContent only, no dependencies, unknown is never zero, no sideways scroll at 390px. Check in a real browser with a fixture and run node --test."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-01",
-        "claimed_at": "2026-12-28T03:29:04.659Z",
-        "heartbeat_at": "2026-12-28T03:29:04.659Z",
-        "base_sha": "b495e2a124885f36c642569e12b40ad9fc429757"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-28T03:31:08.609Z",
+          "candidate": {
+            "branch": "i-laptop-01/F-215",
+            "base_sha": "b495e2a124885f36c642569e12b40ad9fc429757",
+            "head_sha": "fbea2500e6ac312a74c7ae08838ba7f62c6a3612",
+            "changed_paths": [
+              "web/app.js",
+              "web/style.css"
+            ]
+          },
+          "summary": "A failed run now shows a 'Why this run failed' section: run error, each failed check with category (infrastructure or test), check error, image ID, baseline tests missing with up to 10 examples (check.inventory), and the last 20 check output lines. Baseline-run failures are labelled as such. web/ only, existing API, textContent only.",
+          "worker_id": "I-laptop-01",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "claimed_at": "2026-12-28T03:29:04.659Z",
+            "heartbeat_at": "2026-12-28T03:29:04.659Z",
+            "base_sha": "b495e2a124885f36c642569e12b40ad9fc429757"
+          },
+          "commands": [
+            {
+              "command": "node --test",
+              "expected": "all tests pass",
+              "observed": "37 tests, 37 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "Headless Chrome at 390px against the real dashboard server with a fixture store (failed checks with inventory and hostile strings, baseline failure, solver error); one-off script kept outside the repo",
+              "expected": "section shows the required facts, no sideways scroll, no injected markup, no exceptions, not rebuilt on poll",
+              "observed": "scrollWidth 390 in all three cases, no img elements or script execution, no runtime exceptions, section node unchanged across polls; screenshot of the checks case inspected"
+            }
+          ],
+          "missing_evidence": [
+            "No real Docker-backed failed run was observed; the events and results were fixtures shaped from src/kernel.mjs",
+            "Desktop width and browsers other than Chrome were not checked",
+            "No automated test was added: tests are outside allowed_paths"
+          ],
+          "limitations": [
+            "Any failed check without category 'infrastructure' is labelled Test, including a check that threw on invalid configuration; its error text is shown beside it",
+            "Baseline tests missing shows 'Not reported' when no check.inventory event exists, not 0",
+            "Output lines longer than 2000 characters are shortened"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 123950,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "f6ca0080-382f-4d38-9d97-8aaa6946b1d5",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "submit F-215",
+            "evidence_source": "record.json",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -3846,6 +3909,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "I claims F-215 (claimed).",
             "evidence_source": "origin/main b495e2a124885f36c642569e12b40ad9fc429757",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-28T03:31:08.609Z",
+          "reason": "I recorded submit for F-215.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "f6ca0080-382f-4d38-9d97-8aaa6946b1d5",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "I recorded submit for F-215.",
+            "evidence_source": "origin/main 3eaf0259753dd8da713b1247bb419fad2ce9721c",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -8369,5 +8448,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T03:29:04.659Z"
+  "updated_at": "2026-12-28T03:31:08.609Z"
 }
