@@ -3976,14 +3976,8 @@
         "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not.",
         "Compact at the CLI and Pi output boundary; keep invokeContext return fields, which tests pin. Record emitted bytes separately from resultBytes. A check shows every documented field is still recoverable. Report read, search, symbols, outline and neighbors; read and search fall at least 25%."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-28T05:33:21.445Z",
-        "heartbeat_at": "2026-12-28T05:33:21.445Z",
-        "base_sha": "b9ad3339bbade0149da9e53b1b29256f03671619"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -4073,7 +4067,102 @@
           }
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-28T05:34:25.436Z",
+          "verdict": "approve",
+          "summary": "Compaction is confined to the CLI and Pi output boundary; invokeContext return fields are unchanged. The five changed files are within allowed_paths and none is denied by .factory/project.json. Reproduced: read 1200->749 (37.6%), search 1917->1141 (40.5%), symbols 45.6%, neighbors 28.2%, outline 0%. Round-trip recovery holds on the fixture and on random heterogeneous lists. node --test passes.",
+          "findings": [
+            {
+              "severity": "info",
+              "path": "docs/tools/context-bytes.mjs",
+              "description": "The round-trip and accounting checks run only through --self-test, not node --test (tests/ is protected). Dashboard and benchmark totals still use unencoded resultBytes, so they do not show the savings.",
+              "requested_change": "None required for this task."
+            }
+          ],
+          "candidate": {
+            "branch": "factory/F-225-compact-context",
+            "base_sha": "f1966e41184dfd1c806ec3146a0f5dc458e89f57",
+            "head_sha": "f6ac9419fc38b5439a893745d06b7a07d713f0de",
+            "changed_paths": [
+              "docs/context.md",
+              "docs/tools/context-bytes.mjs",
+              "extensions/context.ts",
+              "src/context-cli.mjs",
+              "src/context.mjs"
+            ]
+          },
+          "worker_id": "R-laptop-01",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "claimed_at": "2026-12-28T05:33:21.445Z",
+            "heartbeat_at": "2026-12-28T05:33:21.445Z",
+            "base_sha": "b9ad3339bbade0149da9e53b1b29256f03671619"
+          },
+          "commands": [
+            {
+              "command": "node --test --test-reporter=dot",
+              "expected": "exit 0",
+              "observed": "47 dots, exit 0"
+            },
+            {
+              "command": "node docs/tools/context-bytes.mjs",
+              "expected": "before/after per operation; read and search fall at least 25%",
+              "observed": "read 1200->749, search 1917->1141, symbols 1006->547, outline 458->458, neighbors 641->460, truncated search 18.5%, column read 5.1%; exit 0"
+            },
+            {
+              "command": "node docs/tools/context-bytes.mjs --self-test",
+              "expected": "pass",
+              "observed": "passed, exit 0"
+            },
+            {
+              "command": "node docs/tools/outline-check.mjs; node docs/tools/search-spread.mjs --self-test; node docs/tools/symbol-recall.mjs --self-test",
+              "expected": "exit 0",
+              "observed": "all exit 0"
+            },
+            {
+              "command": "ad hoc 100000-case compactResult/expandResult round-trip on random heterogeneous record lists",
+              "expected": "every case restores",
+              "observed": "all restored; 27441 cases used the packed form"
+            }
+          ],
+          "missing_evidence": [
+            "extensions/context.ts was read but not loaded or run in Pi",
+            "check output not measured",
+            "Effect on tokens, model comprehension, task success and cost not measured; no model calls"
+          ],
+          "limitations": [
+            "The 25% target is shown only for default read and search calls on the fixed fixture",
+            "The new tool cannot run on the base (it imports new exports); the before column relies on invokeContext output being unchanged, as the diff shows",
+            "Docker verifier from .factory/project.json not run"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 63991,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "3bef425b-479c-4669-85cb-ef5c08ca8913",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "review F-225",
+            "evidence_source": "record.json",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        }
+      ],
       "history": [
         {
           "date": "2026-12-28T04:28:37.827Z",
@@ -4168,6 +4257,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "R claims F-225 (reviewing).",
             "evidence_source": "origin/main b9ad3339bbade0149da9e53b1b29256f03671619",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-28T05:34:25.436Z",
+          "reason": "R recorded review for F-225.",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "3bef425b-479c-4669-85cb-ef5c08ca8913",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "R recorded review for F-225.",
+            "evidence_source": "origin/main 12038ae6a124d8f22ef0aa8652a4fdc6209391b2",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -9625,5 +9730,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T05:33:21.445Z"
+  "updated_at": "2026-12-28T05:34:25.436Z"
 }
