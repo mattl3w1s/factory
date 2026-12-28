@@ -205,6 +205,28 @@ node docs/tools/usage-report.mjs --ledger /absolute/local/ledger.jsonl --split 2
 - Lines that are not JSON records with `schema: 1` are counted in `malformed_lines` and skipped.
 - `--split` takes an ISO time with `Z` or an offset. `before` holds sessions that started earlier, `after` the rest (`ended_at` is used if `started_at` is missing), each with session counts, per-role totals and per-session means. Sessions with neither time are counted in `sessions_without_time`. The two sides may contain different tasks, so a difference does not show what caused it.
 
+## Outcome cost (F-230)
+
+`docs/tools/outcome-cost.mjs` joins a usage ledger with a hydrated queue file and prints ids and numbers as JSON. It changes neither file and makes no model calls.
+
+```sh
+node docs/tools/outcome-cost.mjs --self-test
+node docs/tools/queue-archive.mjs hydrate /absolute/local/queue-full.json
+node docs/tools/outcome-cost.mjs --ledger /absolute/local/ledger.jsonl --queue /absolute/local/queue-full.json
+node docs/tools/outcome-cost.mjs --ledger /absolute/local/ledger.jsonl --queue /absolute/local/queue-full.json --split 2026-12-27T18:00:00Z
+```
+
+- A task is completed (accepted) if its status is `complete` or `promoted`. Other tasks with a session or recorded work are unfinished.
+- `I` and `R` hold the four token fields for implementer and reviewer. Every ledger session of the task counts, including failed, rework and promotion sessions.
+- `total` is `null` (unknown) if anything is missing; `known_sum` covers only what was reported. `missing` counts sessions without the value plus `unrecorded_sessions`.
+- An unrecorded session is an attempt, review, block, model-run promotion or active claim in the queue with no ledger session of that role at an overlapping time. A completed task with no session for a role also counts one. Script promotions need none. A session without a role makes both totals of its task unknown.
+- `per_task` is the mean over only the `tasks` with a known total. Compare it with `tasks` in the group: the covered tasks may not be representative. Tasks older than the ledger are unknown, and those with no session at all are listed in `completed_without_sessions`.
+- `first_review` covers all reviewed tasks, finished or not. `rate` is `null` if any first verdict is unrecognized. `attempts` counts submitted candidates.
+- Sessions with no task id, or an id not in the queue, are counted under `ledger` and are in no total.
+- `--split` places each whole task by its earliest session or claim time, so later rework stays on the side where the task started.
+
+The ledger is worker-writable and the overlap rule cannot detect a failed session that left neither a ledger line nor a queue record, so a total may still be too low. It is not billing or quota evidence.
+
 ## Session profile (F-226)
 
 `docs/tools/session-profile.mjs` reads Claude Code session JSONL files without changing them and prints JSON showing what fills each session. It makes no model calls.
