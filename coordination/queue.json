@@ -3693,14 +3693,8 @@
         "Add docs/tools/benchmark-stats.mjs: input one or more benchmark() report JSON files; pair trials by task and repeat between a named control and treatment; report verified rates, per-pair token differences and a deterministic seeded bootstrap interval. Output \"no conclusion\" below a stated minimum number of complete pairs or when usage is missing. Reject mismatched base commits.",
         "--self-test with fixtures including a failed trial, missing usage and too few pairs. No protected path changes, no live solver trials, no new dependencies, missing telemetry is null and never zero. Run node --test."
       ],
-      "status": "promoting",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-28T00:56:55.668Z",
-        "heartbeat_at": "2026-12-28T00:56:55.668Z",
-        "base_sha": "861d2d4815e5c344bb2b2f5c0e82bfb0585eb7d2"
-      },
+      "status": "promoted",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -3988,8 +3982,119 @@
             "evidence_source": "origin/main 861d2d4815e5c344bb2b2f5c0e82bfb0585eb7d2",
             "uncertainty": "Token counters and billing coverage not exposed."
           }
+        },
+        {
+          "date": "2026-12-28T00:57:58.070Z",
+          "reason": "R promoted F-205 to main as 1674773bde20c5cac8fc3f698ac54b03bd319240.",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "8132be58-d506-4206-8a1c-7b527c12e0c5",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "Sonnet 5.6",
+            "provider": "Anthropic",
+            "model_version": "claude-sonnet-5-6",
+            "routing": "native Claude Code on owner laptop",
+            "effort": "medium",
+            "contribution": "F-205 promotion of the reviewed candidate, unchanged",
+            "evidence_source": "candidate 23586776c782dab09dd2ad3d747bcce2bc8fed65; integration 1674773bde20c5cac8fc3f698ac54b03bd319240",
+            "uncertainty": "Token counters and billing coverage not exposed. harness_version is from claude --version and effort from the session environment. elapsed_ms covers claim to this record."
+          }
         }
-      ]
+      ],
+      "promotion": {
+        "promoted_at": "2026-12-28T00:57:58.070Z",
+        "worker_id": "R-laptop-01",
+        "role": "R",
+        "claim": {
+          "role": "R",
+          "worker_id": "R-laptop-01",
+          "claimed_at": "2026-12-28T00:56:55.668Z",
+          "heartbeat_at": "2026-12-28T00:57:58.070Z",
+          "base_sha": "861d2d4815e5c344bb2b2f5c0e82bfb0585eb7d2"
+        },
+        "reviewed_head": "23586776c782dab09dd2ad3d747bcce2bc8fed65",
+        "reviewed_base": "97dc85517548cd0d40db3ad3b4a6b343a8cbf663",
+        "integration_base": "741f620e1954b6ace654eca885d147834083af7a",
+        "integrated_sha": "1674773bde20c5cac8fc3f698ac54b03bd319240",
+        "review_attempt": 1,
+        "paths": [
+          "docs/autoresearch.md",
+          "docs/tools/benchmark-stats.mjs"
+        ],
+        "commands": [
+          {
+            "command": "git diff base head | git apply --index on a detached integration worktree at 741f620e1954b6ace654eca885d147834083af7a; compare blobs with head; git diff --check base head",
+            "expected": "applies, matches reviewed head, clean",
+            "observed": "two allowed paths only, both blobs identical to head, clean"
+          },
+          {
+            "command": "mise exec -- node --test (node 24.11.0) on integration; candidate changes no tests",
+            "expected": "all pass",
+            "observed": "34 pass, 0 fail, 0 skipped"
+          },
+          {
+            "command": "mise exec -- node docs/tools/benchmark-stats.mjs --self-test on integration",
+            "expected": "pass",
+            "observed": "self-test passed"
+          },
+          {
+            "command": "docker run --network none --read-only --user 65534:65534 factory-verify:node24.11.0-age1.2.1 on a git archive of the integration tree: node --test --test-reporter=tap, and the self-test",
+            "expected": "all pass",
+            "observed": "34 pass, 0 fail, 0 skipped; self-test passed"
+          },
+          {
+            "command": "src/cli.mjs benchmark with the default mock suite on integration (main changed src/benchmark.mjs since the candidate base), then benchmark-stats.mjs on the report",
+            "expected": "report accepted; no conclusion because mock records no usage",
+            "observed": "accepted; 2 pairs; no conclusion (usage_missing, too_few_complete_pairs)"
+          },
+          {
+            "command": "benchmark-stats.mjs on a synthetic aborted:true report: 6 pairs, injected usage, last treatment trial cancelled",
+            "expected": "record behavior; no acceptance item covers aborted reports",
+            "observed": "\"treatment used fewer tokens\" with caveat treatment_verified_rate_lower; the aborted marker is ignored"
+          },
+          {
+            "command": "git push origin HEAD:main (non-force)",
+            "expected": "fast-forward",
+            "observed": "741f620..1674773"
+          }
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "actual_charges": null,
+          "subscription_coverage": null,
+          "explanation": "Session counters and quota not exposed to the worker."
+        },
+        "elapsed_ms": 62402,
+        "retries": 0,
+        "interventions": 1,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-01",
+          "session_id": "8132be58-d506-4206-8a1c-7b527c12e0c5",
+          "harness": "Claude Code",
+          "harness_version": "2.1.358",
+          "model": "Sonnet 5.6",
+          "provider": "Anthropic",
+          "model_version": "claude-sonnet-5-6",
+          "routing": "native Claude Code on owner laptop",
+          "effort": "medium",
+          "contribution": "F-205 promotion of the reviewed candidate, unchanged",
+          "evidence_source": "candidate 23586776c782dab09dd2ad3d747bcce2bc8fed65; integration 1674773bde20c5cac8fc3f698ac54b03bd319240",
+          "uncertainty": "Token counters and billing coverage not exposed. harness_version is from claude --version and effort from the session environment. elapsed_ms covers claim to this record."
+        },
+        "limitations": [
+          "Not complete; C must verify integration.",
+          "Follow-up: current main marks shutdown-truncated reports aborted:true (added after the candidate base); the tool ignores it and can still give a conclusion. Suggest no conclusion or rejection for such reports.",
+          "The two minor review findings remain open (silent no-op via symlinked absolute path; partial Pi usage treated as complete).",
+          "No report with real provider usage; fixtures and usage are synthetic."
+        ]
+      }
     },
     {
       "id": "F-206",
@@ -8808,5 +8913,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T00:56:55.668Z"
+  "updated_at": "2026-12-28T00:57:58.070Z"
 }
