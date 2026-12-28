@@ -4855,14 +4855,8 @@
       "acceptance": [
         "Read src/kernel.mjs and .factory/project.json. Propose the smallest increments for baseline fail-to-pass checks, pinning the check image by digest, flaky-check handling and verifier integrity tests, ordered by value, each with exact files, tests and compatibility notes. Protected files need owner-directed implementation; do not change them."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-28T00:23:31.135Z",
-        "heartbeat_at": "2026-12-28T00:23:31.135Z",
-        "base_sha": "e779e3885afac68f9ea378ecd599381ecee33457"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -4965,7 +4959,128 @@
           }
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-28T00:25:14.570Z",
+          "worker_id": "R-laptop-01",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "claimed_at": "2026-12-28T00:23:31.135Z",
+            "heartbeat_at": "2026-12-28T00:25:14.570Z",
+            "base_sha": "e779e3885afac68f9ea378ecd599381ecee33457"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "claude/f-208-acceptance-hardening-laptop01",
+            "base_sha": "8d4c6b58fef046c4e18dfecf496c24bbc5825403",
+            "head_sha": "d025985b540387adac43919b6124ecb8f0cedc44",
+            "changed_paths": [
+              "docs/agent-evidence/F-208.md"
+            ]
+          },
+          "summary": "Approve exact head d025985 as a design report. The main false pass, the TAP name comparison, failure shapes, noexec /tmp and the cited code behaviour reproduce independently. All four acceptance topics have files, tests and compatibility notes. No protected file changed. Two minor gaps, not blocking.",
+          "findings": [
+            {
+              "severity": "minor",
+              "path": "docs/agent-evidence/F-208.md",
+              "description": "I2 requires the base failure to be a test reason, not a Docker error, but that classification is only introduced in I5, ordered last. A missing image currently returns passed:false with no error (reproduced), so I2 alone could accept it as the expected base failure if it then behaved differently on the candidate run.",
+              "requested_change": "Not blocking. When C queues I2, include Docker exit and spawn error classification in it."
+            },
+            {
+              "severity": "minor",
+              "path": "docs/agent-evidence/F-208.md",
+              "description": "The compatibility note lists src/context-check.mjs and the preflight as verifyChecks callers but omits docs/tools/paired-context-pilot.mjs, which calls verifyChecks and reads only [0].passed. It would not apply an inventory or base check.",
+              "requested_change": "Not blocking. Include this caller in the I1 and I2 follow-ups."
+            },
+            {
+              "severity": "info",
+              "path": "docs/agent-evidence/F-208.md",
+              "description": "Current check runs took 1.9 to 3.7 s for reviewer, slightly wider than the reported 2.0 to 2.6 s.",
+              "requested_change": "None."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status 8d4c6b58 d025985; git diff --check; git diff --stat 8d4c6b58 origin/main -- src tests .factory web",
+              "expected": "allowed path only, clean, described code unchanged on main",
+              "observed": "only docs/agent-evidence/F-208.md added; clean; no changes to those paths on main"
+            },
+            {
+              "command": "own harness: checkScope and verifyChecks from src/kernel.mjs with the .factory/project.json check on throwaway clones (base, broken initializeContext, early exit for context.test.mjs, early exit for any test file)",
+              "expected": "match report table",
+              "observed": "src/context.mjs in scope; base true 28/28; broken false 18 pass 10 fail; one-file exit false 21 tests; any-file exit true 7 tests"
+            },
+            {
+              "command": "same harness: missing image; timeoutMs 1000; TAP argv on base and early-exit trees",
+              "expected": "match report",
+              "observed": "missing image passed=false with no error; timeout error Timeout; 28 base names, 7 candidate, 25 missing"
+            },
+            {
+              "command": "same harness: imported module writes forged \"ok\" lines for all base names to stdout before exit, TAP argv",
+              "expected": "extends report: plain stdout forging does not satisfy the inventory",
+              "observed": "check still passed by exit status; forged lines appeared as # comments; only 7 ok names"
+            },
+            {
+              "command": "docker image inspect; exec a script from tmpfs /tmp in the check image",
+              "expected": "no repo digest; noexec",
+              "observed": "RepoDigests empty; Permission denied, exit 126"
+            },
+            {
+              "command": "read src/kernel.mjs, tests/kernel.test.mjs, self-host preflight, .factory/verify.Dockerfile",
+              "expected": "support cited behaviour",
+              "observed": "supported"
+            },
+            {
+              "command": "node --test at head on host node 24.11.0 and in factory-verify:node24.11.0-age1.2.1 with --network none --read-only, read-only mount",
+              "expected": "all pass",
+              "observed": "both 28 pass, 0 fail, 0 skipped"
+            }
+          ],
+          "missing_evidence": [
+            "No increment implemented or tested",
+            "Early-exit case not run through a full Kernel run or native solver",
+            "Deliberate reporter-protocol forging not probed",
+            "Option-like image case not probed",
+            "amd64/Linux not checked; verify image not rebuilt",
+            "No vendor integration tests"
+          ],
+          "limitations": [
+            "Design adequacy of unimplemented increments is judgment, not evidence",
+            "Reviewer is the same model family as the implementer, in a separate session and worker",
+            "Reviewer probe scripts not published"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Session counters and quota not exposed to the worker."
+          },
+          "retries": 0,
+          "interventions": 0,
+          "elapsed_ms": 103435,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "c25a270c-0f98-4773-9e1e-0427cab4abd2",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "Sonnet 5.6",
+            "provider": "Anthropic",
+            "model_version": "claude-sonnet-5-6",
+            "routing": "native Claude Code on owner laptop",
+            "effort": "medium",
+            "contribution": "F-208 independent review",
+            "evidence_source": "candidate d025985b540387adac43919b6124ecb8f0cedc44",
+            "uncertainty": "Token counters and billing coverage not exposed. effort is from the CLAUDE_EFFORT environment variable. elapsed_ms covers claim to submission. A progress-update prompt from the harness is not counted as an intervention."
+          }
+        }
+      ],
       "history": [
         {
           "date": "2026-12-27T23:06:26.944Z",
@@ -9410,5 +9525,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T00:23:31.135Z"
+  "updated_at": "2026-12-28T00:25:14.570Z"
 }
