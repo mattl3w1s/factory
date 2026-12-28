@@ -141,6 +141,62 @@ function candidate(r){
   if(active(r))return 'Not produced yet';
   return caughtUp||r.status==='no_change'?'No patch recorded':'Checking events…';
 }
+// Why a run failed. Check results and output are untrusted text.
+const OUTPUT_LINES=20;
+const short=(v,max=300)=>typeof v!=='string'?'Unknown':v.length>max?v.slice(0,max)+' … shortened':v;
+function failure(r){
+  if(r.status!=='failed')return null;
+  const payloads=kind=>events.filter(e=>e.kind===kind&&isObject(e.payload)).map(e=>e.payload);
+  const error=r.result?.error;
+  let checks=(Array.isArray(r.result?.checks)?r.result.checks:[]).filter(isObject),phase='';
+  const recorded=checks.length>0;
+  if(!recorded){
+    checks=payloads('check.result');
+    // With no candidate result, the failure can be in the baseline run that precedes the solver.
+    if(!checks.length){checks=payloads('baseline.check.result');phase='baseline.';}
+  }
+  const failed=checks.filter(c=>c.passed!==true||phase&&error==='Baseline check did not pass with a test list: '+c.id);
+  const pending=!recorded&&!caughtUp;
+  return {
+    error:typeof error==='string'?short(error,2000):'',pending,
+    checks:pending?[]:failed.map(c=>{
+      const inventory=phase?undefined:payloads('check.inventory').find(p=>p.id===c.id);
+      const missing=count(inventory?.missing);
+      return {
+        name:short(c.id)+(phase?' · baseline run, before the solver':''),
+        // The kernel marks only infrastructure failures; any other failed check is a test failure.
+        category:c.category===undefined?'Test':c.category==='infrastructure'?'Infrastructure':short(c.category),
+        error:typeof c.error==='string'?short(c.error,2000):'',
+        image:typeof c.image==='string'&&c.image?short(c.image):'Not reported',
+        missing:missing===null?(caughtUp?'Not reported':'Checking events…'):num(missing),
+        examples:missing!==null&&Array.isArray(inventory.examples)?inventory.examples.slice(0,10).map(x=>short(x)):[],
+        output:payloads(phase+'check.output').filter(p=>p.id===c.id).slice(-OUTPUT_LINES).map(p=>short(p.line,LINE_CHARS))
+      };
+    })
+  };
+}
+function definitions(pairs){
+  const list=element('dl');
+  for(const [name,value] of pairs)list.append(element('dt','',name),element('dd','',value));
+  return list;
+}
+function failureSection(why){
+  const section=element('section','failure');
+  section.append(element('h3','','Why this run failed'));
+  if(why.error)section.append(element('p','','Run error: '+why.error));
+  if(!why.checks.length)section.append(element('p','',why.pending?'Checking events…':'No failed check was recorded, so the failure category is unknown.'));
+  for(const c of why.checks){
+    section.append(element('h4','',c.name),definitions([['Category',c.category],...(c.error?[['Check error',c.error]]:[]),['Image ID',c.image],['Baseline tests missing',c.missing]]));
+    if(c.examples.length){
+      const list=element('ul');
+      for(const name of c.examples)list.append(element('li','',name));
+      section.append(element('p','','Missing test examples'),list);
+    }
+    if(c.output.length)section.append(element('p','',caughtUp?'Last check output lines':'Latest check output lines loaded so far'),element('pre','',c.output.join('\n')));
+    else section.append(element('p','',caughtUp?'No check output recorded.':'Checking events…'));
+  }
+  return section;
+}
 function loadFailed(){
   $('runs').textContent='Could not load runs.';
   $('coverage').replaceChildren(row(['Usage','Unknown','Could not load']));
@@ -170,20 +226,20 @@ function renderSummary(){
   const facts=[['Status',r.status],['Solver route',r.spec.adapter],['Requested model',r.spec.model||'Native default'],['Reported model',reportedModels()],['Verification',verification(r)],['Candidate',candidate(r)],...efficiency(r)];
   const usage=fields.map(f=>runCoverage(r,f));
   const raw=r.result?JSON.stringify(r.result,null,2):'';
+  const why=failure(r);
   // Rebuild only on change so polling does not reset selection or the open result.
-  const signature=JSON.stringify([r.id,facts,usage,raw]);
+  const signature=JSON.stringify([r.id,facts,usage,raw,why,caughtUp]);
   const [timeLabel,time]=runTime(r);
   // The clock changes on every poll, so update it in place instead of rebuilding.
   if(signature===summaryShown){text('time-label',timeLabel);text('time',time);return;}
   summaryShown=signature;
-  const list=document.createElement('dl');
-  for(const [name,value] of facts){const dt=document.createElement('dt');dt.textContent=name;const dd=document.createElement('dd');dd.textContent=value;list.append(dt,dd);}
+  const list=definitions(facts);
   const clockName=element('dt','',timeLabel),clock=element('dd','',time);clockName.id='time-label';clock.id='time';
   list.children[1].after(clockName,clock);
   const table=document.createElement('table');const body=document.createElement('tbody');
   body.append(...usage.map(row));table.append(body);
   const wrap=document.createElement('div');wrap.className='tablewrap';wrap.append(table);
-  $('summary').replaceChildren(list,wrap);
+  $('summary').replaceChildren(...(why?[failureSection(why)]:[]),list,wrap);
   if(raw){
     const details=document.createElement('details');details.open=rawOpen;
     const title=document.createElement('summary');title.textContent='Raw result';
