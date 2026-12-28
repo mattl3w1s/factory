@@ -204,6 +204,24 @@ node docs/tools/usage-report.mjs --ledger /absolute/local/ledger.jsonl --split 2
 - Lines that are not JSON records with `schema: 1` are counted in `malformed_lines` and skipped.
 - `--split` takes an ISO time with `Z` or an offset. `before` holds sessions that started earlier, `after` the rest (`ended_at` is used if `started_at` is missing), each with session counts, per-role totals and per-session means. Sessions with neither time are counted in `sessions_without_time`. The two sides may contain different tasks, so a difference does not show what caused it.
 
+## Session profile (F-226)
+
+`docs/tools/session-profile.mjs` reads Claude Code session JSONL files without changing them and prints JSON showing what fills each session. It makes no model calls.
+
+```sh
+node docs/tools/session-profile.mjs --self-test
+node docs/tools/session-profile.mjs /path/to/session.jsonl [more.jsonl ...]
+```
+
+Sessions are numbered in argument order. Each has `main` and one `sidechains` entry per subagent, with first-call tokens, turns, token totals, tool calls, input and result characters by tool, and the five largest results by tool name and size. It does not print message, command or file contents or paths.
+
+- A turn is one assistant message id; usage is counted once per id. Locally generated `<synthetic>` messages are counted separately.
+- `null` means unknown, never zero. A tool's `result_chars` is `null` if any result size is unknown; `known_result_chars` covers the rest. `main` is `null` if no main-chain response was found.
+- `reread_chars_estimate` is result characters times later turns in the same chain, up to a compaction. It is an estimate in characters, not tokens or cost.
+- Input characters are the length of the tool input as JSON.
+- Record types other than `user` and `assistant`, including unrecognized ones, are counted in `other_record_types`; unparseable lines in `malformed_lines`.
+- System prompt, tool schemas and attachments are not broken down. Subagent transcripts stored in separate files are profiled only if you pass them.
+
 ## Context-relevance fixture
 
 Promoted `docs/tools/context-relevance-fixture.mjs` is a research-only support utility. It makes no model calls and is not a promotion oracle.
