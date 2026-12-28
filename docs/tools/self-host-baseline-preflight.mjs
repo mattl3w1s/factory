@@ -174,9 +174,9 @@ function baseline(config) {
       !fields(raw.policy, ['allow', 'deny']) || !Array.isArray(raw.policy.allow) || !Array.isArray(raw.policy.deny) ||
       !Array.isArray(raw.checks) || raw.checks.length !== 1) return null;
     const check = raw.checks[0];
-    if (!fields(check, ['id', 'kind', 'image', 'argv', 'timeoutMs']) ||
+    if (!fields(check, ['id', 'kind', 'image', 'argv', 'inventory', 'timeoutMs']) ||
       check.id !== ID || check.kind !== 'docker' || check.image !== IMAGE || check.timeoutMs !== 120000 ||
-      !Array.isArray(check.argv) || check.argv.length !== 2 || check.argv[0] !== 'node' || check.argv[1] !== '--test') return null;
+      check.inventory !== 'tap' || !Array.isArray(check.argv) || check.argv.join(' ') !== 'node --test --test-reporter=tap') return null;
     return check;
   } catch { return null; }
 }
@@ -330,7 +330,7 @@ async function realGitSelfTest(data, image) {
 async function selfTest() {
   const commit = '1'.repeat(40), image = 'sha256:' + '2'.repeat(64), other = 'sha256:' + '3'.repeat(64);
   const data = Buffer.from(JSON.stringify({ name: 'Factory self-host', policy: { allow: ['docs'], deny: ['tests'] },
-    checks: [{ id: ID, kind: 'docker', image: IMAGE, argv: ['node', '--test'], timeoutMs: 120000 }] }));
+    checks: [{ id: ID, kind: 'docker', image: IMAGE, argv: ['node', '--test', '--test-reporter=tap'], inventory: 'tap', timeoutMs: 120000 }] }));
   const opts = { trustedLocal: true, target: '/trusted/disposable', commit, configSha256: sha256(data), imageId: image };
   const target = { commit, clean: true, config: data, configPinned: true, kernelPinned: true };
   const marker = 'PRIVATE_MARKER_DO_NOT_EMIT';
@@ -341,7 +341,7 @@ async function selfTest() {
       inspectTarget: () => { inspections++; if (config.targetThrows) throw Error(marker); return config.afterTarget && inspections > 1 ? config.afterTarget : { ...target, ...config.target }; },
       imageId: () => { probes++; if (config.imageThrows) throw Error(marker); return (config.images || [image, image])[probes - 1]; },
       runPinnedChecks: async (_root, check) => {
-        invoked++; assert.equal(check.image, IMAGE); assert.deepEqual(check.argv, ['node', '--test']);
+        invoked++; assert.equal(check.image, IMAGE); assert.deepEqual(check.argv, ['node', '--test', '--test-reporter=tap']);
         if (config.throws) throw Error(marker);
         return Object.hasOwn(config, 'outcome') ? config.outcome : [{ id: ID, passed: true }];
       }

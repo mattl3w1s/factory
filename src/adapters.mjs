@@ -80,7 +80,7 @@ export function runProcess(cmd,args,{cwd,env,signal,timeoutMs=300000,onLine=()=>
   return new Promise((resolve,reject)=>{
     if(signal?.aborted) return reject(Error('Cancelled'));
     const child=spawn(cmd,args,{cwd,env,stdio:['ignore','pipe','pipe'],detached:process.platform!=='win32'});
-    let bytes=0,reason=null,killTimer;
+    let bytes=0,reason=null,killTimer,drainTimer;
     function kill(sig){try{if(process.platform!=='win32' && child.pid) process.kill(-child.pid,sig); else child.kill(sig);}catch{}}
     function stop(why){if(reason)return; reason=why; kill('SIGTERM'); killTimer=setTimeout(()=>kill('SIGKILL'),1500); killTimer.unref();}
     const timeout=setTimeout(()=>stop('Timeout'),timeoutMs);
@@ -91,8 +91,11 @@ export function runProcess(cmd,args,{cwd,env,signal,timeoutMs=300000,onLine=()=>
       const lines=createInterface({input:child[channel],crlfDelay:Infinity});
       lines.on('line',line=>{if(bytes<=maxBytes)onLine(channel,line);});
     }
-    function cleanup(){clearTimeout(timeout);clearTimeout(killTimer);signal?.removeEventListener('abort',abort);}
+    function cleanup(){clearTimeout(timeout);clearTimeout(killTimer);clearTimeout(drainTimer);signal?.removeEventListener('abort',abort);}
+    // The client has exited: it cannot time out any more. Give inherited pipes a
+    // moment to drain, then kill whatever in the group still holds them.
+    child.once('exit',()=>{clearTimeout(timeout);drainTimer=setTimeout(()=>kill('SIGKILL'),1500);});
     child.once('error',err=>{cleanup();reject(err);});
-    child.once('close',(code,sig)=>{cleanup(); if(reason)reject(Error(reason));else resolve({code,signal:sig});});
+    child.once('close',(code,sig)=>{cleanup(); if(process.platform!=='win32')kill('SIGKILL'); if(reason)reject(Error(reason));else resolve({code,signal:sig});});
   });
 }
