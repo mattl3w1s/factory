@@ -3994,14 +3994,8 @@
         "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not.",
         "Commit a DOM-free check at web/checks/render-check.mjs with --self-test that asserts bounded node counts; browser timings are reported as host-only evidence. The reviewer runs that self-test."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-28T05:53:52.650Z",
-        "heartbeat_at": "2026-12-28T05:53:52.650Z",
-        "base_sha": "aca4b207187691052d217cd1a7ef8a2c871ea6b3"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -4085,7 +4079,100 @@
           }
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-28T05:55:18.591Z",
+          "verdict": "approve",
+          "summary": "Meets acceptance. Changes are confined to web/. The event log is bounded to 200 rows with show-earlier, payloads are formatted on open as textContent, and run list and coverage are not rebuilt when unchanged. Self-test and node --test pass, and an independent headless Chrome run at 390px confirmed fewer nodes, faster idle refresh and no sideways scroll.",
+          "findings": [
+            {
+              "severity": "info",
+              "path": "web/app.js",
+              "description": "The submitted load figure 7752 -> 121 ms is not a rendering speedup of that size. Base reads one 500-event page per refresh, so loading 3000 events waits for several polls; the candidate reads all pages in one refresh. In the reviewer's run base showed its first 500 events in 149 ms and the candidate all 3000 in 171 ms.",
+              "requested_change": "None. Quote the load figure as time until all events are loaded."
+            }
+          ],
+          "candidate": {
+            "branch": "candidate/F-227",
+            "base_sha": "314a8705c2cd043e06998c362c4adeb2424710ca",
+            "head_sha": "6b44ad228db6becef7dcfc65e9954af49a90c804",
+            "changed_paths": [
+              "web/app.js",
+              "web/checks/render-check.mjs",
+              "web/index.html"
+            ]
+          },
+          "worker_id": "R-laptop-01",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "claimed_at": "2026-12-28T05:53:52.650Z",
+            "heartbeat_at": "2026-12-28T05:53:52.650Z",
+            "base_sha": "aca4b207187691052d217cd1a7ef8a2c871ea6b3"
+          },
+          "commands": [
+            {
+              "command": "node web/checks/render-check.mjs --self-test",
+              "expected": "pass",
+              "observed": "passed, exit 0"
+            },
+            {
+              "command": "self-test against a copy with EVENT_PAGE=100000",
+              "expected": "fail",
+              "observed": "AssertionError 3000 !== 200"
+            },
+            {
+              "command": "self-test against base web/ (314a870)",
+              "expected": "fail",
+              "observed": "failed with TypeError: base has no event-rows element, so this is a structural failure, not a node-count assertion"
+            },
+            {
+              "command": "node --test --test-reporter=dot",
+              "expected": "exit 0",
+              "observed": "exit 0, only passing dots in the tail shown"
+            },
+            {
+              "command": "reviewer's own uncommitted CDP harness, headless Chrome 390px, 3000 events, 200 runs, 1 MB patch, base then candidate, one run each",
+              "expected": "fewer nodes, scrollWidth 390, no page exceptions",
+              "observed": "elements after all events 13389 -> 1991; idle refresh median of 9 24.5 -> 15.4 ms; patch open 25 -> 11.9 ms; elements with patch open 14123 -> 3326; scrollWidth 390; opened payload rendered as text; show earlier gave 400 rows; no exceptions"
+            }
+          ],
+          "missing_evidence": [
+            "Submitted figures for filter keystroke time and elements added per idle poll were not reproduced in a browser",
+            "No Firefox, Safari, real device, real server or in-progress run measurement",
+            "No visual screenshot inspection"
+          ],
+          "limitations": [
+            "Reviewer's fixture differs from the author's, so absolute numbers differ",
+            "Timings are one host and are host-only evidence",
+            "Rows beyond the shown limit drop out as new events arrive, including opened ones"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 85941,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "96f9dbd7-e036-42db-ac25-4d79015b4325",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "review F-227",
+            "evidence_source": "record.json",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        }
+      ],
       "history": [
         {
           "date": "2026-12-28T04:28:37.827Z",
@@ -4180,6 +4267,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "R claims F-227 (reviewing).",
             "evidence_source": "origin/main aca4b207187691052d217cd1a7ef8a2c871ea6b3",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-28T05:55:18.591Z",
+          "reason": "R recorded review for F-227.",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "96f9dbd7-e036-42db-ac25-4d79015b4325",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "R recorded review for F-227.",
+            "evidence_source": "origin/main 42d42ac0c2fce0032a74c6866f8dc3541c8e1d71",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -9647,5 +9750,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T05:53:52.650Z"
+  "updated_at": "2026-12-28T05:55:18.591Z"
 }
