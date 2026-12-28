@@ -3807,8 +3807,14 @@
         "web/ only, existing API, textContent only, no dependencies, unknown is never zero, no sideways scroll at 390px. Check in a real browser with a fixture and run node --test.",
         "Rebase the earlier candidate (fbea2500) on current main and fix what blocked promotion. Blocked: Not promoted or pushed. fbea2500 applies cleanly and unchanged onto a2955e7 and node --test passes 39/39, but #12 (929553e, merged after review) added base:\"fail\" checks that conflict with it. web/app.js failure(): when a run fails with no candidate checks (e.g. solver error), it falls back to baseline.check.result and lists every check with passed!==true. A base:\"fail\" check that correctly failed on the base is then shown under 'Why this run failed' as a Test failure, with its expected output. Requested change: rebase on current main and exclude expected baseline failures. Also cover, from reading the kernel only (not reproduced): a base:\"fail\" check that wrongly passes or is flaky raises 'Fail-to-pass check did not fail consistently on the base for a test reason: <id>', which the baseline matching does not recognise; with check.reruns, check.result and check.output repeat per attempt. contract.frozen does not carry base:\"fail\", so web/ may need to rely on the run error and event order."
       ],
-      "status": "promotion_ready",
-      "claim": null,
+      "status": "promoting",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "claimed_at": "2026-12-28T04:01:50.592Z",
+        "heartbeat_at": "2026-12-28T04:01:50.592Z",
+        "base_sha": "c5f66889cc492beb56da10957f59b212f967c2e6"
+      },
       "attempts": [
         {
           "attempt": 1,
@@ -4362,6 +4368,22 @@
             "contribution": "queue-only coordinator transitions",
             "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
             "uncertainty": "token usage not exposed"
+          }
+        },
+        {
+          "date": "2026-12-28T04:01:50.592Z",
+          "reason": "R claims F-215 (promoting).",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": null,
+            "harness": "Claude Code",
+            "model": null,
+            "effort": null,
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "R claims F-215 (promoting).",
+            "evidence_source": "origin/main c5f66889cc492beb56da10957f59b212f967c2e6",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
       ]
@@ -9120,5 +9142,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T04:00:41.315Z"
+  "updated_at": "2026-12-28T04:01:50.592Z"
 }
