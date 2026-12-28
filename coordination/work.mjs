@@ -159,6 +159,21 @@ export function handoff(cwd, verb, id, who, record) {
   });
 }
 
+// Names and line numbers of what a task may touch, so a worker can read the part
+// it needs instead of loading whole files. Built from main without inference.
+export function outline(paths, list, read, limit = 2500) {
+  const rows = [];
+  for (const file of paths.flatMap(list).filter(f => /\.(mjs|js|ts)$/.test(f)).slice(0, 12)) {
+    const lines = read(file).split('\n');
+    const names = lines.flatMap((line, i) => {
+      const m = /^(?:export )?(?:default )?(?:async )?(?:function\*? |class |const |let )([A-Za-z_$][\w$]*)/.exec(line);
+      return m ? [m[1] + ':' + (i + 1)] : [];
+    });
+    rows.push(file + ' (' + lines.length + ' lines) ' + names.join(' '));
+  }
+  return rows.length ? '\n\nOutline on main (name:line):\n' + rows.join('\n').slice(0, limit) : '';
+}
+
 export function brief(task) {
   const attempt = task.attempts?.at(-1), review = task.reviews?.at(-1);
   return {

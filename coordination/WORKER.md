@@ -1,6 +1,6 @@
 # Laptop workers (I and R)
 
-Dispatched workers follow [ROLE-I.md](ROLE-I.md) or [ROLE-R.md](ROLE-R.md): `poll.mjs` claims the task without inference and `work.mjs` records handoffs. Dispatched Claude workers get shell and file tools only: no MCP connectors or skills. Ordinary approved candidates are merged by `promote.mjs` without a model. This file is for operators and for workers started by hand.
+Dispatched workers follow [ROLE-I.md](ROLE-I.md) or [ROLE-R.md](ROLE-R.md): `poll.mjs` claims the task without inference and `work.mjs` records handoffs. Dispatched Claude workers get shell and file tools only: no MCP connectors or skills. Ordinary approved candidates are merged by `promote.mjs` without a model. The implementer waits to start new code while earlier code is unmerged; `FACTORY_PARALLEL=1` turns that off. This file is for operators and for workers started by hand.
 
 Use Pi as standard harness. On every invocation fetch origin/main and read AGENTS.md, coordination/README.md, this file and relevant roadmap sections. Read your task with `node docs/tools/queue-task.mjs --id F-000`; touch queue.json only through scripts. Never infer on idle polling if a deterministic queue check can establish there is no eligible task. Promoted `coordination/poll.mjs` can read `coordination/queue.json` when that file is larger than 1 MiB. Each worker instance has a unique ID (role + hostname + session suffix, sanitized). Run one worker per role initially; use dedicated worktrees, not your owner's dirty checkout.
 
