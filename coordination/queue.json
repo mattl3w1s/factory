@@ -4156,8 +4156,14 @@
         "New read-only tool: given a usage ledger path (fields as written by docs/tools/claude-usage-shim.mjs) print per task and role the sessions, turns, and input, output, cache read and cache write tokens, plus errors. --split ISO-TIME compares sessions before and after with counts. Records without a task id are listed as unattributed, missing numbers stay unknown, malformed lines are counted and skipped. --self-test with synthetic records.",
         "No new dependencies, unknown is never zero, node --test passes."
       ],
-      "status": "promotion_ready",
-      "claim": null,
+      "status": "promoting",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "claimed_at": "2026-12-28T03:42:56.704Z",
+        "heartbeat_at": "2026-12-28T03:42:56.704Z",
+        "base_sha": "b4cb3ded1c4d8bd2cc1988b95a629e81b0279807"
+      },
       "attempts": [
         {
           "attempt": 1,
@@ -4438,6 +4444,22 @@
             "contribution": "queue-only coordinator transitions",
             "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
             "uncertainty": "token usage not exposed"
+          }
+        },
+        {
+          "date": "2026-12-28T03:42:56.704Z",
+          "reason": "R claims F-217 (promoting).",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": null,
+            "harness": "Claude Code",
+            "model": null,
+            "effort": null,
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "R claims F-217 (promoting).",
+            "evidence_source": "origin/main b4cb3ded1c4d8bd2cc1988b95a629e81b0279807",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
       ]
@@ -9368,5 +9390,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T03:41:49.612Z"
+  "updated_at": "2026-12-28T03:42:56.704Z"
 }
