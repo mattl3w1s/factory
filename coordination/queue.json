@@ -3994,14 +3994,8 @@
         "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not.",
         "Commit a DOM-free check at web/checks/render-check.mjs with --self-test that asserts bounded node counts; browser timings are reported as host-only evidence. The reviewer runs that self-test."
       ],
-      "status": "promoting",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-28T05:56:26.558Z",
-        "heartbeat_at": "2026-12-28T05:56:26.558Z",
-        "base_sha": "b19c95b1d0ee706029cbeaebc0b2065770d93bf8"
-      },
+      "status": "promoted",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -4323,8 +4317,80 @@
             "evidence_source": "origin/main b19c95b1d0ee706029cbeaebc0b2065770d93bf8",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
+        },
+        {
+          "date": "2026-12-28T05:56:57.205Z",
+          "reason": "R recorded promote for F-227.",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": null,
+            "harness": "Claude Code",
+            "model": null,
+            "effort": null,
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "R recorded promote for F-227.",
+            "evidence_source": "origin/main 9b40ab254952f1cc2252bcd0f6971e99f0febbbb",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
         }
-      ]
+      ],
+      "promotion": {
+        "promoted_at": "2026-12-28T05:56:57.205Z",
+        "reviewed_head": "6b44ad228db6becef7dcfc65e9954af49a90c804",
+        "reviewed_base": "314a8705c2cd043e06998c362c4adeb2424710ca",
+        "integration_base": "75b180f90b041ad8a60c81dae2ac070e848b47cb",
+        "integrated_sha": "9b40ab254952f1cc2252bcd0f6971e99f0febbbb",
+        "review_attempt": 1,
+        "paths": [
+          "web/app.js",
+          "web/checks/render-check.mjs",
+          "web/index.html"
+        ],
+        "worker_id": "R-laptop-01",
+        "role": "R",
+        "claim": {
+          "role": "R",
+          "worker_id": "R-laptop-01",
+          "claimed_at": "2026-12-28T05:56:26.558Z",
+          "heartbeat_at": "2026-12-28T05:56:26.558Z",
+          "base_sha": "b19c95b1d0ee706029cbeaebc0b2065770d93bf8"
+        },
+        "commands": [
+          {
+            "command": "node --test --test-reporter=tap (container, no network)",
+            "expected": "pass",
+            "observed": "pass"
+          }
+        ],
+        "missing_evidence": [],
+        "limitations": [
+          "Merged by coordination/promote.mjs: reviewed files are byte-identical; no model looked at the integration."
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "actual_charges": null,
+          "subscription_coverage": null,
+          "explanation": "Not exposed to the worker."
+        },
+        "elapsed_ms": 30647,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-01",
+          "session_id": null,
+          "harness": "coordination/promote.mjs",
+          "model": null,
+          "effort": null,
+          "routing": "deterministic script, no inference",
+          "contribution": "promote F-227",
+          "evidence_source": "record.json",
+          "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+        }
+      }
     },
     {
       "id": "F-228",
@@ -9804,5 +9870,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T05:56:26.558Z"
+  "updated_at": "2026-12-28T05:56:57.205Z"
 }
