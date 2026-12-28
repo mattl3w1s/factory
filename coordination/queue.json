@@ -4047,15 +4047,76 @@
         "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not.",
         "The fault is parsePatch in web/app.js, which pushes one entry per diff section. Delete plus add of one path shows 'type changed' with summed lines."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-01",
-        "claimed_at": "2026-12-28T05:44:34.610Z",
-        "heartbeat_at": "2026-12-28T05:44:34.610Z",
-        "base_sha": "9cf1ffbba4a4696fb3bd89e294104c608e8026ce"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-28T05:46:11.121Z",
+          "candidate": {
+            "branch": "candidate/F-228",
+            "base_sha": "9cf1ffbba4a4696fb3bd89e294104c608e8026ce",
+            "head_sha": "8ab27174e7708c17bbcb75ca672e4df1e09263f7",
+            "changed_paths": [
+              "web/app.js"
+            ]
+          },
+          "summary": "parsePatch now joins the adjacent delete and add sections of one path into one 'type changed' file with summed lines; binary on either side makes counts unknown, as in git numstat. fileBody no longer colours the second section's headers as added or removed lines. Only web/app.js changed.",
+          "worker_id": "I-laptop-01",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "claimed_at": "2026-12-28T05:44:34.610Z",
+            "heartbeat_at": "2026-12-28T05:44:34.610Z",
+            "base_sha": "9cf1ffbba4a4696fb3bd89e294104c608e8026ce"
+          },
+          "commands": [
+            {
+              "command": "node --test --test-reporter=dot",
+              "expected": "all pass",
+              "observed": "exit 0"
+            },
+            {
+              "command": "temporary script (not committed): parsePatch from web/app.js against git diff --cached --no-renames --numstat on a fixture with file->symlink (text, binary, empty, quoted name), symlink->file, plain delete, modify and add",
+              "expected": "same file count and per-file totals; unknown where numstat is '-'",
+              "observed": "candidate exit 0, 8 entries matched; base web/app.js failed the file count (13 entries, expected 8)"
+            }
+          ],
+          "missing_evidence": [
+            "Rendering was not exercised in a browser or DOM; the fileBody colouring change is unverified by execution",
+            "No committed regression test: tests/ is outside allowed_paths"
+          ],
+          "limitations": [
+            "The raw patch view is unchanged and still shows both sections",
+            "Submodule type changes were not tested",
+            "No model calls or paid trials"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 96511,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "226097c5-aa43-4828-8ce4-b1f42112e9b7",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "submit F-228",
+            "evidence_source": "record.json",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -4103,6 +4164,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "I claims F-228 (claimed).",
             "evidence_source": "origin/main 9cf1ffbba4a4696fb3bd89e294104c608e8026ce",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-28T05:46:11.121Z",
+          "reason": "I recorded submit for F-228.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "226097c5-aa43-4828-8ce4-b1f42112e9b7",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "I recorded submit for F-228.",
+            "evidence_source": "origin/main c231adc1259bc28f687cac16391846f0c40eedfa",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -9495,5 +9572,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T05:44:34.610Z"
+  "updated_at": "2026-12-28T05:46:11.121Z"
 }
