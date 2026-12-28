@@ -4087,14 +4087,8 @@
         "--self-test covers an edited test, a deleted test, an added test file (allowed, not part of the oracle) and a candidate that breaks a base test. ROLE-R.md tells R to use the tool for protected changes.",
         "No new dependencies, model calls or paid trials. Do not edit existing tests. node --test passes. Say what was not run."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-28T21:57:56.854Z",
-        "heartbeat_at": "2026-12-28T21:57:56.854Z",
-        "base_sha": "0d0d511957f5d79f7890f33db6b829ca3b18ed83"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -4169,7 +4163,91 @@
           }
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-28T22:00:19.256Z",
+          "verdict": "approve",
+          "summary": "The tool and ROLE-R.md change meet the acceptance within allowed_paths, with no tests or checks changed. Real Docker runs pass the candidate and reject both a broken-test and an early-exit variant.",
+          "findings": [],
+          "candidate": {
+            "branch": "factory/F-235-base-oracle",
+            "base_sha": "cbf8fc6b73a1ed4464c176db0248b458e8b62031",
+            "head_sha": "bb41e531c62ccde90d9e90002f9bbf45945d138a",
+            "changed_paths": [
+              "coordination/ROLE-R.md",
+              "docs/tools/base-oracle.mjs"
+            ]
+          },
+          "worker_id": "R-laptop-01",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "claimed_at": "2026-12-28T21:57:56.854Z",
+            "heartbeat_at": "2026-12-28T21:57:56.854Z",
+            "base_sha": "0d0d511957f5d79f7890f33db6b829ca3b18ed83"
+          },
+          "commands": [
+            {
+              "command": "node docs/tools/base-oracle.mjs --self-test",
+              "expected": "pass",
+              "observed": "passed"
+            },
+            {
+              "command": "node --test --test-reporter=dot",
+              "expected": "all pass",
+              "observed": "no failures shown"
+            },
+            {
+              "command": "base-oracle.mjs (tool copied into base cbf8fc6 clone) --base cbf8fc6 --head bb41e53, real Docker",
+              "expected": "pass",
+              "observed": "passed:true, failures []"
+            },
+            {
+              "command": "same, head mutated so missingTests returns []",
+              "expected": "fail",
+              "observed": "check failed plus 2 missing test results"
+            },
+            {
+              "command": "same, head mutated so importing kernel.mjs calls process.exit(0)",
+              "expected": "fail",
+              "observed": "37 missing test results"
+            }
+          ],
+          "missing_evidence": [
+            "Edited, deleted and renamed test cases were exercised only by the self-test's injected host runner; they are rejected before any check runs.",
+            "No base-fail demonstration: the tool is new."
+          ],
+          "limitations": [
+            "The self-test is not part of node --test.",
+            "The trusted-checkout guard only refuses when the checkout HEAD equals --head; correct use otherwise relies on ROLE-R.md.",
+            "Forged reporter output from candidate code is not detected, as in the kernel."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 142402,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "810671a8-69db-4f43-ba73-928e4c0b7773",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "review F-235",
+            "evidence_source": "record.json",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        }
+      ],
       "history": [
         {
           "date": "2026-12-28T21:51:36.572Z",
@@ -4232,6 +4310,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "R claims F-235 (reviewing).",
             "evidence_source": "origin/main 0d0d511957f5d79f7890f33db6b829ca3b18ed83",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-28T22:00:19.256Z",
+          "reason": "R recorded review for F-235.",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "810671a8-69db-4f43-ba73-928e4c0b7773",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "R recorded review for F-235.",
+            "evidence_source": "origin/main 57858732c19604cea565836330667856988cac21",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -9725,5 +9819,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T21:57:56.854Z"
+  "updated_at": "2026-12-28T22:00:19.256Z"
 }
