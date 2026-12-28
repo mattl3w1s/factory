@@ -4156,14 +4156,8 @@
         "Dispatched Claude workers get BASH_MAX_OUTPUT_LENGTH set to a stated limit between 8000 and 16000, unless the operator already set it; FACTORY_TOOL_OUTPUT_CAP=0 is the control. Confirm from the installed CLI what it does with longer output and record that. poll.mjs --self-test covers default, operator value and control.",
         "Do not edit existing tests. node --test passes. No paid trials or new dependencies; unknown is never zero. State the hypothesis, the metric from the usage ledger or session profile, and what was not measured."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-28T23:52:46.447Z",
-        "heartbeat_at": "2026-12-28T23:52:46.447Z",
-        "base_sha": "5b48836fd0cd8ff2397e5602675c793afb7fb414"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -4238,7 +4232,91 @@
           }
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-28T23:54:46.120Z",
+          "verdict": "approve",
+          "summary": "The cap applies only to Claude dispatches, keeps an operator value and honors the =0 control, within allowed_paths and with no existing test file changed. The recorded CLI behavior reproduced against a local mock, and the self-test, test suite and base oracle passed.",
+          "findings": [],
+          "candidate": {
+            "branch": "i/F-241-tool-output-cap",
+            "base_sha": "b9b4673ee09e4c5bc634942c0534d6baa4a5b640",
+            "head_sha": "3371dd56e57842f01296629f8a93eb8dd6f48255",
+            "changed_paths": [
+              "coordination/WORKER.md",
+              "coordination/poll.mjs"
+            ]
+          },
+          "worker_id": "R-laptop-01",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "claimed_at": "2026-12-28T23:52:46.447Z",
+            "heartbeat_at": "2026-12-28T23:52:46.447Z",
+            "base_sha": "5b48836fd0cd8ff2397e5602675c793afb7fb414"
+          },
+          "commands": [
+            {
+              "command": "node coordination/poll.mjs --self-test",
+              "expected": "pass",
+              "observed": "30 checks passed (default, operator value, control)"
+            },
+            {
+              "command": "node --test --test-reporter=dot",
+              "expected": "pass",
+              "observed": "48 dots, no failures (SQLite experimental warning only)"
+            },
+            {
+              "command": "node docs/tools/base-oracle.mjs --base b9b4673ee09e4c5bc634942c0534d6baa4a5b640 --head 3371dd56e57842f01296629f8a93eb8dd6f48255",
+              "expected": "passed",
+              "observed": "{\"passed\":true,\"base\":\"b9b4673ee09e4c5bc634942c0534d6baa4a5b640\",\"head\":\"3371dd56e57842f01296629f8a93eb8dd6f48255\",\"failures\":[]}"
+            },
+            {
+              "command": "claude 2.1.358 -p against a local mock API, temp config dir, fake key; Bash prints N chars",
+              "expected": "matches WORKER.md",
+              "observed": "Exit 0, 20000 chars: unset kept 20000, 12000 gave a 2248-char persisted-output notice; 11000 chars kept whole; exit 1 gave about 10040 chars with or without the cap"
+            },
+            {
+              "command": "git merge-tree --write-tree origin/main 3371dd56e57842f01296629f8a93eb8dd6f48255",
+              "expected": "no conflict",
+              "observed": "Clean merge; origin/main has since changed other lines of poll.mjs"
+            }
+          ],
+          "missing_evidence": [
+            "No token savings or quality measurement; no live subscription session"
+          ],
+          "limitations": [
+            "The base oracle was run from origin/main 26019a0",
+            "Tests were not rerun on the merged tree; promotion must do that",
+            "The cap did not change failed-command output in the mock, so it does not reduce failing test logs",
+            "The bashOutputMaxChars setting interaction was not reproduced"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 119673,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "91500d83-3231-4a37-a464-b0efb0e0eb6d",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "review F-241",
+            "evidence_source": "record.json",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        }
+      ],
       "history": [
         {
           "date": "2026-12-28T23:35:19.729Z",
@@ -4317,6 +4395,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "R claims F-241 (reviewing).",
             "evidence_source": "origin/main 5b48836fd0cd8ff2397e5602675c793afb7fb414",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-28T23:54:46.120Z",
+          "reason": "R recorded review for F-241.",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "91500d83-3231-4a37-a464-b0efb0e0eb6d",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "R recorded review for F-241.",
+            "evidence_source": "origin/main 26019a0b4b02cdc0c97e982834a565b3c7819d87",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -9922,5 +10016,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T23:52:46.447Z"
+  "updated_at": "2026-12-28T23:54:46.120Z"
 }
