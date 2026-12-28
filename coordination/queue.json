@@ -3880,14 +3880,8 @@
         "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not.",
         "Compare at 8 files, including contextHint(max=8). Report tasks whose text names a target and tasks whose text does not separately; the second group must improve and neither may fall. Choose the rule on tasks up to F-197 and report later tasks once as held-out. Down-weight path words shared by many files; no stop-word list or directory names from this repository."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-28T05:10:37.333Z",
-        "heartbeat_at": "2026-12-28T05:10:37.333Z",
-        "base_sha": "db6bca10e54b6baa50d36328410f2e70ab99bfda"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -3970,7 +3964,97 @@
           }
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-28T05:12:00.999Z",
+          "verdict": "approve",
+          "summary": "Diff is limited to src/graph.mjs and docs/context.md. General rule (log((N+1)/df) path-word weighting, 5 seeds by default, same 8-file cap) with no stop-word list or repository-specific names. Independent before/after reproduced the submitted 8-file numbers: unnamed group improves for focusPlan and contextHint on training and held-out, named group does not fall on the means, no focusPlan task loses recall, and F-028 and F-212 lose contextHint recall as disclosed.",
+          "findings": [
+            {
+              "severity": "low",
+              "path": "src/graph.mjs",
+              "description": "The comment 'An explicitly named path keeps its original seed set' no longer holds: with the default of 5 seeds, a prompt naming a path can get more lexical seeds than before. docs/context.md also still says prompts with no tracked path keep the 'previous' lexical ranking, which is now weighted.",
+              "requested_change": "Non-blocking; correct the wording in a later change."
+            },
+            {
+              "severity": "low",
+              "path": "docs/tools/context-relevance-fixture.mjs",
+              "description": "The fixture passes maxSeeds 3 explicitly, so its focus selection no longer matches the kernel default of 5. The deck's CAPS.focusedMaxSeeds may be in the same position (not inspected). Both are outside allowed_paths.",
+              "requested_change": "Non-blocking; consider a follow-up task to align or label these."
+            }
+          ],
+          "candidate": {
+            "branch": "i-laptop-01/F-221",
+            "base_sha": "3f301a43c4ce66f2fd2f194ce654bc3aacf0943b",
+            "head_sha": "91fae25805d118b21f62e4f155ed4e21e1c3c2e2",
+            "changed_paths": [
+              "docs/context.md",
+              "src/graph.mjs"
+            ]
+          },
+          "worker_id": "R-laptop-01",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "claimed_at": "2026-12-28T05:10:37.333Z",
+            "heartbeat_at": "2026-12-28T05:10:37.333Z",
+            "base_sha": "db6bca10e54b6baa50d36328410f2e70ab99bfda"
+          },
+          "commands": [
+            {
+              "command": "node --test --test-reporter=dot (at head)",
+              "expected": "all pass",
+              "observed": "47 dots, no failures"
+            },
+            {
+              "command": "node docs/tools/focus-eval.mjs --self-test (at head)",
+              "expected": "passes",
+              "observed": "focus-eval self-test passed"
+            },
+            {
+              "command": "temp copies of focus-eval.mjs with contextHint max=8, run with src/graph.mjs from 3f301a4 and from head on the archive at head",
+              "expected": "unnamed group improves, named does not fall, numbers match submission",
+              "observed": "127 evaluated, 20 skipped. focusPlan recall up to F-197 named .667->.851 (65), unnamed .494->.798 (40); held-out .833->.833 (3), .039->.118 (19); no task worse. contextHint .982->.990, .623->.704; held-out .833->.833, .132->.211; worse F-028 .75->0, F-212 .5->0. focusPlan precision .159->.137, files 4.46->6.82"
+            }
+          ],
+          "missing_evidence": [
+            "No model or paid trials: effect on task success, tokens, cost and agent behavior unknown",
+            "No unit test for the weighting or the 5-seed default (tests outside allowed_paths)",
+            "No evaluation at focus limits other than 8; at limits of 4 or 5 the extra seeds can displace neighbors"
+          ],
+          "limitations": [
+            "That the rule was chosen only on tasks up to F-197 and held-out tasks were run once cannot be verified",
+            "contextHint at 12 files was not re-run",
+            "Seed-count and weighting effects were not separated",
+            "context-relevance fixture and deck were not run",
+            "Single-repository data; changed paths are a proxy for needed files"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 83666,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "208a4639-0f82-4136-b861-25e79718a310",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "review F-221",
+            "evidence_source": "record.json",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        }
+      ],
       "history": [
         {
           "date": "2026-12-28T04:28:37.827Z",
@@ -4065,6 +4149,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "R claims F-221 (reviewing).",
             "evidence_source": "origin/main db6bca10e54b6baa50d36328410f2e70ab99bfda",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-28T05:12:00.999Z",
+          "reason": "R recorded review for F-221.",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "208a4639-0f82-4136-b861-25e79718a310",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "R recorded review for F-221.",
+            "evidence_source": "origin/main f557b1d24e928d03942f448fd0d03e15e7110405",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -9589,5 +9689,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T05:10:37.333Z"
+  "updated_at": "2026-12-28T05:12:00.999Z"
 }
