@@ -4819,6 +4819,49 @@
           "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
         }
       }
+    },
+    {
+      "id": "F-237",
+      "title": "Automate routine coordinator transitions without a model",
+      "kind": "code",
+      "priority": 4,
+      "depends_on": [],
+      "allowed_paths": [
+        "coordination/coordinate.mjs",
+        "coordination/poll.mjs",
+        "coordination/COORDINATOR.md",
+        "coordination/WORKER.md",
+        "coordination/README.md"
+      ],
+      "acceptance": [
+        "coordination/coordinate.mjs makes only these transitions, with no model, using the atomic update in work.mjs: submitted to review_ready when the candidate branch head equals the recorded head_sha and the real diff from base_sha stays within allowed_paths; reviewed to promotion_ready for code, or to complete for report tasks, when the latest review approves exactly the latest head_sha with recorded commands and the same diff checks hold; promoted to complete when integrated_sha is on origin/main.",
+        "It leaves the task untouched and logs why once when anything is off: changes_required or block verdicts, moved or missing branch, path outside the task, a protected path not named file by file, an existing test edited, deleted or renamed, or missing fields. Releasing blocked tasks, retries, refills and priorities stay with a model or the owner.",
+        "It moves completed tasks to the archive only if that fits the queue size rules without a model; otherwise say so in limitations.",
+        "coordination/poll.mjs runs it on each check for both roles, so no extra process is needed; a failure is logged and does not stop the worker. Each decision records script provenance with model null. The coordination docs say what is automatic.",
+        "--self-test uses a local bare repository and covers each transition and each refusal. Do not edit existing tests. node --test passes. No new dependencies or model calls. Say what was not run."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-28T22:52:35.468Z",
+          "reason": "Owner approved automating routine coordinator steps (2026-12-28).",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-laptop-owner-session",
+            "harness": "Claude Code",
+            "model": "claude-sonnet-5-6",
+            "provider": "Anthropic",
+            "routing": "owner-directed session",
+            "effort": null,
+            "contribution": "queue F-237",
+            "evidence_source": "owner request",
+            "uncertainty": "token usage not exposed"
+          }
+        }
+      ]
     }
   ],
   "decisions": [
@@ -10388,5 +10431,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T22:11:01.978Z"
+  "updated_at": "2026-12-28T22:52:35.468Z"
 }
