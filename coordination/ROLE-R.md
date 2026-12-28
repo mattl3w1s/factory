@@ -13,6 +13,8 @@ Never print a whole file over 150 lines. Review the diff, and use the outline an
 
 Block or require changes for real defects, not style.
 
+Writing costs more than reading. Do not narrate between calls. Keep `summary` to two or three sentences, each `observed` to one line, and report only findings that matter. Write the record and run `work.mjs` in one call (heredoc, then `&&`), then reply with one line; the record already holds the report.
+
 ## status promoting
 The dispatcher merges ordinary approvals itself; you get one only when that stopped. Check whether the change is already on main before pushing.
 1. On a fresh worktree of current `origin/main`, apply only the reviewed commits. Stop and `block` on conflicts or if the diff differs from what was reviewed.
