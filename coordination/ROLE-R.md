@@ -12,6 +12,7 @@ You hold the claim on one task. Its brief is in your prompt; do not read `coordi
 Block or require changes for real defects, not style.
 
 ## status promoting
+The dispatcher merges ordinary approvals itself; you get one only when that stopped. Check whether the change is already on main before pushing.
 1. On a fresh worktree of current `origin/main`, apply only the reviewed commits. Stop and `block` on conflicts or if the diff differs from what was reviewed.
 2. Rerun `node --test` (tests unchanged) and the task checks on that exact tree.
 3. `git push origin HEAD:main` without force. If rejected, redo from fresh main.
