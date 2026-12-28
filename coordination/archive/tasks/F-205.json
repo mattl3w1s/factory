@@ -1,0 +1,444 @@
+{
+  "id": "F-205",
+  "title": "Roadmap 7: offline statistics for repeated paired benchmark reports",
+  "kind": "code",
+  "priority": 4,
+  "depends_on": [],
+  "allowed_paths": [
+    "docs/tools/benchmark-stats.mjs",
+    "docs/autoresearch.md"
+  ],
+  "acceptance": [
+    "Add docs/tools/benchmark-stats.mjs: input one or more benchmark() report JSON files; pair trials by task and repeat between a named control and treatment; report verified rates, per-pair token differences and a deterministic seeded bootstrap interval. Output \"no conclusion\" below a stated minimum number of complete pairs or when usage is missing. Reject mismatched base commits.",
+    "--self-test with fixtures including a failed trial, missing usage and too few pairs. No protected path changes, no live solver trials, no new dependencies, missing telemetry is null and never zero. Run node --test."
+  ],
+  "status": "complete",
+  "claim": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "submitted_at": "2026-12-27T23:11:55.362Z",
+      "worker_id": "I-laptop-01",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "claimed_at": "2026-12-27T23:10:11.690Z",
+        "heartbeat_at": "2026-12-27T23:11:55.362Z",
+        "base_sha": "97dc85517548cd0d40db3ad3b4a6b343a8cbf663"
+      },
+      "candidate": {
+        "branch": "claude/f-205-benchmark-stats-laptop01",
+        "base_sha": "97dc85517548cd0d40db3ad3b4a6b343a8cbf663",
+        "head_sha": "23586776c782dab09dd2ad3d747bcce2bc8fed65",
+        "changed_paths": [
+          "docs/autoresearch.md",
+          "docs/tools/benchmark-stats.mjs"
+        ]
+      },
+      "summary": "Adds an offline tool that pairs benchmark() report trials by task and repeat (within each report) between a named control and treatment. It reports verified rates, per-pair token differences (treatment minus control) and a seeded percentile bootstrap interval for the mean total difference. It prints \"no conclusion\" below 5 complete pairs (can only be raised), on missing or all-zero usage, or on unpaired trials. It rejects mismatched base commits, repeated run IDs and changed variant context or focus limit. A lower treatment verified rate adds a caveat. Documented in docs/autoresearch.md.",
+      "commands": [
+        {
+          "command": "node docs/tools/benchmark-stats.mjs --self-test (node 24.11.0, host, candidate head)",
+          "expected": "pass",
+          "observed": "self-test passed. Fixtures cover a failed trial, missing and all-zero usage, too few pairs, unpaired trials, base mismatch, duplicates, determinism, argument order and CLI errors"
+        },
+        {
+          "command": "node --test (node 24.11.0, host, candidate head)",
+          "expected": "all pass",
+          "observed": "28 pass, 0 fail, 0 skipped"
+        },
+        {
+          "command": "benchmark() with the mock adapter (6 repeats, temporary project), then benchmark-stats.mjs on the saved report, run on the uncommitted candidate tree",
+          "expected": "report accepted; no conclusion because mock records no usage",
+          "observed": "12 verified trials, 6 pairs, conclusion \"no conclusion\", reasons usage_missing and too_few_complete_pairs"
+        },
+        {
+          "command": "git diff --check base head; git diff --name-only base head",
+          "expected": "clean, allowed paths only",
+          "observed": "clean; docs/autoresearch.md, docs/tools/benchmark-stats.mjs"
+        }
+      ],
+      "missing_evidence": [
+        "No report with real provider usage analyzed; numeric paths are tested on synthetic fixtures only",
+        "Bootstrap interval bounds not cross-checked against an independent implementation",
+        "Container check (factory-verify image) not run",
+        "No baseline fail-to-pass comparison: new tool"
+      ],
+      "limitations": [
+        "Pairs are resampled as independent; repeats of the same task are likely correlated",
+        "Reports do not record adapter, model, prompts or checks, so comparability across reports is not verified",
+        "The interval covers total tokens only; failed trials stay in the token comparison",
+        "No live solver trials, subagents or new dependencies"
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "actual_charges": null,
+        "subscription_coverage": null,
+        "explanation": "Session counters and quota not exposed to the worker."
+      },
+      "elapsed_ms": 103672,
+      "retries": 0,
+      "interventions": 0,
+      "provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "session_id": "b5cf02d7-e91c-49ab-8c2d-1a74615366c5",
+        "harness": "Claude Code",
+        "harness_version": "2.1.358",
+        "model": "Sonnet 5.6",
+        "provider": "Anthropic",
+        "model_version": "claude-sonnet-5-6",
+        "routing": "native Claude Code on owner laptop",
+        "effort": null,
+        "contribution": "F-205 implementation",
+        "evidence_source": "candidate 23586776c782dab09dd2ad3d747bcce2bc8fed65",
+        "uncertainty": "Billing, token counters and effort setting not verified. harness_version is from claude --version on the host. elapsed_ms covers claim to submission only."
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "reviewed_at": "2026-12-28T00:09:32.992Z",
+      "worker_id": "R-laptop-01",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "claimed_at": "2026-12-28T00:08:26.078Z",
+        "heartbeat_at": "2026-12-28T00:09:32.992Z",
+        "base_sha": "5c3580576c23241d6ace45e7324a4370150ae721"
+      },
+      "verdict": "approve",
+      "candidate": {
+        "branch": "claude/f-205-benchmark-stats-laptop01",
+        "base_sha": "97dc85517548cd0d40db3ad3b4a6b343a8cbf663",
+        "head_sha": "23586776c782dab09dd2ad3d747bcce2bc8fed65",
+        "changed_paths": [
+          "docs/autoresearch.md",
+          "docs/tools/benchmark-stats.mjs"
+        ]
+      },
+      "summary": "Meets both acceptance items. Only the two allowed paths change; no protected path, test or dependency change. Baseline tests and self-test pass on host and in the verify container; pairing, differences and bootstrap bounds agree with an independent computation. Two minor findings, neither blocking.",
+      "findings": [
+        {
+          "severity": "minor",
+          "path": "docs/tools/benchmark-stats.mjs",
+          "description": "The entry guard compares fileURLToPath(import.meta.url) with the raw process.argv[1]. When the script is invoked by an absolute path through a symlinked directory (observed with /tmp on macOS), it prints nothing and exits 0, including for --self-test. The documented repository-relative invocation works.",
+          "requested_change": "Follow-up: compare realpaths of both, as docs/tools/claude-usage-shim.mjs does."
+        },
+        {
+          "severity": "minor",
+          "path": "docs/tools/benchmark-stats.mjs",
+          "description": "From reading src/adapters.mjs, not reproduced: Pi usage accumulates per completed message, so a timed-out or cancelled Pi trial can carry partial but nonzero counts that the tool treats as complete. This can understate that variant's tokens. Failed status still lowers the verified rate and can raise the caveat.",
+          "requested_change": "Follow-up: flag pairs with non-verified trials or document that their token counts may be partial."
+        }
+      ],
+      "commands": [
+        {
+          "command": "git diff --name-only and --check base head; inspect .factory/project.json",
+          "expected": "only allowed paths, not denied, clean",
+          "observed": "docs/autoresearch.md, docs/tools/benchmark-stats.mjs; clean; docs is allowed and neither path is denied; tests unchanged from base"
+        },
+        {
+          "command": "mise exec -- node --test (node 24.11.0) on a detached worktree at head",
+          "expected": "all pass",
+          "observed": "28 pass, 0 fail, 0 skipped"
+        },
+        {
+          "command": "mise exec -- node docs/tools/benchmark-stats.mjs --self-test at head (relative path and real path)",
+          "expected": "pass",
+          "observed": "self-test passed"
+        },
+        {
+          "command": "same --self-test via the symlinked /tmp absolute path",
+          "expected": "pass",
+          "observed": "no output, exit 0; self-test did not run (minor finding 1)"
+        },
+        {
+          "command": "docker run --network none --read-only factory-verify:node24.11.0-age1.2.1: node --test and --self-test on a git archive of head",
+          "expected": "pass",
+          "observed": "28 pass, 0 fail, 0 skipped; self-test passed"
+        },
+        {
+          "command": "independent script: two synthetic reports, 24 pairs; compare differences, mean, verified count, argument order, duplicate input; 40000-resample Math.random bootstrap and normal approximation",
+          "expected": "agreement within Monte Carlo noise",
+          "observed": "differences, mean and counts match; tool interval [-1756, 2329], independent [-1780, 2313] and [-1745, 2334] in two runs, normal [-1788, 2296]; reversed file order same interval; duplicate report rejected"
+        },
+        {
+          "command": "src/cli.mjs benchmark with the default mock suite on a temporary repository, then benchmark-stats on the report; then three copies with injected usage and distinct run ids",
+          "expected": "report shape accepted; no conclusion without usage",
+          "observed": "accepted; no conclusion (usage_missing, too_few_complete_pairs); injected-usage copies gave 6 complete pairs and a conclusion. Mock trials in this fixture were not verified, so this checks report shape only"
+        }
+      ],
+      "missing_evidence": [
+        "No report with real provider usage",
+        "No baseline fail-to-pass comparison: new tool",
+        "No live solver trials or vendor integration tests"
+      ],
+      "limitations": [
+        "Pairs resampled as independent; repeats of a task are likely correlated, and a percentile bootstrap near 5 pairs is likely too narrow",
+        "Reports do not record adapter or model, so comparability across reports is the caller's responsibility",
+        "Reviewer is the same model family as the implementer, in a separate session and worker"
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "actual_charges": null,
+        "subscription_coverage": null,
+        "explanation": "Session counters and quota not exposed to the worker."
+      },
+      "elapsed_ms": 66914,
+      "retries": 1,
+      "interventions": 2,
+      "provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": "605c9ce8-1593-4f26-a56e-386aa034a8e4",
+        "harness": "Claude Code",
+        "harness_version": "2.1.358",
+        "model": "Sonnet 5.6",
+        "provider": "Anthropic",
+        "model_version": "claude-sonnet-5-6",
+        "routing": "native Claude Code on owner laptop",
+        "effort": "medium",
+        "contribution": "F-205 independent review",
+        "evidence_source": "candidate 23586776c782dab09dd2ad3d747bcce2bc8fed65",
+        "uncertainty": "Billing and token counters not verified. retries counts one rejected claim push; interventions counts two requests for a status update, work unchanged. elapsed_ms covers claim to submission."
+      }
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27T23:06:26.944Z",
+      "reason": "Owner directed implementing the docs/architecture.md roadmap.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "roadmap decomposition",
+        "evidence_source": "docs/architecture.md roadmap; owner direction to implement it; paired pilot record",
+        "uncertainty": "token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-28T00:07:32.857Z",
+      "reason": "Changes only allowed paths from its base; C checked diff scope (and self-test where code).",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "queue-only coordinator transitions",
+        "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
+        "uncertainty": "token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-28T00:08:26.078Z",
+      "reason": "R claims F-205 review of head 23586776c782dab09dd2ad3d747bcce2bc8fed65.",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": "605c9ce8-1593-4f26-a56e-386aa034a8e4",
+        "harness": "Claude Code",
+        "harness_version": "2.1.358",
+        "model": "Sonnet 5.6",
+        "provider": "Anthropic",
+        "model_version": "claude-sonnet-5-6",
+        "routing": "native Claude Code on owner laptop",
+        "effort": "medium",
+        "contribution": "F-205 review claim only",
+        "evidence_source": "origin/main 5c3580576c23241d6ace45e7324a4370150ae721",
+        "uncertainty": "Token counters and billing coverage not exposed."
+      }
+    },
+    {
+      "date": "2026-12-28T00:09:42.831Z",
+      "reason": "Authorize exact reviewed head 23586776c782dab09dd2ad3d747bcce2bc8fed65 (R approve; minor findings queued as follow-up).",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "queue-only coordinator transitions",
+        "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
+        "uncertainty": "token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-28T00:56:55.668Z",
+      "reason": "R claims F-205 promotion of reviewed head 23586776c782dab09dd2ad3d747bcce2bc8fed65.",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": "8132be58-d506-4206-8a1c-7b527c12e0c5",
+        "harness": "Claude Code",
+        "harness_version": "2.1.358",
+        "model": "Sonnet 5.6",
+        "provider": "Anthropic",
+        "model_version": "claude-sonnet-5-6",
+        "routing": "native Claude Code on owner laptop",
+        "effort": "medium",
+        "contribution": "F-205 promotion claim only",
+        "evidence_source": "origin/main 861d2d4815e5c344bb2b2f5c0e82bfb0585eb7d2",
+        "uncertainty": "Token counters and billing coverage not exposed."
+      }
+    },
+    {
+      "date": "2026-12-28T00:57:58.070Z",
+      "reason": "R promoted F-205 to main as 1674773bde20c5cac8fc3f698ac54b03bd319240.",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": "8132be58-d506-4206-8a1c-7b527c12e0c5",
+        "harness": "Claude Code",
+        "harness_version": "2.1.358",
+        "model": "Sonnet 5.6",
+        "provider": "Anthropic",
+        "model_version": "claude-sonnet-5-6",
+        "routing": "native Claude Code on owner laptop",
+        "effort": "medium",
+        "contribution": "F-205 promotion of the reviewed candidate, unchanged",
+        "evidence_source": "candidate 23586776c782dab09dd2ad3d747bcce2bc8fed65; integration 1674773bde20c5cac8fc3f698ac54b03bd319240",
+        "uncertainty": "Token counters and billing coverage not exposed. harness_version is from claude --version and effort from the session environment. elapsed_ms covers claim to this record."
+      }
+    },
+    {
+      "date": "2026-12-28T00:58:22.618Z",
+      "reason": "Integrated 1674773bde20c5cac8fc3f698ac54b03bd319240 is on main, matches the reviewed head, node --test passes.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "queue-only coordinator transitions",
+        "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
+        "uncertainty": "token usage not exposed"
+      },
+      "reviewed_head": "23586776c782dab09dd2ad3d747bcce2bc8fed65",
+      "integrated_sha": "1674773bde20c5cac8fc3f698ac54b03bd319240",
+      "terminal_evidence": {
+        "schema": 1,
+        "actor_role": "C",
+        "event": "task_complete",
+        "verification_outcome": "passed",
+        "pins": {
+          "code_integrated_sha": "1674773bde20c5cac8fc3f698ac54b03bd319240"
+        }
+      }
+    }
+  ],
+  "promotion": {
+    "promoted_at": "2026-12-28T00:57:58.070Z",
+    "worker_id": "R-laptop-01",
+    "role": "R",
+    "claim": {
+      "role": "R",
+      "worker_id": "R-laptop-01",
+      "claimed_at": "2026-12-28T00:56:55.668Z",
+      "heartbeat_at": "2026-12-28T00:57:58.070Z",
+      "base_sha": "861d2d4815e5c344bb2b2f5c0e82bfb0585eb7d2"
+    },
+    "reviewed_head": "23586776c782dab09dd2ad3d747bcce2bc8fed65",
+    "reviewed_base": "97dc85517548cd0d40db3ad3b4a6b343a8cbf663",
+    "integration_base": "741f620e1954b6ace654eca885d147834083af7a",
+    "integrated_sha": "1674773bde20c5cac8fc3f698ac54b03bd319240",
+    "review_attempt": 1,
+    "paths": [
+      "docs/autoresearch.md",
+      "docs/tools/benchmark-stats.mjs"
+    ],
+    "commands": [
+      {
+        "command": "git diff base head | git apply --index on a detached integration worktree at 741f620e1954b6ace654eca885d147834083af7a; compare blobs with head; git diff --check base head",
+        "expected": "applies, matches reviewed head, clean",
+        "observed": "two allowed paths only, both blobs identical to head, clean"
+      },
+      {
+        "command": "mise exec -- node --test (node 24.11.0) on integration; candidate changes no tests",
+        "expected": "all pass",
+        "observed": "34 pass, 0 fail, 0 skipped"
+      },
+      {
+        "command": "mise exec -- node docs/tools/benchmark-stats.mjs --self-test on integration",
+        "expected": "pass",
+        "observed": "self-test passed"
+      },
+      {
+        "command": "docker run --network none --read-only --user 65534:65534 factory-verify:node24.11.0-age1.2.1 on a git archive of the integration tree: node --test --test-reporter=tap, and the self-test",
+        "expected": "all pass",
+        "observed": "34 pass, 0 fail, 0 skipped; self-test passed"
+      },
+      {
+        "command": "src/cli.mjs benchmark with the default mock suite on integration (main changed src/benchmark.mjs since the candidate base), then benchmark-stats.mjs on the report",
+        "expected": "report accepted; no conclusion because mock records no usage",
+        "observed": "accepted; 2 pairs; no conclusion (usage_missing, too_few_complete_pairs)"
+      },
+      {
+        "command": "benchmark-stats.mjs on a synthetic aborted:true report: 6 pairs, injected usage, last treatment trial cancelled",
+        "expected": "record behavior; no acceptance item covers aborted reports",
+        "observed": "\"treatment used fewer tokens\" with caveat treatment_verified_rate_lower; the aborted marker is ignored"
+      },
+      {
+        "command": "git push origin HEAD:main (non-force)",
+        "expected": "fast-forward",
+        "observed": "741f620..1674773"
+      }
+    ],
+    "usage": {
+      "input_tokens": null,
+      "output_tokens": null,
+      "cache_read_tokens": null,
+      "cache_write_tokens": null,
+      "reported_cost": null,
+      "actual_charges": null,
+      "subscription_coverage": null,
+      "explanation": "Session counters and quota not exposed to the worker."
+    },
+    "elapsed_ms": 62402,
+    "retries": 0,
+    "interventions": 1,
+    "provenance": {
+      "role": "R",
+      "worker_id": "R-laptop-01",
+      "session_id": "8132be58-d506-4206-8a1c-7b527c12e0c5",
+      "harness": "Claude Code",
+      "harness_version": "2.1.358",
+      "model": "Sonnet 5.6",
+      "provider": "Anthropic",
+      "model_version": "claude-sonnet-5-6",
+      "routing": "native Claude Code on owner laptop",
+      "effort": "medium",
+      "contribution": "F-205 promotion of the reviewed candidate, unchanged",
+      "evidence_source": "candidate 23586776c782dab09dd2ad3d747bcce2bc8fed65; integration 1674773bde20c5cac8fc3f698ac54b03bd319240",
+      "uncertainty": "Token counters and billing coverage not exposed. harness_version is from claude --version and effort from the session environment. elapsed_ms covers claim to this record."
+    },
+    "limitations": [
+      "Not complete; C must verify integration.",
+      "Follow-up: current main marks shutdown-truncated reports aborted:true (added after the candidate base); the tool ignores it and can still give a conclusion. Suggest no conclusion or rejection for such reports.",
+      "The two minor review findings remain open (silent no-op via symlinked absolute path; partial Pi usage treated as complete).",
+      "No report with real provider usage; fixtures and usage are synthetic."
+    ]
+  }
+}
