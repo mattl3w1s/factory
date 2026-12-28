@@ -4156,14 +4156,8 @@
         "Dispatched Claude workers get BASH_MAX_OUTPUT_LENGTH set to a stated limit between 8000 and 16000, unless the operator already set it; FACTORY_TOOL_OUTPUT_CAP=0 is the control. Confirm from the installed CLI what it does with longer output and record that. poll.mjs --self-test covers default, operator value and control.",
         "Do not edit existing tests. node --test passes. No paid trials or new dependencies; unknown is never zero. State the hypothesis, the metric from the usage ledger or session profile, and what was not measured."
       ],
-      "status": "promoting",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-28T23:55:51.366Z",
-        "heartbeat_at": "2026-12-28T23:55:51.366Z",
-        "base_sha": "4182e5d773256127dcd2af6c96fe63f26fa9e739"
-      },
+      "status": "promoted",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -4451,8 +4445,96 @@
             "evidence_source": "origin/main 4182e5d773256127dcd2af6c96fe63f26fa9e739",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
+        },
+        {
+          "date": "2026-12-28T23:57:24.063Z",
+          "reason": "R recorded promote for F-241.",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "6a5f7d40-efae-4a28-869f-9b64d580506d",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "R recorded promote for F-241.",
+            "evidence_source": "origin/main 653f8f968c22c0f629999426f1610f4d139460f3",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
         }
-      ]
+      ],
+      "promotion": {
+        "promoted_at": "2026-12-28T23:57:24.063Z",
+        "reviewed_head": "3371dd56e57842f01296629f8a93eb8dd6f48255",
+        "reviewed_base": "b9b4673ee09e4c5bc634942c0534d6baa4a5b640",
+        "integration_base": "ab64f493f1e44478daa6482bb211852b35dcdb9f",
+        "integrated_sha": "653f8f968c22c0f629999426f1610f4d139460f3",
+        "review_attempt": 1,
+        "paths": [
+          "coordination/WORKER.md",
+          "coordination/poll.mjs"
+        ],
+        "worker_id": "R-laptop-01",
+        "role": "R",
+        "claim": {
+          "role": "R",
+          "worker_id": "R-laptop-01",
+          "claimed_at": "2026-12-28T23:55:51.366Z",
+          "heartbeat_at": "2026-12-28T23:55:51.366Z",
+          "base_sha": "4182e5d773256127dcd2af6c96fe63f26fa9e739"
+        },
+        "commands": [
+          {
+            "command": "git cherry-pick 3371dd56 on origin/main; compare added/removed lines with reviewed diff",
+            "expected": "no conflict, identical",
+            "observed": "Clean; identical; only coordination/WORKER.md and coordination/poll.mjs changed"
+          },
+          {
+            "command": "node coordination/poll.mjs --self-test",
+            "expected": "pass",
+            "observed": "30 checks passed"
+          },
+          {
+            "command": "node --test --test-reporter=dot",
+            "expected": "exit 0",
+            "observed": "Exit 0, SQLite experimental warning only"
+          },
+          {
+            "command": "node docs/tools/base-oracle.mjs --base ab64f493f1e44478daa6482bb211852b35dcdb9f --head 653f8f968c22c0f629999426f1610f4d139460f3",
+            "expected": "passed",
+            "observed": "{\"passed\":true,\"base\":\"ab64f493f1e44478daa6482bb211852b35dcdb9f\",\"head\":\"653f8f968c22c0f629999426f1610f4d139460f3\",\"failures\":[]}"
+          }
+        ],
+        "missing_evidence": [
+          "No token savings or quality measurement; no live subscription session"
+        ],
+        "limitations": [
+          "The mock-API CLI truncation check was not rerun at promotion; it was reproduced at review"
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "actual_charges": null,
+          "subscription_coverage": null,
+          "explanation": "Not exposed to the worker."
+        },
+        "elapsed_ms": 92697,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-01",
+          "session_id": "6a5f7d40-efae-4a28-869f-9b64d580506d",
+          "harness": "Claude Code",
+          "model": null,
+          "effort": "medium",
+          "routing": "native Claude Code on owner laptop",
+          "contribution": "promote F-241",
+          "evidence_source": "record.json",
+          "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+        }
+      }
     }
   ],
   "decisions": [
@@ -10054,5 +10136,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T23:55:51.366Z"
+  "updated_at": "2026-12-28T23:57:24.063Z"
 }
