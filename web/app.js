@@ -342,7 +342,19 @@ function parsePatch(patch){
     else if(line.startsWith('new mode '))file.change='mode changed';
     else if(line==='GIT binary patch'||line.startsWith('Binary files '))file.binary=true;
   }
-  return files;
+  return joinTypeChanges(files);
+}
+// Git writes a type change (file to symlink) as a delete and an add of one path; numstat counts it once.
+function joinTypeChanges(files){
+  const joined=[];
+  for(const f of files){
+    const prev=joined.at(-1);
+    if(prev?.path!==f.path||prev.change!=='deleted'||f.change!=='new file'){joined.push(f);continue;}
+    if(!prev.start&&f.start)prev.start=prev.lines.length+f.start;
+    prev.lines=prev.lines.concat(f.lines);
+    prev.added+=f.added;prev.removed+=f.removed;prev.binary||=f.binary;prev.change='type changed';
+  }
+  return joined;
 }
 function element(tag,className,content){
   const el=document.createElement(tag);
@@ -369,10 +381,13 @@ function fileBody(f,parent){
   if(f.binary){parent.append(element('p','','Binary content is shown only in the raw patch.'));return;}
   const code=element('div','code');parent.append(code);
   const first=f.start||1;
+  // A joined type change has a second header, which is not a removed or added line.
+  let hunk=!!f.start;
   paged(parent,f.lines.length-first,shown=>{
     const end=Math.min(f.lines.length-first,shown+PAGE_LINES),part=document.createDocumentFragment();
     for(const line of f.lines.slice(first+shown,first+end)){
-      const kind=!f.start?'':line.startsWith('@@')?'hunk':line[0]==='+'?'add':line[0]==='-'?'del':'';
+      if(line.startsWith('diff --git '))hunk=false;else if(line.startsWith('@@'))hunk=!!f.start;
+      const kind=!hunk?'':line.startsWith('@@')?'hunk':line[0]==='+'?'add':line[0]==='-'?'del':'';
       const long=line.length>LINE_CHARS;
       part.append(element('span',kind,long?line.slice(0,LINE_CHARS)+' … line shortened, see the raw patch':line||' '));
     }
