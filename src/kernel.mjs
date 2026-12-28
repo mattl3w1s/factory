@@ -80,9 +80,12 @@ export function removeRunContainers(runId,docker=args=>execFileSync('docker',arg
 export async function verifyChecks(root,checks,emit,signal,{runId,imageId=dockerImageId}={}){
   const outcomes=[];
   for(const check of checks) {
+    let outcome;const seen=[];
+    // A rerun can only expose flakiness; it never turns a failure into a pass.
+    for(let attempt=0;attempt<=(check.reruns||0);attempt++){
     if(signal?.aborted)throw Error('Cancelled');
     let passed=false,error,category,image;const stdout=[];
-    emit('check.start',{id:check.id,kind:check.kind});
+    emit('check.start',{id:check.id,kind:check.kind,...(attempt?{attempt}:{})});
     try{
       if(check.kind==='fileEquals')passed=verifyFile(root,check);
       else if(check.kind==='docker'){
@@ -100,10 +103,14 @@ export async function verifyChecks(root,checks,emit,signal,{runId,imageId=docker
         finally{try{execFileSync('docker',['rm','-f',name],{stdio:'ignore',timeout:5000});}catch{}}
       }else throw Error('Unknown check kind');
     }catch(e){error=e.message;}
-    const outcome={id:check.id,passed,error,...(image?{image}:{}),...(category?{category}:{})};
-    emit('check.result',{...outcome});
+    const current={id:check.id,passed,error,...(image?{image}:{}),...(category?{category}:{}),...(attempt?{attempt}:{})};
+    emit('check.result',{...current});
     // Not serialized into events or results: the list can be long.
-    if(check.inventory)Object.defineProperty(outcome,'tests',{value:passingTests(stdout)});
+    if(check.inventory)Object.defineProperty(current,'tests',{value:passingTests(stdout)});
+    seen.push(passed);outcome??=current;
+    if(passed||category)break;
+    }
+    if(seen.some(Boolean)&&!seen.every(Boolean)){outcome.flaky=true;emit('check.flaky',{id:check.id,attempts:seen});}
     outcomes.push(outcome);
   }
   return outcomes;
@@ -141,11 +148,16 @@ export class Kernel{
       writeFileSync(join(root,'contract.json'),contract,{mode:0o600});
       emit('contract.frozen',{base:spec.base,checks:checks.map(c=>({id:c.id,kind:c.kind})),policy,contractHash:digest(contract)});
       // Record which tests pass before any candidate change exists, and before inference.
-      const baseline=new Map(),inventoried=checks.filter(c=>c.inventory);
-      if(inventoried.length){
+      const baseline=new Map(),onBase=checks.filter(c=>c.inventory||c.base==='fail');
+      if(onBase.length){
         const pristine=join(root,'base');
         clone(project.repo,spec.base,pristine);
-        for(const outcome of await this.verify(pristine,inventoried,(kind,payload)=>emit('baseline.'+kind,payload),signal,{runId:id})){
+        for(const outcome of await this.verify(pristine,onBase,(kind,payload)=>emit('baseline.'+kind,payload),signal,{runId:id})){
+          if(checks.find(c=>c.id===outcome.id).base==='fail'){
+            // A check that already passes, or cannot run, proves nothing about the change.
+            if(outcome.passed||outcome.flaky||outcome.category)throw Error('Fail-to-pass check did not fail consistently on the base for a test reason: '+outcome.id);
+            continue;
+          }
           if(!outcome.passed||!outcome.tests?.length)throw Error('Baseline check did not pass with a test list: '+outcome.id);
           baseline.set(outcome.id,outcome.tests);
         }
@@ -225,6 +237,8 @@ export function loadProject(repo,configPath) {
   const config=JSON.parse(readFileSync(configPath||join(repo,'.factory','project.json'),'utf8'));
   if(!Array.isArray(config.checks)||config.checks.some(c=>!c.id||!['fileEquals','docker'].includes(c.kind)))throw Error('Invalid checks');
   if(new Set(config.checks.map(c=>c.id)).size!==config.checks.length)throw Error('Duplicate check IDs');
+  if(config.checks.some(c=>c.base!==undefined&&(c.base!=='fail'||c.kind!=='docker'||c.inventory!==undefined)))throw Error('Invalid base expectation');
+  if(config.checks.some(c=>c.reruns!==undefined&&(c.kind!=='docker'||![0,1,2].includes(c.reruns))))throw Error('Invalid check reruns');
   if(config.checks.some(c=>c.inventory!==undefined&&(c.inventory!=='tap'||c.kind!=='docker')))throw Error('Invalid check inventory');
   for(const p of [...(config.policy?.allow||[]),...(config.policy?.deny||[])])if(!safePath(p))throw Error('Invalid policy path');
   return {...config,repo,base:git(repo,'rev-parse','HEAD').trim(),demo:false,name:config.name||repo.split('/').at(-1)};

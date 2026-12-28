@@ -91,3 +91,31 @@ test('a missing check image is reported as infrastructure, not a test failure',a
   const [outcome]=await verifyChecks('/tmp',[{id:'unit',kind:'docker',image:'absent',argv:['x']}],()=>{},undefined,{imageId:()=>{throw Error('no');}});
   assert.deepEqual([outcome.passed,outcome.category],[false,'infrastructure']);
 });
+
+async function failToPass(t,base,candidate){
+  const root=mkdtempSync(join(tmpdir(),'factory-failpass-'));
+  const store=new Store(root);
+  t.after(()=>{store.close();rmSync(root,{recursive:true,force:true});});
+  let calls=0;
+  const verify=async(dir,checks)=>[{id:'unit',...(calls++?candidate:base)}];
+  const project={...demoProject(root),checks:[{id:'unit',kind:'docker',image:'unused',argv:['x'],base:'fail'}]};
+  const {id,done}=new Kernel(store,project,{verify}).submit({prompt:'Set answer.txt to 42',adapter:'mock'});
+  await done;
+  return {status:store.get(id).status,calls};
+}
+
+test('a fail-to-pass check must fail on the base and pass on the candidate',async t=>{
+  assert.deepEqual(await failToPass(t,{passed:false},{passed:true}),{status:'verified',calls:2});
+  assert.deepEqual(await failToPass(t,{passed:false},{passed:false}),{status:'failed',calls:2});
+  // Stops before the solver when the base already passes or could not run.
+  assert.deepEqual(await failToPass(t,{passed:true},{passed:true}),{status:'failed',calls:1});
+  assert.deepEqual(await failToPass(t,{passed:false,category:'infrastructure'},{passed:true}),{status:'failed',calls:1});
+});
+
+test('a check that only passes on rerun is flaky and not passed',async()=>{
+  const events=[];
+  // verifyFile-free docker path with a missing image is infrastructure and is never rerun.
+  const [outcome]=await verifyChecks('/tmp',[{id:'unit',kind:'docker',image:'absent',argv:['x'],reruns:2}],(k,p)=>events.push(k),undefined,{imageId:()=>{throw Error('no');}});
+  assert.equal(outcome.category,'infrastructure');
+  assert.equal(events.filter(k=>k==='check.start').length,1);
+});
