@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { brief, claim, handoff, outline } from '../coordination/work.mjs';
+import { brief, claim, discard, handoff, outline, prepare } from '../coordination/work.mjs';
 import { promote } from '../coordination/promote.mjs';
 
 function fixture(t) {
@@ -134,4 +134,19 @@ test('the outline lists top-level names with line numbers and is bounded', () =>
   assert.doesNotMatch(text, /inner|style|x\.md/);
   assert.equal(outline(['docs/x.md'], p => [p], read), '');
   assert.ok(outline(['web/'], () => Array.from({ length: 12 }, (_, i) => i + '.js'), read, 100).length < 140);
+});
+
+test('a prepared worktree is pinned to the claim base, reused and removable', t => {
+  const f = fixture(t), task = claim(f.cwd, 'F-001', f.I);
+  f.git('fetch', '-q', 'origin');
+  const ready = prepare(f.cwd, task);
+  t.after(() => rmSync(ready.dir, { recursive: true, force: true }));
+  assert.equal(ready.sha, f.start);
+  writeFileSync(join(ready.dir, 'unfinished.txt'), 'x');
+  assert.equal(prepare(f.cwd, task).dir, ready.dir);
+  assert.equal(readFileSync(join(ready.dir, 'unfinished.txt'), 'utf8'), 'x');
+  assert.equal(f.git('status', '--porcelain', '--untracked-files=no'), '');
+  discard(f.cwd, ready.dir);
+  assert.ok(!existsSync(ready.dir));
+  assert.equal(prepare(f.cwd, { id: 'F-001', status: 'promoting' }), null);
 });

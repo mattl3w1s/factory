@@ -5,7 +5,7 @@ You hold the claim on one task. Its brief is in your prompt; do not read `coordi
 Never print a whole file over 150 lines. Review the diff, and use the outline and `grep -n` to read only the ranges around it.
 
 ## status reviewing
-1. Fetch the candidate branch and check out its exact `head_sha` in a worktree outside this checkout.
+1. Use the prepared worktree at the candidate's exact `head_sha` (create it if none was given). Put independent commands in one call.
 2. Check the diff against the task's acceptance and `allowed_paths`. No tests, verifier, kernel, policy, benchmark, `.factory/` or other protected path may change.
 3. Reproduce the checks yourself (`node --test` and the task's own; where practical show they fail on the base). Say what you did not run.
 4. Record with `node coordination/work.mjs review <ID> record.json`:
