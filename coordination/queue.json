@@ -3793,14 +3793,8 @@
         "Show how long each finished run took and the elapsed time of an active one, from timestamps the API already returns. A \"Run again\" button copies the selected run prompt and settings into the form without submitting.",
         "web/ only, existing API, textContent only, no dependencies, unknown is never zero, no sideways scroll at 390px. Check in a real browser with a fixture and run node --test."
       ],
-      "status": "promoting",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-28T03:27:25.471Z",
-        "heartbeat_at": "2026-12-28T03:27:25.471Z",
-        "base_sha": "2d7a3135dd22ac3078cb2a0bd3bf8e7030988cad"
-      },
+      "status": "promoted",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -4335,8 +4329,100 @@
             "evidence_source": "origin/main 2d7a3135dd22ac3078cb2a0bd3bf8e7030988cad",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
+        },
+        {
+          "date": "2026-12-28T03:28:27.969Z",
+          "reason": "R recorded promote for F-214.",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "8a1d7e41-18b5-4174-b276-7c5df5b88ed6",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "R recorded promote for F-214.",
+            "evidence_source": "origin/main 42ebc335f1cc2ad5db89ba52ee3231ac12911b9c",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
         }
-      ]
+      ],
+      "promotion": {
+        "promoted_at": "2026-12-28T03:28:27.969Z",
+        "reviewed_head": "15c1ebfd1d4d97f024c66a4d2a15210d6087711f",
+        "reviewed_base": "3c7b7dc1c71e87854f195f8f94ee7596910e5012",
+        "integration_base": "c5816c81098076df2c532b8e7e1d5aadb32cf6d8",
+        "integrated_sha": "42ebc335f1cc2ad5db89ba52ee3231ac12911b9c",
+        "review_attempt": 2,
+        "paths": [
+          "web/app.js",
+          "web/index.html",
+          "web/style.css"
+        ],
+        "worker_id": "R-laptop-01",
+        "role": "R",
+        "claim": {
+          "role": "R",
+          "worker_id": "R-laptop-01",
+          "claimed_at": "2026-12-28T03:27:25.471Z",
+          "heartbeat_at": "2026-12-28T03:27:25.471Z",
+          "base_sha": "2d7a3135dd22ac3078cb2a0bd3bf8e7030988cad"
+        },
+        "commands": [
+          {
+            "command": "git cherry-pick f256a13 15c1ebf on origin/main c5816c8; compare git diff 3c7b7dc..15c1ebf with c5816c8..42ebc33 (index lines ignored)",
+            "expected": "no conflicts, identical diff, web/ only",
+            "observed": "no conflicts; identical; web/app.js, web/index.html, web/style.css"
+          },
+          {
+            "command": "node --check web/app.js && node --test",
+            "expected": "all pass, tests unchanged",
+            "observed": "37 pass, 0 fail, 0 skipped"
+          },
+          {
+            "command": "Headless Google Chrome at 390 and 1280 wide on the integrated web/, local fixture server with a fake API (script not published)",
+            "expected": "finished and live active times; interrupted Unknown; Run again fills the form without POST; markup not executed; no sideways scroll or exceptions",
+            "observed": "Both widths: finished 1m 23s; active elapsed advanced; two interrupted runs Unknown; 0 event requests for unselected interrupted runs; Run again filled prompt and settings (90500ms as 91s), 0 POSTs; markup not executed; scrollWidth equal to viewport; no exceptions"
+          },
+          {
+            "command": "git push origin HEAD:main",
+            "expected": "non-force fast-forward",
+            "observed": "c5816c8..42ebc33; ls-remote main is 42ebc33"
+          }
+        ],
+        "missing_evidence": [
+          "Not checked against a real kernel run or real stored history",
+          "Only Chrome",
+          "Long-history paging and unavailable-setting notice not exercised at promotion"
+        ],
+        "limitations": [
+          "Fixture data only",
+          "Duration includes queued time and elapsed time uses the browser clock"
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "actual_charges": null,
+          "subscription_coverage": null,
+          "explanation": "Not exposed to the worker."
+        },
+        "elapsed_ms": 62498,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-01",
+          "session_id": "8a1d7e41-18b5-4174-b276-7c5df5b88ed6",
+          "harness": "Claude Code",
+          "model": null,
+          "effort": "medium",
+          "routing": "native Claude Code on owner laptop",
+          "contribution": "promote F-214",
+          "evidence_source": "record.json",
+          "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+        }
+      }
     },
     {
       "id": "F-215",
@@ -8878,5 +8964,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T03:27:25.471Z"
+  "updated_at": "2026-12-28T03:28:27.969Z"
 }
