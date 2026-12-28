@@ -3761,14 +3761,8 @@
         "benchmark-stats entry guard compares realpaths like docs/tools/claude-usage-shim.mjs; failed or interrupted Pi trials with partial counts are treated as missing usage; run-efficiency labels an incomplete stream turn count as a lower bound; a just-finished dashboard run must not briefly show an incomplete event stream. Read the archived F-203, F-204 and F-205 review findings with docs/tools/queue-task.mjs.",
         "No protected path changes, no live solver trials, no new dependencies, missing telemetry is null and never zero. Run node --test."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-28T01:05:02.118Z",
-        "heartbeat_at": "2026-12-28T01:05:02.118Z",
-        "base_sha": "3c093eeeb173bcfb42b18ba99ec1e9900628f6f2"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -3868,7 +3862,134 @@
           }
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-28T01:06:19.953Z",
+          "worker_id": "R-laptop-01",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "claimed_at": "2026-12-28T01:05:02.118Z",
+            "heartbeat_at": "2026-12-28T01:06:19.953Z",
+            "base_sha": "3c093eeeb173bcfb42b18ba99ec1e9900628f6f2"
+          },
+          "verdict": "approve",
+          "summary": "Approve head 00f4560. All four source findings are addressed within the allowed paths, no protected path changes, no new dependencies, missing usage stays null. New self-test assertions fail against the base implementations and pass on the candidate; the dashboard race was reproduced on base and is absent on head. Two minor items are follow-ups and do not block.",
+          "findings": [
+            {
+              "severity": "minor",
+              "path": "docs/autoresearch.md",
+              "description": "The sentence \"Failed trials stay in the token comparison\" is now wrong: a failed or cancelled trial makes its pair incomplete. The file is outside allowed_paths; docs/usage.md and the tool header state the new behavior.",
+              "requested_change": "Queue a docs follow-up."
+            },
+            {
+              "severity": "minor",
+              "path": "docs/tools/benchmark-stats.mjs",
+              "description": "The rule is broader than the acceptance wording: one failed or cancelled trial of any adapter, including a verification-only failure, gives no conclusion for the whole comparison. Conservative and documented; reports carry no adapter or failure cause, and adding them needs the protected src/benchmark.mjs.",
+              "requested_change": "Owner or C may decide whether a narrower rule is wanted."
+            },
+            {
+              "severity": "note",
+              "path": "web/app.js",
+              "description": "From reading the code, not reproduced: if the events request fails, the poll no longer re-renders the summary, so it keeps the previous status until a request succeeds. The run list still updates and the error is shown.",
+              "requested_change": null
+            },
+            {
+              "severity": "note",
+              "path": "docs/tools/benchmark-stats.mjs",
+              "description": "Importing the module when process.argv[1] names a nonexistent file now throws ENOENT. Observed also in docs/tools/claude-usage-shim.mjs, the pattern the acceptance names; no importer of analyze found.",
+              "requested_change": null
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --check, --stat and full diff be7df9f 00f4560; compare base with origin/main outside coordination/",
+              "expected": "allowed paths only, clean, base still current",
+              "observed": "four allowed paths, no tests or protected paths; clean; no non-coordination changes on main since base"
+            },
+            {
+              "command": "mise exec -- node --test --test-reporter=tap (node 24.11.0, head)",
+              "expected": "all pass",
+              "observed": "34 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "benchmark-stats.mjs --self-test and run-efficiency.mjs --self-test (head)",
+              "expected": "pass",
+              "observed": "both passed"
+            },
+            {
+              "command": "docker run --network none --read-only --user 65534:65534 factory-verify:node24.11.0-age1.2.1 on a git archive of head: node --test and both self-tests",
+              "expected": "all pass",
+              "observed": "34 pass, 0 fail, 0 skipped; both passed"
+            },
+            {
+              "command": "base implementations with head self-test blocks",
+              "expected": "fail",
+              "observed": "benchmark-stats exit 1 (completePairs 6, expected 5); run-efficiency exit 1"
+            },
+            {
+              "command": "R-written node vm probe with fake DOM loading web/app.js at base and head: run finishes between polls and during an event request",
+              "expected": "base shows a verified run with an incomplete stream, head does not",
+              "observed": "base 1 bad render per case; head 0; final turns and tool calls correct in both"
+            },
+            {
+              "command": "node --check web/app.js",
+              "expected": "pass",
+              "observed": "pass"
+            }
+          ],
+          "missing_evidence": [
+            "Dashboard not checked in a real browser; probe uses a fake DOM and is not published",
+            "No real provider run or benchmark report",
+            "Whether a Pi trial ending no_change or unverified can carry partial counts was not checked",
+            "No vendor integration tests"
+          ],
+          "limitations": [
+            "Approval covers only head 00f456060bf8e0b616c94bfba3126b979f440b42",
+            "Symlink guard checked through the candidate self-test, which creates a symlink"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Session counters and quota not exposed to the worker."
+          },
+          "elapsed_ms": 77835,
+          "retries": 1,
+          "interventions": 1,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "2baae355-da90-4fde-87e4-5df048de9959",
+            "harness": "Claude Code (Claude Agent SDK)",
+            "harness_version": "2.1.358",
+            "model": "Sonnet 5.6",
+            "provider": "Anthropic",
+            "model_version": "claude-sonnet-5-6",
+            "routing": "native Claude Code on owner laptop",
+            "effort": "medium",
+            "contribution": "Independent review of F-211 attempt 1",
+            "evidence_source": "candidate 00f456060bf8e0b616c94bfba3126b979f440b42",
+            "uncertainty": "Token counters and billing coverage not exposed. effort is from the session environment and harness_version from claude --version. elapsed_ms covers claim to review record. retries counts one rerun of the R dashboard probe after its fixture was corrected; interventions counts one status request, work unchanged."
+          },
+          "candidate": {
+            "branch": "claude/f-211-review-followups-laptop01",
+            "base_sha": "be7df9f5378b6c555b029b5a51a7869d4cda1b32",
+            "head_sha": "00f456060bf8e0b616c94bfba3126b979f440b42",
+            "changed_paths": [
+              "docs/tools/benchmark-stats.mjs",
+              "docs/tools/run-efficiency.mjs",
+              "docs/usage.md",
+              "web/app.js"
+            ]
+          }
+        }
+      ],
       "history": [
         {
           "date": "2026-12-28T01:01:30.489Z",
@@ -3919,6 +4040,25 @@
             "contribution": "F-211 review claim only",
             "evidence_source": "origin/main 3c093eeeb173bcfb42b18ba99ec1e9900628f6f2",
             "uncertainty": "Token counters and billing coverage not verified. effort is from the session environment."
+          }
+        },
+        {
+          "date": "2026-12-28T01:06:19.953Z",
+          "reason": "R reviewed F-211 attempt 1: approve 00f456060bf8e0b616c94bfba3126b979f440b42.",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "2baae355-da90-4fde-87e4-5df048de9959",
+            "harness": "Claude Code (Claude Agent SDK)",
+            "harness_version": "2.1.358",
+            "model": "Sonnet 5.6",
+            "provider": "Anthropic",
+            "model_version": "claude-sonnet-5-6",
+            "routing": "native Claude Code on owner laptop",
+            "effort": "medium",
+            "contribution": "Independent review of F-211 attempt 1",
+            "evidence_source": "candidate 00f456060bf8e0b616c94bfba3126b979f440b42",
+            "uncertainty": "Token counters and billing coverage not exposed. effort is from the session environment and harness_version from claude --version. elapsed_ms covers claim to review record. retries counts one rerun of the R dashboard probe after its fixture was corrected; interventions counts one status request, work unchanged."
           }
         }
       ]
@@ -8223,5 +8363,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T01:05:02.118Z"
+  "updated_at": "2026-12-28T01:06:19.953Z"
 }
