@@ -151,9 +151,13 @@ test('a prepared worktree is pinned to the claim base, reused and removable', t 
   assert.equal(prepare(f.cwd, { id: 'F-001', status: 'promoting' }), null);
 });
 
-test('a protected path is never merged without a model, even if the task allows it', async t => {
-  const f = fixture(t), task = approved(f);
-  writeFileSync(join(f.cwd, '.factory/project.json'), JSON.stringify({ policy: { deny: ['docs/'] }, checks: [{ id: 'unit', kind: 'docker', image: 'x', argv: ['t'] }] }));
-  const result = await promote(f.cwd, task, f.R, { verify: async () => { throw Error('must not run'); } });
-  assert.match(result.reason, /protected/);
+test('protected paths, including whole directories, are never merged without a model', async t => {
+  for (const policy of [{ deny: ['docs'] }, { deny: ['docs/a.md'] }, { allow: ['src'] }]) {
+    const f = fixture(t), task = approved(f);
+    writeFileSync(join(f.cwd, '.factory/project.json'), JSON.stringify({ policy, checks: [{ id: 'unit', kind: 'docker', image: 'x', argv: ['t'] }] }));
+    const before = main(f);
+    const result = await promote(f.cwd, task, f.R, { verify: async () => { throw Error('must not run'); } });
+    assert.match(result.reason, /Protected path|write scope/);
+    assert.equal(main(f), before);
+  }
 });

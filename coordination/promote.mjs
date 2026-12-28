@@ -5,7 +5,7 @@ import { spawnSync } from 'node:child_process';
 import { chmodSync, existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { loadProject, missingTests, verifyChecks } from '../src/kernel.mjs';
+import { checkScope, loadProject, missingTests, verifyChecks } from '../src/kernel.mjs';
 import { handoff } from './work.mjs';
 
 function git(cwd, args, allowFail) {
@@ -47,7 +47,9 @@ export async function promote(cwd, task, who, { verify = verifyChecks } = {}) {
       const commits = git(repo, ['rev-list', '--reverse', candidate.base_sha + '..' + candidate.head_sha]).split('\n').filter(Boolean);
       const paths = git(repo, ['diff', '--name-only', candidate.base_sha + '...' + candidate.head_sha]).split('\n').filter(Boolean);
       if (!commits.length || !paths.length) return { done: false, reason: 'candidate is empty' };
-      if (paths.some(p => !inside(p, task.allowed_paths) || inside(p, project.policy.deny))) return { done: false, reason: 'path outside the task or protected' };
+      if (paths.some(p => !inside(p, task.allowed_paths))) return { done: false, reason: 'path outside the task' };
+      // The kernel's own rule: the project's allowed and protected prefixes.
+      try { checkScope(paths, project.policy); } catch (e) { return { done: false, reason: e.message }; }
       // The reviewer saw the candidate against its base. If code has moved since,
       // identical files and passing tests do not rule out interference.
       const moved = git(repo, ['diff', '--name-only', candidate.base_sha, base, '--', '.', ':(exclude)coordination/queue.json', ':(exclude)coordination/archive', ':(exclude,glob)**/*.md']);
