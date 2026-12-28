@@ -4452,8 +4452,14 @@
         "coordination/poll.mjs runs the cleanup for the just-merged task after a promotion; a cleanup failure is logged and never fails the promotion. README.md documents the tool and the one-off sweep.",
         "--self-test uses a local bare repository and covers each delete and keep case. Do not edit existing tests. node --test passes. No model calls or new dependencies. Say what was not run."
       ],
-      "status": "promotion_ready",
-      "claim": null,
+      "status": "promoting",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "claimed_at": "2026-12-28T22:08:59.112Z",
+        "heartbeat_at": "2026-12-28T22:08:59.112Z",
+        "base_sha": "4cd49fc552ae906964244d7a15766c32d48f3e37"
+      },
       "attempts": [
         {
           "attempt": 1,
@@ -4697,6 +4703,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "R recorded review for F-236.",
             "evidence_source": "origin/main 4d6409718a1edf6f0589a203d1ee18427b4a72db",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-28T22:08:59.112Z",
+          "reason": "R claims F-236 (promoting).",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": null,
+            "harness": "Claude Code",
+            "model": null,
+            "effort": null,
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "R claims F-236 (promoting).",
+            "evidence_source": "origin/main 4cd49fc552ae906964244d7a15766c32d48f3e37",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -10254,5 +10276,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T22:08:07.355Z"
+  "updated_at": "2026-12-28T22:08:59.112Z"
 }
