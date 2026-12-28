@@ -7,6 +7,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { brief, claim, discard, outline, prepare } from './work.mjs';
 import { promote } from './promote.mjs';
+import { coordinate } from './coordinate.mjs';
+import { archivePath, restore } from '../docs/tools/queue-archive.mjs';
 
 const GIT_MAX_BUFFER = 16 * 1024 * 1024;
 const INVALID_OWNED_CLAIM = 'Owned claim has invalid timestamps or base pin; reconcile.';
@@ -82,7 +84,10 @@ function claudeDispatchArgs(host, prompt) {
 async function tidy(id) {
   try {
     const { cleanup } = await import('../docs/tools/branch-cleanup.mjs');
-    const r = cleanup(process.cwd(), readQueue(), { apply: true, only: id });
+    const queue = readQueue();
+    // The coordinator may already have archived this task; cleanup needs its full record.
+    queue.tasks = queue.tasks.map(t => t.id === id && t.archived ? restore(t, git('show', 'origin/main:' + archivePath(id)) + '\n') : t);
+    const r = cleanup(process.cwd(), queue, { apply: true, only: id });
     console.log('Cleanup '+id+': '+r.branches.delete.length+' branches, '+r.worktrees.remove.length+' worktrees removed; kept '+
       JSON.stringify([...Object.keys(r.branches.kept),...Object.keys(r.worktrees.kept)]));
   } catch(e) { console.error('Cleanup failed for '+id+': '+e.message); }
@@ -169,6 +174,9 @@ async function main() {
   if(git('status','--porcelain')) throw Error('Use a dedicated clean dispatch checkout.');
   const watch=process.argv.includes('--watch');
   for(;;) {
+    // Routine transitions need no model. A failure never stops the worker.
+    try{coordinate(process.cwd(),{worker});}
+    catch(e){console.error('Coordinator failed: '+e.message);}
     let queue;
     try{queue=readQueue();}
     catch(e){if(!watch)throw e;console.error(e.message);await sleep(60000);continue;}
@@ -218,7 +226,7 @@ async function main() {
     if(!after||JSON.stringify(after)===before||['claimed','reviewing','promoting'].includes(after.status)&&after.claim?.worker_id===worker)
       throw Error('No completed handoff or claim remains owned; stopped to avoid repeated inference. Inspect queue/worktree.');
     if(ready) discard(process.cwd(),ready.dir);
-    if(role==='R' && after.status==='promoted') await tidy(task.id);
+    if(role==='R' && ['promoted','complete'].includes(after.status)) await tidy(task.id);
     if(!watch) return;
     await sleep(60000);
   }
