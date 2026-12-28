@@ -3806,14 +3806,8 @@
         "For a failed run show which check failed, its category (infrastructure or test), the image ID when reported, and from check.inventory events how many baseline tests went missing with examples, plus the last check output lines.",
         "web/ only, existing API, textContent only, no dependencies, unknown is never zero, no sideways scroll at 390px. Check in a real browser with a fixture and run node --test."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-28T03:31:37.404Z",
-        "heartbeat_at": "2026-12-28T03:31:37.404Z",
-        "base_sha": "0a9ed85d474ab40414a7057cd9701ba553b20ad1"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -3884,7 +3878,85 @@
           }
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-28T03:36:37.491Z",
+          "verdict": "approve",
+          "summary": "Meets acceptance. web/app.js and web/style.css only (style change is appended rules), existing API, textContent only, no dependencies, missing values not shown as zero. 37/37 tests pass; own headless Chrome fixture shows the required facts with no sideways scroll or markup injection, and the base shows no such section. No blocking defects found.",
+          "findings": [],
+          "candidate": {
+            "branch": "i-laptop-01/F-215",
+            "base_sha": "b495e2a124885f36c642569e12b40ad9fc429757",
+            "head_sha": "fbea2500e6ac312a74c7ae08838ba7f62c6a3612",
+            "changed_paths": [
+              "web/app.js",
+              "web/style.css"
+            ]
+          },
+          "worker_id": "R-laptop-01",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "claimed_at": "2026-12-28T03:31:37.404Z",
+            "heartbeat_at": "2026-12-28T03:31:37.404Z",
+            "base_sha": "0a9ed85d474ab40414a7057cd9701ba553b20ad1"
+          },
+          "commands": [
+            {
+              "command": "node --test (candidate head, Node 24.11.0)",
+              "expected": "all pass",
+              "observed": "37 tests, 37 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "git diff b495e2a fbea250; git diff --stat b495e2a origin/main",
+              "expected": "only web/ changes; main has not touched web/",
+              "observed": "web/app.js and web/style.css only; origin/main differs from candidate base only in coordination/queue.json"
+            },
+            {
+              "command": "own headless Chrome script against createDashboard with a fixture Store (inventory failure with 1100+ output lines and hostile/long strings, infrastructure failure, baseline failure, solver error, verified run) at 390, 320 and 1280px",
+              "expected": "required facts, scrollWidth equals viewport, no injected elements, no exceptions, stable across polls",
+              "observed": "all met; 10 of 12 missing examples, last output lines from 1081 on; absent for the verified run; screenshot at 390px inspected"
+            },
+            {
+              "command": "same script against base b495e2a",
+              "expected": "no failure section",
+              "observed": "no failure section in any case"
+            }
+          ],
+          "missing_evidence": [
+            "No real Docker-backed failed run; events and results were fixtures shaped from src/kernel.mjs"
+          ],
+          "limitations": [
+            "Browsers other than Chrome not checked",
+            "No automated UI test exists or was added (tests outside allowed_paths)",
+            "A baseline check that passed but yielded no test list, and a check that threw on invalid configuration, are labelled Test; the run or check error is shown with it"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 300087,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "d3ba4e16-52e2-4412-b997-4906a4140b5b",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "review F-215",
+            "evidence_source": "record.json",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        }
+      ],
       "history": [
         {
           "date": "2026-12-28T02:38:26.509Z",
@@ -3963,6 +4035,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "R claims F-215 (reviewing).",
             "evidence_source": "origin/main 0a9ed85d474ab40414a7057cd9701ba553b20ad1",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-28T03:36:37.491Z",
+          "reason": "R recorded review for F-215.",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "d3ba4e16-52e2-4412-b997-4906a4140b5b",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "R recorded review for F-215.",
+            "evidence_source": "origin/main bf44bf5d895c985781b7653307d989549d23560f",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -8652,5 +8740,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T03:36:17.344Z"
+  "updated_at": "2026-12-28T03:36:37.491Z"
 }
