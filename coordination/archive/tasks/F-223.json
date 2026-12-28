@@ -1,0 +1,471 @@
+{
+  "id": "F-223",
+  "title": "Find class methods in the fallback symbol lookup",
+  "kind": "code",
+  "priority": 16,
+  "depends_on": [
+    "F-222"
+  ],
+  "allowed_paths": [
+    "src/context.mjs",
+    "docs/context.md",
+    "docs/tools/symbol-recall.mjs",
+    "docs/tools/outline-check.mjs"
+  ],
+  "acceptance": [
+    "The declaration-regex fallback finds JavaScript and TypeScript class and object methods without matching control statements or calls. docs/tools/symbol-recall.mjs shows method recall improved and no other kind worse.",
+    "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not.",
+    "Fixture includes if/for/while/switch/catch, calls, object methods, get/set, static, async, #private and multi-line signatures; report false positives, which must be zero. outline omits function-local declarations by default and says so; on src/context.mjs it is not truncated at limit 100. symbol-recall --self-test passes with a noexec temp directory."
+  ],
+  "status": "complete",
+  "claim": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "submitted_at": "2026-12-28T05:17:51.645Z",
+      "candidate": {
+        "branch": "factory/F-223",
+        "base_sha": "ce470a79e4f345f396ce658b1fc6e491ce1d6057",
+        "head_sha": "e3b5a98554dfc10025b921c37d17411d9f3a3ae4",
+        "changed_paths": [
+          "docs/context.md",
+          "docs/tools/symbol-recall.mjs",
+          "src/context.mjs"
+        ]
+      },
+      "summary": "The regex fallback now finds JS/TS class and object-literal methods using a brace heuristic over source with comments, strings, templates and regexes blanked. outline omits function-local declarations by default in JS/TS files and reports omittedLocals/localsNote. On the extended fixture, method recall is 0/12 on base and 12/12 on head, with no false positives; function 2/2 and class 3/3 are unchanged, collision goes from 1/2 to 2/2. The symbol-recall self-test no longer executes files stored in the temp directory; its stand-ins are links to the script, which is now mode 100755.",
+      "worker_id": "I-laptop-01",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "claimed_at": "2026-12-28T05:13:50.985Z",
+        "heartbeat_at": "2026-12-28T05:13:50.985Z",
+        "base_sha": "ce470a79e4f345f396ce658b1fc6e491ce1d6057"
+      },
+      "commands": [
+        {
+          "command": "node --test --test-reporter=dot",
+          "expected": "all pass",
+          "observed": "exit 0"
+        },
+        {
+          "command": "node docs/tools/symbol-recall.mjs --self-test",
+          "expected": "pass",
+          "observed": "passed"
+        },
+        {
+          "command": "node docs/tools/symbol-recall.mjs (head), and the same script against ce470a7 src",
+          "expected": "method recall improved, no kind worse, zero false positives",
+          "observed": "base method 0/12, collision 1/2; head method 12/12, collision 2/2; function and class equal; falsePositives [] on both; universal-ctags unavailable"
+        },
+        {
+          "command": "TMPDIR=<HFS+ image mounted noexec> node docs/tools/symbol-recall.mjs --self-test",
+          "expected": "pass on head",
+          "observed": "mount shows noexec and a probe script got EACCES; head passed (rerun on final code); the base script failed with EACCES"
+        },
+        {
+          "command": "node docs/tools/outline-check.mjs",
+          "expected": "pass",
+          "observed": "ok true"
+        },
+        {
+          "command": "outline('.', 'src/context.mjs', {limit:100, backend:'regex'})",
+          "expected": "not truncated",
+          "observed": "34 entries, truncated false, 126 locals omitted"
+        },
+        {
+          "command": "regex symbols over 64 tracked .mjs/.js files",
+          "expected": "informational",
+          "observed": "14 methods reported, in kernel.mjs and store.mjs; recall over the repository was not measured"
+        }
+      ],
+      "missing_evidence": [
+        "Universal Ctags is not installed, so the real Ctags backend was not run; only stand-ins exercised that path, including its local filtering only indirectly",
+        "No model calls or paid trials; effect on agent behaviour, tokens or cost is unknown"
+      ],
+      "limitations": [
+        "Heuristic, not a parser: arrow-function properties, computed or quoted names and bodiless signatures are not listed; unusual TypeScript types or JSX may mislead brace tracking",
+        "Local omission applies to JS/TS only; other file types are labelled unfiltered",
+        "The context CLI has no flag to include locals (context-cli.mjs is outside allowed_paths); only the operation argument does",
+        "symbol-recall self-test now needs the script's executable bit, node on PATH and symlink support",
+        "Zero false positives is measured on the small fixture only"
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "actual_charges": null,
+        "subscription_coverage": null,
+        "explanation": "Not exposed to the worker."
+      },
+      "elapsed_ms": 240660,
+      "provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "session_id": "dc57e42d-3932-440b-a903-4c924539f3e6",
+        "harness": "Claude Code",
+        "model": null,
+        "effort": "medium",
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "submit F-223",
+        "evidence_source": "record.json",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "reviewed_at": "2026-12-28T05:20:47.459Z",
+      "verdict": "approve",
+      "summary": "Changes stay within allowed_paths. Method recall on the fixture goes from 0/12 to 12/12 with no false positives, collision 1/2 to 2/2, function and class unchanged. Tests and task checks reproduced. One low-severity performance finding, not blocking.",
+      "findings": [
+        {
+          "severity": "low",
+          "path": "src/context.mjs",
+          "description": "scanScript.offsetOf re-splits the whole file for every declaration, and outline now resolves all declarations before applying the limit, so time is quadratic. Regex-backend outline of generated one-declaration-per-line JS: 2000 lines 87 ms, 8000 lines 1.1 s, 35000 lines (490 KB, under the 512 KiB cap) 26 s, synchronous. symbols on the same 35000-line file took 55 ms.",
+          "requested_change": "Follow-up: split the text into lines once in scanScript and reuse it in offsetOf."
+        }
+      ],
+      "candidate": {
+        "branch": "factory/F-223",
+        "base_sha": "ce470a79e4f345f396ce658b1fc6e491ce1d6057",
+        "head_sha": "e3b5a98554dfc10025b921c37d17411d9f3a3ae4",
+        "changed_paths": [
+          "docs/context.md",
+          "docs/tools/symbol-recall.mjs",
+          "src/context.mjs"
+        ]
+      },
+      "worker_id": "R-laptop-01",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "claimed_at": "2026-12-28T05:18:37.508Z",
+        "heartbeat_at": "2026-12-28T05:18:37.508Z",
+        "base_sha": "8f4e4b9d196b8e21da6740e85f7694d55d00cd7b"
+      },
+      "commands": [
+        {
+          "command": "node --test --test-reporter=dot",
+          "expected": "all pass",
+          "observed": "exit 0"
+        },
+        {
+          "command": "node docs/tools/symbol-recall.mjs --self-test",
+          "expected": "pass",
+          "observed": "passed"
+        },
+        {
+          "command": "node docs/tools/symbol-recall.mjs on head, and the head script against ce470a7 src",
+          "expected": "method recall improved, no kind worse, no false positives",
+          "observed": "base method 0/12, collision 1/2; head 12/12, 2/2; function 2/2 and class 3/3 both; falsePositives [] both"
+        },
+        {
+          "command": "node docs/tools/outline-check.mjs",
+          "expected": "pass",
+          "observed": "ok true"
+        },
+        {
+          "command": "TMPDIR=<HFS+ image mounted noexec> node docs/tools/symbol-recall.mjs --self-test",
+          "expected": "pass",
+          "observed": "mount shows noexec, probe script denied, self-test passed"
+        },
+        {
+          "command": "outline src/context.mjs, limit 100, regex",
+          "expected": "not truncated",
+          "observed": "34 entries, truncated false, 126 locals omitted"
+        },
+        {
+          "command": "reviewer probes: tracked .mjs/.js files and ad hoc JS/TS/JSX cases",
+          "expected": "no top-level declarations omitted, no control statements or calls listed as methods",
+          "observed": "only omissions flagged were text inside a template string in claude-usage-shim.mjs; repository method hits were in kernel.mjs and store.mjs. A generic constraint containing braces (class A<T extends {a:1}>) drops that class's methods, and an object return type leaves locals unfiltered"
+        }
+      ],
+      "missing_evidence": [
+        "Universal Ctags not installed; real Ctags backend not run",
+        "No model calls or paid trials; agent behaviour, token and cost effect unknown"
+      ],
+      "limitations": [
+        "Base noexec failure of the self-test was not reproduced",
+        "Brace heuristic checked on fixtures and probes, not against a real parser"
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "actual_charges": null,
+        "subscription_coverage": null,
+        "explanation": "Not exposed to the worker."
+      },
+      "elapsed_ms": 129951,
+      "provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": "7c43a320-a9d5-4f47-81fc-4e868a47dead",
+        "harness": "Claude Code",
+        "model": null,
+        "effort": "medium",
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "review F-223",
+        "evidence_source": "record.json",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-28T04:28:37.827Z",
+      "reason": "Optimization roadmap requested by the owner.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "optimization roadmap",
+        "evidence_source": "docs/architecture.md roadmap 2, 4 and 5; F-210 measurements; review follow-ups; owner direction",
+        "uncertainty": "token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-28T04:37:29.538Z",
+      "reason": "C revises after review.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session; review by a Claude Opus subagent",
+        "effort": null,
+        "contribution": "revise and extend the optimization queue",
+        "evidence_source": "read-only Opus review of origin/main",
+        "uncertainty": "token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-28T05:13:50.985Z",
+      "reason": "I claims F-223 (claimed).",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "session_id": null,
+        "harness": "Claude Code",
+        "model": null,
+        "effort": null,
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "I claims F-223 (claimed).",
+        "evidence_source": "origin/main ce470a79e4f345f396ce658b1fc6e491ce1d6057",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    },
+    {
+      "date": "2026-12-28T05:17:51.645Z",
+      "reason": "I recorded submit for F-223.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "session_id": "dc57e42d-3932-440b-a903-4c924539f3e6",
+        "harness": "Claude Code",
+        "model": null,
+        "effort": "medium",
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "I recorded submit for F-223.",
+        "evidence_source": "origin/main 8fa1663abb1cb07d08e94b92a53e0a73a9bf0e99",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    },
+    {
+      "date": "2026-12-28T05:18:27.643Z",
+      "reason": "Allowed paths only; node --test passes at head.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "queue-only coordinator transitions",
+        "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
+        "uncertainty": "token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-28T05:18:37.508Z",
+      "reason": "R claims F-223 (reviewing).",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": null,
+        "harness": "Claude Code",
+        "model": null,
+        "effort": null,
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "R claims F-223 (reviewing).",
+        "evidence_source": "origin/main 8f4e4b9d196b8e21da6740e85f7694d55d00cd7b",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    },
+    {
+      "date": "2026-12-28T05:20:47.459Z",
+      "reason": "R recorded review for F-223.",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": "7c43a320-a9d5-4f47-81fc-4e868a47dead",
+        "harness": "Claude Code",
+        "model": null,
+        "effort": "medium",
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "R recorded review for F-223.",
+        "evidence_source": "origin/main 8d1bd7921b0e30aeb1206f250e749638055e4174",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    },
+    {
+      "date": "2026-12-28T05:21:05.351Z",
+      "reason": "R approve of exact head e3b5a98554dfc10025b921c37d17411d9f3a3ae4.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "queue-only coordinator transitions",
+        "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
+        "uncertainty": "token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-28T05:21:54.606Z",
+      "reason": "R claims F-223 (promoting).",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": null,
+        "harness": "Claude Code",
+        "model": null,
+        "effort": null,
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "R claims F-223 (promoting).",
+        "evidence_source": "origin/main 71ea2b5d79f6e7f21b9e5e70906e620ae5b5b79a",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    },
+    {
+      "date": "2026-12-28T05:22:17.788Z",
+      "reason": "R recorded promote for F-223.",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": null,
+        "harness": "Claude Code",
+        "model": null,
+        "effort": null,
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "R recorded promote for F-223.",
+        "evidence_source": "origin/main cfa47e03240b94cce5095976b9e8fe2234c2a675",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    },
+    {
+      "date": "2026-12-28T05:22:48.803Z",
+      "reason": "Integrated cfa47e03240b94cce5095976b9e8fe2234c2a675 is on main, matches the reviewed head, node --test passes.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "queue-only coordinator transitions",
+        "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
+        "uncertainty": "token usage not exposed"
+      },
+      "reviewed_head": "e3b5a98554dfc10025b921c37d17411d9f3a3ae4",
+      "integrated_sha": "cfa47e03240b94cce5095976b9e8fe2234c2a675",
+      "terminal_evidence": {
+        "schema": 1,
+        "actor_role": "C",
+        "event": "task_complete",
+        "verification_outcome": "passed",
+        "pins": {
+          "code_integrated_sha": "cfa47e03240b94cce5095976b9e8fe2234c2a675"
+        }
+      }
+    }
+  ],
+  "promotion": {
+    "promoted_at": "2026-12-28T05:22:17.788Z",
+    "reviewed_head": "e3b5a98554dfc10025b921c37d17411d9f3a3ae4",
+    "reviewed_base": "ce470a79e4f345f396ce658b1fc6e491ce1d6057",
+    "integration_base": "4b4389796bb251411eb4579069cdcaac53346129",
+    "integrated_sha": "cfa47e03240b94cce5095976b9e8fe2234c2a675",
+    "review_attempt": 1,
+    "paths": [
+      "docs/context.md",
+      "docs/tools/symbol-recall.mjs",
+      "src/context.mjs"
+    ],
+    "worker_id": "R-laptop-01",
+    "role": "R",
+    "claim": {
+      "role": "R",
+      "worker_id": "R-laptop-01",
+      "claimed_at": "2026-12-28T05:21:54.606Z",
+      "heartbeat_at": "2026-12-28T05:21:54.606Z",
+      "base_sha": "71ea2b5d79f6e7f21b9e5e70906e620ae5b5b79a"
+    },
+    "commands": [
+      {
+        "command": "node --test --test-reporter=tap (container, no network)",
+        "expected": "pass",
+        "observed": "pass"
+      },
+      {
+        "command": "node docs/tools/symbol-recall.mjs --self-test (container, no network)",
+        "expected": "pass",
+        "observed": "pass"
+      }
+    ],
+    "missing_evidence": [],
+    "limitations": [
+      "Merged by coordination/promote.mjs: reviewed files are byte-identical; no model looked at the integration."
+    ],
+    "usage": {
+      "input_tokens": null,
+      "output_tokens": null,
+      "cache_read_tokens": null,
+      "cache_write_tokens": null,
+      "reported_cost": null,
+      "actual_charges": null,
+      "subscription_coverage": null,
+      "explanation": "Not exposed to the worker."
+    },
+    "elapsed_ms": 23182,
+    "provenance": {
+      "role": "R",
+      "worker_id": "R-laptop-01",
+      "session_id": null,
+      "harness": "coordination/promote.mjs",
+      "model": null,
+      "effort": null,
+      "routing": "deterministic script, no inference",
+      "contribution": "promote F-223",
+      "evidence_source": "record.json",
+      "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+    }
+  }
+}
