@@ -1,0 +1,419 @@
+{
+  "id": "F-229",
+  "title": "Cache hit share and per-turn averages in the usage report",
+  "kind": "code",
+  "priority": 11,
+  "depends_on": [],
+  "allowed_paths": [
+    "docs/tools/usage-report.mjs",
+    "docs/usage.md"
+  ],
+  "acceptance": [
+    "usage-report adds per role the share of input tokens served from cache and average tokens per turn, and prints them for both sides of --split with session counts. Missing fields stay unknown.",
+    "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not.",
+    "Cache share is cache_read / (input + cache_read + cache_write), as in run-efficiency. Per-turn values use only sessions with both fields, and that count is printed."
+  ],
+  "status": "complete",
+  "claim": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "submitted_at": "2026-12-28T04:45:18.006Z",
+      "candidate": {
+        "branch": "i/F-229-cache-share",
+        "base_sha": "0b6a3a1dce7e4bcc657848ab62a078ee57dd18f4",
+        "head_sha": "0b65303b371e54c35ce8d80d64220faa43ebb591",
+        "changed_paths": [
+          "docs/tools/usage-report.mjs",
+          "docs/usage.md"
+        ]
+      },
+      "summary": "usage-report now gives per role cache_read_share and per-turn averages of the four token fields, at top level and on both sides of --split, each with the number of sessions used. Ratios of sums over complete sessions only; null when none or zero denominator. Self-test and docs/usage.md updated.",
+      "worker_id": "I-laptop-01",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "claimed_at": "2026-12-28T04:44:19.715Z",
+        "heartbeat_at": "2026-12-28T04:44:19.715Z",
+        "base_sha": "0b6a3a1dce7e4bcc657848ab62a078ee57dd18f4"
+      },
+      "commands": [
+        {
+          "command": "node docs/tools/usage-report.mjs --self-test",
+          "expected": "passes, including new partial, unknown and zero-denominator cases",
+          "observed": "usage-report self-test passed"
+        },
+        {
+          "command": "node --test --test-reporter=dot",
+          "expected": "no failures",
+          "observed": "only passing dots, no failures reported"
+        }
+      ],
+      "missing_evidence": [
+        "Not run against a real usage ledger; only synthetic self-test rows.",
+        "No model calls or paid trials; no effect on quota was measured."
+      ],
+      "limitations": [
+        "Values cover only sessions with complete fields, so they can be unrepresentative when coverage is low; compare sessions with the role session count.",
+        "The ledger is worker-writable local telemetry: indicative only."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "actual_charges": null,
+        "subscription_coverage": null,
+        "explanation": "Not exposed to the worker."
+      },
+      "elapsed_ms": 58291,
+      "provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "session_id": "7a80c98b-75e9-4e7c-b03f-b2f9e4fa03df",
+        "harness": "Claude Code",
+        "model": null,
+        "effort": "medium",
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "submit F-229",
+        "evidence_source": "record.json",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "reviewed_at": "2026-12-28T04:47:22.941Z",
+      "verdict": "approve",
+      "summary": "Meets acceptance. Per role cache_read_share and per-turn averages of the four token fields appear at top level and on both --split sides with session counts. Formula matches run-efficiency's cache_read / (input + cache_read + cache_write). Only sessions with every needed field are used; no sessions or a zero denominator gives null. Only the two allowed paths changed; no new dependencies.",
+      "findings": [],
+      "candidate": {
+        "branch": "i/F-229-cache-share",
+        "base_sha": "0b6a3a1dce7e4bcc657848ab62a078ee57dd18f4",
+        "head_sha": "0b65303b371e54c35ce8d80d64220faa43ebb591",
+        "changed_paths": [
+          "docs/tools/usage-report.mjs",
+          "docs/usage.md"
+        ]
+      },
+      "worker_id": "R-laptop-01",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "claimed_at": "2026-12-28T04:46:26.638Z",
+        "heartbeat_at": "2026-12-28T04:46:26.638Z",
+        "base_sha": "6fc96e68e464ba0ac78a9e06dc2a10d9e511da3a"
+      },
+      "commands": [
+        {
+          "command": "git diff 0b6a3a1 0b65303 --stat",
+          "expected": "only allowed_paths",
+          "observed": "docs/tools/usage-report.mjs and docs/usage.md"
+        },
+        {
+          "command": "node docs/tools/usage-report.mjs --self-test",
+          "expected": "passes",
+          "observed": "usage-report self-test passed"
+        },
+        {
+          "command": "node --test --test-reporter=dot",
+          "expected": "exit 0",
+          "observed": "exit 0, only passing dots"
+        },
+        {
+          "command": "independent synthetic probe of report() with --split, on head and on base 0b6a3a1",
+          "expected": "new fields on head, absent on base; missing fields null",
+          "observed": "head: complete I row share 0.6 and output per turn 2, sessions 1; R row missing cache_write and turns is null with sessions 0; both split sides filled. base: no roles at top level and no share"
+        },
+        {
+          "command": "git merge-tree --write-tree origin/main HEAD",
+          "expected": "no conflicts",
+          "observed": "exit 0"
+        }
+      ],
+      "missing_evidence": [
+        "Not run against a real usage ledger; synthetic rows only.",
+        "No model calls or paid trials; no quota effect measured."
+      ],
+      "limitations": [
+        "Values cover only sessions with complete fields and may be unrepresentative at low coverage.",
+        "The ledger is worker-writable local telemetry: indicative only."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "actual_charges": null,
+        "subscription_coverage": null,
+        "explanation": "Not exposed to the worker."
+      },
+      "elapsed_ms": 56303,
+      "provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": "b2c2288a-121a-4819-8f55-5378c6194ee8",
+        "harness": "Claude Code",
+        "model": null,
+        "effort": "medium",
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "review F-229",
+        "evidence_source": "record.json",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-28T04:28:37.827Z",
+      "reason": "Optimization roadmap requested by the owner.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "optimization roadmap",
+        "evidence_source": "docs/architecture.md roadmap 2, 4 and 5; F-210 measurements; review follow-ups; owner direction",
+        "uncertainty": "token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-28T04:37:29.538Z",
+      "reason": "C revises after review.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session; review by a Claude Opus subagent",
+        "effort": null,
+        "contribution": "revise and extend the optimization queue",
+        "evidence_source": "read-only Opus review of origin/main",
+        "uncertainty": "token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-28T04:44:19.715Z",
+      "reason": "I claims F-229 (claimed).",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "session_id": null,
+        "harness": "Claude Code",
+        "model": null,
+        "effort": null,
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "I claims F-229 (claimed).",
+        "evidence_source": "origin/main 0b6a3a1dce7e4bcc657848ab62a078ee57dd18f4",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    },
+    {
+      "date": "2026-12-28T04:45:18.006Z",
+      "reason": "I recorded submit for F-229.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "session_id": "7a80c98b-75e9-4e7c-b03f-b2f9e4fa03df",
+        "harness": "Claude Code",
+        "model": null,
+        "effort": "medium",
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "I recorded submit for F-229.",
+        "evidence_source": "origin/main aea36accd81fea2dafb1231a57f170bbd82a0bd9",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    },
+    {
+      "date": "2026-12-28T04:45:54.047Z",
+      "reason": "Allowed paths only; node --test passes at head.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "queue-only coordinator transitions",
+        "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
+        "uncertainty": "token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-28T04:46:26.638Z",
+      "reason": "R claims F-229 (reviewing).",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": null,
+        "harness": "Claude Code",
+        "model": null,
+        "effort": null,
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "R claims F-229 (reviewing).",
+        "evidence_source": "origin/main 6fc96e68e464ba0ac78a9e06dc2a10d9e511da3a",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    },
+    {
+      "date": "2026-12-28T04:47:22.941Z",
+      "reason": "R recorded review for F-229.",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": "b2c2288a-121a-4819-8f55-5378c6194ee8",
+        "harness": "Claude Code",
+        "model": null,
+        "effort": "medium",
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "R recorded review for F-229.",
+        "evidence_source": "origin/main 42060eeb808d4462ec9d46bf19d35d6a1608741c",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    },
+    {
+      "date": "2026-12-28T04:47:30.056Z",
+      "reason": "R approve of exact head 0b65303b371e54c35ce8d80d64220faa43ebb591.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "queue-only coordinator transitions",
+        "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
+        "uncertainty": "token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-28T04:48:29.829Z",
+      "reason": "R claims F-229 (promoting).",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": null,
+        "harness": "Claude Code",
+        "model": null,
+        "effort": null,
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "R claims F-229 (promoting).",
+        "evidence_source": "origin/main 126609e9269e296f6701137837a5aead09c74438",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    },
+    {
+      "date": "2026-12-28T04:49:00.975Z",
+      "reason": "R recorded promote for F-229.",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": null,
+        "harness": "Claude Code",
+        "model": null,
+        "effort": null,
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "R recorded promote for F-229.",
+        "evidence_source": "origin/main 1ba78618bc9d161127b662da637d2517a759063b",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    },
+    {
+      "date": "2026-12-28T04:49:13.682Z",
+      "reason": "Integrated 1ba78618bc9d161127b662da637d2517a759063b is on main, matches the reviewed head, node --test passes.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "queue-only coordinator transitions",
+        "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
+        "uncertainty": "token usage not exposed"
+      },
+      "reviewed_head": "0b65303b371e54c35ce8d80d64220faa43ebb591",
+      "integrated_sha": "1ba78618bc9d161127b662da637d2517a759063b",
+      "terminal_evidence": {
+        "schema": 1,
+        "actor_role": "C",
+        "event": "task_complete",
+        "verification_outcome": "passed",
+        "pins": {
+          "code_integrated_sha": "1ba78618bc9d161127b662da637d2517a759063b"
+        }
+      }
+    }
+  ],
+  "promotion": {
+    "promoted_at": "2026-12-28T04:49:00.975Z",
+    "reviewed_head": "0b65303b371e54c35ce8d80d64220faa43ebb591",
+    "reviewed_base": "0b6a3a1dce7e4bcc657848ab62a078ee57dd18f4",
+    "integration_base": "cc08246d98d44bac60044b5c565367687204b3c4",
+    "integrated_sha": "1ba78618bc9d161127b662da637d2517a759063b",
+    "review_attempt": 1,
+    "paths": [
+      "docs/tools/usage-report.mjs",
+      "docs/usage.md"
+    ],
+    "worker_id": "R-laptop-01",
+    "role": "R",
+    "claim": {
+      "role": "R",
+      "worker_id": "R-laptop-01",
+      "claimed_at": "2026-12-28T04:48:29.829Z",
+      "heartbeat_at": "2026-12-28T04:48:29.829Z",
+      "base_sha": "126609e9269e296f6701137837a5aead09c74438"
+    },
+    "commands": [
+      {
+        "command": "node --test --test-reporter=tap (container, no network)",
+        "expected": "pass",
+        "observed": "pass"
+      },
+      {
+        "command": "node docs/tools/usage-report.mjs --self-test (container, no network)",
+        "expected": "pass",
+        "observed": "pass"
+      }
+    ],
+    "missing_evidence": [],
+    "limitations": [
+      "Merged by coordination/promote.mjs: reviewed files are byte-identical; no model looked at the integration."
+    ],
+    "usage": {
+      "input_tokens": null,
+      "output_tokens": null,
+      "cache_read_tokens": null,
+      "cache_write_tokens": null,
+      "reported_cost": null,
+      "actual_charges": null,
+      "subscription_coverage": null,
+      "explanation": "Not exposed to the worker."
+    },
+    "elapsed_ms": 31146,
+    "provenance": {
+      "role": "R",
+      "worker_id": "R-laptop-01",
+      "session_id": null,
+      "harness": "coordination/promote.mjs",
+      "model": null,
+      "effort": null,
+      "routing": "deterministic script, no inference",
+      "contribution": "promote F-229",
+      "evidence_source": "record.json",
+      "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+    }
+  }
+}
