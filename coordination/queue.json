@@ -3994,15 +3994,91 @@
         "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not.",
         "Commit a DOM-free check at web/checks/render-check.mjs with --self-test that asserts bounded node counts; browser timings are reported as host-only evidence. The reviewer runs that self-test."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-01",
-        "claimed_at": "2026-12-28T05:50:20.124Z",
-        "heartbeat_at": "2026-12-28T05:50:20.124Z",
-        "base_sha": "314a8705c2cd043e06998c362c4adeb2424710ca"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-28T05:52:55.328Z",
+          "candidate": {
+            "branch": "candidate/F-227",
+            "base_sha": "314a8705c2cd043e06998c362c4adeb2424710ca",
+            "head_sha": "6b44ad228db6becef7dcfc65e9954af49a90c804",
+            "changed_paths": [
+              "web/app.js",
+              "web/checks/render-check.mjs",
+              "web/index.html"
+            ]
+          },
+          "summary": "Dashboard stays bounded on large runs: the event log shows the newest 200 matches with a button for earlier ones; payloads are formatted only when opened; all full event pages are read in one refresh (up to 20); the run list and coverage table rebuild only on change; prompt and context views re-render only on new events. The patch view was already paged and is unchanged. Host-only headless Chrome at 390px, 3000 events, 200 runs, 1 MB patch, base -> candidate: load 7752 -> 121 ms; DOM nodes after load 23527 -> 3530; idle refresh (median of 9) 24.7 -> 12.3 ms; elements added per idle poll 1654 -> 15; filter keystroke 76 -> 6.3 ms; patch open 29.5 -> 15 ms; nodes with patch open (event rows still in page) 25493 -> 5496; scrollWidth 390 before and after.",
+          "worker_id": "I-laptop-01",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "claimed_at": "2026-12-28T05:50:20.124Z",
+            "heartbeat_at": "2026-12-28T05:50:20.124Z",
+            "base_sha": "314a8705c2cd043e06998c362c4adeb2424710ca"
+          },
+          "commands": [
+            {
+              "command": "node web/checks/render-check.mjs --self-test",
+              "expected": "pass, exit 0",
+              "observed": "passed, exit 0"
+            },
+            {
+              "command": "node web/checks/render-check.mjs --self-test with EVENT_PAGE temporarily set to 100000",
+              "expected": "fail",
+              "observed": "AssertionError 3000 !== 200, exit 1; bound restored afterwards"
+            },
+            {
+              "command": "node --test --test-reporter=dot",
+              "expected": "pass, exit 0",
+              "observed": "exit 0, no failures"
+            },
+            {
+              "command": "host-only CDP harness in headless Chrome against a synthetic fixture server, run on base and candidate (not committed)",
+              "expected": "candidate faster with fewer nodes, scrollWidth 390, no page errors",
+              "observed": "figures in summary; scrollWidth 390 on events, patch and after show-earlier; no page exceptions"
+            }
+          ],
+          "missing_evidence": [
+            "Browser timings are one host and one run each for load, filter and patch open; not independently reproduced",
+            "No measurement in Firefox or Safari, on a real mobile device, against the real server with a real run, or of a run still in progress",
+            "No visual inspection of screenshots"
+          ],
+          "limitations": [
+            "Rows older than the shown limit drop out of the page as new events arrive, including one the user had opened",
+            "Browser find-in-page no longer matches payloads of unopened events; the filter box still searches all events",
+            "All events stay in memory and the summary is still computed over all of them; clicking show earlier repeatedly grows the DOM",
+            "The context activity view is still one unpaged text block",
+            "The DOM-free check uses a stand-in DOM, so it covers node counts and not layout or timing"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 155204,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "15512e43-ccbe-411a-9116-a5db46e268c5",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "submit F-227",
+            "evidence_source": "record.json",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -4050,6 +4126,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "I claims F-227 (claimed).",
             "evidence_source": "origin/main 314a8705c2cd043e06998c362c4adeb2424710ca",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-28T05:52:55.328Z",
+          "reason": "I recorded submit for F-227.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "15512e43-ccbe-411a-9116-a5db46e268c5",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "I recorded submit for F-227.",
+            "evidence_source": "origin/main 1fd69c0cf90bb23e3a5303ad61e9556d914553f9",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -9501,5 +9593,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T05:50:20.124Z"
+  "updated_at": "2026-12-28T05:52:55.328Z"
 }
