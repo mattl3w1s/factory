@@ -4452,14 +4452,8 @@
         "coordination/poll.mjs runs the cleanup for the just-merged task after a promotion; a cleanup failure is logged and never fails the promotion. README.md documents the tool and the one-off sweep.",
         "--self-test uses a local bare repository and covers each delete and keep case. Do not edit existing tests. node --test passes. No model calls or new dependencies. Say what was not run."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-28T22:06:14.686Z",
-        "heartbeat_at": "2026-12-28T22:06:14.686Z",
-        "base_sha": "930d2541f1bcec269dfbf7f539740e2215edb7a5"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -4540,7 +4534,91 @@
           }
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-28T22:07:53.980Z",
+          "verdict": "approve",
+          "summary": "The diff meets the acceptance within allowed_paths, edits no existing test, and keeps anything it cannot show is merged. Tests, both self-tests, the base oracle and a list-only run on the hydrated queue passed.",
+          "findings": [],
+          "candidate": {
+            "branch": "candidate/F-236",
+            "base_sha": "e9eccdccd56e58e1c975f205a59826bd13ab3f00",
+            "head_sha": "28bb8d7a8de4f8371f21549bcb328b11ca8a506a",
+            "changed_paths": [
+              "coordination/README.md",
+              "coordination/poll.mjs",
+              "docs/tools/branch-cleanup.mjs"
+            ]
+          },
+          "worker_id": "R-laptop-01",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "claimed_at": "2026-12-28T22:06:14.686Z",
+            "heartbeat_at": "2026-12-28T22:06:14.686Z",
+            "base_sha": "930d2541f1bcec269dfbf7f539740e2215edb7a5"
+          },
+          "commands": [
+            {
+              "command": "node --test --test-reporter=dot",
+              "expected": "exit 0",
+              "observed": "exit 0"
+            },
+            {
+              "command": "node docs/tools/branch-cleanup.mjs --self-test",
+              "expected": "pass",
+              "observed": "passed; the tool does not exist on the base"
+            },
+            {
+              "command": "node coordination/poll.mjs --self-test",
+              "expected": "pass",
+              "observed": "27 checks passed"
+            },
+            {
+              "command": "node docs/tools/base-oracle.mjs --base e9eccdccd56e58e1c975f205a59826bd13ab3f00 --head 28bb8d7a8de4f8371f21549bcb328b11ca8a506a (from origin/main worktree)",
+              "expected": "passed",
+              "observed": "passed true, failures []"
+            },
+            {
+              "command": "queue-archive.mjs hydrate, then branch-cleanup.mjs without --apply",
+              "expected": "list only",
+              "observed": "applied false; 156 deletable; kept unknown 20, unmerged 22, report-evidence 80, blocked 2, main 1; no matching worktrees in this checkout"
+            }
+          ],
+          "missing_evidence": [
+            "--apply was not run against the real remote",
+            "The poll.mjs post-promotion hook was not exercised end to end"
+          ],
+          "limitations": [
+            "poll.mjs passes the unhydrated queue, so archived stubs do not vote on a branch shared with the just-merged task; deletion still requires that task's merged reviewed head",
+            "A branch moving between listing and push is covered only by --force-with-lease, not by a test"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 99294,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "8ec32576-00b7-434a-8566-b732e2b6dfff",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "review F-236",
+            "evidence_source": "record.json",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        }
+      ],
       "history": [
         {
           "date": "2026-12-28T22:01:19.424Z",
@@ -4603,6 +4681,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "R claims F-236 (reviewing).",
             "evidence_source": "origin/main 930d2541f1bcec269dfbf7f539740e2215edb7a5",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-28T22:07:53.980Z",
+          "reason": "R recorded review for F-236.",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "8ec32576-00b7-434a-8566-b732e2b6dfff",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "R recorded review for F-236.",
+            "evidence_source": "origin/main 4d6409718a1edf6f0589a203d1ee18427b4a72db",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -10144,5 +10238,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T22:06:14.686Z"
+  "updated_at": "2026-12-28T22:07:53.980Z"
 }
