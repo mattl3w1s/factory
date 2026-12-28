@@ -6,7 +6,7 @@ Never print a whole file over 150 lines. Review the diff, and use the outline an
 
 ## status reviewing
 1. Use the prepared worktree at the candidate's exact `head_sha` (create it if none was given). Put independent commands in one call.
-2. Check the diff against the task's acceptance and `allowed_paths`. A protected path may change only if `allowed_paths` names that file. No existing test may be edited or deleted, and no check loosened. For protected changes, also run the base tests against the candidate (`git checkout <base_sha> -- tests` in a scratch worktree; remove test files the candidate added).
+2. Check the diff against the task's acceptance and `allowed_paths`. A protected path may change only if `allowed_paths` names that file. No existing test may be edited or deleted, and no check loosened. For protected changes, also run `node docs/tools/base-oracle.mjs --base <base_sha> --head <head_sha>` from a trusted checkout (on `origin/main`, never the candidate worktree). It needs Docker; a failure or a run that did not happen is not approval.
 3. Reproduce the checks yourself (`node --test --test-reporter=dot` and the task's own; where practical show they fail on the base). Say what you did not run.
 4. Record with `node coordination/work.mjs review <ID> record.json`:
    `{"verdict":"approve|changes_required|block","head_sha":"","summary":"","findings":[{"severity":"","path":"","description":"","requested_change":""}],"commands":[{"command":"","expected":"","observed":""}],"missing_evidence":[],"limitations":[]}`
@@ -18,7 +18,7 @@ Writing costs more than reading. Do not narrate between calls. Keep `summary` to
 ## status promoting
 The dispatcher merges ordinary approvals itself; you get one only when that stopped. Check whether the change is already on main before pushing.
 1. On a fresh worktree of current `origin/main`, apply only the reviewed commits. Stop and `block` on conflicts or if the diff differs from what was reviewed.
-2. Rerun `node --test --test-reporter=dot` (existing tests unchanged; for protected changes repeat the base-test run) and the task checks on that exact tree.
+2. Rerun `node --test --test-reporter=dot` (existing tests unchanged; for protected changes repeat `base-oracle.mjs` with the integration base and the integrated commit) and the task checks on that exact tree.
 3. `git push origin HEAD:main` without force. If rejected, redo from fresh main.
 4. Record with `node coordination/work.mjs promote <ID> record.json`:
    `{"integrated_sha":"","integration_base":"","commands":[{"command":"","expected":"","observed":""}],"missing_evidence":[],"limitations":[]}`
