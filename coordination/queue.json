@@ -4087,15 +4087,82 @@
         "--self-test covers an edited test, a deleted test, an added test file (allowed, not part of the oracle) and a candidate that breaks a base test. ROLE-R.md tells R to use the tool for protected changes.",
         "No new dependencies, model calls or paid trials. Do not edit existing tests. node --test passes. Say what was not run."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-01",
-        "claimed_at": "2026-12-28T21:52:10.600Z",
-        "heartbeat_at": "2026-12-28T21:52:10.600Z",
-        "base_sha": "cbf8fc6b73a1ed4464c176db0248b458e8b62031"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-28T21:54:09.688Z",
+          "candidate": {
+            "branch": "factory/F-235-base-oracle",
+            "base_sha": "cbf8fc6b73a1ed4464c176db0248b458e8b62031",
+            "head_sha": "bb41e531c62ccde90d9e90002f9bbf45945d138a",
+            "changed_paths": [
+              "coordination/ROLE-R.md",
+              "docs/tools/base-oracle.mjs"
+            ]
+          },
+          "summary": "Added docs/tools/base-oracle.mjs: it rejects changed existing tests, runs trusted project checks via verifyChecks on a head clone with base tests/, and compares test names against a base run. ROLE-R.md now tells R to use it for protected changes and on integrated trees.",
+          "worker_id": "I-laptop-01",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "claimed_at": "2026-12-28T21:52:10.600Z",
+            "heartbeat_at": "2026-12-28T21:52:10.600Z",
+            "base_sha": "cbf8fc6b73a1ed4464c176db0248b458e8b62031"
+          },
+          "commands": [
+            {
+              "command": "node docs/tools/base-oracle.mjs --self-test",
+              "expected": "pass",
+              "observed": "self-test passed (synthetic fixtures, injected host runner, no Docker)"
+            },
+            {
+              "command": "node --test --test-reporter=dot",
+              "expected": "all pass",
+              "observed": "no failures"
+            },
+            {
+              "command": "base-oracle.mjs --base cbf8fc6b --head bb41e531, tool copied into a detached base worktree",
+              "expected": "passed with real Docker checks",
+              "observed": "passed:true, failures []"
+            }
+          ],
+          "missing_evidence": [
+            "No real Docker run of a failing candidate; negative cases ran only with the self-test's injected runner.",
+            "Base-fail demonstration not applicable: the tool is new."
+          ],
+          "limitations": [
+            "The self-test is not part of node --test (tests/ is outside allowed_paths).",
+            "Candidate code shares the test process, so forged reporter output is not detected (same limit as the kernel).",
+            "Until this merges, the tool is not on main, so R must copy the reviewed tool into a trusted checkout to run it."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 119088,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "49fb0979-7d2d-45f8-8b80-33f7177a3f4f",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "submit F-235",
+            "evidence_source": "record.json",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -4127,6 +4194,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "I claims F-235 (claimed).",
             "evidence_source": "origin/main cbf8fc6b73a1ed4464c176db0248b458e8b62031",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-28T21:54:09.688Z",
+          "reason": "I recorded submit for F-235.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "49fb0979-7d2d-45f8-8b80-33f7177a3f4f",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "I recorded submit for F-235.",
+            "evidence_source": "origin/main c90a5efbbaccd9904358df21c37ea180b8480fad",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -9604,5 +9687,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T21:52:10.600Z"
+  "updated_at": "2026-12-28T21:54:09.688Z"
 }
