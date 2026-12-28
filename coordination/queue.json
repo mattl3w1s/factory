@@ -3866,15 +3866,85 @@
         "Deterministic offline evaluation: for each completed code task in coordination/archive/tasks with a recorded base and changed paths, index the repository at that base in a temporary checkout, run focusPlan and contextHint from src/graph.mjs on the task title and acceptance text, and report recall and precision of the changed files that existed at base, per task and overall, with the number of tasks skipped and why. --self-test on a fixture repository.",
         "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-01",
-        "claimed_at": "2026-12-28T04:29:24.261Z",
-        "heartbeat_at": "2026-12-28T04:29:24.261Z",
-        "base_sha": "5e554a16dbceafa6bbcebebc0c4a0aab5b7a3b10"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-28T04:31:02.695Z",
+          "candidate": {
+            "branch": "claude/f-220-focus-eval",
+            "base_sha": "5e554a16dbceafa6bbcebebc0c4a0aab5b7a3b10",
+            "head_sha": "e9625717cb8291d2417087c46ac8322d73a9daf3",
+            "changed_paths": [
+              "docs/context.md",
+              "docs/tools/focus-eval.mjs"
+            ]
+          },
+          "summary": "Added docs/tools/focus-eval.mjs (offline, no model calls, --self-test) and a results section in docs/context.md. On the archive at 5e554a1: 121 completed code tasks evaluated, 20 skipped (no changed file existed at base). Mean recall/precision: focusPlan 0.544/0.166, contextHint 0.802/0.083. Where task text names a target path (68): 0.674/0.209 and 0.983/0.088; where it names none (53): 0.377/0.110 and 0.569/0.076.",
+          "worker_id": "I-laptop-01",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "claimed_at": "2026-12-28T04:29:24.261Z",
+            "heartbeat_at": "2026-12-28T04:29:24.261Z",
+            "base_sha": "5e554a16dbceafa6bbcebebc0c4a0aab5b7a3b10"
+          },
+          "commands": [
+            {
+              "command": "node docs/tools/focus-eval.mjs --self-test",
+              "expected": "fixture passes",
+              "observed": "focus-eval self-test passed"
+            },
+            {
+              "command": "node docs/tools/focus-eval.mjs, run twice and compared with cmp",
+              "expected": "identical output",
+              "observed": "identical; 121 evaluated, 20 skipped as no-changed-file-existed-at-base, 73 records not completed code"
+            },
+            {
+              "command": "node --test",
+              "expected": "all pass",
+              "observed": "45 tests, 45 pass, 0 fail, 0 skipped"
+            }
+          ],
+          "missing_evidence": [
+            "No measure of task success, tokens, cost or agent behavior with or without hints; no model calls or paid trials.",
+            "Implementer session token usage not measured here (unknown)."
+          ],
+          "limitations": [
+            "Uses the current src/graph.mjs at every historical base, not the graph code of that time.",
+            "Task title and acceptance come from the archived record and may differ from what the worker first saw; they often name allowed paths, which raises recall.",
+            "focusPlan (8 files) and contextHint (12 files) have different caps.",
+            "Changed paths are the recorded candidate values, not re-derived from git diff; they are not the set of files that needed reading.",
+            "Uses the promoted candidate when its head matches, otherwise the latest recorded one.",
+            "Self-test is not part of node --test because tests are protected."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 98434,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "08ab84b0-c639-482f-80bf-e8fa2111aa34",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "submit F-220",
+            "evidence_source": "record.json",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -3906,6 +3976,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "I claims F-220 (claimed).",
             "evidence_source": "origin/main 5e554a16dbceafa6bbcebebc0c4a0aab5b7a3b10",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-28T04:31:02.695Z",
+          "reason": "I recorded submit for F-220.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "08ab84b0-c639-482f-80bf-e8fa2111aa34",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "I recorded submit for F-220.",
+            "evidence_source": "origin/main 8c1f14d041ed825d558a559c74e992a3bec4172f",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -9046,5 +9132,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T04:29:24.261Z"
+  "updated_at": "2026-12-28T04:31:02.695Z"
 }
