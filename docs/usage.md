@@ -204,6 +204,7 @@ node docs/tools/usage-report.mjs --ledger /absolute/local/ledger.jsonl --split 2
 - A session is an error if `is_error` is true or `exit_status` is nonzero. It is known not to be one only if both report success.
 - Lines that are not JSON records with `schema: 1` are counted in `malformed_lines` and skipped.
 - `--split` takes an ISO time with `Z` or an offset. `before` holds sessions that started earlier, `after` the rest (`ended_at` is used if `started_at` is missing), each with session counts, per-role totals and per-session means. Sessions with neither time are counted in `sessions_without_time`. The two sides may contain different tasks, so a difference does not show what caused it.
+- `--weights input=N,output=N,cache_write=N,cache_read=N` adds `weighted`, with `overall` and per-role (`roles`) results over the whole ledger (not per `--split` side). The caller supplies all four weights as non-negative decimals, for example relative token prices; there are no built-in prices or defaults, and without the flag the output is unchanged. `share` is each field's weight times its token sum, divided by the total over the four fields, so it is an estimate under those weights, not billed cost. Only sessions with all four counts are used (`sessions`); the rest are `excluded_sessions`. `mean_turns` is per session with a known turn count and has its own counts. A share is `null` if no session qualifies or the weighted total is zero.
 
 ## Outcome cost (F-230)
 

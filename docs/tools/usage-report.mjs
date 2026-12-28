@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Offline, read-only summary of the usage ledger written by claude-usage-shim.mjs.
-// Usage: node docs/tools/usage-report.mjs --ledger FILE [--split ISO-TIME] | --self-test
+// Usage: node docs/tools/usage-report.mjs --ledger FILE [--split ISO-TIME]
+//   [--weights input=N,output=N,cache_write=N,cache_read=N] | --self-test
 // The ledger is worker-writable local telemetry: indicative, not evidence.
 // Only validated task ids, roles and counts are printed. Unknown is null, never zero.
 import assert from 'node:assert/strict';
@@ -88,7 +89,40 @@ function side(records) {
   return { ...withMeans(totals(records)), roles: groups(records, ['role'], derived).map(withMeans) };
 }
 
-export function report(text, split = null) {
+const WEIGHTED = ['input', 'output', 'cache_write', 'cache_read'];
+// Weights come only from the caller: all four, plain non-negative decimals. There are no defaults.
+export function parseWeights(spec) {
+  const bad = () => new Error(`--weights must be ${WEIGHTED.map(k => `${k}=N`).join(',')} with N >= 0`);
+  const pairs = String(spec).split(',').map(p => p.split('='));
+  if (pairs.length !== WEIGHTED.length) throw bad();
+  const weights = {};
+  for (const [key, value, ...rest] of pairs) {
+    if (rest.length || !WEIGHTED.includes(key) || Object.hasOwn(weights, key)
+      || !/^(\d+(\.\d+)?)$/.test(value ?? '') || !Number.isFinite(Number(value))) throw bad();
+    weights[key] = Number(value);
+  }
+  return weights;
+}
+
+// Shares use only sessions with all four counts; mean turns uses only sessions with a turn count.
+function weighted(records, weights) {
+  const rows = records.filter(r => WEIGHTED.every(k => r[`${k}_tokens`] !== null));
+  const sums = WEIGHTED.map(k => count(rows.reduce((a, r) => a + r[`${k}_tokens`], 0)));
+  // Scaling by the largest weight keeps huge weights from overflowing; shares are unaffected.
+  const max = Math.max(...Object.values(weights));
+  const costs = WEIGHTED.map((k, i) => sums[i] === null || !max ? null : sums[i] * (weights[k] / max));
+  const whole = costs.includes(null) ? 0 : costs.reduce((a, b) => a + b, 0);
+  const turns = metric(records.map(r => r.num_turns));
+  const known = records.length - turns.missing;
+  return {
+    sessions: rows.length, excluded_sessions: records.length - rows.length,
+    share: Object.fromEntries(WEIGHTED.map((k, i) => [k, whole > 0 ? costs[i] / whole : null])),
+    mean_turns: { value: turns.known_sum === null ? null : turns.known_sum / known,
+      sessions: known, excluded_sessions: turns.missing },
+  };
+}
+
+export function report(text, split = null, weights = null) {
   const { records, malformed } = parseLedger(text);
   const out = { indicative: true, records: records.length, malformed_lines: malformed,
     groups: groups(records, ['task', 'role']), roles: groups(records, ['role'], derived) };
@@ -99,6 +133,12 @@ export function report(text, split = null) {
       before: side(records.filter(r => r.at !== null && r.at < at)),
       after: side(records.filter(r => r.at !== null && r.at >= at)),
       sessions_without_time: records.filter(r => r.at === null).length };
+  }
+  if (weights !== null) {
+    const w = parseWeights(weights);
+    out.weighted = { weights: w, overall: weighted(records, w),
+      roles: groups(records, ['role'], rows => ({ cost: weighted(rows, w) }))
+        .map(({ role, cost }) => ({ role, ...cost })) };
   }
   return out;
 }
@@ -155,6 +195,28 @@ function selfTest() {
   for (const bad of ['yesterday', '2026-01-02', '2026-02-30T00:00:00Z', '2026-01-02T00:00:00']) {
     assert.throws(() => report('', bad));
   }
+  // Weighted shares: caller weights only, incomplete sessions excluded and counted.
+  const spec = 'input=1,output=5,cache_write=2,cache_read=0.5';
+  const cost = report([row(), row({ role: 'R', output_tokens: null }), row({ role: 'R', num_turns: null })].join('\n'),
+    null, spec).weighted;
+  assert.deepEqual([cost.overall.sessions, cost.overall.excluded_sessions], [2, 1]);
+  for (const [field, expected] of Object.entries({ input: 20 / 66, output: 30 / 66, cache_write: 16 / 66, cache_read: 0 })) {
+    assert.ok(Math.abs(cost.overall.share[field] - expected) < 1e-12);
+  }
+  assert.deepEqual(cost.overall.mean_turns, { value: 2, sessions: 2, excluded_sessions: 1 });
+  assert.deepEqual(role(cost.roles, 'R').share, role(cost.roles, 'I').share);
+  assert.equal(role(cost.roles, 'R').excluded_sessions, 1);
+  const none = report(row({ input_tokens: null, num_turns: null }), null, spec).weighted.overall;
+  assert.deepEqual(Object.values(none.share), [null, null, null, null]);
+  assert.equal(none.mean_turns.value, null);
+  assert.equal(report(row(), null, 'input=0,output=0,cache_write=0,cache_read=0').weighted.overall.share.input, null);
+  const big = '9'.repeat(308);
+  assert.equal(report(row(), null, `input=${big},output=0,cache_write=0,cache_read=0`).weighted.overall.share.input, 1);
+  assert.ok(!('weighted' in report(text)));
+  const invalid = ['', 'input=1', 'input=1,output=5,cache_write=2', `${spec},input=1`, `input=${'9'.repeat(400)},output=1,cache_write=1,cache_read=1`,
+    ...['input=', 'input', 'input=-1', 'input=x', 'input=Infinity', 'input=0x1', 'input=1=2', 'output=1', 'extra=1']
+      .map(first => spec.replace('input=1', first))];
+  for (const bad of invalid) assert.throws(() => report('', null, bad), /--weights/);
   const dir = mkdtempSync(join(tmpdir(), 'factory-usage-report-'));
   try {
     const ledger = join(dir, 'ledger.jsonl');
@@ -162,7 +224,9 @@ function selfTest() {
     const run = args => spawnSync(process.execPath, [fileURLToPath(import.meta.url), ...args], { encoding: 'utf8' });
     assert.equal(JSON.parse(run(['--ledger', ledger]).stdout).records, 4);
     assert.equal(readFileSync(ledger, 'utf8'), text);
-    for (const args of [[], ['--ledger', join(dir, 'missing')], ['--ledger', ledger, '--split', 'x']]) {
+    assert.equal(JSON.parse(run(['--ledger', ledger, '--weights', spec]).stdout).weighted.overall.sessions, 3);
+    for (const args of [[], ['--ledger', join(dir, 'missing')], ['--ledger', ledger, '--split', 'x'],
+      ['--ledger', ledger, '--weights', 'input=1']]) {
       const r = run(args);
       assert.equal(r.status, 1);
       assert.equal(r.stdout, '');
@@ -173,13 +237,13 @@ function selfTest() {
 }
 
 function main() {
-  const { values } = parseArgs({ options: { ledger: { type: 'string' }, split: { type: 'string' },
+  const { values } = parseArgs({ options: { ledger: { type: 'string' }, split: { type: 'string' }, weights: { type: 'string' },
     'self-test': { type: 'boolean' } } });
   if (values['self-test']) return selfTest();
   if (!values.ledger) throw new Error('--ledger FILE is required');
   let text;
   try { text = readFileSync(values.ledger, 'utf8'); } catch { throw new Error('cannot read the ledger'); }
-  console.log(JSON.stringify(report(text, values.split ?? null), null, 2));
+  console.log(JSON.stringify(report(text, values.split ?? null, values.weights ?? null), null, 2));
 }
 
 if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))) {
