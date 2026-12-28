@@ -4106,6 +4106,44 @@
       "archived": {
         "sha256": "9fee00d2b4b8904cad6fb5bbbb301d92b5d1dc4b8201b48408aaeaaf26f40b6d"
       }
+    },
+    {
+      "id": "F-238",
+      "title": "Hold protected changes whose approval shows no base-oracle run",
+      "kind": "code",
+      "priority": 5,
+      "depends_on": [],
+      "allowed_paths": [
+        "coordination/coordinate.mjs",
+        "coordination/ROLE-R.md"
+      ],
+      "acceptance": [
+        "For a candidate that changes a protected path, coordinate.mjs moves reviewed to promotion_ready only when the approving review records a base-tree oracle run (docs/tools/base-oracle.mjs) for exactly the reviewed base and head SHAs with a passing observed result; otherwise it leaves the task and logs why. Ordinary candidates behave as before. ROLE-R.md says how to record that run so the script can read it (a structured form, not free-text guessing).",
+        "It does not log a refusal when another worker already made the transition (seen on F-237: \"no automatic transition from complete\").",
+        "--self-test covers protected with and without a valid record, wrong SHAs and failed result, plus the non-ancestor base_sha, unknown kind, missing policy and missing allowed_paths refusals. Do not edit existing tests. node --test passes. No new dependencies or model calls. Say what was not run."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-28T23:02:31.339Z",
+          "reason": "F-237 review follow-up; protects the owner-approved protected-change rule.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-laptop-owner-session",
+            "harness": "Claude Code",
+            "model": "claude-sonnet-5-6",
+            "provider": "Anthropic",
+            "routing": "owner-directed session",
+            "effort": null,
+            "contribution": "queue F-238",
+            "evidence_source": "F-237 review findings",
+            "uncertainty": "token usage not exposed"
+          }
+        }
+      ]
     }
   ],
   "decisions": [
@@ -9707,5 +9745,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T23:01:33.780Z"
+  "updated_at": "2026-12-28T23:02:31.339Z"
 }
