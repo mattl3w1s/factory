@@ -4132,14 +4132,8 @@
         "session-profile.mjs also reports calls and result characters by a fixed, sanitized command category for Bash (for example task brief, diff, file read, search, test run, git, other). No command text, paths or file contents are ever printed. --self-test covers each category and that unknown commands stay \"other\".",
         "Do not edit existing tests. node --test passes. No paid trials or new dependencies; unknown is never zero. State the hypothesis, the metric from the usage ledger or session profile, and what was not measured."
       ],
-      "status": "promoting",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-28T23:39:49.088Z",
-        "heartbeat_at": "2026-12-28T23:39:49.088Z",
-        "base_sha": "4062e2bacacce98b87bc786cb2aa4970d1fdbb68"
-      },
+      "status": "promoted",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -4413,8 +4407,84 @@
             "evidence_source": "origin/main 4062e2bacacce98b87bc786cb2aa4970d1fdbb68",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
+        },
+        {
+          "date": "2026-12-28T23:40:17.269Z",
+          "reason": "R recorded promote for F-239.",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": null,
+            "harness": "Claude Code",
+            "model": null,
+            "effort": null,
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "R recorded promote for F-239.",
+            "evidence_source": "origin/main 1cdfa83e25c62189fe351dc9b61dc73a3dc6bed8",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
         }
-      ]
+      ],
+      "promotion": {
+        "promoted_at": "2026-12-28T23:40:17.269Z",
+        "reviewed_head": "52fc0c348e6417dfae4db3df60c1589c18076892",
+        "reviewed_base": "84a03e2c06104d94cfb84fceb94c1d7311e904dc",
+        "integration_base": "80839896fd19e8c0e1de39bef3ca5f845e697b79",
+        "integrated_sha": "1cdfa83e25c62189fe351dc9b61dc73a3dc6bed8",
+        "review_attempt": 1,
+        "paths": [
+          "docs/tools/session-profile.mjs",
+          "docs/usage.md"
+        ],
+        "worker_id": "R-laptop-01",
+        "role": "R",
+        "claim": {
+          "role": "R",
+          "worker_id": "R-laptop-01",
+          "claimed_at": "2026-12-28T23:39:49.088Z",
+          "heartbeat_at": "2026-12-28T23:39:49.088Z",
+          "base_sha": "4062e2bacacce98b87bc786cb2aa4970d1fdbb68"
+        },
+        "commands": [
+          {
+            "command": "node --test --test-reporter=tap (container, no network)",
+            "expected": "pass",
+            "observed": "pass"
+          },
+          {
+            "command": "node docs/tools/session-profile.mjs --self-test (container, no network)",
+            "expected": "pass",
+            "observed": "pass"
+          }
+        ],
+        "missing_evidence": [],
+        "limitations": [
+          "Merged by coordination/promote.mjs: reviewed files are byte-identical; no model looked at the integration."
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "actual_charges": null,
+          "subscription_coverage": null,
+          "explanation": "Not exposed to the worker."
+        },
+        "elapsed_ms": 28181,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-01",
+          "session_id": null,
+          "harness": "coordination/promote.mjs",
+          "model": null,
+          "effort": null,
+          "routing": "deterministic script, no inference",
+          "contribution": "promote F-239",
+          "evidence_source": "record.json",
+          "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+        }
+      }
     },
     {
       "id": "F-240",
@@ -10093,5 +10163,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T23:39:49.088Z"
+  "updated_at": "2026-12-28T23:40:17.269Z"
 }
