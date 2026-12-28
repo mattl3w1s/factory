@@ -3807,14 +3807,8 @@
         "web/ only, existing API, textContent only, no dependencies, unknown is never zero, no sideways scroll at 390px. Check in a real browser with a fixture and run node --test.",
         "Rebase the earlier candidate (fbea2500) on current main and fix what blocked promotion. Blocked: Not promoted or pushed. fbea2500 applies cleanly and unchanged onto a2955e7 and node --test passes 39/39, but #12 (929553e, merged after review) added base:\"fail\" checks that conflict with it. web/app.js failure(): when a run fails with no candidate checks (e.g. solver error), it falls back to baseline.check.result and lists every check with passed!==true. A base:\"fail\" check that correctly failed on the base is then shown under 'Why this run failed' as a Test failure, with its expected output. Requested change: rebase on current main and exclude expected baseline failures. Also cover, from reading the kernel only (not reproduced): a base:\"fail\" check that wrongly passes or is flaky raises 'Fail-to-pass check did not fail consistently on the base for a test reason: <id>', which the baseline matching does not recognise; with check.reruns, check.result and check.output repeat per attempt. contract.frozen does not carry base:\"fail\", so web/ may need to rely on the run error and event order."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-01",
-        "claimed_at": "2026-12-28T03:56:13.875Z",
-        "heartbeat_at": "2026-12-28T03:56:13.875Z",
-        "base_sha": "ffa8932cb16ae0c27468686721f2c2b66d4ea036"
-      },
+      "status": "submitted",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -3875,6 +3869,76 @@
             "role": "I",
             "worker_id": "I-laptop-01",
             "session_id": "f6ca0080-382f-4d38-9d97-8aaa6946b1d5",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "submit F-215",
+            "evidence_source": "record.json",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "attempt": 2,
+          "submitted_at": "2026-12-28T03:58:01.231Z",
+          "candidate": {
+            "branch": "i-laptop-01/F-215-a2",
+            "base_sha": "ffa8932cb16ae0c27468686721f2c2b66d4ea036",
+            "head_sha": "ae8137dcde1c99f443db04b7902ee08a1fcc7f29",
+            "changed_paths": [
+              "web/app.js",
+              "web/style.css"
+            ]
+          },
+          "summary": "Rebased fbea2500 on ffa8932 (clean cherry-pick) and fixed the block: expected base:\"fail\" failures are no longer listed. A baseline check is shown only when the run error names it (fail-to-pass rejected, including passed or flaky; or no test list). A solver or other later error shows no baseline check. Reruns: one entry per check with an Attempts row. New branch, so the earlier one is not force pushed.",
+          "worker_id": "I-laptop-01",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "claimed_at": "2026-12-28T03:56:13.875Z",
+            "heartbeat_at": "2026-12-28T03:56:13.875Z",
+            "base_sha": "ffa8932cb16ae0c27468686721f2c2b66d4ea036"
+          },
+          "commands": [
+            {
+              "command": "node --test",
+              "expected": "all tests pass",
+              "observed": "41 tests, 41 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "Headless Chrome at 390px against the real kernel, verifyChecks and dashboard server with a fake docker executable; one-off script kept outside the repo. Cases: solver error with a correctly failing base:fail check; base:fail passing on base; flaky base:fail with reruns; baseline without a test list; failed candidate checks with missing tests, reruns and hostile strings",
+              "expected": "only checks at fault are shown, no sideways scroll, no injected markup, no exceptions, section not rebuilt on poll",
+              "observed": "solver error listed no check; each baseline rejection listed only the named check; flaky showed attempts 1: failed, 2: passed; scrollWidth 390 in all five cases, no img elements, no script execution, no runtime exceptions, section node unchanged across polls; screenshot of the candidate case top inspected"
+            }
+          ],
+          "missing_evidence": [
+            "No real Docker container was run; docker was a fake executable",
+            "Desktop width and browsers other than Chrome were not checked",
+            "No automated test was added: tests are outside allowed_paths"
+          ],
+          "limitations": [
+            "web/ matches the two kernel baseline error messages by text; if they change, the baseline check is no longer shown and the run error still is",
+            "Any failed check without category 'infrastructure' is labelled Test, including one that threw on invalid configuration; its error text is shown beside it",
+            "With reruns, the last 20 output lines are not separated by attempt",
+            "Baseline tests missing shows 'Not reported' when no check.inventory event exists, not 0",
+            "Output lines longer than 2000 characters are shortened"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 107356,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "a5cb5114-5517-4c0f-b4ec-e3256e17d35d",
             "harness": "Claude Code",
             "model": null,
             "effort": "medium",
@@ -4138,6 +4202,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "I claims F-215 (claimed).",
             "evidence_source": "origin/main ffa8932cb16ae0c27468686721f2c2b66d4ea036",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-28T03:58:01.231Z",
+          "reason": "I recorded submit for F-215.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "a5cb5114-5517-4c0f-b4ec-e3256e17d35d",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "I recorded submit for F-215.",
+            "evidence_source": "origin/main acc4a3fcb2b0e0e7ff64c21f2437eb474702689d",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -8865,5 +8945,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T03:56:13.875Z"
+  "updated_at": "2026-12-28T03:58:01.231Z"
 }
