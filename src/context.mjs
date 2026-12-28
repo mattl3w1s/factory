@@ -278,10 +278,10 @@ export function contextOperation(meta,action,args={}){
         const candidates=args.path?all.filter(p=>p===args.path):selected;
         const result=symbols(repo,candidates,query,{limit:100,backend:args.backend||'auto'});
         const exact=result.matches.filter(s=>s.name===query);
-        if(exact.length!==1||result.truncated)return {scope,matches:(exact.length?exact:result.matches).slice(0,limit),ambiguous:exact.length>1||result.truncated,note:'Specify path or broaden search if needed; declarations are not resolved symbol IDs.'};
+        if(exact.length!==1||result.truncated)return {scope,backend:result.backend,matches:(exact.length?exact:result.matches).slice(0,limit),ambiguous:exact.length>1||result.truncated,note:'Specify path or broaden search if needed; declarations are not resolved symbol IDs.'};
         const hit=exact[0];
         const count=int(args.lines,hit.end>=hit.line?Math.min(120,hit.end-hit.line+1):40,1,200);
-        return {scope,matches:[hit],excerpt:readRange(repo,hit.path,hit.line,count),note:hit.end>=hit.line?'Declaration extent from Ctags, bounded excerpt.':'Excerpt begins at heuristic declaration; full symbol extent unknown.'};
+        return {scope,backend:result.backend,matches:[hit],excerpt:readRange(repo,hit.path,hit.line,count),note:hit.end>=hit.line?'Declaration extent from Ctags, bounded excerpt.':'Excerpt begins at heuristic declaration; full symbol extent unknown.'};
       }
       case 'tests':return {graphRevision:meta.base,...relatedTests(graph,all,required(args.path,'path'),{depth,limit})};
       case 'neighbors':return {graphRevision:meta.base,graphKind:'snapshot-import-heuristic',...neighbors(graph,required(args.path,'path'),{depth,direction:args.direction||'both',limit})};
@@ -351,6 +351,6 @@ export function invokeContext(sessionPath,action,args={}){
   catch(e){error=e.message;throw e;}
   finally{
     const store=new Store(meta.dataRoot);
-    try{store.event(meta.id,'context.tool',{action,args,ms:Math.round(performance.now()-start),resultBytes:result?Buffer.byteLength(JSON.stringify(result)):0,scope:result?.scope??null,returned:result?.matches?.length??result?.lines?.length??null,returnedPaths:[...new Set([...(result?.matches||[]).map(m=>typeof m==='string'?m:m.path),...(result?.path?[result.path]:[]),...(result?.excerpt?.path?[result.excerpt.path]:[])].filter(Boolean))],truncated:result?.truncated??null,error:error??null});}finally{store.close();}
+    try{store.event(meta.id,'context.tool',{action,args,backend:result?.backend??null,ms:Math.round(performance.now()-start),resultBytes:result?Buffer.byteLength(JSON.stringify(result)):0,scope:result?.scope??null,returned:result?.matches?.length??result?.lines?.length??null,returnedPaths:[...new Set([...(result?.matches||[]).map(m=>typeof m==='string'?m:m.path),...(result?.path?[result.path]:[]),...(result?.excerpt?.path?[result.excerpt.path]:[])].filter(Boolean))],truncated:result?.truncated??null,error:error??null});}finally{store.close();}
   }
 }
