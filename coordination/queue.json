@@ -4118,15 +4118,88 @@
         "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not.",
         "Count usage once per message id, since one response can span several records. Report sidechains separately. Report result characters multiplied by later turns as an estimate of re-read cost. Unknown record types are counted, not dropped."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-01",
-        "claimed_at": "2026-12-28T04:38:42.866Z",
-        "heartbeat_at": "2026-12-28T04:38:42.866Z",
-        "base_sha": "e01f10b8577ca0083551c42d49fd1e3393acfae8"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-28T04:40:10.385Z",
+          "candidate": {
+            "branch": "factory/F-226-session-profile",
+            "base_sha": "e01f10b8577ca0083551c42d49fd1e3393acfae8",
+            "head_sha": "c375346ab8e2dff5b13f101bf4009d0f03ca8be3",
+            "changed_paths": [
+              "docs/tools/session-profile.mjs",
+              "docs/usage.md"
+            ]
+          },
+          "summary": "Added read-only docs/tools/session-profile.mjs and a docs/usage.md section. Per session file and chain (main, sidechains): first-call tokens, turns, token totals counted once per message id, tool calls, input/result characters by tool, five largest results by tool name and size, re-read estimate (chars times later turns, ending at compaction), other record types counted. Prints no content or paths; unknown is null.",
+          "worker_id": "I-laptop-01",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "claimed_at": "2026-12-28T04:38:42.866Z",
+            "heartbeat_at": "2026-12-28T04:38:42.866Z",
+            "base_sha": "e01f10b8577ca0083551c42d49fd1e3393acfae8"
+          },
+          "commands": [
+            {
+              "command": "node docs/tools/session-profile.mjs --self-test",
+              "expected": "pass on synthetic records",
+              "observed": "self-test passed"
+            },
+            {
+              "command": "node --test",
+              "expected": "all pass",
+              "observed": "45 tests, 45 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "node docs/tools/session-profile.mjs <local implementer session files> (aggregated locally)",
+              "expected": "parses real sessions",
+              "observed": "38 sessions with a main chain, 0 malformed lines; median first-call prompt 33058 tokens, median 11 turns; Bash is the largest source of known result chars; unknown Read results were all images"
+            },
+            {
+              "command": "node docs/tools/session-profile.mjs <one local subagent file>",
+              "expected": "reported as sidechain",
+              "observed": "main null, one sidechain entry"
+            }
+          ],
+          "missing_evidence": [
+            "No model calls or paid trials; no effect on quota or quality was measured.",
+            "Token usage of this implementation session is unknown."
+          ],
+          "limitations": [
+            "Characters are not tokens; the re-read figure is an estimate.",
+            "System prompt, tool schemas and attachments are not broken down.",
+            "Separate subagent files are profiled only when passed and are not linked to their parent session.",
+            "The record format was observed from local files, not a documented stable schema; compaction handling was tested on synthetic records only."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 87519,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "c704e55b-c7f0-4bbf-9e36-0741759b4cb6",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "submit F-226",
+            "evidence_source": "record.json",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -4174,6 +4247,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "I claims F-226 (claimed).",
             "evidence_source": "origin/main e01f10b8577ca0083551c42d49fd1e3393acfae8",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-28T04:40:10.385Z",
+          "reason": "I recorded submit for F-226.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "c704e55b-c7f0-4bbf-9e36-0741759b4cb6",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "I recorded submit for F-226.",
+            "evidence_source": "origin/main 10474da0bbe57d09ab33d8d180e2951a47da78d8",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -9391,5 +9480,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T04:38:42.866Z"
+  "updated_at": "2026-12-28T04:40:10.385Z"
 }
