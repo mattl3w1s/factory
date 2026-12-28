@@ -102,6 +102,20 @@ node docs/tools/context-relevance-fixture.mjs
 
 See [docs/context-relevance-fixture.md](context-relevance-fixture.md).
 
+## Focus hint offline evaluation
+
+`node docs/tools/focus-eval.mjs` (check: `--self-test`) replays completed code tasks from `coordination/archive/tasks`. It indexes each recorded base in a temporary clone, gives the current `focusPlan` (defaults: 3 seeds, 8 files) and `contextHint` (default 12) the task title and acceptance text, and compares their files with the changed files that existed at base. No model calls.
+
+Measured on the archive at `5e554a1`: 121 tasks evaluated, 20 skipped because no changed file existed at base. Values are per-task means.
+
+| Tasks | Count | focusPlan recall / precision | contextHint recall / precision |
+|---|---|---|---|
+| All | 121 | 0.544 / 0.166 | 0.802 / 0.083 |
+| Text names at least one target path | 68 | 0.674 / 0.209 | 0.983 / 0.088 |
+| Text names no target path | 53 | 0.377 / 0.110 | 0.569 / 0.076 |
+
+The first subset is easier by construction: task text often names its allowed files. The two hints have different file caps, so the columns are not an equal-budget comparison. "Changed" is what the candidate recorded, not every file needed to read, so low precision does not show that the other files were useless. Archived title and acceptance text may differ from what the worker first saw. This does not measure task success, cost, tokens, agent behavior or the effect of giving a hint.
+
 ## Running the experiment
 
 Choose **Projected workspace** in the dashboard or pass `--context projected --focus-limit 3` to the run CLI. Benchmark variants accept `focusLimit` (1–100; default 8). Use the context toolkit to expand, run configured checks, and retrieve bounded diagnostic output. Full emitted check output is stored locally and can be retrieved by log ID. Final acceptance independently reapplies and verifies the candidate patch in a fresh full checkout. `expand '*'` reveals all supported regular files, not Git metadata or ignored dependencies. Concurrent projection operations may require a retry; interrupted workspaces are not automatically resumed.
