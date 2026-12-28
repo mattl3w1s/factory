@@ -167,6 +167,7 @@ export function brief(task) {
     attempt: attempt ? { candidate: attempt.candidate, summary: attempt.summary, commands: attempt.commands,
       missing_evidence: attempt.missing_evidence, limitations: attempt.limitations } : null,
     review: review ? { verdict: review.verdict, summary: review.summary, findings: review.findings } : null,
+    blocked_before: [...(task.history ?? [])].reverse().find(h => h.reason?.startsWith('Blocked:'))?.reason ?? null,
   };
 }
 

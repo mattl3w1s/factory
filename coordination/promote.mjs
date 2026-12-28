@@ -48,6 +48,10 @@ export async function promote(cwd, task, who, { verify = verifyChecks } = {}) {
       const paths = git(repo, ['diff', '--name-only', candidate.base_sha + '...' + candidate.head_sha]).split('\n').filter(Boolean);
       if (!commits.length || !paths.length) return { done: false, reason: 'candidate is empty' };
       if (paths.some(p => !inside(p, task.allowed_paths) || inside(p, project.deny ?? []))) return { done: false, reason: 'path outside the task or protected' };
+      // The reviewer saw the candidate against its base. If code has moved since,
+      // identical files and passing tests do not rule out interference.
+      const moved = git(repo, ['diff', '--name-only', candidate.base_sha, base, '--', '.', ':(exclude)coordination/queue.json', ':(exclude)coordination/archive', ':(exclude,glob)**/*.md']);
+      if (moved) return { done: false, reason: 'code on main changed since review' };
       if (git(repo, ['cherry-pick', ...commits], true) === null) return { done: false, reason: 'reviewed commits do not apply cleanly' };
       if (git(repo, ['diff', '--quiet', candidate.head_sha, 'HEAD', '--', ...paths], true) === null)
         return { done: false, reason: 'main changed the same files since review' };
