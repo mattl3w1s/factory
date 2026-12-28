@@ -4235,15 +4235,76 @@
         "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not.",
         "Cache share is cache_read / (input + cache_read + cache_write), as in run-efficiency. Per-turn values use only sessions with both fields, and that count is printed."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-01",
-        "claimed_at": "2026-12-28T04:44:19.715Z",
-        "heartbeat_at": "2026-12-28T04:44:19.715Z",
-        "base_sha": "0b6a3a1dce7e4bcc657848ab62a078ee57dd18f4"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-28T04:45:18.006Z",
+          "candidate": {
+            "branch": "i/F-229-cache-share",
+            "base_sha": "0b6a3a1dce7e4bcc657848ab62a078ee57dd18f4",
+            "head_sha": "0b65303b371e54c35ce8d80d64220faa43ebb591",
+            "changed_paths": [
+              "docs/tools/usage-report.mjs",
+              "docs/usage.md"
+            ]
+          },
+          "summary": "usage-report now gives per role cache_read_share and per-turn averages of the four token fields, at top level and on both sides of --split, each with the number of sessions used. Ratios of sums over complete sessions only; null when none or zero denominator. Self-test and docs/usage.md updated.",
+          "worker_id": "I-laptop-01",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "claimed_at": "2026-12-28T04:44:19.715Z",
+            "heartbeat_at": "2026-12-28T04:44:19.715Z",
+            "base_sha": "0b6a3a1dce7e4bcc657848ab62a078ee57dd18f4"
+          },
+          "commands": [
+            {
+              "command": "node docs/tools/usage-report.mjs --self-test",
+              "expected": "passes, including new partial, unknown and zero-denominator cases",
+              "observed": "usage-report self-test passed"
+            },
+            {
+              "command": "node --test --test-reporter=dot",
+              "expected": "no failures",
+              "observed": "only passing dots, no failures reported"
+            }
+          ],
+          "missing_evidence": [
+            "Not run against a real usage ledger; only synthetic self-test rows.",
+            "No model calls or paid trials; no effect on quota was measured."
+          ],
+          "limitations": [
+            "Values cover only sessions with complete fields, so they can be unrepresentative when coverage is low; compare sessions with the role session count.",
+            "The ledger is worker-writable local telemetry: indicative only."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 58291,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "7a80c98b-75e9-4e7c-b03f-b2f9e4fa03df",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "submit F-229",
+            "evidence_source": "record.json",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -4291,6 +4352,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "I claims F-229 (claimed).",
             "evidence_source": "origin/main 0b6a3a1dce7e4bcc657848ab62a078ee57dd18f4",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-28T04:45:18.006Z",
+          "reason": "I recorded submit for F-229.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "7a80c98b-75e9-4e7c-b03f-b2f9e4fa03df",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "I recorded submit for F-229.",
+            "evidence_source": "origin/main aea36accd81fea2dafb1231a57f170bbd82a0bd9",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -9396,5 +9473,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T04:44:19.715Z"
+  "updated_at": "2026-12-28T04:45:18.006Z"
 }
