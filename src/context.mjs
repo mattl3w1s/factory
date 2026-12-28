@@ -94,16 +94,115 @@ const declarationPatterns=[
   /^\s*(?:pub\s+)?(?:async\s+)?(fn|struct|trait|impl|mod)\s+([A-Za-z_][\w]*)/,
   /^\s*(func|type)\s+([A-Za-z_][\w]*)/
 ];
+// Blank comment, string, template and regex contents, keeping offsets, so braces and names can be trusted.
+function maskCode(text){
+  const out=text.split(''),templates=[];let depth=0,last='';
+  const blank=(a,b)=>{for(let k=a;k<b;k++)if(out[k]!=='\n')out[k]=' ';};
+  const template=from=>{
+    let k=from;
+    while(k<text.length&&text[k]!=='`'&&!(text[k]==='$'&&text[k+1]==='{'))k+=text[k]==='\\'?2:1;
+    blank(from,Math.min(k,text.length));
+    if(text[k]==='$'){templates.push(depth++);last='{';return k+1;}
+    last='`';return k;
+  };
+  for(let i=0;i<text.length;i++){
+    const c=text[i],n=text[i+1];
+    if(c==='/'&&(n==='/'||n==='*')){
+      const close=text.indexOf(n==='/'?'\n':'*/',i+2),end=close<0?text.length:close+(n==='/'?0:2);
+      blank(i,end);i=end-1;continue;
+    }
+    const regex=c==='/'&&(/^$|[([{,;=:!&|?+\-*%>~^}]$/.test(last)||/(?:^|[^\w$.])(?:return|typeof|case|yield|await)\s*$/.test(text.slice(Math.max(0,i-10),i))||
+      /\b(?:if|while|for)\s*\([^()\n]*\)\s*$/.test(text.slice(Math.max(0,i-80),i)));
+    if(c==='"'||c==="'"||regex){
+      let k=i+1,set=false;
+      for(;k<text.length&&text[k]!=='\n';k++){
+        if(text[k]==='\\'){k++;continue;}
+        if(regex&&(text[k]==='['||text[k]===']'))set=text[k]==='[';
+        else if(text[k]===c&&!set)break;
+      }
+      // An unmatched quote on a line is JSX text or similar, not a string.
+      if(text[k]===c){blank(i+1,k);i=k;last=')';continue;}
+    }
+    if(c==='`'){i=template(i+1);continue;}
+    if(c==='{')depth++;
+    else if(c==='}'){
+      depth--;
+      if(templates.at(-1)===depth){templates.pop();i=template(i+1);continue;}
+    }
+    if(!/\s/.test(c))last=c;
+  }
+  return out.join('');
+}
+const methodHead=/(?:^|\n)[ \t]*(?:@[\w$.]+(?:\([^()\n]*\))?\s+)*(?:(?:public|private|protected|static|async|override|abstract|readonly|get|set)\s+|\*\s*)*(#?[A-Za-z_$][\w$]*)(?:\s*\?)?(?:\s*<[^()]*>)?$/;
+const objectHead=new RegExp('^\\s*'+methodHead.source.slice('(?:^|\\n)[ \\t]*'.length));
+// Brace-level heuristic for JavaScript and TypeScript, not a parser: finds methods with bodies in
+// class and object literals, and tells which offsets are inside a function body.
+function scanScript(text){
+  const code=maskCode(text),methods=[],changes=[[0,false]],parens=[],openers=new Map();
+  const frames=[{kind:'block',start:0,parens:0,fn:false}];
+  let pendingClass=null;
+  for(let i=0;i<code.length;i++){
+    const c=code[i],top=frames.at(-1);
+    if(c==='c'&&/^class(?![\w$]|\s*[:(=,])/.test(code.slice(i,i+40))&&!/[\w$.#]/.test(code[i-1]||''))pendingClass=parens.length;
+    else if(c==='('||c==='[')parens.push(i);
+    else if(c===')'||c===']')openers.set(i,parens.pop());
+    else if((c===';'||(c===','&&top.kind==='object'))&&parens.length===top.parens)top.start=i+1;
+    else if(c==='{'){
+      const from=Math.max(0,i-300),tail=code.slice(from,i).trimEnd(),prev=tail.at(-1)||'';
+      const typed=/\)\s*:\s*[^;{}()=]*$/.exec(tail);
+      const close=prev===')'?from+tail.length-1:typed?from+typed.index:undefined;
+      const member=(top.kind==='class'||top.kind==='object')&&parens.length===top.parens;
+      let kind='block';
+      if(pendingClass===parens.length){kind='class';pendingClass=null;}
+      else if(tail.endsWith('=>')||(top.kind==='class'&&/(?:^|[^\w$.])static$/.test(tail)))kind='function';
+      else if(close!==undefined){
+        const open=openers.get(close);
+        if(open!==undefined){
+          const head=code.slice(Math.max(top.start,open-4000),open).trimEnd();
+          const name=member&&(top.kind==='class'?methodHead:objectHead).exec(head)?.[1];
+          if(name&&!/^(?:if|for|while|switch|with)$/.test(name))
+            methods.push({name,offset:Math.max(top.start,open-4000)+head.lastIndexOf(name)});
+          if(name||!/(?:^|[^\w$.])(?:if|for|for\s+await|while|switch|catch|with)$/.test(code.slice(Math.max(0,open-40),open).trimEnd()))kind='function';
+        }
+      }
+      else if(/[=([,?|&+.]/.test(prev)||/(?:^|[^\w$.])(?:return|default|yield|await)$/.test(tail)||
+        (prev===':'&&(top.kind==='object'||parens.length>top.parens||/\?[^;{}]*:$/.test(tail))))kind='object';
+      const fn=top.fn||kind==='function';
+      frames.push({kind,start:i+1,parens:parens.length,fn});changes.push([i+1,fn]);
+    }
+    else if(c==='}'&&frames.length>1){
+      frames.pop();const parent=frames.at(-1);
+      // A brace inside parentheses, such as a destructured parameter, does not end a member.
+      if(parens.length===parent.parens)parent.start=i+1;
+      changes.push([i,parent.fn]);
+    }
+  }
+  const last=(list,offset,at)=>{let a=0,b=list.length-1;while(a<b){const m=(a+b+1)>>1;if(at(list[m])<=offset)a=m;else b=m-1;}return a;};
+  const starts=[0];for(let i=0;i<text.length;i++)if(text[i]==='\n')starts.push(i+1);
+  return {
+    methods:methods.map(m=>({name:m.name,line:last(starts,m.offset,x=>x)+1,offset:m.offset})),
+    local:offset=>changes[last(changes,offset,x=>x[0])][1],
+    offsetOf:(line,name)=>starts[line-1]+Math.max(0,(text.split('\n')[line-1]??'').indexOf(name))
+  };
+}
+const isScript=path=>/\.[cm]?[jt]sx?$/.test(path);
 function fallbackSymbols(repo,paths,query,limit){
   const matches=[];let skipped=0,truncated=false;
   outer: for(const path of paths){
     if(!/\.(?:[cm]?[jt]sx?|py|rb|go|rs|java|swift|kt|php|c|h|cpp|cs)$/.test(path))continue;
     const source=textFile(repo,path);if(!source){skipped++;continue;}
+    const needle=query.toLowerCase(),found=[];
+    if(!source.text.toLowerCase().includes(needle))continue;
     for(const [i,line] of source.text.split(/\r?\n/).entries()){
       const m=declarationPatterns.map(p=>line.match(p)).find(Boolean);
-      if(!m||!m[2].toLowerCase().includes(query.toLowerCase()))continue;
+      if(m&&m[2].toLowerCase().includes(needle))found.push({path,line:i+1,name:m[2],kind:m[1],provenance:'declaration-regex'});
+    }
+    if(isScript(path))for(const {name,line} of scanScript(source.text).methods){
+      if(name.toLowerCase().includes(needle))found.push({path,line,name,kind:'method',provenance:'declaration-regex'});
+    }
+    for(const match of found.sort((a,b)=>a.line-b.line)){
       if(matches.length>=limit){truncated=true;break outer;}
-      matches.push({path,line:i+1,name:m[2],kind:m[1],provenance:'declaration-regex'});
+      matches.push(match);
     }
   }
   return {matches,backend:'declaration-regex',skipped,truncated};
@@ -199,19 +298,25 @@ export function readRange(repo,path,start=1,count=80,column){
   return {path,sha256:source.digest,start,totalLines:all.length,lines,truncated:clipped||start-1+lines.length<all.length};
 }
 // One file, same eligibility as read. Parsers cannot prove absence, so finding nothing is known:false.
-export function outline(repo,path,{limit=30,backend='auto'}={}){
+export function outline(repo,path,{limit=30,backend='auto',locals=false}={}){
   const source=textFile(repo,path);
   if(!source)throw Error('File missing, binary, outside repository, or over 512 KiB; native tools remain available');
-  const found=symbols(repo,[path],'',{limit,backend});
+  // Filter before limiting, so omitted locals do not use up the limit.
+  const found=symbols(repo,[path],'',{limit:Number.MAX_SAFE_INTEGER,backend});
+  const script=!locals&&isScript(path)?scanScript(source.text):null;
+  const listed=script?found.matches.filter(m=>!script.local(script.offsetOf(m.line,m.name))):found.matches;
+  const omittedLocals=found.matches.length-listed.length;
   const matches=[];
-  let bytes=0,truncated=found.truncated;
-  for(const {line,name,kind,end,scope} of found.matches){
+  let bytes=0,truncated=found.truncated||listed.length>limit;
+  for(const {line,name,kind,end,scope} of listed.slice(0,limit)){
     const entry={line,end,kind,name:name.slice(0,200),scope:scope?.slice(0,200),clipped:name.length>200||scope?.length>200||undefined};
     bytes+=Buffer.byteLength(JSON.stringify(entry));
     if(bytes>16000){truncated=true;break;}
     matches.push(entry);
   }
   return {path,sha256:source.digest,totalLines:source.text.split(/\r?\n/).length,backend:found.backend,known:matches.length>0,matches,truncated,
+    ...(script?{omittedLocals,localsNote:'Function-local declarations are omitted (brace heuristic); use symbols or read to see them.'}
+      :locals?{}:{localsNote:'Function-local declarations are not filtered for this file type.'}),
     ...(matches.length?{}:{note:'No declarations recognized by this backend; this does not show the file has none. Use search or read.'})};
 }
 const isTest=p=>/(?:^|\/)(?:tests?|specs?|__tests__)(?:\/|$)|(?:[._-](?:test|spec)\.[^/]+$)|(?:^|\/)test_[^/]+$/.test(p);
@@ -289,7 +394,7 @@ export function contextOperation(meta,action,args={}){
       case 'refs':return {scope,...searchFiles(repo,selected,required(args.query,'query'),{limit,word:action==='refs'})};
       case 'symbols':return {scope,...symbols(repo,selected,String(args.query||''),{limit,backend:args.backend||'auto'})};
       case 'read':return readRange(repo,required(args.path,'path'),int(args.start,1,1,1000000),int(args.lines,80,1,200),int(args.column,undefined,1,1000000));
-      case 'outline':return outline(repo,required(args.path,'path'),{limit,backend:args.backend||'auto'});
+      case 'outline':return outline(repo,required(args.path,'path'),{limit,backend:args.backend||'auto',locals:args.locals===true});
       case 'symbol':{
         const query=required(args.query,'query');
         const candidates=args.path?all.filter(p=>p===args.path):selected;
