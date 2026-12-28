@@ -224,8 +224,15 @@ function selfTest() {
   };
   const scratch = mkdtempSync(join(tmpdir(), 'runtime-bridge-self-test-'));
   const fake = join(scratch, 'mock-claude');
-  writeFileSync(fake, mockClaudeRequiresUser(), { mode: 0o700 });
   try {
+    const probe = join(scratch, 'exec-probe');
+    writeFileSync(probe, '#!/bin/sh\nexit 0\n', { mode: 0o700 });
+    if (spawnSync(probe).status !== 0) {
+      console.error('runtime-job-bridge self-test not run; missing prerequisite: executable temp directory (set TMPDIR to a writable directory that is not mounted noexec)');
+      process.exitCode = 1;
+      return;
+    }
+    writeFileSync(fake, mockClaudeRequiresUser(), { mode: 0o700 });
     check('childEnv omits credential overrides', () => {
       const env = childEnv({ ...baseSource, ANTHROPIC_API_KEY: 'must-not-appear', CLAUDE_CODE_OAUTH_TOKEN: 'x' });
       for (const key of CREDENTIAL_OVERRIDE_KEYS) assert.equal(env[key], undefined);

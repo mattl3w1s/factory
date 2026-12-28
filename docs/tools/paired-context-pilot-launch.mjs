@@ -314,6 +314,17 @@ async function selfTest() {
   const check = (name, fn) => { fn(); results.push(name); };
   const auth = JSON.stringify({ loggedIn: true, authMethod: 'claude.ai', apiProvider: 'firstParty', subscriptionType: 'pro', email: 'hidden@example.invalid' });
   try {
+    const probe = join(scratch, 'exec-probe');
+    writeFileSync(probe, '#!/bin/sh\nexit 0\n', { mode: 0o700 });
+    const missing = [];
+    if (spawnSync(probe).status !== 0) missing.push('executable temp directory (set TMPDIR to a writable directory that is not mounted noexec)');
+    try { git(FACTORY, 'rev-parse', 'HEAD'); }
+    catch { missing.push('git on PATH and a Factory checkout it can read (owned by the current uid)'); }
+    if (missing.length) {
+      console.error(`paired-context-pilot-launch self-test not run; missing prerequisite: ${missing.join('; ')}`);
+      process.exitCode = 1;
+      return;
+    }
     const generated = generate(join(scratch, 'pilot'));
     const fake = join(scratch, 'fake-claude');
     const marker = join(scratch, 'claude-args');

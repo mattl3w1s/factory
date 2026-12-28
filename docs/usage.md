@@ -265,3 +265,15 @@ node coordination/poll.mjs --self-test
 ```
 
 See [coordination/WORKER.md](../coordination/WORKER.md).
+
+## Self-test prerequisites
+
+The self-tests below run synthetic client scripts. Each exits nonzero and names what is missing, without running its assertions, when a prerequisite is absent. That result means "not run", not "passed".
+
+```sh
+node docs/tools/claude-usage-shim.mjs --self-test
+node docs/tools/paired-context-pilot-launch.mjs --self-test
+node docs/tools/runtime-job-bridge.mjs --self-test
+```
+
+All three need a writable `TMPDIR` that is not mounted `noexec`. `paired-context-pilot-launch` also needs `git` and a Factory checkout owned by the current uid (and, as before, a clean one). A read-only checkout and no network are fine.

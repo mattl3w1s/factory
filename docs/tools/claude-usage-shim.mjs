@@ -87,6 +87,13 @@ function main() {
 function selfTest() {
   const dir = mkdtempSync(join(tmpdir(), 'factory-usage-'));
   try {
+    const probe = join(dir, 'exec-probe');
+    writeFileSync(probe, '#!/bin/sh\nexit 0\n', { mode: 0o700 });
+    if (spawnSync(probe).status !== 0) {
+      console.error('claude-usage-shim self-test not run; missing prerequisite: executable temp directory (set TMPDIR to a writable directory that is not mounted noexec)');
+      process.exitCode = 1;
+      return;
+    }
     const fake = join(dir, 'claude'), ledger = join(dir, 'ledger.jsonl');
     writeFileSync(fake, `#!/usr/bin/env node
 const a=process.argv.slice(2);
