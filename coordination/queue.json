@@ -3744,6 +3744,83 @@
       "archived": {
         "sha256": "471c4e657e880543a10fac9b744414004de8733c6253ad41735a880b1e336675"
       }
+    },
+    {
+      "id": "F-211",
+      "title": "Fix the minor review findings from F-203, F-204 and F-205",
+      "kind": "code",
+      "priority": 2,
+      "depends_on": [],
+      "allowed_paths": [
+        "docs/tools/benchmark-stats.mjs",
+        "docs/tools/run-efficiency.mjs",
+        "docs/usage.md",
+        "web/app.js"
+      ],
+      "acceptance": [
+        "benchmark-stats entry guard compares realpaths like docs/tools/claude-usage-shim.mjs; failed or interrupted Pi trials with partial counts are treated as missing usage; run-efficiency labels an incomplete stream turn count as a lower bound; a just-finished dashboard run must not briefly show an incomplete event stream. Read the archived F-203, F-204 and F-205 review findings with docs/tools/queue-task.mjs.",
+        "No protected path changes, no live solver trials, no new dependencies, missing telemetry is null and never zero. Run node --test."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-28T01:01:30.489Z",
+          "reason": "Next roadmap round: review follow-ups and the F-210 increment.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-claude-owner-session",
+            "harness": "Claude Code cloud",
+            "model": "Claude Sonnet",
+            "provider": "Anthropic",
+            "routing": "owner-directed session",
+            "effort": null,
+            "contribution": "roadmap decomposition",
+            "evidence_source": "docs/architecture.md roadmap; owner direction to implement it; paired pilot record",
+            "uncertainty": "token usage not exposed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-212",
+      "title": "Record which symbol backend answered and measure symbol recall (F-210 increment)",
+      "kind": "code",
+      "priority": 3,
+      "depends_on": [],
+      "allowed_paths": [
+        "src/context.mjs",
+        "docs/tools/symbol-recall.mjs",
+        "docs/context.md"
+      ],
+      "acceptance": [
+        "Implement the proposed increment in docs/agent-evidence/F-210.md on branch claude/f-210-context-index-choice-laptop01 (read it with git show) exactly, including its acceptance checks. No new dependencies and no paired trial.",
+        "No protected path changes, no live solver trials, no new dependencies, missing telemetry is null and never zero. Run node --test."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-28T01:01:30.489Z",
+          "reason": "Next roadmap round: review follow-ups and the F-210 increment.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-claude-owner-session",
+            "harness": "Claude Code cloud",
+            "model": "Claude Sonnet",
+            "provider": "Anthropic",
+            "routing": "owner-directed session",
+            "effort": null,
+            "contribution": "roadmap decomposition",
+            "evidence_source": "docs/architecture.md roadmap; owner direction to implement it; paired pilot record",
+            "uncertainty": "token usage not exposed"
+          }
+        }
+      ]
     }
   ],
   "decisions": [
@@ -7965,6 +8042,22 @@
         "effort": null,
         "contribution": "queue-only coordinator transitions",
         "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
+        "uncertainty": "token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-28T01:01:30.489Z",
+      "decision": "Added F-211 and F-212.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "roadmap decomposition",
+        "evidence_source": "docs/architecture.md roadmap; owner direction to implement it; paired pilot record",
         "uncertainty": "token usage not exposed"
       }
     }
