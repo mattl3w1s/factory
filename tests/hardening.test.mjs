@@ -5,7 +5,7 @@ import { mkdtempSync,rmSync,readFileSync,existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { Store } from '../src/store.mjs';
-import { Kernel,passingTests,missingTests,removeRunContainers,verifyChecks } from '../src/kernel.mjs';
+import { Kernel,checkScope,passingTests,missingTests,removeRunContainers,verifyChecks } from '../src/kernel.mjs';
 import { commandFor,runProcess } from '../src/adapters.mjs';
 import { demoProject } from '../src/demo.mjs';
 
@@ -137,4 +137,12 @@ test('benchmark token totals stay unknown when any count is missing',()=>{
   assert.equal(totalTokens([{usage},{usage}]),20);
   assert.equal(totalTokens([{usage},{usage:{...usage,cacheRead:undefined}}]),null);
   assert.equal(totalTokens([{usage:{}}]),null);
+});
+
+test('protected paths cannot be reached through case or Unicode variants',()=>{
+  const policy={allow:['src','docs','.Factory'],deny:['src/kernel.mjs','docs/caf\u00e9.md']};
+  for(const path of ['src/Kernel.mjs','src/KERNEL.MJS','.Factory/project.json','docs/cafe\u0301.md'])
+    assert.throws(()=>checkScope([path],policy),/Protected path/);
+  assert.throws(()=>checkScope(['SRC/graph.mjs'],policy),/Outside write scope/);
+  checkScope(['src/graph.mjs'],policy);
 });

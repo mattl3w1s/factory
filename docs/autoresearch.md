@@ -9,7 +9,7 @@ Keep the infrastructure that determines acceptance independent of the candidate 
 3. Establish paired control and treatment variants. Same task prompts, target base, acceptance criteria and model; alternate order and repeat. Preserve the minimal harness permanently.
 4. Record every run, including failures, cancellations and missing telemetry. Compare verified rate, cost per verified result (only when known), time, cache use, and human interventions.
 5. Use separate development and held-out tasks. Evaluate negative cases and deliberately defective patches. Do not modify held-out checks after seeing candidate results.
-6. Produce a proposed change and evidence report. Human reviews and promotes; no automatic self-update or autonomous spend in v0.1.
+6. Produce a proposed change and evidence report. An independent reviewer agent checks and promotes under coordination/README.md; no self-approval, runtime self-update or autonomous spend in v0.1.
 
 ```sh
 node src/cli.mjs benchmark --suite benchmarks/demo.json

@@ -13,9 +13,12 @@ const digest=x=>createHash('sha256').update(x).digest('hex');
 const forbidden=['.git','.factory'];
 export function safePath(p){return typeof p==='string'&&p.length>0&&!isAbsolute(p)&&!p.includes('\\')&&!p.includes('\0')&&p.split('/').every(x=>x&&x!=='.'&&x!=='..');}
 const within=(path,prefix)=>path===prefix||path.startsWith(prefix+'/');
+// Deny rules ignore case and Unicode form: macOS would let src/Kernel.mjs
+// overwrite src/kernel.mjs. Allow rules stay exact, which is the strict side.
+const fold=p=>p.normalize('NFC').toLowerCase();
 export function checkScope(paths,policy){
   for(const path of paths){
-    if(!safePath(path)||[...forbidden,...(policy.deny||[])].some(p=>within(path,p))) throw Error('Protected path: '+path);
+    if(!safePath(path)||[...forbidden,...(policy.deny||[])].some(p=>within(fold(path),fold(p)))) throw Error('Protected path: '+path);
     if(policy.allow?.length&&!policy.allow.some(p=>within(path,p))) throw Error('Outside write scope: '+path);
   }
 }
