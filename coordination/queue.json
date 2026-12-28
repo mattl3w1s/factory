@@ -3681,14 +3681,8 @@
         "In the selected run summary show turns, tool calls by name and cache-read share of total tokens, derived only from events the dashboard already loads, using the same definitions as F-203. Say Unknown when not reported. textContent only; no sideways scroll at 390px. Check in a real browser with a fixture run.",
         "No protected path changes, no live solver trials, no new dependencies, missing telemetry is null and never zero. Run node --test."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-28T00:14:28.217Z",
-        "heartbeat_at": "2026-12-28T00:14:28.217Z",
-        "base_sha": "71cf0228ed165b7f51a70d7f3f48a1abca022d73"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -3778,7 +3772,109 @@
           }
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-28T00:16:04.718Z",
+          "worker_id": "R-laptop-01",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "claimed_at": "2026-12-28T00:14:28.217Z",
+            "heartbeat_at": "2026-12-28T00:16:04.718Z",
+            "base_sha": "71cf0228ed165b7f51a70d7f3f48a1abca022d73"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "claude/f-204-dashboard-efficiency-laptop01",
+            "base_sha": "787442a22d4f5893cdb4a5953b1fd412adde20da",
+            "head_sha": "04ad3414d8556ce29294900434e4e52c7871ca24",
+            "changed_paths": [
+              "web/app.js"
+            ]
+          },
+          "summary": "Meets both acceptance items. Only web/app.js changes; no protected path, test or dependency change. In headless Chrome at 390px, turns, tool counts and cache-read share agreed with the F-203 report CLI on randomized synthetic runs. The share uses the F-203 denominator (input + cache read + cache write, no output) and the label says so, which is the right reading of \"same definitions as F-203\". One minor finding, not blocking.",
+          "findings": [
+            {
+              "severity": "minor",
+              "path": "web/app.js",
+              "description": "From reading the code, not reproduced: refresh() renders the summary with the new run status before fetching the last events while caughtUp is still true, so a run that just finished can briefly show \"partial, event stream incomplete\". The next event fetch corrects it (the final values were correct in the live transition check).",
+              "requested_change": "Optional follow-up."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --stat/--check 787442a 04ad341; inspect .factory/project.json",
+              "expected": "allowed paths only, not denied, clean",
+              "observed": "web/app.js only (52 insertions, 1 deletion); clean; web is allowed and not denied; tests unchanged"
+            },
+            {
+              "command": "mise exec -- node --test (node 24.11.0) on a detached worktree at head; node --check web/app.js; node docs/tools/run-efficiency.mjs --self-test",
+              "expected": "all pass",
+              "observed": "28 pass, 0 fail, 0 skipped; syntax check clean; self-test ran without failure"
+            },
+            {
+              "command": "docker run --network none --read-only --user 1000:1000 factory-verify:node24.11.0-age1.2.1 node --test on git archive of base 787442a and of head",
+              "expected": "all pass",
+              "observed": "base 28 pass, 0 fail, 0 skipped; head 28 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "independent script: headless Google Chrome at 390x844 via DevTools protocol, candidate dashboard over a synthetic store (randomized claude, pi, cursor and mock events including hostile tool names, malformed payloads, invalid numbers, duplicate IDs; a 1300-call paged run); each run compared with docs/tools/run-efficiency.mjs output",
+              "expected": "same values, Unknown where the report has null, partial labels on incomplete or running runs, no overflow, no injection",
+              "observed": "164 runs compared (turns non-null in 42, tool calls in 115, cache share in 34): 0 mismatches; layout width 390 px; 0 page errors; no injected markup; screenshot inspected"
+            },
+            {
+              "command": "same script: a selected running run finished while the dashboard polled",
+              "expected": "values update and partial labels clear",
+              "observed": "before: turns and share Unknown, Read × 1 partial; after: 2, Read × 1, 90%"
+            },
+            {
+              "command": "git merge-tree --write-tree origin/main 04ad341",
+              "expected": "clean",
+              "observed": "clean at origin/main d4f55fd821ff7e8debd334a191b0a11912909af2; no web, src or tests changes on main since base"
+            }
+          ],
+          "missing_evidence": [
+            "No real provider run data; fixtures are synthetic",
+            "No automated UI test in the repository (tests/ is protected); the reviewer script is not published",
+            "Safari, Firefox and a physical phone not checked",
+            "No baseline fail-to-pass comparison: the three fields are new and absent at base by diff inspection"
+          ],
+          "limitations": [
+            "Definitions are duplicated between web/app.js and docs/tools/run-efficiency.mjs and can drift",
+            "Differential check treats the F-203 tool as the reference, so a shared definition error would not show",
+            "Reviewer is the same model family as the implementer, in a separate session and worker"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Session counters and quota not exposed to the worker."
+          },
+          "elapsed_ms": 96501,
+          "retries": 0,
+          "interventions": 1,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "ad71c89a-07b9-4984-a17b-c8b768735924",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "Sonnet 5.6",
+            "provider": "Anthropic",
+            "model_version": "claude-sonnet-5-6",
+            "routing": "native Claude Code on owner laptop",
+            "effort": "medium",
+            "contribution": "F-204 independent review; no candidate changes",
+            "evidence_source": "candidate 04ad3414d8556ce29294900434e4e52c7871ca24; reviewer-run checks on owner laptop",
+            "uncertainty": "Token counters and billing coverage not exposed. harness_version and effort are from the session environment. The one intervention was a progress-update prompt that did not change the work. elapsed_ms covers claim to review submission."
+          }
+        }
+      ],
       "history": [
         {
           "date": "2026-12-27T23:06:26.944Z",
@@ -3829,6 +3925,25 @@
             "contribution": "F-204 review claim only",
             "evidence_source": "origin/main 71cf0228ed165b7f51a70d7f3f48a1abca022d73",
             "uncertainty": "Token counters and billing coverage not exposed."
+          }
+        },
+        {
+          "date": "2026-12-28T00:16:04.718Z",
+          "reason": "R review of head 04ad3414d8556ce29294900434e4e52c7871ca24: approve.",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "ad71c89a-07b9-4984-a17b-c8b768735924",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "Sonnet 5.6",
+            "provider": "Anthropic",
+            "model_version": "claude-sonnet-5-6",
+            "routing": "native Claude Code on owner laptop",
+            "effort": "medium",
+            "contribution": "F-204 independent review; no candidate changes",
+            "evidence_source": "candidate 04ad3414d8556ce29294900434e4e52c7871ca24; reviewer-run checks on owner laptop",
+            "uncertainty": "Token counters and billing coverage not exposed. harness_version and effort are from the session environment."
           }
         }
       ]
