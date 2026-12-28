@@ -1,0 +1,485 @@
+{
+  "id": "F-212",
+  "title": "Record which symbol backend answered and measure symbol recall (F-210 increment)",
+  "kind": "code",
+  "priority": 3,
+  "depends_on": [],
+  "allowed_paths": [
+    "src/context.mjs",
+    "docs/tools/symbol-recall.mjs",
+    "docs/context.md"
+  ],
+  "acceptance": [
+    "Implement the proposed increment in docs/agent-evidence/F-210.md on branch claude/f-210-context-index-choice-laptop01 (read it with git show) exactly, including its acceptance checks. No new dependencies and no paired trial.",
+    "No protected path changes, no live solver trials, no new dependencies, missing telemetry is null and never zero. Run node --test."
+  ],
+  "status": "complete",
+  "claim": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "submitted_at": "2026-12-28T01:17:31.245Z",
+      "worker_id": "I-laptop-01",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "claimed_at": "2026-12-28T01:05:30.317Z",
+        "heartbeat_at": "2026-12-28T01:17:31.245Z",
+        "base_sha": "2a5905b2a3802197a53fe77092185350fdf16e3e"
+      },
+      "candidate": {
+        "branch": "claude/f-212-symbol-backend-laptop01",
+        "base_sha": "2a5905b2a3802197a53fe77092185350fdf16e3e",
+        "head_sha": "20628071e181da656f8a1765416497fe41ee885b",
+        "changed_paths": [
+          "docs/context.md",
+          "docs/tools/symbol-recall.mjs",
+          "src/context.mjs"
+        ]
+      },
+      "summary": "symbol results carry backend on both return paths; context.tool events written by src/context.mjs record backend copied from the result (null without one and for failed calls); new docs/tools/symbol-recall.mjs compares both backends on a fixture embedded in the script and reports Ctags as unavailable, with no counts, when absent; docs/context.md updated. Implements the increment in docs/agent-evidence/F-210.md at 6ad607d.",
+      "commands": [
+        {
+          "command": "mise exec -- node --test (host, candidate content before commit)",
+          "expected": "all pass",
+          "observed": "34 pass, 0 fail, 0 skipped"
+        },
+        {
+          "command": "mise exec -- node docs/tools/symbol-recall.mjs --self-test (host)",
+          "expected": "pass",
+          "observed": "passed"
+        },
+        {
+          "command": "mise exec -- node docs/tools/symbol-recall.mjs (host)",
+          "expected": "regex counts; Ctags unavailable",
+          "observed": "regex: function 2/2, class 2/2, method 0/3, collision 1/2; universal-ctags available:false, kinds null"
+        },
+        {
+          "command": "candidate symbol-recall.mjs --self-test copied onto a detached base worktree",
+          "expected": "event assertions fail on base",
+          "observed": "AssertionError at the first event assertion"
+        },
+        {
+          "command": "docker run --network none --read-only --user 65534:65534 factory-verify:node24.11.0-age1.2.1 on a git archive of the head: node --test; symbol-recall.mjs --self-test",
+          "expected": "pass",
+          "observed": "34 pass, 0 fail, 0 skipped; self-test passed"
+        },
+        {
+          "command": "git diff --cached --check; git diff --name-only base head",
+          "expected": "clean, allowed paths only",
+          "observed": "clean; three allowed paths"
+        }
+      ],
+      "missing_evidence": [
+        "Not run against a real Universal Ctags: not installed on the host; an Alpine container attempt did not finish and was stopped, and a Debian container attempt failed on apt repository signature verification (not bypassed). The Ctags path was exercised only with a fake executable.",
+        "Base failure observed at the first assertion only; later assertions were not reached on base",
+        "No model run; no real agent context events"
+      ],
+      "limitations": [
+        "The acceptance names branch claude/f-210-context-index-choice-laptop01, which does not exist on origin. Used the approved attempt 2 report on claude/f-210-context-index-laptop01-a2 (6ad607d).",
+        "The recall fixture is embedded in the script (allowed_paths has no fixture file) and is a small smoke measure",
+        "check events from src/context-check.mjs have no backend field, as the design states",
+        "No paired trial, live solver trials, subagents or new dependencies; Universal Ctags installation remains an owner action"
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "actual_charges": null,
+        "subscription_coverage": null,
+        "explanation": "Session counters and quota not exposed to the worker."
+      },
+      "elapsed_ms": 720928,
+      "retries": 0,
+      "interventions": 3,
+      "provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "session_id": "8761ed31-2c3e-468d-8f65-6ea1711fce73",
+        "harness": "Claude Code (Claude Agent SDK)",
+        "harness_version": "2.1.358",
+        "model": "Sonnet 5.6",
+        "provider": "Anthropic",
+        "model_version": "claude-sonnet-5-6",
+        "routing": "native Claude Code on owner laptop",
+        "effort": "medium",
+        "contribution": "F-212 implementation",
+        "evidence_source": "candidate 20628071e181da656f8a1765416497fe41ee885b",
+        "uncertainty": "Billing and token counters not verified. effort is from the session environment and harness_version from claude --version. interventions counts three progress requests from the session. elapsed_ms covers claim to submission only and includes a slow optional container check."
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "reviewed_at": "2026-12-28T01:35:02.210Z",
+      "worker_id": "R-laptop-01",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "claimed_at": "2026-12-28T01:18:16.716Z",
+        "heartbeat_at": "2026-12-28T01:35:02.210Z",
+        "base_sha": "2fa215130bbc95eda4d9243f7055776757829412"
+      },
+      "verdict": "approve",
+      "summary": "Approve head 2062807. The F-210 increment is implemented within the three allowed paths: both symbol return paths carry backend, context.tool records it from the result (null without one and on failure), and symbol-recall.mjs reports Ctags as unavailable with null counts when absent. No protected or test paths, no new dependencies. All event backend assertions fail on base and pass on head, and the exact diff applied to current main passes. Two minor follow-ups and one note do not block.",
+      "findings": [
+        {
+          "severity": "minor",
+          "path": "docs/tools/symbol-recall.mjs",
+          "description": "The collision score does not separate the backends. With real Universal Ctags 6.1.0 output it is 1/2, the same as the regex, but Ctags reports only the method (line 11, correct for a symbol lookup) and the regex reports only the local (line 17, the wrong symbol), because Ctags does not tag that local. The counts are true and meet the stated per-kind reporting; the method row (3/3 against 0/3) does separate them. The collision row must not be read as a tie.",
+          "requested_change": "Follow-up: report which of the two lines each backend returned, or score the collision as resolving to the method."
+        },
+        {
+          "severity": "minor",
+          "path": "docs/tools/symbol-recall.mjs",
+          "description": "--self-test executes fake ctags scripts from the temp directory, so it fails on a noexec temp mount (observed with a default Docker --tmpfs /tmp; passes with /tmp:exec). It is not part of the configured checks.",
+          "requested_change": "Optional: document the executable temp directory requirement."
+        },
+        {
+          "severity": "note",
+          "path": "src/context.mjs",
+          "description": "From reading the code: when no file is eligible (for example symbol with a path that matches nothing), symbols falls back and the event records declaration-regex even if Ctags is installed. This is existing symbols() behavior and matches the copy-from-result rule, but a trial analysis should not read it as Ctags being unavailable.",
+          "requested_change": null
+        }
+      ],
+      "commands": [
+        {
+          "command": "git log, git diff --check and full diff 2a5905b..2062807; compare with origin/main",
+          "expected": "allowed paths only, clean",
+          "observed": "one commit, three allowed paths, no tests or protected paths, clean; main has moved by F-211 files and coordination only, no overlap"
+        },
+        {
+          "command": "node --test --test-reporter=tap (node 24.11.0, head)",
+          "expected": "all pass",
+          "observed": "34 pass, 0 fail, 0 skipped"
+        },
+        {
+          "command": "symbol-recall.mjs --self-test, no arguments, and an unknown argument (head)",
+          "expected": "pass, counts with Ctags unavailable, usage error",
+          "observed": "passed; regex function 2/2, class 2/2, method 0/3, collision 1/2; universal-ctags available:false, kinds null; exit 1 with usage"
+        },
+        {
+          "command": "candidate self-test with non-stopping assertions, run against base and head",
+          "expected": "event assertions fail on base only",
+          "observed": "base 14 of 33 assertions failed (all backend value assertions); head 0 of 33"
+        },
+        {
+          "command": "git cherry-pick -n 2062807 on detached origin/main abbf523 ancestor state; node --test; self-test",
+          "expected": "clean apply, pass, tests unchanged",
+          "observed": "clean; 34 pass, 0 fail, 0 skipped; self-test passed; tests unchanged"
+        },
+        {
+          "command": "docker --network none --read-only --user 65534 factory-verify:node24.11.0-age1.2.1 on git archive of head: node --test; self-test with --tmpfs /tmp:exec",
+          "expected": "pass",
+          "observed": "34 pass, 0 fail, 0 skipped; self-test passed. First run with a default noexec --tmpfs failed the self-test (finding 2)"
+        },
+        {
+          "command": "Universal Ctags 6.1.0 (Alpine 3.22 packages, signature verification on, installed in a throwaway container) on the embedded fixture with the flags used by src/context.mjs; output replayed to symbol-recall.mjs through FACTORY_CTAGS_BIN",
+          "expected": "output parses; methods found",
+          "observed": "7 tags parsed; function 2/2, class 2/2, method 3/3, collision 1/2"
+        }
+      ],
+      "missing_evidence": [
+        "Ctags was not run live by the candidate script: real output was captured in a container and replayed on the host",
+        "No Universal Ctags on the macOS host; Homebrew 6.2.1 not tested",
+        "The real Ctags output carried no end field for this fixture; extent-bounded excerpts were not checked (unchanged code)",
+        "No model run, no real agent context events, no vendor integration tests"
+      ],
+      "limitations": [
+        "Approval covers only head 20628071e181da656f8a1765416497fe41ee885b",
+        "Self-test uses a fake Ctags by design"
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "actual_charges": null,
+        "subscription_coverage": null,
+        "explanation": "Session counters and quota not exposed to the worker."
+      },
+      "elapsed_ms": 1005494,
+      "retries": 6,
+      "interventions": 3,
+      "provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": "a23349de-6996-407e-8aff-bf81c34924ed",
+        "harness": "Claude Code (Claude Agent SDK)",
+        "harness_version": "2.1.358",
+        "model": "Sonnet 5.6",
+        "provider": "Anthropic",
+        "model_version": "claude-sonnet-5-6",
+        "routing": "native Claude Code on owner laptop",
+        "effort": "medium",
+        "contribution": "Independent review of F-212 attempt 1",
+        "evidence_source": "candidate 20628071e181da656f8a1765416497fe41ee885b",
+        "uncertainty": "Token counters and billing coverage not exposed. effort is from the session environment and harness_version from claude --version. elapsed_ms covers claim to review record, including waits on container image pulls. retries counts repeated container commands (one tmpfs rerun, further real-ctags attempts). interventions counts three progress requests from the session."
+      },
+      "candidate": {
+        "branch": "claude/f-212-symbol-backend-laptop01",
+        "base_sha": "2a5905b2a3802197a53fe77092185350fdf16e3e",
+        "head_sha": "20628071e181da656f8a1765416497fe41ee885b",
+        "changed_paths": [
+          "docs/context.md",
+          "docs/tools/symbol-recall.mjs",
+          "src/context.mjs"
+        ]
+      }
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-28T01:01:30.489Z",
+      "reason": "Next roadmap round: review follow-ups and the F-210 increment.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "roadmap decomposition",
+        "evidence_source": "docs/architecture.md roadmap; owner direction to implement it; paired pilot record",
+        "uncertainty": "token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-28T01:17:48.972Z",
+      "reason": "Allowed paths only; node --test passes at head.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "queue-only coordinator transitions",
+        "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
+        "uncertainty": "token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-28T01:18:16.716Z",
+      "reason": "R claims F-212 review of head 20628071e181da656f8a1765416497fe41ee885b.",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": "a23349de-6996-407e-8aff-bf81c34924ed",
+        "harness": "Claude Code (Claude Agent SDK)",
+        "harness_version": "2.1.358",
+        "model": "Sonnet 5.6",
+        "provider": "Anthropic",
+        "model_version": "claude-sonnet-5-6",
+        "routing": "native Claude Code on owner laptop",
+        "effort": "medium",
+        "contribution": "F-212 review claim only",
+        "evidence_source": "origin/main 2fa215130bbc95eda4d9243f7055776757829412",
+        "uncertainty": "Token counters and billing coverage not verified. effort is from the session environment."
+      }
+    },
+    {
+      "date": "2026-12-28T01:35:02.210Z",
+      "reason": "R reviewed F-212 attempt 1: approve 20628071e181da656f8a1765416497fe41ee885b.",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": "a23349de-6996-407e-8aff-bf81c34924ed",
+        "harness": "Claude Code (Claude Agent SDK)",
+        "harness_version": "2.1.358",
+        "model": "Sonnet 5.6",
+        "provider": "Anthropic",
+        "model_version": "claude-sonnet-5-6",
+        "routing": "native Claude Code on owner laptop",
+        "effort": "medium",
+        "contribution": "Independent review of F-212 attempt 1",
+        "evidence_source": "candidate 20628071e181da656f8a1765416497fe41ee885b",
+        "uncertainty": "Token counters and billing coverage not exposed. effort is from the session environment and harness_version from claude --version. elapsed_ms covers claim to review record, including waits on container image pulls. retries counts repeated container commands (one tmpfs rerun, further real-ctags attempts). interventions counts three progress requests from the session."
+      }
+    },
+    {
+      "date": "2026-12-28T01:35:10.518Z",
+      "reason": "R approve of exact head 20628071e181da656f8a1765416497fe41ee885b.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "queue-only coordinator transitions",
+        "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
+        "uncertainty": "token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-28T01:37:26.376Z",
+      "reason": "R claims F-212 promotion of reviewed head 20628071e181da656f8a1765416497fe41ee885b.",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": "e42e4c51-219c-411b-944a-c7c6a10bc322",
+        "harness": "Claude Code (Claude Agent SDK)",
+        "harness_version": "2.1.358",
+        "model": "Sonnet 5.6",
+        "provider": "Anthropic",
+        "model_version": "claude-sonnet-5-6",
+        "routing": "native Claude Code on owner laptop",
+        "effort": "medium",
+        "contribution": "F-212 promotion claim only",
+        "evidence_source": "origin/main e84610074982fed1e3f711dd1ffafffcf2100029",
+        "uncertainty": "Token counters and billing coverage not verified. effort is from the session environment."
+      }
+    },
+    {
+      "date": "2026-12-28T01:38:13.700Z",
+      "reason": "R promoted F-212 to main as a6b48c5e9ecaed23f872dfddb2a65ef98df74054.",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": "e42e4c51-219c-411b-944a-c7c6a10bc322",
+        "harness": "Claude Code (Claude Agent SDK)",
+        "harness_version": "2.1.358",
+        "model": "Sonnet 5.6",
+        "provider": "Anthropic",
+        "model_version": "claude-sonnet-5-6",
+        "routing": "native Claude Code on owner laptop",
+        "effort": "medium",
+        "contribution": "F-212 promotion of the reviewed candidate, unchanged",
+        "evidence_source": "candidate 20628071e181da656f8a1765416497fe41ee885b; integration a6b48c5e9ecaed23f872dfddb2a65ef98df74054",
+        "uncertainty": "Token counters and billing coverage not exposed. harness_version is from claude --version and effort from the session environment. elapsed_ms covers claim to this record. Review and promotion used the same worker ID in separate sessions."
+      }
+    },
+    {
+      "date": "2026-12-28T01:38:22.516Z",
+      "reason": "Integrated a6b48c5e9ecaed23f872dfddb2a65ef98df74054 is on main, matches the reviewed head, node --test passes.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "queue-only coordinator transitions",
+        "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
+        "uncertainty": "token usage not exposed"
+      },
+      "reviewed_head": "20628071e181da656f8a1765416497fe41ee885b",
+      "integrated_sha": "a6b48c5e9ecaed23f872dfddb2a65ef98df74054",
+      "terminal_evidence": {
+        "schema": 1,
+        "actor_role": "C",
+        "event": "task_complete",
+        "verification_outcome": "passed",
+        "pins": {
+          "code_integrated_sha": "a6b48c5e9ecaed23f872dfddb2a65ef98df74054"
+        }
+      }
+    }
+  ],
+  "promotion": {
+    "promoted_at": "2026-12-28T01:38:13.700Z",
+    "worker_id": "R-laptop-01",
+    "role": "R",
+    "claim": {
+      "role": "R",
+      "worker_id": "R-laptop-01",
+      "claimed_at": "2026-12-28T01:37:26.376Z",
+      "heartbeat_at": "2026-12-28T01:38:13.700Z",
+      "base_sha": "e84610074982fed1e3f711dd1ffafffcf2100029"
+    },
+    "reviewed_head": "20628071e181da656f8a1765416497fe41ee885b",
+    "reviewed_base": "2a5905b2a3802197a53fe77092185350fdf16e3e",
+    "integration_base": "78720cadf6b0dcd7b9611c4ef343032e7fa69619",
+    "integrated_sha": "a6b48c5e9ecaed23f872dfddb2a65ef98df74054",
+    "review_attempt": 1,
+    "paths": [
+      "docs/context.md",
+      "docs/tools/symbol-recall.mjs",
+      "src/context.mjs"
+    ],
+    "commands": [
+      {
+        "command": "git cherry-pick 2062807 on a detached integration worktree at 78720cadf6b0dcd7b9611c4ef343032e7fa69619; compare blobs with head; git diff --check",
+        "expected": "applies, matches reviewed head, clean",
+        "observed": "three allowed paths, all blobs identical to head, clean"
+      },
+      {
+        "command": "node --test --test-reporter=tap (node 24.11.0) on integration; candidate changes no tests",
+        "expected": "all pass",
+        "observed": "34 pass, 0 fail, 0 skipped"
+      },
+      {
+        "command": "symbol-recall.mjs --self-test, no arguments, unknown argument on integration",
+        "expected": "pass, counts with Ctags unavailable, usage error",
+        "observed": "passed; regex function 2/2, class 2/2, method 0/3, collision 1/2; universal-ctags available:false, kinds null; exit 1 with usage"
+      },
+      {
+        "command": "R-written invokeContext event probe with Ctags absent, on base 78720ca and integration",
+        "expected": "backend absent on base; copied or null on integration",
+        "observed": "base: field absent in all five events; integration: declaration-regex for symbols and symbol, null for read and a failed call"
+      },
+      {
+        "command": "head symbol-recall.mjs --self-test copied onto the base worktree",
+        "expected": "fail",
+        "observed": "AssertionError, exit 1 (backend undefined, expected universal-ctags)"
+      },
+      {
+        "command": "docker run --network none --read-only --tmpfs /tmp:exec --user 65534:65534 factory-verify:node24.11.0-age1.2.1 on a git archive of the integration tree: node --test; self-test",
+        "expected": "all pass",
+        "observed": "34 pass, 0 fail, 0 skipped; self-test passed"
+      },
+      {
+        "command": "git push origin HEAD:main (non-force)",
+        "expected": "fast-forward",
+        "observed": "78720ca..a6b48c5"
+      }
+    ],
+    "missing_evidence": [
+      "Real Universal Ctags not rerun at promotion; see the review record for the replayed Ctags 6.1.0 output",
+      "No model run, no real agent context events",
+      "No vendor integration tests"
+    ],
+    "usage": {
+      "input_tokens": null,
+      "output_tokens": null,
+      "cache_read_tokens": null,
+      "cache_write_tokens": null,
+      "reported_cost": null,
+      "actual_charges": null,
+      "subscription_coverage": null,
+      "explanation": "Session counters and quota not exposed to the worker."
+    },
+    "elapsed_ms": 47324,
+    "retries": 0,
+    "interventions": 0,
+    "provenance": {
+      "role": "R",
+      "worker_id": "R-laptop-01",
+      "session_id": "e42e4c51-219c-411b-944a-c7c6a10bc322",
+      "harness": "Claude Code (Claude Agent SDK)",
+      "harness_version": "2.1.358",
+      "model": "Sonnet 5.6",
+      "provider": "Anthropic",
+      "model_version": "claude-sonnet-5-6",
+      "routing": "native Claude Code on owner laptop",
+      "effort": "medium",
+      "contribution": "F-212 promotion of the reviewed candidate, unchanged",
+      "evidence_source": "candidate 20628071e181da656f8a1765416497fe41ee885b; integration a6b48c5e9ecaed23f872dfddb2a65ef98df74054",
+      "uncertainty": "Token counters and billing coverage not exposed. harness_version is from claude --version and effort from the session environment. elapsed_ms covers claim to this record. Review and promotion used the same worker ID in separate sessions."
+    },
+    "limitations": [
+      "Not complete; C must verify integration.",
+      "Review follow-ups stay open: the collision row does not separate the backends, and the self-test needs an executable temp directory."
+    ]
+  }
+}
