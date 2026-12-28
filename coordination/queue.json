@@ -3780,14 +3780,8 @@
         "The Patch tab groups the diff by file with added and removed counts, colors added and removed lines, lets each file collapse, and keeps a way to see the raw patch. Large patches must not freeze the page.",
         "web/ only, existing API, textContent only, no dependencies, unknown is never zero, no sideways scroll at 390px. Check in a real browser with a fixture and run node --test."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-28T02:43:10.034Z",
-        "heartbeat_at": "2026-12-28T02:43:10.034Z",
-        "base_sha": "ccc77c08d89ff7711a6e49e3d47d2f4eb71619c6"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -3877,7 +3871,127 @@
           }
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-28T02:45:12.291Z",
+          "worker_id": "R-laptop-01",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "claimed_at": "2026-12-28T02:43:10.034Z",
+            "heartbeat_at": "2026-12-28T02:45:12.291Z",
+            "base_sha": "ccc77c08d89ff7711a6e49e3d47d2f4eb71619c6"
+          },
+          "verdict": "approve",
+          "summary": "Approve head 8e3ecef. The Patch tab groups the diff by file with added/removed counts, colored lines, collapsible files and a paged raw view. Changes are in web/ only, use the existing API and text-only DOM writes, and add no dependencies. Independent browser fixtures: added/removed totals match git numstat, binary counts are unknown, no sideways scroll at 390px, no injection, and patches near the 4 MiB cap render a first page without freezing. Two minor or note items do not block.",
+          "findings": [
+            {
+              "severity": "minor",
+              "path": "web/app.js",
+              "description": "A type change (file replaced by symlink) is two diff sections for one path, so the header counts it as two files: the fixture shows 14 files where git numstat lists 13. The entries read deleted and new file, and line totals are correct.",
+              "requested_change": "Optional follow-up: count unique paths in the header."
+            },
+            {
+              "severity": "note",
+              "path": "web/app.js",
+              "description": "Non-ASCII file names appear in git's quoted escape form. Already disclosed by the implementer.",
+              "requested_change": null
+            },
+            {
+              "severity": "note",
+              "path": "web/app.js",
+              "description": "No automated test covers the patch parser; tests/ is outside allowed_paths.",
+              "requested_change": null
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff 69c50a6..8e3ecef (full read), git diff --check, compare with origin/main ccc77c0",
+              "expected": "web/ only, clean",
+              "observed": "one commit, web/app.js, web/index.html, web/style.css; clean; main differs from base only in coordination/"
+            },
+            {
+              "command": "node --test --test-reporter=tap (node 24.11.0, host, head); node --check web/app.js",
+              "expected": "all pass",
+              "observed": "36 pass, 0 fail, 0 skipped; syntax ok; tests unchanged from base"
+            },
+            {
+              "command": "docker --network none --read-only --user 65534 factory-verify:node24.11.0-age1.2.1 on git archive of head: node --test",
+              "expected": "all pass",
+              "observed": "36 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "reviewer's own script: createDashboard with stub store, real git diffs, headless Chrome over DevTools at 390px; mixed fixture (spaced, non-ASCII, markup names, binary, delete, mode change, type change, CRLF, empty, long line, 1,700 lines, emoji)",
+              "expected": "grouped, counts match numstat, collapse works, colors differ, no injection, no sideways scroll, raw retained",
+              "observed": "line totals +1712 -8 match numstat; binary unknown; collapse and reopen by mouse; add/del/hunk colors differ; 1,700-line file paged 500/1000/1500/1701 by mouse; no img, b or script effect; scrollWidth 390=390 grouped, open and raw; 1280px no overflow; fully paged raw text equals patch; tab switching clears the view; Open raw file link opens the patch (identical ignoring CR, which the browser text viewer drops)"
+            },
+            {
+              "command": "same script, 3.9 MB patches (1,300,000 lines; one 3,900,000-character line) and 14,000-file patch",
+              "expected": "no freeze, bounded rendering",
+              "observed": "first view ready in 249, 156 and 142 ms; longest task 75 ms; 500 lines per page; 200 files per page, Show more files reaches 400 with button last"
+            },
+            {
+              "command": "same script against base 69c50a6 (mixed and 1,300,000-line fixtures)",
+              "expected": "base lacks grouping",
+              "observed": "base shows one raw text block, no grouping; 1,300,000-line patch took 1975 ms to show (single run each, not a controlled timing comparison)"
+            },
+            {
+              "command": "inspect screenshots: grouped, open, raw, 1280px",
+              "expected": "readable",
+              "observed": "readable"
+            }
+          ],
+          "missing_evidence": [
+            "Not checked in Safari, Firefox or on a physical phone; mobile is Chrome emulation",
+            "No patch from a real provider run",
+            "Fixture script and screenshots are local and not published",
+            "No vendor integration tests"
+          ],
+          "limitations": [
+            "Approval covers only head 8e3ecefd07492b5a550d088a37e999db5c8241dd",
+            "Browser used a stub store and a 404 queue endpoint; the only console errors were favicon and /api/queue 404s"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Session counters and quota not exposed to the worker."
+          },
+          "elapsed_ms": 122257,
+          "retries": 1,
+          "interventions": 2,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "90643358-3896-4f4e-b3ae-50818a06c8b8",
+            "harness": "Claude Code (Claude Agent SDK)",
+            "harness_version": "2.1.358",
+            "model": "Sonnet 5.6",
+            "provider": "Anthropic",
+            "model_version": "claude-sonnet-5-6",
+            "routing": "native Claude Code on owner laptop",
+            "effort": "medium",
+            "contribution": "Independent review of F-213 attempt 1",
+            "evidence_source": "candidate 8e3ecefd07492b5a550d088a37e999db5c8241dd",
+            "uncertainty": "Token counters and billing coverage not exposed. effort is from the session environment and harness_version from claude --version. elapsed_ms covers claim to review record. retries counts one repeated browser fixture run to diagnose the raw-link comparison. interventions counts progress requests from the session."
+          },
+          "candidate": {
+            "branch": "claude/f-213-patch-view-laptop01",
+            "base_sha": "69c50a6c93da14bd9f6b8eaa4d9355f11c9bad81",
+            "head_sha": "8e3ecefd07492b5a550d088a37e999db5c8241dd",
+            "changed_paths": [
+              "web/app.js",
+              "web/index.html",
+              "web/style.css"
+            ]
+          }
+        }
+      ],
       "history": [
         {
           "date": "2026-12-28T02:38:26.509Z",
@@ -8452,5 +8566,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T02:43:10.034Z"
+  "updated_at": "2026-12-28T02:45:12.291Z"
 }
