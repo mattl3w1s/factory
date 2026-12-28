@@ -3976,15 +3976,97 @@
         "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not.",
         "Compact at the CLI and Pi output boundary; keep invokeContext return fields, which tests pin. Record emitted bytes separately from resultBytes. A check shows every documented field is still recoverable. Report read, search, symbols, outline and neighbors; read and search fall at least 25%."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-01",
-        "claimed_at": "2026-12-28T05:30:17.371Z",
-        "heartbeat_at": "2026-12-28T05:30:17.371Z",
-        "base_sha": "f1966e41184dfd1c806ec3146a0f5dc458e89f57"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-28T05:32:35.983Z",
+          "candidate": {
+            "branch": "factory/F-225-compact-context",
+            "base_sha": "f1966e41184dfd1c806ec3146a0f5dc458e89f57",
+            "head_sha": "f6ac9419fc38b5439a893745d06b7a07d713f0de",
+            "changed_paths": [
+              "docs/context.md",
+              "docs/tools/context-bytes.mjs",
+              "extensions/context.ts",
+              "src/context-cli.mjs",
+              "src/context.mjs"
+            ]
+          },
+          "summary": "CLI and Pi factory_context now print record lists (matches, lines, omitted, excerpt) as {fields,each,rows} when shorter; expandResult restores them. invokeContext return fields are unchanged. context.tool events record emittedBytes beside resultBytes (absent for direct invokeContext and failed calls). New docs/tools/context-bytes.mjs reports before/after bytes per operation and checks round-trip recovery. Fixture bytes before->after: read 1200->749 (37.6%), search 1917->1141 (40.5%), symbols 1006->547 (45.6%), neighbors 641->460 (28.2%), outline 458->458 (0%), refs 1300->724, symbol 1272->911, check-log 634->388, evidence 816->683, tests 484->415; search truncated at limit 3 1087->886 (18.5%); read with column 1407->1335 (5.1%); focus, files, remember, link, links, expand unchanged.",
+          "worker_id": "I-laptop-01",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "claimed_at": "2026-12-28T05:30:17.371Z",
+            "heartbeat_at": "2026-12-28T05:30:17.371Z",
+            "base_sha": "f1966e41184dfd1c806ec3146a0f5dc458e89f57"
+          },
+          "commands": [
+            {
+              "command": "node docs/tools/context-bytes.mjs",
+              "expected": "before/after per operation",
+              "observed": "table as given in summary; check reported not measured"
+            },
+            {
+              "command": "node docs/tools/context-bytes.mjs --self-test",
+              "expected": "round-trip, accounting and >=25% for default read and search",
+              "observed": "passed, exit 0"
+            },
+            {
+              "command": "node docs/tools/outline-check.mjs",
+              "expected": "exit 0",
+              "observed": "exit 0"
+            },
+            {
+              "command": "node docs/tools/search-spread.mjs --self-test && node docs/tools/symbol-recall.mjs --self-test",
+              "expected": "pass",
+              "observed": "both passed (run before the final edit to context-bytes.mjs only)"
+            },
+            {
+              "command": "node --test",
+              "expected": "all pass",
+              "observed": "47 pass, 0 fail, 0 skipped"
+            }
+          ],
+          "missing_evidence": [
+            "extensions/context.ts was not loaded or run in Pi",
+            "check output not measured and not encoded",
+            "Effect on tokens, model comprehension of the encoding, task success and cost not measured; no model calls"
+          ],
+          "limitations": [
+            "The 25% target holds for the default read and search calls on this fixture only; a limit-3 truncated search saved 18.5% and a long-line column read 5.1%. The self-test asserts the threshold only on the default read and search rows.",
+            "outline is deliberately not encoded because docs/tools/outline-check.mjs (outside allowed paths) compares its CLI output with the operation result.",
+            "emittedBytes is recorded in events but not aggregated by the dashboard or benchmark reports, which still use resultBytes.",
+            "Savings depend on line length and result count. Symbol operations measured with the regex backend only."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 138612,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "514d31b2-57b8-48b2-86ac-56e3fb314061",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "submit F-225",
+            "evidence_source": "record.json",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -4032,6 +4114,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "I claims F-225 (claimed).",
             "evidence_source": "origin/main f1966e41184dfd1c806ec3146a0f5dc458e89f57",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-28T05:32:35.983Z",
+          "reason": "I recorded submit for F-225.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "514d31b2-57b8-48b2-86ac-56e3fb314061",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "I recorded submit for F-225.",
+            "evidence_source": "origin/main 50d16ddece251c3557c738fbe9d894f0208bbed3",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -9473,5 +9571,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T05:30:17.371Z"
+  "updated_at": "2026-12-28T05:32:35.983Z"
 }
