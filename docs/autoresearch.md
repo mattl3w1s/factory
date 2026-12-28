@@ -32,7 +32,22 @@ The checked-in demo suite pairs mock minimal, graph, focused and tools runs; it 
 FACTORY_TRUST_NATIVE=1 node src/cli.mjs benchmark --repo /path/to/target --suite /path/to/suite.json --out /private/path/report.json
 ```
 
-Reports include each run ID, paired task/variant/repeat, pinned base, status, elapsed time, reported usage and context-tool measurements (calls, successful expansions, query time, response bytes and prompt bytes). These are not a measure of all native file reads. Unknown cost stays null, including cost per verified task. The runner does not yet perform statistics, randomization beyond order reversal, cross-revision comparisons or automated decisions. Never interpret the demo timing as model performance.
+Reports include each run ID, paired task/variant/repeat, pinned base, status, elapsed time, reported usage and context-tool measurements (calls, successful expansions, query time, response bytes and prompt bytes). These are not a measure of all native file reads. Unknown cost stays null, including cost per verified task. The runner itself does not perform statistics (see below), randomization beyond order reversal, cross-revision comparisons or automated decisions. Never interpret the demo timing as model performance.
+
+## Offline paired statistics
+
+The [benchmark statistics helper](tools/benchmark-stats.mjs) reads one or more saved reports and compares a named control with a named treatment. It runs no trials.
+
+```sh
+node docs/tools/benchmark-stats.mjs --control plain --treatment graph /private/path/report-1.json /private/path/report-2.json
+node docs/tools/benchmark-stats.mjs --self-test
+```
+
+Trials are paired by task and repeat within each report. The output gives each variant's verified rate (every non-verified status counts against it), per-pair token differences (treatment minus control) for `input`, `output`, `cacheRead`, `cacheWrite` and their total, and a 95% percentile bootstrap interval for the mean total difference (10000 resamples, `--seed`, default 1).
+
+It prints `no conclusion`, with reasons and no interval, when there are fewer than 5 complete pairs (`--min-pairs` can only raise this), when any compared trial lacks a token count or reports all zeros, or when a trial has no partner. Missing values are null, never zero. It rejects reports with different base commits, repeated run IDs, or a variant whose context or focus limit changes between trials.
+
+Read the result narrowly. It concerns tokens, not correctness or price: a `treatment_verified_rate_lower` caveat means fewer tokens may come with fewer correct results. Failed trials stay in the token comparison. Pairs are resampled as if independent, so repeats of a few tasks say little about other tasks. Reports do not record adapter, model, prompts or checks, so the caller must confirm those match across reports.
 
 ## Offline paired-pilot sequencing
 
