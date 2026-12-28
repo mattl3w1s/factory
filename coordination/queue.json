@@ -3681,15 +3681,97 @@
         "In the selected run summary show turns, tool calls by name and cache-read share of total tokens, derived only from events the dashboard already loads, using the same definitions as F-203. Say Unknown when not reported. textContent only; no sideways scroll at 390px. Check in a real browser with a fixture run.",
         "No protected path changes, no live solver trials, no new dependencies, missing telemetry is null and never zero. Run node --test."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-01",
-        "claimed_at": "2026-12-28T00:08:11.961Z",
-        "heartbeat_at": "2026-12-28T00:08:11.961Z",
-        "base_sha": "787442a22d4f5893cdb4a5953b1fd412adde20da"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-28T00:10:20.034Z",
+          "worker_id": "I-laptop-01",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "claimed_at": "2026-12-28T00:08:11.961Z",
+            "heartbeat_at": "2026-12-28T00:10:20.034Z",
+            "base_sha": "787442a22d4f5893cdb4a5953b1fd412adde20da"
+          },
+          "candidate": {
+            "branch": "claude/f-204-dashboard-efficiency-laptop01",
+            "base_sha": "787442a22d4f5893cdb4a5953b1fd412adde20da",
+            "head_sha": "04ad3414d8556ce29294900434e4e52c7871ca24",
+            "changed_paths": [
+              "web/app.js"
+            ]
+          },
+          "summary": "Selected run summary now shows turns, tool calls by name and cache-read share, derived from the loaded events with the F-203 definitions. Unknown when not reported; partial values are labelled. Cache-read share uses F-203's denominator, input + cache read + cache write (output excluded), and the value says so; the acceptance wording \"total tokens\" could also be read as including output.",
+          "commands": [
+            {
+              "command": "node --check web/app.js; git diff --check base head",
+              "expected": "clean",
+              "observed": "clean; only web/app.js changed"
+            },
+            {
+              "command": "mise exec -- node --test (candidate tree before commit, node 24.11.0)",
+              "expected": "all pass",
+              "observed": "28 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "node --test on candidate in factory-verify:node24.11.0-age1.2.1, no network, read-only, non-root",
+              "expected": "all pass",
+              "observed": "28 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "headless installed Google Chrome at 390x844 via DevTools protocol against the candidate dashboard with nine synthetic runs (claude complete, cut off, empty, no tools, 700 tool events across pages; pi; cursor; running; mock)",
+              "expected": "correct values or Unknown, no sideways scroll, no injected markup",
+              "observed": "scrollWidth 390 = clientWidth in all nine; 0 page errors; hostile tool name shown as unrecognized; claude and cursor screenshots inspected"
+            },
+            {
+              "command": "docs/tools/run-efficiency.mjs --data on the same fixture store",
+              "expected": "same turns, tool counts and cache share as the dashboard",
+              "observed": "values agree on all nine fixtures; the dashboard additionally labels partial or in-progress values"
+            }
+          ],
+          "missing_evidence": [
+            "No real provider run data; fixtures are synthetic",
+            "No automated UI test added (tests/ is protected); the browser script is not published",
+            "Safari, Firefox and a physical phone not checked"
+          ],
+          "limitations": [
+            "Definitions are duplicated between web/app.js and docs/tools/run-efficiency.mjs and can drift",
+            "Events are rescanned on each poll of the selected run",
+            "While a run is active, turns are shown only once reported"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Session counters and quota not exposed to the worker."
+          },
+          "elapsed_ms": 128073,
+          "retries": 0,
+          "interventions": 0,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "8931c37f-6c69-45ec-b5c1-98d9aef46404",
+            "harness": "Claude Code (Claude Agent SDK)",
+            "harness_version": "2.1.358",
+            "model": "Sonnet 5.6",
+            "provider": "Anthropic",
+            "model_version": "claude-sonnet-5-6",
+            "routing": "native Claude Code on owner laptop",
+            "effort": null,
+            "contribution": "F-204 implementation",
+            "evidence_source": "candidate 04ad3414d8556ce29294900434e4e52c7871ca24",
+            "uncertainty": "Billing, token counters and effort setting not verified. harness_version is from claude --version on the host and may differ from the running session. elapsed_ms covers claim to submission only. No human intervention observed."
+          }
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -8718,5 +8800,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T00:09:32.992Z"
+  "updated_at": "2026-12-28T00:10:20.034Z"
 }
