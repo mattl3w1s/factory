@@ -493,14 +493,44 @@ export function contextOperation(meta,action,args={}){
     }
   }finally{knowledge?.close();db.close();}
 }
-export function invokeContext(sessionPath,action,args={}){
+// Output boundary encoding. A list of records becomes {fields,each,rows}: "each" holds the values shared
+// by every record, each row lists the "fields" values in order, and a trailing object in a row holds the
+// keys that only some records have. Lists that would not get shorter are left as they are.
+function packList(list){
+  if(!Array.isArray(list)||list.length<2||!list.every(x=>x&&typeof x==='object'&&!Array.isArray(x)))return list;
+  const items=JSON.parse(JSON.stringify(list));
+  const common=[...new Set(items.flatMap(Object.keys))].filter(k=>items.every(x=>Object.hasOwn(x,k)));
+  const shared=common.filter(k=>items.every(x=>JSON.stringify(x[k])===JSON.stringify(items[0][k])));
+  const fields=common.filter(k=>!shared.includes(k));
+  const rows=items.map(x=>{
+    const rest=Object.entries(x).filter(([k])=>!common.includes(k));
+    return [...fields.map(k=>x[k]),...(rest.length?[Object.fromEntries(rest)]:[])];
+  });
+  const packed={fields,...(shared.length?{each:Object.fromEntries(shared.map(k=>[k,items[0][k]]))}:{}),rows};
+  return JSON.stringify(packed).length<JSON.stringify(items).length?packed:list;
+}
+const unpackList=list=>list?.fields&&list.rows?list.rows.map(row=>({...list.each,...Object.fromEntries(list.fields.map((k,i)=>[k,row[i]])),...row[list.fields.length]})):list;
+function mapLists(result,change){
+  const out={...result};
+  for(const key of ['matches','lines','omitted'])if(out[key]!==undefined)out[key]=change(out[key]);
+  if(out.excerpt)out.excerpt=mapLists(out.excerpt,change);
+  return out;
+}
+// outline stays in record form: docs/tools/outline-check.mjs compares its CLI output with the operation result.
+export const compactResult=(action,result)=>action==='outline'?result:mapLists(result,packList);
+export const expandResult=result=>mapLists(result,unpackList);
+
+function runContext(sessionPath,action,args,encode){
   const meta=JSON.parse(readFileSync(sessionPath,'utf8'));
   const start=performance.now();
-  let result,error;
-  try{result=contextOperation(meta,action,args);return result;}
+  let result,text,error;
+  try{result=contextOperation(meta,action,args);if(encode)text=JSON.stringify(compactResult(action,result));return {result,text};}
   catch(e){error=e.message;throw e;}
   finally{
     const store=new Store(meta.dataRoot);
-    try{store.event(meta.id,'context.tool',{action,args,backend:result?.backend??null,ms:Math.round(performance.now()-start),resultBytes:result?Buffer.byteLength(JSON.stringify(result)):0,scope:result?.scope??null,returned:result?.matches?.length??result?.lines?.length??null,returnedPaths:[...new Set([...(result?.matches||[]).map(m=>typeof m==='string'?m:m.path),...(result?.path?[result.path]:[]),...(result?.excerpt?.path?[result.excerpt.path]:[])].filter(Boolean))],truncated:result?.truncated??null,error:error??null});}finally{store.close();}
+    try{store.event(meta.id,'context.tool',{action,args,backend:result?.backend??null,ms:Math.round(performance.now()-start),resultBytes:result?Buffer.byteLength(JSON.stringify(result)):0,...(text===undefined?{}:{emittedBytes:Buffer.byteLength(text)}),scope:result?.scope??null,returned:result?.matches?.length??result?.lines?.length??null,returnedPaths:[...new Set([...(result?.matches||[]).map(m=>typeof m==='string'?m:m.path),...(result?.path?[result.path]:[]),...(result?.excerpt?.path?[result.excerpt.path]:[])].filter(Boolean))],truncated:result?.truncated??null,error:error??null});}finally{store.close();}
   }
 }
+export const invokeContext=(sessionPath,action,args={})=>runContext(sessionPath,action,args,false).result;
+// The compact JSON text that the CLI and Pi tool emit.
+export const emitContext=(sessionPath,action,args={})=>runContext(sessionPath,action,args,true).text;

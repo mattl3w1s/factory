@@ -1,5 +1,5 @@
 import { parseArgs } from 'node:util';
-import { invokeContext } from './context.mjs';
+import { emitContext } from './context.mjs';
 
 const action=process.argv[2];
 if(!action||action==='help'||action==='--help'){
@@ -24,6 +24,8 @@ if(!action||action==='help'||action==='--help'){
   links CLAIM_ID                     list incident relationships
   --limit N (default 30)             bounded results
   --backend regex                    deterministic fallback symbols
+Record lists may print as {fields,each,rows}: each row lists the fields in order, "each" applies to
+every row, and a trailing object in a row holds that row's extra keys.
 Read/search outside the focus freely; native tools remain available.`);
 }else{
   try{
@@ -35,7 +37,6 @@ Read/search outside the focus freely; native tools remain available.`);
     if(action==='link'){args.from=first;args.relation=rest[0];args.to=rest[1];}
     if(!process.env.FACTORY_CONTEXT_SESSION)throw Error('No active context session; launch Factory with context mode tools or projected');
     const session=process.env.FACTORY_CONTEXT_SESSION;
-    const result=action==='check'?await (await import('./context-check.mjs')).invokeContextCheck(session,args.query):invokeContext(session,action,args);
-    console.log(JSON.stringify(result));
+    console.log(action==='check'?JSON.stringify(await (await import('./context-check.mjs')).invokeContextCheck(session,args.query)):emitContext(session,action,args));
   }catch(e){console.error(e.message);process.exitCode=1;}
 }
