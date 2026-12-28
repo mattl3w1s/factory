@@ -4314,15 +4314,85 @@
         "Resolve the two open F-212 review findings: the collision row separates the backends by reporting the returned line and whether it is the method; --self-test works or fails with a clear message when the temp directory is noexec.",
         "No new dependencies, unknown is never zero, node --test passes."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-01",
-        "claimed_at": "2026-12-28T03:38:16.688Z",
-        "heartbeat_at": "2026-12-28T03:38:16.688Z",
-        "base_sha": "a2955e790767e3e227e2781ea9df806b7fc1ffae"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-28T03:39:17.517Z",
+          "candidate": {
+            "branch": "candidate/F-218",
+            "base_sha": "a2955e790767e3e227e2781ea9df806b7fc1ffae",
+            "head_sha": "555d82400e93a6969715c5b768f015333c9068c4",
+            "changed_paths": [
+              "docs/context.md",
+              "docs/tools/symbol-recall.mjs"
+            ]
+          },
+          "summary": "The symbol-recall collision row now lists each line a backend returned for the shared name, with isMethod, so equal counts from different declarations are distinguishable. --self-test stops with a clear message naming the temp directory and TMPDIR when stand-in scripts cannot be executed. docs/context.md updated.",
+          "worker_id": "I-laptop-01",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "claimed_at": "2026-12-28T03:38:16.688Z",
+            "heartbeat_at": "2026-12-28T03:38:16.688Z",
+            "base_sha": "a2955e790767e3e227e2781ea9df806b7fc1ffae"
+          },
+          "commands": [
+            {
+              "command": "node --test",
+              "expected": "all tests pass",
+              "observed": "39 tests, 39 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "node docs/tools/symbol-recall.mjs --self-test",
+              "expected": "passes, including collision returned-line cases (regex line 17, stubbed Ctags line 11, empty result)",
+              "observed": "symbol-recall self-test passed"
+            },
+            {
+              "command": "node docs/tools/symbol-recall.mjs",
+              "expected": "collision row reports returned line; unavailable Ctags has no counts",
+              "observed": "declaration-regex collision found 1 of 2, returned line 17 isMethod false; universal-ctags available false, kinds null"
+            },
+            {
+              "command": "TMPDIR=<temporary HFS+ volume remounted noexec> node docs/tools/symbol-recall.mjs --self-test",
+              "expected": "clear failure message",
+              "observed": "exit 1, error says self-test cannot execute scripts in the temp directory (EACCES) and to set TMPDIR"
+            }
+          ],
+          "missing_evidence": [
+            "No run against a real Universal Ctags: only the system ctags is present, so the real-backend collision line is unmeasured. Ctags behaviour was exercised with stand-in scripts only."
+          ],
+          "limitations": [
+            "The noexec failure is printed as an uncaught Error, so a source excerpt and stack trace accompany the message.",
+            "The self-test still requires an executable temp directory; it does not work around noexec."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 60829,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "432e096b-098d-402d-9b0e-f9c64ba0ca08",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "submit F-218",
+            "evidence_source": "record.json",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -4354,6 +4424,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "I claims F-218 (claimed).",
             "evidence_source": "origin/main a2955e790767e3e227e2781ea9df806b7fc1ffae",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-28T03:39:17.517Z",
+          "reason": "I recorded submit for F-218.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "432e096b-098d-402d-9b0e-f9c64ba0ca08",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "I recorded submit for F-218.",
+            "evidence_source": "origin/main b55f70a925157357c40ae6f88ff2f7d36ffde6e0",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -8941,5 +9027,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T03:38:21.524Z"
+  "updated_at": "2026-12-28T03:39:17.517Z"
 }
