@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { brief, claim, discard, outline, prepare } from './work.mjs';
+import { brief, claim, discard, outline, prepare, reviewCard, reviewDiff } from './work.mjs';
 import { promote } from './promote.mjs';
 import { coordinate } from './coordinate.mjs';
 import { archivePath, restore } from '../docs/tools/queue-archive.mjs';
@@ -208,7 +208,8 @@ async function main() {
       console.log('Deterministic promotion stopped ('+result.reason+'); dispatching a worker.');
     }
     const before=JSON.stringify(held);
-    const card=git('show','origin/main:coordination/ROLE-'+role+'.md');
+    let card=git('show','origin/main:coordination/ROLE-'+role+'.md');
+    if(role==='R') card=reviewCard(card);
     const args={prompt:'You are Factory development worker '+worker+', role '+role+'. You already hold the claim on '+task.id+
       ' (status '+held.status+'); do not claim it again. Process exactly task '+task.id+'.\n\n'+card+'\n\nTask brief:\n'+JSON.stringify(brief(held),null,1)+
       outline(held.attempts?.at(-1)?.candidate?.changed_paths??held.allowed_paths??[],
@@ -217,6 +218,8 @@ async function main() {
     console.log('Dispatching '+role+' '+task.id+' ('+task.status+')');
     let ready=null;
     try{ready=prepare(process.cwd(),held);}catch(e){console.error('No prepared worktree: '+e.message);}
+    // After prepare, which fetches the candidate branch.
+    args.prompt+=reviewDiff(held,range=>git('diff','--no-color','--no-ext-diff','--no-textconv',range));
     if(ready) args.prompt+='\n\nA detached worktree at '+ready.sha+' is ready in '+ready.dir+' ; use it.';
     const r=backend==='claude'
       ? spawnSync(process.execPath,claudeDispatchArgs(host,args.prompt),{stdio:'inherit',env})
