@@ -3761,15 +3761,107 @@
         "benchmark-stats entry guard compares realpaths like docs/tools/claude-usage-shim.mjs; failed or interrupted Pi trials with partial counts are treated as missing usage; run-efficiency labels an incomplete stream turn count as a lower bound; a just-finished dashboard run must not briefly show an incomplete event stream. Read the archived F-203, F-204 and F-205 review findings with docs/tools/queue-task.mjs.",
         "No protected path changes, no live solver trials, no new dependencies, missing telemetry is null and never zero. Run node --test."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-01",
-        "claimed_at": "2026-12-28T01:02:15.103Z",
-        "heartbeat_at": "2026-12-28T01:02:15.103Z",
-        "base_sha": "be7df9f5378b6c555b029b5a51a7869d4cda1b32"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-28T01:03:58.776Z",
+          "worker_id": "I-laptop-01",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "claimed_at": "2026-12-28T01:02:15.103Z",
+            "heartbeat_at": "2026-12-28T01:03:58.776Z",
+            "base_sha": "be7df9f5378b6c555b029b5a51a7869d4cda1b32"
+          },
+          "candidate": {
+            "branch": "claude/f-211-review-followups-laptop01",
+            "base_sha": "be7df9f5378b6c555b029b5a51a7869d4cda1b32",
+            "head_sha": "00f456060bf8e0b616c94bfba3126b979f440b42",
+            "changed_paths": [
+              "docs/tools/benchmark-stats.mjs",
+              "docs/tools/run-efficiency.mjs",
+              "docs/usage.md",
+              "web/app.js"
+            ]
+          },
+          "summary": "Four follow-ups. benchmark-stats: entry guard compares realpaths; every failed or cancelled trial counts as missing usage (reports carry no adapter or failure cause). run-efficiency: new per-run turns_is_lower_bound and the not_observable and docs text now name turns. Dashboard: the summary is no longer rendered between fetching a new run status and its events, and a request that overlaps the end of a run does not count as caught up.",
+          "commands": [
+            {
+              "command": "mise exec -- node --test (node 24.11.0, host, candidate tree)",
+              "expected": "all pass",
+              "observed": "34 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "node docs/tools/benchmark-stats.mjs --self-test; node docs/tools/run-efficiency.mjs --self-test (host)",
+              "expected": "pass",
+              "observed": "both passed"
+            },
+            {
+              "command": "docker run --network none --read-only --user 65534:65534 factory-verify:node24.11.0-age1.2.1 on a git archive of the head: node --test and both self-tests",
+              "expected": "all pass",
+              "observed": "34 pass, 0 fail, 0 skipped; both self-tests passed"
+            },
+            {
+              "command": "benchmark-stats.mjs --self-test through a symlink, base then candidate",
+              "expected": "base silent, candidate runs",
+              "observed": "base printed nothing, exit 0; candidate printed self-test passed"
+            },
+            {
+              "command": "local Node vm harness with a fake DOM loading web/app.js: run finishes between polls, and while an event request is in flight",
+              "expected": "base shows incomplete stream, candidate does not",
+              "observed": "base: 1 bad render in each case, exit 1; candidate: 0 and 0, final turns and tool calls correct, exit 0"
+            },
+            {
+              "command": "git diff --check; git diff --name-only base head",
+              "expected": "clean, allowed paths only",
+              "observed": "clean; four allowed paths"
+            }
+          ],
+          "missing_evidence": [
+            "Dashboard not checked in a real browser; the race was checked only with a fake-DOM harness that is local and not published",
+            "No real provider run or report data",
+            "run-efficiency and benchmark-stats base-versus-candidate assertions not run separately; only the symlink and dashboard cases have a baseline failure"
+          ],
+          "limitations": [
+            "Broader than the acceptance wording: failed or cancelled trials of any adapter are excluded, including ones that only failed verification, so any such trial in a compared variant gives no conclusion. A narrower rule needs the adapter or failure cause in the report (src/benchmark.mjs, protected).",
+            "docs/autoresearch.md is outside allowed_paths and its sentence \"Failed trials stay in the token comparison\" is now wrong. docs/usage.md states the new behavior. Needs a follow-up.",
+            "The benchmark-stats self-test expectation for a failed trial changed from 6 to 5 complete pairs because of the new rule.",
+            "The F-205 promotion note that aborted:true reports are not rejected is not a review finding in this task and is unchanged; their cancelled trials are now excluded.",
+            "No live solver trials, subagents or new dependencies"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Session counters and quota not exposed to the worker."
+          },
+          "elapsed_ms": 103673,
+          "retries": 0,
+          "interventions": 2,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "309acd04-dd47-4bf6-bdcc-8f468d7f2d30",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "Sonnet 5.6",
+            "provider": "Anthropic",
+            "model_version": "claude-sonnet-5-6",
+            "routing": "native Claude Code on owner laptop",
+            "effort": "medium",
+            "contribution": "F-211 implementation",
+            "evidence_source": "candidate 00f456060bf8e0b616c94bfba3126b979f440b42",
+            "uncertainty": "Billing and token counters not verified. effort is from the session environment and harness_version from claude --version. interventions counts two progress requests from the session. elapsed_ms covers claim to submission only."
+          }
+        }
+      ],
       "reviews": [],
       "history": [
         {
