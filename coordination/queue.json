@@ -4071,6 +4071,44 @@
       "archived": {
         "sha256": "8fc199f20795ca95d90509d898fa6ef68ef7a6ed55a24054ddae9bf3038162f4"
       }
+    },
+    {
+      "id": "F-235",
+      "title": "Run the base tests as oracle for protected changes",
+      "kind": "code",
+      "priority": 5,
+      "depends_on": [],
+      "allowed_paths": [
+        "docs/tools/base-oracle.mjs",
+        "coordination/ROLE-R.md"
+      ],
+      "acceptance": [
+        "docs/tools/base-oracle.mjs takes --base and --head commit SHAs. It fails if head modifies, deletes or renames any file under tests/ that exists at base. Otherwise, in a temporary clone of head with tests/ replaced by the base version, it runs the project checks from the trusted checkout through verifyChecks in src/kernel.mjs, and fails on any failed or missing result. It never runs candidate code on the host.",
+        "--self-test covers an edited test, a deleted test, an added test file (allowed, not part of the oracle) and a candidate that breaks a base test. ROLE-R.md tells R to use the tool for protected changes.",
+        "No new dependencies, model calls or paid trials. Do not edit existing tests. node --test passes. Say what was not run."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-28T21:51:36.572Z",
+          "reason": "Owner asked for verifier hardening and pre-approved protected changes (2026-12-28).",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-laptop-owner-session",
+            "harness": "Claude Code",
+            "model": "claude-sonnet-5-6",
+            "provider": "Anthropic",
+            "routing": "owner-directed session",
+            "effort": null,
+            "contribution": "queue F-235",
+            "evidence_source": "owner direction; coordination/README.md protected-change rule",
+            "uncertainty": "token usage not exposed"
+          }
+        }
+      ]
     }
   ],
   "decisions": [
@@ -9544,5 +9582,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T21:42:20.501Z"
+  "updated_at": "2026-12-28T21:51:36.572Z"
 }
