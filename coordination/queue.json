@@ -3766,6 +3766,156 @@
       "archived": {
         "sha256": "cfee30bfa076359c5b38f83788de93c900c66ae83d2a892c1006fe37032636b1"
       }
+    },
+    {
+      "id": "F-213",
+      "title": "Dashboard: readable patch view grouped by file",
+      "kind": "code",
+      "priority": 2,
+      "depends_on": [],
+      "allowed_paths": [
+        "web/"
+      ],
+      "acceptance": [
+        "The Patch tab groups the diff by file with added and removed counts, colors added and removed lines, lets each file collapse, and keeps a way to see the raw patch. Large patches must not freeze the page.",
+        "web/ only, existing API, textContent only, no dependencies, unknown is never zero, no sideways scroll at 390px. Check in a real browser with a fixture and run node --test."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-28T02:38:26.509Z",
+          "reason": "Owner asked to keep building.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-claude-owner-session",
+            "harness": "Claude Code cloud",
+            "model": "Claude Sonnet",
+            "provider": "Anthropic",
+            "routing": "owner-directed session",
+            "effort": null,
+            "contribution": "dashboard round",
+            "evidence_source": "owner direction to keep building; dashboard gaps",
+            "uncertainty": "token usage not exposed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-214",
+      "title": "Dashboard: run duration, live elapsed time and run again",
+      "kind": "code",
+      "priority": 3,
+      "depends_on": [
+        "F-213"
+      ],
+      "allowed_paths": [
+        "web/"
+      ],
+      "acceptance": [
+        "Show how long each finished run took and the elapsed time of an active one, from timestamps the API already returns. A \"Run again\" button copies the selected run prompt and settings into the form without submitting.",
+        "web/ only, existing API, textContent only, no dependencies, unknown is never zero, no sideways scroll at 390px. Check in a real browser with a fixture and run node --test."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-28T02:38:26.509Z",
+          "reason": "Owner asked to keep building.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-claude-owner-session",
+            "harness": "Claude Code cloud",
+            "model": "Claude Sonnet",
+            "provider": "Anthropic",
+            "routing": "owner-directed session",
+            "effort": null,
+            "contribution": "dashboard round",
+            "evidence_source": "owner direction to keep building; dashboard gaps",
+            "uncertainty": "token usage not exposed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-215",
+      "title": "Dashboard: explain why a run failed",
+      "kind": "code",
+      "priority": 4,
+      "depends_on": [
+        "F-214"
+      ],
+      "allowed_paths": [
+        "web/"
+      ],
+      "acceptance": [
+        "For a failed run show which check failed, its category (infrastructure or test), the image ID when reported, and from check.inventory events how many baseline tests went missing with examples, plus the last check output lines.",
+        "web/ only, existing API, textContent only, no dependencies, unknown is never zero, no sideways scroll at 390px. Check in a real browser with a fixture and run node --test."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-28T02:38:26.509Z",
+          "reason": "Owner asked to keep building.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-claude-owner-session",
+            "harness": "Claude Code cloud",
+            "model": "Claude Sonnet",
+            "provider": "Anthropic",
+            "routing": "owner-directed session",
+            "effort": null,
+            "contribution": "dashboard round",
+            "evidence_source": "owner direction to keep building; dashboard gaps",
+            "uncertainty": "token usage not exposed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-216",
+      "title": "Dashboard: notify when a run finishes",
+      "kind": "code",
+      "priority": 5,
+      "depends_on": [
+        "F-215"
+      ],
+      "allowed_paths": [
+        "web/"
+      ],
+      "acceptance": [
+        "An opt-in button requests browser notification permission; when a run changes from active to finished while the page is open, show one notification with its status and no prompt text. Degrade quietly where unsupported.",
+        "web/ only, existing API, textContent only, no dependencies, unknown is never zero, no sideways scroll at 390px. Check in a real browser with a fixture and run node --test."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-28T02:38:26.509Z",
+          "reason": "Owner asked to keep building.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-claude-owner-session",
+            "harness": "Claude Code cloud",
+            "model": "Claude Sonnet",
+            "provider": "Anthropic",
+            "routing": "owner-directed session",
+            "effort": null,
+            "contribution": "dashboard round",
+            "evidence_source": "owner direction to keep building; dashboard gaps",
+            "uncertainty": "token usage not exposed"
+          }
+        }
+      ]
     }
   ],
   "decisions": [
@@ -8099,6 +8249,22 @@
         "effort": null,
         "contribution": "queue-only coordinator transitions",
         "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
+        "uncertainty": "token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-28T02:38:26.509Z",
+      "decision": "Added F-213 to F-216 dashboard tasks.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "dashboard round",
+        "evidence_source": "owner direction to keep building; dashboard gaps",
         "uncertainty": "token usage not exposed"
       }
     }
