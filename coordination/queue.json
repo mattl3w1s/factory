@@ -4150,14 +4150,8 @@
         "Each --self-test passes on a read-only checkout, without network, as uid 65534 with a noexec /tmp, or exits nonzero naming the missing prerequisite. No assertion is removed; list assertions before and after.",
         "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-28T05:40:09.325Z",
-        "heartbeat_at": "2026-12-28T05:40:09.325Z",
-        "base_sha": "9a309d3975fe2f10301aa5804033b20f4a2fb915"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -4249,7 +4243,98 @@
           }
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-28T05:41:16.306Z",
+          "verdict": "approve",
+          "summary": "Diff stays within the four allowed paths and adds only prerequisite probes and docs. Acceptance reproduced: under the restricted conditions each self-test exits 1 naming the missing prerequisite; with an exec /tmp and a uid-65534-owned read-only checkout all three pass. assert lines are identical between base and head. node --test passes.",
+          "findings": [],
+          "candidate": {
+            "branch": "i-laptop-01/F-233",
+            "base_sha": "6df19d6085d78d65ebb0c7b6170d1e560a3e4565",
+            "head_sha": "7414e29d89d02c58a5968b4bf129bb8342388a26",
+            "changed_paths": [
+              "docs/tools/claude-usage-shim.mjs",
+              "docs/tools/paired-context-pilot-launch.mjs",
+              "docs/tools/runtime-job-bridge.mjs",
+              "docs/usage.md"
+            ]
+          },
+          "worker_id": "R-laptop-01",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "claimed_at": "2026-12-28T05:40:09.325Z",
+            "heartbeat_at": "2026-12-28T05:40:09.325Z",
+            "base_sha": "9a309d3975fe2f10301aa5804033b20f4a2fb915"
+          },
+          "commands": [
+            {
+              "command": "node --test --test-reporter=dot (head, host, Node 24.11.0)",
+              "expected": "exit 0",
+              "observed": "exit 0"
+            },
+            {
+              "command": "three --self-test commands on head, host macOS",
+              "expected": "exit 0",
+              "observed": "all exit 0"
+            },
+            {
+              "command": "base 6df19d6, factory-verify:node24.11.0-age1.2.1, --network none --read-only, uid 65534, noexec /tmp, clone mounted ro",
+              "expected": "baseline failure",
+              "observed": "all exit 1: usage-shim assertion, pilot-launch git dubious ownership, job-bridge preflight assertion"
+            },
+            {
+              "command": "head 7414e29, same conditions",
+              "expected": "nonzero naming prerequisite",
+              "observed": "all exit 1 with missing prerequisite; pilot-launch names noexec temp and checkout ownership"
+            },
+            {
+              "command": "head 7414e29, same image, exec /tmp, ro volume owned by 65534, --network none",
+              "expected": "all pass",
+              "observed": "all exit 0; pilot-launch 17 passed, job-bridge 5 passed, usage-shim passed"
+            },
+            {
+              "command": "diff of grep -E 'assert[.(]' output, base vs head, per tool",
+              "expected": "identical",
+              "observed": "identical: usage-shim 12, pilot-launch 51, job-bridge 8 lines"
+            }
+          ],
+          "missing_evidence": [
+            "No self-test assertion runs under the noexec /tmp condition",
+            "The verifier's exact container invocation was not available; conditions follow the acceptance text"
+          ],
+          "limitations": [
+            "Candidate reported 13 usage-shim assert lines; 12 were counted here. Lines are identical base vs head",
+            "The git probe reports any rev-parse failure as a git/ownership prerequisite",
+            "No model calls or paid trials; reviewer token usage unknown"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 66981,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "86fc7875-4c4d-43fc-b1cf-4cdbc3396251",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "review F-233",
+            "evidence_source": "record.json",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        }
+      ],
       "history": [
         {
           "date": "2026-12-28T04:37:29.538Z",
@@ -4328,6 +4413,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "R claims F-233 (reviewing).",
             "evidence_source": "origin/main 9a309d3975fe2f10301aa5804033b20f4a2fb915",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-28T05:41:16.306Z",
+          "reason": "R recorded review for F-233.",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "86fc7875-4c4d-43fc-b1cf-4cdbc3396251",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "R recorded review for F-233.",
+            "evidence_source": "origin/main ef6c583f016efc5b4faef9d84e08d998c5150fae",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -9629,5 +9730,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T05:40:09.325Z"
+  "updated_at": "2026-12-28T05:41:16.306Z"
 }
