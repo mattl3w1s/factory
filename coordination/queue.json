@@ -3866,14 +3866,8 @@
         "Deterministic offline evaluation: for each completed code task in coordination/archive/tasks with a recorded base and changed paths, index the repository at that base in a temporary checkout, run focusPlan and contextHint from src/graph.mjs on the task title and acceptance text, and report recall and precision of the changed files that existed at base, per task and overall, with the number of tasks skipped and why. --self-test on a fixture repository.",
         "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-28T04:31:25.366Z",
-        "heartbeat_at": "2026-12-28T04:31:25.366Z",
-        "base_sha": "538938933e3a520fa99a4867bb85bcb8b7b22dcd"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -3951,7 +3945,92 @@
           }
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-28T04:32:29.343Z",
+          "verdict": "approve",
+          "summary": "Diff adds only docs/tools/focus-eval.mjs and a docs/context.md section, both in allowed_paths. Self-test passes, two runs are byte-identical, the documented counts and recall/precision table reproduce, and node --test passes 45/45. Unknown precision is null; skips are reported with reasons. No defects requiring change.",
+          "findings": [],
+          "candidate": {
+            "branch": "claude/f-220-focus-eval",
+            "base_sha": "5e554a16dbceafa6bbcebebc0c4a0aab5b7a3b10",
+            "head_sha": "e9625717cb8291d2417087c46ac8322d73a9daf3",
+            "changed_paths": [
+              "docs/context.md",
+              "docs/tools/focus-eval.mjs"
+            ]
+          },
+          "worker_id": "R-laptop-01",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "claimed_at": "2026-12-28T04:31:25.366Z",
+            "heartbeat_at": "2026-12-28T04:31:25.366Z",
+            "base_sha": "538938933e3a520fa99a4867bb85bcb8b7b22dcd"
+          },
+          "commands": [
+            {
+              "command": "git diff --stat 5e554a16dbceafa6bbcebebc0c4a0aab5b7a3b10 HEAD",
+              "expected": "only allowed paths",
+              "observed": "docs/context.md and docs/tools/focus-eval.mjs, additions only"
+            },
+            {
+              "command": "node docs/tools/focus-eval.mjs --self-test",
+              "expected": "pass",
+              "observed": "focus-eval self-test passed"
+            },
+            {
+              "command": "node docs/tools/focus-eval.mjs twice, then cmp",
+              "expected": "identical output matching docs table",
+              "observed": "identical; 121 evaluated, 20 skipped (no-changed-file-existed-at-base), 73 not completed code; table values match"
+            },
+            {
+              "command": "independent script: git cat-file -e base:path for each evaluated and skipped record",
+              "expected": "changed-at-base counts agree",
+              "observed": "0 mismatches; 0 records fell back to a candidate not matching the promoted head"
+            },
+            {
+              "command": "node --test",
+              "expected": "all pass",
+              "observed": "45 tests, 45 pass, 0 fail, 0 skipped"
+            }
+          ],
+          "missing_evidence": [
+            "No measure of task success, tokens, cost or agent behavior with or without hints (outside the task's scope).",
+            "Implementer and reviewer token usage not measured here (unknown)."
+          ],
+          "limitations": [
+            "Checks were not run against the base: the tool does not exist there.",
+            "The independent count check did not recompute recall or precision separately from the tool.",
+            "Current src/graph.mjs is applied to historical bases; archived task text often names target paths.",
+            "Self-test is not part of node --test."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 63977,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "40023c16-e76c-4f7d-a37b-538ced347050",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "review F-220",
+            "evidence_source": "record.json",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        }
+      ],
       "history": [
         {
           "date": "2026-12-28T04:28:37.827Z",
@@ -4030,6 +4109,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "R claims F-220 (reviewing).",
             "evidence_source": "origin/main 538938933e3a520fa99a4867bb85bcb8b7b22dcd",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-28T04:32:29.343Z",
+          "reason": "R recorded review for F-220.",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "40023c16-e76c-4f7d-a37b-538ced347050",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "R recorded review for F-220.",
+            "evidence_source": "origin/main 240981a646aa1616ab3ac032f99969120b47bdfc",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -9186,5 +9281,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T04:31:25.366Z"
+  "updated_at": "2026-12-28T04:32:29.343Z"
 }
