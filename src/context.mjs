@@ -61,32 +61,55 @@ function snippet(line,matchStart,matchEnd){
   }
   return {text:line.slice(start,end),snippetStart:start,snippetEnd:end,clipped:start>0||end<line.length,matchStart,matchOffset:matchStart-start,units:'utf16-code-units'};
 }
+// Takes one file from each top-level directory in turn (root files count as one), keeping path order within each.
+function spread(files){
+  const groups=new Map();
+  for(const file of files){
+    const top=file.path.includes('/')?file.path.slice(0,file.path.indexOf('/')):'';
+    if(!groups.has(top))groups.set(top,[]);
+    groups.get(top).push(file);
+  }
+  return [...groups.values()].flatMap((group,g)=>group.map((file,i)=>({file,g,i}))).sort((a,b)=>a.i-b.i||a.g-b.g).map(x=>x.file);
+}
 export function searchFiles(repo,paths,query,{limit=30,word=false}={}){
   required(query,'query');
   const q=query.toLowerCase();
   const escaped=query.replace(/[.*+?^$(){}|[\]\\]/g,'\\$&');
   const pattern=word?new RegExp('(?:^|[^\\w$])'+escaped+'(?=$|[^\\w$])','i'):null;
-  const matches=[];
-  let scanned=0,skipped=0,truncated=false;
-  outer: for(const path of paths){
+  const hits=[];
+  let scanned=0,skipped=0;
+  // Every eligible file is scanned, so that one with many hits cannot hide the files after it.
+  for(const path of [...paths].sort(order)){
     const source=textFile(repo,path);
     if(!source){skipped++;continue;}
     scanned++;
     const lines=source.text.split(/\r?\n/);
+    const file={path,total:0,kept:[],returned:0};
     for(let i=0;i<lines.length;i++){
       const line=lines[i];
       const found=pattern?pattern.exec(line):null;
       const lowerIndex=pattern?-1:line.toLowerCase().indexOf(q);
       if(!found&&lowerIndex<0)continue;
-      if(matches.length>=limit){truncated=true;break outer;}
+      file.total++;
+      if(file.kept.length>=limit)continue;
       // The word pattern may consume one leading delimiter; its trailing boundary is zero-width.
       const [matchStart,matchEnd]=found
         ?[found.index+found[0].length-query.length,found.index+found[0].length]
         :[originalRange(line,lowerIndex)[0],originalRange(line,lowerIndex+q.length-1)[1]];
-      matches.push({path,line:i+1,...snippet(line,matchStart,matchEnd)});
+      file.kept.push({path,line:i+1,...snippet(line,matchStart,matchEnd)});
     }
+    if(file.total)hits.push(file);
   }
-  return {matches,scanned,skipped,eligible:paths.length,truncated,provenance:word?'lexical-identifier':'literal-text'};
+  const ranked=spread(hits);
+  let left=Math.min(limit,hits.reduce((n,file)=>n+file.kept.length,0));
+  for(let round=0;left>0;round++)for(const file of ranked){
+    if(left>0&&round<file.kept.length){file.returned++;left--;}
+  }
+  const matches=hits.flatMap(file=>file.kept.slice(0,file.returned));
+  const omitted=ranked.filter(file=>file.total>file.returned).map(file=>({path:file.path,hits:file.total-file.returned}));
+  return {matches,scanned,skipped,eligible:paths.length,truncated:omitted.length>0,matchingFiles:hits.length,
+    ...(omitted.length?{omitted:omitted.slice(0,limit),omittedHits:omitted.reduce((n,file)=>n+file.hits,0),unlistedOmittedFiles:Math.max(0,omitted.length-limit)}:{}),
+    provenance:word?'lexical-identifier':'literal-text'};
 }
 const declarationPatterns=[
   /^\s*(?:(?:export|default|async|public|private|protected|static|abstract|declare)\s+)*(class|interface|type|enum|function|const|let|var)\s+([A-Za-z_$][\w$]*)/,
@@ -391,7 +414,12 @@ export function contextOperation(meta,action,args={}){
         return {scope,matches:matches.slice(0,limit),truncated:matches.length>limit,total:matches.length};
       }
       case 'search':
-      case 'refs':return {scope,...searchFiles(repo,selected,required(args.query,'query'),{limit,word:action==='refs'})};
+      case 'refs':{
+        // A path names a file or directory and reaches outside the focus, like read.
+        const under=args.path===undefined?null:required(args.path,'path').replace(/\/+$/,'');
+        const candidates=under===null?selected:all.filter(p=>p===under||p.startsWith(under+'/'));
+        return {scope:under===null?scope:'path',...searchFiles(repo,candidates,required(args.query,'query'),{limit,word:action==='refs'})};
+      }
       case 'symbols':return {scope,...symbols(repo,selected,String(args.query||''),{limit,backend:args.backend||'auto'})};
       case 'read':return readRange(repo,required(args.path,'path'),int(args.start,1,1,1000000),int(args.lines,80,1,200),int(args.column,undefined,1,1000000));
       case 'outline':return outline(repo,required(args.path,'path'),{limit,backend:args.backend||'auto',locals:args.locals===true});
