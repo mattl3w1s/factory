@@ -3724,14 +3724,8 @@
         "Add docs/tools/benchmark-stats.mjs: input one or more benchmark() report JSON files; pair trials by task and repeat between a named control and treatment; report verified rates, per-pair token differences and a deterministic seeded bootstrap interval. Output \"no conclusion\" below a stated minimum number of complete pairs or when usage is missing. Reject mismatched base commits.",
         "--self-test with fixtures including a failed trial, missing usage and too few pairs. No protected path changes, no live solver trials, no new dependencies, missing telemetry is null and never zero. Run node --test."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-28T00:08:26.078Z",
-        "heartbeat_at": "2026-12-28T00:08:26.078Z",
-        "base_sha": "5c3580576c23241d6ace45e7324a4370150ae721"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -3819,7 +3813,120 @@
           }
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-28T00:09:32.992Z",
+          "worker_id": "R-laptop-01",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "claimed_at": "2026-12-28T00:08:26.078Z",
+            "heartbeat_at": "2026-12-28T00:09:32.992Z",
+            "base_sha": "5c3580576c23241d6ace45e7324a4370150ae721"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "claude/f-205-benchmark-stats-laptop01",
+            "base_sha": "97dc85517548cd0d40db3ad3b4a6b343a8cbf663",
+            "head_sha": "23586776c782dab09dd2ad3d747bcce2bc8fed65",
+            "changed_paths": [
+              "docs/autoresearch.md",
+              "docs/tools/benchmark-stats.mjs"
+            ]
+          },
+          "summary": "Meets both acceptance items. Only the two allowed paths change; no protected path, test or dependency change. Baseline tests and self-test pass on host and in the verify container; pairing, differences and bootstrap bounds agree with an independent computation. Two minor findings, neither blocking.",
+          "findings": [
+            {
+              "severity": "minor",
+              "path": "docs/tools/benchmark-stats.mjs",
+              "description": "The entry guard compares fileURLToPath(import.meta.url) with the raw process.argv[1]. When the script is invoked by an absolute path through a symlinked directory (observed with /tmp on macOS), it prints nothing and exits 0, including for --self-test. The documented repository-relative invocation works.",
+              "requested_change": "Follow-up: compare realpaths of both, as docs/tools/claude-usage-shim.mjs does."
+            },
+            {
+              "severity": "minor",
+              "path": "docs/tools/benchmark-stats.mjs",
+              "description": "From reading src/adapters.mjs, not reproduced: Pi usage accumulates per completed message, so a timed-out or cancelled Pi trial can carry partial but nonzero counts that the tool treats as complete. This can understate that variant's tokens. Failed status still lowers the verified rate and can raise the caveat.",
+              "requested_change": "Follow-up: flag pairs with non-verified trials or document that their token counts may be partial."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-only and --check base head; inspect .factory/project.json",
+              "expected": "only allowed paths, not denied, clean",
+              "observed": "docs/autoresearch.md, docs/tools/benchmark-stats.mjs; clean; docs is allowed and neither path is denied; tests unchanged from base"
+            },
+            {
+              "command": "mise exec -- node --test (node 24.11.0) on a detached worktree at head",
+              "expected": "all pass",
+              "observed": "28 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "mise exec -- node docs/tools/benchmark-stats.mjs --self-test at head (relative path and real path)",
+              "expected": "pass",
+              "observed": "self-test passed"
+            },
+            {
+              "command": "same --self-test via the symlinked /tmp absolute path",
+              "expected": "pass",
+              "observed": "no output, exit 0; self-test did not run (minor finding 1)"
+            },
+            {
+              "command": "docker run --network none --read-only factory-verify:node24.11.0-age1.2.1: node --test and --self-test on a git archive of head",
+              "expected": "pass",
+              "observed": "28 pass, 0 fail, 0 skipped; self-test passed"
+            },
+            {
+              "command": "independent script: two synthetic reports, 24 pairs; compare differences, mean, verified count, argument order, duplicate input; 40000-resample Math.random bootstrap and normal approximation",
+              "expected": "agreement within Monte Carlo noise",
+              "observed": "differences, mean and counts match; tool interval [-1756, 2329], independent [-1780, 2313] and [-1745, 2334] in two runs, normal [-1788, 2296]; reversed file order same interval; duplicate report rejected"
+            },
+            {
+              "command": "src/cli.mjs benchmark with the default mock suite on a temporary repository, then benchmark-stats on the report; then three copies with injected usage and distinct run ids",
+              "expected": "report shape accepted; no conclusion without usage",
+              "observed": "accepted; no conclusion (usage_missing, too_few_complete_pairs); injected-usage copies gave 6 complete pairs and a conclusion. Mock trials in this fixture were not verified, so this checks report shape only"
+            }
+          ],
+          "missing_evidence": [
+            "No report with real provider usage",
+            "No baseline fail-to-pass comparison: new tool",
+            "No live solver trials or vendor integration tests"
+          ],
+          "limitations": [
+            "Pairs resampled as independent; repeats of a task are likely correlated, and a percentile bootstrap near 5 pairs is likely too narrow",
+            "Reports do not record adapter or model, so comparability across reports is the caller's responsibility",
+            "Reviewer is the same model family as the implementer, in a separate session and worker"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Session counters and quota not exposed to the worker."
+          },
+          "elapsed_ms": 66914,
+          "retries": 1,
+          "interventions": 2,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "605c9ce8-1593-4f26-a56e-386aa034a8e4",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "Sonnet 5.6",
+            "provider": "Anthropic",
+            "model_version": "claude-sonnet-5-6",
+            "routing": "native Claude Code on owner laptop",
+            "effort": "medium",
+            "contribution": "F-205 independent review",
+            "evidence_source": "candidate 23586776c782dab09dd2ad3d747bcce2bc8fed65",
+            "uncertainty": "Billing and token counters not verified. retries counts one rejected claim push; interventions counts two requests for a status update, work unchanged. elapsed_ms covers claim to submission."
+          }
+        }
+      ],
       "history": [
         {
           "date": "2026-12-27T23:06:26.944Z",
@@ -8579,5 +8686,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T00:08:26.078Z"
+  "updated_at": "2026-12-28T00:09:32.992Z"
 }
