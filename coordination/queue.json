@@ -4075,14 +4075,8 @@
         "usage-report accepts --weights input=N,output=N,cache_write=N,cache_read=N supplied by the caller and reports, per role and overall, each field as a weighted share and the mean turns per session. There are no built-in prices or default weights; without --weights the output is unchanged. Sessions missing any count or weight are excluded from shares and counted, never treated as zero. --self-test covers invalid weights and missing counts.",
         "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-28T21:39:54.340Z",
-        "heartbeat_at": "2026-12-28T21:39:54.340Z",
-        "base_sha": "734fcc16d045bd81bcc0af56e60f2ce43325a0bc"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -4156,7 +4150,89 @@
           }
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-28T21:40:37.294Z",
+          "verdict": "approve",
+          "summary": "The diff meets the acceptance within the two allowed paths: caller-only weights, per-role and overall shares and mean turns, and incomplete sessions excluded and counted rather than zeroed. Self-test and node --test pass, and unweighted output matched the base on a synthetic ledger.",
+          "findings": [],
+          "candidate": {
+            "branch": "candidate/F-234",
+            "base_sha": "2336fd92b4d48fe37f7cc7836aecd32163c07655",
+            "head_sha": "0022113308bb5c86b32f92fa9f6d7e211fb02542",
+            "changed_paths": [
+              "docs/tools/usage-report.mjs",
+              "docs/usage.md"
+            ]
+          },
+          "worker_id": "R-laptop-01",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "claimed_at": "2026-12-28T21:39:54.340Z",
+            "heartbeat_at": "2026-12-28T21:39:54.340Z",
+            "base_sha": "734fcc16d045bd81bcc0af56e60f2ce43325a0bc"
+          },
+          "commands": [
+            {
+              "command": "node docs/tools/usage-report.mjs --self-test",
+              "expected": "passes",
+              "observed": "usage-report self-test passed, exit 0"
+            },
+            {
+              "command": "node --test --test-reporter=dot",
+              "expected": "exit 0",
+              "observed": "47 dots, exit 0"
+            },
+            {
+              "command": "compare base 2336fd92 and candidate output, synthetic ledger, --split, no --weights",
+              "expected": "identical",
+              "observed": "identical"
+            },
+            {
+              "command": "run --weights on synthetic ledger with one incomplete session (candidate, base)",
+              "expected": "candidate excludes and counts it; base rejects the flag",
+              "observed": "R: excluded 1, shares and mean turns null; base: Unknown option '--weights', exit 1"
+            },
+            {
+              "command": "--weights ''",
+              "expected": "rejected",
+              "observed": "usage error, exit 1"
+            }
+          ],
+          "missing_evidence": [
+            "Not run against a real usage ledger; no model calls or paid trials."
+          ],
+          "limitations": [
+            "Candidate self-test was not run against the base script; the base failure was shown by invoking --weights directly.",
+            "Checks ran on the candidate head, not on an integration with current main."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 42954,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "7cecd149-fcd8-41ee-b8fd-c84aab8c6fc2",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "review F-234",
+            "evidence_source": "record.json",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        }
+      ],
       "history": [
         {
           "date": "2026-12-28T21:36:51.991Z",
@@ -4235,6 +4311,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "R claims F-234 (reviewing).",
             "evidence_source": "origin/main 734fcc16d045bd81bcc0af56e60f2ce43325a0bc",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-28T21:40:37.294Z",
+          "reason": "R recorded review for F-234.",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "7cecd149-fcd8-41ee-b8fd-c84aab8c6fc2",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "R recorded review for F-234.",
+            "evidence_source": "origin/main 989959c99f1f2c0158be687a48baa47f138be0a4",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -9680,5 +9772,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T21:39:54.340Z"
+  "updated_at": "2026-12-28T21:40:37.294Z"
 }
