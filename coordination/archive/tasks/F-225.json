@@ -1,0 +1,460 @@
+{
+  "id": "F-225",
+  "title": "Measure and shrink context operation responses",
+  "kind": "code",
+  "priority": 17,
+  "depends_on": [
+    "F-223"
+  ],
+  "allowed_paths": [
+    "src/context.mjs",
+    "src/context-cli.mjs",
+    "docs/context.md",
+    "docs/tools/context-bytes.mjs",
+    "extensions/context.ts"
+  ],
+  "acceptance": [
+    "New tool that reports response bytes for each context operation on a fixed fixture. Then reduce bytes, for example by not repeating per-result fields that are the same for all results, without removing any documented information. Report before and after per operation.",
+    "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not.",
+    "Compact at the CLI and Pi output boundary; keep invokeContext return fields, which tests pin. Record emitted bytes separately from resultBytes. A check shows every documented field is still recoverable. Report read, search, symbols, outline and neighbors; read and search fall at least 25%."
+  ],
+  "status": "complete",
+  "claim": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "submitted_at": "2026-12-28T05:32:35.983Z",
+      "candidate": {
+        "branch": "factory/F-225-compact-context",
+        "base_sha": "f1966e41184dfd1c806ec3146a0f5dc458e89f57",
+        "head_sha": "f6ac9419fc38b5439a893745d06b7a07d713f0de",
+        "changed_paths": [
+          "docs/context.md",
+          "docs/tools/context-bytes.mjs",
+          "extensions/context.ts",
+          "src/context-cli.mjs",
+          "src/context.mjs"
+        ]
+      },
+      "summary": "CLI and Pi factory_context now print record lists (matches, lines, omitted, excerpt) as {fields,each,rows} when shorter; expandResult restores them. invokeContext return fields are unchanged. context.tool events record emittedBytes beside resultBytes (absent for direct invokeContext and failed calls). New docs/tools/context-bytes.mjs reports before/after bytes per operation and checks round-trip recovery. Fixture bytes before->after: read 1200->749 (37.6%), search 1917->1141 (40.5%), symbols 1006->547 (45.6%), neighbors 641->460 (28.2%), outline 458->458 (0%), refs 1300->724, symbol 1272->911, check-log 634->388, evidence 816->683, tests 484->415; search truncated at limit 3 1087->886 (18.5%); read with column 1407->1335 (5.1%); focus, files, remember, link, links, expand unchanged.",
+      "worker_id": "I-laptop-01",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "claimed_at": "2026-12-28T05:30:17.371Z",
+        "heartbeat_at": "2026-12-28T05:30:17.371Z",
+        "base_sha": "f1966e41184dfd1c806ec3146a0f5dc458e89f57"
+      },
+      "commands": [
+        {
+          "command": "node docs/tools/context-bytes.mjs",
+          "expected": "before/after per operation",
+          "observed": "table as given in summary; check reported not measured"
+        },
+        {
+          "command": "node docs/tools/context-bytes.mjs --self-test",
+          "expected": "round-trip, accounting and >=25% for default read and search",
+          "observed": "passed, exit 0"
+        },
+        {
+          "command": "node docs/tools/outline-check.mjs",
+          "expected": "exit 0",
+          "observed": "exit 0"
+        },
+        {
+          "command": "node docs/tools/search-spread.mjs --self-test && node docs/tools/symbol-recall.mjs --self-test",
+          "expected": "pass",
+          "observed": "both passed (run before the final edit to context-bytes.mjs only)"
+        },
+        {
+          "command": "node --test",
+          "expected": "all pass",
+          "observed": "47 pass, 0 fail, 0 skipped"
+        }
+      ],
+      "missing_evidence": [
+        "extensions/context.ts was not loaded or run in Pi",
+        "check output not measured and not encoded",
+        "Effect on tokens, model comprehension of the encoding, task success and cost not measured; no model calls"
+      ],
+      "limitations": [
+        "The 25% target holds for the default read and search calls on this fixture only; a limit-3 truncated search saved 18.5% and a long-line column read 5.1%. The self-test asserts the threshold only on the default read and search rows.",
+        "outline is deliberately not encoded because docs/tools/outline-check.mjs (outside allowed paths) compares its CLI output with the operation result.",
+        "emittedBytes is recorded in events but not aggregated by the dashboard or benchmark reports, which still use resultBytes.",
+        "Savings depend on line length and result count. Symbol operations measured with the regex backend only."
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "actual_charges": null,
+        "subscription_coverage": null,
+        "explanation": "Not exposed to the worker."
+      },
+      "elapsed_ms": 138612,
+      "provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "session_id": "514d31b2-57b8-48b2-86ac-56e3fb314061",
+        "harness": "Claude Code",
+        "model": null,
+        "effort": "medium",
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "submit F-225",
+        "evidence_source": "record.json",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "reviewed_at": "2026-12-28T05:34:25.436Z",
+      "verdict": "approve",
+      "summary": "Compaction is confined to the CLI and Pi output boundary; invokeContext return fields are unchanged. The five changed files are within allowed_paths and none is denied by .factory/project.json. Reproduced: read 1200->749 (37.6%), search 1917->1141 (40.5%), symbols 45.6%, neighbors 28.2%, outline 0%. Round-trip recovery holds on the fixture and on random heterogeneous lists. node --test passes.",
+      "findings": [
+        {
+          "severity": "info",
+          "path": "docs/tools/context-bytes.mjs",
+          "description": "The round-trip and accounting checks run only through --self-test, not node --test (tests/ is protected). Dashboard and benchmark totals still use unencoded resultBytes, so they do not show the savings.",
+          "requested_change": "None required for this task."
+        }
+      ],
+      "candidate": {
+        "branch": "factory/F-225-compact-context",
+        "base_sha": "f1966e41184dfd1c806ec3146a0f5dc458e89f57",
+        "head_sha": "f6ac9419fc38b5439a893745d06b7a07d713f0de",
+        "changed_paths": [
+          "docs/context.md",
+          "docs/tools/context-bytes.mjs",
+          "extensions/context.ts",
+          "src/context-cli.mjs",
+          "src/context.mjs"
+        ]
+      },
+      "worker_id": "R-laptop-01",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "claimed_at": "2026-12-28T05:33:21.445Z",
+        "heartbeat_at": "2026-12-28T05:33:21.445Z",
+        "base_sha": "b9ad3339bbade0149da9e53b1b29256f03671619"
+      },
+      "commands": [
+        {
+          "command": "node --test --test-reporter=dot",
+          "expected": "exit 0",
+          "observed": "47 dots, exit 0"
+        },
+        {
+          "command": "node docs/tools/context-bytes.mjs",
+          "expected": "before/after per operation; read and search fall at least 25%",
+          "observed": "read 1200->749, search 1917->1141, symbols 1006->547, outline 458->458, neighbors 641->460, truncated search 18.5%, column read 5.1%; exit 0"
+        },
+        {
+          "command": "node docs/tools/context-bytes.mjs --self-test",
+          "expected": "pass",
+          "observed": "passed, exit 0"
+        },
+        {
+          "command": "node docs/tools/outline-check.mjs; node docs/tools/search-spread.mjs --self-test; node docs/tools/symbol-recall.mjs --self-test",
+          "expected": "exit 0",
+          "observed": "all exit 0"
+        },
+        {
+          "command": "ad hoc 100000-case compactResult/expandResult round-trip on random heterogeneous record lists",
+          "expected": "every case restores",
+          "observed": "all restored; 27441 cases used the packed form"
+        }
+      ],
+      "missing_evidence": [
+        "extensions/context.ts was read but not loaded or run in Pi",
+        "check output not measured",
+        "Effect on tokens, model comprehension, task success and cost not measured; no model calls"
+      ],
+      "limitations": [
+        "The 25% target is shown only for default read and search calls on the fixed fixture",
+        "The new tool cannot run on the base (it imports new exports); the before column relies on invokeContext output being unchanged, as the diff shows",
+        "Docker verifier from .factory/project.json not run"
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "actual_charges": null,
+        "subscription_coverage": null,
+        "explanation": "Not exposed to the worker."
+      },
+      "elapsed_ms": 63991,
+      "provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": "3bef425b-479c-4669-85cb-ef5c08ca8913",
+        "harness": "Claude Code",
+        "model": null,
+        "effort": "medium",
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "review F-225",
+        "evidence_source": "record.json",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-28T04:28:37.827Z",
+      "reason": "Optimization roadmap requested by the owner.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "optimization roadmap",
+        "evidence_source": "docs/architecture.md roadmap 2, 4 and 5; F-210 measurements; review follow-ups; owner direction",
+        "uncertainty": "token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-28T04:37:29.538Z",
+      "reason": "C revises after review.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session; review by a Claude Opus subagent",
+        "effort": null,
+        "contribution": "revise and extend the optimization queue",
+        "evidence_source": "read-only Opus review of origin/main",
+        "uncertainty": "token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-28T05:30:17.371Z",
+      "reason": "I claims F-225 (claimed).",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "session_id": null,
+        "harness": "Claude Code",
+        "model": null,
+        "effort": null,
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "I claims F-225 (claimed).",
+        "evidence_source": "origin/main f1966e41184dfd1c806ec3146a0f5dc458e89f57",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    },
+    {
+      "date": "2026-12-28T05:32:35.983Z",
+      "reason": "I recorded submit for F-225.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "session_id": "514d31b2-57b8-48b2-86ac-56e3fb314061",
+        "harness": "Claude Code",
+        "model": null,
+        "effort": "medium",
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "I recorded submit for F-225.",
+        "evidence_source": "origin/main 50d16ddece251c3557c738fbe9d894f0208bbed3",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    },
+    {
+      "date": "2026-12-28T05:33:11.210Z",
+      "reason": "Allowed paths only; node --test passes at head.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "queue-only coordinator transitions",
+        "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
+        "uncertainty": "token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-28T05:33:21.445Z",
+      "reason": "R claims F-225 (reviewing).",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": null,
+        "harness": "Claude Code",
+        "model": null,
+        "effort": null,
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "R claims F-225 (reviewing).",
+        "evidence_source": "origin/main b9ad3339bbade0149da9e53b1b29256f03671619",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    },
+    {
+      "date": "2026-12-28T05:34:25.436Z",
+      "reason": "R recorded review for F-225.",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": "3bef425b-479c-4669-85cb-ef5c08ca8913",
+        "harness": "Claude Code",
+        "model": null,
+        "effort": "medium",
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "R recorded review for F-225.",
+        "evidence_source": "origin/main 12038ae6a124d8f22ef0aa8652a4fdc6209391b2",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    },
+    {
+      "date": "2026-12-28T05:34:47.054Z",
+      "reason": "R approve of exact head f6ac9419fc38b5439a893745d06b7a07d713f0de.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "queue-only coordinator transitions",
+        "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
+        "uncertainty": "token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-28T05:35:33.060Z",
+      "reason": "R claims F-225 (promoting).",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": null,
+        "harness": "Claude Code",
+        "model": null,
+        "effort": null,
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "R claims F-225 (promoting).",
+        "evidence_source": "origin/main c3f93e57d4ba1bc3e01e63513bef89419e62ed75",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    },
+    {
+      "date": "2026-12-28T05:36:04.982Z",
+      "reason": "R recorded promote for F-225.",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": null,
+        "harness": "Claude Code",
+        "model": null,
+        "effort": null,
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "R recorded promote for F-225.",
+        "evidence_source": "origin/main b97a0c864c922fca31b254f4ef458391ad866cfd",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    },
+    {
+      "date": "2026-12-28T05:36:31.402Z",
+      "reason": "Integrated b97a0c864c922fca31b254f4ef458391ad866cfd is on main, matches the reviewed head, node --test passes.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "queue-only coordinator transitions",
+        "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
+        "uncertainty": "token usage not exposed"
+      },
+      "reviewed_head": "f6ac9419fc38b5439a893745d06b7a07d713f0de",
+      "integrated_sha": "b97a0c864c922fca31b254f4ef458391ad866cfd",
+      "terminal_evidence": {
+        "schema": 1,
+        "actor_role": "C",
+        "event": "task_complete",
+        "verification_outcome": "passed",
+        "pins": {
+          "code_integrated_sha": "b97a0c864c922fca31b254f4ef458391ad866cfd"
+        }
+      }
+    }
+  ],
+  "promotion": {
+    "promoted_at": "2026-12-28T05:36:04.982Z",
+    "reviewed_head": "f6ac9419fc38b5439a893745d06b7a07d713f0de",
+    "reviewed_base": "f1966e41184dfd1c806ec3146a0f5dc458e89f57",
+    "integration_base": "6ca5ac5d76daa07d55b41b0be7fde2aede302a3d",
+    "integrated_sha": "b97a0c864c922fca31b254f4ef458391ad866cfd",
+    "review_attempt": 1,
+    "paths": [
+      "docs/context.md",
+      "docs/tools/context-bytes.mjs",
+      "extensions/context.ts",
+      "src/context-cli.mjs",
+      "src/context.mjs"
+    ],
+    "worker_id": "R-laptop-01",
+    "role": "R",
+    "claim": {
+      "role": "R",
+      "worker_id": "R-laptop-01",
+      "claimed_at": "2026-12-28T05:35:33.060Z",
+      "heartbeat_at": "2026-12-28T05:35:33.060Z",
+      "base_sha": "c3f93e57d4ba1bc3e01e63513bef89419e62ed75"
+    },
+    "commands": [
+      {
+        "command": "node --test --test-reporter=tap (container, no network)",
+        "expected": "pass",
+        "observed": "pass"
+      },
+      {
+        "command": "node docs/tools/context-bytes.mjs --self-test (container, no network)",
+        "expected": "pass",
+        "observed": "pass"
+      }
+    ],
+    "missing_evidence": [],
+    "limitations": [
+      "Merged by coordination/promote.mjs: reviewed files are byte-identical; no model looked at the integration."
+    ],
+    "usage": {
+      "input_tokens": null,
+      "output_tokens": null,
+      "cache_read_tokens": null,
+      "cache_write_tokens": null,
+      "reported_cost": null,
+      "actual_charges": null,
+      "subscription_coverage": null,
+      "explanation": "Not exposed to the worker."
+    },
+    "elapsed_ms": 31922,
+    "provenance": {
+      "role": "R",
+      "worker_id": "R-laptop-01",
+      "session_id": null,
+      "harness": "coordination/promote.mjs",
+      "model": null,
+      "effort": null,
+      "routing": "deterministic script, no inference",
+      "contribution": "promote F-225",
+      "evidence_source": "record.json",
+      "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+    }
+  }
+}
