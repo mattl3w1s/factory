@@ -5432,14 +5432,8 @@
       "acceptance": [
         "Read docs/context.md, docs/research/2026-12-27-paired-context-pilot.md and src/context.mjs/graph.mjs. Compare Ctags, Tree-sitter and SCIP options against what exists, state the dependency cost of each, and propose one bounded increment with allowed paths, acceptance checks and how a paired trial would retire it. No implementation."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-01",
-        "claimed_at": "2026-12-28T00:34:12.853Z",
-        "heartbeat_at": "2026-12-28T00:34:12.853Z",
-        "base_sha": "1bc9d099b22aebfaa6f3fb9671a8dbc0f1daf0f0"
-      },
+      "status": "submitted",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -5546,6 +5540,100 @@
             "contribution": "F-210 report",
             "evidence_source": "candidate d7faad72487ccc3898e2a720e299eac065478af0",
             "uncertainty": "Billing, token counters and effort setting not verified. harness_version is from claude --version on the host and may differ from the running session. elapsed_ms covers claim to submission only. One hands-off session; no human intervention observed."
+          }
+        },
+        {
+          "attempt": 2,
+          "submitted_at": "2026-12-28T00:35:33.687Z",
+          "worker_id": "I-laptop-01",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "claimed_at": "2026-12-28T00:34:12.853Z",
+            "heartbeat_at": "2026-12-28T00:35:33.687Z",
+            "base_sha": "1bc9d099b22aebfaa6f3fb9671a8dbc0f1daf0f0"
+          },
+          "candidate": {
+            "branch": "claude/f-210-context-index-laptop01-a2",
+            "base_sha": "1bc9d099b22aebfaa6f3fb9671a8dbc0f1daf0f0",
+            "head_sha": "6ad607d1797b4168cad8d89aac2e26bf74e37a6e",
+            "changed_paths": [
+              "docs/agent-evidence/F-210.md"
+            ]
+          },
+          "summary": "Attempt 1 report with the three R findings addressed: the trial names the claude adapter, requires a passing owner-authorized smoke run before the 15 pairs, says what changes if Claude denies the toolkit, and no longer attributes a failed exposure check to agent choice unless denials are ruled out; the recall table is marked as a selection with a constant row; the backend field is limited to src/context.mjs events. Recommendation and increment are unchanged.",
+          "commands": [
+            {
+              "command": "git diff --stat 1bc9d09 against a6f5e98 for src, tests, .factory, web, extensions, docs",
+              "expected": "described code unchanged",
+              "observed": "no differences"
+            },
+            {
+              "command": "read src/adapters.mjs, context-check.mjs, context-cli.mjs, extensions/context.ts, .factory/project.json, pilot scripts; permissions of user and project settings",
+              "expected": "confirm review findings",
+              "observed": "acceptEdits with no allowed-tools entry; no allow rules found; check events come from context-check.mjs; only Pi registers a context tool"
+            },
+            {
+              "command": "count permission_denials in the installed Claude Code 2.1.358 binary",
+              "expected": "field name present",
+              "observed": "present; content in a denied run not observed"
+            },
+            {
+              "command": "mise exec -- node --test (candidate content before commit)",
+              "expected": "all pass",
+              "observed": "28 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "node --test on a clean clone of the candidate head in factory-verify:node24.11.0-age1.2.1, no network, read-only",
+              "expected": "all pass",
+              "observed": "28 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "git diff --check; git diff --name-only base head",
+              "expected": "clean, allowed path only",
+              "observed": "clean; docs/agent-evidence/F-210.md"
+            }
+          ],
+          "missing_evidence": [
+            "No model runs for this report; neither the permission denial nor the smoke run observed",
+            "Managed or organization permission settings not checked",
+            "Allow-rule matching for the quoted CLI command untested",
+            "Constant, variable, property and field recall figures are from the attempt 1 review, not rerun",
+            "Recall and dependency measurements not rerun in attempt 2"
+          ],
+          "limitations": [
+            "Proposed design only",
+            "The smoke run and the paired trial need owner authorization for paid runs",
+            "No increment implemented"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Session counters and quota not exposed to the worker."
+          },
+          "elapsed_ms": 80834,
+          "retries": 0,
+          "interventions": 0,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "b31ac697-ec72-4c38-90b8-7d2835a8628b",
+            "harness": "Claude Code (Claude Agent SDK)",
+            "harness_version": "2.1.358",
+            "model": "Sonnet 5.6",
+            "provider": "Anthropic",
+            "model_version": "claude-sonnet-5-6",
+            "routing": "native Claude Code on owner laptop",
+            "effort": null,
+            "contribution": "F-210 report corrections (attempt 2)",
+            "evidence_source": "candidate 6ad607d1797b4168cad8d89aac2e26bf74e37a6e",
+            "uncertainty": "Billing, token counters and effort setting not verified. harness_version is from claude --version on the host and may differ from the running session. elapsed_ms covers claim to submission only."
           }
         }
       ],
@@ -9905,5 +9993,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T00:35:27.547Z"
+  "updated_at": "2026-12-28T00:35:33.687Z"
 }
