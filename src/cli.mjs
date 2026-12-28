@@ -33,9 +33,12 @@ async function main(){
   if(command==='serve'){
     const port=Number(values.port);if(!Number.isInteger(port)||port<1024||port>65535)throw Error('Invalid port');
     // A restart cannot safely resume an opaque native CLI run.
-    for(const r of store.list())if(['queued','running','verifying'].includes(r.status))store.status(r.id,'interrupted',{reason:'Server restarted; inspect any remaining native processes'});
     const server=createDashboard(kernel,{port});
-    server.listen(port,'127.0.0.1',()=>console.log('Factory: http://127.0.0.1:'+port+' ('+project.name+')'));
+    // Reconcile only once the port is ours: a second `serve` must not mark a live run interrupted.
+    server.listen(port,'127.0.0.1',()=>{
+      for(const r of store.list())if(['queued','running','verifying'].includes(r.status))store.status(r.id,'interrupted',{reason:'Server restarted; inspect any remaining native processes'});
+      console.log('Factory: http://127.0.0.1:'+port+' ('+project.name+')');
+    });
     const stop=()=>kernel.shutdown().then(()=>{server.close();server.closeAllConnections();store.close();process.exit(0);});
     let stopping;
     for(const s of ['SIGINT','SIGTERM','SIGHUP'])process.on(s,()=>stopping??=stop());
