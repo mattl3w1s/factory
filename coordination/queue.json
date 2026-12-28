@@ -4844,14 +4844,8 @@
       "acceptance": [
         "On the owner laptop use only --version and --help of installed claude, pi and agent (no inference, no auth changes). Compare with src/adapters.mjs commandFor and usageFrom: unsupported flags, exit/error and cancellation semantics, token and cost completeness. Record what could not be checked, and give one concrete follow-up task per real gap with sanitized fixture requirements."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-28T00:20:50.365Z",
-        "heartbeat_at": "2026-12-28T00:20:50.365Z",
-        "base_sha": "c6688fcaf488497ad91d7a910158c081c5fc2708"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -4938,7 +4932,114 @@
           }
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-28T00:22:04.147Z",
+          "worker_id": "R-laptop-01",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "claimed_at": "2026-12-28T00:20:50.365Z",
+            "heartbeat_at": "2026-12-28T00:22:04.147Z",
+            "base_sha": "c6688fcaf488497ad91d7a910158c081c5fc2708"
+          },
+          "verdict": "approve",
+          "candidate": {
+            "branch": "claude/f-207-adapter-cli-check-laptop01",
+            "base_sha": "affee967e2068f405824d7d8c837909b0b839cbc",
+            "head_sha": "19f9a7f04189bd6ad667528a9b8cb39481eebdbe",
+            "changed_paths": [
+              "docs/agent-evidence/F-207.md"
+            ]
+          },
+          "summary": "Approve exact head 19f9a7f as a report. CLI versions, flag listings, process probes, usage probes and cited code behaviour reproduce independently. Unchecked items are recorded and follow-ups name synthetic fixtures. One minor omission, not blocking.",
+          "findings": [
+            {
+              "severity": "minor",
+              "path": "docs/agent-evidence/F-207.md",
+              "description": "After a clean exit 0, a descendant that holds no output pipes stays alive: runProcess never signals the group on success. The report lists descendant survival only for timeout; follow-up 1 covers timeout and cancel only.",
+              "requested_change": "Not blocking. When C queues follow-up 1, include the successful-exit case or state that survivors after success are intended."
+            },
+            {
+              "severity": "info",
+              "path": "docs/agent-evidence/F-207.md",
+              "description": "Follow-up 5 is correctly marked unverified. pi --help shows usage \"pi [options] [--] [@files...] [messages...]\", which supports checking it.",
+              "requested_change": "None."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --name-status affee967e 19f9a7f; git diff --check; git log affee967e..origin/main -- src web",
+              "expected": "allowed path only, clean, compared code unchanged on main",
+              "observed": "only docs/agent-evidence/F-207.md added; clean; no src or web changes on main"
+            },
+            {
+              "command": "claude --version; claude --help; mise exec -- pi --version; mise exec -- pi --help; which agent cursor-agent",
+              "expected": "match report",
+              "observed": "claude 2.1.358, pi 1.8.0, exit 0; all pi flags listed; claude --max-turns not listed; no agent or cursor-agent on PATH; Cursor.app present"
+            },
+            {
+              "command": "independent synthetic runProcess probes, node 24.11.0",
+              "expected": "match report",
+              "observed": "SIGTERM-ignoring pipe-less descendant survives timeout and also cancel (report had not probed cancel); pipe-holding descendant killed; clean exit with pipe-holding descendant reported as Timeout; pipe-less descendant survives clean exit 0; missing binary rejects ENOENT"
+            },
+            {
+              "command": "independent usageFrom/mergeUsage/commandFor probes",
+              "expected": "match report",
+              "observed": "claude result without usage gives {}; pi all-zero second message silently dropped; pi tokens with cost 0 stores usd 0; @ prompt passed verbatim after --"
+            },
+            {
+              "command": "read src/kernel.mjs exit check, src/benchmark.mjs allCost, web/app.js coverage",
+              "expected": "support report claims",
+              "observed": "supported"
+            },
+            {
+              "command": "mise exec -- node --test at head; node --test in factory-verify:node24.11.0-age1.2.1 with --network none --read-only, worktree read-only",
+              "expected": "all pass",
+              "observed": "both 28 pass, 0 fail, 0 skipped"
+            }
+          ],
+          "missing_evidence": [
+            "No real provider event streams, vendor exit codes or signal behaviour (needs inference)",
+            "Cursor CLI not checked: not installed",
+            "No vendor integration tests"
+          ],
+          "limitations": [
+            "Listed in help does not prove runtime behaviour",
+            "Reviewer is the same model family as the implementer, in a separate session and worker",
+            "Reviewer probe scripts not published"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Session counters and quota not exposed to the worker."
+          },
+          "retries": 0,
+          "interventions": 0,
+          "elapsed_ms": 73782,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "7421ed36-b252-45b4-afa4-0a1daaa7a55b",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "Sonnet 5.6",
+            "provider": "Anthropic",
+            "model_version": "claude-sonnet-5-6",
+            "routing": "native Claude Code on owner laptop",
+            "effort": "medium",
+            "contribution": "F-207 independent review",
+            "evidence_source": "candidate 19f9a7f04189bd6ad667528a9b8cb39481eebdbe",
+            "uncertainty": "Token counters and billing coverage not exposed. effort is from the CLAUDE_EFFORT environment variable. elapsed_ms covers claim to submission."
+          }
+        }
+      ],
       "history": [
         {
           "date": "2026-12-27T23:06:26.944Z",
@@ -9519,5 +9620,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T00:20:50.365Z"
+  "updated_at": "2026-12-28T00:22:04.147Z"
 }
