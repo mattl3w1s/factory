@@ -1,0 +1,450 @@
+{
+  "id": "F-204",
+  "title": "Roadmap 5: show turns, tool calls and cache share for the selected dashboard run",
+  "kind": "code",
+  "priority": 3,
+  "depends_on": [
+    "F-203"
+  ],
+  "allowed_paths": [
+    "web/"
+  ],
+  "acceptance": [
+    "In the selected run summary show turns, tool calls by name and cache-read share of total tokens, derived only from events the dashboard already loads, using the same definitions as F-203. Say Unknown when not reported. textContent only; no sideways scroll at 390px. Check in a real browser with a fixture run.",
+    "No protected path changes, no live solver trials, no new dependencies, missing telemetry is null and never zero. Run node --test."
+  ],
+  "status": "complete",
+  "claim": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "submitted_at": "2026-12-28T00:10:20.034Z",
+      "worker_id": "I-laptop-01",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "claimed_at": "2026-12-28T00:08:11.961Z",
+        "heartbeat_at": "2026-12-28T00:10:20.034Z",
+        "base_sha": "787442a22d4f5893cdb4a5953b1fd412adde20da"
+      },
+      "candidate": {
+        "branch": "claude/f-204-dashboard-efficiency-laptop01",
+        "base_sha": "787442a22d4f5893cdb4a5953b1fd412adde20da",
+        "head_sha": "04ad3414d8556ce29294900434e4e52c7871ca24",
+        "changed_paths": [
+          "web/app.js"
+        ]
+      },
+      "summary": "Selected run summary now shows turns, tool calls by name and cache-read share, derived from the loaded events with the F-203 definitions. Unknown when not reported; partial values are labelled. Cache-read share uses F-203's denominator, input + cache read + cache write (output excluded), and the value says so; the acceptance wording \"total tokens\" could also be read as including output.",
+      "commands": [
+        {
+          "command": "node --check web/app.js; git diff --check base head",
+          "expected": "clean",
+          "observed": "clean; only web/app.js changed"
+        },
+        {
+          "command": "mise exec -- node --test (candidate tree before commit, node 24.11.0)",
+          "expected": "all pass",
+          "observed": "28 pass, 0 fail, 0 skipped"
+        },
+        {
+          "command": "node --test on candidate in factory-verify:node24.11.0-age1.2.1, no network, read-only, non-root",
+          "expected": "all pass",
+          "observed": "28 pass, 0 fail, 0 skipped"
+        },
+        {
+          "command": "headless installed Google Chrome at 390x844 via DevTools protocol against the candidate dashboard with nine synthetic runs (claude complete, cut off, empty, no tools, 700 tool events across pages; pi; cursor; running; mock)",
+          "expected": "correct values or Unknown, no sideways scroll, no injected markup",
+          "observed": "scrollWidth 390 = clientWidth in all nine; 0 page errors; hostile tool name shown as unrecognized; claude and cursor screenshots inspected"
+        },
+        {
+          "command": "docs/tools/run-efficiency.mjs --data on the same fixture store",
+          "expected": "same turns, tool counts and cache share as the dashboard",
+          "observed": "values agree on all nine fixtures; the dashboard additionally labels partial or in-progress values"
+        }
+      ],
+      "missing_evidence": [
+        "No real provider run data; fixtures are synthetic",
+        "No automated UI test added (tests/ is protected); the browser script is not published",
+        "Safari, Firefox and a physical phone not checked"
+      ],
+      "limitations": [
+        "Definitions are duplicated between web/app.js and docs/tools/run-efficiency.mjs and can drift",
+        "Events are rescanned on each poll of the selected run",
+        "While a run is active, turns are shown only once reported"
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "actual_charges": null,
+        "subscription_coverage": null,
+        "explanation": "Session counters and quota not exposed to the worker."
+      },
+      "elapsed_ms": 128073,
+      "retries": 0,
+      "interventions": 0,
+      "provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "session_id": "8931c37f-6c69-45ec-b5c1-98d9aef46404",
+        "harness": "Claude Code (Claude Agent SDK)",
+        "harness_version": "2.1.358",
+        "model": "Sonnet 5.6",
+        "provider": "Anthropic",
+        "model_version": "claude-sonnet-5-6",
+        "routing": "native Claude Code on owner laptop",
+        "effort": null,
+        "contribution": "F-204 implementation",
+        "evidence_source": "candidate 04ad3414d8556ce29294900434e4e52c7871ca24",
+        "uncertainty": "Billing, token counters and effort setting not verified. harness_version is from claude --version on the host and may differ from the running session. elapsed_ms covers claim to submission only. No human intervention observed."
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "reviewed_at": "2026-12-28T00:16:04.718Z",
+      "worker_id": "R-laptop-01",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "claimed_at": "2026-12-28T00:14:28.217Z",
+        "heartbeat_at": "2026-12-28T00:16:04.718Z",
+        "base_sha": "71cf0228ed165b7f51a70d7f3f48a1abca022d73"
+      },
+      "verdict": "approve",
+      "candidate": {
+        "branch": "claude/f-204-dashboard-efficiency-laptop01",
+        "base_sha": "787442a22d4f5893cdb4a5953b1fd412adde20da",
+        "head_sha": "04ad3414d8556ce29294900434e4e52c7871ca24",
+        "changed_paths": [
+          "web/app.js"
+        ]
+      },
+      "summary": "Meets both acceptance items. Only web/app.js changes; no protected path, test or dependency change. In headless Chrome at 390px, turns, tool counts and cache-read share agreed with the F-203 report CLI on randomized synthetic runs. The share uses the F-203 denominator (input + cache read + cache write, no output) and the label says so, which is the right reading of \"same definitions as F-203\". One minor finding, not blocking.",
+      "findings": [
+        {
+          "severity": "minor",
+          "path": "web/app.js",
+          "description": "From reading the code, not reproduced: refresh() renders the summary with the new run status before fetching the last events while caughtUp is still true, so a run that just finished can briefly show \"partial, event stream incomplete\". The next event fetch corrects it (the final values were correct in the live transition check).",
+          "requested_change": "Optional follow-up."
+        }
+      ],
+      "commands": [
+        {
+          "command": "git diff --stat/--check 787442a 04ad341; inspect .factory/project.json",
+          "expected": "allowed paths only, not denied, clean",
+          "observed": "web/app.js only (52 insertions, 1 deletion); clean; web is allowed and not denied; tests unchanged"
+        },
+        {
+          "command": "mise exec -- node --test (node 24.11.0) on a detached worktree at head; node --check web/app.js; node docs/tools/run-efficiency.mjs --self-test",
+          "expected": "all pass",
+          "observed": "28 pass, 0 fail, 0 skipped; syntax check clean; self-test ran without failure"
+        },
+        {
+          "command": "docker run --network none --read-only --user 1000:1000 factory-verify:node24.11.0-age1.2.1 node --test on git archive of base 787442a and of head",
+          "expected": "all pass",
+          "observed": "base 28 pass, 0 fail, 0 skipped; head 28 pass, 0 fail, 0 skipped"
+        },
+        {
+          "command": "independent script: headless Google Chrome at 390x844 via DevTools protocol, candidate dashboard over a synthetic store (randomized claude, pi, cursor and mock events including hostile tool names, malformed payloads, invalid numbers, duplicate IDs; a 1300-call paged run); each run compared with docs/tools/run-efficiency.mjs output",
+          "expected": "same values, Unknown where the report has null, partial labels on incomplete or running runs, no overflow, no injection",
+          "observed": "164 runs compared (turns non-null in 42, tool calls in 115, cache share in 34): 0 mismatches; layout width 390 px; 0 page errors; no injected markup; screenshot inspected"
+        },
+        {
+          "command": "same script: a selected running run finished while the dashboard polled",
+          "expected": "values update and partial labels clear",
+          "observed": "before: turns and share Unknown, Read × 1 partial; after: 2, Read × 1, 90%"
+        },
+        {
+          "command": "git merge-tree --write-tree origin/main 04ad341",
+          "expected": "clean",
+          "observed": "clean at origin/main d4f55fd821ff7e8debd334a191b0a11912909af2; no web, src or tests changes on main since base"
+        }
+      ],
+      "missing_evidence": [
+        "No real provider run data; fixtures are synthetic",
+        "No automated UI test in the repository (tests/ is protected); the reviewer script is not published",
+        "Safari, Firefox and a physical phone not checked",
+        "No baseline fail-to-pass comparison: the three fields are new and absent at base by diff inspection"
+      ],
+      "limitations": [
+        "Definitions are duplicated between web/app.js and docs/tools/run-efficiency.mjs and can drift",
+        "Differential check treats the F-203 tool as the reference, so a shared definition error would not show",
+        "Reviewer is the same model family as the implementer, in a separate session and worker"
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "actual_charges": null,
+        "subscription_coverage": null,
+        "explanation": "Session counters and quota not exposed to the worker."
+      },
+      "elapsed_ms": 96501,
+      "retries": 0,
+      "interventions": 1,
+      "provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": "ad71c89a-07b9-4984-a17b-c8b768735924",
+        "harness": "Claude Code",
+        "harness_version": "2.1.358",
+        "model": "Sonnet 5.6",
+        "provider": "Anthropic",
+        "model_version": "claude-sonnet-5-6",
+        "routing": "native Claude Code on owner laptop",
+        "effort": "medium",
+        "contribution": "F-204 independent review; no candidate changes",
+        "evidence_source": "candidate 04ad3414d8556ce29294900434e4e52c7871ca24; reviewer-run checks on owner laptop",
+        "uncertainty": "Token counters and billing coverage not exposed. harness_version and effort are from the session environment. The one intervention was a progress-update prompt that did not change the work. elapsed_ms covers claim to review submission."
+      }
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27T23:06:26.944Z",
+      "reason": "Owner directed implementing the docs/architecture.md roadmap.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "roadmap decomposition",
+        "evidence_source": "docs/architecture.md roadmap; owner direction to implement it; paired pilot record",
+        "uncertainty": "token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-28T00:10:59.012Z",
+      "reason": "Changes only web/; node --test passes at head.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "queue-only coordinator transitions",
+        "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
+        "uncertainty": "token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-28T00:14:28.217Z",
+      "reason": "R claims F-204 review of head 04ad3414d8556ce29294900434e4e52c7871ca24.",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": "ad71c89a-07b9-4984-a17b-c8b768735924",
+        "harness": "Claude Code",
+        "harness_version": "2.1.358",
+        "model": "Sonnet 5.6",
+        "provider": "Anthropic",
+        "model_version": "claude-sonnet-5-6",
+        "routing": "native Claude Code on owner laptop",
+        "effort": "medium",
+        "contribution": "F-204 review claim only",
+        "evidence_source": "origin/main 71cf0228ed165b7f51a70d7f3f48a1abca022d73",
+        "uncertainty": "Token counters and billing coverage not exposed."
+      }
+    },
+    {
+      "date": "2026-12-28T00:16:04.718Z",
+      "reason": "R review of head 04ad3414d8556ce29294900434e4e52c7871ca24: approve.",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": "ad71c89a-07b9-4984-a17b-c8b768735924",
+        "harness": "Claude Code",
+        "harness_version": "2.1.358",
+        "model": "Sonnet 5.6",
+        "provider": "Anthropic",
+        "model_version": "claude-sonnet-5-6",
+        "routing": "native Claude Code on owner laptop",
+        "effort": "medium",
+        "contribution": "F-204 independent review; no candidate changes",
+        "evidence_source": "candidate 04ad3414d8556ce29294900434e4e52c7871ca24; reviewer-run checks on owner laptop",
+        "uncertainty": "Token counters and billing coverage not exposed. harness_version and effort are from the session environment."
+      }
+    },
+    {
+      "date": "2026-12-28T00:16:44.681Z",
+      "reason": "R approve of exact head 04ad3414d8556ce29294900434e4e52c7871ca24.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "queue-only coordinator transitions",
+        "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
+        "uncertainty": "token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-28T00:53:34.360Z",
+      "reason": "R claims F-204 promotion of authorized head 04ad3414d8556ce29294900434e4e52c7871ca24.",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": "f56230d4-2598-469e-ae92-a6042b961188",
+        "harness": "Claude Code",
+        "harness_version": "2.1.358",
+        "model": "Sonnet 5.6",
+        "provider": "Anthropic",
+        "model_version": "claude-sonnet-5-6",
+        "routing": "native Claude Code on owner laptop",
+        "effort": "medium",
+        "contribution": "F-204 promotion claim only",
+        "evidence_source": "origin/main e3fab5328e4a5c01af863211896df2f807793ff9",
+        "uncertainty": "Token counters and billing coverage not exposed."
+      }
+    },
+    {
+      "date": "2026-12-28T00:55:24.945Z",
+      "reason": "R promoted reviewed head 04ad3414d8556ce29294900434e4e52c7871ca24 to main as c55311571040eb38881e7a97eec5a6425cd1b7e4.",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": "f56230d4-2598-469e-ae92-a6042b961188",
+        "harness": "Claude Code",
+        "harness_version": "2.1.358",
+        "model": "Sonnet 5.6",
+        "provider": "Anthropic",
+        "model_version": "claude-sonnet-5-6",
+        "routing": "native Claude Code on owner laptop",
+        "effort": "medium",
+        "contribution": "F-204 promotion of the reviewed candidate, unchanged",
+        "evidence_source": "candidate 04ad3414d8556ce29294900434e4e52c7871ca24; integration c55311571040eb38881e7a97eec5a6425cd1b7e4",
+        "uncertainty": "Token counters and billing coverage not exposed. harness_version is from claude --version and effort from the session environment."
+      }
+    },
+    {
+      "date": "2026-12-28T00:55:41.519Z",
+      "reason": "Integrated c55311571040eb38881e7a97eec5a6425cd1b7e4 is on main, matches the reviewed head, node --test passes.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "queue-only coordinator transitions",
+        "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
+        "uncertainty": "token usage not exposed"
+      },
+      "reviewed_head": "04ad3414d8556ce29294900434e4e52c7871ca24",
+      "integrated_sha": "c55311571040eb38881e7a97eec5a6425cd1b7e4",
+      "terminal_evidence": {
+        "schema": 1,
+        "actor_role": "C",
+        "event": "task_complete",
+        "verification_outcome": "passed",
+        "pins": {
+          "code_integrated_sha": "c55311571040eb38881e7a97eec5a6425cd1b7e4"
+        }
+      }
+    }
+  ],
+  "promotion": {
+    "promoted_at": "2026-12-28T00:55:24.945Z",
+    "worker_id": "R-laptop-01",
+    "role": "R",
+    "claim": {
+      "role": "R",
+      "worker_id": "R-laptop-01",
+      "claimed_at": "2026-12-28T00:53:34.360Z",
+      "heartbeat_at": "2026-12-28T00:55:24.945Z",
+      "base_sha": "e3fab5328e4a5c01af863211896df2f807793ff9"
+    },
+    "reviewed_head": "04ad3414d8556ce29294900434e4e52c7871ca24",
+    "reviewed_base": "787442a22d4f5893cdb4a5953b1fd412adde20da",
+    "integration_base": "92ba7b6d3822a3ba5e6891cc656bfbfe0d59afa1",
+    "integrated_sha": "c55311571040eb38881e7a97eec5a6425cd1b7e4",
+    "review_attempt": 1,
+    "paths": [
+      "web/app.js"
+    ],
+    "commands": [
+      {
+        "command": "git diff 787442a 04ad341 | git apply --index on a detached integration worktree at 92ba7b6; compare with head; git diff --check; node --check web/app.js",
+        "expected": "applies, matches reviewed head, clean",
+        "observed": "web/app.js only, blob 1730a9b identical to head, clean"
+      },
+      {
+        "command": "mise exec -- node --test (node 24.11.0) on integration; candidate changes no tests",
+        "expected": "all pass",
+        "observed": "34 pass, 0 fail, 0 skipped"
+      },
+      {
+        "command": "mise exec -- node docs/tools/run-efficiency.mjs --self-test on integration",
+        "expected": "pass",
+        "observed": "passed"
+      },
+      {
+        "command": "docker run --network none --read-only --user 1000:1000 factory-verify:node24.11.0-age1.2.1 node --test --test-reporter=tap on a git archive of the integration tree",
+        "expected": "all pass",
+        "observed": "34 pass, 0 fail, 0 skipped"
+      },
+      {
+        "command": "headless installed Google Chrome at 390x844 via DevTools protocol, integration-tree dashboard over a synthetic store, compared with run-efficiency.mjs output",
+        "expected": "same values, Unknown where null, partial labels on incomplete or running runs, no overflow, injection or page errors",
+        "observed": "82 runs compared (turns non-null 20, tool calls 50, cache share 4), one with 1300 calls; 0 mismatches; scroll width 390; 0 page errors; a run finishing while selected updated to final values; screenshot inspected. The first run exited 1 only because the check script imported the report CLI with a positional argument; rerun after fixing the script exited 0"
+      },
+      {
+        "command": "git push origin HEAD:main (non-force)",
+        "expected": "fast-forward",
+        "observed": "92ba7b6..c553115"
+      }
+    ],
+    "usage": {
+      "input_tokens": null,
+      "output_tokens": null,
+      "cache_read_tokens": null,
+      "cache_write_tokens": null,
+      "reported_cost": null,
+      "actual_charges": null,
+      "subscription_coverage": null,
+      "explanation": "Session counters and quota not exposed to the worker."
+    },
+    "elapsed_ms": 110585,
+    "retries": 0,
+    "interventions": 0,
+    "provenance": {
+      "role": "R",
+      "worker_id": "R-laptop-01",
+      "session_id": "f56230d4-2598-469e-ae92-a6042b961188",
+      "harness": "Claude Code",
+      "harness_version": "2.1.358",
+      "model": "Sonnet 5.6",
+      "provider": "Anthropic",
+      "model_version": "claude-sonnet-5-6",
+      "routing": "native Claude Code on owner laptop",
+      "effort": "medium",
+      "contribution": "F-204 promotion of the reviewed candidate, unchanged",
+      "evidence_source": "candidate 04ad3414d8556ce29294900434e4e52c7871ca24; integration c55311571040eb38881e7a97eec5a6425cd1b7e4",
+      "uncertainty": "Token counters and billing coverage not exposed. harness_version is from claude --version and effort from the session environment."
+    },
+    "limitations": [
+      "Not complete; C must verify integration.",
+      "Fixtures are synthetic; no real provider run data. Safari, Firefox and a physical phone not checked.",
+      "Browser check script is local and not published.",
+      "Review minor finding remains open: a just-finished run may briefly show partial (from code reading, not reproduced).",
+      "Definitions are duplicated between web/app.js and run-efficiency.mjs and can drift."
+    ]
+  }
+}
