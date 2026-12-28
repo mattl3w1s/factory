@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { brief, claim } from './work.mjs';
 
 const GIT_MAX_BUFFER = 16 * 1024 * 1024;
 const INVALID_OWNED_CLAIM = 'Owned claim has invalid timestamps or base pin; reconcile.';
@@ -150,15 +151,22 @@ async function main() {
       await sleep(60000);continue;
     }
     if(git('status','--porcelain')) throw Error('Dispatch checkout is dirty; inspect before restarting.');
-    const before=JSON.stringify(task);
-    const prompt='You are Factory development worker '+worker+' role '+role+
-      '. Read current origin/main versions of AGENTS.md and coordination/README.md, coordination/WORKER.md, and applicable docs. Read your task with: node docs/tools/queue-task.mjs --id '+task.id+
-      ' . Never print coordination/queue.json in full; read and edit it only with scripts. Process exactly task '+task.id+
-      ' if still eligible, using the atomic claim or existing owned claim. No work if eligibility changed. Follow strict scope, independent verification, usage/provenance and promotion rules. Never put secrets in prompts or logs. Stop when that one task is submitted, reviewed, promoted, or blocked. Use a separate candidate worktree.';
+    // Claim without inference, then hand the worker a brief and a one-page card.
+    const env={...process.env,FACTORY_WORKER_ROLE:role};
+    let held=task;
+    if(task.claim?.worker_id!==worker){
+      // A lost race or rejected push costs no inference; try again later.
+      try{held=claim(process.cwd(),task.id,{worker,role});}
+      catch(e){if(!watch)throw e;console.error(e.message);await sleep(60000);continue;}
+    }
+    const before=JSON.stringify(held);
+    const card=git('show','origin/main:coordination/ROLE-'+role+'.md');
+    const prompt='You are Factory development worker '+worker+', role '+role+'. You already hold the claim on '+task.id+
+      ' (status '+held.status+'); do not claim it again.\n\n'+card+'\n\nTask brief:\n'+JSON.stringify(brief(held),null,1);
     console.log('Dispatching '+role+' '+task.id+' ('+task.status+')');
     const r=backend==='claude'
-      ? spawnSync(process.execPath,claudeDispatchArgs(host,prompt),{stdio:'inherit'})
-      : spawnSync('mise',['exec','--','pi','--print',prompt],{stdio:'inherit'});
+      ? spawnSync(process.execPath,claudeDispatchArgs(host,prompt),{stdio:'inherit',env})
+      : spawnSync('mise',['exec','--','pi','--print',prompt],{stdio:'inherit',env});
     if(r.status!==0) throw Error('Selected backend exited unsuccessfully; stopped to avoid burning quota. No fallback.');
     const after=readQueue().tasks.find(t=>t.id===task.id);
     if(!after||JSON.stringify(after)===before||['claimed','reviewing','promoting'].includes(after.status)&&after.claim?.worker_id===worker)
