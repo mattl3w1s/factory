@@ -19,6 +19,13 @@ R: choose review_ready before promotion_ready (or resume your owned claim). Clai
 
 Both: do not claim unrelated work or mutate owner's checkout. Stop after one task or when idle. For long work periodically update heartbeat; on restart resume only your own claim with intact worktree/evidence or report blocker. Budget: use owner-selected authenticated subscription routing; no new paid API billing, provisioning, quota bypass, hidden endpoint or automatic provider fallback. If quota/rate-limit hit, record it and stop until owner/provider permits. No extra experimental paid runs without separate budget authorization. Store raw traces locally; committed summaries never include private data. On public GitHub, only publish evidence that is safe to share.
 
+## Tool output cap
+Dispatched Claude workers get `BASH_MAX_OUTPUT_LENGTH=12000`. A value the operator already set is kept. `FACTORY_TOOL_OUTPUT_CAP=0` turns the cap off (the control). Pi workers are unchanged.
+
+Observed with Claude Code 2.1.358 against a local mock API (no model or paid usage): a successful command printing 20000 characters arrived whole without the variable; with 12000 the worker received a 2 KB preview of the start plus the path of a file holding the full output. The CLI's own help for the `bashOutputMaxChars` setting says the variable alone only sizes the read-back window, which does not match this observation, so recheck after a CLI upgrade. That setting, if present, replaces the variable.
+
+Hypothesis (unmeasured): the cap lowers input and cache-read tokens per completed task without lowering the rate of accepted candidates. Compare capped and control dispatches on those token counts in the usage ledger below. Not measured: token savings, quality, extra turns spent reading saved files, failed-command output and live subscription sessions. Missing usage is unknown, not zero.
+
 ## Optional local usage ledger
 To record token counts per dispatch, copy `docs/tools/claude-usage-shim.mjs` from a reviewed main to a path outside every checkout, make it executable, and set `FACTORY_CLAUDE_REAL_BIN` to that copy and `FACTORY_USAGE_LEDGER` to an absolute file outside every checkout before starting a worker. The ledger holds counts only. It is writable by the worker account, so treat it as indicative, not evidence. Unset both variables to turn it off.
 

@@ -80,6 +80,13 @@ function claudeDispatchArgs(host, prompt) {
   return [fileURLToPath(new URL('./claude-subscription.mjs',import.meta.url)),
     '-p',...permissions,...LEAN,'--max-turns','25','--',prompt];
 }
+// Characters of a successful command's output a Claude worker keeps in context.
+const TOOL_OUTPUT_CAP='12000';
+// An operator's own BASH_MAX_OUTPUT_LENGTH wins; FACTORY_TOOL_OUTPUT_CAP=0 is the control.
+function claudeEnv(env) {
+  if(env.FACTORY_TOOL_OUTPUT_CAP==='0'||env.BASH_MAX_OUTPUT_LENGTH!==undefined) return env;
+  return {...env,BASH_MAX_OUTPUT_LENGTH:TOOL_OUTPUT_CAP};
+}
 // Tidying after a merge. A failure is logged and never undoes or fails the promotion.
 async function tidy(id) {
   try {
@@ -162,7 +169,10 @@ function selfTest() {
   assert.deepEqual(localArgs.slice(1), ['-p','--dangerously-skip-permissions',...LEAN,'--max-turns','25','--','fixture prompt']);
   assert.deepEqual(claudeDispatchArgs('unspecified','fixture prompt').slice(1),
     ['-p','--permission-mode','acceptEdits',...LEAN,'--max-turns','25','--','fixture prompt']);
-  console.log('poll selector self-test: 27 checks passed');
+  assert.deepEqual(claudeEnv({A:'1'}),{A:'1',BASH_MAX_OUTPUT_LENGTH:'12000'});
+  assert.deepEqual(claudeEnv({BASH_MAX_OUTPUT_LENGTH:'20000'}),{BASH_MAX_OUTPUT_LENGTH:'20000'});
+  assert.deepEqual(claudeEnv({FACTORY_TOOL_OUTPUT_CAP:'0'}),{FACTORY_TOOL_OUTPUT_CAP:'0'});
+  console.log('poll selector self-test: 30 checks passed');
 }
 async function main() {
   if(process.argv.includes('--self-test')) return selfTest();
@@ -222,7 +232,7 @@ async function main() {
     args.prompt+=reviewDiff(held,range=>git('diff','--no-color','--no-ext-diff','--no-textconv',range));
     if(ready) args.prompt+='\n\nA detached worktree at '+ready.sha+' is ready in '+ready.dir+' ; use it.';
     const r=backend==='claude'
-      ? spawnSync(process.execPath,claudeDispatchArgs(host,args.prompt),{stdio:'inherit',env})
+      ? spawnSync(process.execPath,claudeDispatchArgs(host,args.prompt),{stdio:'inherit',env:claudeEnv(env)})
       : spawnSync('mise',['exec','--','pi','--print',args.prompt],{stdio:'inherit',env});
     if(r.status!==0) throw Error('Selected backend exited unsuccessfully; stopped to avoid burning quota. No fallback.');
     const after=readQueue().tasks.find(t=>t.id===task.id);
