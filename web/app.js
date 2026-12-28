@@ -23,13 +23,15 @@ function duration(ms){
 }
 function runTime(r){
   if(active(r))return ['Elapsed',duration(Date.now()-Date.parse(r.created))];
+  // run.interrupted is written when the server next starts, not when the run stopped.
+  if(r.status==='interrupted')return ['Duration','Unknown'];
   return ['Duration',endTimes.has(r.id)?duration(Date.parse(endTimes.get(r.id))-Date.parse(r.created)):'Checking…'];
 }
 // Runs have no end time of their own, so read their events: a few pages per refresh, newest first.
 async function loadEndTimes(){
   let found=false;
   for(let requests=0;requests<5;requests++){
-    const r=runs.find(x=>x.id!==selected&&!active(x)&&!endTimes.has(x.id));
+    const r=runs.find(x=>x.id!==selected&&!active(x)&&x.status!=='interrupted'&&!endTimes.has(x.id));
     if(!r)break;
     let batch=[];
     try{batch=await api('/api/runs/'+r.id+'/events?after='+(endCursors.get(r.id)||0));}catch{}
