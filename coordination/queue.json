@@ -3793,14 +3793,8 @@
         "Show how long each finished run took and the elapsed time of an active one, from timestamps the API already returns. A \"Run again\" button copies the selected run prompt and settings into the form without submitting.",
         "web/ only, existing API, textContent only, no dependencies, unknown is never zero, no sideways scroll at 390px. Check in a real browser with a fixture and run node --test."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-28T03:24:52.164Z",
-        "heartbeat_at": "2026-12-28T03:24:52.164Z",
-        "base_sha": "071913fdd7db416936cdae8f6e39d6d7c206b2f7"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -4027,6 +4021,88 @@
             "evidence_source": "record.json",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
+        },
+        {
+          "reviewed_at": "2026-12-28T03:26:18.544Z",
+          "verdict": "approve",
+          "summary": "The earlier finding is fixed: interrupted runs show Unknown duration in history and details, with no events request for an unselected one. Diff is web/ only, uses textContent/value, adds no dependencies or API, and Run again sends no POST. 37 tests pass and the fixture check passed in headless Chrome at 390 and 1280.",
+          "findings": [],
+          "candidate": {
+            "branch": "claude/f-214-run-duration-laptop01-a2",
+            "base_sha": "3c7b7dc1c71e87854f195f8f94ee7596910e5012",
+            "head_sha": "15c1ebfd1d4d97f024c66a4d2a15210d6087711f",
+            "changed_paths": [
+              "web/app.js",
+              "web/index.html",
+              "web/style.css"
+            ]
+          },
+          "worker_id": "R-laptop-01",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "claimed_at": "2026-12-28T03:24:52.164Z",
+            "heartbeat_at": "2026-12-28T03:24:52.164Z",
+            "base_sha": "071913fdd7db416936cdae8f6e39d6d7c206b2f7"
+          },
+          "commands": [
+            {
+              "command": "node --check web/app.js && node --test (at 15c1ebf)",
+              "expected": "all pass",
+              "observed": "37 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "git diff 3c7b7dc...15c1ebf",
+              "expected": "web/ only",
+              "observed": "web/app.js, web/index.html, web/style.css"
+            },
+            {
+              "command": "Own fixture server with fake API, headless Google Chrome at 390 and 1280",
+              "expected": "finished durations and active elapsed time; interrupted Unknown; Run again fills form without submitting; no sideways scroll",
+              "observed": "Finished 1m 23s; 1h 2m 3s from an end event past 1200 events; elapsed ticking; interrupted, missing end event and future created show Unknown; 0 events requests for unselected interrupted run; 90500ms filled as 91; invalid context value left unchanged with notice; 0 POSTs; 0 exceptions; prompt markup not executed; scrollWidth equals viewport"
+            },
+            {
+              "command": "Same fixture against web/ from base 3c7b7dc (390)",
+              "expected": "no duration shown",
+              "observed": "No duration or elapsed time in history or details"
+            }
+          ],
+          "missing_evidence": [
+            "Not checked against a real kernel run or real stored history",
+            "Only headless Chrome",
+            "Unavailable-solver notice not exercised (only the context case)",
+            "No automated UI test (outside allowed_paths)"
+          ],
+          "limitations": [
+            "Duration includes queued time",
+            "Elapsed time depends on browser clock skew",
+            "A run left active by a crashed server keeps counting until the next server start",
+            "A failed events request shows Unknown until reload"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 86380,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "23feee25-40ba-4b64-9bdd-6a52e375473a",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "review F-214",
+            "evidence_source": "record.json",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
         }
       ],
       "history": [
@@ -4203,6 +4279,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "R claims F-214 (reviewing).",
             "evidence_source": "origin/main 071913fdd7db416936cdae8f6e39d6d7c206b2f7",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-28T03:26:18.544Z",
+          "reason": "R recorded review for F-214.",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "23feee25-40ba-4b64-9bdd-6a52e375473a",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "R recorded review for F-214.",
+            "evidence_source": "origin/main 3caad46e2bbd00c1f7aba7088c8fd851cffaeb4c",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -8732,5 +8824,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T03:24:52.164Z"
+  "updated_at": "2026-12-28T03:26:18.544Z"
 }
