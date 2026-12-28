@@ -151,22 +151,32 @@ function failure(r){
   let checks=(Array.isArray(r.result?.checks)?r.result.checks:[]).filter(isObject),phase='';
   const recorded=checks.length>0;
   if(!recorded){
-    checks=payloads('check.result');
-    // With no candidate result, the failure can be in the baseline run that precedes the solver.
-    if(!checks.length){checks=payloads('baseline.check.result');phase='baseline.';}
+    // Reruns repeat results. As in the kernel, the first attempt is the check's result.
+    const firstFailures=results=>results.filter((c,i)=>results.findIndex(o=>o.id===c.id)===i&&results.some(o=>o.id===c.id&&o.passed!==true));
+    checks=firstFailures(payloads('check.result'));
+    // The baseline run precedes the solver. A base:"fail" check is meant to fail there, and the frozen
+    // contract does not say which checks those are, so only the check the run error names is at fault.
+    const rejected=typeof error==='string'&&/^(?:Fail-to-pass check did not fail consistently on the base for a test reason|Baseline check did not pass with a test list): (.*)$/s.exec(error);
+    if(!checks.length&&rejected){
+      // A fail-to-pass check can be rejected for passing, so do not filter on passed.
+      const named=payloads('baseline.check.result').find(c=>c.id===rejected[1]);
+      if(named){checks=[named];phase='baseline.';}
+    }
   }
-  const failed=checks.filter(c=>c.passed!==true||phase&&error==='Baseline check did not pass with a test list: '+c.id);
+  const failed=recorded?checks.filter(c=>c.passed!==true):checks;
   const pending=!recorded&&!caughtUp;
   return {
     error:typeof error==='string'?short(error,2000):'',pending,
     checks:pending?[]:failed.map(c=>{
       const inventory=phase?undefined:payloads('check.inventory').find(p=>p.id===c.id);
       const missing=count(inventory?.missing);
+      const attempts=payloads(phase+'check.result').filter(p=>p.id===c.id);
       return {
         name:short(c.id)+(phase?' · baseline run, before the solver':''),
         // The kernel marks only infrastructure failures; any other failed check is a test failure.
         category:c.category===undefined?'Test':c.category==='infrastructure'?'Infrastructure':short(c.category),
         error:typeof c.error==='string'?short(c.error,2000):'',
+        attempts:attempts.length>1?attempts.map((a,i)=>(i+1)+': '+(a.passed===true?'passed':a.category==='infrastructure'?'failed (infrastructure)':'failed')).join(', '):'',
         image:typeof c.image==='string'&&c.image?short(c.image):'Not reported',
         missing:missing===null?(caughtUp?'Not reported':'Checking events…'):num(missing),
         examples:missing!==null&&Array.isArray(inventory.examples)?inventory.examples.slice(0,10).map(x=>short(x)):[],
@@ -186,7 +196,7 @@ function failureSection(why){
   if(why.error)section.append(element('p','','Run error: '+why.error));
   if(!why.checks.length)section.append(element('p','',why.pending?'Checking events…':'No failed check was recorded, so the failure category is unknown.'));
   for(const c of why.checks){
-    section.append(element('h4','',c.name),definitions([['Category',c.category],...(c.error?[['Check error',c.error]]:[]),['Image ID',c.image],['Baseline tests missing',c.missing]]));
+    section.append(element('h4','',c.name),definitions([['Category',c.category],...(c.attempts?[['Attempts',c.attempts]]:[]),...(c.error?[['Check error',c.error]]:[]),['Image ID',c.image],['Baseline tests missing',c.missing]]));
     if(c.examples.length){
       const list=element('ul');
       for(const name of c.examples)list.append(element('li','',name));
