@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { brief, claim, outline } from './work.mjs';
+import { brief, claim, discard, outline, prepare } from './work.mjs';
 import { promote } from './promote.mjs';
 
 const GIT_MAX_BUFFER = 16 * 1024 * 1024;
@@ -191,19 +191,23 @@ async function main() {
     }
     const before=JSON.stringify(held);
     const card=git('show','origin/main:coordination/ROLE-'+role+'.md');
-    const prompt='You are Factory development worker '+worker+', role '+role+'. You already hold the claim on '+task.id+
+    const args={prompt:'You are Factory development worker '+worker+', role '+role+'. You already hold the claim on '+task.id+
       ' (status '+held.status+'); do not claim it again. Process exactly task '+task.id+'.\n\n'+card+'\n\nTask brief:\n'+JSON.stringify(brief(held),null,1)+
       outline(held.attempts?.at(-1)?.candidate?.changed_paths??held.allowed_paths??[],
         path=>git('ls-tree','-r','--name-only','origin/main','--',path).split('\n').filter(Boolean),
-        file=>git('show','origin/main:'+file));
+        file=>git('show','origin/main:'+file))};
     console.log('Dispatching '+role+' '+task.id+' ('+task.status+')');
+    let ready=null;
+    try{ready=prepare(process.cwd(),held);}catch(e){console.error('No prepared worktree: '+e.message);}
+    if(ready) args.prompt+='\n\nA detached worktree at '+ready.sha+' is ready in '+ready.dir+' ; use it.';
     const r=backend==='claude'
-      ? spawnSync(process.execPath,claudeDispatchArgs(host,prompt),{stdio:'inherit',env})
-      : spawnSync('mise',['exec','--','pi','--print',prompt],{stdio:'inherit',env});
+      ? spawnSync(process.execPath,claudeDispatchArgs(host,args.prompt),{stdio:'inherit',env})
+      : spawnSync('mise',['exec','--','pi','--print',args.prompt],{stdio:'inherit',env});
     if(r.status!==0) throw Error('Selected backend exited unsuccessfully; stopped to avoid burning quota. No fallback.');
     const after=readQueue().tasks.find(t=>t.id===task.id);
     if(!after||JSON.stringify(after)===before||['claimed','reviewing','promoting'].includes(after.status)&&after.claim?.worker_id===worker)
       throw Error('No completed handoff or claim remains owned; stopped to avoid repeated inference. Inspect queue/worktree.');
+    if(ready) discard(process.cwd(),ready.dir);
     if(!watch) return;
     await sleep(60000);
   }

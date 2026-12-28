@@ -10,7 +10,7 @@
 //
 // Needs FACTORY_WORKER_ID and FACTORY_WORKER_ROLE (I or R).
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -157,6 +157,24 @@ export function handoff(cwd, verb, id, who, record) {
     if (verb !== 'block') note(task, who, now, who.role + ' recorded ' + verb + ' for ' + id + '.', 'origin/main ' + head);
     task.claim = null;
   });
+}
+
+// The folder a worker starts in: the claim base for an implementer, the exact
+// candidate for a reviewer. An existing one is kept, so a resumed claim keeps its work.
+export function prepare(cwd, task) {
+  const sha = task.status === 'claimed' ? task.claim?.base_sha
+    : task.status === 'reviewing' ? task.attempts?.at(-1)?.candidate?.head_sha : null;
+  if (!SHA.test(sha ?? '')) return null;
+  const dir = join(tmpdir(), 'factory-wt-' + task.id + '-' + task.status + '-' + sha.slice(0, 12));
+  if (!existsSync(dir)) {
+    if (task.status === 'reviewing') git(cwd, ['fetch', '--quiet', 'origin', task.attempts.at(-1).candidate.branch]);
+    git(cwd, ['worktree', 'prune']);
+    git(cwd, ['worktree', 'add', '--quiet', '--detach', dir, sha]);
+  }
+  return { dir, sha };
+}
+export function discard(cwd, dir) {
+  git(cwd, ['worktree', 'remove', '--force', dir], { allowFail: true });
 }
 
 // Names and line numbers of what a task may touch, so a worker can read the part
