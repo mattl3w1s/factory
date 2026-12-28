@@ -3807,14 +3807,8 @@
         "web/ only, existing API, textContent only, no dependencies, unknown is never zero, no sideways scroll at 390px. Check in a real browser with a fixture and run node --test.",
         "Rebase the earlier candidate (fbea2500) on current main and fix what blocked promotion. Blocked: Not promoted or pushed. fbea2500 applies cleanly and unchanged onto a2955e7 and node --test passes 39/39, but #12 (929553e, merged after review) added base:\"fail\" checks that conflict with it. web/app.js failure(): when a run fails with no candidate checks (e.g. solver error), it falls back to baseline.check.result and lists every check with passed!==true. A base:\"fail\" check that correctly failed on the base is then shown under 'Why this run failed' as a Test failure, with its expected output. Requested change: rebase on current main and exclude expected baseline failures. Also cover, from reading the kernel only (not reproduced): a base:\"fail\" check that wrongly passes or is flaky raises 'Fail-to-pass check did not fail consistently on the base for a test reason: <id>', which the baseline matching does not recognise; with check.reruns, check.result and check.output repeat per attempt. contract.frozen does not carry base:\"fail\", so web/ may need to rely on the run error and event order."
       ],
-      "status": "promoting",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-28T04:01:50.592Z",
-        "heartbeat_at": "2026-12-28T04:01:50.592Z",
-        "base_sha": "c5f66889cc492beb56da10957f59b212f967c2e6"
-      },
+      "status": "promoted",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -4385,8 +4379,93 @@
             "evidence_source": "origin/main c5f66889cc492beb56da10957f59b212f967c2e6",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
+        },
+        {
+          "date": "2026-12-28T04:04:55.496Z",
+          "reason": "R recorded promote for F-215.",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "7dd3071c-1c7b-4e31-985e-d16a9eace176",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "R recorded promote for F-215.",
+            "evidence_source": "origin/main f5b1debdcab18875e3910d039732166d0fd34c21",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
         }
-      ]
+      ],
+      "promotion": {
+        "promoted_at": "2026-12-28T04:04:55.496Z",
+        "reviewed_head": "ae8137dcde1c99f443db04b7902ee08a1fcc7f29",
+        "reviewed_base": "ffa8932cb16ae0c27468686721f2c2b66d4ea036",
+        "integration_base": "cb318457e2ce6da891f257c26be87521109a0395",
+        "integrated_sha": "f5b1debdcab18875e3910d039732166d0fd34c21",
+        "review_attempt": 2,
+        "paths": [
+          "web/app.js",
+          "web/style.css"
+        ],
+        "worker_id": "R-laptop-01",
+        "role": "R",
+        "claim": {
+          "role": "R",
+          "worker_id": "R-laptop-01",
+          "claimed_at": "2026-12-28T04:01:50.592Z",
+          "heartbeat_at": "2026-12-28T04:01:50.592Z",
+          "base_sha": "c5f66889cc492beb56da10957f59b212f967c2e6"
+        },
+        "commands": [
+          {
+            "command": "git cherry-pick ffa8932..ae8137d on origin/main cb31845; compare git diff ffa8932 ae8137d with git diff cb31845 HEAD",
+            "expected": "no conflicts, identical diff, only web/app.js and web/style.css",
+            "observed": "no conflicts, diffs byte-identical, two web/ files"
+          },
+          {
+            "command": "node --test on f5b1deb",
+            "expected": "all pass",
+            "observed": "42 tests, 42 pass, 0 fail, 0 skipped"
+          },
+          {
+            "command": "One-off script outside the repo: real kernel and dashboard server from f5b1deb, fake docker and fake claude executables, headless Chrome at 390px",
+            "expected": "only checks at fault shown, category and image ID shown, no sideways scroll, no injected markup, no exceptions, section not rebuilt on poll",
+            "observed": "candidate failure showed Test category, image ID, 2 missing tests with examples, reruns and output; baseline pass, flaky and no-test-list cases each listed only the named check; solver exit 1 listed no check; exit 125 showed Infrastructure; verified run had no section; scrollWidth 390, 0 img elements, no script execution, no exceptions, section node unchanged; screenshot of candidate case inspected"
+          }
+        ],
+        "missing_evidence": [
+          "No real Docker container was run",
+          "Desktop width and browsers other than Chrome were not checked",
+          "No automated dashboard test for the new section: tests are outside allowed_paths"
+        ],
+        "limitations": [
+          "web/ matches two kernel baseline error messages by text"
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "actual_charges": null,
+          "subscription_coverage": null,
+          "explanation": "Not exposed to the worker."
+        },
+        "elapsed_ms": 184904,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-01",
+          "session_id": "7dd3071c-1c7b-4e31-985e-d16a9eace176",
+          "harness": "Claude Code",
+          "model": null,
+          "effort": "medium",
+          "routing": "native Claude Code on owner laptop",
+          "contribution": "promote F-215",
+          "evidence_source": "record.json",
+          "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+        }
+      }
     },
     {
       "id": "F-216",
@@ -9142,5 +9221,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T04:01:50.592Z"
+  "updated_at": "2026-12-28T04:04:55.496Z"
 }
