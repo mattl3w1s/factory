@@ -231,7 +231,10 @@ function notifyFinished(){
   }
   renderNotify();
 }
+// What the run list and coverage table currently show, so that a poll does not rebuild them unchanged.
+let runsShown='',coverageShown='',runDates=[];
 function loadFailed(){
+  runsShown=coverageShown='';
   $('runs').textContent='Could not load runs.';
   $('coverage').replaceChildren(row(['Usage','Unknown','Could not load']));
 }
@@ -242,17 +245,23 @@ function renderRuns(){
   text('metric-verified',runs.filter(r=>r.status==='verified').length);
   text('metric-failed',runs.filter(r=>r.status==='failed').length);
   text('metric-active',runs.filter(active).length);
-  $('coverage').replaceChildren(...fields.map(f=>row(aggregateCoverage(f))));
+  const coverage=fields.map(aggregateCoverage),coverageNow=JSON.stringify(coverage);
+  if(coverageNow!==coverageShown){coverageShown=coverageNow;$('coverage').replaceChildren(...coverage.map(row));}
+  const dates=runs.map(r=>{const [label,time]=runTime(r);return new Date(r.created).toLocaleString()+' · '+label.toLowerCase()+' '+time;});
+  const signature=JSON.stringify([selected,runs.map(r=>[r.id,r.status,r.spec.adapter,r.spec.prompt])]);
+  // Elapsed times change on every poll, so update them in place instead of rebuilding.
+  if(signature===runsShown){runDates.forEach((el,i)=>{if(el.textContent!==dates[i])el.textContent=dates[i];});return;}
+  runsShown=signature;
   $('runs').replaceChildren();
   if(!runs.length){const empty=document.createElement('p');empty.textContent='No runs yet. Submit a task above.';$('runs').append(empty);}
-  for(const r of runs){
+  runDates=runs.map((r,i)=>{
     const b=document.createElement('button');b.type='button';b.className='run'+(r.id===selected?' selected':'');
     const status=document.createElement('small');status.className='state '+r.status;status.textContent=r.status.toUpperCase()+' · '+r.spec.adapter;
     const title=document.createElement('span');title.textContent=r.spec.prompt;
-    const date=document.createElement('small');const [label,time]=runTime(r);
-    date.textContent=new Date(r.created).toLocaleString()+' · '+label.toLowerCase()+' '+time;
+    const date=element('small','',dates[i]);
     b.append(status,title,date);b.addEventListener('click',()=>select(r.id));$('runs').append(b);
-  }
+    return date;
+  });
 }
 function renderSummary(){
   const r=runs.find(x=>x.id===selected);if(!r)return;
@@ -284,30 +293,61 @@ function renderSummary(){
     $('summary').append(details);
   }
 }
-function appendEvent(e){
+// Only the newest matching events are in the page; earlier ones are added on request.
+const EVENT_PAGE=200;
+let eventLimit=EVENT_PAGE,matches=[];
+function eventRow(e){
+  const el=element('details','event'),summary=element('summary');
+  summary.append(element('time','',new Date(e.ts).toLocaleTimeString()),document.createTextNode(e.kind+' · #'+e.seq));
+  el.append(summary);
+  // Payloads are formatted only when opened.
+  let built=false;
+  el.addEventListener('toggle',()=>{if(el.open&&!built){built=true;el.append(element('pre','',JSON.stringify(e.payload,null,2)));}});
+  return el;
+}
+function olderState(){
+  const left=matches.length-$('event-rows').children.length;
+  $('older').hidden=!left;text('older','Show earlier events ('+num(left)+' left)');
+}
+function appendEvents(list){
   const f=$('filter').value.toLowerCase();
-  if(f&&!JSON.stringify(e).toLowerCase().includes(f))return;
-  const el=document.createElement('details');el.className='event';
-  const summary=document.createElement('summary');const t=document.createElement('time');t.textContent=new Date(e.ts).toLocaleTimeString();
-  summary.append(t,document.createTextNode(e.kind+' · #'+e.seq));
-  const pre=document.createElement('pre');pre.textContent=JSON.stringify(e.payload,null,2);
-  el.append(summary,pre);$('events').append(el);
+  const added=f?list.filter(e=>JSON.stringify(e).toLowerCase().includes(f)):list;
+  const rows=$('event-rows');
+  for(const e of added)matches.push(e);
+  rows.append(...added.slice(-eventLimit).map(eventRow));
+  while(rows.children.length>eventLimit)rows.firstChild.remove();
+  olderState();
+}
+function resetEvents(){matches=[];$('event-rows').replaceChildren();appendEvents(events);}
+function showOlder(){
+  const rows=$('event-rows'),end=matches.length-rows.children.length;
+  eventLimit+=EVENT_PAGE;
+  rows.prepend(...matches.slice(Math.max(0,end-EVENT_PAGE),end).map(eventRow));
+  olderState();
 }
 async function refreshEvents(){
   const id=selected;if(!id)return;
   const unfinished=()=>runs.some(r=>r.id===id&&active(r));
   const wasUnfinished=unfinished();
-  const batch=await api('/api/runs/'+id+'/events?after='+cursor);
-  if(id!==selected)return;
-  for(const e of batch){if(e.seq<=cursor)continue;cursor=e.seq;events.push(e);if(view==='events')appendEvent(e);}
-  // The events endpoint returns at most 500 rows per request.
+  let batch,added=false;
+  // The events endpoint returns at most 500 rows per request. Read on while pages are full,
+  // with a limit so that a fast-writing run cannot hold this call open.
+  for(let pages=0;pages<20;pages++){
+    batch=await api('/api/runs/'+id+'/events?after='+cursor);
+    if(id!==selected)return;
+    const fresh=[];
+    for(const e of batch){if(e.seq<=cursor)continue;cursor=e.seq;events.push(e);fresh.push(e);}
+    if(fresh.length){added=true;if(view==='events')appendEvents(fresh);}
+    if(batch.length<500)break;
+  }
   // If the run finished while this request was in flight, its last events may be missing.
   caughtUp=batch.length<500&&(!wasUnfinished||unfinished());
   const r=runs.find(x=>x.id===id);
   if(r&&!active(r)){const end=endEvent(events,r.status);if(end||caughtUp)endTimes.set(id,end??null);}
   renderSummary();
-  if(view==='prompt')renderPrompt();
-  if(view==='context')renderContext();
+  // These views depend only on the events, so leave them alone when there are none new.
+  if(added&&view==='prompt')renderPrompt();
+  if(added&&view==='context')renderContext();
 }
 function renderPrompt(){
   const r=runs.find(x=>x.id===selected);
@@ -444,7 +484,7 @@ async function showView(v){
   view=v;
   document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.view===v));
   $('events').hidden=v!=='events';$('event-controls').hidden=v!=='events';$('artifact').hidden=v==='events';$('patch').hidden=true;$('patch').replaceChildren();
-  if(v==='events'){$('events').replaceChildren();events.forEach(appendEvent);return;}
+  if(v==='events'){resetEvents();return;}
   if(v==='prompt'){renderPrompt();return;}
   if(v==='context'){renderContext();return;}
   const id=selected;if(!id)return text('artifact','Select a run');
@@ -456,7 +496,7 @@ async function showView(v){
   if(r.ok&&v==='patch'&&body){$('artifact').hidden=true;$('patch').hidden=false;renderPatch(body,url);return;}
   text('artifact',r.ok?body||'The patch is empty.':'Artifact not yet available. Select this tab again after the run finishes.');
 }
-async function select(id){selected=id;cursor=0;events=[];caughtUp=false;rawOpen=false;$('events').replaceChildren();renderRuns();renderSummary();await showView('events');await refreshEvents();}
+async function select(id){selected=id;cursor=0;events=[];caughtUp=false;rawOpen=false;eventLimit=EVENT_PAGE;matches=[];$('event-rows').replaceChildren();olderState();renderRuns();renderSummary();await showView('events');await refreshEvents();}
 // Compare two runs. Values are a snapshot taken when Compare is pressed.
 let choicesShown='',comparison=0;
 function renderCompareChoices(){
@@ -646,7 +686,8 @@ $('notify').addEventListener('click',async()=>{
   try{await Notification.requestPermission();}catch{}
   renderNotify();
 });
-$('filter').addEventListener('input',()=>{$('events').replaceChildren();events.forEach(appendEvent);});
+$('filter').addEventListener('input',()=>{eventLimit=EVENT_PAGE;resetEvents();});
+$('older').addEventListener('click',showOlder);
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
 async function init(){
   try{
