@@ -3761,14 +3761,8 @@
         "benchmark-stats entry guard compares realpaths like docs/tools/claude-usage-shim.mjs; failed or interrupted Pi trials with partial counts are treated as missing usage; run-efficiency labels an incomplete stream turn count as a lower bound; a just-finished dashboard run must not briefly show an incomplete event stream. Read the archived F-203, F-204 and F-205 review findings with docs/tools/queue-task.mjs.",
         "No protected path changes, no live solver trials, no new dependencies, missing telemetry is null and never zero. Run node --test."
       ],
-      "status": "promoting",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-28T01:07:52.729Z",
-        "heartbeat_at": "2026-12-28T01:07:52.729Z",
-        "base_sha": "93188c1aa59e92e5d869ceb3854be8e1e3461444"
-      },
+      "status": "promoted",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -4101,8 +4095,125 @@
             "evidence_source": "origin/main 93188c1aa59e92e5d869ceb3854be8e1e3461444",
             "uncertainty": "Token counters and billing coverage not verified. effort is from the session environment."
           }
+        },
+        {
+          "date": "2026-12-28T01:08:50.279Z",
+          "reason": "R promoted F-211 to main as b7a1194b5ba19b78478473bc316597c5bb31fbcf.",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "8c894a80-0b9e-4523-9a78-e754c07c0c29",
+            "harness": "Claude Code (Claude Agent SDK)",
+            "harness_version": "2.1.358",
+            "model": "Sonnet 5.6",
+            "provider": "Anthropic",
+            "model_version": "claude-sonnet-5-6",
+            "routing": "native Claude Code on owner laptop",
+            "effort": "medium",
+            "contribution": "F-211 promotion of the reviewed candidate, unchanged",
+            "evidence_source": "candidate 00f456060bf8e0b616c94bfba3126b979f440b42; integration b7a1194b5ba19b78478473bc316597c5bb31fbcf",
+            "uncertainty": "Token counters and billing coverage not exposed. harness_version is from claude --version and effort from the session environment. elapsed_ms covers claim to this record. retries counts one rerun of the base control through a resolved path."
+          }
         }
-      ]
+      ],
+      "promotion": {
+        "promoted_at": "2026-12-28T01:08:50.279Z",
+        "worker_id": "R-laptop-01",
+        "role": "R",
+        "claim": {
+          "role": "R",
+          "worker_id": "R-laptop-01",
+          "claimed_at": "2026-12-28T01:07:52.729Z",
+          "heartbeat_at": "2026-12-28T01:08:50.279Z",
+          "base_sha": "93188c1aa59e92e5d869ceb3854be8e1e3461444"
+        },
+        "reviewed_head": "00f456060bf8e0b616c94bfba3126b979f440b42",
+        "reviewed_base": "be7df9f5378b6c555b029b5a51a7869d4cda1b32",
+        "integration_base": "542b616f09a8caa4ed57504bcf532b9b8ceee818",
+        "integrated_sha": "b7a1194b5ba19b78478473bc316597c5bb31fbcf",
+        "review_attempt": 1,
+        "paths": [
+          "docs/tools/benchmark-stats.mjs",
+          "docs/tools/run-efficiency.mjs",
+          "docs/usage.md",
+          "web/app.js"
+        ],
+        "commands": [
+          {
+            "command": "git diff base head | git apply --index on a detached integration worktree at 542b616f09a8caa4ed57504bcf532b9b8ceee818; compare blobs with head; git diff --check",
+            "expected": "applies, matches reviewed head, clean",
+            "observed": "four allowed paths, all blobs identical to head, clean"
+          },
+          {
+            "command": "mise exec -- node --test --test-reporter=tap (node 24.11.0) on integration; candidate changes no tests",
+            "expected": "all pass",
+            "observed": "34 pass, 0 fail, 0 skipped"
+          },
+          {
+            "command": "benchmark-stats.mjs --self-test and run-efficiency.mjs --self-test on integration; node --check web/app.js",
+            "expected": "pass",
+            "observed": "all passed"
+          },
+          {
+            "command": "docker run --network none --read-only --user 65534:65534 factory-verify:node24.11.0-age1.2.1 on a git archive of the integration tree: node --test and both self-tests",
+            "expected": "all pass",
+            "observed": "34 pass, 0 fail, 0 skipped; both self-tests passed"
+          },
+          {
+            "command": "base benchmark-stats and run-efficiency with the head selfTest functions spliced in",
+            "expected": "fail",
+            "observed": "both exit 1 (benchmark-stats completePairs 6, expected 5). A first benchmark-stats run through the /tmp symlink exited 0 silently, the base entry-guard defect, and was rerun through the resolved path"
+          },
+          {
+            "command": "R-written node vm probe with fake DOM loading web/app.js at base and integration: run finishes between polls and during an event request",
+            "expected": "base shows a verified run with an incomplete stream, integration does not",
+            "observed": "base 1 bad render per case, exit 1; integration 0, final turns and tool calls correct, exit 0"
+          },
+          {
+            "command": "git push origin HEAD:main (non-force)",
+            "expected": "fast-forward",
+            "observed": "542b616..b7a1194"
+          }
+        ],
+        "missing_evidence": [
+          "Dashboard not checked in a real browser; fake-DOM probe is local and unpublished",
+          "No real provider run or benchmark report",
+          "No vendor integration tests"
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "actual_charges": null,
+          "subscription_coverage": null,
+          "explanation": "Session counters and quota not exposed to the worker."
+        },
+        "elapsed_ms": 57550,
+        "retries": 1,
+        "interventions": 0,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-01",
+          "session_id": "8c894a80-0b9e-4523-9a78-e754c07c0c29",
+          "harness": "Claude Code (Claude Agent SDK)",
+          "harness_version": "2.1.358",
+          "model": "Sonnet 5.6",
+          "provider": "Anthropic",
+          "model_version": "claude-sonnet-5-6",
+          "routing": "native Claude Code on owner laptop",
+          "effort": "medium",
+          "contribution": "F-211 promotion of the reviewed candidate, unchanged",
+          "evidence_source": "candidate 00f456060bf8e0b616c94bfba3126b979f440b42; integration b7a1194b5ba19b78478473bc316597c5bb31fbcf",
+          "uncertainty": "Token counters and billing coverage not exposed. harness_version is from claude --version and effort from the session environment. elapsed_ms covers claim to this record. retries counts one rerun of the base control through a resolved path."
+        },
+        "limitations": [
+          "Not complete; C must verify integration.",
+          "Follow-up: docs/autoresearch.md still says failed trials stay in the token comparison.",
+          "The broader-than-acceptance exclusion rule for failed or cancelled trials is left for owner or C to decide."
+        ]
+      }
     },
     {
       "id": "F-212",
@@ -8420,5 +8531,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T01:07:52.729Z"
+  "updated_at": "2026-12-28T01:08:50.279Z"
 }
