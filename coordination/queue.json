@@ -3681,14 +3681,8 @@
         "In the selected run summary show turns, tool calls by name and cache-read share of total tokens, derived only from events the dashboard already loads, using the same definitions as F-203. Say Unknown when not reported. textContent only; no sideways scroll at 390px. Check in a real browser with a fixture run.",
         "No protected path changes, no live solver trials, no new dependencies, missing telemetry is null and never zero. Run node --test."
       ],
-      "status": "promoting",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-28T00:53:34.360Z",
-        "heartbeat_at": "2026-12-28T00:53:34.360Z",
-        "base_sha": "e3fab5328e4a5c01af863211896df2f807793ff9"
-      },
+      "status": "promoted",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -3986,8 +3980,114 @@
             "evidence_source": "origin/main e3fab5328e4a5c01af863211896df2f807793ff9",
             "uncertainty": "Token counters and billing coverage not exposed."
           }
+        },
+        {
+          "date": "2026-12-28T00:55:24.945Z",
+          "reason": "R promoted reviewed head 04ad3414d8556ce29294900434e4e52c7871ca24 to main as c55311571040eb38881e7a97eec5a6425cd1b7e4.",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "f56230d4-2598-469e-ae92-a6042b961188",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "Sonnet 5.6",
+            "provider": "Anthropic",
+            "model_version": "claude-sonnet-5-6",
+            "routing": "native Claude Code on owner laptop",
+            "effort": "medium",
+            "contribution": "F-204 promotion of the reviewed candidate, unchanged",
+            "evidence_source": "candidate 04ad3414d8556ce29294900434e4e52c7871ca24; integration c55311571040eb38881e7a97eec5a6425cd1b7e4",
+            "uncertainty": "Token counters and billing coverage not exposed. harness_version is from claude --version and effort from the session environment."
+          }
         }
-      ]
+      ],
+      "promotion": {
+        "promoted_at": "2026-12-28T00:55:24.945Z",
+        "worker_id": "R-laptop-01",
+        "role": "R",
+        "claim": {
+          "role": "R",
+          "worker_id": "R-laptop-01",
+          "claimed_at": "2026-12-28T00:53:34.360Z",
+          "heartbeat_at": "2026-12-28T00:55:24.945Z",
+          "base_sha": "e3fab5328e4a5c01af863211896df2f807793ff9"
+        },
+        "reviewed_head": "04ad3414d8556ce29294900434e4e52c7871ca24",
+        "reviewed_base": "787442a22d4f5893cdb4a5953b1fd412adde20da",
+        "integration_base": "92ba7b6d3822a3ba5e6891cc656bfbfe0d59afa1",
+        "integrated_sha": "c55311571040eb38881e7a97eec5a6425cd1b7e4",
+        "review_attempt": 1,
+        "paths": [
+          "web/app.js"
+        ],
+        "commands": [
+          {
+            "command": "git diff 787442a 04ad341 | git apply --index on a detached integration worktree at 92ba7b6; compare with head; git diff --check; node --check web/app.js",
+            "expected": "applies, matches reviewed head, clean",
+            "observed": "web/app.js only, blob 1730a9b identical to head, clean"
+          },
+          {
+            "command": "mise exec -- node --test (node 24.11.0) on integration; candidate changes no tests",
+            "expected": "all pass",
+            "observed": "34 pass, 0 fail, 0 skipped"
+          },
+          {
+            "command": "mise exec -- node docs/tools/run-efficiency.mjs --self-test on integration",
+            "expected": "pass",
+            "observed": "passed"
+          },
+          {
+            "command": "docker run --network none --read-only --user 1000:1000 factory-verify:node24.11.0-age1.2.1 node --test --test-reporter=tap on a git archive of the integration tree",
+            "expected": "all pass",
+            "observed": "34 pass, 0 fail, 0 skipped"
+          },
+          {
+            "command": "headless installed Google Chrome at 390x844 via DevTools protocol, integration-tree dashboard over a synthetic store, compared with run-efficiency.mjs output",
+            "expected": "same values, Unknown where null, partial labels on incomplete or running runs, no overflow, injection or page errors",
+            "observed": "82 runs compared (turns non-null 20, tool calls 50, cache share 4), one with 1300 calls; 0 mismatches; scroll width 390; 0 page errors; a run finishing while selected updated to final values; screenshot inspected. The first run exited 1 only because the check script imported the report CLI with a positional argument; rerun after fixing the script exited 0"
+          },
+          {
+            "command": "git push origin HEAD:main (non-force)",
+            "expected": "fast-forward",
+            "observed": "92ba7b6..c553115"
+          }
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "actual_charges": null,
+          "subscription_coverage": null,
+          "explanation": "Session counters and quota not exposed to the worker."
+        },
+        "elapsed_ms": 110585,
+        "retries": 0,
+        "interventions": 0,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-01",
+          "session_id": "f56230d4-2598-469e-ae92-a6042b961188",
+          "harness": "Claude Code",
+          "harness_version": "2.1.358",
+          "model": "Sonnet 5.6",
+          "provider": "Anthropic",
+          "model_version": "claude-sonnet-5-6",
+          "routing": "native Claude Code on owner laptop",
+          "effort": "medium",
+          "contribution": "F-204 promotion of the reviewed candidate, unchanged",
+          "evidence_source": "candidate 04ad3414d8556ce29294900434e4e52c7871ca24; integration c55311571040eb38881e7a97eec5a6425cd1b7e4",
+          "uncertainty": "Token counters and billing coverage not exposed. harness_version is from claude --version and effort from the session environment."
+        },
+        "limitations": [
+          "Not complete; C must verify integration.",
+          "Fixtures are synthetic; no real provider run data. Safari, Firefox and a physical phone not checked.",
+          "Browser check script is local and not published.",
+          "Review minor finding remains open: a just-finished run may briefly show partial (from code reading, not reproduced).",
+          "Definitions are duplicated between web/app.js and run-efficiency.mjs and can drift."
+        ]
+      }
     },
     {
       "id": "F-205",
@@ -9077,5 +9177,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T00:53:34.360Z"
+  "updated_at": "2026-12-28T00:55:24.945Z"
 }
