@@ -1,0 +1,437 @@
+{
+  "id": "F-221",
+  "title": "Improve focus ranking against the measured baseline",
+  "kind": "code",
+  "priority": 14,
+  "depends_on": [
+    "F-220"
+  ],
+  "allowed_paths": [
+    "src/graph.mjs",
+    "docs/context.md"
+  ],
+  "acceptance": [
+    "Using docs/tools/focus-eval.mjs, improve recall of the focus plan at the same file limit. Report before and after on all tasks, list any task that got worse, and do not tune to individual task ids or paths of this repository. If no general change helps, change nothing in src and report that.",
+    "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not.",
+    "Compare at 8 files, including contextHint(max=8). Report tasks whose text names a target and tasks whose text does not separately; the second group must improve and neither may fall. Choose the rule on tasks up to F-197 and report later tasks once as held-out. Down-weight path words shared by many files; no stop-word list or directory names from this repository."
+  ],
+  "status": "complete",
+  "claim": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "submitted_at": "2026-12-28T05:09:40.473Z",
+      "candidate": {
+        "branch": "i-laptop-01/F-221",
+        "base_sha": "3f301a43c4ce66f2fd2f194ce654bc3aacf0943b",
+        "head_sha": "91fae25805d118b21f62e4f155ed4e21e1c3c2e2",
+        "changed_paths": [
+          "docs/context.md",
+          "src/graph.mjs"
+        ]
+      },
+      "summary": "Lexical ranking now weights each matched path word by log((N+1)/df), with no stop-word list, and focusPlan defaults to 5 seeds (was 3) within the same 8 files; strategy label is v2. Rule chosen on tasks up to F-197. focusPlan mean recall, tasks up to F-197: text names a target 0.667->0.851 (n=65), names none 0.494->0.798 (n=40). Held-out, run once: 0.833->0.833 (n=3), 0.039->0.118 (n=19); no task lost focusPlan recall. contextHint at 8: 0.982->0.990, 0.623->0.704; held-out 0.833->0.833, 0.132->0.211; F-028 (0.75->0, training) and F-212 (0.5->0, held-out) got worse.",
+      "worker_id": "I-laptop-01",
+      "role": "I",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "claimed_at": "2026-12-28T05:02:14.901Z",
+        "heartbeat_at": "2026-12-28T05:02:14.901Z",
+        "base_sha": "3f301a43c4ce66f2fd2f194ce654bc3aacf0943b"
+      },
+      "commands": [
+        {
+          "command": "node --test",
+          "expected": "all pass",
+          "observed": "47 tests, 47 pass, 0 fail, 0 skipped"
+        },
+        {
+          "command": "node docs/tools/focus-eval.mjs --self-test",
+          "expected": "passes",
+          "observed": "focus-eval self-test passed (run after the src change, before the docs edit)"
+        },
+        {
+          "command": "local copy of docs/tools/focus-eval.mjs with contextHint(graph,prompt,8), run with base and candidate src/graph.mjs on the archive at 3f301a4",
+          "expected": "unnamed-target group improves and neither group falls",
+          "observed": "127 evaluated, 20 skipped (no changed file existed at base). All tasks, mean recall: focusPlan named 0.674->0.850, unnamed 0.347->0.579; contextHint named 0.975->0.983, unnamed 0.465->0.545. focusPlan mean precision 0.159->0.137"
+        },
+        {
+          "command": "same copy with contextHint at its default 12 files",
+          "expected": "report the graph profile cap",
+          "observed": "contextHint mean recall overall 0.774->0.823, unnamed 0.532->0.638, named 0.983->0.983; focusPlan mean files listed 4.46->6.82"
+        }
+      ],
+      "missing_evidence": [
+        "No model or paid trials: effect on task success, tokens, cost and agent behavior is unknown",
+        "Per-task changes for contextHint at 12 files were not checked",
+        "No new unit test for the weighting or the 5-seed default: tests are outside allowed_paths"
+      ],
+      "limitations": [
+        "Two tasks lost contextHint recall at 8 files: F-028 and F-212",
+        "focusPlan lists more files, so focused, tools and projected runs start with a larger working set and precision is lower",
+        "Held-out set is small in the named group (n=3) and recall stays low in the unnamed group",
+        "Archived task text and recorded changed paths are a proxy for what a worker needed; all data is from this repository",
+        "The 8-file comparison used a local copy of the eval tool because docs/tools is outside allowed_paths"
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "actual_charges": null,
+        "subscription_coverage": null,
+        "explanation": "Not exposed to the worker."
+      },
+      "elapsed_ms": 445572,
+      "provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "session_id": "cf6e3b70-a6f1-42b5-a4d4-a6426971131c",
+        "harness": "Claude Code",
+        "model": null,
+        "effort": "medium",
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "submit F-221",
+        "evidence_source": "record.json",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "reviewed_at": "2026-12-28T05:12:00.999Z",
+      "verdict": "approve",
+      "summary": "Diff is limited to src/graph.mjs and docs/context.md. General rule (log((N+1)/df) path-word weighting, 5 seeds by default, same 8-file cap) with no stop-word list or repository-specific names. Independent before/after reproduced the submitted 8-file numbers: unnamed group improves for focusPlan and contextHint on training and held-out, named group does not fall on the means, no focusPlan task loses recall, and F-028 and F-212 lose contextHint recall as disclosed.",
+      "findings": [
+        {
+          "severity": "low",
+          "path": "src/graph.mjs",
+          "description": "The comment 'An explicitly named path keeps its original seed set' no longer holds: with the default of 5 seeds, a prompt naming a path can get more lexical seeds than before. docs/context.md also still says prompts with no tracked path keep the 'previous' lexical ranking, which is now weighted.",
+          "requested_change": "Non-blocking; correct the wording in a later change."
+        },
+        {
+          "severity": "low",
+          "path": "docs/tools/context-relevance-fixture.mjs",
+          "description": "The fixture passes maxSeeds 3 explicitly, so its focus selection no longer matches the kernel default of 5. The deck's CAPS.focusedMaxSeeds may be in the same position (not inspected). Both are outside allowed_paths.",
+          "requested_change": "Non-blocking; consider a follow-up task to align or label these."
+        }
+      ],
+      "candidate": {
+        "branch": "i-laptop-01/F-221",
+        "base_sha": "3f301a43c4ce66f2fd2f194ce654bc3aacf0943b",
+        "head_sha": "91fae25805d118b21f62e4f155ed4e21e1c3c2e2",
+        "changed_paths": [
+          "docs/context.md",
+          "src/graph.mjs"
+        ]
+      },
+      "worker_id": "R-laptop-01",
+      "role": "R",
+      "claim": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "claimed_at": "2026-12-28T05:10:37.333Z",
+        "heartbeat_at": "2026-12-28T05:10:37.333Z",
+        "base_sha": "db6bca10e54b6baa50d36328410f2e70ab99bfda"
+      },
+      "commands": [
+        {
+          "command": "node --test --test-reporter=dot (at head)",
+          "expected": "all pass",
+          "observed": "47 dots, no failures"
+        },
+        {
+          "command": "node docs/tools/focus-eval.mjs --self-test (at head)",
+          "expected": "passes",
+          "observed": "focus-eval self-test passed"
+        },
+        {
+          "command": "temp copies of focus-eval.mjs with contextHint max=8, run with src/graph.mjs from 3f301a4 and from head on the archive at head",
+          "expected": "unnamed group improves, named does not fall, numbers match submission",
+          "observed": "127 evaluated, 20 skipped. focusPlan recall up to F-197 named .667->.851 (65), unnamed .494->.798 (40); held-out .833->.833 (3), .039->.118 (19); no task worse. contextHint .982->.990, .623->.704; held-out .833->.833, .132->.211; worse F-028 .75->0, F-212 .5->0. focusPlan precision .159->.137, files 4.46->6.82"
+        }
+      ],
+      "missing_evidence": [
+        "No model or paid trials: effect on task success, tokens, cost and agent behavior unknown",
+        "No unit test for the weighting or the 5-seed default (tests outside allowed_paths)",
+        "No evaluation at focus limits other than 8; at limits of 4 or 5 the extra seeds can displace neighbors"
+      ],
+      "limitations": [
+        "That the rule was chosen only on tasks up to F-197 and held-out tasks were run once cannot be verified",
+        "contextHint at 12 files was not re-run",
+        "Seed-count and weighting effects were not separated",
+        "context-relevance fixture and deck were not run",
+        "Single-repository data; changed paths are a proxy for needed files"
+      ],
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_tokens": null,
+        "cache_write_tokens": null,
+        "reported_cost": null,
+        "actual_charges": null,
+        "subscription_coverage": null,
+        "explanation": "Not exposed to the worker."
+      },
+      "elapsed_ms": 83666,
+      "provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": "208a4639-0f82-4136-b861-25e79718a310",
+        "harness": "Claude Code",
+        "model": null,
+        "effort": "medium",
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "review F-221",
+        "evidence_source": "record.json",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-28T04:28:37.827Z",
+      "reason": "Optimization roadmap requested by the owner.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "optimization roadmap",
+        "evidence_source": "docs/architecture.md roadmap 2, 4 and 5; F-210 measurements; review follow-ups; owner direction",
+        "uncertainty": "token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-28T04:37:29.538Z",
+      "reason": "C revises after review.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session; review by a Claude Opus subagent",
+        "effort": null,
+        "contribution": "revise and extend the optimization queue",
+        "evidence_source": "read-only Opus review of origin/main",
+        "uncertainty": "token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-28T05:02:14.901Z",
+      "reason": "I claims F-221 (claimed).",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "session_id": null,
+        "harness": "Claude Code",
+        "model": null,
+        "effort": null,
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "I claims F-221 (claimed).",
+        "evidence_source": "origin/main 3f301a43c4ce66f2fd2f194ce654bc3aacf0943b",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    },
+    {
+      "date": "2026-12-28T05:09:40.473Z",
+      "reason": "I recorded submit for F-221.",
+      "agent_provenance": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "session_id": "cf6e3b70-a6f1-42b5-a4d4-a6426971131c",
+        "harness": "Claude Code",
+        "model": null,
+        "effort": "medium",
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "I recorded submit for F-221.",
+        "evidence_source": "origin/main 8371c4565bbbde9aadefacfc8249bc3a3b6323f3",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    },
+    {
+      "date": "2026-12-28T05:10:19.822Z",
+      "reason": "Allowed paths only; node --test passes at head.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "queue-only coordinator transitions",
+        "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
+        "uncertainty": "token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-28T05:10:37.333Z",
+      "reason": "R claims F-221 (reviewing).",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": null,
+        "harness": "Claude Code",
+        "model": null,
+        "effort": null,
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "R claims F-221 (reviewing).",
+        "evidence_source": "origin/main db6bca10e54b6baa50d36328410f2e70ab99bfda",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    },
+    {
+      "date": "2026-12-28T05:12:00.999Z",
+      "reason": "R recorded review for F-221.",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": "208a4639-0f82-4136-b861-25e79718a310",
+        "harness": "Claude Code",
+        "model": null,
+        "effort": "medium",
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "R recorded review for F-221.",
+        "evidence_source": "origin/main f557b1d24e928d03942f448fd0d03e15e7110405",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    },
+    {
+      "date": "2026-12-28T05:12:26.470Z",
+      "reason": "R approve of exact head 91fae25805d118b21f62e4f155ed4e21e1c3c2e2.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "queue-only coordinator transitions",
+        "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
+        "uncertainty": "token usage not exposed"
+      }
+    },
+    {
+      "date": "2026-12-28T05:13:09.508Z",
+      "reason": "R claims F-221 (promoting).",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": null,
+        "harness": "Claude Code",
+        "model": null,
+        "effort": null,
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "R claims F-221 (promoting).",
+        "evidence_source": "origin/main c084466510175fdebab3d4d95eec37433d8a2aea",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    },
+    {
+      "date": "2026-12-28T05:13:31.977Z",
+      "reason": "R recorded promote for F-221.",
+      "agent_provenance": {
+        "role": "R",
+        "worker_id": "R-laptop-01",
+        "session_id": null,
+        "harness": "Claude Code",
+        "model": null,
+        "effort": null,
+        "routing": "native Claude Code on owner laptop",
+        "contribution": "R recorded promote for F-221.",
+        "evidence_source": "origin/main 2b72675d962eb08c8f0250140399ba53a5d9d547",
+        "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+      }
+    },
+    {
+      "date": "2026-12-28T05:14:10.339Z",
+      "reason": "Integrated 2b72675d962eb08c8f0250140399ba53a5d9d547 is on main, matches the reviewed head, node --test passes.",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-claude-owner-session",
+        "harness": "Claude Code cloud",
+        "model": "Claude Sonnet",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "queue-only coordinator transitions",
+        "evidence_source": "origin/main queue, worker submissions and reviews, candidate diffs",
+        "uncertainty": "token usage not exposed"
+      },
+      "reviewed_head": "91fae25805d118b21f62e4f155ed4e21e1c3c2e2",
+      "integrated_sha": "2b72675d962eb08c8f0250140399ba53a5d9d547",
+      "terminal_evidence": {
+        "schema": 1,
+        "actor_role": "C",
+        "event": "task_complete",
+        "verification_outcome": "passed",
+        "pins": {
+          "code_integrated_sha": "2b72675d962eb08c8f0250140399ba53a5d9d547"
+        }
+      }
+    }
+  ],
+  "promotion": {
+    "promoted_at": "2026-12-28T05:13:31.977Z",
+    "reviewed_head": "91fae25805d118b21f62e4f155ed4e21e1c3c2e2",
+    "reviewed_base": "3f301a43c4ce66f2fd2f194ce654bc3aacf0943b",
+    "integration_base": "77a24a82984aa92207eb8bde36c61b0b7cf15598",
+    "integrated_sha": "2b72675d962eb08c8f0250140399ba53a5d9d547",
+    "review_attempt": 1,
+    "paths": [
+      "docs/context.md",
+      "src/graph.mjs"
+    ],
+    "worker_id": "R-laptop-01",
+    "role": "R",
+    "claim": {
+      "role": "R",
+      "worker_id": "R-laptop-01",
+      "claimed_at": "2026-12-28T05:13:09.508Z",
+      "heartbeat_at": "2026-12-28T05:13:09.508Z",
+      "base_sha": "c084466510175fdebab3d4d95eec37433d8a2aea"
+    },
+    "commands": [
+      {
+        "command": "node --test --test-reporter=tap (container, no network)",
+        "expected": "pass",
+        "observed": "pass"
+      }
+    ],
+    "missing_evidence": [],
+    "limitations": [
+      "Merged by coordination/promote.mjs: reviewed files are byte-identical; no model looked at the integration."
+    ],
+    "usage": {
+      "input_tokens": null,
+      "output_tokens": null,
+      "cache_read_tokens": null,
+      "cache_write_tokens": null,
+      "reported_cost": null,
+      "actual_charges": null,
+      "subscription_coverage": null,
+      "explanation": "Not exposed to the worker."
+    },
+    "elapsed_ms": 22469,
+    "provenance": {
+      "role": "R",
+      "worker_id": "R-laptop-01",
+      "session_id": null,
+      "harness": "coordination/promote.mjs",
+      "model": null,
+      "effort": null,
+      "routing": "deterministic script, no inference",
+      "contribution": "promote F-221",
+      "evidence_source": "record.json",
+      "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+    }
+  }
+}
