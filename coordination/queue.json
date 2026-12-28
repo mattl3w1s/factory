@@ -3906,15 +3906,105 @@
         "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not.",
         "Fixture includes if/for/while/switch/catch, calls, object methods, get/set, static, async, #private and multi-line signatures; report false positives, which must be zero. outline omits function-local declarations by default and says so; on src/context.mjs it is not truncated at limit 100. symbol-recall --self-test passes with a noexec temp directory."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-01",
-        "claimed_at": "2026-12-28T05:13:50.985Z",
-        "heartbeat_at": "2026-12-28T05:13:50.985Z",
-        "base_sha": "ce470a79e4f345f396ce658b1fc6e491ce1d6057"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-28T05:17:51.645Z",
+          "candidate": {
+            "branch": "factory/F-223",
+            "base_sha": "ce470a79e4f345f396ce658b1fc6e491ce1d6057",
+            "head_sha": "e3b5a98554dfc10025b921c37d17411d9f3a3ae4",
+            "changed_paths": [
+              "docs/context.md",
+              "docs/tools/symbol-recall.mjs",
+              "src/context.mjs"
+            ]
+          },
+          "summary": "The regex fallback now finds JS/TS class and object-literal methods using a brace heuristic over source with comments, strings, templates and regexes blanked. outline omits function-local declarations by default in JS/TS files and reports omittedLocals/localsNote. On the extended fixture, method recall is 0/12 on base and 12/12 on head, with no false positives; function 2/2 and class 3/3 are unchanged, collision goes from 1/2 to 2/2. The symbol-recall self-test no longer executes files stored in the temp directory; its stand-ins are links to the script, which is now mode 100755.",
+          "worker_id": "I-laptop-01",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "claimed_at": "2026-12-28T05:13:50.985Z",
+            "heartbeat_at": "2026-12-28T05:13:50.985Z",
+            "base_sha": "ce470a79e4f345f396ce658b1fc6e491ce1d6057"
+          },
+          "commands": [
+            {
+              "command": "node --test --test-reporter=dot",
+              "expected": "all pass",
+              "observed": "exit 0"
+            },
+            {
+              "command": "node docs/tools/symbol-recall.mjs --self-test",
+              "expected": "pass",
+              "observed": "passed"
+            },
+            {
+              "command": "node docs/tools/symbol-recall.mjs (head), and the same script against ce470a7 src",
+              "expected": "method recall improved, no kind worse, zero false positives",
+              "observed": "base method 0/12, collision 1/2; head method 12/12, collision 2/2; function and class equal; falsePositives [] on both; universal-ctags unavailable"
+            },
+            {
+              "command": "TMPDIR=<HFS+ image mounted noexec> node docs/tools/symbol-recall.mjs --self-test",
+              "expected": "pass on head",
+              "observed": "mount shows noexec and a probe script got EACCES; head passed (rerun on final code); the base script failed with EACCES"
+            },
+            {
+              "command": "node docs/tools/outline-check.mjs",
+              "expected": "pass",
+              "observed": "ok true"
+            },
+            {
+              "command": "outline('.', 'src/context.mjs', {limit:100, backend:'regex'})",
+              "expected": "not truncated",
+              "observed": "34 entries, truncated false, 126 locals omitted"
+            },
+            {
+              "command": "regex symbols over 64 tracked .mjs/.js files",
+              "expected": "informational",
+              "observed": "14 methods reported, in kernel.mjs and store.mjs; recall over the repository was not measured"
+            }
+          ],
+          "missing_evidence": [
+            "Universal Ctags is not installed, so the real Ctags backend was not run; only stand-ins exercised that path, including its local filtering only indirectly",
+            "No model calls or paid trials; effect on agent behaviour, tokens or cost is unknown"
+          ],
+          "limitations": [
+            "Heuristic, not a parser: arrow-function properties, computed or quoted names and bodiless signatures are not listed; unusual TypeScript types or JSX may mislead brace tracking",
+            "Local omission applies to JS/TS only; other file types are labelled unfiltered",
+            "The context CLI has no flag to include locals (context-cli.mjs is outside allowed_paths); only the operation argument does",
+            "symbol-recall self-test now needs the script's executable bit, node on PATH and symlink support",
+            "Zero false positives is measured on the small fixture only"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 240660,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "dc57e42d-3932-440b-a903-4c924539f3e6",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "submit F-223",
+            "evidence_source": "record.json",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -3962,6 +4052,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "I claims F-223 (claimed).",
             "evidence_source": "origin/main ce470a79e4f345f396ce658b1fc6e491ce1d6057",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-28T05:17:51.645Z",
+          "reason": "I recorded submit for F-223.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "dc57e42d-3932-440b-a903-4c924539f3e6",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "I recorded submit for F-223.",
+            "evidence_source": "origin/main 8fa1663abb1cb07d08e94b92a53e0a73a9bf0e99",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -9449,5 +9555,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T05:13:50.985Z"
+  "updated_at": "2026-12-28T05:17:51.645Z"
 }
