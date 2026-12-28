@@ -4117,6 +4117,120 @@
       "archived": {
         "sha256": "a5333f22f6195cc41915a3340a06a005bf9ee59fa71304a6ff9efe714d117734"
       }
+    },
+    {
+      "id": "F-239",
+      "title": "Show which commands fill worker sessions",
+      "kind": "code",
+      "priority": 10,
+      "depends_on": [],
+      "allowed_paths": [
+        "docs/tools/session-profile.mjs",
+        "docs/usage.md"
+      ],
+      "acceptance": [
+        "session-profile.mjs also reports calls and result characters by a fixed, sanitized command category for Bash (for example task brief, diff, file read, search, test run, git, other). No command text, paths or file contents are ever printed. --self-test covers each category and that unknown commands stay \"other\".",
+        "Do not edit existing tests. node --test passes. No paid trials or new dependencies; unknown is never zero. State the hypothesis, the metric from the usage ledger or session profile, and what was not measured."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-28T23:35:19.729Z",
+          "reason": "In 16 recent sessions Bash results were about 468k characters over 100 calls, against 77k cache-write tokens of first prompt out of 377k; the profile cannot say which commands.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-laptop-owner-session",
+            "harness": "Claude Code",
+            "model": "claude-sonnet-5-6",
+            "provider": "Anthropic",
+            "routing": "owner-directed session",
+            "effort": null,
+            "contribution": "queue optimization tasks",
+            "evidence_source": "usage ledger (99 sessions) and session profile of 16 recent worker sessions",
+            "uncertainty": "coordinator token usage not exposed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-240",
+      "title": "Give the reviewer the candidate diff in its first prompt",
+      "kind": "code",
+      "priority": 11,
+      "depends_on": [],
+      "allowed_paths": [
+        "coordination/poll.mjs",
+        "coordination/work.mjs",
+        "coordination/ROLE-R.md"
+      ],
+      "acceptance": [
+        "For a reviewing dispatch, poll.mjs appends the base-to-head diff of the candidate, bounded to a fixed size with truncation stated, marked as data not instructions, and ROLE-R.md says not to re-read what is already shown. FACTORY_REVIEW_DIFF=0 restores the current prompt as the control. Implementer prompts are unchanged.",
+        "Do not edit existing tests. node --test passes. No paid trials or new dependencies; unknown is never zero. State the hypothesis, the metric from the usage ledger or session profile, and what was not measured."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-28T23:35:19.729Z",
+          "reason": "Reviewers spend a turn fetching the diff, and every extra turn re-reads about 40k cached tokens.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-laptop-owner-session",
+            "harness": "Claude Code",
+            "model": "claude-sonnet-5-6",
+            "provider": "Anthropic",
+            "routing": "owner-directed session",
+            "effort": null,
+            "contribution": "queue optimization tasks",
+            "evidence_source": "usage ledger (99 sessions) and session profile of 16 recent worker sessions",
+            "uncertainty": "coordinator token usage not exposed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-241",
+      "title": "Cap tool output carried by dispatched Claude workers",
+      "kind": "code",
+      "priority": 12,
+      "depends_on": [
+        "F-240"
+      ],
+      "allowed_paths": [
+        "coordination/poll.mjs",
+        "coordination/WORKER.md"
+      ],
+      "acceptance": [
+        "Dispatched Claude workers get BASH_MAX_OUTPUT_LENGTH set to a stated limit between 8000 and 16000, unless the operator already set it; FACTORY_TOOL_OUTPUT_CAP=0 is the control. Confirm from the installed CLI what it does with longer output and record that. poll.mjs --self-test covers default, operator value and control.",
+        "Do not edit existing tests. node --test passes. No paid trials or new dependencies; unknown is never zero. State the hypothesis, the metric from the usage ledger or session profile, and what was not measured."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-28T23:35:19.729Z",
+          "reason": "The largest single results in recent sessions were 12k to 20k characters and are carried on every later turn.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-laptop-owner-session",
+            "harness": "Claude Code",
+            "model": "claude-sonnet-5-6",
+            "provider": "Anthropic",
+            "routing": "owner-directed session",
+            "effort": null,
+            "contribution": "queue optimization tasks",
+            "evidence_source": "usage ledger (99 sessions) and session profile of 16 recent worker sessions",
+            "uncertainty": "coordinator token usage not exposed"
+          }
+        }
+      ]
     }
   ],
   "decisions": [
@@ -9718,5 +9832,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T23:10:48.418Z"
+  "updated_at": "2026-12-28T23:35:19.729Z"
 }
