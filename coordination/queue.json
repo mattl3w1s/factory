@@ -3771,14 +3771,8 @@
         "Implement the proposed increment in docs/agent-evidence/F-210.md on branch claude/f-210-context-index-choice-laptop01 (read it with git show) exactly, including its acceptance checks. No new dependencies and no paired trial.",
         "No protected path changes, no live solver trials, no new dependencies, missing telemetry is null and never zero. Run node --test."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-28T01:18:16.716Z",
-        "heartbeat_at": "2026-12-28T01:18:16.716Z",
-        "base_sha": "2fa215130bbc95eda4d9243f7055776757829412"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -3876,7 +3870,127 @@
           }
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-28T01:35:02.210Z",
+          "worker_id": "R-laptop-01",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "claimed_at": "2026-12-28T01:18:16.716Z",
+            "heartbeat_at": "2026-12-28T01:35:02.210Z",
+            "base_sha": "2fa215130bbc95eda4d9243f7055776757829412"
+          },
+          "verdict": "approve",
+          "summary": "Approve head 2062807. The F-210 increment is implemented within the three allowed paths: both symbol return paths carry backend, context.tool records it from the result (null without one and on failure), and symbol-recall.mjs reports Ctags as unavailable with null counts when absent. No protected or test paths, no new dependencies. All event backend assertions fail on base and pass on head, and the exact diff applied to current main passes. Two minor follow-ups and one note do not block.",
+          "findings": [
+            {
+              "severity": "minor",
+              "path": "docs/tools/symbol-recall.mjs",
+              "description": "The collision score does not separate the backends. With real Universal Ctags 6.1.0 output it is 1/2, the same as the regex, but Ctags reports only the method (line 11, correct for a symbol lookup) and the regex reports only the local (line 17, the wrong symbol), because Ctags does not tag that local. The counts are true and meet the stated per-kind reporting; the method row (3/3 against 0/3) does separate them. The collision row must not be read as a tie.",
+              "requested_change": "Follow-up: report which of the two lines each backend returned, or score the collision as resolving to the method."
+            },
+            {
+              "severity": "minor",
+              "path": "docs/tools/symbol-recall.mjs",
+              "description": "--self-test executes fake ctags scripts from the temp directory, so it fails on a noexec temp mount (observed with a default Docker --tmpfs /tmp; passes with /tmp:exec). It is not part of the configured checks.",
+              "requested_change": "Optional: document the executable temp directory requirement."
+            },
+            {
+              "severity": "note",
+              "path": "src/context.mjs",
+              "description": "From reading the code: when no file is eligible (for example symbol with a path that matches nothing), symbols falls back and the event records declaration-regex even if Ctags is installed. This is existing symbols() behavior and matches the copy-from-result rule, but a trial analysis should not read it as Ctags being unavailable.",
+              "requested_change": null
+            }
+          ],
+          "commands": [
+            {
+              "command": "git log, git diff --check and full diff 2a5905b..2062807; compare with origin/main",
+              "expected": "allowed paths only, clean",
+              "observed": "one commit, three allowed paths, no tests or protected paths, clean; main has moved by F-211 files and coordination only, no overlap"
+            },
+            {
+              "command": "node --test --test-reporter=tap (node 24.11.0, head)",
+              "expected": "all pass",
+              "observed": "34 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "symbol-recall.mjs --self-test, no arguments, and an unknown argument (head)",
+              "expected": "pass, counts with Ctags unavailable, usage error",
+              "observed": "passed; regex function 2/2, class 2/2, method 0/3, collision 1/2; universal-ctags available:false, kinds null; exit 1 with usage"
+            },
+            {
+              "command": "candidate self-test with non-stopping assertions, run against base and head",
+              "expected": "event assertions fail on base only",
+              "observed": "base 14 of 33 assertions failed (all backend value assertions); head 0 of 33"
+            },
+            {
+              "command": "git cherry-pick -n 2062807 on detached origin/main abbf523 ancestor state; node --test; self-test",
+              "expected": "clean apply, pass, tests unchanged",
+              "observed": "clean; 34 pass, 0 fail, 0 skipped; self-test passed; tests unchanged"
+            },
+            {
+              "command": "docker --network none --read-only --user 65534 factory-verify:node24.11.0-age1.2.1 on git archive of head: node --test; self-test with --tmpfs /tmp:exec",
+              "expected": "pass",
+              "observed": "34 pass, 0 fail, 0 skipped; self-test passed. First run with a default noexec --tmpfs failed the self-test (finding 2)"
+            },
+            {
+              "command": "Universal Ctags 6.1.0 (Alpine 3.22 packages, signature verification on, installed in a throwaway container) on the embedded fixture with the flags used by src/context.mjs; output replayed to symbol-recall.mjs through FACTORY_CTAGS_BIN",
+              "expected": "output parses; methods found",
+              "observed": "7 tags parsed; function 2/2, class 2/2, method 3/3, collision 1/2"
+            }
+          ],
+          "missing_evidence": [
+            "Ctags was not run live by the candidate script: real output was captured in a container and replayed on the host",
+            "No Universal Ctags on the macOS host; Homebrew 6.2.1 not tested",
+            "The real Ctags output carried no end field for this fixture; extent-bounded excerpts were not checked (unchanged code)",
+            "No model run, no real agent context events, no vendor integration tests"
+          ],
+          "limitations": [
+            "Approval covers only head 20628071e181da656f8a1765416497fe41ee885b",
+            "Self-test uses a fake Ctags by design"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Session counters and quota not exposed to the worker."
+          },
+          "elapsed_ms": 1005494,
+          "retries": 6,
+          "interventions": 3,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "a23349de-6996-407e-8aff-bf81c34924ed",
+            "harness": "Claude Code (Claude Agent SDK)",
+            "harness_version": "2.1.358",
+            "model": "Sonnet 5.6",
+            "provider": "Anthropic",
+            "model_version": "claude-sonnet-5-6",
+            "routing": "native Claude Code on owner laptop",
+            "effort": "medium",
+            "contribution": "Independent review of F-212 attempt 1",
+            "evidence_source": "candidate 20628071e181da656f8a1765416497fe41ee885b",
+            "uncertainty": "Token counters and billing coverage not exposed. effort is from the session environment and harness_version from claude --version. elapsed_ms covers claim to review record, including waits on container image pulls. retries counts repeated container commands (one tmpfs rerun, further real-ctags attempts). interventions counts three progress requests from the session."
+          },
+          "candidate": {
+            "branch": "claude/f-212-symbol-backend-laptop01",
+            "base_sha": "2a5905b2a3802197a53fe77092185350fdf16e3e",
+            "head_sha": "20628071e181da656f8a1765416497fe41ee885b",
+            "changed_paths": [
+              "docs/context.md",
+              "docs/tools/symbol-recall.mjs",
+              "src/context.mjs"
+            ]
+          }
+        }
+      ],
       "history": [
         {
           "date": "2026-12-28T01:01:30.489Z",
@@ -3927,6 +4041,25 @@
             "contribution": "F-212 review claim only",
             "evidence_source": "origin/main 2fa215130bbc95eda4d9243f7055776757829412",
             "uncertainty": "Token counters and billing coverage not verified. effort is from the session environment."
+          }
+        },
+        {
+          "date": "2026-12-28T01:35:02.210Z",
+          "reason": "R reviewed F-212 attempt 1: approve 20628071e181da656f8a1765416497fe41ee885b.",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "a23349de-6996-407e-8aff-bf81c34924ed",
+            "harness": "Claude Code (Claude Agent SDK)",
+            "harness_version": "2.1.358",
+            "model": "Sonnet 5.6",
+            "provider": "Anthropic",
+            "model_version": "claude-sonnet-5-6",
+            "routing": "native Claude Code on owner laptop",
+            "effort": "medium",
+            "contribution": "Independent review of F-212 attempt 1",
+            "evidence_source": "candidate 20628071e181da656f8a1765416497fe41ee885b",
+            "uncertainty": "Token counters and billing coverage not exposed. effort is from the session environment and harness_version from claude --version. elapsed_ms covers claim to review record, including waits on container image pulls. retries counts repeated container commands (one tmpfs rerun, further real-ctags attempts). interventions counts three progress requests from the session."
           }
         }
       ]
