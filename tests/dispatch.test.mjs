@@ -115,3 +115,14 @@ test('a change to the same file on main is left for a model', async t => {
   assert.equal(result.done, false);
   assert.equal(main(f), before);
 });
+
+test('other code merged since review is left for a model', async t => {
+  const f = fixture(t), task = approved(f);
+  f.git('checkout', '-q', '--detach', 'origin/main');
+  mkdirSync(join(f.cwd, 'src'), { recursive: true }); writeFileSync(join(f.cwd, 'src/other.mjs'), 'export const x=1;');
+  f.git('add', 'src/other.mjs'); f.git('commit', '-qm', 'code'); f.git('push', '-q', 'origin', 'HEAD:main');
+  const before = main(f);
+  const result = await promote(f.cwd, task, f.R, { verify: async () => { throw Error('must not run'); } });
+  assert.match(result.reason, /code on main changed/);
+  assert.equal(main(f), before);
+});
