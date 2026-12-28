@@ -4132,14 +4132,8 @@
         "session-profile.mjs also reports calls and result characters by a fixed, sanitized command category for Bash (for example task brief, diff, file read, search, test run, git, other). No command text, paths or file contents are ever printed. --self-test covers each category and that unknown commands stay \"other\".",
         "Do not edit existing tests. node --test passes. No paid trials or new dependencies; unknown is never zero. State the hypothesis, the metric from the usage ledger or session profile, and what was not measured."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-28T23:37:37.690Z",
-        "heartbeat_at": "2026-12-28T23:37:37.690Z",
-        "base_sha": "da34d618c62852bef2a6c086657c2567d7543b57"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -4206,7 +4200,85 @@
           }
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-28T23:38:38.982Z",
+          "verdict": "approve",
+          "summary": "session-profile.mjs adds per-chain Bash call and result-character counts under seven fixed category names, and only those names are output. Changes stay within allowed_paths, self-test assertions are only added, and docs/usage.md states the hypothesis, metric and what was not measured.",
+          "findings": [],
+          "candidate": {
+            "branch": "factory/F-239-bash-categories",
+            "base_sha": "84a03e2c06104d94cfb84fceb94c1d7311e904dc",
+            "head_sha": "52fc0c348e6417dfae4db3df60c1589c18076892",
+            "changed_paths": [
+              "docs/tools/session-profile.mjs",
+              "docs/usage.md"
+            ]
+          },
+          "worker_id": "R-laptop-01",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "claimed_at": "2026-12-28T23:37:37.690Z",
+            "heartbeat_at": "2026-12-28T23:37:37.690Z",
+            "base_sha": "da34d618c62852bef2a6c086657c2567d7543b57"
+          },
+          "commands": [
+            {
+              "command": "node docs/tools/session-profile.mjs --self-test",
+              "expected": "pass",
+              "observed": "self-test passed, exit 0"
+            },
+            {
+              "command": "node --test --test-reporter=dot",
+              "expected": "all pass",
+              "observed": "exit 0, only passing dots in the output shown"
+            },
+            {
+              "command": "timing probe of bashCategory on large quoted, unterminated-quote and escape-heavy commands",
+              "expected": "a fixed category without error or hang",
+              "observed": "all returned a category, slowest 168 ms"
+            },
+            {
+              "command": "git log 84a03e2..origin/main -- docs/tools/session-profile.mjs docs/usage.md",
+              "expected": "no conflicting changes",
+              "observed": "no commits"
+            }
+          ],
+          "missing_evidence": [
+            "No real worker session was profiled, so the hypothesis about which categories dominate is untested."
+          ],
+          "limitations": [
+            "The new self-test was not run against the base; the base diff shows bash_categories is absent there.",
+            "base-oracle was not run: both paths are under docs, which the project policy does not protect.",
+            "Classification is lexical, as documented; for example git show of a file counts as diff."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 61292,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "cd052564-14b3-4e61-ae04-cafc7cc341e9",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "review F-239",
+            "evidence_source": "record.json",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        }
+      ],
       "history": [
         {
           "date": "2026-12-28T23:35:19.729Z",
@@ -4285,6 +4357,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "R claims F-239 (reviewing).",
             "evidence_source": "origin/main da34d618c62852bef2a6c086657c2567d7543b57",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-28T23:38:38.982Z",
+          "reason": "R recorded review for F-239.",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "cd052564-14b3-4e61-ae04-cafc7cc341e9",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "R recorded review for F-239.",
+            "evidence_source": "origin/main 4252440ac4f3357874e3381e156d4200e059ac6c",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -9967,5 +10055,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T23:37:37.690Z"
+  "updated_at": "2026-12-28T23:38:38.982Z"
 }
