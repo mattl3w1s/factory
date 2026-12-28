@@ -18,7 +18,12 @@ export function commandFor({adapter, model, prompt, contextSession}) {
       }
       return {cmd:process.env.FACTORY_PI_BIN || 'pi',args:['--mode','json','--no-session',...(isolated?['--no-extensions']:[]),...extensions.flatMap(x=>['-e',x]),...(contextSession?['-e',fileURLToPath(new URL('../extensions/context.ts',import.meta.url))]:[]),...modelArgs,'--',prompt]};
     }
-    case 'claude': return {cmd:process.env.FACTORY_CLAUDE_BIN || 'claude', args:['-p','--verbose','--output-format','stream-json','--permission-mode','acceptEdits','--max-turns','25',...modelArgs,'--',prompt]};
+    case 'claude': {
+      // The user's skills and MCP connectors are honored by default. Opting out
+      // shrinks the context carried on every turn; built-in tools are unchanged.
+      const lean=process.env.FACTORY_CLAUDE_NO_EXTENSIONS==='1'?['--strict-mcp-config','--disable-slash-commands']:[];
+      return {cmd:process.env.FACTORY_CLAUDE_BIN || 'claude', args:['-p','--verbose','--output-format','stream-json','--permission-mode','acceptEdits',...lean,'--max-turns','25',...modelArgs,'--',prompt]};
+    }
     case 'cursor': return {cmd:process.env.FACTORY_CURSOR_BIN || 'agent', args:['--print','--output-format','stream-json',...modelArgs,'--',prompt]};
     default: throw Error('Unknown native adapter');
   }
