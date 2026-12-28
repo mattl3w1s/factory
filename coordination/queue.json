@@ -4156,14 +4156,8 @@
         "New read-only tool: given a usage ledger path (fields as written by docs/tools/claude-usage-shim.mjs) print per task and role the sessions, turns, and input, output, cache read and cache write tokens, plus errors. --split ISO-TIME compares sessions before and after with counts. Records without a task id are listed as unattributed, missing numbers stay unknown, malformed lines are counted and skipped. --self-test with synthetic records.",
         "No new dependencies, unknown is never zero, node --test passes."
       ],
-      "status": "promoting",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-28T03:42:56.704Z",
-        "heartbeat_at": "2026-12-28T03:42:56.704Z",
-        "base_sha": "b4cb3ded1c4d8bd2cc1988b95a629e81b0279807"
-      },
+      "status": "promoted",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -4461,8 +4455,109 @@
             "evidence_source": "origin/main b4cb3ded1c4d8bd2cc1988b95a629e81b0279807",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
+        },
+        {
+          "date": "2026-12-28T03:43:50.923Z",
+          "reason": "R recorded promote for F-217.",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "6eb497ed-9b27-44eb-8a9c-28e0a30b5429",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "R recorded promote for F-217.",
+            "evidence_source": "origin/main a77e94bafac0d941c530f223a1e2b7a4ab2f90d6",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
         }
-      ]
+      ],
+      "promotion": {
+        "promoted_at": "2026-12-28T03:43:50.923Z",
+        "reviewed_head": "148e1216c81652041cdbb408a38bc9ba79147d9b",
+        "reviewed_base": "1e0b6d09c174a00f225db9249ab261229adaaa0a",
+        "integration_base": "dd6c6e4a672a170464b73f4c9c8ba9623cc34416",
+        "integrated_sha": "a77e94bafac0d941c530f223a1e2b7a4ab2f90d6",
+        "review_attempt": 1,
+        "paths": [
+          "docs/tools/usage-report.mjs",
+          "docs/usage.md"
+        ],
+        "worker_id": "R-laptop-01",
+        "role": "R",
+        "claim": {
+          "role": "R",
+          "worker_id": "R-laptop-01",
+          "claimed_at": "2026-12-28T03:42:56.704Z",
+          "heartbeat_at": "2026-12-28T03:42:56.704Z",
+          "base_sha": "b4cb3ded1c4d8bd2cc1988b95a629e81b0279807"
+        },
+        "commands": [
+          {
+            "command": "git cherry-pick 148e1216c81652041cdbb408a38bc9ba79147d9b",
+            "expected": "applies without conflict",
+            "observed": "applied cleanly onto dd6c6e4"
+          },
+          {
+            "command": "diff <(git diff 1e0b6d0 148e121) <(git diff HEAD~1 HEAD)",
+            "expected": "identical to the reviewed diff",
+            "observed": "identical; only docs/tools/usage-report.mjs and docs/usage.md"
+          },
+          {
+            "command": "node --test",
+            "expected": "all pass",
+            "observed": "41 tests, 41 pass, 0 fail, 0 skipped"
+          },
+          {
+            "command": "node docs/tools/usage-report.mjs --self-test",
+            "expected": "passes",
+            "observed": "usage-report self-test passed"
+          },
+          {
+            "command": "git diff --check HEAD~1 HEAD",
+            "expected": "no output",
+            "observed": "no output"
+          },
+          {
+            "command": "git push origin HEAD:main",
+            "expected": "non-force push accepted",
+            "observed": "first attempt (on 448f288) rejected because main had advanced to dd6c6e4; redone from fresh main and accepted dd6c6e4..a77e94b"
+          }
+        ],
+        "missing_evidence": [
+          "Not run against a real usage ledger; only synthetic records",
+          "No vendor integration tests run"
+        ],
+        "limitations": [
+          "One ledger line counts as one session; a shared session_id is not deduplicated",
+          "Ledger is worker-writable telemetry, so output is indicative only",
+          "The ledger file is read into memory whole"
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "actual_charges": null,
+          "subscription_coverage": null,
+          "explanation": "Not exposed to the worker."
+        },
+        "elapsed_ms": 54219,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-01",
+          "session_id": "6eb497ed-9b27-44eb-8a9c-28e0a30b5429",
+          "harness": "Claude Code",
+          "model": null,
+          "effort": "medium",
+          "routing": "native Claude Code on owner laptop",
+          "contribution": "promote F-217",
+          "evidence_source": "record.json",
+          "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+        }
+      }
     },
     {
       "id": "F-218",
@@ -9390,5 +9485,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T03:42:56.704Z"
+  "updated_at": "2026-12-28T03:43:50.923Z"
 }
