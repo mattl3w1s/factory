@@ -3793,15 +3793,80 @@
         "Show how long each finished run took and the elapsed time of an active one, from timestamps the API already returns. A \"Run again\" button copies the selected run prompt and settings into the form without submitting.",
         "web/ only, existing API, textContent only, no dependencies, unknown is never zero, no sideways scroll at 390px. Check in a real browser with a fixture and run node --test."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-01",
-        "claimed_at": "2026-12-28T02:48:58.221Z",
-        "heartbeat_at": "2026-12-28T02:48:58.221Z",
-        "base_sha": "777227730b0b801f0b62a498210f41d5182f4e99"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-28T02:52:01.166Z",
+          "candidate": {
+            "branch": "claude/f-214-run-duration-laptop01",
+            "base_sha": "777227730b0b801f0b62a498210f41d5182f4e99",
+            "head_sha": "dbd8d2207b29e62f5ac5eef83027a480aebf6c37",
+            "changed_paths": [
+              "web/app.js",
+              "web/index.html",
+              "web/style.css"
+            ]
+          },
+          "summary": "web/ only. Run history and run details show duration (created to final status event) for finished runs and elapsed time for active ones. End times come from the existing events endpoint, at most 5 requests per refresh, cached per run. Run again copies prompt, solver, model, context, focus files and timeout into the form without submitting; unavailable settings are left unchanged and named in the notice.",
+          "worker_id": "I-laptop-01",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "claimed_at": "2026-12-28T02:48:58.221Z",
+            "heartbeat_at": "2026-12-28T02:48:58.221Z",
+            "base_sha": "777227730b0b801f0b62a498210f41d5182f4e99"
+          },
+          "commands": [
+            {
+              "command": "node --check web/app.js && node --test",
+              "expected": "all pass",
+              "observed": "37 pass, 0 fail"
+            },
+            {
+              "command": "Headless Google Chrome, 390x900, local fixture server serving web/ with a fake API (script kept local, not published)",
+              "expected": "durations and elapsed time correct, elapsed ticks without rebuilding details, Run again fills form and sends no POST, unknown not zero, no sideways scroll, no exceptions",
+              "observed": "Durations 1m 23s, 1h 2m 3s (1200-event run), 4.2s, Unknown (no end event); elapsed 1m 10s to 1m 13s with same details element; form filled, 90500ms rounded up to 91s; no POSTs; prompt markup not executed; scrollWidth 390; no exceptions. The script did not exit by itself and was stopped after printing all results and the screenshot."
+            }
+          ],
+          "missing_evidence": [
+            "Not checked against a real kernel run or real stored history",
+            "Only Chrome; no desktop-width check",
+            "No automated test added (tests are outside allowed_paths)"
+          ],
+          "limitations": [
+            "Duration includes any queued time",
+            "Elapsed time uses the browser clock against the server timestamp, so clock skew on remote access shifts it; a negative value shows Unknown",
+            "A run left active by a crashed server keeps counting",
+            "Finished runs show Checking until their events have been read; a failed events request shows Unknown until reload"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 182945,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "e7f4b911-b264-4bfd-bce2-7b8cd3c92879",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "submit F-214",
+            "evidence_source": "record.json",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -3833,6 +3898,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "I claims F-214 (claimed).",
             "evidence_source": "origin/main 777227730b0b801f0b62a498210f41d5182f4e99",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-28T02:52:01.166Z",
+          "reason": "I recorded submit for F-214.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "e7f4b911-b264-4bfd-bce2-7b8cd3c92879",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "I recorded submit for F-214.",
+            "evidence_source": "origin/main 5e1b054a4fed4a71153eed2cb2dea2d680280550",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -8314,5 +8395,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T02:48:58.221Z"
+  "updated_at": "2026-12-28T02:52:01.166Z"
 }
