@@ -4866,14 +4866,8 @@
       "acceptance": [
         "Read src/kernel.mjs, store.mjs, adapters.mjs and cli.mjs. Include the F-153 finding that a client can outlive an interrupted benchmark. Propose ordered minimal increments with exact files and tests; do not advertise any estimate as a hard cost cap. No implementation."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-01",
-        "claimed_at": "2026-12-28T00:29:51.540Z",
-        "heartbeat_at": "2026-12-28T00:29:51.540Z",
-        "base_sha": "0c84080c40fab99673eb5287e82ed71a8609a3b4"
-      },
+      "status": "submitted",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -4971,6 +4965,102 @@
             "effort": null,
             "contribution": "F-209 report",
             "evidence_source": "candidate 4af5ee2f09d9891e90792cdd563e0606a8b82025",
+            "uncertainty": "Billing, token counters and effort setting not verified. harness_version is from claude --version on the host and may differ from the running session. elapsed_ms covers claim to submission only."
+          }
+        },
+        {
+          "attempt": 2,
+          "submitted_at": "2026-12-28T00:32:41.465Z",
+          "worker_id": "I-laptop-01",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "claimed_at": "2026-12-28T00:29:51.540Z",
+            "heartbeat_at": "2026-12-28T00:32:41.465Z",
+            "base_sha": "0c84080c40fab99673eb5287e82ed71a8609a3b4"
+          },
+          "candidate": {
+            "branch": "claude/f-209-recovery-leases-design-laptop01-a2",
+            "base_sha": "0c84080c40fab99673eb5287e82ed71a8609a3b4",
+            "head_sha": "8370ea4ba71d2c27b9ef69d42f5e0d1e842971e9",
+            "changed_paths": [
+              "docs/agent-evidence/F-209.md"
+            ]
+          },
+          "summary": "Revision answering the changes_required review of 4af5ee2. Major: new increment 3 has the Factory parent remove labelled check containers on cancel, timeout, normal exit and failure (src/context-check.mjs listed, test with a context check in flight); increment 5 covers leftovers from abandoned or finished runs. Minor: status guard merged with run leases, active and final states listed; increment 1 names kernel.shutdown() and adds src/kernel.mjs. All increments touch protected paths and need the human-reviewed external-oracle workflow.",
+          "commands": [
+            {
+              "command": "own probe: Kernel run, context=tools, fake client running context-cli check (docker sleep 60, 8s timeout), then kernel.cancel",
+              "expected": "record container survival",
+              "observed": "cancelled, client dead, candidate/ removed, container running 12s later; removed by probe"
+            },
+            {
+              "command": "same probe with 5s solver timeout",
+              "expected": "record container survival",
+              "observed": "failed, client dead, candidate/ removed, container running 12s later; removed by probe"
+            },
+            {
+              "command": "same probe, client exits 0 with the check in the background",
+              "expected": "record container survival",
+              "observed": "no_change; container running when the run ended, gone 12s later"
+            },
+            {
+              "command": "mise exec -- node --test (candidate content)",
+              "expected": "all pass",
+              "observed": "28 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "node --test on candidate content in factory-verify:node24.11.0-age1.2.1, no network, read-only",
+              "expected": "all pass",
+              "observed": "28 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "git diff --check and --name-only base head",
+              "expected": "clean, allowed path only",
+              "observed": "clean; docs/agent-evidence/F-209.md"
+            }
+          ],
+          "missing_evidence": [
+            "No increment implemented",
+            "Real Claude, Pi and Cursor clients not interrupted",
+            "extensions/context.ts path from source only",
+            "Container created after a removal sweep not probed",
+            "Linux not checked",
+            "Attempt 1 probes (signals, serve, process group) not rerun; described source unchanged",
+            "Probe scripts not published"
+          ],
+          "limitations": [
+            "Proposed design only; protected paths need the human-reviewed external-oracle workflow",
+            "The design leaves a docker run already in progress able to create a container after the sweep, until the next start",
+            "No estimate is a token, quota or cost cap"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Session counters and quota not exposed to the worker."
+          },
+          "elapsed_ms": 169925,
+          "retries": 0,
+          "interventions": 0,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "284d4aef-0669-4fa0-b8e3-b2e17f9563d9",
+            "harness": "Claude Code (Claude Agent SDK)",
+            "harness_version": "2.1.358",
+            "model": "Sonnet 5.6",
+            "provider": "Anthropic",
+            "model_version": "claude-sonnet-5-6",
+            "routing": "native Claude Code on owner laptop",
+            "effort": null,
+            "contribution": "F-209 report revision",
+            "evidence_source": "candidate 8370ea4ba71d2c27b9ef69d42f5e0d1e842971e9",
             "uncertainty": "Billing, token counters and effort setting not verified. harness_version is from claude --version on the host and may differ from the running session. elapsed_ms covers claim to submission only."
           }
         }
@@ -9619,5 +9709,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T00:32:03.273Z"
+  "updated_at": "2026-12-28T00:32:41.465Z"
 }
