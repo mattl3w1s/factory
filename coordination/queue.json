@@ -4840,15 +4840,93 @@
         "coordination/poll.mjs runs it on each check for both roles, so no extra process is needed; a failure is logged and does not stop the worker. Each decision records script provenance with model null. The coordination docs say what is automatic.",
         "--self-test uses a local bare repository and covers each transition and each refusal. Do not edit existing tests. node --test passes. No new dependencies or model calls. Say what was not run."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-01",
-        "claimed_at": "2026-12-28T22:53:19.582Z",
-        "heartbeat_at": "2026-12-28T22:53:19.582Z",
-        "base_sha": "505821b993f2a51f0ffe2fa47d8cc44cc6034225"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-28T22:56:03.647Z",
+          "candidate": {
+            "branch": "candidate/F-237",
+            "base_sha": "505821b993f2a51f0ffe2fa47d8cc44cc6034225",
+            "head_sha": "0124d6d20f6b4a3d593729f8e966e3cfaceeec9c",
+            "changed_paths": [
+              "coordination/COORDINATOR.md",
+              "coordination/README.md",
+              "coordination/WORKER.md",
+              "coordination/coordinate.mjs",
+              "coordination/poll.mjs"
+            ]
+          },
+          "summary": "Added coordination/coordinate.mjs, which makes the routine coordinator transitions and archives completed tasks with no model; poll.mjs runs it on each check for both roles and the coordination docs say what is automatic. poll.mjs tidy now accepts an already completed or archived task.",
+          "worker_id": "I-laptop-01",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "claimed_at": "2026-12-28T22:53:19.582Z",
+            "heartbeat_at": "2026-12-28T22:53:19.582Z",
+            "base_sha": "505821b993f2a51f0ffe2fa47d8cc44cc6034225"
+          },
+          "commands": [
+            {
+              "command": "node coordination/coordinate.mjs --self-test",
+              "expected": "pass",
+              "observed": "coordinate self-test passed"
+            },
+            {
+              "command": "node coordination/poll.mjs --self-test",
+              "expected": "pass",
+              "observed": "exit 0, 27 checks"
+            },
+            {
+              "command": "node docs/tools/queue-archive.mjs --self-test",
+              "expected": "pass",
+              "observed": "exit 0"
+            },
+            {
+              "command": "node --test --test-reporter=dot",
+              "expected": "exit 0",
+              "observed": "exit 0"
+            }
+          ],
+          "missing_evidence": [
+            "coordinate.mjs was not run against the real remote queue",
+            "The poll.mjs call, its failure logging and the changed tidy path were not exercised end to end",
+            "No container verifier run"
+          ],
+          "limitations": [
+            "The self-test does not force a rejected push or two workers racing, nor the missing-policy, unknown-kind or non-ancestor base_sha refusals",
+            "Refusals are logged once per process, so they repeat after a restart",
+            "Archiving uses its own non-force push through a temporary worktree because work.mjs update writes only queue.json",
+            "base_sha must be an ancestor of origin/main and of the candidate; any path outside the project allow list, including coordination docs, must be named file by file",
+            "Command results are checked for presence only, not truth"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 164065,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "c551ae49-fe44-4b02-957b-757bdef8a0c6",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "submit F-237",
+            "evidence_source": "record.json",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -4880,6 +4958,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "I claims F-237 (claimed).",
             "evidence_source": "origin/main 505821b993f2a51f0ffe2fa47d8cc44cc6034225",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-28T22:56:03.647Z",
+          "reason": "I recorded submit for F-237.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "c551ae49-fe44-4b02-957b-757bdef8a0c6",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "I recorded submit for F-237.",
+            "evidence_source": "origin/main 0c0abccd78d14525d090f84bbd9dd30cbdf4726f",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -10453,5 +10547,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T22:53:19.582Z"
+  "updated_at": "2026-12-28T22:56:03.647Z"
 }
