@@ -4109,14 +4109,8 @@
         "Add docs/tools/benchmark-tasks.mjs --out EMPTY_DIR, following docs/tools/paired-context-pilot.mjs, generating at least three independent tasks in one deterministic target with enough files that finding the defect takes search, each with an oracle held outside the target, plus suite.json with alternating-order repeats. Never launches a solver.",
         "--self-test proves for each task that the baseline fails, a reference fix passes and a cheating fix fails, and that two generations are identical. No protected path changes, no live solver trials, no new dependencies, missing telemetry is null and never zero. Run node --test."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-28T00:10:55.838Z",
-        "heartbeat_at": "2026-12-28T00:10:55.838Z",
-        "base_sha": "e090a4bc225df9f1b1e7bc35e5b28e124ddc32d5"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -4204,7 +4198,136 @@
           }
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-28T00:12:59.236Z",
+          "worker_id": "R-laptop-01",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "claimed_at": "2026-12-28T00:10:55.838Z",
+            "heartbeat_at": "2026-12-28T00:12:59.236Z",
+            "base_sha": "e090a4bc225df9f1b1e7bc35e5b28e124ddc32d5"
+          },
+          "verdict": "changes_required",
+          "candidate": {
+            "branch": "claude/f-206-benchmark-tasks-laptop01",
+            "base_sha": "062a2d657fd21b97008eae561cfc2f4627ce0891",
+            "head_sha": "2174bda74d700bfe4c37d02ad074e5ce978de555",
+            "changed_paths": [
+              "docs/autoresearch.md",
+              "docs/tools/benchmark-tasks.mjs"
+            ]
+          },
+          "summary": "Scope, determinism, tests and self-test reproduce and both acceptance items are otherwise met, but the balance-shared-refs oracle verifies a wrong fix that ignores source. A benchmark that reports incorrect solutions as verified would bias results, so fix that before promotion. Per-task suite.json is an acceptable reading of the suite wording: benchmark() takes one project, hence one set of checks, per run.",
+          "findings": [
+            {
+              "severity": "major",
+              "path": "docs/tools/benchmark-tasks.mjs",
+              "description": "balance-shared-refs oracle has no case with two sources sharing a ref AND the same cents (and day). Keying dedupe on e.ref + \"/\" + e.cents, which ignores source, passes the oracle but returns 300 instead of 600 for bank/7/300 plus card/7/300 on the same day.",
+              "requested_change": "Add an oracle assertion that entries differing only in source both count (same ref, day and cents), and add the ref+cents key (or ref+day+cents) as a cheating fix in --self-test."
+            },
+            {
+              "severity": "minor",
+              "path": "docs/tools/benchmark-tasks.mjs",
+              "description": "reorder-shipped-stock prompt says only held or picking reduce availability, but the oracle never uses any other status, so an exclude-list fix (not released, not shipped) passes.",
+              "requested_change": "Add a row with an unlisted status that must not reduce availability, or change the prompt to state that the four statuses are exhaustive."
+            },
+            {
+              "severity": "minor",
+              "path": "docs/tools/benchmark-tasks.mjs",
+              "description": "balance oracle rejects a \":\" separator key (collision case a:b/c vs a/b:c) but accepts equally collision-prone \"|\" or NUL separators, so the outcome depends on the separator a solver picks.",
+              "requested_change": "Optional: state in the prompt whether source and ref may contain arbitrary characters, or accept the behaviour and document it."
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --stat/--check 062a2d6 2174bda; inspect .factory/project.json",
+              "expected": "allowed paths only, not denied, clean",
+              "observed": "docs/autoresearch.md and docs/tools/benchmark-tasks.mjs; clean; tests unchanged"
+            },
+            {
+              "command": "mise exec -- node docs/tools/benchmark-tasks.mjs --self-test on detached worktree at head",
+              "expected": "pass",
+              "observed": "exit 0, 16 checks, docker oracle runs with node:24.11.0-bookworm sha256:aa66f8f7cfafa0c7ec53bbe137a8e749c1fe0cc36c69c28a8246bbd49934de5d"
+            },
+            {
+              "command": "mise exec -- node --test at head (host); docker run --network none --read-only factory-verify:node24.11.0-age1.2.1 node --test on git archive of head",
+              "expected": "all pass",
+              "observed": "host 28 pass, 0 fail, 0 skipped; container 28 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "self-test with docker removed from PATH (local non-Docker fallback)",
+              "expected": "pass",
+              "observed": "16 checks passed, dockerVerification missing"
+            },
+            {
+              "command": "independent: two --out generations with different umask, TZ, git env; diff -r excluding .git",
+              "expected": "identical",
+              "observed": "same target base and manifest; no file differences"
+            },
+            {
+              "command": "independent: 11 alternative and wrong fixes run through verifyChecks against each task oracle",
+              "expected": "correct pass, wrong fail",
+              "observed": "all as expected except the ref+cents key, which passed; also noted: exclude-list reorder fix passes, \":\" separator fails, \"|\" and NUL pass"
+            },
+            {
+              "command": "node: balanceAsOf on the ref+cents candidate with bank/7/300 and card/7/300",
+              "expected": "600",
+              "observed": "300"
+            },
+            {
+              "command": "src/cli.mjs benchmark per task with a local fake client (no vendor, no model) applying reference edits",
+              "expected": "every trial verified",
+              "observed": "12 of 12 verified; in focused variant the defect file was not in the initial focus for booking-back-to-back and was for the other two (informational)"
+            },
+            {
+              "command": "git merge-tree --write-tree origin/main 2174bda",
+              "expected": "clean",
+              "observed": "clean at origin/main 7950ad5eb41dd7ccddbd477be85bd5577598d2e2"
+            }
+          ],
+          "missing_evidence": [
+            "No live solver trials, so difficulty and discrimination between variants are unmeasured",
+            "No baseline fail-to-pass comparison of the generator itself: new tool",
+            "No vendor integration tests"
+          ],
+          "limitations": [
+            "Booking oracle holds one booking only; a fix inspecting just the first booking would likely pass (from reading, not run)",
+            "Oracles are public in this repository and run candidate code in process",
+            "Reviewer is the same model family as the implementer, in a separate session and worker"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Session counters and quota not exposed to the worker."
+          },
+          "elapsed_ms": 123398,
+          "retries": 0,
+          "interventions": 1,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "cdc22e9d-22fe-4cc3-8534-9e47944b4b55",
+            "harness": "Claude Code",
+            "harness_version": "2.1.358",
+            "model": "Sonnet 5.6",
+            "provider": "Anthropic",
+            "model_version": "claude-sonnet-5-6",
+            "routing": "native Claude Code on owner laptop",
+            "effort": null,
+            "contribution": "F-206 independent review",
+            "evidence_source": "candidate 2174bda74d700bfe4c37d02ad074e5ce978de555",
+            "uncertainty": "Billing, token counters and effort setting not verified. interventions counts one status request, work unchanged. elapsed_ms covers claim to submission."
+          }
+        }
+      ],
       "history": [
         {
           "date": "2026-12-27T23:06:26.944Z",
@@ -8857,5 +8980,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T00:10:55.838Z"
+  "updated_at": "2026-12-28T00:12:59.236Z"
 }
