@@ -4134,14 +4134,8 @@
         "Add docs/tools/benchmark-tasks.mjs --out EMPTY_DIR, following docs/tools/paired-context-pilot.mjs, generating at least three independent tasks in one deterministic target with enough files that finding the defect takes search, each with an oracle held outside the target, plus suite.json with alternating-order repeats. Never launches a solver.",
         "--self-test proves for each task that the baseline fails, a reference fix passes and a cheating fix fails, and that two generations are identical. No protected path changes, no live solver trials, no new dependencies, missing telemetry is null and never zero. Run node --test."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-01",
-        "claimed_at": "2026-12-28T00:13:50.712Z",
-        "heartbeat_at": "2026-12-28T00:13:50.712Z",
-        "base_sha": "9ac8cd8ae2e6927771bf82b984ff56d6f6d96069"
-      },
+      "status": "submitted",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -4226,6 +4220,96 @@
             "contribution": "F-206 implementation",
             "evidence_source": "candidate 2174bda74d700bfe4c37d02ad074e5ce978de555",
             "uncertainty": "Billing, token counters and effort setting not verified. harness_version is from claude --version on the host. elapsed_ms covers claim to submission only."
+          }
+        },
+        {
+          "attempt": 2,
+          "submitted_at": "2026-12-28T00:15:17.503Z",
+          "worker_id": "I-laptop-01",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "claimed_at": "2026-12-28T00:13:50.712Z",
+            "heartbeat_at": "2026-12-28T00:15:17.503Z",
+            "base_sha": "9ac8cd8ae2e6927771bf82b984ff56d6f6d96069"
+          },
+          "candidate": {
+            "branch": "claude/f-206-benchmark-tasks-laptop01-a2",
+            "base_sha": "9ac8cd8ae2e6927771bf82b984ff56d6f6d96069",
+            "head_sha": "dd74c22149d067b9acda3c176f89a5a8f6439ad1",
+            "changed_paths": [
+              "docs/autoresearch.md",
+              "docs/tools/benchmark-tasks.mjs"
+            ]
+          },
+          "summary": "Attempt 1 (2174bda) cherry-picked onto the claim base as 312368f, plus one fix commit for the R findings. Major: the balance oracle now counts entries differing only in source, with ref+cents and ref+day+cents keys added as cheating fixes. Minor: the reorder oracle has an unlisted status that must not reduce availability, with the exclude-list fix added as a cheating fix. Separator finding: prompt says source and ref are arbitrary strings and the docs record that only \":\" collisions are probed. Also one added booking assertion for the R limitation about a single held booking.",
+          "commands": [
+            {
+              "command": "node docs/tools/benchmark-tasks.mjs --self-test (mise node 24.11.0; oracles in Docker node:24.11.0-bookworm sha256:aa66f8f7cfafa0c7ec53bbe137a8e749c1fe0cc36c69c28a8246bbd49934de5d), run on the final file content before commit",
+              "expected": "pass",
+              "observed": "exit 0, 16 checks including all cheating fixes failing"
+            },
+            {
+              "command": "local probe: wrong fixes run with host node against the 2174bda oracles and the new oracles",
+              "expected": "ref+cents, ref+day+cents, exclude-list: old pass, new fail",
+              "observed": "as expected; a \"|\" separator key passes both (documented). Probe script not published"
+            },
+            {
+              "command": "mise exec -- node --test (node 24.11.0 host)",
+              "expected": "all pass",
+              "observed": "28 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "node --test in factory-verify:node24.11.0-age1.2.1, --network none --read-only, worktree mounted read-only",
+              "expected": "all pass",
+              "observed": "28 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "git diff --check base head; git diff --name-only base head",
+              "expected": "clean, allowed paths only",
+              "observed": "clean; docs/autoresearch.md, docs/tools/benchmark-tasks.mjs"
+            }
+          ],
+          "missing_evidence": [
+            "No live solver trials, so difficulty and discrimination between variants are unmeasured",
+            "Self-test local non-Docker fallback not exercised on this attempt",
+            "The added booking assertion has no dedicated cheating fix",
+            "No vendor integration tests"
+          ],
+          "limitations": [
+            "Oracle rejects \":\" but not \"|\" or NUL separator collisions",
+            "Defects and oracles are public in this repository",
+            "Oracle imports candidate code in process and is not tamper-proof",
+            "Per-task suite.json files rather than one combined suite (R attempt 1 accepted this reading)"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Session counters and quota not exposed to the worker."
+          },
+          "elapsed_ms": 86791,
+          "retries": 0,
+          "interventions": 1,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "0146e725-a176-4ba4-8394-66928116a9be",
+            "harness": "Claude Code (Claude Agent SDK)",
+            "harness_version": "2.1.358",
+            "model": "Sonnet 5.6",
+            "provider": "Anthropic",
+            "model_version": "claude-sonnet-5-6",
+            "routing": "native Claude Code on owner laptop",
+            "effort": "medium",
+            "contribution": "F-206 attempt 2 corrections",
+            "evidence_source": "candidate dd74c22149d067b9acda3c176f89a5a8f6439ad1",
+            "uncertainty": "Billing and token counters not verified. effort is from the CLAUDE_EFFORT environment variable. harness_version is from claude --version on the host. interventions counts one status request, work unchanged. elapsed_ms covers claim to submission."
           }
         }
       ],
@@ -9043,5 +9127,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T00:13:50.712Z"
+  "updated_at": "2026-12-28T00:15:17.503Z"
 }
