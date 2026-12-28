@@ -4877,14 +4877,8 @@
       "acceptance": [
         "Read docs/context.md, docs/research/2026-12-27-paired-context-pilot.md and src/context.mjs/graph.mjs. Compare Ctags, Tree-sitter and SCIP options against what exists, state the dependency cost of each, and propose one bounded increment with allowed paths, acceptance checks and how a paired trial would retire it. No implementation."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-28T00:36:55.727Z",
-        "heartbeat_at": "2026-12-28T00:36:55.727Z",
-        "base_sha": "e59a85b40dabea396ed8464e94e3d557e22ec8f1"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -5210,6 +5204,123 @@
             ]
           },
           "elapsed_ms": 98818
+        },
+        {
+          "reviewed_at": "2026-12-28T00:52:00.709Z",
+          "worker_id": "R-laptop-01",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "claimed_at": "2026-12-28T00:36:55.727Z",
+            "heartbeat_at": "2026-12-28T00:52:00.709Z",
+            "base_sha": "e59a85b40dabea396ed8464e94e3d557e22ec8f1"
+          },
+          "verdict": "approve",
+          "summary": "Approve head 6ad607d as a report-only deliverable. It meets the F-210 acceptance: it compares Ctags, Tree-sitter and SCIP with dependency costs and proposes one bounded increment with allowed paths, checks and a retirement trial. The three attempt 1 findings are addressed. Only the report file is added. Approval covers the design, not any implementation, and authorizes no paid run.",
+          "findings": [
+            {
+              "severity": "note",
+              "path": "docs/agent-evidence/F-210.md",
+              "description": "The fallback trial launcher must insert --allowedTools before the -- separator that precedes the prompt. The plan-only wrapper passes other options through (read from source). Not a change to this report.",
+              "requested_change": null
+            },
+            {
+              "severity": "note",
+              "path": "docs/agent-evidence/F-210.md",
+              "description": "main advanced to ddc486c (PR #7: kernel, adapters process cleanup, cli, benchmark, .factory, tests) after the report base. Read diff: commandFor, context code, graph and the cited adapters.mjs:70 are unchanged. The report test count and measurements are pinned to its stated base.",
+              "requested_change": null
+            }
+          ],
+          "commands": [
+            {
+              "command": "git diff --stat and --check 1bc9d09 6ad607d; git diff --stat a6f5e98 1bc9d09 -- src tests .factory extensions web",
+              "expected": "allowed path only, clean, measured code unchanged at base",
+              "observed": "only docs/agent-evidence/F-210.md added (114 lines); clean; no differences"
+            },
+            {
+              "command": "mise exec -- node --test (candidate)",
+              "expected": "all pass",
+              "observed": "28 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "node --test on candidate in factory-verify:node24.11.0-age1.2.1, no network, read-only",
+              "expected": "all pass",
+              "observed": "28 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "mise exec -- node --test on uncommitted merge of 6ad607d into origin/main at ddc486c",
+              "expected": "all pass",
+              "observed": "34 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "own probe: regex symbols(), indexRepo, symbols auto on candidate src/*.mjs",
+              "expected": "match report",
+              "observed": "13 files; regex event = src/adapters.mjs:70 let; 60 edges; auto backend declaration-regex"
+            },
+            {
+              "command": "which ctags; ctags --version; PATH order",
+              "expected": "Apple ctags rejects --version; /opt/homebrew/bin before /usr/bin",
+              "observed": "as stated"
+            },
+            {
+              "command": "read src/adapters.mjs, context.mjs, context-check.mjs, context-cli.mjs, extensions/context.ts, plan-only wrapper; user permissions setting; grep permission_denials in Claude Code 2.1.358; wrapper --self-test",
+              "expected": "trial and increment statements consistent with source",
+              "observed": "consistent; acceptEdits with no allowed-tools entry; user permissions null; field name present; 12 checks passed"
+            },
+            {
+              "command": "regenerate Universal Ctags tags in a throwaway container",
+              "expected": "rerun recall table",
+              "observed": "not completed: image pulls stalled and apt signature verification failed (not bypassed)"
+            }
+          ],
+          "missing_evidence": [
+            "Ctags recall table not rerun this session; it rests on the attempt 1 review by R-laptop-01 (separate session) on unchanged source",
+            "Dependency costs for Ctags, Tree-sitter and SCIP not rerun; same basis",
+            "No model called for this review evidence: neither the permission denial nor the smoke run observed",
+            "Managed or organization permission settings not checked",
+            "Proposed increment not implemented or tested"
+          ],
+          "limitations": [
+            "Review of a design report; says nothing about implemented behavior",
+            "Probe script not published"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Session counters and quota not exposed to the worker."
+          },
+          "elapsed_ms": 904982,
+          "retries": 2,
+          "interventions": 0,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "71cef44c-a311-4928-8bcb-6c19eaa11f3a",
+            "harness": "Claude Code (Claude Agent SDK)",
+            "harness_version": "2.1.358",
+            "model": "Sonnet 5.6",
+            "provider": "Anthropic",
+            "model_version": "claude-sonnet-5-6",
+            "routing": "native Claude Code on owner laptop",
+            "effort": null,
+            "contribution": "Independent review of F-210 attempt 2",
+            "evidence_source": "candidate 6ad607d1797b4168cad8d89aac2e26bf74e37a6e",
+            "uncertainty": "Billing, token counters and effort setting not verified. elapsed_ms covers claim to review record. retries counts the two repeated attempts to obtain Ctags."
+          },
+          "candidate": {
+            "branch": "claude/f-210-context-index-laptop01-a2",
+            "base_sha": "1bc9d099b22aebfaa6f3fb9671a8dbc0f1daf0f0",
+            "head_sha": "6ad607d1797b4168cad8d89aac2e26bf74e37a6e",
+            "changed_paths": [
+              "docs/agent-evidence/F-210.md"
+            ]
+          }
         }
       ],
       "history": [
@@ -9495,5 +9606,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T00:36:55.727Z"
+  "updated_at": "2026-12-28T00:52:00.709Z"
 }
