@@ -3793,14 +3793,8 @@
         "Show how long each finished run took and the elapsed time of an active one, from timestamps the API already returns. A \"Run again\" button copies the selected run prompt and settings into the form without submitting.",
         "web/ only, existing API, textContent only, no dependencies, unknown is never zero, no sideways scroll at 390px. Check in a real browser with a fixture and run node --test."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-01",
-        "claimed_at": "2026-12-28T03:22:40.353Z",
-        "heartbeat_at": "2026-12-28T03:22:40.353Z",
-        "base_sha": "3c7b7dc1c71e87854f195f8f94ee7596910e5012"
-      },
+      "status": "submitted",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -3863,6 +3857,78 @@
             "role": "I",
             "worker_id": "I-laptop-01",
             "session_id": "e7f4b911-b264-4bfd-bce2-7b8cd3c92879",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "submit F-214",
+            "evidence_source": "record.json",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "attempt": 2,
+          "submitted_at": "2026-12-28T03:23:55.484Z",
+          "candidate": {
+            "branch": "claude/f-214-run-duration-laptop01-a2",
+            "base_sha": "3c7b7dc1c71e87854f195f8f94ee7596910e5012",
+            "head_sha": "15c1ebfd1d4d97f024c66a4d2a15210d6087711f",
+            "changed_paths": [
+              "web/app.js",
+              "web/index.html",
+              "web/style.css"
+            ]
+          },
+          "summary": "Review fix: interrupted runs show Unknown duration in history and details, and no events are fetched for their duration (run.interrupted is written at the next server start). The earlier candidate dbd8d22 was cherry-picked onto base 3c7b7dc without conflicts. web/ only.",
+          "worker_id": "I-laptop-01",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "claimed_at": "2026-12-28T03:22:40.353Z",
+            "heartbeat_at": "2026-12-28T03:22:40.353Z",
+            "base_sha": "3c7b7dc1c71e87854f195f8f94ee7596910e5012"
+          },
+          "commands": [
+            {
+              "command": "node --check web/app.js && node --test",
+              "expected": "all pass",
+              "observed": "37 pass, 0 fail"
+            },
+            {
+              "command": "Headless Google Chrome at 390 and 1280 wide, local fixture server serving web/ with a fake API (script kept local, not published)",
+              "expected": "interrupted runs show Unknown and no events request for an unselected one; finished and active times shown; Run again sends no POST; no sideways scroll or exceptions",
+              "observed": "Both widths: two runs interrupted 2 days after creation show Unknown in history and the selected one in details; 0 events requests for the unselected interrupted run; finished run 1m 23s; active run elapsed ticking; Run again filled the form (90500ms as 91s); 0 POSTs; prompt markup not executed; scrollWidth equal to viewport; no exceptions"
+            }
+          ],
+          "missing_evidence": [
+            "Not checked against a real kernel run or real stored history",
+            "Only Chrome",
+            "Long-history paging and unavailable-setting notice not rechecked after the fix (code for them unchanged)",
+            "No automated test added (tests are outside allowed_paths)"
+          ],
+          "limitations": [
+            "Duration includes any queued time",
+            "The selected interrupted run still loads its events for the Activity view, as before",
+            "Elapsed time uses the browser clock against the server timestamp, so clock skew shifts it; a negative value shows Unknown",
+            "A run left active by a crashed server keeps counting until the next server start",
+            "Finished runs show Checking until their events have been read; a failed events request shows Unknown until reload"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 75131,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "6399035f-e723-4a58-b570-49948e3aba2a",
             "harness": "Claude Code",
             "model": null,
             "effort": "medium",
@@ -4083,6 +4149,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "I claims F-214 (claimed).",
             "evidence_source": "origin/main 3c7b7dc1c71e87854f195f8f94ee7596910e5012",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-28T03:23:55.484Z",
+          "reason": "I recorded submit for F-214.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "6399035f-e723-4a58-b570-49948e3aba2a",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "I recorded submit for F-214.",
+            "evidence_source": "origin/main 07b28eaed7c6d7ce39cec1e86831521f9d31beba",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -8596,5 +8678,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T03:22:40.353Z"
+  "updated_at": "2026-12-28T03:23:55.484Z"
 }
