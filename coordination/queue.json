@@ -3920,15 +3920,87 @@
         "New context operation outline <path>: bounded list of declarations with line numbers for one eligible file, with the answering backend, respecting the same scope rules as read. Self-test comparing response bytes with reading the whole file on a fixture.",
         "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-01",
-        "claimed_at": "2026-12-28T04:34:12.731Z",
-        "heartbeat_at": "2026-12-28T04:34:12.731Z",
-        "base_sha": "c16e8a045356cbac1be247cc28aebb075707108b"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-28T04:35:34.449Z",
+          "candidate": {
+            "branch": "i-laptop-01/F-222",
+            "base_sha": "c16e8a045356cbac1be247cc28aebb075707108b",
+            "head_sha": "35972fc9b668c6f066a8f95d2562960b2c425846",
+            "changed_paths": [
+              "docs/context.md",
+              "docs/tools/outline-check.mjs",
+              "extensions/context.ts",
+              "src/context-cli.mjs",
+              "src/context.mjs"
+            ]
+          },
+          "summary": "Adds context operation outline <path> (contextOperation, CLI, Pi tool description, docs): declarations with line numbers for one file, with sha256, totalLines, backend and truncated. Same file eligibility as read, including outside focus. Reuses symbols(); bounded by --limit (default 30, max 100), 16000 bytes and 200-character names. Zero recognized declarations returns known:false with a note. New self-test docs/tools/outline-check.mjs.",
+          "worker_id": "I-laptop-01",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "claimed_at": "2026-12-28T04:34:12.731Z",
+            "heartbeat_at": "2026-12-28T04:34:12.731Z",
+            "base_sha": "c16e8a045356cbac1be247cc28aebb075707108b"
+          },
+          "commands": [
+            {
+              "command": "node docs/tools/outline-check.mjs",
+              "expected": "assertions pass; outline response much smaller than whole-file read",
+              "observed": "ok; fixture file 6413 bytes, whole read response 14055 bytes, outline response 1103 bytes, backend declaration-regex"
+            },
+            {
+              "command": "node --test",
+              "expected": "all pass",
+              "observed": "45 tests, 45 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "outline('.', 'src/context.mjs', {limit:100}) in the candidate worktree",
+              "expected": "bounded result",
+              "observed": "100 declarations, truncated true, 4670 response bytes against 23219 file bytes"
+            }
+          ],
+          "missing_evidence": [
+            "Universal Ctags is not installed here (/usr/bin/ctags is BSD ctags), so the universal-ctags path of outline was not run",
+            "Pi extension was not loaded or run",
+            "Effect on agent reads, tokens, quota, cost or task quality was not measured"
+          ],
+          "limitations": [
+            "Regex fallback lists indented locals and misses class methods without a keyword; larger files can reach the limit (src/context.mjs is truncated even at 100)",
+            "known:false cannot distinguish an unsupported language from a file without declarations",
+            "Byte comparison is one fixture plus one repository file; bytes are not tokens",
+            "The new self-test is not part of node --test because tests/ is protected"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 81718,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "379b0028-a8d0-4494-a9ba-0beaef8af823",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "submit F-222",
+            "evidence_source": "record.json",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -3960,6 +4032,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "I claims F-222 (claimed).",
             "evidence_source": "origin/main c16e8a045356cbac1be247cc28aebb075707108b",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-28T04:35:34.449Z",
+          "reason": "I recorded submit for F-222.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "379b0028-a8d0-4494-a9ba-0beaef8af823",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "I recorded submit for F-222.",
+            "evidence_source": "origin/main 36476d0dee7a7f49f6ae62c4b32cd74634f9d6bc",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -9068,5 +9156,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T04:34:12.731Z"
+  "updated_at": "2026-12-28T04:35:34.449Z"
 }
