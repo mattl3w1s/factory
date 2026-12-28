@@ -4047,14 +4047,8 @@
         "No new dependencies, no model calls or paid trials, unknown is never zero. Do not touch protected paths. node --test passes. Keep the change small; say what was measured and what was not.",
         "The fault is parsePatch in web/app.js, which pushes one entry per diff section. Delete plus add of one path shows 'type changed' with summed lines."
       ],
-      "status": "promoting",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-28T05:49:17.192Z",
-        "heartbeat_at": "2026-12-28T05:49:17.192Z",
-        "base_sha": "6a35c6139b2a1f4a4c36c8f0b7726d114c6edb6a"
-      },
+      "status": "promoted",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -4347,8 +4341,78 @@
             "evidence_source": "origin/main 6a35c6139b2a1f4a4c36c8f0b7726d114c6edb6a",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
+        },
+        {
+          "date": "2026-12-28T05:49:48.855Z",
+          "reason": "R recorded promote for F-228.",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": null,
+            "harness": "Claude Code",
+            "model": null,
+            "effort": null,
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "R recorded promote for F-228.",
+            "evidence_source": "origin/main 19725de47f379bf93057a189812a93eaff47d8c0",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
         }
-      ]
+      ],
+      "promotion": {
+        "promoted_at": "2026-12-28T05:49:48.855Z",
+        "reviewed_head": "8ab27174e7708c17bbcb75ca672e4df1e09263f7",
+        "reviewed_base": "9cf1ffbba4a4696fb3bd89e294104c608e8026ce",
+        "integration_base": "7b58275ff9398aac00f2f635f085170842038704",
+        "integrated_sha": "19725de47f379bf93057a189812a93eaff47d8c0",
+        "review_attempt": 1,
+        "paths": [
+          "web/app.js"
+        ],
+        "worker_id": "R-laptop-01",
+        "role": "R",
+        "claim": {
+          "role": "R",
+          "worker_id": "R-laptop-01",
+          "claimed_at": "2026-12-28T05:49:17.192Z",
+          "heartbeat_at": "2026-12-28T05:49:17.192Z",
+          "base_sha": "6a35c6139b2a1f4a4c36c8f0b7726d114c6edb6a"
+        },
+        "commands": [
+          {
+            "command": "node --test --test-reporter=tap (container, no network)",
+            "expected": "pass",
+            "observed": "pass"
+          }
+        ],
+        "missing_evidence": [],
+        "limitations": [
+          "Merged by coordination/promote.mjs: reviewed files are byte-identical; no model looked at the integration."
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "actual_charges": null,
+          "subscription_coverage": null,
+          "explanation": "Not exposed to the worker."
+        },
+        "elapsed_ms": 31663,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-01",
+          "session_id": null,
+          "harness": "coordination/promote.mjs",
+          "model": null,
+          "effort": null,
+          "routing": "deterministic script, no inference",
+          "contribution": "promote F-228",
+          "evidence_source": "record.json",
+          "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+        }
+      }
     },
     {
       "id": "F-229",
@@ -9769,5 +9833,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T05:49:17.192Z"
+  "updated_at": "2026-12-28T05:49:48.855Z"
 }
