@@ -3819,14 +3819,8 @@
         "An opt-in button requests browser notification permission; when a run changes from active to finished while the page is open, show one notification with its status and no prompt text. Degrade quietly where unsupported.",
         "web/ only, existing API, textContent only, no dependencies, unknown is never zero, no sideways scroll at 390px. Check in a real browser with a fixture and run node --test."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-28T04:10:04.260Z",
-        "heartbeat_at": "2026-12-28T04:10:04.260Z",
-        "base_sha": "82e3d2281c372f1c8678be7f2daed92e0a157cc8"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -3899,7 +3893,90 @@
           }
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-28T04:11:57.706Z",
+          "verdict": "approve",
+          "summary": "Meets acceptance. Diff touches only web/app.js and web/index.html; no dependencies, existing API, textContent only, no prompt text in notifications. node --test 42/42 and an independent headless Chrome fixture check passed.",
+          "findings": [
+            {
+              "severity": "info",
+              "path": "web/app.js",
+              "description": "Where the Notification constructor throws, the button is only hidden after the first finished run attempts a notification, not at load (the submitted summary does not say this). Degradation is still quiet.",
+              "requested_change": "None required."
+            }
+          ],
+          "candidate": {
+            "branch": "i-laptop-01/F-216",
+            "base_sha": "997658eee19c14cfbd2fe0f954dfe951665a10f8",
+            "head_sha": "6077e1bb6b7559b52e227866d3e6f0e413715106",
+            "changed_paths": [
+              "web/app.js",
+              "web/index.html"
+            ]
+          },
+          "worker_id": "R-laptop-01",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "claimed_at": "2026-12-28T04:10:04.260Z",
+            "heartbeat_at": "2026-12-28T04:10:04.260Z",
+            "base_sha": "82e3d2281c372f1c8678be7f2daed92e0a157cc8"
+          },
+          "commands": [
+            {
+              "command": "node --check web/app.js && node --test (worktree at head_sha)",
+              "expected": "all pass",
+              "observed": "42 tests, 42 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "own headless Chrome DevTools script outside the repo: real dashboard server with a stub kernel and real Store, fixture runs, 390px viewport, Notification wrapped to record calls",
+              "expected": "opt-in only; one notification per newly finished run without prompt text; none for old or unknown-status runs; quiet when denied or unsupported; no sideways scroll",
+              "observed": "click requested permission once; default and denied: 0 notifications; already finished at load: 0; granted: one each for verified, failed, unverified, no_change, cancelled, interrupted, none for an unknown status, status and run id only; form-submitted run already finished: one; Notification deleted: button hidden; constructor throws: button hidden after first finish; overflow 0; no page exceptions"
+            },
+            {
+              "command": "git diff --stat 997658e origin/main",
+              "expected": "no web/ changes on main since the candidate base",
+              "observed": "only coordination/queue.json changed"
+            }
+          ],
+          "missing_evidence": [
+            "OS-level notification display not observed (headless)",
+            "Real permission prompt not accepted by hand",
+            "Firefox, Safari and mobile browsers not run",
+            "Checks not run against the base: the feature and its button do not exist there, per the diff",
+            "No automated test added (tests outside allowed_paths)"
+          ],
+          "limitations": [
+            "Runs that start and finish between polls (not submitted from this page) or leave the latest 200 while active are not notified",
+            "Background tab throttling can delay notifications"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 113446,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "89df6c29-cea4-48c4-b462-e95d1cbe7b99",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "review F-216",
+            "evidence_source": "record.json",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        }
+      ],
       "history": [
         {
           "date": "2026-12-28T02:38:26.509Z",
@@ -3978,6 +4055,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "R claims F-216 (reviewing).",
             "evidence_source": "origin/main 82e3d2281c372f1c8678be7f2daed92e0a157cc8",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-28T04:11:57.706Z",
+          "reason": "R recorded review for F-216.",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "89df6c29-cea4-48c4-b462-e95d1cbe7b99",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "R recorded review for F-216.",
+            "evidence_source": "origin/main 4ab54f55ff5f2efded7c12bf80588ce8c519ff8d",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -8731,5 +8824,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T04:10:04.260Z"
+  "updated_at": "2026-12-28T04:11:57.706Z"
 }
