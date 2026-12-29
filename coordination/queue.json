@@ -4181,14 +4181,8 @@
         "Changes under tests/ that edit, delete or rename existing tests, and any change to .factory/, .github/, package.json or mise.toml, are still never merged by the script. README.md and ROLE-R.md say what is now automatic.",
         "New tests in a new file under tests/ cover merge and each refusal. Do not edit existing tests; the existing protected-path test must pass unchanged. node --test passes. No model calls or new dependencies. Say what was not run."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-29T00:39:55.959Z",
-        "heartbeat_at": "2026-12-29T00:39:55.959Z",
-        "base_sha": "bf014a2bca52802eba94cb7d56846d2fb12d969b"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -4262,7 +4256,92 @@
           }
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-29T00:42:29.137Z",
+          "verdict": "approve",
+          "summary": "The diff meets the acceptance within allowed_paths, adds only a new test file, and keeps the earlier refusals. The full suite and base-oracle pass on the exact head, and 5 of the 7 new tests fail on the base.",
+          "findings": [
+            {
+              "severity": "info",
+              "path": "coordination/promote.mjs",
+              "description": "Files outside the policy write scope (e.g. coordination/, including promote.mjs) were always refused before; they now count as protected and merge when named file by file with a passing oracle, matching coordinate.mjs.",
+              "requested_change": "None required."
+            }
+          ],
+          "candidate": {
+            "branch": "factory/F-243-r2",
+            "base_sha": "72b058bd82e989edf3064f7b3ec7afde6b82f6b5",
+            "head_sha": "e8e46816c8dfe977c14a7d917d4a0eff52916134",
+            "changed_paths": [
+              "coordination/README.md",
+              "coordination/ROLE-R.md",
+              "coordination/promote.mjs",
+              "tests/promote-protected.test.mjs"
+            ]
+          },
+          "worker_id": "R-laptop-01",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "claimed_at": "2026-12-29T00:39:55.959Z",
+            "heartbeat_at": "2026-12-29T00:39:55.959Z",
+            "base_sha": "bf014a2bca52802eba94cb7d56846d2fb12d969b"
+          },
+          "commands": [
+            {
+              "command": "node --test --test-reporter=dot",
+              "expected": "no failures",
+              "observed": "exit 0 at e8e4681"
+            },
+            {
+              "command": "node --test --test-reporter=dot tests/promote-protected.test.mjs",
+              "expected": "pass",
+              "observed": "exit 0, 7 passed"
+            },
+            {
+              "command": "node --test --test-reporter=tap tests/promote-protected.test.mjs (new test on base 72b058b)",
+              "expected": "failures",
+              "observed": "2 passed, 5 failed"
+            },
+            {
+              "command": "node docs/tools/base-oracle.mjs --base 72b058bd82e989edf3064f7b3ec7afde6b82f6b5 --head e8e46816c8dfe977c14a7d917d4a0eff52916134",
+              "expected": "passed",
+              "observed": "{\"passed\":true,\"base\":\"72b058bd82e989edf3064f7b3ec7afde6b82f6b5\",\"head\":\"e8e46816c8dfe977c14a7d917d4a0eff52916134\",\"failures\":[]}"
+            }
+          ],
+          "missing_evidence": [
+            "No live dispatcher promotion of a protected task; the oracle rerun inside promote() was exercised only with a fake verifier, not Docker."
+          ],
+          "limitations": [
+            "No vendor integration tests were run."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 153178,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "599e77ea-d19d-4030-9048-0bc8a0cdaf33",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "review F-243",
+            "evidence_source": "record.json",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        }
+      ],
       "history": [
         {
           "date": "2026-12-29T00:33:25.419Z",
@@ -4389,6 +4468,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "R claims F-243 (reviewing).",
             "evidence_source": "origin/main bf014a2bca52802eba94cb7d56846d2fb12d969b",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-29T00:42:29.137Z",
+          "reason": "R recorded review for F-243.",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "599e77ea-d19d-4030-9048-0bc8a0cdaf33",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "R recorded review for F-243.",
+            "evidence_source": "origin/main 541f8e10da2f09af4020d614c7fee23e0295cdb1",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -9994,5 +10089,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-29T00:39:55.959Z"
+  "updated_at": "2026-12-29T00:42:29.137Z"
 }
