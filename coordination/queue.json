@@ -4202,14 +4202,8 @@
         "tests/review.test.mjs (new) covers each status above, disabled review, usage separation, reviewer unable to alter the patch, and verdict text injected through the task or diff not being accepted as the verdict. AGENTS.md and docs say review is now part of a run and how to turn it off.",
         "Do not edit, delete or rename existing tests; if one conflicts with this brief, block and say which. node --test passes. No new dependencies or paid trials; unknown is never zero. Say what was not run."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-29T04:11:59.151Z",
-        "heartbeat_at": "2026-12-29T04:11:59.151Z",
-        "base_sha": "fe535edab43b0e6087a66859d1c404b8a544cba6"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -4293,7 +4287,109 @@
           }
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-29T04:13:38.457Z",
+          "verdict": "approve",
+          "summary": "The review step meets the acceptance: only passing runs are reviewed, every non-approval path stays non-verified, the verdict is nonce-bound and usage is kept separate with unknown preserved. Changes are within allowed_paths, no existing test is touched, and the full suite and base oracle pass.",
+          "findings": [
+            {
+              "severity": "low",
+              "path": "web/app.js",
+              "description": "Follow-up, outside allowed_paths: the dashboard's FINISHED list and status labels lack rejected and unreviewed, so such runs are never announced as finished.",
+              "requested_change": "Queue a separate web task; not required for this candidate."
+            }
+          ],
+          "candidate": {
+            "branch": "factory/F-244-I-laptop-01",
+            "base_sha": "9e885148ed857bf231dce515a13bad189df5d421",
+            "head_sha": "a85b5863ee206d6a0fde910fcb206a1696d07415",
+            "changed_paths": [
+              "AGENTS.md",
+              "docs/architecture.md",
+              "docs/security.md",
+              "docs/usage.md",
+              "src/adapters.mjs",
+              "src/benchmark.mjs",
+              "src/cli.mjs",
+              "src/kernel.mjs",
+              "src/store.mjs",
+              "tests/review.test.mjs"
+            ]
+          },
+          "worker_id": "R-laptop-01",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "claimed_at": "2026-12-29T04:11:59.151Z",
+            "heartbeat_at": "2026-12-29T04:11:59.151Z",
+            "base_sha": "fe535edab43b0e6087a66859d1c404b8a544cba6"
+          },
+          "commands": [
+            {
+              "command": "node docs/tools/base-oracle.mjs --base 9e885148ed857bf231dce515a13bad189df5d421 --head a85b5863ee206d6a0fde910fcb206a1696d07415",
+              "expected": "passed",
+              "observed": "{\"passed\":true,\"base\":\"9e885148ed857bf231dce515a13bad189df5d421\",\"head\":\"a85b5863ee206d6a0fde910fcb206a1696d07415\",\"failures\":[]}"
+            },
+            {
+              "command": "node --test --test-reporter=dot",
+              "expected": "all pass",
+              "observed": "68 dots, no failures"
+            },
+            {
+              "command": "node --test tests/review.test.mjs",
+              "expected": "13 pass",
+              "observed": "13 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "node --test tests/review.test.mjs (new test copied onto base 9e885148)",
+              "expected": "fails",
+              "observed": "file fails at module load, 0 pass 1 fail"
+            },
+            {
+              "command": "git diff --check 9e885148 HEAD",
+              "expected": "clean",
+              "observed": "clean"
+            },
+            {
+              "command": "claude --help / pi --help flag lookup; read coordination/claude-subscription.mjs",
+              "expected": "reviewer flags exist and the wrapper accepts them",
+              "observed": "listed flags found (--max-turns is not listed in claude help); wrapper only constrains model and fallback and adds sonnet"
+            }
+          ],
+          "missing_evidence": [
+            "No real claude, pi or cursor reviewer session was run (no paid trials); flags and final-answer event shapes are unexercised. A rejected flag or unrecognised answer yields unreviewed.",
+            "Docker checks in a real Factory run and the dashboard UI were not exercised."
+          ],
+          "limitations": [
+            "Pi and Cursor reviewer reads are not confined to the checkout; Cursor has no tool restriction. Documented in the candidate."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 99306,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "be706c08-c47f-4ba7-8a42-042b5a67a069",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "review F-244",
+            "evidence_source": "record.json",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        }
+      ],
       "history": [
         {
           "date": "2026-12-29T02:55:22.867Z",
@@ -4372,6 +4468,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "R claims F-244 (reviewing).",
             "evidence_source": "origin/main fe535edab43b0e6087a66859d1c404b8a544cba6",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-29T04:13:38.457Z",
+          "reason": "R recorded review for F-244.",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "be706c08-c47f-4ba7-8a42-042b5a67a069",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "R recorded review for F-244.",
+            "evidence_source": "origin/main 8a6c7c407b98ea1583440a1a645c684564d9f0f8",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -10019,5 +10131,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-29T04:11:59.151Z"
+  "updated_at": "2026-12-29T04:13:38.457Z"
 }
