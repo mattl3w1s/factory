@@ -4249,6 +4249,30 @@
           }
         }
       ]
+    },
+    {
+      "id": "F-246",
+      "title": "Never merge past a failed check",
+      "kind": "code",
+      "priority": 1,
+      "depends_on": [],
+      "status": "ready",
+      "claim": null,
+      "allowed_paths": [
+        "coordination/poll.mjs",
+        "coordination/promote.mjs",
+        "coordination/work.mjs",
+        "coordination/ROLE-R.md",
+        "coordination/README.md",
+        "tests/promote-gate.test.mjs"
+      ],
+      "acceptance": [
+        "Background: F-244 was merged by a model promoter after the scripted merge stopped with \"check did not pass: baseline-tests\". The new test failed only in the check container (noexec /tmp); laptop node --test and the base oracle both passed, so main failed its own baseline check.",
+        "When the scripted merge stops because a declared project check, a tool self-test or the base oracle failed, no model promoter is dispatched and nothing is merged: the dispatcher records the task as blocked with the failing check id, using the existing handoff, and goes on to other work. Other stop reasons (code on main moved, cherry-pick conflict, manual path) behave as before.",
+        "A transient infrastructure failure (check image unavailable, docker not running) must not mark the candidate failed: leave the task unmerged, report it, and do not dispatch a model to merge around it.",
+        "Before an R approve verdict is recorded for a code task, the declared project checks have run on the reviewed candidate through the same runner (verifyChecks) the merge uses, and ROLE-R.md says how to run them. An approval without a passing record is not merged by any path. Say in the README how this is enforced.",
+        "tests/promote-gate.test.mjs (new) covers: failed check gives blocked and no dispatch; infrastructure failure; moved-code reason still dispatches. It must pass under the project checks themselves, including the read-only checkout and noexec /tmp. Do not edit, delete or rename existing tests; block if one conflicts. node --test passes. Say what was not run."
+      ]
     }
   ],
   "decisions": [
@@ -9848,7 +9872,23 @@
         "evidence_source": "origin/main queue, records and candidate diff",
         "uncertainty": "token usage not exposed"
       }
+    },
+    {
+      "date": "2026-12-29T04:18:14.780Z",
+      "decision": "Queue F-246 priority 1: a failed check must stop promotion (F-244 was merged past one).",
+      "agent_provenance": {
+        "role": "C",
+        "worker_id": "C-laptop-owner-session",
+        "harness": "Claude Code",
+        "model": "claude-sonnet-5-6",
+        "provider": "Anthropic",
+        "routing": "owner-directed session",
+        "effort": null,
+        "contribution": "queue a task",
+        "evidence_source": "F-244 promotion record; verifyChecks run on d82288d showing 67/68",
+        "uncertainty": "token usage not exposed"
+      }
     }
   ],
-  "updated_at": "2026-12-29T04:17:38.540Z"
+  "updated_at": "2026-12-29T04:18:14.780Z"
 }
