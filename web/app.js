@@ -61,7 +61,8 @@ function runCoverage(r,[key,label,format]){
   if(!known(value))return [label,'Unknown','Unknown'];
   if(active(r))return [label,format(value),'Partial · run in progress'];
   if(!caughtUp)return [label,format(value),'Checking usage reports…'];
-  const reports=events.filter(e=>e.kind==='usage'&&e.payload.kind==='delta');
+  if(reviewState(r).unfinished)return [label,format(value),'Partial · review did not finish'];
+  const reports=events.filter(e=>(e.kind==='usage'||e.kind==='review.usage')&&e.payload.kind==='delta');
   const having=reports.filter(e=>known(e.payload[key])).length;
   return [label,format(value),having<reports.length?'Partial · '+having+' of '+reports.length+' usage reports':'Known'];
 }
@@ -116,12 +117,14 @@ function efficiency(r){
     for(const name of seen.calls)names.set(name,(names.get(name)||0)+1);
     tools=([...names].sort(([a],[b])=>a<b?-1:1).map(([name,n])=>name+' × '+num(n)).join(', ')||'None observed')+(gap&&' · partial, '+gap);
   }
-  const input=count(r.usage.input),read=count(r.usage.cacheRead),write=count(r.usage.cacheWrite);
+  // Turns and tool calls are the solver's, so the cache share leaves the reviewer out too.
+  const used=isObject(r.result?.usage?.solver)?r.result.usage.solver:r.usage;
+  const input=count(used.input),read=count(used.cacheRead),write=count(used.cacheWrite);
   const total=input===null||read===null||write===null?0:input+read+write;
   if(caughtUp&&total>0&&(adapter==='claude'||adapter==='pi')){
     // Pi usage is summed per message, so one unreported message makes it partial.
     const gaps=adapter==='pi'&&(seen.usage.length<seen.messages||seen.usage.some(u=>['input','output','cacheRead','cacheWrite'].some(k=>count(u[k])===null)));
-    const why=gap||(gaps||count(r.usage.output)===null?'usage reports incomplete':'');
+    const why=gap||(gaps||count(used.output)===null?'usage reports incomplete':'');
     share=Math.round(read/total*10000)/100+'% of input + cache tokens'+(why&&' · partial, '+why);
   }
   return [['Turns',turns],['Tool calls',tools],['Cache-read share',share]];
@@ -129,8 +132,58 @@ function efficiency(r){
 function verification(r){
   const checks=Array.isArray(r.result?.checks)?r.result.checks:[];
   const detail=checks.length?' · '+checks.filter(c=>c.passed).length+' of '+checks.length+' checks passed ('+checks.map(c=>c.id+': '+(c.passed?'passed':'failed')).join(', ')+')':'';
-  const states={queued:'Pending',running:'Pending',verifying:'In progress',verified:'Verified',failed:'Failed',unverified:'Unverified · no checks configured',no_change:'Not run · no code changes',cancelled:'Not completed · cancelled'};
-  return (states[r.status]||'Unknown')+detail+(r.result?.error?' · '+r.result.error:'');
+  const states={queued:'Pending',running:'Pending',verifying:'In progress',verified:'Verified',rejected:'Not verified · rejected by review',unreviewed:'Not verified · unreviewed',failed:'Failed',unverified:'Unverified · no checks configured',no_change:'Not run · no code changes',cancelled:'Not completed · cancelled'};
+  const reviewing=r.status==='verifying'&&reviewState(r).running?' · review in progress':'';
+  return (states[r.status]||'Unknown')+reviewing+detail+(r.result?.error?' · '+r.result.error:'');
+}
+// The review of the selected run. Reviewer text is untrusted and only ever rendered as text.
+function reviewState(r,list=events){
+  const found=isObject(r.result?.review)?r.result.review:list.find(e=>e.kind==='review.result'&&isObject(e.payload))?.payload;
+  if(found){
+    const reason=typeof found.reason==='string'?short(found.reason,2000):'';
+    const label=found.verdict==='approve'?'Approved':found.verdict==='changes_required'?'Changes required':found.verdict===null?'Not reviewed · no verdict':'Unknown';
+    return {data:found,label,reason,running:false,unfinished:false};
+  }
+  if(list.some(e=>e.kind==='review.start')){
+    const running=active(r);
+    return {data:null,label:running?'Review in progress':'Not reviewed · review did not finish',reason:'',running,unfinished:!running};
+  }
+  const label=active(r)?'Not reviewed yet':r.status==='interrupted'&&!caughtUp?'Checking events…':'Not reviewed';
+  return {data:null,label,reason:'',running:false,unfinished:false};
+}
+function reviewSection(r){
+  const state=reviewState(r),data=state.data;
+  const start=events.find(e=>e.kind==='review.start'&&isObject(e.payload))?.payload;
+  if(!data&&!start)return null;
+  const from=data??start;
+  const name=v=>typeof v==='string'&&v?short(v,160):'Unknown';
+  const section=element('section','review');
+  section.append(element('h3','','Independent review'),definitions([['Verdict',state.label],...(state.reason?[['Reason',state.reason]]:[]),['Reviewer',name(from.adapter)],['Reviewer model',name(from.model)]]));
+  if(!data){
+    section.append(element('p','',state.running?'Verdict, findings and reviewer usage are recorded when the review ends.':'No verdict, findings or reviewer usage was recorded.'));
+    return section;
+  }
+  const findings=Array.isArray(data.findings)?data.findings:null;
+  if(findings?.length){
+    const list=element('ul');
+    for(const finding of findings.slice(0,50))list.append(element('li','',short(finding,2000)));
+    section.append(element('h4','','Findings'),list);
+  }else if(data.verdict!==null)section.append(element('p','',findings?'No findings recorded.':'Findings unknown.'));
+  const usage=r.result?.usage??data.usage;
+  if(!isObject(usage)){section.append(element('p','','No separate reviewer usage recorded.'));return section;}
+  const part=(role,key)=>known(usage[role]?.[key])?usage[role][key]:null;
+  const table=element('table'),head=element('thead'),body=element('tbody');
+  head.append(row(['Telemetry','Solver','Reviewer','Total']));
+  body.append(...fields.map(([key,label,format])=>{
+    const solver=part('solver',key),reviewer=part('reviewer',key),total=part('total',key);
+    // Both parts without a total means the reviewer session ended early.
+    const partial=total===null&&solver!==null&&reviewer!==null?' · partial':'';
+    return row([label,format(solver),format(reviewer)+partial,format(total)]);
+  }));
+  table.append(head,body);
+  const wrap=element('div','tablewrap');wrap.append(table);
+  section.append(wrap);
+  return section;
 }
 function candidate(r){
   const patch=events.find(e=>e.kind==='candidate.patch')?.payload;
@@ -208,7 +261,7 @@ function failureSection(why){
   return section;
 }
 // Desktop notifications for runs this page saw active and then finished. Permission is the opt-in.
-const FINISHED=['verified','failed','unverified','no_change','cancelled','interrupted'];
+const FINISHED=['verified','rejected','unreviewed','failed','unverified','no_change','cancelled','interrupted'];
 const watching=new Set(),announced=new Set();
 let notifyBroken=false;
 function renderNotify(){
@@ -256,7 +309,7 @@ function renderRuns(){
   if(!runs.length){const empty=document.createElement('p');empty.textContent='No runs yet. Submit a task above.';$('runs').append(empty);}
   runDates=runs.map((r,i)=>{
     const b=document.createElement('button');b.type='button';b.className='run'+(r.id===selected?' selected':'');
-    const status=document.createElement('small');status.className='state '+r.status;status.textContent=r.status.toUpperCase()+' · '+r.spec.adapter;
+    const status=document.createElement('small');status.className='state '+r.status;status.textContent=r.status.toUpperCase()+' · '+r.spec.adapter+(r.status==='verified'&&r.result?.review?.verdict!=='approve'?' · not reviewed':'');
     const title=document.createElement('span');title.textContent=r.spec.prompt;
     const date=element('small','',dates[i]);
     b.append(status,title,date);b.addEventListener('click',()=>select(r.id));$('runs').append(b);
@@ -268,12 +321,12 @@ function renderSummary(){
   text('run-title',r.status.toUpperCase()+' · '+r.spec.adapter);
   text('run-meta',r.id+' · '+r.spec.context+' context');
   $('cancel').disabled=!active(r);$('again').disabled=false;
-  const facts=[['Status',r.status],['Solver route',r.spec.adapter],['Requested model',r.spec.model||'Native default'],['Reported model',reportedModels()],['Verification',verification(r)],['Candidate',candidate(r)],...efficiency(r)];
+  const facts=[['Status',r.status],['Solver route',r.spec.adapter],['Requested model',r.spec.model||'Native default'],['Reported model',reportedModels()],['Verification',verification(r)],['Review',reviewState(r).label],['Candidate',candidate(r)],...efficiency(r)];
   const usage=fields.map(f=>runCoverage(r,f));
   const raw=r.result?JSON.stringify(r.result,null,2):'';
-  const why=failure(r);
+  const why=failure(r),review=reviewSection(r);
   // Rebuild only on change so polling does not reset selection or the open result.
-  const signature=JSON.stringify([r.id,facts,usage,raw,why,caughtUp]);
+  const signature=JSON.stringify([r.id,facts,usage,raw,why,review?.textContent,caughtUp]);
   const [timeLabel,time]=runTime(r);
   // The clock changes on every poll, so update it in place instead of rebuilding.
   if(signature===summaryShown){text('time-label',timeLabel);text('time',time);return;}
@@ -284,7 +337,7 @@ function renderSummary(){
   const table=document.createElement('table');const body=document.createElement('tbody');
   body.append(...usage.map(row));table.append(body);
   const wrap=document.createElement('div');wrap.className='tablewrap';wrap.append(table);
-  $('summary').replaceChildren(...(why?[failureSection(why)]:[]),list,wrap);
+  $('summary').replaceChildren(...(why?[failureSection(why)]:[]),list,wrap,...(review?[review]:[]));
   if(raw){
     const details=document.createElement('details');details.open=rawOpen;
     const title=document.createElement('summary');title.textContent='Raw result';
@@ -554,10 +607,10 @@ function compareFacts(r,list){
   const listed=[...results].map(([id,state])=>short(id)+': '+state).join(', ');
   const checks={results,complete:final!==null,shown:final!==null?listed||'None configured':listed?listed+' · partial, no final check list':r.status==='no_change'?'Not run · no code changes':running?'Unknown · run in progress':'Unknown'};
   const usage=fields.map(([key,,format])=>{
-    const reports=seen.usage.filter(u=>u.kind==='delta');
+    const reports=[...seen.usage,...list.filter(e=>e.kind==='review.usage'&&isObject(e.payload)).map(e=>e.payload)].filter(u=>u.kind==='delta');
     const having=reports.filter(u=>known(u[key])).length;
     // Pi usage is summed per message, so one unreported message makes it partial.
-    const why=gap||(having<reports.length?having+' of '+reports.length+' usage reports':r.spec.adapter==='pi'&&seen.usage.length<seen.messages?'usage reports incomplete':'');
+    const why=gap||(reviewState(r,list).unfinished?'review did not finish':'')||(having<reports.length?having+' of '+reports.length+' usage reports':r.spec.adapter==='pi'&&seen.usage.length<seen.messages?'usage reports incomplete':'');
     return measured(known(r.usage[key])?r.usage[key]:null,format,why);
   });
   return {status:r.status,solver:r.spec.adapter+' · '+(r.spec.model||'native default'),time,tools,files,checks,usage};
