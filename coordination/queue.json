@@ -4181,15 +4181,81 @@
         "Changes under tests/ that edit, delete or rename existing tests, and any change to .factory/, .github/, package.json or mise.toml, are still never merged by the script. README.md and ROLE-R.md say what is now automatic.",
         "New tests in a new file under tests/ cover merge and each refusal. Do not edit existing tests; the existing protected-path test must pass unchanged. node --test passes. No model calls or new dependencies. Say what was not run."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-01",
-        "claimed_at": "2026-12-29T00:37:47.204Z",
-        "heartbeat_at": "2026-12-29T00:37:47.204Z",
-        "base_sha": "72b058bd82e989edf3064f7b3ec7afde6b82f6b5"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-29T00:39:36.791Z",
+          "candidate": {
+            "branch": "factory/F-243-r2",
+            "base_sha": "72b058bd82e989edf3064f7b3ec7afde6b82f6b5",
+            "head_sha": "e8e46816c8dfe977c14a7d917d4a0eff52916134",
+            "changed_paths": [
+              "coordination/README.md",
+              "coordination/ROLE-R.md",
+              "coordination/promote.mjs",
+              "tests/promote-protected.test.mjs"
+            ]
+          },
+          "summary": "promote.mjs now merges a protected change itself only when allowed_paths names each protected file, the approval records a passing base-oracle run for the exact base and head, and a rerun on the integrated tree passes; existing-test changes, .factory/, .github/, package.json and mise.toml stay manual. README.md and ROLE-R.md say so; this is the earlier 13c3906 cherry-picked unchanged in content onto the new base.",
+          "worker_id": "I-laptop-01",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "claimed_at": "2026-12-29T00:37:47.204Z",
+            "heartbeat_at": "2026-12-29T00:37:47.204Z",
+            "base_sha": "72b058bd82e989edf3064f7b3ec7afde6b82f6b5"
+          },
+          "commands": [
+            {
+              "command": "node --test --test-reporter=dot",
+              "expected": "no failures",
+              "observed": "Only passing dots in the output tail, no failures shown."
+            },
+            {
+              "command": "node --test --test-reporter=dot tests/promote-protected.test.mjs",
+              "expected": "exit 0",
+              "observed": "Exit 0, all passed."
+            },
+            {
+              "command": "node docs/tools/base-oracle.mjs --base 72b058bd82e989edf3064f7b3ec7afde6b82f6b5 --head e8e46816c8dfe977c14a7d917d4a0eff52916134",
+              "expected": "passed",
+              "observed": "{\"passed\":true,\"base\":\"72b058bd82e989edf3064f7b3ec7afde6b82f6b5\",\"head\":\"e8e46816c8dfe977c14a7d917d4a0eff52916134\",\"failures\":[]}"
+            }
+          ],
+          "missing_evidence": [
+            "No live dispatcher promotion of a protected task was run."
+          ],
+          "limitations": [
+            "The superseded branch factory/F-243 (13c3906) remains on origin."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 109587,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "199b776d-466a-4d1f-94be-fcdaa0c77096",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "submit F-243",
+            "evidence_source": "record.json",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -4269,6 +4335,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "I claims F-243 (claimed).",
             "evidence_source": "origin/main 72b058bd82e989edf3064f7b3ec7afde6b82f6b5",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-29T00:39:36.791Z",
+          "reason": "I recorded submit for F-243.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "199b776d-466a-4d1f-94be-fcdaa0c77096",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "I recorded submit for F-243.",
+            "evidence_source": "origin/main b5a231a203d7c4dc263d6ad7fc548bcbaaf6821b",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -9874,5 +9956,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-29T00:37:47.204Z"
+  "updated_at": "2026-12-29T00:39:36.791Z"
 }
