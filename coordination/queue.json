@@ -4202,14 +4202,8 @@
         "tests/review.test.mjs (new) covers each status above, disabled review, usage separation, reviewer unable to alter the patch, and verdict text injected through the task or diff not being accepted as the verdict. AGENTS.md and docs say review is now part of a run and how to turn it off.",
         "Do not edit, delete or rename existing tests; if one conflicts with this brief, block and say which. node --test passes. No new dependencies or paid trials; unknown is never zero. Say what was not run."
       ],
-      "status": "promoting",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-29T04:14:43.429Z",
-        "heartbeat_at": "2026-12-29T04:14:43.429Z",
-        "base_sha": "ecbb6059ebc2f9f3bf7ee997b0b055215bbebdb6"
-      },
+      "status": "promoted",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -4524,8 +4518,105 @@
             "evidence_source": "origin/main ecbb6059ebc2f9f3bf7ee997b0b055215bbebdb6",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
+        },
+        {
+          "date": "2026-12-29T04:16:54.516Z",
+          "reason": "R recorded promote for F-244.",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "cb0abdf0-acd4-4eea-96d6-5c30ba4dee7f",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "R recorded promote for F-244.",
+            "evidence_source": "origin/main d82288d5695bee4887488c0ff1643e26ee928d45",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
         }
-      ]
+      ],
+      "promotion": {
+        "promoted_at": "2026-12-29T04:16:54.516Z",
+        "reviewed_head": "a85b5863ee206d6a0fde910fcb206a1696d07415",
+        "reviewed_base": "9e885148ed857bf231dce515a13bad189df5d421",
+        "integration_base": "3faaa5e188be0c8365fbe15f1d8a68ba1b83a4b4",
+        "integrated_sha": "d82288d5695bee4887488c0ff1643e26ee928d45",
+        "review_attempt": 1,
+        "paths": [
+          "AGENTS.md",
+          "docs/architecture.md",
+          "docs/security.md",
+          "docs/usage.md",
+          "src/adapters.mjs",
+          "src/benchmark.mjs",
+          "src/cli.mjs",
+          "src/kernel.mjs",
+          "src/store.mjs",
+          "tests/review.test.mjs"
+        ],
+        "worker_id": "R-laptop-01",
+        "role": "R",
+        "claim": {
+          "role": "R",
+          "worker_id": "R-laptop-01",
+          "claimed_at": "2026-12-29T04:14:43.429Z",
+          "heartbeat_at": "2026-12-29T04:14:43.429Z",
+          "base_sha": "ecbb6059ebc2f9f3bf7ee997b0b055215bbebdb6"
+        },
+        "commands": [
+          {
+            "command": "node docs/tools/base-oracle.mjs --base 3faaa5e188be0c8365fbe15f1d8a68ba1b83a4b4 --head d82288d5695bee4887488c0ff1643e26ee928d45",
+            "expected": "passed",
+            "observed": "{\"passed\":true,\"base\":\"3faaa5e188be0c8365fbe15f1d8a68ba1b83a4b4\",\"head\":\"d82288d5695bee4887488c0ff1643e26ee928d45\",\"failures\":[]}"
+          },
+          {
+            "command": "node --test --test-reporter=dot",
+            "expected": "all pass",
+            "observed": "exit 0, 68 passing dots on d82288d"
+          },
+          {
+            "command": "node --test tests/review.test.mjs",
+            "expected": "all pass",
+            "observed": "13 pass, 0 fail, 0 skipped"
+          },
+          {
+            "command": "git diff --check HEAD^ HEAD; compare diff with reviewed 9e885148..a85b5863",
+            "expected": "clean and identical",
+            "observed": "clean; identical apart from index lines; only tests/review.test.mjs added, no existing test changed"
+          }
+        ],
+        "missing_evidence": [
+          "No real claude, pi or cursor reviewer session was run (no paid trials).",
+          "Docker verification checks outside base-oracle and the dashboard UI were not exercised."
+        ],
+        "limitations": [
+          "Dashboard (web/) does not yet know the rejected or unreviewed statuses; needs a follow-up task."
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "actual_charges": null,
+          "subscription_coverage": null,
+          "explanation": "Not exposed to the worker."
+        },
+        "elapsed_ms": 131087,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-01",
+          "session_id": "cb0abdf0-acd4-4eea-96d6-5c30ba4dee7f",
+          "harness": "Claude Code",
+          "model": null,
+          "effort": "medium",
+          "routing": "native Claude Code on owner laptop",
+          "contribution": "promote F-244",
+          "evidence_source": "record.json",
+          "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+        }
+      }
     },
     {
       "id": "F-245",
@@ -10169,5 +10260,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-29T04:14:43.429Z"
+  "updated_at": "2026-12-29T04:16:54.516Z"
 }
