@@ -4167,14 +4167,8 @@
         "session-profile.mjs splits the git category into fixed subcommand categories (at least show, log, status, commit_push and other), and says how a compound command with several parts is classified. No command text, paths or contents are printed. --self-test covers each.",
         "Do not edit existing tests. node --test passes. No paid trials or new dependencies; unknown is never zero. Say what was not measured."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-29T00:00:32.175Z",
-        "heartbeat_at": "2026-12-29T00:00:32.175Z",
-        "base_sha": "335e9cbf9cf9dcbd706b4a33dd244098a30294be"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -4245,7 +4239,81 @@
           }
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-29T00:01:13.193Z",
+          "verdict": "approve",
+          "summary": "The diff stays within allowed_paths, touches no test or protected path, and meets the acceptance: fixed git subcommand categories, documented compound-command rule, and only category names output. --self-test and node --test pass on the candidate head.",
+          "findings": [],
+          "candidate": {
+            "branch": "factory/F-242-git-categories",
+            "base_sha": "f5e0ef3090131a15040818209be0fb0236f0dc72",
+            "head_sha": "2809b525e7b9e4d7a0de03684b7e22046596f82c",
+            "changed_paths": [
+              "docs/tools/session-profile.mjs",
+              "docs/usage.md"
+            ]
+          },
+          "worker_id": "R-laptop-01",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "claimed_at": "2026-12-29T00:00:32.175Z",
+            "heartbeat_at": "2026-12-29T00:00:32.175Z",
+            "base_sha": "335e9cbf9cf9dcbd706b4a33dd244098a30294be"
+          },
+          "commands": [
+            {
+              "command": "node docs/tools/session-profile.mjs --self-test",
+              "expected": "passes",
+              "observed": "self-test passed"
+            },
+            {
+              "command": "node --test --test-reporter=dot",
+              "expected": "no failures",
+              "observed": "only passing dots in output"
+            },
+            {
+              "command": "probe of bashCategory on 11 extra inputs (add+test, git global options, newline, prototype names)",
+              "expected": "fixed categories matching docs/usage.md",
+              "observed": "all fixed categories; 'git --git-dir /x log' gives git_other (option value is read as the subcommand)"
+            }
+          ],
+          "missing_evidence": [
+            "No real session profiled with the new categories; token, cost and quality effects unknown."
+          ],
+          "limitations": [
+            "Checks were not run on the base to show failure.",
+            "base-oracle not run: no protected path changed.",
+            "The embedded self-test expectations changed with the removed git category; no test file was edited.",
+            "Git options taking a separate value other than -C and -c are misclassified as git_other (option parsing predates this change)."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 41018,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "08995dab-68f8-4de9-b9ea-65269a2c7721",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "review F-242",
+            "evidence_source": "record.json",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        }
+      ],
       "history": [
         {
           "date": "2026-12-28T23:58:43.586Z",
@@ -4324,6 +4392,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "R claims F-242 (reviewing).",
             "evidence_source": "origin/main 335e9cbf9cf9dcbd706b4a33dd244098a30294be",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-29T00:01:13.193Z",
+          "reason": "R recorded review for F-242.",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "08995dab-68f8-4de9-b9ea-65269a2c7721",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "R recorded review for F-242.",
+            "evidence_source": "origin/main 38e3a9adfd14b4dcc0abfa982c6e171070f5cf50",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -9929,5 +10013,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-29T00:00:32.175Z"
+  "updated_at": "2026-12-29T00:01:13.193Z"
 }
