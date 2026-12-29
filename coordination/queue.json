@@ -4202,15 +4202,91 @@
         "tests/review.test.mjs (new) covers each status above, disabled review, usage separation, reviewer unable to alter the patch, and verdict text injected through the task or diff not being accepted as the verdict. AGENTS.md and docs say review is now part of a run and how to turn it off.",
         "Do not edit, delete or rename existing tests; if one conflicts with this brief, block and say which. node --test passes. No new dependencies or paid trials; unknown is never zero. Say what was not run."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-01",
-        "claimed_at": "2026-12-29T02:55:58.038Z",
-        "heartbeat_at": "2026-12-29T02:55:58.038Z",
-        "base_sha": "9e885148ed857bf231dce515a13bad189df5d421"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-29T04:11:20.506Z",
+          "candidate": {
+            "branch": "factory/F-244-I-laptop-01",
+            "base_sha": "9e885148ed857bf231dce515a13bad189df5d421",
+            "head_sha": "a85b5863ee206d6a0fde910fcb206a1696d07415",
+            "changed_paths": [
+              "AGENTS.md",
+              "docs/architecture.md",
+              "docs/security.md",
+              "docs/usage.md",
+              "src/adapters.mjs",
+              "src/benchmark.mjs",
+              "src/cli.mjs",
+              "src/kernel.mjs",
+              "src/store.mjs",
+              "tests/review.test.mjs"
+            ]
+          },
+          "summary": "After all checks pass, a fresh reviewer session in a throwaway clone must approve before a run is verified (otherwise rejected, unreviewed or cancelled), with a nonce-bound verdict, separate and summed usage, and a \"review\" project setting. Claude reviewers run with --restricted --safe-mode and Read/Grep/Glob only, pi with a read-only tool allowlist, and cursor with no restriction beyond the clone; docs and AGENTS.md are updated.",
+          "worker_id": "I-laptop-01",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "claimed_at": "2026-12-29T02:55:58.038Z",
+            "heartbeat_at": "2026-12-29T02:55:58.038Z",
+            "base_sha": "9e885148ed857bf231dce515a13bad189df5d421"
+          },
+          "commands": [
+            {
+              "command": "node --test",
+              "expected": "all pass",
+              "observed": "68 tests, 68 pass, 0 fail, 0 skipped"
+            },
+            {
+              "command": "node --test tests/review.test.mjs",
+              "expected": "all pass",
+              "observed": "13 pass, 0 fail"
+            },
+            {
+              "command": "git diff --check",
+              "expected": "clean",
+              "observed": "clean"
+            }
+          ],
+          "missing_evidence": [
+            "No real claude, pi or cursor review session was run (no paid trials): the new reviewer flags were only matched against local --help text (Claude Code 2.1.358, pi 1.8.0), not exercised, and real final-answer event shapes are untested. A client rejecting them yields unreviewed.",
+            "Docker checks and the dashboard UI were not exercised."
+          ],
+          "limitations": [
+            "web/ is outside allowed_paths: the dashboard does not know the rejected or unreviewed statuses or render verdicts; the run stays in status verifying while under review.",
+            "Runs usage now holds the solver+reviewer sum once a review runs, so solver-only figures are in result.usage.solver; an unknown part drops that count.",
+            "Binary patch content is not readable by the reviewer; pi and cursor reads are not confined to the checkout.",
+            "The review prompt cap is 120000 bytes (argument-size limit); larger runs are unreviewed."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 4522468,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "56e06bdb-d4cb-4bf1-8d64-4848cd97d270",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "submit F-244",
+            "evidence_source": "record.json",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -4242,6 +4318,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "I claims F-244 (claimed).",
             "evidence_source": "origin/main 9e885148ed857bf231dce515a13bad189df5d421",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-29T04:11:20.506Z",
+          "reason": "I recorded submit for F-244.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "56e06bdb-d4cb-4bf1-8d64-4848cd97d270",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "I recorded submit for F-244.",
+            "evidence_source": "origin/main 15edf6de70a5810eee12e1affffcb03431c79011",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -9889,5 +9981,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-29T02:55:58.038Z"
+  "updated_at": "2026-12-29T04:11:20.506Z"
 }
