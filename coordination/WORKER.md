@@ -26,6 +26,8 @@ Observed with Claude Code 2.1.358 against a local mock API (no model or paid usa
 
 Hypothesis (unmeasured): the cap lowers input and cache-read tokens per completed task without lowering the rate of accepted candidates. Compare capped and control dispatches on those token counts in the usage ledger below. Not measured: token savings, quality, extra turns spent reading saved files, failed-command output and live subscription sessions. Missing usage is unknown, not zero.
 
+First look (2026-12-28, usage ledger, not a controlled comparison): medians for dispatches before and after the cap and the review-diff prompt went live together. Reviewer (63 before, 8 after): estimated cost $0.21 to $0.16, cache-read tokens 237k to 137k. Implementer (43 before, 7 after): $0.34 to $0.31, cache read 290k to 249k, turns 10 to 15. The tasks differ, the sample after is small and the two changes cannot be separated, so this is a lead to test, not a measured saving. No control dispatches were run.
+
 ## Optional local usage ledger
 To record token counts per dispatch, copy `docs/tools/claude-usage-shim.mjs` from a reviewed main to a path outside every checkout, make it executable, and set `FACTORY_CLAUDE_REAL_BIN` to that copy and `FACTORY_USAGE_LEDGER` to an absolute file outside every checkout before starting a worker. The ledger holds counts only. It is writable by the worker account, so treat it as indicative, not evidence. Unset both variables to turn it off.
 
