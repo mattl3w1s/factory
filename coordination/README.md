@@ -31,7 +31,8 @@ The owner pre-approves changes to protected paths (kernel, policy, verifier, ben
 - The task's `allowed_paths` names each protected file; a broad prefix does not count.
 - A fresh independent R session reviews the exact candidate.
 - The base tests are the oracle. Existing test files are never edited or deleted (new test files are allowed). R runs the base revision's tests against the candidate code, then the full candidate suite.
-- `promote.mjs` refuses protected paths, so an R worker merges them by hand and repeats both test runs on the integrated tree.
+- `promote.mjs` merges a protected change itself, without a model, when `allowed_paths` names each protected file, the approval records a passing `base-oracle.mjs` run for exactly the reviewed base and head, and a rerun of that oracle from the dispatcher's trusted checkout passes on the integrated tree against the integration base, along with the usual checks and test inventory. Its other refusals are unchanged.
+- The script never merges edits, deletions or renames under `tests/`, or any change to `.factory/`, `.github/`, `package.json` or `mise.toml`. Whatever it refuses goes to an R worker, who merges by hand only as this rule allows and repeats both test runs on the integrated tree.
 
 Editing an existing test, or removing or loosening a check, image or deny rule, still needs the owner.
 
