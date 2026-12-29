@@ -19,7 +19,8 @@ const NOT_MEASURED = [
   'Subagent transcripts in separate files are profiled only when those files are given.',
   'Bash categories are a lexical guess from one command of each call; scripts, aliases and later commands in a compound call are not inspected.',
 ];
-const BASH_CATEGORIES = ['task_brief', 'diff', 'file_read', 'search', 'test_run', 'git', 'other'];
+const BASH_CATEGORIES = ['task_brief', 'diff', 'file_read', 'search', 'test_run', 'git_show', 'git_log', 'git_status', 'git_commit_push', 'git_other', 'other'];
+const GIT_CATEGORIES = { diff: 'diff', grep: 'search', show: 'git_show', log: 'git_log', status: 'git_status', commit: 'git_commit_push', push: 'git_commit_push' };
 const FIELDS = { input: 'input_tokens', output: 'output_tokens', cache_read: 'cache_read_input_tokens', cache_write: 'cache_creation_input_tokens' };
 
 const isObject = v => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -34,7 +35,8 @@ function resultChars(content) {
 }
 
 // Returns only a member of BASH_CATEGORIES, never any part of the command.
-// The first command that is not mere setup or printing decides the whole call.
+// The first command that is not mere setup, printing or `git add` decides the
+// whole call.
 function bashCategory(command) {
   if (typeof command !== 'string') return 'other';
   const segments = [''];
@@ -42,6 +44,7 @@ function bashCategory(command) {
     if (['&&', '||', ';', '|', '\n'].includes(part)) segments.push('');
     else segments[segments.length - 1] += part;
   }
+  let staged = false;
   for (const segment of segments) {
     const words = segment.trim().split(/\s+/);
     while (/^[A-Za-z_]\w*=/.test(words[0])) words.shift();
@@ -50,8 +53,8 @@ function bashCategory(command) {
     if (['', 'cd', 'echo', 'printf', 'pwd', 'export', 'set'].includes(program) || program.startsWith('#')) continue;
     if (program === 'git') {
       while (args[0]?.startsWith('-')) args.splice(0, ['-C', '-c'].includes(args[0]) ? 2 : 1);
-      if (args[0] === 'diff' || args[0] === 'show') return 'diff';
-      return args[0] === 'grep' ? 'search' : 'git';
+      if (args[0] === 'add') { staged = true; continue; }
+      return Object.hasOwn(GIT_CATEGORIES, args[0]) ? GIT_CATEGORIES[args[0]] : 'git_other';
     }
     if (program === 'node') {
       if (args.includes('--test') || args.includes('--self-test')) return 'test_run';
@@ -65,7 +68,7 @@ function bashCategory(command) {
     if (program === 'sed') return args.includes('-n') ? 'file_read' : 'other';
     return 'other';
   }
-  return 'other';
+  return staged ? 'git_other' : 'other';
 }
 
 const newChain = () => ({ messages: new Map(), calls: new Map(), turns: 0, compactions: [], noId: 0, synthetic: 0 });
@@ -187,11 +190,15 @@ function selfTest() {
   const side = { isSidechain: true, agentId: 'a' };
   const commands = {
     task_brief: ['node coordination/work.mjs brief F-000'],
-    diff: ['git diff HEAD', 'cd /x && git -C /y --no-pager show HEAD', 'diff a b'],
+    diff: ['git diff HEAD', 'diff a b'],
     file_read: ['cat a', "sed -n '1,9p' a", 'echo "; git diff"; head -5 a 2>/dev/null'],
     search: ['grep -rn x . | head', 'A=1 /usr/bin/rg x', 'git grep x', 'find . -name x'],
     test_run: ['node --test --test-reporter=dot', 'node a.mjs --self-test', 'npm test'],
-    git: ['git status --short', 'git log -1 && cat a'],
+    git_show: ['cd /x && git -C /y --no-pager show HEAD', 'git show a:b && git log'],
+    git_log: ['git log -1 && cat a', 'git -c a=b log | head'],
+    git_status: ['git status --short', 'git status && git commit -m x'],
+    git_commit_push: ['git commit -m "SECRET; git log"', 'git push origin x', 'git add -A && git commit -m x && git push'],
+    git_other: ['git fetch', 'git add a', 'git add a && echo done', 'git', 'git constructor', 'git stash show'],
     other: ['unknown-tool SECRET', 'cat > a <<EOF\ngit diff\nEOF', 'sed -i s/a/b/ a', 'node coordination/work.mjs submit F-000 r.json', 'bash -c "cat a"', 'echo hi', '', 7, undefined],
   };
   const shell = Object.values(commands).flat().flatMap((command, i) => [
@@ -246,7 +253,9 @@ function selfTest() {
     assert.equal(m.tools.unrecognized.result_chars, null, 'call without a result');
     assert.deepEqual(m.largest_results[0], { tool: 'Bash', chars: secret.length });
     assert.equal(m.bash_categories.other.calls, 2);
-    assert.deepEqual(m.bash_categories.git, { calls: 0, result_chars: 0, known_result_chars: 0, unknown_results: 0 });
+    for (const category of BASH_CATEGORIES.filter(c => c.startsWith('git_'))) {
+      assert.deepEqual(m.bash_categories[category], { calls: 0, result_chars: 0, known_result_chars: 0, unknown_results: 0 }, category);
+    }
     assert.equal(full.sidechains.length, 1);
     assert.equal(full.sidechains[0].tools.Grep.result_chars, 0);
     assert.deepEqual(full.other_record_types, { system: 1, 'brand-new-type': 2, unrecognized: 1 });
