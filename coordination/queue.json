@@ -4173,14 +4173,15 @@
       "allowed_paths": [
         "coordination/promote.mjs",
         "coordination/README.md",
-        "coordination/ROLE-R.md"
+        "coordination/ROLE-R.md",
+        "tests/promote-protected.test.mjs"
       ],
       "acceptance": [
         "promote.mjs merges a protected change itself only when all hold: each protected file is named file by file in allowed_paths; the approving review carries the passing structured base-oracle record (the F-238 form) for exactly the reviewed base and head; and it reruns the base-tree oracle (docs/tools/base-oracle.mjs logic from the trusted checkout) on the integrated tree against the integration base, in addition to the existing checks and test inventory. Otherwise it refuses as today. Every existing refusal (moved branch, code changed on main, conflicts, path outside the task) stays.",
         "Changes under tests/ that edit, delete or rename existing tests, and any change to .factory/, .github/, package.json or mise.toml, are still never merged by the script. README.md and ROLE-R.md say what is now automatic.",
         "New tests in a new file under tests/ cover merge and each refusal. Do not edit existing tests; the existing protected-path test must pass unchanged. node --test passes. No model calls or new dependencies. Say what was not run."
       ],
-      "status": "blocked",
+      "status": "ready",
       "claim": null,
       "attempts": [],
       "reviews": [],
@@ -4231,6 +4232,22 @@
             "contribution": "Blocked: Brief conflict: acceptance requires new tests under tests/, but allowed_paths omits tests/, so submit rejects tests/promote-protected.test.mjs (I wrote and pushed it before seeing this). Work is complete on branch factory/F-243 at 13c3906e9f6f28679dc075743d7d6639c63d1eb0; to unblock, add tests/promote-protected.test.mjs to allowed_paths and submit that head (no Docker base-oracle run yet).",
             "evidence_source": "origin/main d21ae37f8215542ee5820dd7ff4dedceb0ebc1c5",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-29T00:37:00.923Z",
+          "reason": "Released: the brief omitted the new test file it required; added tests/promote-protected.test.mjs (a new file) to allowed_paths.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-laptop-owner-session",
+            "harness": "Claude Code",
+            "model": "claude-sonnet-5-6",
+            "provider": "Anthropic",
+            "routing": "owner-directed session",
+            "effort": null,
+            "contribution": "release F-243",
+            "evidence_source": "implementer block record",
+            "uncertainty": "token usage not exposed"
           }
         }
       ]
@@ -9835,5 +9852,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-29T00:36:29.955Z"
+  "updated_at": "2026-12-29T00:37:00.923Z"
 }
