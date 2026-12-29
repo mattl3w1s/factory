@@ -4167,15 +4167,78 @@
         "session-profile.mjs splits the git category into fixed subcommand categories (at least show, log, status, commit_push and other), and says how a compound command with several parts is classified. No command text, paths or contents are printed. --self-test covers each.",
         "Do not edit existing tests. node --test passes. No paid trials or new dependencies; unknown is never zero. Say what was not measured."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-01",
-        "claimed_at": "2026-12-28T23:59:24.114Z",
-        "heartbeat_at": "2026-12-28T23:59:24.114Z",
-        "base_sha": "f5e0ef3090131a15040818209be0fb0236f0dc72"
-      },
-      "attempts": [],
+      "status": "submitted",
+      "claim": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-29T00:00:19.051Z",
+          "candidate": {
+            "branch": "factory/F-242-git-categories",
+            "base_sha": "f5e0ef3090131a15040818209be0fb0236f0dc72",
+            "head_sha": "2809b525e7b9e4d7a0de03684b7e22046596f82c",
+            "changed_paths": [
+              "docs/tools/session-profile.mjs",
+              "docs/usage.md"
+            ]
+          },
+          "summary": "The git category is now git_show, git_log, git_status, git_commit_push and git_other; git show moved out of diff. Compound calls still count once under the first significant command, and git add is now skipped like setup so add-then-commit counts as commit_push; docs/usage.md says so.",
+          "worker_id": "I-laptop-01",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "claimed_at": "2026-12-28T23:59:24.114Z",
+            "heartbeat_at": "2026-12-28T23:59:24.114Z",
+            "base_sha": "f5e0ef3090131a15040818209be0fb0236f0dc72"
+          },
+          "commands": [
+            {
+              "command": "node docs/tools/session-profile.mjs --self-test",
+              "expected": "passes",
+              "observed": "self-test passed"
+            },
+            {
+              "command": "node --test --test-reporter=dot",
+              "expected": "passes",
+              "observed": "no failures shown (dot output tail)"
+            }
+          ],
+          "missing_evidence": [
+            "No real session was profiled with the new categories; only synthetic self-test records.",
+            "Token, cost and quality effects are unknown.",
+            "No test file references session-profile, so node --test does not exercise it; only --self-test does."
+          ],
+          "limitations": [
+            "The embedded self-test expectations were updated: git show moved from diff to git_show, and the assertion on the removed git category now checks each git_ category.",
+            "Figures for diff and git are not comparable with earlier reports.",
+            "Classification is lexical; scripts, aliases and wrappers are not inspected."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 54937,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "329b0969-9e08-4d89-a702-305a8dfd2130",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "submit F-242",
+            "evidence_source": "record.json",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        }
+      ],
       "reviews": [],
       "history": [
         {
@@ -4207,6 +4270,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "I claims F-242 (claimed).",
             "evidence_source": "origin/main f5e0ef3090131a15040818209be0fb0236f0dc72",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-29T00:00:19.051Z",
+          "reason": "I recorded submit for F-242.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "329b0969-9e08-4d89-a702-305a8dfd2130",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "I recorded submit for F-242.",
+            "evidence_source": "origin/main 2a91cccd13f0ba136e9a6d47ef7a5a86aed69fc6",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -9812,5 +9891,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T23:59:24.114Z"
+  "updated_at": "2026-12-29T00:00:19.051Z"
 }
