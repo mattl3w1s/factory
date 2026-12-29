@@ -21,7 +21,7 @@ export async function benchmark(kernel,{tasks,variants,repeats=1}){
         const contextEvents=events.filter(e=>e.kind==='context.tool').map(e=>e.payload);
         const returnedPaths=contextEvents.flatMap(e=>e.returnedPaths||[]);
         const contextMetrics={uniqueReturnedPaths:new Set(returnedPaths).size,repeatedReturnedPaths:returnedPaths.length-new Set(returnedPaths).size,initialProjection:events.find(e=>e.kind==='projection.initial')?.payload??null,calls:contextEvents.length,expansions:contextEvents.filter(e=>e.action==='expand'&&!e.error).length,queryMs:contextEvents.reduce((s,e)=>s+e.ms,0),resultBytes:contextEvents.reduce((s,e)=>s+e.resultBytes,0),promptBytes:events.find(e=>e.kind==='prompt.submitted')?.payload.bytes??null};
-        trials.push({task:task.id,variant:variant.id,repeat,id,status:run.status,usage:run.usage,ms:Date.now()-start,base:run.spec.base,context:run.spec.context,focusLimit:run.spec.focusLimit,focus,contextMetrics});
+        trials.push({task:task.id,variant:variant.id,repeat,id,status:run.status,usage:run.usage,...(run.result?.review?{usageByRole:run.result.usage??null,verdict:run.result.review.verdict}:{}),ms:Date.now()-start,base:run.spec.base,context:run.spec.context,focusLimit:run.spec.focusLimit,focus,contextMetrics});
       }
     }
   }

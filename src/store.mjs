@@ -25,6 +25,7 @@ export class Store {
       this.db.prepare('UPDATE runs SET usage=? WHERE id=?').run(JSON.stringify(mergeUsage(current,payload)),id);
     }
   }
+  setUsage(id,usage){this.db.prepare('UPDATE runs SET usage=? WHERE id=?').run(JSON.stringify(usage),id);}
   status(id,status,result=null) {
     this.db.prepare('UPDATE runs SET status=?,result=? WHERE id=?').run(status,result===null?null:JSON.stringify(result),id);
     this.event(id,'run.'+status,result??{});

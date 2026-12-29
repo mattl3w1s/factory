@@ -11,7 +11,8 @@ flowchart TD
     S --> C[Candidate checkout]
     C --> P[Scope and patch validation]
     P --> V[Fresh checkout + frozen checks]
-    V --> E[Evidence and status]
+    V --> R[Fresh reviewer session]
+    R --> E[Evidence and status]
     K --> DB[(SQLite events)]
     S --> DB
     V --> DB
@@ -32,7 +33,13 @@ flowchart TD
 
 A solver receives the task and policy, works in a candidate clone and returns a change. The kernel independently collects and scopes the diff, applies it to a clean clone, and evaluates trusted check definitions. Checks are frozen in host memory for the run. A passing test is evidence against the specified contract, not proof of full correctness. No checks means unverified. No change means no_change. Scope restrictions are admission checks, not hard containment for native agents.
 
-The kernel makes no model calls itself. Model, provider, context mode and budget belong to the execution policy. Optional context aids should never become mandatory cognitive workflow. The minimal mode adds only task policy.
+After every check passes, a second, fresh agent session reviews the candidate (on by default for native adapters). It receives the original task, the frozen patch and the check results, marked as data, and never the solver transcript or summary. It works in its own temporary clone of the base with the patch applied, deleted afterwards. It returns `approve` or `changes_required` with findings; `verified` needs passing checks and `approve`, `changes_required` gives `rejected`, and a missing, unparseable, failed, timed-out or oversized review gives `unreviewed` (or `cancelled`). Review never upgrades a failed, unverified or no_change run. The reviewer setting is frozen in the run contract.
+
+Reviewer restrictions differ by client. Claude: `--restricted --safe-mode --strict-mcp-config`, tools Read, Grep and Glob only. Pi: tools read, grep, find and ls; no MCP, context files, skills or project-local files; configured extensions still load and reads are not confined to the checkout. Cursor: no restriction is applied beyond the throwaway clone.
+
+Solver and reviewer usage are kept apart in the result (`usage.solver`, `usage.reviewer`), and the run's usage becomes their sum, where any unknown part makes that count unknown.
+
+The kernel makes no model calls itself beyond these solver and reviewer sessions. Model, provider, context mode and budget belong to the execution policy. Optional context aids should never become mandatory cognitive workflow. The minimal mode adds only task policy.
 
 ## Roadmap, in order
 

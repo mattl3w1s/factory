@@ -16,6 +16,7 @@ function help(){console.log(`Factory (local only)
   node src/cli.mjs run --repo PATH [--adapter pi|claude|cursor] --prompt TEXT [--context projected --focus-limit 8] [--context minimal|graph|focused|tools]
   node src/cli.mjs benchmark [--repo PATH --config PATH --suite PATH --out PATH]
   node src/cli.mjs doctor
+  Native runs are reviewed by a second session; set "review": false in the project config to turn it off.
   --data defaults to ~/.local/share/factory. No credentials stored by Factory.
   Native clients require FACTORY_TRUST_NATIVE=1 (trusted host execution, NOT sandboxed).`);}
 async function main(){
@@ -49,7 +50,11 @@ async function main(){
   try{
     if(command==='demo'||command==='run'){
       const spec=command==='demo'?{prompt:'Set answer.txt to 42 and preserve newline',adapter:'mock',context:'graph'}:{prompt:values.prompt,adapter:values.adapter,model:values.model,context:values.context,focusLimit:Number(values['focus-limit']),timeoutMs:Number(values.timeout)*1000};
-      const {id,done}=kernel.submit(spec);await done;const result=store.get(id);console.log(JSON.stringify(result,null,2));if(result.status!=='verified')process.exitCode=1;
+      const {id,done}=kernel.submit(spec);await done;const result=store.get(id);console.log(JSON.stringify(result,null,2));
+      // Kept off stdout, which stays a single JSON document.
+      const review=result.result?.review;
+      if(review)console.error(['Review: '+(review.verdict??'none ('+review.reason+')')+' · '+review.adapter+' '+(review.model??'default model'),...review.findings.map(f=>'- '+f.replace(/[\u0000-\u001f\u007f-\u009f]/g,' '))].join('\n'));
+      if(result.status!=='verified')process.exitCode=1;
     }else if(command==='benchmark'){
       const suite=values.suite?JSON.parse(readFileSync(values.suite,'utf8')):{tasks:[{id:'demo-answer',prompt:'Set answer.txt to 42 followed by a newline'}],variants:[{id:'minimal',adapter:'mock',context:'minimal'},{id:'graph',adapter:'mock',context:'graph'},{id:'focused',adapter:'mock',context:'focused'},{id:'tools',adapter:'mock',context:'tools'}],repeats:2};
       const result=await benchmark(kernel,suite);const out=resolve(values.out||join(root,'benchmark-'+Date.now()+'.json'));mkdirSync(resolve(out,'..'),{recursive:true});writeFileSync(out,JSON.stringify(result,null,2)+'\n',{mode:0o600});console.log(JSON.stringify(result.summary,null,2));console.log('Report: '+out);

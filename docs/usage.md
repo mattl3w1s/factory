@@ -25,6 +25,16 @@ Commit the desired baseline. Add a trusted project config (or pass --config poin
 }
 ```
 
+### Independent review
+
+A native run whose checks all pass is reviewed by a second agent session, which spends additional subscription quota. `verified` then also requires its approval; otherwise the status is `rejected` or `unreviewed` (see [architecture](architecture.md)). Configure it in the project config:
+
+```json
+{"review": false}
+```
+
+turns it off (the minimal control), and `{"review": {"adapter": "claude", "model": "sonnet"}}` chooses the reviewer. Without `review`, the reviewer uses the solver's adapter and model. A reviewer on a different adapter uses that client's default model unless one is given. The mock adapter reviews only when `review` is configured. The reviewer has the run timeout to itself. A review prompt (task, patch and check results) over 120,000 bytes is not sent and the run is `unreviewed`. The verdict, findings and reviewer model are in the run result and the `review.*` events; the CLI also prints them to stderr.
+
 Use an image containing your dependencies and runtime. Container verification runs with no network, read-only source, non-root UID, bounded CPU, memory and process count and writable /tmp. A clean dependency installation is not performed. Prebuild/pull a trusted image; pin by digest for stronger reproducibility. Tests that need writable project directories require a custom check image/workflow. Ensure check commands and assertions actually cover desired behavior. Protect baseline test files with policy; externally held acceptance suites are a follow-up.
 
 ```sh

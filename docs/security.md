@@ -14,6 +14,10 @@ Checks are loaded from trusted local configuration at startup and frozen in memo
 
 The current verifier is independent of the candidate source tree but not protected against a trusted native CLI with host write access. Ordinary self-host configuration blocks core verifier, accounting, adapter, benchmark and test changes from admission. A malicious native process could bypass these controls through external writes; strong adversarial enforcement would require a broker or VM boundary, which is outside the current roadmap. Tests in the candidate can still be incomplete or manipulated via implementation behavior. Passing is not formal proof.
 
+## Review
+
+The reviewer is a second model opinion, not an oracle or a sandbox. It reads candidate-controlled text, so it can be persuaded; the per-review nonce only stops text in the task or diff from being taken as the verdict directly. Binary patch content is not readable by the reviewer. Pi and Cursor reviewers run with host read access (Cursor with no tool restriction at all). Approval never overrides a failed check.
+
 ## Logs and dashboard
 
 The server binds 127.0.0.1, validates Host and Origin, requires a random session token for POST, and renders provider output as text, not HTML. It is designed for one trusted local user, not internet exposure. Raw model output may contain secrets, private source and user prompts. Data root permissions are restricted to the OS account; encryption, automatic redaction, retention and multi-user authorization are not implemented. Never publish SQLite, run artifacts, credentials or raw traces. The GitHub repo is public.
