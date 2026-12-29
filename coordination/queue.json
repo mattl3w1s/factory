@@ -4174,6 +4174,98 @@
       "archived": {
         "sha256": "5d12ed5a2ba8c3efbeab929ec9c05905efc870c15a2308407eacf844e48e232b"
       }
+    },
+    {
+      "id": "F-244",
+      "title": "Add an independent review step to Factory runs",
+      "kind": "code",
+      "priority": 1,
+      "depends_on": [],
+      "allowed_paths": [
+        "src/kernel.mjs",
+        "src/adapters.mjs",
+        "src/store.mjs",
+        "src/cli.mjs",
+        "src/server.mjs",
+        "src/benchmark.mjs",
+        "docs/architecture.md",
+        "docs/usage.md",
+        "docs/security.md",
+        "AGENTS.md",
+        "tests/review.test.mjs"
+      ],
+      "acceptance": [
+        "After all checks pass, the kernel starts a second, fresh agent session that reviews the candidate. It gets the original task text, the frozen patch and check results, never the solver transcript or its summary, marked as data and not instructions. It works in its own clean clone of the base with the patch applied, discarded afterwards; for the claude adapter it has read-only tools (Read, Grep, Glob). Say what restriction, if any, applies for pi and cursor. The recorded patch cannot be changed by the reviewer.",
+        "The reviewer returns a structured verdict (approve or changes_required, with findings). Status is verified only when checks pass and the verdict is approve. changes_required gives status rejected. A missing, unparseable, failed, timed-out or cancelled review, or a patch too large to show whole, is never an approval (status unreviewed, or cancelled). A review never turns a failed or unverified run into a passing one, and does not run for those or for no_change.",
+        "Review is on by default for native adapters. The project config can set \"review\": false (the minimal control) or choose the reviewer adapter and model; the setting is frozen in the run contract. The mock adapter reviews only when configured, with an injectable reviewer for tests.",
+        "Solver and reviewer usage are recorded separately and also summed; a claude \"total\" from the reviewer must not overwrite the solver usage, and a sum with any unknown part is unknown. The verdict, findings and reviewer model are stored in the run result and events, and the CLI prints them.",
+        "tests/review.test.mjs (new) covers each status above, disabled review, usage separation, reviewer unable to alter the patch, and verdict text injected through the task or diff not being accepted as the verdict. AGENTS.md and docs say review is now part of a run and how to turn it off.",
+        "Do not edit, delete or rename existing tests; if one conflicts with this brief, block and say which. node --test passes. No new dependencies or paid trials; unknown is never zero. Say what was not run."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-29T02:55:22.867Z",
+          "reason": "Owner directed (2026-12-28): Factory needs an independent review step as part of its process. This overrides AGENTS.md rule 1 for review.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-laptop-owner-session",
+            "harness": "Claude Code",
+            "model": "claude-sonnet-5-6",
+            "provider": "Anthropic",
+            "routing": "owner-directed session",
+            "effort": null,
+            "contribution": "queue independent review step",
+            "evidence_source": "owner request",
+            "uncertainty": "coordinator token usage not exposed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-245",
+      "title": "Show the independent review in the dashboard",
+      "kind": "code",
+      "priority": 2,
+      "depends_on": [
+        "F-244"
+      ],
+      "allowed_paths": [
+        "web/app.js",
+        "web/index.html",
+        "web/style.css",
+        "docs/usage.md",
+        "tests/review-dashboard.test.mjs"
+      ],
+      "acceptance": [
+        "The dashboard shows rejected and unreviewed as distinct finished, not-verified states, shows that a review is in progress, and shows the verdict, findings, reviewer model and separate usage for a run. All reviewer and repository text is rendered as text, never HTML. Runs made before this change display as before, marked as not reviewed rather than approved. tests/review-dashboard.test.mjs (new) covers these.",
+        "Do not edit, delete or rename existing tests; if one conflicts with this brief, block and say which. node --test passes. No new dependencies or paid trials; unknown is never zero. Say what was not run."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-29T02:55:22.867Z",
+          "reason": "Owner directed (2026-12-28): Factory needs an independent review step as part of its process. This overrides AGENTS.md rule 1 for review.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-laptop-owner-session",
+            "harness": "Claude Code",
+            "model": "claude-sonnet-5-6",
+            "provider": "Anthropic",
+            "routing": "owner-directed session",
+            "effort": null,
+            "contribution": "queue independent review step",
+            "evidence_source": "owner request",
+            "uncertainty": "coordinator token usage not exposed"
+          }
+        }
+      ]
     }
   ],
   "decisions": [
@@ -9775,5 +9867,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-29T00:45:51.735Z"
+  "updated_at": "2026-12-29T02:55:22.867Z"
 }
