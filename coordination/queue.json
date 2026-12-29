@@ -4163,6 +4163,45 @@
       "archived": {
         "sha256": "e2de701644e8fdb7ea6779977eacb64edeb01ba40dda3207becbe4d5786c3339"
       }
+    },
+    {
+      "id": "F-243",
+      "title": "Merge approved protected changes without a model",
+      "kind": "code",
+      "priority": 9,
+      "depends_on": [],
+      "allowed_paths": [
+        "coordination/promote.mjs",
+        "coordination/README.md",
+        "coordination/ROLE-R.md"
+      ],
+      "acceptance": [
+        "promote.mjs merges a protected change itself only when all hold: each protected file is named file by file in allowed_paths; the approving review carries the passing structured base-oracle record (the F-238 form) for exactly the reviewed base and head; and it reruns the base-tree oracle (docs/tools/base-oracle.mjs logic from the trusted checkout) on the integrated tree against the integration base, in addition to the existing checks and test inventory. Otherwise it refuses as today. Every existing refusal (moved branch, code changed on main, conflicts, path outside the task) stays.",
+        "Changes under tests/ that edit, delete or rename existing tests, and any change to .factory/, .github/, package.json or mise.toml, are still never merged by the script. README.md and ROLE-R.md say what is now automatic.",
+        "New tests in a new file under tests/ cover merge and each refusal. Do not edit existing tests; the existing protected-path test must pass unchanged. node --test passes. No model calls or new dependencies. Say what was not run."
+      ],
+      "status": "ready",
+      "claim": null,
+      "attempts": [],
+      "reviews": [],
+      "history": [
+        {
+          "date": "2026-12-29T00:33:25.419Z",
+          "reason": "Owner approved (2026-12-28) scripted merge of protected changes, accepting one agent review instead of two looks.",
+          "agent_provenance": {
+            "role": "C",
+            "worker_id": "C-laptop-owner-session",
+            "harness": "Claude Code",
+            "model": "claude-sonnet-5-6",
+            "provider": "Anthropic",
+            "routing": "owner-directed session",
+            "effort": null,
+            "contribution": "queue F-243",
+            "evidence_source": "owner approval; F-235 to F-238 each needed a merge session",
+            "uncertainty": "coordinator token usage not exposed"
+          }
+        }
+      ]
     }
   ],
   "decisions": [
@@ -9764,5 +9803,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-29T00:03:30.880Z"
+  "updated_at": "2026-12-29T00:33:25.419Z"
 }
