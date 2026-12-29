@@ -6,7 +6,7 @@ import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { brief, claim, discard, outline, prepare, reviewCard, reviewDiff } from './work.mjs';
-import { promote } from './promote.mjs';
+import { afterStop, promote } from './promote.mjs';
 import { coordinate } from './coordinate.mjs';
 import { archivePath, restore } from '../docs/tools/queue-archive.mjs';
 
@@ -215,6 +215,16 @@ async function main() {
         await sleep(60000);continue;
       }
       // A push may have landed even if recording failed; the model checks main first.
+      const next=afterStop(process.cwd(),held.id,{worker,role},result);
+      if(next==='blocked'){
+        console.log('Blocked '+held.id+' ('+result.reason+'); nothing merged, no worker dispatched.');
+        continue;
+      }
+      if(next==='wait'){
+        console.error('Left '+held.id+' unmerged ('+result.reason+'); no worker dispatched.');
+        if(!watch){process.exitCode=1;return;}
+        await sleep(60000);continue;
+      }
       console.log('Deterministic promotion stopped ('+result.reason+'); dispatching a worker.');
     }
     const before=JSON.stringify(held);

@@ -9,7 +9,7 @@ import { join } from 'node:path';
 import { checkScope, loadProject, missingTests, verifyChecks } from '../src/kernel.mjs';
 // Imported from this checkout, so the candidate cannot replace its own oracle.
 import { baseOracle } from '../docs/tools/base-oracle.mjs';
-import { handoff } from './work.mjs';
+import { checksRecorded, handoff } from './work.mjs';
 
 function git(cwd, args, allowFail) {
   const r = spawnSync('git', args, { cwd, stdio: ['ignore', 'pipe', 'pipe'], timeout: 120000, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 });
@@ -37,6 +37,28 @@ function oracleRecorded(review, { base_sha: base, head_sha: head }) {
   return runs.length > 0 && runs.every(r => r.passed === true && Array.isArray(r.failures) && !r.failures.length);
 }
 
+// `stop` marks the reasons no model may work around: 'failed' and 'unrecorded'
+// block the task, 'infrastructure' judges nothing and leaves it for a retry.
+const failedCheck = (reason, check) => ({ done: false, stop: 'failed', check, reason });
+const unavailable = (check, error) => ({ done: false, stop: 'infrastructure', check,
+  reason: 'check could not run (infrastructure): ' + check + (error ? ': ' + error : '') });
+
+// What the dispatcher does after the script stopped: 'dispatch' a model worker,
+// go on because the task is now 'blocked', or 'wait' and retry without one.
+export function afterStop(cwd, id, who, result) {
+  if (!result.stop) return 'dispatch';
+  if (result.stop === 'infrastructure') return 'wait';
+  try {
+    handoff(cwd, 'block', id, who, { deterministic: true, reason: result.reason + ' (check: ' + result.check + ')',
+      commands: [{ command: 'coordination/promote.mjs: ' + result.check, expected: 'pass', observed: result.reason }],
+      limitations: ['Nothing was merged and no model promoter was dispatched.'] });
+    return 'blocked';
+  } catch (e) {
+    console.error('Could not record the block for ' + id + ': ' + e.message);
+    return 'wait';
+  }
+}
+
 export async function promote(cwd, task, who, { verify = verifyChecks } = {}) {
   const attempt = task.attempts?.at(-1), review = task.reviews?.at(-1);
   const candidate = attempt?.candidate;
@@ -44,6 +66,13 @@ export async function promote(cwd, task, who, { verify = verifyChecks } = {}) {
     return { done: false, reason: 'no approval of the latest candidate' };
   // The checks and the image come from the dispatcher's own checkout, never the candidate.
   const project = loadProject(cwd);
+  if (task.kind === 'code' && !checksRecorded(cwd, review, candidate.head_sha))
+    return { done: false, stop: 'unrecorded', check: 'project checks on the reviewed head', reason: 'approval has no passing project-check record' };
+  // A runner that throws has judged nothing.
+  const run = async (...args) => {
+    try { return await verify(...args); }
+    catch (e) { return args[1].map(({ id }) => ({ id, passed: false, category: 'infrastructure', error: e.message })); }
+  };
   const dir = mkdtempSync(join(tmpdir(), 'factory-promote-'));
   try {
     const repo = join(dir, 'repo');
@@ -62,7 +91,9 @@ export async function promote(cwd, task, who, { verify = verifyChecks } = {}) {
       chmodSync(dir, 0o755); chmodSync(repo, 0o755);
       // Same rule as a Factory run: every test that passes on main must still pass.
       const inventoried = project.checks.filter(c => c.inventory);
-      const before = inventoried.length ? await verify(repo, inventoried, () => {}) : [];
+      const before = inventoried.length ? await run(repo, inventoried, () => {}) : [];
+      const down = before.find(o => !o.passed && o.category === 'infrastructure');
+      if (down) return unavailable(down.id, down.error);
       const commits = git(repo, ['rev-list', '--reverse', candidate.base_sha + '..' + candidate.head_sha]).split('\n').filter(Boolean);
       // Without rename detection, so that the old name of a moved file is checked too.
       const fields = git(repo, ['diff', '--name-status', '--no-renames', '-z', candidate.base_sha + '...' + candidate.head_sha]).split('\0');
@@ -95,17 +126,23 @@ export async function promote(cwd, task, who, { verify = verifyChecks } = {}) {
       const tools = paths.filter(p => /^docs\/tools\/[A-Za-z0-9._-]+\.mjs$/.test(p) && existsSync(join(repo, p)) && readFileSync(join(repo, p), 'utf8').includes('--self-test'));
       const docker = project.checks.find(c => c.kind === 'docker');
       const checks = [...project.checks, ...(docker ? tools.map((p, i) => ({ id: 'self-test-' + i, kind: 'docker', image: docker.image, argv: ['node', p, '--self-test'], timeoutMs: docker.timeoutMs })) : [])];
-      const outcomes = await verify(repo, checks, () => {});
-      const failed = outcomes.find(o => !o.passed);
-      if (failed || outcomes.length !== checks.length) return { done: false, reason: 'check did not pass: ' + (failed?.id ?? 'missing result') };
+      const outcomes = await run(repo, checks, () => {});
+      const failed = outcomes.find(o => !o.passed && o.category !== 'infrastructure');
+      if (failed) return failedCheck('check did not pass: ' + failed.id, failed.id);
+      const unrun = checks.find(c => !outcomes.some(o => o.id === c.id && o.passed));
+      if (unrun) return unavailable(unrun.id, outcomes.find(o => o.id === unrun.id)?.error ?? 'missing result');
       for (const earlier of before) {
         const later = outcomes.find(o => o.id === earlier.id);
         if (!earlier.passed || !earlier.tests?.length || missingTests(earlier.tests, later.tests ?? []).length)
-          return { done: false, reason: 'tests from main did not all pass: ' + earlier.id };
+          return failedCheck('tests from main did not all pass: ' + earlier.id, earlier.id);
       }
       if (guarded) {
-        const oracle = await baseOracle({ repo, base, head: sha, checks: project.checks, verify });
-        if (!oracle.passed) return { done: false, reason: 'base oracle did not pass: ' + oracle.failures[0] };
+        let oracle, outage;
+        const emit = (kind, event) => { if (kind === 'check.result' && event.category === 'infrastructure') outage = event; };
+        try { oracle = await baseOracle({ repo, base, head: sha, checks: project.checks, verify, emit }); }
+        catch (e) { return unavailable('base-oracle', e.message); }
+        if (!oracle.passed) return outage ? unavailable(outage.id, outage.error)
+          : failedCheck('base oracle did not pass: ' + oracle.failures[0], 'base-oracle');
       }
       // A check must not have rewritten what is about to be published.
       if (git(repo, ['rev-parse', 'HEAD']) !== sha || git(repo, ['status', '--porcelain'])) return { done: false, reason: 'integration tree changed during checks' };

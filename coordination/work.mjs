@@ -6,14 +6,16 @@
 //   node coordination/work.mjs brief F-000
 //   node coordination/work.mjs claim F-000
 //   node coordination/work.mjs heartbeat F-000
+//   node coordination/work.mjs check F-000
 //   node coordination/work.mjs submit|review|promote|block F-000 record.json
 //
 // Needs FACTORY_WORKER_ID and FACTORY_WORKER_ROLE (I or R).
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { loadProject, verifyChecks } from '../src/kernel.mjs';
 
 const QUEUE = 'coordination/queue.json';
 const SHA = /^[0-9a-f]{40}$/;
@@ -107,6 +109,49 @@ export function claim(cwd, id, who) {
   });
 }
 
+// The declared project checks on the exact candidate head, through the runner the
+// merge uses. The checks and the image come from this checkout, not the candidate.
+export async function checkCandidate(cwd, candidate, { verify = verifyChecks } = {}) {
+  const { checks } = loadProject(cwd);
+  const dir = mkdtempSync(join(tmpdir(), 'factory-review-'));
+  try {
+    const repo = join(dir, 'repo');
+    git(dir, ['clone', '--quiet', '--no-local', '--no-checkout', cwd, repo]);
+    git(repo, ['remote', 'set-url', 'origin', git(cwd, ['remote', 'get-url', 'origin'])]);
+    git(repo, ['fetch', '--quiet', 'origin', candidate.branch]);
+    if (git(repo, ['rev-parse', 'FETCH_HEAD']) !== candidate.head_sha) throw Error('Candidate branch does not point at the candidate head');
+    git(repo, ['checkout', '--quiet', '--detach', candidate.head_sha]);
+    chmodSync(dir, 0o755); chmodSync(repo, 0o755);
+    const outcomes = await verify(repo, checks, () => {});
+    // A check without a result is unknown, not passed and not failed.
+    return { head_sha: candidate.head_sha, checks: checks.map(({ id }) => {
+      const o = outcomes.find(r => r.id === id);
+      return o ? { id, passed: o.passed === true, ...(o.error ? { error: o.error } : {}), ...(o.category ? { category: o.category } : {}), ...(o.image ? { image: o.image } : {}) }
+        : { id, passed: false, category: 'infrastructure', error: 'missing result' };
+    }) };
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+}
+// True only when every check the project declares passed on this head.
+export function checksRecorded(cwd, review, head) {
+  const record = review?.project_checks;
+  return record?.head_sha === head && Array.isArray(record.checks) && record.checks.every(c => c.passed === true)
+    && loadProject(cwd).checks.every(({ id }) => record.checks.some(c => c.id === id));
+}
+// An approval of a code task runs the checks itself; anything the caller wrote in
+// project_checks is replaced.
+export async function review(cwd, id, who, record, options) {
+  const task = load(cwd).queue.tasks.find(t => t.id === id);
+  if (task?.kind !== 'code' || record.verdict !== 'approve') return handoff(cwd, 'review', id, who, record);
+  const candidate = task.attempts?.at(-1)?.candidate;
+  if (!candidate) throw Error('Nothing to review');
+  const result = await checkCandidate(cwd, candidate, options);
+  const bad = result.checks.find(c => !c.passed && c.category !== 'infrastructure');
+  if (bad) throw Error('Approval not recorded, project check failed: ' + bad.id + '; record changes_required or block');
+  const unknown = result.checks.find(c => !c.passed);
+  if (unknown) throw Error('Approval not recorded, project check could not run (infrastructure): ' + unknown.id + '; the candidate is not judged');
+  return handoff(cwd, 'review', id, who, { ...record, project_checks: result });
+}
+
 export function handoff(cwd, verb, id, who, record) {
   const want = { submit: 'I', review: 'R', promote: 'R', block: who.role }[verb];
   if (who.role !== want) throw Error(verb + ' is not a ' + who.role + ' action');
@@ -139,14 +184,17 @@ export function handoff(cwd, verb, id, who, record) {
       if (last.worker_id === who.worker) throw Error('A worker cannot review its own candidate');
       if (!['approve', 'changes_required', 'block'].includes(record.verdict)) throw Error('verdict must be approve, changes_required or block');
       if (record.head_sha !== last.candidate.head_sha) throw Error('head_sha must be the reviewed candidate head');
+      const gated = task.kind === 'code' && record.verdict === 'approve';
+      if (gated && !checksRecorded(cwd, record, last.candidate.head_sha)) throw Error('A code approval needs a passing project-check record');
       (task.reviews ??= []).push({ reviewed_at: now, verdict: record.verdict, summary: text(record, 'summary'),
-        findings: list(record.findings), candidate: last.candidate, ...common() });
+        findings: list(record.findings), candidate: last.candidate, ...(gated ? { project_checks: record.project_checks } : {}), ...common() });
       task.status = 'reviewed';
     } else {
       owned(task, who, 'promoting');
       const review = task.reviews?.at(-1), last = task.attempts?.at(-1);
       if (review?.verdict !== 'approve' || review.candidate.head_sha !== last?.candidate.head_sha) throw Error('No approval of the latest candidate');
       if (last.worker_id === who.worker) throw Error('A worker cannot promote its own candidate');
+      if (task.kind === 'code' && !checksRecorded(cwd, review, last.candidate.head_sha)) throw Error('Approval has no passing project-check record');
       const sha = text(record, 'integrated_sha'), base = text(record, 'integration_base');
       if (!SHA.test(sha) || !SHA.test(base) || git(cwd, ['merge-base', '--is-ancestor', sha, head], { allowFail: true }) === null)
         throw Error('integrated_sha must be a full commit id already on origin/main');
@@ -234,13 +282,19 @@ export function brief(task) {
   };
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+async function main() {
   try {
     const [verb, id, file] = process.argv.slice(2);
-    if (!/^F-\d{3,}$/.test(id ?? '')) throw Error('Usage: work.mjs brief|claim|heartbeat|submit|review|promote|block F-000 [record.json]');
+    if (!/^F-\d{3,}$/.test(id ?? '')) throw Error('Usage: work.mjs brief|claim|heartbeat|check|submit|review|promote|block F-000 [record.json]');
     const cwd = process.cwd();
     if (verb === 'brief') console.log(JSON.stringify(brief(load(cwd).queue.tasks.find(t => t.id === id) ?? {}), null, 2));
-    else {
+    else if (verb === 'check') {
+      const candidate = load(cwd).queue.tasks.find(t => t.id === id)?.attempts?.at(-1)?.candidate;
+      if (!candidate) throw Error(id + ' has no candidate');
+      const result = await checkCandidate(cwd, candidate);
+      console.log(JSON.stringify(result));
+      if (result.checks.some(c => !c.passed)) process.exitCode = 1;
+    } else {
       const who = { worker: process.env.FACTORY_WORKER_ID, role: process.env.FACTORY_WORKER_ROLE };
       if (!/^[A-Za-z0-9_-]{1,64}$/.test(who.worker ?? '') || !['I', 'R'].includes(who.role)) throw Error('Set FACTORY_WORKER_ID and FACTORY_WORKER_ROLE');
       let task;
@@ -248,9 +302,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       else if (verb === 'heartbeat') task = update(cwd, id, who.worker + ': heartbeat ' + id, (t, { now }) => {
         owned(t, who, t.status).heartbeat_at = now;
       });
-      else if (['submit', 'review', 'promote', 'block'].includes(verb)) task = handoff(cwd, verb, id, who, JSON.parse(readFileSync(file, 'utf8')));
+      else if (verb === 'review') task = await review(cwd, id, who, JSON.parse(readFileSync(file, 'utf8')));
+      else if (['submit', 'promote', 'block'].includes(verb)) task = handoff(cwd, verb, id, who, JSON.parse(readFileSync(file, 'utf8')));
       else throw Error('Unknown action: ' + verb);
       console.log(id + ' is now ' + task.status);
     }
   } catch (e) { console.error(e.message); process.exitCode = 1; }
 }
+if (process.argv[1] === fileURLToPath(import.meta.url)) await main();
