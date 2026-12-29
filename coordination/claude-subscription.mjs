@@ -12,7 +12,9 @@ function validAuth(status) {
   return status?.loggedIn===true && status.authMethod==='claude.ai' &&
     status.apiProvider==='firstParty' && ['pro','max','ultra'].includes(String(status.subscriptionType).toLowerCase());
 }
-function selectSonnet(args) {
+// Sonnet is the default. Haiku or Opus run only when a caller names them; choose the cheapest one that does the job.
+const allowedModel=/^(haiku|sonnet|opus|claude-(haiku|sonnet|opus)-[a-zA-Z0-9.-]+)$/;
+function selectModel(args) {
   const separator=args.indexOf('--');
   const options=separator<0?args:args.slice(0,separator);
   const remainder=separator<0?[]:args.slice(separator);
@@ -26,7 +28,7 @@ function selectSonnet(args) {
     }
     if(a==='--fallback-model'||a.startsWith('--fallback-model='))throw Error('Automatic model fallback is not allowed for this plan-only wrapper.');
   }
-  if(explicit!==undefined && !/^(sonnet|claude-sonnet-[a-zA-Z0-9.-]+)$/.test(explicit))throw Error('Owner-selected plan-only backend is Sonnet; other models require a separate explicit configuration decision.');
+  if(explicit!==undefined && !allowedModel.test(explicit))throw Error('The plan-only wrapper allows Haiku, Sonnet or Opus; other models require a separate explicit configuration decision.');
   return explicit===undefined?['--model','sonnet',...options,...remainder]:args;
 }
 function selfTest() {
@@ -38,12 +40,15 @@ function selfTest() {
   assert.equal(validAuth({...good,apiProvider:'bedrock'}),false);
   assert.equal(validAuth({...good,loggedIn:false}),false);
   assert.deepEqual(cleanEnv({HOME:'/example',ANTHROPIC_API_KEY:'fake',CLAUDE_CODE_OAUTH_TOKEN:'fake',ANTHROPIC_BASE_URL:'fake'}),{HOME:'/example'});
-  assert.deepEqual(selectSonnet(['-p','--','hello']),['--model','sonnet','-p','--','hello']);
-  assert.deepEqual(selectSonnet(['-p','--model','sonnet','--','hello']),['-p','--model','sonnet','--','hello']);
-  assert.throws(()=>selectSonnet(['-p','--model','fable','--','hello']));
-  assert.throws(()=>selectSonnet(['-p','--fallback-model','haiku','--','hello']));
-  assert.throws(()=>selectSonnet(['-p','--model=sonnet','--model','sonnet']));
-  console.log('Claude subscription preflight and Sonnet selection: 12 checks passed');
+  assert.deepEqual(selectModel(['-p','--','hello']),['--model','sonnet','-p','--','hello']);
+  for(const model of ['haiku','sonnet','opus','claude-haiku-5-5','claude-opus-5-6'])
+    assert.deepEqual(selectModel(['-p','--model',model,'--','hello']),['-p','--model',model,'--','hello']);
+  for(const model of ['fable','claude-fable-5-2','gpt-5','opus[1m]','haiku,fable'])
+    assert.throws(()=>selectModel(['-p','--model',model,'--','hello']));
+  assert.throws(()=>selectModel(['-p','--model=']));
+  assert.throws(()=>selectModel(['-p','--fallback-model','haiku','--','hello']));
+  assert.throws(()=>selectModel(['-p','--model=sonnet','--model','haiku']));
+  console.log('Claude subscription preflight and model selection checks passed');
 }
 function main(){
   const args=process.argv.slice(2);
@@ -63,7 +68,7 @@ function main(){
   }
   if(!args.includes('-p')&&!args.includes('--print')) throw Error('Wrapper only supports headless Claude Code invocation.');
   // Never output the authentication response: it can contain personal/account metadata.
-  const out=spawnSync(bin,selectSonnet(args),{env,stdio:'inherit'});
+  const out=spawnSync(bin,selectModel(args),{env,stdio:'inherit'});
   process.exitCode=out.status??1;
 }
 try{main()}catch(e){console.error(e.message);process.exitCode=1;}
