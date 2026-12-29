@@ -4471,8 +4471,14 @@
       "kind": "code",
       "priority": 1,
       "depends_on": [],
-      "status": "ready",
-      "claim": null,
+      "status": "claimed",
+      "claim": {
+        "role": "I",
+        "worker_id": "I-laptop-01",
+        "claimed_at": "2026-12-29T04:24:32.733Z",
+        "heartbeat_at": "2026-12-29T04:24:32.733Z",
+        "base_sha": "d215b35c267fb83e2064359264cd0f07bdd0cb57"
+      },
       "allowed_paths": [
         "coordination/poll.mjs",
         "coordination/promote.mjs",
@@ -4487,6 +4493,24 @@
         "A transient infrastructure failure (check image unavailable, docker not running) must not mark the candidate failed: leave the task unmerged, report it, and do not dispatch a model to merge around it.",
         "Before an R approve verdict is recorded for a code task, the declared project checks have run on the reviewed candidate through the same runner (verifyChecks) the merge uses, and ROLE-R.md says how to run them. An approval without a passing record is not merged by any path. Say in the README how this is enforced.",
         "tests/promote-gate.test.mjs (new) covers: failed check gives blocked and no dispatch; infrastructure failure; moved-code reason still dispatches. It must pass under the project checks themselves, including the read-only checkout and noexec /tmp. Do not edit, delete or rename existing tests; block if one conflicts. node --test passes. Say what was not run."
+      ],
+      "history": [
+        {
+          "date": "2026-12-29T04:24:32.733Z",
+          "reason": "I claims F-246 (claimed).",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": null,
+            "harness": "Claude Code",
+            "model": null,
+            "effort": null,
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "I claims F-246 (claimed).",
+            "evidence_source": "origin/main d215b35c267fb83e2064359264cd0f07bdd0cb57",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        }
       ]
     }
   ],
@@ -10121,5 +10145,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-29T04:24:28.364Z"
+  "updated_at": "2026-12-29T04:24:32.733Z"
 }
