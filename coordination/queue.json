@@ -4471,14 +4471,8 @@
       "kind": "code",
       "priority": 1,
       "depends_on": [],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-01",
-        "claimed_at": "2026-12-29T04:24:32.733Z",
-        "heartbeat_at": "2026-12-29T04:24:32.733Z",
-        "base_sha": "d215b35c267fb83e2064359264cd0f07bdd0cb57"
-      },
+      "status": "submitted",
+      "claim": null,
       "allowed_paths": [
         "coordination/poll.mjs",
         "coordination/promote.mjs",
@@ -4508,6 +4502,103 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "I claims F-246 (claimed).",
             "evidence_source": "origin/main d215b35c267fb83e2064359264cd0f07bdd0cb57",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-29T04:27:39.822Z",
+          "reason": "I recorded submit for F-246.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "6bb2a7cb-9b3e-43ff-a236-501d9ffabe8f",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "I recorded submit for F-246.",
+            "evidence_source": "origin/main 466c136fadc13628f420942db269406b1761dc00",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        }
+      ],
+      "attempts": [
+        {
+          "attempt": 1,
+          "submitted_at": "2026-12-29T04:27:39.822Z",
+          "candidate": {
+            "branch": "factory/F-246-gate",
+            "base_sha": "d215b35c267fb83e2064359264cd0f07bdd0cb57",
+            "head_sha": "019f652efba281c5637b301d16fa65f6292a2c2d",
+            "changed_paths": [
+              "coordination/README.md",
+              "coordination/ROLE-R.md",
+              "coordination/poll.mjs",
+              "coordination/promote.mjs",
+              "coordination/work.mjs",
+              "tests/promote-gate.test.mjs"
+            ]
+          },
+          "summary": "A failed project check, tool self-test, base oracle or missing record now blocks the task with no promoter dispatched; infrastructure failures leave it unmerged and retried without a model. work.mjs review runs verifyChecks on the candidate head before recording a code approval, and promote.mjs and work.mjs promote refuse approvals without that record.",
+          "worker_id": "I-laptop-01",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "claimed_at": "2026-12-29T04:24:32.733Z",
+            "heartbeat_at": "2026-12-29T04:24:32.733Z",
+            "base_sha": "d215b35c267fb83e2064359264cd0f07bdd0cb57"
+          },
+          "commands": [
+            {
+              "command": "node --test --test-reporter=dot",
+              "expected": "pass",
+              "observed": "no failures on the laptop"
+            },
+            {
+              "command": "verifyChecks with .factory/project.json on a clean clone of head (baseline-tests, read-only mount, noexec /tmp)",
+              "expected": "passed",
+              "observed": "passed:true; 0 fail, 0 skipped"
+            },
+            {
+              "command": "node coordination/poll.mjs --self-test",
+              "expected": "pass",
+              "observed": "30 checks passed"
+            }
+          ],
+          "missing_evidence": [
+            "base-oracle.mjs was not run; R must run it for this protected change.",
+            "poll.mjs wiring of blocked/wait was not exercised end to end; tests cover promote and afterStop.",
+            "No real docker-down run or real R review through the new CLI path; runners were injected.",
+            "New tests were not run against the base, where the imported exports do not exist."
+          ],
+          "limitations": [
+            "Code approvals recorded before this change have no project_checks and will be blocked, this task included if the old work.mjs records its review.",
+            "A check that times out counts as infrastructure and is retried, holding that R worker in watch mode.",
+            "Manual promotion after moved code or manual paths still relies on the role card for the integration tree; a hand push to main is not technically prevented.",
+            "coordinate.mjs is outside allowed_paths and still authorizes an unrecorded approval; the merge step blocks it."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 187089,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "6bb2a7cb-9b3e-43ff-a236-501d9ffabe8f",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "submit F-246",
+            "evidence_source": "record.json",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -10145,5 +10236,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-29T04:24:32.733Z"
+  "updated_at": "2026-12-29T04:27:39.822Z"
 }
