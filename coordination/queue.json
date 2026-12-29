@@ -4206,14 +4206,8 @@
         "Do not edit, delete or rename existing tests; if one conflicts with this brief, block and say which. node --test passes. No new dependencies or paid trials; unknown is never zero. Say what was not run.",
         "Rework (attempt 2): the reviewed code had no defect. Cherry-pick the commit(s) of branch factory/F-245-I-laptop-01 (head 6944378a) onto current origin/main (at or after f007796, which fixes the base check), change nothing else, verify, and resubmit."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-29T04:36:08.136Z",
-        "heartbeat_at": "2026-12-29T04:36:08.136Z",
-        "base_sha": "459f352d2ab933eb43926327840dc5cf9f742f9f"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -4440,6 +4434,94 @@
             "evidence_source": "record.json",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
+        },
+        {
+          "reviewed_at": "2026-12-29T04:37:57.002Z",
+          "verdict": "approve",
+          "summary": "The diff stays within allowed_paths, meets the acceptance, renders reviewer text as text only, and its added and removed lines hash identically to 6944378a. Tests, base oracle and the declared project check pass on the head.",
+          "findings": [],
+          "candidate": {
+            "branch": "candidate/F-245-review-dashboard-r3",
+            "base_sha": "1b6f1492e2e7cf8b32bc7225a50072518b901ef5",
+            "head_sha": "4271d581383e5e502c708ae319cc7ce2f65ebc98",
+            "changed_paths": [
+              "docs/usage.md",
+              "tests/review-dashboard.test.mjs",
+              "web/app.js",
+              "web/style.css"
+            ]
+          },
+          "project_checks": {
+            "head_sha": "4271d581383e5e502c708ae319cc7ce2f65ebc98",
+            "checks": [
+              {
+                "id": "baseline-tests",
+                "passed": true,
+                "image": "sha256:77ead45956aca4a137c68b0f9c2772c23d24dad6f08553ddf52d3f270548df84"
+              }
+            ]
+          },
+          "worker_id": "R-laptop-01",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "claimed_at": "2026-12-29T04:36:08.136Z",
+            "heartbeat_at": "2026-12-29T04:36:08.136Z",
+            "base_sha": "459f352d2ab933eb43926327840dc5cf9f742f9f"
+          },
+          "commands": [
+            {
+              "command": "node --test --test-reporter=dot tests/review-dashboard.test.mjs && node --test --test-reporter=dot (candidate head)",
+              "expected": "pass",
+              "observed": "only passing dots, no failures listed"
+            },
+            {
+              "command": "node --test --test-reporter=dot tests/review-dashboard.test.mjs (new test on base 1b6f149)",
+              "expected": "fail",
+              "observed": "all six tests failed"
+            },
+            {
+              "command": "node docs/tools/base-oracle.mjs --base 1b6f1492e2e7cf8b32bc7225a50072518b901ef5 --head 4271d581383e5e502c708ae319cc7ce2f65ebc98",
+              "expected": "passed",
+              "observed": "{\"passed\":true,\"base\":\"1b6f1492e2e7cf8b32bc7225a50072518b901ef5\",\"head\":\"4271d581383e5e502c708ae319cc7ce2f65ebc98\",\"failures\":[]}"
+            },
+            {
+              "command": "node coordination/work.mjs check F-245",
+              "expected": "passed",
+              "observed": "baseline-tests passed"
+            }
+          ],
+          "missing_evidence": [
+            "Dashboard not viewed in a real browser; tests use a stand-in DOM",
+            "No real reviewer or paid trial run"
+          ],
+          "limitations": [
+            "Base oracle was run from local main, which differed from origin/main only in coordination/queue.json and an archive file"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 108866,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "8c2055f8-4569-4d2c-b3ee-399bfae22bcb",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "review F-245",
+            "evidence_source": "record.json",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
         }
       ],
       "history": [
@@ -4600,6 +4682,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "R claims F-245 (reviewing).",
             "evidence_source": "origin/main 459f352d2ab933eb43926327840dc5cf9f742f9f",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-29T04:37:57.002Z",
+          "reason": "R recorded review for F-245.",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "8c2055f8-4569-4d2c-b3ee-399bfae22bcb",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "R recorded review for F-245.",
+            "evidence_source": "origin/main add6dc209cb035d7a8503dff0c1d1e2d7938c8d6",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -10248,5 +10346,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-29T04:36:08.136Z"
+  "updated_at": "2026-12-29T04:37:57.002Z"
 }
