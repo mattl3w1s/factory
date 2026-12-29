@@ -1,4 +1,5 @@
-// Merge an approved candidate without a model. Anything unusual (conflict,
+// Merge an approved candidate without a model, including a protected change that
+// meets the protected-change rule in coordination/README.md. Anything unusual (conflict,
 // interference, failed check) returns a reason and leaves main untouched, and
 // the dispatcher hands the task to a model worker as before.
 import { spawnSync } from 'node:child_process';
@@ -6,6 +7,8 @@ import { chmodSync, existsSync, mkdtempSync, readFileSync, rmSync } from 'node:f
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { checkScope, loadProject, missingTests, verifyChecks } from '../src/kernel.mjs';
+// Imported from this checkout, so the candidate cannot replace its own oracle.
+import { baseOracle } from '../docs/tools/base-oracle.mjs';
 import { handoff } from './work.mjs';
 
 function git(cwd, args, allowFail) {
@@ -17,6 +20,22 @@ function git(cwd, args, allowFail) {
   return r.stdout.trim();
 }
 const inside = (path, allowed) => allowed.some(a => a.endsWith('/') ? path.startsWith(a) : path === a);
+// Never merged by this script. Case is folded because macOS would.
+const MANUAL = /^(\.factory|\.github)(\/|$)|^(package\.json|mise\.toml)$/i;
+
+// The approval must carry docs/tools/base-oracle.mjs output (the JSON line it
+// printed) for exactly this base and head, and every such run must have passed.
+function oracleRecorded(review, { base_sha: base, head_sha: head }) {
+  if (review.candidate.base_sha !== base) return false;
+  const runs = (review.commands ?? []).flatMap(({ command, observed }) => {
+    if (!String(command).includes('docs/tools/base-oracle.mjs')) return [];
+    try {
+      const result = JSON.parse(observed);
+      return result?.base === base && result.head === head ? [result] : [];
+    } catch { return []; }
+  });
+  return runs.length > 0 && runs.every(r => r.passed === true && Array.isArray(r.failures) && !r.failures.length);
+}
 
 export async function promote(cwd, task, who, { verify = verifyChecks } = {}) {
   const attempt = task.attempts?.at(-1), review = task.reviews?.at(-1);
@@ -45,11 +64,26 @@ export async function promote(cwd, task, who, { verify = verifyChecks } = {}) {
       const inventoried = project.checks.filter(c => c.inventory);
       const before = inventoried.length ? await verify(repo, inventoried, () => {}) : [];
       const commits = git(repo, ['rev-list', '--reverse', candidate.base_sha + '..' + candidate.head_sha]).split('\n').filter(Boolean);
-      const paths = git(repo, ['diff', '--name-only', candidate.base_sha + '...' + candidate.head_sha]).split('\n').filter(Boolean);
+      // Without rename detection, so that the old name of a moved file is checked too.
+      const fields = git(repo, ['diff', '--name-status', '--no-renames', '-z', candidate.base_sha + '...' + candidate.head_sha]).split('\0');
+      const changes = [];
+      for (let i = 0; i + 1 < fields.length; i += 2) changes.push({ status: fields[i], path: fields[i + 1] });
+      const paths = changes.map(c => c.path);
       if (!commits.length || !paths.length) return { done: false, reason: 'candidate is empty' };
       if (paths.some(p => !inside(p, task.allowed_paths))) return { done: false, reason: 'path outside the task' };
-      // The kernel's own rule: the project's allowed and protected prefixes.
-      try { checkScope(paths, project.policy); } catch (e) { return { done: false, reason: e.message }; }
+      // The kernel's own rule: the project's allowed and protected prefixes. A
+      // protected file passes only when the task names that exact file.
+      let guarded = false;
+      for (const { status, path } of changes) {
+        if (MANUAL.test(path)) return { done: false, reason: 'Protected path: ' + path + ' is never merged by script' };
+        if (status !== 'A' && /^tests(\/|$)/i.test(path)) return { done: false, reason: 'Protected path: existing test changed: ' + path };
+        try { checkScope([path], project.policy); } catch (e) {
+          if (!task.allowed_paths.includes(path)) return { done: false, reason: e.message };
+          guarded = true;
+        }
+      }
+      if (guarded && !oracleRecorded(review, candidate))
+        return { done: false, reason: 'Protected path: approval records no passing base-oracle run for the reviewed base and head' };
       // The reviewer saw the candidate against its base. If code has moved since,
       // identical files and passing tests do not rule out interference.
       const moved = git(repo, ['diff', '--name-only', candidate.base_sha, base, '--', '.', ':(exclude)coordination/queue.json', ':(exclude)coordination/archive', ':(exclude,glob)**/*.md']);
@@ -69,12 +103,17 @@ export async function promote(cwd, task, who, { verify = verifyChecks } = {}) {
         if (!earlier.passed || !earlier.tests?.length || missingTests(earlier.tests, later.tests ?? []).length)
           return { done: false, reason: 'tests from main did not all pass: ' + earlier.id };
       }
+      if (guarded) {
+        const oracle = await baseOracle({ repo, base, head: sha, checks: project.checks, verify });
+        if (!oracle.passed) return { done: false, reason: 'base oracle did not pass: ' + oracle.failures[0] };
+      }
       // A check must not have rewritten what is about to be published.
       if (git(repo, ['rev-parse', 'HEAD']) !== sha || git(repo, ['status', '--porcelain'])) return { done: false, reason: 'integration tree changed during checks' };
       if (git(repo, ['push', '--quiet', 'origin', 'HEAD:refs/heads/main'], true) === null) continue;
       handoff(cwd, 'promote', task.id, who, {
         integrated_sha: sha, integration_base: base, deterministic: true,
-        commands: checks.map(c => ({ command: c.argv ? c.argv.join(' ') + ' (container, no network)' : c.id, expected: 'pass', observed: 'pass' })),
+        commands: [...checks.map(c => ({ command: c.argv ? c.argv.join(' ') + ' (container, no network)' : c.id, expected: 'pass', observed: 'pass' })),
+          ...(guarded ? [{ command: 'docs/tools/base-oracle.mjs (baseOracle) --base ' + base + ' --head ' + sha, expected: 'passed', observed: 'passed' }] : [])],
         limitations: ['Merged by coordination/promote.mjs: reviewed files are byte-identical; no model looked at the integration.'],
       });
       return { done: true, sha };
