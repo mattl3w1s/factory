@@ -4206,14 +4206,8 @@
         "Do not edit, delete or rename existing tests; if one conflicts with this brief, block and say which. node --test passes. No new dependencies or paid trials; unknown is never zero. Say what was not run.",
         "Rework (attempt 2): the reviewed code had no defect. Cherry-pick the commit(s) of branch factory/F-245-I-laptop-01 (head 6944378a) onto current origin/main (at or after f007796, which fixes the base check), change nothing else, verify, and resubmit."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-01",
-        "claimed_at": "2026-12-29T04:34:01.550Z",
-        "heartbeat_at": "2026-12-29T04:34:01.550Z",
-        "base_sha": "1b6f1492e2e7cf8b32bc7225a50072518b901ef5"
-      },
+      "status": "submitted",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -4274,6 +4268,76 @@
             "role": "I",
             "worker_id": "I-laptop-01",
             "session_id": "a6358bf1-ae50-4cc6-a4ee-b27bf016852d",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "submit F-245",
+            "evidence_source": "record.json",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "attempt": 2,
+          "submitted_at": "2026-12-29T04:35:17.250Z",
+          "candidate": {
+            "branch": "candidate/F-245-review-dashboard-r3",
+            "base_sha": "1b6f1492e2e7cf8b32bc7225a50072518b901ef5",
+            "head_sha": "4271d581383e5e502c708ae319cc7ce2f65ebc98",
+            "changed_paths": [
+              "docs/usage.md",
+              "tests/review-dashboard.test.mjs",
+              "web/app.js",
+              "web/style.css"
+            ]
+          },
+          "summary": "Rework: cherry-picked 6944378a unchanged onto the claim base 1b6f149, which includes the f007796 base-check fix. The added and removed lines are identical to the reviewed commit.",
+          "worker_id": "I-laptop-01",
+          "role": "I",
+          "claim": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "claimed_at": "2026-12-29T04:34:01.550Z",
+            "heartbeat_at": "2026-12-29T04:34:01.550Z",
+            "base_sha": "1b6f1492e2e7cf8b32bc7225a50072518b901ef5"
+          },
+          "commands": [
+            {
+              "command": "node --test --test-reporter=dot tests/review-dashboard.test.mjs",
+              "expected": "pass",
+              "observed": "all dots, no failures"
+            },
+            {
+              "command": "node --test --test-reporter=dot",
+              "expected": "pass",
+              "observed": "all dots, no failures"
+            }
+          ],
+          "missing_evidence": [
+            "The base-oracle run was not run by the implementer.",
+            "Not viewed in a real browser; the new test uses a minimal stand-in DOM in node:vm.",
+            "No real reviewer or paid trial was run."
+          ],
+          "limitations": [
+            "The run list shows 'verifying' during review; 'review in progress' appears in the run details.",
+            "The cross-run coverage table cannot tell that a run interrupted during review holds solver usage only.",
+            "Pushed to a new branch to avoid a force push. An unused branch candidate/F-245-review-dashboard-r2 was also pushed and can be deleted."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 75700,
+          "provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "be39f007-57b9-4a2f-8378-80446267eaef",
             "harness": "Claude Code",
             "model": null,
             "effort": "medium",
@@ -4482,6 +4546,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "I claims F-245 (claimed).",
             "evidence_source": "origin/main 1b6f1492e2e7cf8b32bc7225a50072518b901ef5",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-29T04:35:17.250Z",
+          "reason": "I recorded submit for F-245.",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "be39f007-57b9-4a2f-8378-80446267eaef",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "I recorded submit for F-245.",
+            "evidence_source": "origin/main cd245bc6d08f5977f44e4b7a0064326847a07275",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -10130,5 +10210,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-29T04:34:01.550Z"
+  "updated_at": "2026-12-29T04:35:17.250Z"
 }
