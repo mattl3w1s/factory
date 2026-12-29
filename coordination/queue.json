@@ -4180,14 +4180,8 @@
         "Changes under tests/ that edit, delete or rename existing tests, and any change to .factory/, .github/, package.json or mise.toml, are still never merged by the script. README.md and ROLE-R.md say what is now automatic.",
         "New tests in a new file under tests/ cover merge and each refusal. Do not edit existing tests; the existing protected-path test must pass unchanged. node --test passes. No model calls or new dependencies. Say what was not run."
       ],
-      "status": "claimed",
-      "claim": {
-        "role": "I",
-        "worker_id": "I-laptop-01",
-        "claimed_at": "2026-12-29T00:34:15.285Z",
-        "heartbeat_at": "2026-12-29T00:34:15.285Z",
-        "base_sha": "fccb76024197e33bf0e1624bc250ee7314a37d16"
-      },
+      "status": "blocked",
+      "claim": null,
       "attempts": [],
       "reviews": [],
       "history": [
@@ -4220,6 +4214,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "I claims F-243 (claimed).",
             "evidence_source": "origin/main fccb76024197e33bf0e1624bc250ee7314a37d16",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-29T00:36:29.955Z",
+          "reason": "Blocked: Brief conflict: acceptance requires new tests under tests/, but allowed_paths omits tests/, so submit rejects tests/promote-protected.test.mjs (I wrote and pushed it before seeing this). Work is complete on branch factory/F-243 at 13c3906e9f6f28679dc075743d7d6639c63d1eb0; to unblock, add tests/promote-protected.test.mjs to allowed_paths and submit that head (no Docker base-oracle run yet).",
+          "agent_provenance": {
+            "role": "I",
+            "worker_id": "I-laptop-01",
+            "session_id": "a6de57cd-947c-4933-b1fa-e579565f9fa1",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "Blocked: Brief conflict: acceptance requires new tests under tests/, but allowed_paths omits tests/, so submit rejects tests/promote-protected.test.mjs (I wrote and pushed it before seeing this). Work is complete on branch factory/F-243 at 13c3906e9f6f28679dc075743d7d6639c63d1eb0; to unblock, add tests/promote-protected.test.mjs to allowed_paths and submit that head (no Docker base-oracle run yet).",
+            "evidence_source": "origin/main d21ae37f8215542ee5820dd7ff4dedceb0ebc1c5",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -9825,5 +9835,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-29T00:34:15.285Z"
+  "updated_at": "2026-12-29T00:36:29.955Z"
 }
