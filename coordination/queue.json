@@ -4205,14 +4205,8 @@
         "The dashboard shows rejected and unreviewed as distinct finished, not-verified states, shows that a review is in progress, and shows the verdict, findings, reviewer model and separate usage for a run. All reviewer and repository text is rendered as text, never HTML. Runs made before this change display as before, marked as not reviewed rather than approved. tests/review-dashboard.test.mjs (new) covers these.",
         "Do not edit, delete or rename existing tests; if one conflicts with this brief, block and say which. node --test passes. No new dependencies or paid trials; unknown is never zero. Say what was not run."
       ],
-      "status": "reviewing",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-29T04:20:09.345Z",
-        "heartbeat_at": "2026-12-29T04:20:09.345Z",
-        "base_sha": "d2f2eb00e9b641f7968d72c0d60cfa98e0e7f4b5"
-      },
+      "status": "reviewed",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -4283,7 +4277,94 @@
           }
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "reviewed_at": "2026-12-29T04:22:13.457Z",
+          "verdict": "changes_required",
+          "summary": "No code defect found, but the required base-oracle run fails for the candidate's base 5d4e6b8, whose tests/review.test.mjs stub test cannot run under the check container's noexec /tmp (fixed on main by f007796). Rebase onto current main without other changes; a local cherry-pick onto 59dbaa4 passed the oracle.",
+          "findings": [
+            {
+              "severity": "blocking",
+              "path": "tests/review-dashboard.test.mjs",
+              "description": "This protected new test needs a passing base-oracle run, and base 5d4e6b8 gives passed:false ('base run unusable: baseline-tests', spawn EACCES).",
+              "requested_change": "Rebase the candidate onto origin/main (at or after f007796), resubmit with the new base_sha and head_sha, and leave the diff unchanged."
+            }
+          ],
+          "candidate": {
+            "branch": "candidate/F-245-review-dashboard",
+            "base_sha": "5d4e6b8e7477c224ce632867c92014449a0c11ee",
+            "head_sha": "6944378a7af902d721a0129ff068834a0b79bd21",
+            "changed_paths": [
+              "docs/usage.md",
+              "tests/review-dashboard.test.mjs",
+              "web/app.js",
+              "web/style.css"
+            ]
+          },
+          "worker_id": "R-laptop-01",
+          "role": "R",
+          "claim": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "claimed_at": "2026-12-29T04:20:09.345Z",
+            "heartbeat_at": "2026-12-29T04:20:09.345Z",
+            "base_sha": "d2f2eb00e9b641f7968d72c0d60cfa98e0e7f4b5"
+          },
+          "commands": [
+            {
+              "command": "node docs/tools/base-oracle.mjs --base 5d4e6b8e7477c224ce632867c92014449a0c11ee --head 6944378a7af902d721a0129ff068834a0b79bd21",
+              "expected": "passed",
+              "observed": "{\"passed\":false,\"base\":\"5d4e6b8e7477c224ce632867c92014449a0c11ee\",\"head\":\"6944378a7af902d721a0129ff068834a0b79bd21\",\"failures\":[\"check failed: baseline-tests\",\"base run unusable: baseline-tests\"]}"
+            },
+            {
+              "command": "node docs/tools/base-oracle.mjs --base 59dbaa45a02c0a9d2b4e8fc027325272fc03f351 --head 24cc36762fdd553c01fbaf2e30792e8697491f36 (local, unpublished cherry-pick)",
+              "expected": "passed",
+              "observed": "passed:true, failures []"
+            },
+            {
+              "command": "node --test --test-reporter=dot (candidate worktree, host)",
+              "expected": "pass",
+              "observed": "all dots, no failures"
+            },
+            {
+              "command": "node --test tests/review-dashboard.test.mjs with base 5d4e6b8 sources",
+              "expected": "fail",
+              "observed": "0 passed, 6 failed"
+            }
+          ],
+          "missing_evidence": [
+            "Dashboard not viewed in a real browser.",
+            "No real reviewer or paid trial run."
+          ],
+          "limitations": [
+            "Part of the diff was truncated in the prompt; app.js behaviour around it was checked by targeted reads and the tests, not a full line-by-line read.",
+            "A run interrupted during review can still appear as solver-only usage in the cross-run coverage table, as the submission states."
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_read_tokens": null,
+            "cache_write_tokens": null,
+            "reported_cost": null,
+            "actual_charges": null,
+            "subscription_coverage": null,
+            "explanation": "Not exposed to the worker."
+          },
+          "elapsed_ms": 124112,
+          "provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "14fb0815-6bb3-403f-a7a8-56f83343ccab",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "review F-245",
+            "evidence_source": "record.json",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        }
+      ],
       "history": [
         {
           "date": "2026-12-29T02:55:22.867Z",
@@ -4362,6 +4443,22 @@
             "routing": "native Claude Code on owner laptop",
             "contribution": "R claims F-245 (reviewing).",
             "evidence_source": "origin/main d2f2eb00e9b641f7968d72c0d60cfa98e0e7f4b5",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
+        },
+        {
+          "date": "2026-12-29T04:22:13.457Z",
+          "reason": "R recorded review for F-245.",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "14fb0815-6bb3-403f-a7a8-56f83343ccab",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "R recorded review for F-245.",
+            "evidence_source": "origin/main 59dbaa45a02c0a9d2b4e8fc027325272fc03f351",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
         }
@@ -10007,5 +10104,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-29T04:20:09.345Z"
+  "updated_at": "2026-12-29T04:22:13.457Z"
 }
