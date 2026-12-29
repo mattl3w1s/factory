@@ -4181,14 +4181,8 @@
         "Changes under tests/ that edit, delete or rename existing tests, and any change to .factory/, .github/, package.json or mise.toml, are still never merged by the script. README.md and ROLE-R.md say what is now automatic.",
         "New tests in a new file under tests/ cover merge and each refusal. Do not edit existing tests; the existing protected-path test must pass unchanged. node --test passes. No model calls or new dependencies. Say what was not run."
       ],
-      "status": "promoting",
-      "claim": {
-        "role": "R",
-        "worker_id": "R-laptop-01",
-        "claimed_at": "2026-12-29T00:43:34.715Z",
-        "heartbeat_at": "2026-12-29T00:43:34.715Z",
-        "base_sha": "19b380776c2fce04756b68a6f74988f84914faab"
-      },
+      "status": "promoted",
+      "claim": null,
       "attempts": [
         {
           "attempt": 1,
@@ -4524,8 +4518,98 @@
             "evidence_source": "origin/main 19b380776c2fce04756b68a6f74988f84914faab",
             "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
           }
+        },
+        {
+          "date": "2026-12-29T00:45:38.756Z",
+          "reason": "R recorded promote for F-243.",
+          "agent_provenance": {
+            "role": "R",
+            "worker_id": "R-laptop-01",
+            "session_id": "452878ca-fb8f-4bfa-8fbb-3566f3ca2489",
+            "harness": "Claude Code",
+            "model": null,
+            "effort": "medium",
+            "routing": "native Claude Code on owner laptop",
+            "contribution": "R recorded promote for F-243.",
+            "evidence_source": "origin/main bb93299a32896c951e469cfe7fb8f042c5a4126b",
+            "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+          }
         }
-      ]
+      ],
+      "promotion": {
+        "promoted_at": "2026-12-29T00:45:38.756Z",
+        "reviewed_head": "e8e46816c8dfe977c14a7d917d4a0eff52916134",
+        "reviewed_base": "72b058bd82e989edf3064f7b3ec7afde6b82f6b5",
+        "integration_base": "e79064f018456710eb6122ba787dca4ce5ca3370",
+        "integrated_sha": "bb93299a32896c951e469cfe7fb8f042c5a4126b",
+        "review_attempt": 1,
+        "paths": [
+          "coordination/README.md",
+          "coordination/ROLE-R.md",
+          "coordination/promote.mjs",
+          "tests/promote-protected.test.mjs"
+        ],
+        "worker_id": "R-laptop-01",
+        "role": "R",
+        "claim": {
+          "role": "R",
+          "worker_id": "R-laptop-01",
+          "claimed_at": "2026-12-29T00:43:34.715Z",
+          "heartbeat_at": "2026-12-29T00:43:34.715Z",
+          "base_sha": "19b380776c2fce04756b68a6f74988f84914faab"
+        },
+        "commands": [
+          {
+            "command": "node --test --test-reporter=dot",
+            "expected": "exit 0",
+            "observed": "Exit 0 on integrated tree bb93299."
+          },
+          {
+            "command": "node --test --test-reporter=dot tests/promote-protected.test.mjs",
+            "expected": "exit 0",
+            "observed": "Exit 0."
+          },
+          {
+            "command": "git patch-id --stable (reviewed diff vs integrated diff)",
+            "expected": "identical",
+            "observed": "Both 7667b029d43604992831996a439b1d9d55a0e7ba."
+          },
+          {
+            "command": "node docs/tools/base-oracle.mjs --base e79064f018456710eb6122ba787dca4ce5ca3370 --head bb93299a32896c951e469cfe7fb8f042c5a4126b",
+            "expected": "passed",
+            "observed": "{\"passed\":true,\"base\":\"e79064f018456710eb6122ba787dca4ce5ca3370\",\"head\":\"bb93299a32896c951e469cfe7fb8f042c5a4126b\",\"failures\":[]}"
+          }
+        ],
+        "missing_evidence": [
+          "No live dispatcher promotion of a protected task was run."
+        ],
+        "limitations": [
+          "Superseded branch factory/F-243 (13c3906) remains on origin."
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reported_cost": null,
+          "actual_charges": null,
+          "subscription_coverage": null,
+          "explanation": "Not exposed to the worker."
+        },
+        "elapsed_ms": 124041,
+        "provenance": {
+          "role": "R",
+          "worker_id": "R-laptop-01",
+          "session_id": "452878ca-fb8f-4bfa-8fbb-3566f3ca2489",
+          "harness": "Claude Code",
+          "model": null,
+          "effort": "medium",
+          "routing": "native Claude Code on owner laptop",
+          "contribution": "promote F-243",
+          "evidence_source": "record.json",
+          "uncertainty": "Recorded by coordination/work.mjs. Token counts are not visible to the worker; see the local usage ledger."
+        }
+      }
     }
   ],
   "decisions": [
@@ -10127,5 +10211,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-29T00:43:34.715Z"
+  "updated_at": "2026-12-29T00:45:38.756Z"
 }
