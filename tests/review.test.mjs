@@ -1,3 +1,4 @@
+import {fileURLToPath} from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync,rmSync,readFileSync,writeFileSync,existsSync } from 'node:fs';
@@ -143,10 +144,9 @@ test('claude reviewer gets read-only tools; only the final answer is read',()=>{
   assert.equal(answerFrom('pi',{type:'message_end',message:{role:'assistant',content:[{type:'text',text:'a'}]}}).text,'a');
 });
 test('native reviewer session reads the answer and usage from a stub client',{skip:process.platform==='win32'},async t=>{
-  const dir=mkdtempSync(join(tmpdir(),'factory-stub-')),bin=join(dir,'claude');
+  const dir=mkdtempSync(join(tmpdir(),'factory-stub-')),bin=fileURLToPath(new URL('./fixtures/claude-stub.mjs',import.meta.url));
   const keys=['FACTORY_CLAUDE_BIN','FACTORY_TRUST_NATIVE'],old=keys.map(k=>process.env[k]);
   t.after(()=>{keys.forEach((k,i)=>{if(old[i]===undefined)delete process.env[k];else process.env[k]=old[i];});rmSync(dir,{recursive:true,force:true});});
-  writeFileSync(bin,'#!'+process.execPath+'\nconsole.log(JSON.stringify({type:"system",subtype:"init",model:"claude-stub"}));console.log(JSON.stringify({type:"result",subtype:"success",result:"done",usage:{input_tokens:5}}));\n',{mode:0o700});
   process.env.FACTORY_CLAUDE_BIN=bin;process.env.FACTORY_TRUST_NATIVE='1';
   const events=[];
   const result=await reviewNative({adapter:'claude',model:'',prompt:'x',timeoutMs:10000},dir,(kind,payload)=>events.push({kind,payload}));
